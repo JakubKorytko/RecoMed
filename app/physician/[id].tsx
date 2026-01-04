@@ -128,7 +128,9 @@ function PhysicianProfileScreen() {
   const cases = allCases.filter((c) => c.author.id === id);
   const discussions = allDiscussions.filter((d) => d.author.id === id);
 
-  const handleMessage = () => {};
+  const handleMessage = () => {
+    router.push(`/chat/new-${id}`);
+  };
 
   const handleFollow = () => {
     setIsFollowing(!isFollowing);
@@ -464,7 +466,7 @@ function PhysicianProfileScreen() {
                   <CaseCard
                     key={caseData.id}
                     caseData={caseData}
-                    onPress={() => {}}
+                    onPress={() => router.push(`/case/${caseData.id}`)}
                   />
                 ))
               )}
@@ -491,7 +493,7 @@ function PhysicianProfileScreen() {
                   <DiscussionCard
                     key={discussion.id}
                     discussion={discussion}
-                    onPress={() => {}}
+                    onPress={() => router.push(`/discussion/${discussion.id}`)}
                   />
                 ))
               )}
