@@ -1,10 +1,40 @@
 // https://docs.expo.dev/guides/using-eslint/
-const { defineConfig } = require('eslint/config');
-const expoConfig = require('eslint-config-expo/flat');
+const { defineConfig } = require("eslint/config");
+const expoConfig = require("eslint-config-expo/flat");
+const eslintPluginPrettierRecommended = require("eslint-plugin-prettier/recommended");
+const importEslintRules = require('./eslint-rules/imports');
+const typescriptEslintRules = require("./eslint-rules/typescript");
+const reactCompiler = require('eslint-plugin-react-compiler');
 
 module.exports = defineConfig([
   expoConfig,
+  reactCompiler.configs.recommended,
+  eslintPluginPrettierRecommended,
+  importEslintRules.typescript,
+  importEslintRules.javascript,
+  importEslintRules.excluded,
+  importEslintRules.api,
+  typescriptEslintRules.recommended,
+  typescriptEslintRules.additional,
   {
-    ignores: ['dist/*'],
+    files: ["**/*.{js,ts,jsx,tsx}"],
+    rules: {
+      "max-lines": ["error", { max: 250, }],
+      "max-params": "error",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+            "args": "all",
+            "argsIgnorePattern": "^_",
+            "caughtErrors": "all",
+            "caughtErrorsIgnorePattern": "^_",
+            "destructuredArrayIgnorePattern": "^_",
+            "varsIgnorePattern": "^_",
+            "ignoreRestSiblings": true
+        }
+      ],
+      // Disabled because of the React Compiler
+      "react-hooks/exhaustive-deps": "off"
+    },
   },
 ]);
