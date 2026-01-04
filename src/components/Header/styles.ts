@@ -1,0 +1,62 @@
+import { StyleSheet } from "react-native";
+import Typography from "@src/theme/typography";
+import Sizes from "@src/theme/sizes";
+
+const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingBottom: Sizes.spacing.md,
+  },
+  content: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    minHeight: 44,
+  },
+  left: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  backButton: {
+    marginRight: Sizes.spacing.sm,
+    padding: Sizes.spacing.xs,
+  },
+  titleContainer: {
+    flex: 1,
+  },
+  title: {
+    ...Typography.headline.md,
+  },
+  subtitle: {
+    ...Typography.body.sm,
+    marginTop: 2,
+  },
+  actions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Sizes.spacing.md,
+  },
+  actionButton: {
+    position: "relative",
+    padding: Sizes.spacing.xs,
+  },
+  badge: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingHorizontal: 4,
+  },
+  badgeText: {
+    ...Typography.label.sm,
+    fontWeight: "700",
+    fontSize: 10,
+  },
+});
+
+export default styles;
