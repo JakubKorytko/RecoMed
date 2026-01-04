@@ -1,0 +1,163 @@
+import { Ionicons } from "@expo/vector-icons";
+import React from "react";
+import { Text, View } from "react-native";
+import { useTheme } from "@src/context/ThemeContext";
+import { capitalize, formatDateAndTime } from "@src/utils/formatters";
+import Avatar from "@components/Avatar";
+import Badge from "@components/Badge";
+import Card from "@components/Card";
+import values from "@src/values";
+import styles from "./styles";
+import { getStatusColors } from "./helpers";
+import type { CaseCardProps } from "./types";
+
+const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
+  const { colors } = useTheme();
+  const statusColors = getStatusColors(colors);
+
+  return (
+    <Card onPress={onPress} variant="default">
+      <View style={styles.header}>
+        <View style={styles.authorInfo}>
+          <Avatar
+            name={caseData.author.name}
+            uri={caseData.author.avatar}
+            size="sm"
+            isOnline={caseData.author.isOnline}
+            showStatus
+          />
+          <View style={styles.authorTextContainer}>
+            <Text style={[styles.authorName, { color: colors.text.primary }]}>
+              {caseData.author.name}
+            </Text>
+            <Text
+              style={[styles.specialization, { color: colors.text.secondary }]}
+            >
+              {capitalize(caseData.author.specialization)} •{" "}
+              {formatDateAndTime(caseData.createdAt, "relativeDate")}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.badges}>
+          {caseData.isUrgent && (
+            <Badge label="URGENT" variant="error" size="sm" />
+          )}
+        </View>
+      </View>
+
+      <Text
+        style={[styles.title, { color: colors.text.primary }]}
+        numberOfLines={2}
+      >
+        {caseData.title}
+      </Text>
+      <Text
+        style={[styles.description, { color: colors.text.secondary }]}
+        numberOfLines={3}
+      >
+        {caseData.description}
+      </Text>
+
+      <View
+        style={[
+          styles.patientInfo,
+          { backgroundColor: colors.background.secondary },
+        ]}
+      >
+        <Ionicons name="person-outline" size={14} color={colors.neutral[400]} />
+        <Text style={[styles.patientText, { color: colors.text.secondary }]}>
+          {caseData.patientAge}yo {caseData.patientGender}
+        </Text>
+        <View
+          style={[styles.separator, { backgroundColor: colors.neutral[500] }]}
+        />
+        <Text style={[styles.patientText, { color: colors.text.secondary }]}>
+          {caseData.symptoms.slice(0, 3).join(", ")}
+          {caseData.symptoms.length > 3 && ` +${caseData.symptoms.length - 3}`}
+        </Text>
+      </View>
+
+      {caseData.images.length > 0 && (
+        <View style={styles.imagesPreview}>
+          <Ionicons
+            name="images-outline"
+            size={14}
+            color={colors.primary[400]}
+          />
+          <Text style={[styles.imagesText, { color: colors.primary[400] }]}>
+            {caseData.images.length} medical image
+            {caseData.images.length > 1 ? "s" : ""}
+          </Text>
+        </View>
+      )}
+
+      <View style={styles.tags}>
+        {caseData.tags.slice(0, 4).map((tag, index) => (
+          <View
+            key={index}
+            style={[
+              styles.tag,
+              { backgroundColor: colors.background.secondary },
+            ]}
+          >
+            <Text style={[styles.tagText, { color: colors.primary[400] }]}>
+              #{tag}
+            </Text>
+          </View>
+        ))}
+      </View>
+
+      <View style={[styles.footer, { borderTopColor: colors.border.default }]}>
+        <View style={styles.stats}>
+          <View style={styles.stat}>
+            <Ionicons
+              name="eye-outline"
+              size={16}
+              color={colors.neutral[400]}
+            />
+            <Text style={[styles.statText, { color: colors.text.secondary }]}>
+              {caseData.views}
+            </Text>
+          </View>
+          <View style={styles.stat}>
+            <Ionicons
+              name="heart-outline"
+              size={16}
+              color={colors.neutral[400]}
+            />
+            <Text style={[styles.statText, { color: colors.text.secondary }]}>
+              {caseData.likes}
+            </Text>
+          </View>
+          <View style={styles.stat}>
+            <Ionicons
+              name="chatbubble-outline"
+              size={16}
+              color={colors.neutral[400]}
+            />
+            <Text style={[styles.statText, { color: colors.text.secondary }]}>
+              {caseData.comments.length}
+            </Text>
+          </View>
+        </View>
+        <View
+          style={[
+            styles.statusBadge,
+            { backgroundColor: statusColors[caseData.status].bg },
+          ]}
+        >
+          <Text
+            style={[
+              styles.statusText,
+              { color: statusColors[caseData.status].text },
+            ]}
+          >
+            {values.case.status[caseData.status]}
+          </Text>
+        </View>
+      </View>
+    </Card>
+  );
+};
+
+export default CaseCard;
