@@ -1,0 +1,100 @@
+import React from "react";
+import { Text, TouchableOpacity, View } from "react-native";
+import { useTheme } from "@src/context/ThemeContext";
+import { capitalize, formatDateAndTime } from "@src/utils/formatters";
+import Avatar from "@components/Avatar";
+import { useDataBank } from "@src/context/DataBankContext";
+import styles from "./styles";
+import type { ConversationItemProps } from "./types";
+
+const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
+  const { colors } = useTheme();
+  const { currentUser } = useDataBank();
+
+  const otherParticipant = conversation.participants.find(
+    (p) => p.id !== currentUser?.id,
+  );
+
+  if (!otherParticipant) return null;
+
+  const isOwnMessage = conversation.lastMessage.senderId === currentUser?.id;
+  const hasUnread = conversation.unreadCount > 0;
+
+  return (
+    <TouchableOpacity
+      style={[
+        styles.container,
+        {
+          borderBottomColor: colors.border.default,
+          backgroundColor: colors.background.card,
+        },
+        hasUnread && { backgroundColor: colors.primary[500] + "08" },
+      ]}
+      onPress={onPress}
+      activeOpacity={0.7}
+    >
+      <Avatar
+        name={otherParticipant.name}
+        uri={otherParticipant.avatar}
+        size="lg"
+        isOnline={otherParticipant.isOnline}
+        showStatus
+      />
+      <View style={styles.content}>
+        <View style={styles.header}>
+          <Text
+            style={[
+              styles.name,
+              { color: colors.text.primary },
+              hasUnread && styles.unreadName,
+            ]}
+          >
+            {otherParticipant.name}
+          </Text>
+          <Text
+            style={[
+              styles.time,
+              { color: colors.text.tertiary },
+              hasUnread && { color: colors.primary[400] },
+            ]}
+          >
+            {formatDateAndTime(conversation.updatedAt, "messageTime")}
+          </Text>
+        </View>
+        <View style={styles.messageRow}>
+          <Text
+            style={[
+              styles.message,
+              { color: colors.text.secondary },
+              hasUnread && { color: colors.text.primary },
+            ]}
+            numberOfLines={2}
+          >
+            {isOwnMessage && (
+              <Text style={{ color: colors.text.tertiary }}>You: </Text>
+            )}
+            {conversation.lastMessage.content}
+          </Text>
+          {hasUnread && (
+            <View
+              style={[
+                styles.unreadBadge,
+                { backgroundColor: colors.primary[500] },
+              ]}
+            >
+              <Text style={styles.unreadCount}>
+                {conversation.unreadCount > 9 ? "9+" : conversation.unreadCount}
+              </Text>
+            </View>
+          )}
+        </View>
+        <Text style={[styles.role, { color: colors.text.tertiary }]}>
+          {capitalize(otherParticipant.specialization)} •{" "}
+          {otherParticipant.hospital.split(" ")[0]}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+};
+
+export default ConversationItem;
