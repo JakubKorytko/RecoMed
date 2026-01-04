@@ -101,7 +101,7 @@ function ProfileScreen() {
         title="Profile"
         rightAction={{
           icon: "notifications-outline",
-          onPress: () => {},
+          onPress: () => router.push("/notifications"),
         }}
       />
 
