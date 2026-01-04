@@ -1,0 +1,54 @@
+import React from "react";
+import { Text, TouchableOpacity, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { useTheme } from "@src/context/ThemeContext";
+import styles from "./styles";
+import type { MenuItemProps } from "./types";
+
+const MenuItem = ({
+  icon,
+  label,
+  value,
+  onPress,
+  showArrow = true,
+  color,
+  rightElement,
+}: MenuItemProps) => {
+  const { colors } = useTheme();
+  const itemColor = color || colors.text.primary;
+
+  return (
+    <TouchableOpacity
+      style={[styles.menuItem, { borderBottomColor: colors.border.default }]}
+      onPress={onPress}
+      activeOpacity={0.7}
+    >
+      <View
+        style={[
+          styles.menuIconContainer,
+          { backgroundColor: itemColor + "15" },
+        ]}
+      >
+        <Ionicons name={icon} size={20} color={itemColor} />
+      </View>
+      <View style={styles.menuContent}>
+        <Text style={[styles.menuLabel, { color: itemColor }]}>{label}</Text>
+        {value && (
+          <Text style={[styles.menuValue, { color: colors.text.tertiary }]}>
+            {value}
+          </Text>
+        )}
+      </View>
+      {rightElement}
+      {showArrow && !rightElement && (
+        <Ionicons
+          name="chevron-forward"
+          size={20}
+          color={colors.neutral[500]}
+        />
+      )}
+    </TouchableOpacity>
+  );
+};
+
+export default MenuItem;
