@@ -1,0 +1,69 @@
+import React from "react";
+import { Image, Text, View } from "react-native";
+import { useTheme } from "@src/context/ThemeContext";
+import styles, { getImageStyle, avatarSizes } from "./styles";
+import { getInitials } from "./helpers";
+import type { AvatarProps } from "./types";
+
+const Avatar = ({
+  uri,
+  name,
+  size = "md",
+  isOnline = false,
+  showStatus = false,
+}: AvatarProps) => {
+  const { colors } = useTheme();
+  const { size: dimension, fontSize } = avatarSizes[size];
+  const initials = getInitials(name);
+  const statusSize = dimension * 0.28;
+
+  return (
+    <View style={[styles.container, { width: dimension, height: dimension }]}>
+      {uri ? (
+        <Image
+          source={{ uri }}
+          style={[
+            styles.image,
+            getImageStyle(dimension),
+            {
+              backgroundColor: colors.background.tertiary,
+            },
+          ]}
+        />
+      ) : (
+        <View
+          style={[
+            styles.fallback,
+            getImageStyle(dimension),
+            {
+              backgroundColor: colors.primary[600],
+            },
+          ]}
+        >
+          <Text
+            style={[styles.initials, { fontSize, color: colors.text.primary }]}
+          >
+            {initials}
+          </Text>
+        </View>
+      )}
+      {showStatus && (
+        <View
+          style={[
+            styles.statusIndicator,
+            getImageStyle(statusSize),
+            {
+              backgroundColor: isOnline
+                ? colors.status.online
+                : colors.status.offline,
+              borderWidth: statusSize * 0.2,
+              borderColor: colors.background.primary,
+            },
+          ]}
+        />
+      )}
+    </View>
+  );
+};
+
+export default Avatar;
