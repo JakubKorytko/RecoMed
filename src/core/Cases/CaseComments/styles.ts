@@ -1,0 +1,119 @@
+import { StyleSheet } from "react-native";
+import Colors from "@src/theme/colors";
+import Sizes from "@src/theme/sizes";
+import Typography from "@src/theme/typography";
+
+const styles = StyleSheet.create({
+  sectionTitle: {
+    ...Typography.title.md,
+    color: Colors.text.primary,
+    marginBottom: Sizes.spacing.md,
+  },
+  replyingToBar: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: Colors.primary[500] + "15",
+    paddingHorizontal: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.sm,
+    borderRadius: Sizes.borderRadius.md,
+  },
+  replyingToText: {
+    ...Typography.label.sm,
+    color: Colors.primary[400],
+  },
+  commentInputRow: {
+    flexDirection: "row",
+    alignItems: "flex-end",
+  },
+  commentInputContainer: {
+    padding: Sizes.spacing.md,
+    backgroundColor: Colors.background.secondary,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border.default,
+  },
+  commentInput: {
+    flex: 1,
+    ...Typography.body.md,
+    color: Colors.text.primary,
+    backgroundColor: Colors.background.tertiary,
+    borderRadius: Sizes.borderRadius.lg,
+    paddingHorizontal: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.sm,
+    maxHeight: 100,
+    marginRight: Sizes.spacing.sm,
+  },
+  sendButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: Colors.primary[500],
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  commentsSection: {
+    marginTop: Sizes.spacing.md,
+  },
+  commentCard: {
+    marginBottom: Sizes.spacing.sm,
+  },
+  commentHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    marginBottom: Sizes.spacing.sm,
+  },
+  commentAuthor: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  commentAuthorInfo: {
+    marginLeft: Sizes.spacing.sm,
+  },
+  commentAuthorName: {
+    ...Typography.label.md,
+    color: Colors.text.primary,
+  },
+  commentTime: {
+    ...Typography.body.sm,
+    color: Colors.text.tertiary,
+  },
+  acceptedBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    backgroundColor: Colors.success + "15",
+    paddingHorizontal: Sizes.spacing.sm,
+    paddingVertical: 2,
+    borderRadius: Sizes.borderRadius.sm,
+  },
+  acceptedText: {
+    ...Typography.label.sm,
+    color: Colors.success,
+  },
+  commentContent: {
+    ...Typography.body.md,
+    color: Colors.text.secondary,
+    marginBottom: Sizes.spacing.sm,
+  },
+  commentActions: {
+    flexDirection: "row",
+    gap: Sizes.spacing.lg,
+  },
+  commentAction: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Sizes.spacing.xs,
+  },
+  commentActionText: {
+    ...Typography.label.sm,
+    color: Colors.text.tertiary,
+  },
+  commentActionTextActive: {
+    color: Colors.error,
+  },
+});
+
+export default styles;
