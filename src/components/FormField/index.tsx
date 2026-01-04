@@ -1,0 +1,69 @@
+import React from "react";
+import { Text, TextInput, View } from "react-native";
+import { useTheme } from "@src/context/ThemeContext";
+import styles from "./styles";
+import type { FormFieldProps } from "./types";
+
+const FormField = ({
+  label,
+  required = false,
+  error,
+  hint,
+  maxLength,
+  showCharCount = false,
+  containerStyle,
+  multiline = false,
+  numberOfLines = 1,
+  value,
+  ...inputProps
+}: FormFieldProps) => {
+  const { colors } = useTheme();
+
+  return (
+    <View style={[styles.container, containerStyle]}>
+      <Text style={[styles.label, { color: colors.text.primary }]}>
+        {label}
+        {required && <Text style={styles.required}> *</Text>}
+      </Text>
+      <TextInput
+        style={[
+          styles.input,
+          {
+            backgroundColor: colors.background.secondary,
+            borderColor: error ? colors.error : colors.border.default,
+            color: colors.text.primary,
+          },
+          multiline && styles.textArea,
+          multiline && numberOfLines > 1 && { minHeight: numberOfLines * 24 },
+        ]}
+        placeholderTextColor={colors.neutral[500]}
+        value={value}
+        maxLength={maxLength}
+        multiline={multiline}
+        numberOfLines={numberOfLines}
+        textAlignVertical={multiline ? "top" : "center"}
+        {...inputProps}
+      />
+      {(hint || showCharCount || error) && (
+        <View style={styles.footer}>
+          {error ? (
+            <Text style={[styles.error, { color: colors.error }]}>{error}</Text>
+          ) : hint ? (
+            <Text style={[styles.hint, { color: colors.text.tertiary }]}>
+              {hint}
+            </Text>
+          ) : (
+            <View />
+          )}
+          {showCharCount && maxLength && (
+            <Text style={[styles.charCount, { color: colors.text.tertiary }]}>
+              {(value as string)?.length || 0}/{maxLength}
+            </Text>
+          )}
+        </View>
+      )}
+    </View>
+  );
+};
+
+export default FormField;

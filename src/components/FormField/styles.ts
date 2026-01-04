@@ -1,0 +1,46 @@
+import { StyleSheet } from "react-native";
+import Typography from "@src/theme/typography";
+import Sizes from "@src/theme/sizes";
+
+const styles = StyleSheet.create({
+  container: {
+    marginBottom: Sizes.spacing.lg,
+  },
+  label: {
+    ...Typography.label.lg,
+    marginBottom: Sizes.spacing.sm,
+  },
+  required: {
+    color: "#EF4444",
+  },
+  input: {
+    borderRadius: Sizes.borderRadius.md,
+    borderWidth: 1,
+    paddingHorizontal: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.md,
+    ...Typography.body.md,
+  },
+  textArea: {
+    minHeight: 120,
+    textAlignVertical: "top",
+  },
+  footer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: Sizes.spacing.xs,
+  },
+  hint: {
+    ...Typography.body.sm,
+    flex: 1,
+  },
+  charCount: {
+    ...Typography.body.sm,
+    textAlign: "right",
+  },
+  error: {
+    ...Typography.body.sm,
+    marginTop: Sizes.spacing.xs,
+  },
+});
+
+export default styles;
