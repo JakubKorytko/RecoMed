@@ -1,0 +1,778 @@
+import { Ionicons } from "@expo/vector-icons";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTheme } from "@src/context/ThemeContext";
+import Avatar from "@components/Avatar";
+import LoadingSpinner from "@components/LoadingSpinner";
+import Header from "@components/Header";
+import { useModal } from "@src/context/ModalContext";
+import Sizes from "@src/theme/sizes";
+import Colors from "@src/theme/colors";
+import Typography from "@src/theme/typography";
+import { useDataBank } from "@src/context/DataBankContext";
+import { callAPI } from "@api";
+import { formatDateAndTime } from "@src/utils/formatters";
+import type { User } from "@src/types/user";
+import type { Conversation, Message } from "@src/types/message";
+
+function ChatScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
+  const { currentUser } = useDataBank();
+  const insets = useSafeAreaInsets();
+  const flatListRef = useRef<FlatList>(null);
+  const { colors } = useTheme();
+  const { showModal } = useModal();
+
+  const [conversation, setConversation] = useState<Conversation | null>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [otherUser, setOtherUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [newMessage, setNewMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [attachment, setAttachment] = useState<{
+    type: "photo" | "document" | "case";
+    name: string;
+  } | null>(null);
+
+  const handleAttachment = () => {
+    showModal({
+      title: "Send Attachment",
+      message: "Choose what to share",
+      icon: "attach",
+      buttons: [
+        {
+          text: "Photo",
+          onPress: () => {
+            setAttachment({ type: "photo", name: "medical_image.jpg" });
+          },
+        },
+        {
+          text: "Document",
+          onPress: () => {
+            setAttachment({ type: "document", name: "patient_report.pdf" });
+          },
+        },
+        {
+          text: "Case Reference",
+          onPress: () => {
+            setAttachment({
+              type: "case",
+              name: "Case: Complex Cardiac Arrhythmia",
+            });
+          },
+        },
+        { text: "Cancel", style: "cancel" },
+      ],
+    });
+  };
+
+  const handleRemoveAttachment = () => {
+    setAttachment(null);
+  };
+
+  const getAttachmentIcon = (type: string): keyof typeof Ionicons.glyphMap => {
+    switch (type) {
+      case "photo":
+        return "image";
+      case "document":
+        return "document-text";
+      case "case":
+        return "folder-open";
+      default:
+        return "attach";
+    }
+  };
+
+  const handleCall = () => {
+    showModal({
+      title: "Start Call",
+      message: `Would you like to call ${otherUser?.name || "this physician"}?`,
+      icon: "call",
+      iconColor: colors.success,
+      buttons: [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Voice Call",
+          onPress: () =>
+            showModal({
+              title: "Calling...",
+              message: `Connecting to ${otherUser?.name}...`,
+              icon: "call",
+              iconColor: colors.success,
+              buttons: [{ text: "End Call", style: "destructive" }],
+            }),
+        },
+        {
+          text: "Video Call",
+          primary: true,
+          onPress: () =>
+            showModal({
+              title: "Video Call",
+              message: `Starting video call with ${otherUser?.name}...`,
+              icon: "videocam",
+              iconColor: colors.success,
+              buttons: [{ text: "End Call", style: "destructive" }],
+            }),
+        },
+      ],
+    });
+  };
+
+  const handleMoreOptions = () => {
+    showModal({
+      title: "Chat Options",
+      message: "What would you like to do?",
+      icon: "ellipsis-horizontal",
+      buttons: [
+        {
+          text: "View Profile",
+          onPress: () => router.push(`/physician/${otherUser?.id}`),
+        },
+        {
+          text: "Mute Notifications",
+          onPress: () =>
+            showModal({
+              title: "Notifications Muted",
+              message:
+                "You will no longer receive notifications from this conversation.",
+              icon: "notifications-off",
+              buttons: [{ text: "OK", primary: true }],
+            }),
+        },
+        {
+          text: "Clear Chat",
+          style: "destructive",
+          onPress: () =>
+            showModal({
+              title: "Clear Chat?",
+              message:
+                "This will delete all messages in this conversation. This action cannot be undone.",
+              icon: "trash",
+              iconColor: colors.error,
+              buttons: [
+                { text: "Cancel", style: "cancel" },
+                {
+                  text: "Clear",
+                  style: "destructive",
+                  onPress: () => setMessages([]),
+                },
+              ],
+            }),
+        },
+        { text: "Cancel", style: "cancel" },
+      ],
+    });
+  };
+
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        // Handle new conversation
+        if (id.startsWith("new-")) {
+          const userId = id.replace("new-", "");
+          const user = await callAPI("user$getUserById", userId);
+          setOtherUser(user);
+          setMessages([]);
+        } else {
+          const conv = await callAPI("messages$getConversationById", id);
+          if (conv) {
+            setConversation(conv);
+            const other = conv.participants.find(
+              (p) => p.id !== currentUser?.id,
+            );
+            setOtherUser(other || null);
+            const msgs = await callAPI("messages$getMessages", id);
+            setMessages(msgs ?? []);
+          }
+        }
+      } catch (error) {
+        console.error("Error loading chat:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    void loadData();
+  }, [id, currentUser?.id]);
+
+  const handleSend = async () => {
+    if ((!newMessage.trim() && !attachment) || sending || !currentUser) return;
+
+    setSending(true);
+    const messageContent = attachment
+      ? `${newMessage.trim()}${newMessage.trim() ? "\n" : ""}[Attachment: ${attachment.name}]`
+      : newMessage.trim();
+    setNewMessage("");
+    setAttachment(null);
+
+    // Optimistically add message
+    const tempMessage: Message = {
+      id: `temp-${Date.now()}`,
+      senderId: currentUser.id,
+      content: messageContent,
+      status: "sent",
+      createdAt: new Date().toISOString(),
+    };
+    setMessages((prev) => [...prev, tempMessage]);
+
+    try {
+      const sentMessage = await callAPI(
+        "messages$sendMessage",
+        conversation?.id || `new-${otherUser?.id}`,
+        messageContent,
+      );
+
+      // Replace temp message with actual message
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === tempMessage.id && sentMessage ? sentMessage : m,
+        ),
+      );
+    } catch (error) {
+      console.error("Error sending message:", error);
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const shouldShowDate = (currentMsg: Message, prevMsg?: Message) => {
+    if (!prevMsg) return true;
+    const currentDate = new Date(currentMsg.createdAt).toDateString();
+    const prevDate = new Date(prevMsg.createdAt).toDateString();
+    return currentDate !== prevDate;
+  };
+
+  if (loading || !currentUser) {
+    return <LoadingSpinner fullScreen message="Loading conversation..." />;
+  }
+
+  const renderMessage = ({ item, index }: { item: Message; index: number }) => {
+    const isOwn = item.senderId === currentUser.id;
+    const prevMessage = index > 0 ? messages[index - 1] : undefined;
+    const showDate = shouldShowDate(item, prevMessage);
+
+    return (
+      <>
+        {showDate && (
+          <View style={styles.dateContainer}>
+            <Text
+              style={[
+                styles.dateText,
+                {
+                  color: colors.text.tertiary,
+                  backgroundColor: colors.background.secondary,
+                },
+              ]}
+            >
+              {formatDateAndTime(item.createdAt, "createdAtDate")}
+            </Text>
+          </View>
+        )}
+        <View
+          style={[
+            styles.messageContainer,
+            isOwn ? styles.ownMessageContainer : styles.otherMessageContainer,
+          ]}
+        >
+          {!isOwn && (
+            <Avatar
+              name={otherUser?.name || ""}
+              uri={otherUser?.avatar}
+              size="sm"
+            />
+          )}
+          <View
+            style={[
+              styles.messageBubble,
+              isOwn
+                ? [
+                    styles.ownMessageBubble,
+                    { backgroundColor: colors.primary[600] },
+                  ]
+                : [
+                    styles.otherMessageBubble,
+                    { backgroundColor: colors.background.secondary },
+                  ],
+            ]}
+          >
+            <Text
+              style={[
+                styles.messageText,
+                isOwn ? { color: "#FFFFFF" } : { color: colors.text.primary },
+              ]}
+            >
+              {item.content}
+            </Text>
+            <View style={styles.messageFooter}>
+              <Text
+                style={[
+                  styles.messageTime,
+                  isOwn
+                    ? { color: "rgba(255,255,255,0.7)" }
+                    : { color: colors.text.tertiary },
+                ]}
+              >
+                {formatDateAndTime(item.createdAt, "time")}
+              </Text>
+              {isOwn && (
+                <Ionicons
+                  name={
+                    item.status === "read"
+                      ? "checkmark-done"
+                      : item.status === "delivered"
+                        ? "checkmark-done"
+                        : "checkmark"
+                  }
+                  size={14}
+                  color={
+                    item.status === "read"
+                      ? "rgba(255,255,255,0.9)"
+                      : "rgba(255,255,255,0.6)"
+                  }
+                  style={styles.statusIcon}
+                />
+              )}
+            </View>
+          </View>
+        </View>
+      </>
+    );
+  };
+
+  if (!otherUser) {
+    return (
+      <View
+        style={[
+          styles.container,
+          { backgroundColor: colors.background.primary },
+        ]}
+      >
+        <Header title="Chat" showBack onBack={() => router.back()} />
+        <View style={styles.errorContainer}>
+          <Ionicons
+            name="alert-circle-outline"
+            size={64}
+            color={colors.neutral[500]}
+          />
+          <Text style={[styles.errorText, { color: colors.text.secondary }]}>
+            Conversation not found
+          </Text>
+        </View>
+      </View>
+    );
+  }
+
+  return (
+    <KeyboardAvoidingView
+      style={[styles.container, { backgroundColor: colors.background.primary }]}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      keyboardVerticalOffset={0}
+    >
+      {/* Custom Header */}
+      <View
+        style={[
+          styles.headerContainer,
+          {
+            paddingTop: insets.top,
+            backgroundColor: colors.background.secondary,
+            borderBottomColor: colors.border.default,
+          },
+        ]}
+      >
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => router.back()}
+        >
+          <Ionicons name="chevron-back" size={24} color={colors.text.primary} />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.headerProfile}
+          onPress={() => router.push(`/physician/${otherUser.id}`)}
+        >
+          <Avatar
+            name={otherUser.name}
+            uri={otherUser.avatar}
+            size="md"
+            isOnline={otherUser.isOnline}
+            showStatus
+          />
+          <View style={styles.headerInfo}>
+            <Text style={[styles.headerName, { color: colors.text.primary }]}>
+              {otherUser.name}
+            </Text>
+            <Text
+              style={[
+                styles.headerStatus,
+                {
+                  color: otherUser.isOnline
+                    ? colors.success
+                    : colors.text.secondary,
+                },
+              ]}
+            >
+              {otherUser.isOnline ? "Online" : "Offline"}
+            </Text>
+          </View>
+        </TouchableOpacity>
+        <View style={styles.headerActions}>
+          <TouchableOpacity style={styles.headerAction} onPress={handleCall}>
+            <Ionicons
+              name="call-outline"
+              size={22}
+              color={colors.text.primary}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.headerAction}
+            onPress={handleMoreOptions}
+          >
+            <Ionicons
+              name="ellipsis-vertical"
+              size={22}
+              color={colors.text.primary}
+            />
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* Messages */}
+      <FlatList
+        ref={flatListRef}
+        data={messages}
+        keyExtractor={(item) => item.id}
+        renderItem={renderMessage}
+        contentContainerStyle={styles.messagesList}
+        showsVerticalScrollIndicator={false}
+        onContentSizeChange={() => flatListRef.current?.scrollToEnd()}
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Avatar name={otherUser.name} uri={otherUser.avatar} size="xl" />
+            <Text style={[styles.emptyTitle, { color: colors.text.primary }]}>
+              {otherUser.name}
+            </Text>
+            <Text
+              style={[styles.emptySubtitle, { color: colors.text.secondary }]}
+            >
+              {otherUser.specialization.charAt(0).toUpperCase() +
+                otherUser.specialization.slice(1)}{" "}
+              at {otherUser.hospital}
+            </Text>
+            <Text style={[styles.emptyHint, { color: colors.text.tertiary }]}>
+              Start the conversation by sending a message
+            </Text>
+          </View>
+        }
+      />
+
+      {/* Attachment Preview */}
+      {attachment && (
+        <View
+          style={[
+            styles.attachmentPreview,
+            {
+              backgroundColor: colors.background.secondary,
+              borderTopColor: colors.border.default,
+            },
+          ]}
+        >
+          <View
+            style={[
+              styles.attachmentChip,
+              { backgroundColor: colors.primary[500] + "15" },
+            ]}
+          >
+            <Ionicons
+              name={getAttachmentIcon(attachment.type)}
+              size={16}
+              color={colors.primary[500]}
+            />
+            <Text
+              style={[styles.attachmentName, { color: colors.primary[500] }]}
+              numberOfLines={1}
+            >
+              {attachment.name}
+            </Text>
+            <TouchableOpacity
+              onPress={handleRemoveAttachment}
+              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+            >
+              <Ionicons
+                name="close-circle"
+                size={18}
+                color={colors.neutral[400]}
+              />
+            </TouchableOpacity>
+          </View>
+        </View>
+      )}
+
+      {/* Input */}
+      <View
+        style={[
+          styles.inputContainer,
+          {
+            paddingBottom: insets.bottom + Sizes.spacing.sm,
+            backgroundColor: colors.background.secondary,
+            borderTopColor: attachment ? "transparent" : colors.border.default,
+          },
+        ]}
+      >
+        <TouchableOpacity
+          style={styles.attachButton}
+          onPress={handleAttachment}
+        >
+          <Ionicons
+            name="attach"
+            size={24}
+            color={attachment ? colors.primary[500] : colors.neutral[400]}
+          />
+        </TouchableOpacity>
+        <TextInput
+          style={[
+            styles.input,
+            {
+              color: colors.text.primary,
+              backgroundColor: colors.background.tertiary,
+            },
+          ]}
+          placeholder={attachment ? "Add a message..." : "Type a message..."}
+          placeholderTextColor={colors.text.tertiary}
+          value={newMessage}
+          onChangeText={setNewMessage}
+          multiline
+          maxLength={1000}
+        />
+        <TouchableOpacity
+          style={[
+            styles.sendButton,
+            { backgroundColor: colors.primary[500] },
+            !newMessage.trim() &&
+              !attachment && { backgroundColor: colors.background.tertiary },
+          ]}
+          onPress={() => {
+            void handleSend();
+          }}
+          disabled={(!newMessage.trim() && !attachment) || sending}
+        >
+          <Ionicons
+            name="send"
+            size={20}
+            color={
+              newMessage.trim() || attachment ? "#FFFFFF" : colors.neutral[500]
+            }
+          />
+        </TouchableOpacity>
+      </View>
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background.primary,
+  },
+  headerContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: Colors.background.secondary,
+    paddingHorizontal: Sizes.spacing.md,
+    paddingBottom: Sizes.spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border.default,
+  },
+  backButton: {
+    padding: Sizes.spacing.xs,
+    marginRight: Sizes.spacing.xs,
+  },
+  headerProfile: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  headerInfo: {
+    marginLeft: Sizes.spacing.sm,
+  },
+  headerName: {
+    ...Typography.title.md,
+    color: Colors.text.primary,
+  },
+  headerStatus: {
+    ...Typography.body.sm,
+    color: Colors.text.secondary,
+  },
+  headerActions: {
+    flexDirection: "row",
+    gap: Sizes.spacing.sm,
+  },
+  headerAction: {
+    padding: Sizes.spacing.xs,
+  },
+  errorContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  errorText: {
+    ...Typography.title.md,
+    color: Colors.text.secondary,
+    marginTop: Sizes.spacing.md,
+  },
+  messagesList: {
+    padding: Sizes.spacing.md,
+    flexGrow: 1,
+  },
+  dateContainer: {
+    alignItems: "center",
+    marginVertical: Sizes.spacing.md,
+  },
+  dateText: {
+    ...Typography.label.sm,
+    color: Colors.text.tertiary,
+    backgroundColor: Colors.background.secondary,
+    paddingHorizontal: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.xs,
+    borderRadius: Sizes.borderRadius.full,
+  },
+  messageContainer: {
+    flexDirection: "row",
+    marginBottom: Sizes.spacing.sm,
+    maxWidth: "80%",
+  },
+  ownMessageContainer: {
+    alignSelf: "flex-end",
+  },
+  otherMessageContainer: {
+    alignSelf: "flex-start",
+  },
+  messageBubble: {
+    paddingHorizontal: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.sm,
+    borderRadius: Sizes.borderRadius.lg,
+    maxWidth: "100%",
+  },
+  ownMessageBubble: {
+    backgroundColor: Colors.primary[600],
+    borderBottomRightRadius: Sizes.borderRadius.sm,
+  },
+  otherMessageBubble: {
+    backgroundColor: Colors.background.secondary,
+    borderBottomLeftRadius: Sizes.borderRadius.sm,
+    marginLeft: Sizes.spacing.sm,
+  },
+  messageText: {
+    ...Typography.body.md,
+    lineHeight: 20,
+  },
+  ownMessageText: {
+    color: Colors.text.primary,
+  },
+  otherMessageText: {
+    color: Colors.text.primary,
+  },
+  messageFooter: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    marginTop: 4,
+  },
+  messageTime: {
+    ...Typography.body.sm,
+    fontSize: 10,
+  },
+  ownMessageTime: {
+    color: Colors.primary[200],
+  },
+  otherMessageTime: {
+    color: Colors.text.tertiary,
+  },
+  statusIcon: {
+    marginLeft: 4,
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingVertical: Sizes.spacing.xxxl,
+  },
+  emptyTitle: {
+    ...Typography.headline.md,
+    color: Colors.text.primary,
+    marginTop: Sizes.spacing.lg,
+  },
+  emptySubtitle: {
+    ...Typography.body.md,
+    color: Colors.text.secondary,
+    marginTop: Sizes.spacing.xs,
+  },
+  emptyHint: {
+    ...Typography.body.sm,
+    color: Colors.text.tertiary,
+    marginTop: Sizes.spacing.lg,
+  },
+  attachmentPreview: {
+    paddingHorizontal: Sizes.spacing.md,
+    paddingTop: Sizes.spacing.sm,
+    backgroundColor: Colors.background.secondary,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border.default,
+  },
+  attachmentChip: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    gap: Sizes.spacing.xs,
+    paddingHorizontal: Sizes.spacing.sm,
+    paddingVertical: Sizes.spacing.xs,
+    borderRadius: Sizes.borderRadius.md,
+    maxWidth: "80%",
+  },
+  attachmentName: {
+    ...Typography.label.sm,
+    flex: 1,
+  },
+  inputContainer: {
+    flexDirection: "row",
+    alignItems: "flex-end",
+    padding: Sizes.spacing.md,
+    backgroundColor: Colors.background.secondary,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border.default,
+  },
+  attachButton: {
+    padding: Sizes.spacing.sm,
+    marginRight: Sizes.spacing.xs,
+  },
+  input: {
+    flex: 1,
+    ...Typography.body.md,
+    color: Colors.text.primary,
+    backgroundColor: Colors.background.tertiary,
+    borderRadius: Sizes.borderRadius.lg,
+    paddingHorizontal: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.sm,
+    maxHeight: 100,
+    marginRight: Sizes.spacing.sm,
+  },
+  sendButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: Colors.primary[500],
+    justifyContent: "center",
+    alignItems: "center",
+  },
+});
+
+export default ChatScreen;
