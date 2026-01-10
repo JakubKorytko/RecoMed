@@ -64,6 +64,11 @@ const interactionChecker = {
     mentalHealth: 'Zdrowie psychiczne',
     respiratory: 'Oddechowe',
   },
+  searchResults: {
+    noResults: 'Nie znaleziono leków',
+    noResultsDescription:
+      'Spróbuj zmienić wyszukiwane hasło lub przeglądaj po kategorii.',
+  },
 } as const;
 
 export default interactionChecker;

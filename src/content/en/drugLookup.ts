@@ -29,6 +29,11 @@ const drugLookup = {
   categoryResults: {
     empty: 'No medications found in this category',
   },
+  searchResults: {
+    noResults: 'No Medications Found',
+    noResultsDescription:
+      'Try adjusting your search terms or browse by category.',
+  },
   categories: {
     cardiovascular: 'Cardiovascular',
     antibiotics: 'Antibiotics',

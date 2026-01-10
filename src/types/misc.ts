@@ -25,6 +25,20 @@ interface FeedItem {
   createdAt: string;
 }
 
+type CommunityStats = {
+  totalPhysicians: number;
+  totalCases: number;
+  totalDiscussions: number;
+  activeToday: number;
+};
+
+type UserStats = {
+  casesContributed: number;
+  discussionsStarted: number;
+  totalLikes: number;
+  reputation: number;
+};
+
 type LanguageName = ValueOf<typeof values.languages>;
 
-export type { Notification, FeedItem, LanguageName };
+export type { Notification, FeedItem, LanguageName, CommunityStats, UserStats };

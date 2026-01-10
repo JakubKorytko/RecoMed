@@ -63,6 +63,11 @@ const interactionChecker = {
     mentalHealth: 'Mental Health',
     respiratory: 'Respiratory',
   },
+  searchResults: {
+    noResults: 'No Medications Found',
+    noResultsDescription:
+      'Try adjusting your search terms or browse by category.',
+  },
 } as const;
 
 export default interactionChecker;

@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Card from '@components/Card';
+import EmptyState from '@components/EmptyState';
 import ListItem from '@components/ListItem';
 import LoadingSpinner from '@components/LoadingSpinner';
 import SearchBar from '@components/SearchBar';
@@ -49,6 +50,7 @@ function SearchSection({
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const categoryLabels = contentGroup('interactionChecker.categories');
+  const searchResultsContent = contentGroup('interactionChecker.searchResults');
 
   const categories = CATEGORY_KEYS.map((cat) => ({
     ...cat,
@@ -96,6 +98,16 @@ function SearchSection({
           <LoadingSpinner message={content('interactionChecker.searching')} />
         </View>
       )}
+
+      {!searching &&
+        (searchQuery.length > 0 || selectedCategory) &&
+        searchResults.length === 0 && (
+          <EmptyState
+            icon="search-outline"
+            title={searchResultsContent.noResults}
+            description={searchResultsContent.noResultsDescription}
+          />
+        )}
 
       {searchResults.length > 0 && (
         <Card style={styles.resultsCard}>

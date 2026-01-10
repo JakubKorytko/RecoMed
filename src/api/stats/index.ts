@@ -1,17 +1,12 @@
 // ============ Stats API ============
 import { simulateAPIOperation } from '@api/helpers';
 import mockUsers from '@api/user/users';
+import mockCommunityStats from './data';
 import type { API } from '@api/types';
+import type { UserStats, CommunityStats } from '@src/types/misc';
 
 const statsApi = {
-  $getUserStats: async (
-    userId: string,
-  ): Promise<{
-    casesContributed: number;
-    discussionsStarted: number;
-    totalLikes: number;
-    reputation: number;
-  }> => {
+  $getUserStats: async (userId: string): Promise<UserStats> => {
     await simulateAPIOperation(300);
     const user = mockUsers.find((u) => u.id === userId);
     if (!user) {
@@ -30,19 +25,9 @@ const statsApi = {
     };
   },
 
-  $getCommunityStats: async (): Promise<{
-    totalPhysicians: number;
-    totalCases: number;
-    totalDiscussions: number;
-    activeToday: number;
-  }> => {
+  $getCommunityStats: async (): Promise<CommunityStats> => {
     await simulateAPIOperation(400);
-    return {
-      totalPhysicians: 2847,
-      totalCases: 12453,
-      totalDiscussions: 8921,
-      activeToday: 342,
-    };
+    return mockCommunityStats;
   },
 } as const satisfies API;
 

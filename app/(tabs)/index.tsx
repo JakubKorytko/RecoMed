@@ -16,17 +16,27 @@ import { useContent } from '@src/context/ContentContext';
 import type { MedicalCase } from '@src/types/case';
 import type { Discussion } from '@src/types/discussion';
 
+const emptyStats = {
+  totalPhysicians: 0,
+  activeToday: 0,
+  totalCases: 0,
+  totalDiscussions: 0,
+};
+
 function HomeScreen() {
   const router = useRouter();
   const { currentUser } = useDataBank();
   const { colors } = useTheme();
   const { content } = useContent();
   const [refreshing, setRefreshing] = useState(false);
-  const [feed, refetchFeedData] = useAPI('feed$getFeed');
-  const [unreadCount, refetchNotifCount] = useAPI(
+  const [feed, refetchFeedData, isFeedLoading] = useAPI('feed$getFeed', []);
+  const [unreadCount, refetchNotifCount, isNotifCountLoading] = useAPI(
     'notifications$getUnreadCount',
   );
-  const [communityStats, refetchStats] = useAPI('stats$getCommunityStats');
+  const [communityStats, refetchStats, areStatsLoading] = useAPI(
+    'stats$getCommunityStats',
+    emptyStats,
+  );
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -44,7 +54,7 @@ function HomeScreen() {
     router.push(`/discussion/${discussion.id}`);
   };
 
-  if (!communityStats || !feed || !unreadCount || !currentUser) {
+  if (areStatsLoading || isFeedLoading || isNotifCountLoading || !currentUser) {
     return <LoadingSpinner fullScreen message={content('home.loadingFeed')} />;
   }
 
@@ -59,7 +69,7 @@ function HomeScreen() {
           {
             icon: 'notifications-outline',
             onPress: () => router.push('/notifications'),
-            badge: unreadCount,
+            badge: unreadCount ?? undefined,
           },
           {
             icon: 'search-outline',

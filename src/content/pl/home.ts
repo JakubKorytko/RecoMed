@@ -12,6 +12,10 @@ const home = {
   drugLookup: 'Wyszukaj lek',
   activityFeed: 'Aktywność',
   seeAll: 'Zobacz wszystkie',
+  noActivityFound: 'Brak aktywności',
+  noActivityDescription:
+    'W Twoim feedzie nie ma ostatnich przypadków ani dyskusji.',
+  startActivity: 'Rozpocznij aktywność',
 } as const;
 
 export default home;

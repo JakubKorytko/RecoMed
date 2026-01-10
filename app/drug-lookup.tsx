@@ -5,6 +5,7 @@ import Header from '@components/Header';
 import LoadingSpinner from '@components/LoadingSpinner';
 import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
+import EmptyState from '@components/EmptyState';
 import DrugDetail from '#app/DrugLookup/DrugDetail';
 import RecentSearches from '#app/DrugLookup/RecentSearches';
 import CategoriesGrid from '#app/DrugLookup/CategoriesGrid';
@@ -25,6 +26,7 @@ function DrugLookupScreen() {
   const { content, contentGroup } = useContent();
   const share = contentGroup('drugLookup.share');
   const prescribingInfo = contentGroup('drugLookup.prescribingInfo');
+  const searchResultsContent = contentGroup('drugLookup.searchResults');
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searching, setSearching] = useState(false);
@@ -162,6 +164,18 @@ function DrugLookupScreen() {
             <LoadingSpinner message={content('drugLookup.searching')} />
           </View>
         )}
+
+        {!searching &&
+          searchQuery.length > 0 &&
+          searchResults.length === 0 &&
+          !selectedDrug &&
+          !selectedCategory && (
+            <EmptyState
+              icon="search-outline"
+              title={searchResultsContent.noResults}
+              description={searchResultsContent.noResultsDescription}
+            />
+          )}
 
         {searchResults.length > 0 && !selectedDrug && !selectedCategory && (
           <DrugList drugs={searchResults} onDrugSelect={handleDrugSelect} />
