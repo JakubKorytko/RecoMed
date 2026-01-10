@@ -1,17 +1,17 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
-import { useColorScheme } from "react-native";
-import { getColors } from "@src/theme/colors";
-import storage from "@src/context/storage";
-import StorageKeys from "@src/context/storageKeys";
-import type { StorageValues } from "@src/context/storageKeys";
-import type { ThemeColors } from "@src/theme/colors";
-import type { ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useColorScheme } from 'react-native';
+import { getColors } from '@src/theme/colors';
+import storage from '@src/context/storage';
+import StorageKeys from '@src/context/storageKeys';
+import type { StorageValues } from '@src/context/storageKeys';
+import type { ThemeColors } from '@src/theme/colors';
+import type { ReactNode } from 'react';
 
 interface ThemeContextType {
   isDarkMode: boolean;
-  themeMode: StorageValues["themeMode"];
+  themeMode: StorageValues['themeMode'];
   colors: ThemeColors;
-  setThemeMode: (mode: StorageValues["themeMode"]) => void;
+  setThemeMode: (mode: StorageValues['themeMode']) => void;
   toggleDarkMode: () => void;
 }
 
@@ -24,13 +24,13 @@ interface ThemeProviderProps {
 const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const systemColorScheme = useColorScheme();
   const [themeMode, setThemeModeState] =
-    useState<StorageValues["themeMode"]>("dark");
+    useState<StorageValues['themeMode']>('dark');
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Load saved theme preference
   useEffect(() => {
     const savedTheme = storage.getItem(StorageKeys.themeMode);
-    if (savedTheme && ["light", "dark", "system"].includes(savedTheme)) {
+    if (savedTheme && ['light', 'dark', 'system'].includes(savedTheme)) {
       setThemeModeState(savedTheme);
     }
     setIsLoaded(true);
@@ -38,20 +38,20 @@ const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
 
   // Calculate if dark mode should be active
   const isDarkMode =
-    themeMode === "system"
-      ? systemColorScheme === "dark"
-      : themeMode === "dark";
+    themeMode === 'system'
+      ? systemColorScheme === 'dark'
+      : themeMode === 'dark';
 
   // Get the appropriate colors based on the theme
   const colors = getColors(isDarkMode);
 
-  const setThemeMode = (mode: StorageValues["themeMode"]) => {
+  const setThemeMode = (mode: StorageValues['themeMode']) => {
     setThemeModeState(mode);
     storage.setItem(StorageKeys.themeMode, mode);
   };
 
   const toggleDarkMode = () => {
-    const newMode = isDarkMode ? "light" : "dark";
+    const newMode = isDarkMode ? 'light' : 'dark';
     setThemeMode(newMode);
   };
 
@@ -72,7 +72,7 @@ const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
 const useTheme = (): ThemeContextType => {
   const context = useContext(ThemeContext);
   if (context === undefined) {
-    throw new Error("useTheme must be used within a ThemeProvider");
+    throw new Error('useTheme must be used within a ThemeProvider');
   }
   return context;
 };

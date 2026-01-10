@@ -1,20 +1,26 @@
-import { Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { useRouter } from "expo-router";
-import Header from "@components/Header";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
+import { Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { useRouter } from 'expo-router';
+import Header from '@components/Header';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import styles from './styles';
 
 function CaseNotFound() {
   const { colors } = useTheme();
   const router = useRouter();
+  const { content } = useContent();
 
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
-      <Header title="Case Not Found" showBack onBack={() => router.back()} />
+      <Header
+        title={content('cases.caseNotFound')}
+        showBack
+        onBack={() => router.back()}
+      />
       <View style={styles.errorContainer}>
         <Ionicons
           name="alert-circle-outline"
@@ -22,7 +28,7 @@ function CaseNotFound() {
           color={colors.neutral[500]}
         />
         <Text style={[styles.errorText, { color: colors.text.secondary }]}>
-          Case not found
+          {content('cases.caseNotFoundMessage')}
         </Text>
       </View>
     </View>

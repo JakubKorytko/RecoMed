@@ -1,6 +1,6 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import React, { useState } from "react";
+import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useState } from 'react';
 import {
   ScrollView,
   Share,
@@ -8,20 +8,21 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import { useModal } from "@src/context/ModalContext";
-import LoadingSpinner from "@components/LoadingSpinner";
-import Header from "@components/Header";
-import Avatar from "@components/Avatar";
-import Card from "@components/Card";
-import CaseCard from "@components/CaseCard";
-import DiscussionCard from "@components/DiscussionCard";
-import Colors from "@src/theme/colors";
-import Sizes from "@src/theme/sizes";
-import Typography from "@src/theme/typography";
-import { useDataBank } from "@src/context/DataBankContext";
-import { useAPI } from "@api";
+} from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import { useModal } from '@src/context/ModalContext';
+import LoadingSpinner from '@components/LoadingSpinner';
+import Header from '@components/Header';
+import Avatar from '@components/Avatar';
+import Card from '@components/Card';
+import CaseCard from '@components/CaseCard';
+import DiscussionCard from '@components/DiscussionCard';
+import Colors from '@src/theme/colors';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+import { useDataBank } from '@src/context/DataBankContext';
+import { useAPI } from '@api';
 
 function PhysicianProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -29,98 +30,107 @@ function PhysicianProfileScreen() {
   const { currentUser } = useDataBank();
   const { colors } = useTheme();
   const { showModal } = useModal();
-  const [activeTab, setActiveTab] = useState<"cases" | "discussions">("cases");
+  const { content, contentGroup } = useContent();
+  const [activeTab, setActiveTab] = useState<'cases' | 'discussions'>('cases');
   const [isFollowing, setIsFollowing] = useState(false);
   const [physician, _, isLoadingPhysician] = useAPI(
-    "user$getUserById",
+    'user$getUserById',
     null,
     id,
   );
-  const [allCases] = useAPI("cases$getAllCases", []);
-  const [allDiscussions] = useAPI("discussions$getAllDiscussions", []);
+  const [allCases] = useAPI('cases$getAllCases', []);
+  const [allDiscussions] = useAPI('discussions$getAllDiscussions', []);
 
   const isOwnProfile = id === currentUser?.id;
 
   const handleMoreOptions = () => {
+    const options = contentGroup('physician.options');
+    const shareProfile = contentGroup('physician.shareProfile');
+    const reportUser = contentGroup('physician.reportUser');
+    const blockUser = contentGroup('physician.blockUser');
+    const reasons = contentGroup('physician.reportUser.reasons');
     showModal({
-      title: "Options",
-      message: `What would you like to do?`,
-      icon: "ellipsis-horizontal",
+      title: options.title,
+      message: options.message,
+      icon: 'ellipsis-horizontal',
       buttons: [
         {
-          text: "Share Profile",
+          text: options.shareProfile,
           onPress: () => {
             try {
               void Share.share({
                 title: physician?.name,
-                message: `Check out ${physician?.name}'s profile on RecoMed!\n\n${physician?.specialization} at ${physician?.hospital}\n\nOpen in RecoMed app to connect.`,
+                message: shareProfile.shareMessage(
+                  physician?.name || '',
+                  physician?.specialization || '',
+                  physician?.hospital || '',
+                ),
               });
             } catch (_) {
               showModal({
-                title: "Profile Link Copied",
-                message: "Profile link has been copied to your clipboard.",
-                icon: "link",
+                title: shareProfile.title,
+                message: shareProfile.message,
+                icon: 'link',
                 iconColor: colors.success,
-                buttons: [{ text: "OK", primary: true }],
+                buttons: [{ text: content('common.ok'), primary: true }],
               });
             }
           },
         },
         {
-          text: "Report User",
+          text: options.reportUser,
           onPress: () =>
             showModal({
-              title: "Report User",
-              message: "Please select a reason for reporting this user.",
-              icon: "flag",
+              title: reportUser.title,
+              message: reportUser.message,
+              icon: 'flag',
               iconColor: colors.warning,
               buttons: [
-                { text: "Inappropriate Content" },
-                { text: "Spam" },
-                { text: "Fake Profile" },
+                { text: reasons.inappropriateContent },
+                { text: reasons.spam },
+                { text: reasons.fakeProfile },
                 {
-                  text: "Other",
+                  text: reasons.other,
                   onPress: () =>
                     showModal({
-                      title: "Report Submitted",
-                      message:
-                        "Thank you for your report. Our team will review it shortly.",
-                      icon: "checkmark-circle",
+                      title: reportUser.submitted.title,
+                      message: reportUser.submitted.message,
+                      icon: 'checkmark-circle',
                       iconColor: colors.success,
-                      buttons: [{ text: "OK", primary: true }],
+                      buttons: [{ text: content('common.ok'), primary: true }],
                     }),
                 },
-                { text: "Cancel", style: "cancel" },
+                { text: content('common.cancel'), style: 'cancel' },
               ],
             }),
         },
         {
-          text: "Block User",
-          style: "destructive",
+          text: options.blockUser,
+          style: 'destructive',
           onPress: () =>
             showModal({
-              title: "Block User?",
-              message: `Are you sure you want to block ${physician?.name}? They won't be able to message you or see your activity.`,
-              icon: "ban",
+              title: blockUser.title,
+              message: blockUser.message(physician?.name || ''),
+              icon: 'ban',
               iconColor: colors.error,
               buttons: [
-                { text: "Cancel", style: "cancel" },
+                { text: content('common.cancel'), style: 'cancel' },
                 {
-                  text: "Block",
-                  style: "destructive",
+                  text: blockUser.block,
+                  style: 'destructive',
                   onPress: () =>
                     showModal({
-                      title: "User Blocked",
-                      message: `${physician?.name} has been blocked.`,
-                      icon: "checkmark-circle",
+                      title: blockUser.blocked.title,
+                      message: blockUser.blocked.message(physician?.name || ''),
+                      icon: 'checkmark-circle',
                       iconColor: colors.success,
-                      buttons: [{ text: "OK", primary: true }],
+                      buttons: [{ text: content('common.ok'), primary: true }],
                     }),
                 },
               ],
             }),
         },
-        { text: "Cancel", style: "cancel" },
+        { text: content('common.cancel'), style: 'cancel' },
       ],
     });
   };
@@ -137,7 +147,12 @@ function PhysicianProfileScreen() {
   };
 
   if (isLoadingPhysician) {
-    return <LoadingSpinner fullScreen message="Loading profile..." />;
+    return (
+      <LoadingSpinner
+        fullScreen
+        message={content('physician.loadingProfile')}
+      />
+    );
   }
 
   if (!physician) {
@@ -149,7 +164,7 @@ function PhysicianProfileScreen() {
         ]}
       >
         <Header
-          title="Physician Not Found"
+          title={content('physician.notFound.title')}
           showBack
           onBack={() => router.back()}
         />
@@ -160,7 +175,7 @@ function PhysicianProfileScreen() {
             color={colors.neutral[500]}
           />
           <Text style={[styles.errorText, { color: colors.text.secondary }]}>
-            Physician not found
+            {content('physician.notFound.message')}
           </Text>
         </View>
       </View>
@@ -177,11 +192,11 @@ function PhysicianProfileScreen() {
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
       <Header
-        title="Physician Profile"
+        title={content('physician.title')}
         showBack
         onBack={() => router.back()}
         rightAction={{
-          icon: "ellipsis-horizontal",
+          icon: 'ellipsis-horizontal',
           onPress: handleMoreOptions,
         }}
       />
@@ -228,7 +243,7 @@ function PhysicianProfileScreen() {
           <View
             style={[
               styles.specializationBadge,
-              { backgroundColor: specColor + "20" },
+              { backgroundColor: specColor + '20' },
             ]}
           >
             <View
@@ -250,7 +265,10 @@ function PhysicianProfileScreen() {
           </View>
 
           <Text style={[styles.experience, { color: colors.text.tertiary }]}>
-            {physician.yearsOfExperience} years of experience
+            {content(
+              'physician.yearsOfExperience',
+              physician.yearsOfExperience,
+            )}
           </Text>
 
           {/* Action Buttons */}
@@ -274,7 +292,7 @@ function PhysicianProfileScreen() {
                     { color: colors.primary[500] },
                   ]}
                 >
-                  Message
+                  {content('physician.message')}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -286,12 +304,14 @@ function PhysicianProfileScreen() {
                 onPress={handleFollow}
               >
                 <Ionicons
-                  name={isFollowing ? "checkmark" : "person-add-outline"}
+                  name={isFollowing ? 'checkmark' : 'person-add-outline'}
                   size={20}
                   color="#FFFFFF"
                 />
                 <Text style={styles.followButtonText}>
-                  {isFollowing ? "Following" : "Follow"}
+                  {isFollowing
+                    ? content('physician.following')
+                    : content('physician.follow')}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -313,7 +333,7 @@ function PhysicianProfileScreen() {
               {physician.casesContributed}
             </Text>
             <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-              Cases
+              {content('physician.cases')}
             </Text>
           </View>
           <View
@@ -327,7 +347,7 @@ function PhysicianProfileScreen() {
               {physician.discussionsStarted}
             </Text>
             <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-              Discussions
+              {content('physician.discussions')}
             </Text>
           </View>
           <View
@@ -344,7 +364,7 @@ function PhysicianProfileScreen() {
               </Text>
             </View>
             <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-              Reputation
+              {content('physician.reputation')}
             </Text>
           </View>
         </View>
@@ -352,7 +372,7 @@ function PhysicianProfileScreen() {
         {/* Bio */}
         <Card style={styles.bioCard}>
           <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-            About
+            {content('physician.about')}
           </Text>
           <Text style={[styles.bioText, { color: colors.text.secondary }]}>
             {physician.bio}
@@ -369,10 +389,10 @@ function PhysicianProfileScreen() {
           <Text
             style={[styles.memberSinceText, { color: colors.text.tertiary }]}
           >
-            Member since{" "}
-            {new Date(physician.joinedAt).toLocaleDateString("en-US", {
-              month: "long",
-              year: "numeric",
+            {content('physician.memberSince')}{' '}
+            {new Date(physician.joinedAt).toLocaleDateString('en-US', {
+              month: 'long',
+              year: 'numeric',
             })}
           </Text>
         </View>
@@ -387,18 +407,18 @@ function PhysicianProfileScreen() {
           <TouchableOpacity
             style={[
               styles.tab,
-              activeTab === "cases" && [
+              activeTab === 'cases' && [
                 styles.activeTab,
                 { backgroundColor: colors.background.tertiary },
               ],
             ]}
-            onPress={() => setActiveTab("cases")}
+            onPress={() => setActiveTab('cases')}
           >
             <Ionicons
               name="folder-outline"
               size={18}
               color={
-                activeTab === "cases"
+                activeTab === 'cases'
                   ? colors.primary[500]
                   : colors.text.tertiary
               }
@@ -407,27 +427,27 @@ function PhysicianProfileScreen() {
               style={[
                 styles.tabText,
                 { color: colors.text.tertiary },
-                activeTab === "cases" && { color: colors.primary[500] },
+                activeTab === 'cases' && { color: colors.primary[500] },
               ]}
             >
-              Cases ({cases.length})
+              {content('physician.cases')} ({cases.length})
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={[
               styles.tab,
-              activeTab === "discussions" && [
+              activeTab === 'discussions' && [
                 styles.activeTab,
                 { backgroundColor: colors.background.tertiary },
               ],
             ]}
-            onPress={() => setActiveTab("discussions")}
+            onPress={() => setActiveTab('discussions')}
           >
             <Ionicons
               name="chatbubbles-outline"
               size={18}
               color={
-                activeTab === "discussions"
+                activeTab === 'discussions'
                   ? colors.primary[500]
                   : colors.text.tertiary
               }
@@ -436,17 +456,17 @@ function PhysicianProfileScreen() {
               style={[
                 styles.tabText,
                 { color: colors.text.tertiary },
-                activeTab === "discussions" && { color: colors.primary[500] },
+                activeTab === 'discussions' && { color: colors.primary[500] },
               ]}
             >
-              Discussions ({discussions.length})
+              {content('physician.discussions')} ({discussions.length})
             </Text>
           </TouchableOpacity>
         </View>
 
         {/* Content */}
         <View style={styles.contentSection}>
-          {activeTab === "cases" && (
+          {activeTab === 'cases' && (
             <>
               {cases.length === 0 ? (
                 <View style={styles.emptyState}>
@@ -458,7 +478,7 @@ function PhysicianProfileScreen() {
                   <Text
                     style={[styles.emptyText, { color: colors.text.tertiary }]}
                   >
-                    No cases shared yet
+                    {content('physician.noCases')}
                   </Text>
                 </View>
               ) : (
@@ -473,7 +493,7 @@ function PhysicianProfileScreen() {
             </>
           )}
 
-          {activeTab === "discussions" && (
+          {activeTab === 'discussions' && (
             <>
               {discussions.length === 0 ? (
                 <View style={styles.emptyState}>
@@ -485,7 +505,7 @@ function PhysicianProfileScreen() {
                   <Text
                     style={[styles.emptyText, { color: colors.text.tertiary }]}
                   >
-                    No discussions started yet
+                    {content('physician.noDiscussions')}
                   </Text>
                 </View>
               ) : (
@@ -518,8 +538,8 @@ const styles = StyleSheet.create({
   },
   errorContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   errorText: {
     ...Typography.title.md,
@@ -527,7 +547,7 @@ const styles = StyleSheet.create({
     marginTop: Sizes.spacing.md,
   },
   profileHeader: {
-    alignItems: "center",
+    alignItems: 'center',
     paddingVertical: Sizes.spacing.xl,
     paddingHorizontal: Sizes.spacing.lg,
   },
@@ -538,7 +558,7 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.sm,
   },
   credentialsRow: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.xs,
     marginBottom: Sizes.spacing.md,
   },
@@ -553,8 +573,8 @@ const styles = StyleSheet.create({
     color: Colors.text.secondary,
   },
   specializationBadge: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
     borderRadius: Sizes.borderRadius.full,
@@ -568,11 +588,11 @@ const styles = StyleSheet.create({
   },
   specializationText: {
     ...Typography.label.md,
-    fontWeight: "600",
+    fontWeight: '600',
   },
   hospitalRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.xs,
     marginBottom: Sizes.spacing.xs,
   },
@@ -586,12 +606,12 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.lg,
   },
   actionsRow: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.md,
   },
   messageButton: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.sm,
     paddingHorizontal: Sizes.spacing.xl,
     paddingVertical: Sizes.spacing.md,
@@ -604,8 +624,8 @@ const styles = StyleSheet.create({
     color: Colors.primary[500],
   },
   followButton: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.sm,
     paddingHorizontal: Sizes.spacing.xl,
     paddingVertical: Sizes.spacing.md,
@@ -617,12 +637,12 @@ const styles = StyleSheet.create({
   },
   followButtonText: {
     ...Typography.label.md,
-    color: "#FFFFFF",
+    color: '#FFFFFF',
   },
   statsContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
     backgroundColor: Colors.background.secondary,
     marginHorizontal: Sizes.spacing.lg,
     paddingVertical: Sizes.spacing.lg,
@@ -632,7 +652,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border.default,
   },
   statItem: {
-    alignItems: "center",
+    alignItems: 'center',
   },
   statValue: {
     ...Typography.headline.sm,
@@ -649,8 +669,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.border.default,
   },
   reputationRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 4,
   },
   bioCard: {
@@ -668,9 +688,9 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   memberSince: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: Sizes.spacing.xs,
     marginBottom: Sizes.spacing.lg,
   },
@@ -679,7 +699,7 @@ const styles = StyleSheet.create({
     color: Colors.text.tertiary,
   },
   tabsContainer: {
-    flexDirection: "row",
+    flexDirection: 'row',
     marginHorizontal: Sizes.spacing.lg,
     backgroundColor: Colors.background.secondary,
     borderRadius: Sizes.borderRadius.lg,
@@ -688,9 +708,9 @@ const styles = StyleSheet.create({
   },
   tab: {
     flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: Sizes.spacing.xs,
     paddingVertical: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.md,
@@ -709,7 +729,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.lg,
   },
   emptyState: {
-    alignItems: "center",
+    alignItems: 'center',
     paddingVertical: Sizes.spacing.xxxl,
   },
   emptyText: {

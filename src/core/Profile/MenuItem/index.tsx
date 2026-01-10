@@ -1,9 +1,9 @@
-import React from "react";
-import { Text, TouchableOpacity, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import type { MenuItemProps } from "./types";
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '@src/context/ThemeContext';
+import styles from './styles';
+import type { MenuItemProps } from './types';
 
 const MenuItem = ({
   icon,
@@ -26,7 +26,7 @@ const MenuItem = ({
       <View
         style={[
           styles.menuIconContainer,
-          { backgroundColor: itemColor + "15" },
+          { backgroundColor: itemColor + '15' },
         ]}
       >
         <Ionicons name={icon} size={20} color={itemColor} />

@@ -1,4 +1,4 @@
-import type { formats, options } from "./options";
+import type { formats, options } from './options';
 
 type DateAndTimeOptions = Record<string, Intl.DateTimeFormatOptions>;
 

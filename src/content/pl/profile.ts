@@ -1,0 +1,162 @@
+import { merge, squash } from '@src/content/helpers';
+import { formatDateAndTime } from '@src/utils/formatters';
+import values from '@src/values';
+import meta from './meta';
+import type { VerificationStatus } from '@src/types/user';
+
+const { _ } = squash;
+
+const profile = {
+  title: 'Profil',
+  loadingProfile: 'Ładowanie profilu...',
+  about: 'O mnie',
+  years: (count: number) => `${count} lat`,
+  stats: {
+    cases: 'Przypadki',
+    discussions: 'Dyskusje',
+    likes: 'Lubie',
+    reputation: 'Reputacja',
+  },
+  sections: {
+    account: 'Konto',
+    preferences: 'Preferencje',
+    support: 'Wsparcie',
+  },
+  menuItems: {
+    editProfile: 'Edytuj profil',
+    verification: 'Weryfikacja',
+    privacyAndSecurity: 'Prywatność i bezpieczeństwo',
+    notifications: 'Powiadomienia',
+    darkMode: 'Tryb ciemny',
+    language: 'Język',
+    helpCenter: 'Centrum pomocy',
+    termsOfService: 'Regulamin usługi',
+    privacyPolicy: 'Polityka prywatności',
+    aboutRecoMed: `O ${values.appName}`,
+    signOut: 'Wyloguj',
+  },
+  verified: 'Zweryfikowany ✓',
+  version: `v${values.version}`,
+  footer: `${values.appName} © ${values.copyrightYear} • Platforma współpracy lekarzy`,
+  modals: {
+    notificationsEnabled: 'Powiadomienia włączone',
+    notificationsEnabledMessage:
+      'Będziesz otrzymywać powiadomienia push o aktualizacjach.',
+    notificationsDisabled: 'Powiadomienia wyłączone',
+    notificationsDisabledMessage:
+      'Nie będziesz już otrzymywać powiadomień push.',
+    themeUpdated: 'Motyw zaktualizowany',
+    themeUpdatedMessage: (isDarkMode: boolean) =>
+      `Tryb ${!isDarkMode ? 'ciemny' : 'jasny'} został włączony. Motyw aplikacji został zaktualizowany.`,
+    languageUpdated: 'Język zaktualizowany',
+    languageUpdatedMessage: (lang: string) =>
+      `Język został ustawiony na ${lang}.`,
+    signedOut: 'Wylogowano',
+    signedOutMessage: 'Zostałeś pomyślnie wylogowany.',
+    documentsSubmitted: 'Dokumenty przesłane',
+    documentsSubmittedMessage: merge(
+      'Twoje dokumenty zostały przesłane do weryfikacji. Zostaniesz powiadomiony po weryfikacji.',
+    ),
+    photoUpdated: 'Zdjęcie zaktualizowane',
+    photoUpdatedMessage:
+      'Twoje zdjęcie profilowe zostało pomyślnie zaktualizowane.',
+    updateVerification: 'Aktualizuj weryfikację',
+    updateVerificationMessage:
+      'Prześlij nowe dokumenty weryfikacyjne, aby zaktualizować swoje dane.',
+    uploadDocuments: 'Prześlij dokumenty',
+    changeProfilePhoto: 'Zmień zdjęcie profilowe',
+    changeProfilePhotoMessage:
+      'Wybierz, jak chcesz zaktualizować swoje zdjęcie',
+    takePhoto: 'Zrób zdjęcie',
+    chooseFromLibrary: 'Wybierz z biblioteki',
+    removePhoto: 'Usuń zdjęcie',
+    verificationStatus: 'Status weryfikacji',
+    verificationStatusMessage: ({
+      date,
+      credentials,
+      institution,
+    }: VerificationStatus) =>
+      squash(
+        'Twoje dane lekarza zostały zweryfikowane.',
+        _,
+        `Zweryfikowano: ${formatDateAndTime(date, 'date', meta.locale)}`,
+        `Kwalifikacje: ${credentials}`,
+        `Instytucja: ${institution}`,
+      ),
+    updateDocuments: 'Aktualizuj dokumenty',
+    signOut: 'Wyloguj się',
+    signOutMessage: 'Czy na pewno chcesz się wylogować?',
+  },
+  languageSelection: {
+    selectLanguage: 'Wybierz język',
+  },
+  edit: {
+    title: 'Edytuj profil',
+    changeProfilePhoto: 'Zmień zdjęcie profilowe',
+    basicInformation: 'Podstawowe informacje',
+    fullName: 'Imię i nazwisko',
+    enterFullName: 'Wprowadź swoje imię i nazwisko',
+    email: 'E-mail',
+    enterEmail: 'Wprowadź swój e-mail',
+    professionalInformation: 'Informacje zawodowe',
+    hospitalInstitution: 'Szpital/Instytucja',
+    enterHospital: 'Wprowadź swój szpital lub instytucję',
+    specialization: 'Specjalizacja',
+    specializationRequired: 'Specjalizacja *',
+    selectSpecialization: 'Wybierz specjalizację',
+    yearsOfExperience: 'Lata doświadczenia',
+    years: 'Lata',
+    credentials: 'Kwalifikacje',
+    enterCredentials: 'Wprowadź swoje kwalifikacje',
+    credentialsHint: 'Oddziel przecinkami (np. MD, FACC, PhD)',
+    bio: 'Biografia',
+    writeBio: 'Napisz krótką biografię...',
+    bioHint: 'Opowiedz innym lekarzom o sobie',
+    verifiedPhysician: 'Zweryfikowany lekarz',
+    credentialsVerified: 'Twoje kwalifikacje zostały zweryfikowane',
+    update: 'Aktualizuj',
+    saving: 'Zapisywanie...',
+    saveChanges: 'Zapisz zmiany',
+    modals: {
+      enterName: 'Wprowadź swoje imię.',
+      enterEmail: 'Wprowadź swój e-mail.',
+      enterHospital: 'Wprowadź swój szpital/instytucję.',
+      profileUpdated: 'Profil zaktualizowany',
+      profileUpdatedMessage: 'Twój profil został pomyślnie zaktualizowany.',
+      changePhoto: 'Zmień zdjęcie',
+      changePhotoMessage: 'Wybierz, jak chcesz zaktualizować swoje zdjęcie',
+      photoUpdated: 'Zdjęcie zaktualizowane',
+      photoUpdatedMessage:
+        'Twoje zdjęcie profilowe zostało pomyślnie zaktualizowane.',
+      updateVerification: 'Aktualizuj weryfikację',
+      updateVerificationMessage:
+        'Prześlij nowe dokumenty weryfikacyjne, aby zaktualizować swoje kwalifikacje.',
+      uploadMedicalLicense: 'Prześlij licencję medyczną',
+      uploadBoardCertification: 'Prześlij certyfikat zarządu',
+      uploadOtherDocument: 'Prześlij inny dokument',
+      documentSubmitted: 'Dokument przesłany',
+      medicalLicenseSubmitted:
+        'Twoja licencja medyczna została przesłana do weryfikacji.',
+      boardCertificationSubmitted:
+        'Twój certyfikat zarządu został przesłany do weryfikacji.',
+      documentSubmittedMessage:
+        'Twój dokument został przesłany do weryfikacji.',
+    },
+    specializations: {
+      cardiology: 'Kardiologia',
+      neurology: 'Neurologia',
+      oncology: 'Onkologia',
+      pediatrics: 'Pediatria',
+      radiology: 'Radiologia',
+      surgery: 'Chirurgia',
+      emergency: 'Medycyna ratunkowa',
+      internal: 'Medycyna wewnętrzna',
+      dermatology: 'Dermatologia',
+      psychiatry: 'Psychiatria',
+      orthopedics: 'Ortopedia',
+      gastroenterology: 'Gastroenterologia',
+    },
+  },
+} as const;
+
+export default profile;

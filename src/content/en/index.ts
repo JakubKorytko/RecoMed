@@ -1,8 +1,42 @@
-import termsOfService from "./termsOfService";
-import type { EnglishType } from "@src/content/types";
+import common from './common';
+import termsOfService from './termsOfService';
+import faq from './faq';
+import cases from './cases';
+import privacyAndPolicy from './privacyAndPolicy';
+import privacyAndSecurity from './privacyAndSecurity';
+import discussions from './discussions';
+import home from './home';
+import profile from './profile';
+import notifications from './notifications';
+import helpCenter from './helpCenter';
+import about from './about';
+import drugLookup from './drugLookup';
+import interactionChecker from './interactionChecker';
+import chat from './chat';
+import physician from './physician';
+import community from './community';
+import meta from './meta';
+import type { EnglishType } from '@src/content/types';
 
 const en = {
+  common,
   termsOfService,
+  faq,
+  cases,
+  privacyAndPolicy,
+  privacyAndSecurity,
+  discussions,
+  home,
+  profile,
+  notifications,
+  helpCenter,
+  about,
+  drugLookup,
+  interactionChecker,
+  chat,
+  physician,
+  community,
 } as const satisfies EnglishType;
 
+export { meta };
 export default en;

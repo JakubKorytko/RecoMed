@@ -1,0 +1,99 @@
+import { squash } from '@src/content/helpers';
+import values from '@src/values';
+import type { DrugInfo } from '@src/types/drug';
+
+const { _ } = squash;
+
+const drugLookup = {
+  title: 'Wyszukaj lek',
+  loadingDrugs: 'Ładowanie leków...',
+  searching: 'Szukanie...',
+  loadingMedications: 'Ładowanie leków...',
+  searchPlaceholder: 'Szukaj leków...',
+  recentSearches: 'Ostatnie wyszukiwania',
+  browseByCategory: 'Przeglądaj po kategorii',
+  allMedications: 'Wszystkie leki',
+  interactionChecker: {
+    title: 'Sprawdź interakcje leków',
+    subtitle: 'Sprawdź interakcje między wieloma lekami',
+    button: 'Sprawdź interakcje',
+  },
+  drugDetail: {
+    indications: 'Objawy',
+    contraindications: 'Przeciwobjawy',
+    commonSideEffects: 'Działania niepożądane',
+    drugInteractions: 'Interakcje leków',
+    fullPrescribingInfo: 'Pełna informacja o przepisywaniu',
+    share: 'Udostępnij',
+  },
+  categoryResults: {
+    empty: 'Nie znaleziono leków w tej kategorii',
+  },
+  categories: {
+    cardiovascular: 'Kardiologiczne',
+    antibiotics: 'Antybiotyki',
+    painRelief: 'Przeciwbólowe',
+    diabetes: 'Cukrzyca',
+    mentalHealth: 'Zdrowie psychiczne',
+    respiratory: 'Oddechowe',
+  },
+  share: {
+    successTitle: 'Informacja o leku udostępniona',
+    successMessage: 'Informacja o leku została skopiowana do schowka.',
+    ok: 'OK',
+    message: (drug: DrugInfo) =>
+      squash(
+        `${drug.name} (${drug.genericName})`,
+        _,
+        `Producent: ${drug.manufacturer}`,
+        `Postać leku: ${drug.dosageForm}`,
+        _,
+        'Wskazania:',
+        ...drug.indications.map((i) => `• ${i}`),
+        _,
+        `Dowiedz się więcej w aplikacji ${values.appName}.`,
+      ),
+  },
+  prescribingInfo: {
+    downloadSuccessTitle: 'PDF pobrany',
+    downloadSuccessMessage:
+      'Pełna informacja o przepisywaniu PDF została zapisana na Twoim urządzeniu.',
+    close: 'Zamknij',
+    downloadPDF: 'Pobierz PDF',
+    fullPrescribingInformation: 'Pełna informacja o przepisywaniu',
+    message: (drug: DrugInfo) => {
+      const interactionsList =
+        drug.interactions.length > 0
+          ? drug.interactions
+              .map((i) => `• ${i.drugName} (${i.severity}): ${i.description}`)
+              .join('\n')
+          : '• Zobacz sekcję interakcji leków';
+      return squash(
+        `NAZWA GENERYCZNA: ${drug.genericName}`,
+        _,
+        `POSTAĆ LEKU: ${drug.dosageForm}`,
+        _,
+        `PRODUCENT: ${drug.manufacturer}`,
+        _,
+        'WSKAZANIA I ZASTOSOWANIE:',
+        ...drug.indications.map((i) => `• ${i}`),
+        _,
+        'PRZECIWWSKAZANIA:',
+        ...drug.contraindications.map((c) => `• ${c}`),
+        _,
+        'OSTRZEŻENIA I ŚRODKI OSTROŻNOŚCI:',
+        '• Monitoruj pacjenta uważnie podczas początkowego leczenia',
+        '• Dostosuj dawkę w zależności od reakcji pacjenta',
+        '• Przerwij, jeśli wystąpią działania niepożądane',
+        _,
+        'DZIAŁANIA NIEPOŻĄDANE:',
+        ...drug.sideEffects.map((s) => `• ${s}`),
+        _,
+        'INTERAKCJE LEKÓW:',
+        interactionsList,
+      );
+    },
+  },
+} as const;
+
+export default drugLookup;

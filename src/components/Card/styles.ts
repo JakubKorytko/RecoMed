@@ -1,20 +1,20 @@
-import { StyleSheet } from "react-native";
-import Sizes from "@src/theme/sizes";
-import type { ThemeColors } from "@src/theme/colors";
+import { StyleSheet } from 'react-native';
+import Sizes from '@src/theme/sizes';
+import type { ThemeColors } from '@src/theme/colors';
 
 const getVariantStyle = ({
   colors,
   variant,
 }: {
   colors: ThemeColors;
-  variant: "default" | "elevated" | "outlined";
+  variant: 'default' | 'elevated' | 'outlined';
 }) => {
   switch (variant) {
-    case "elevated":
+    case 'elevated':
       return { ...Sizes.shadows.md, borderWidth: 0 };
-    case "outlined":
+    case 'outlined':
       return {
-        backgroundColor: "transparent",
+        backgroundColor: 'transparent',
         borderWidth: 1,
         borderColor: colors.border.light,
       };

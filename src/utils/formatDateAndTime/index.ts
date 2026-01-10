@@ -1,43 +1,51 @@
-import { formats, options } from "./options";
+import { formats, options } from './options';
 import type {
   DateAndTimeFormat,
   DateAndTimeOption,
   DateAndTimeRelativeTime,
-} from "./types";
+} from './types';
 
 const formatDateAndTime = (
   dateString: string | Date,
   formatType: DateAndTimeFormat,
+  locale: Intl.LocalesArgument,
 ) => {
   const format = formats[formatType];
   const relativeTime = getRelativeTime(dateString);
+
   let option: DateAndTimeOption = format.option;
-  let time: boolean = "time" in format && format.time;
+  let time: boolean = 'time' in format && format.time;
 
-  const originalResult = formatDateString(dateString, option, time);
+  const originalResult = formatDateString({ dateString, option, locale, time });
 
-  if (!("additionalCheck" in format)) {
+  if (!('additionalCheck' in format)) {
     return originalResult;
   }
 
   const additionalCheckResult = format.additionalCheck(relativeTime);
-  if (typeof additionalCheckResult === "string") return additionalCheckResult;
+  if (typeof additionalCheckResult === 'string') return additionalCheckResult;
   if (!additionalCheckResult) return originalResult;
 
-  if ("time" in additionalCheckResult) time = !!additionalCheckResult.time;
-  if ("option" in additionalCheckResult) option = additionalCheckResult.option;
+  if ('time' in additionalCheckResult) time = !!additionalCheckResult.time;
+  if ('option' in additionalCheckResult) option = additionalCheckResult.option;
 
-  return formatDateString(dateString, option, time);
+  return formatDateString({ dateString, option, locale, time });
 };
 
-const formatDateString = (
-  dateString: string | Date,
-  format: keyof typeof options,
-  time?: boolean,
-) => {
+const formatDateString = ({
+  dateString,
+  option,
+  locale,
+  time,
+}: {
+  dateString: string | Date;
+  option: DateAndTimeOption;
+  locale: Intl.LocalesArgument;
+  time?: boolean;
+}) => {
   const date = new Date(dateString);
-  if (time) return date.toLocaleTimeString("en-US", options[format]);
-  return date.toLocaleDateString("en-US", options[format]);
+  if (time) return date.toLocaleTimeString(locale, options[option]);
+  return date.toLocaleDateString(locale, options[option]);
 };
 
 const getRelativeTime = (

@@ -1,8 +1,8 @@
 // ============ Drugs API ============
-import { simulateAPIOperation } from "@api/helpers";
-import mockDrugs from "./data";
-import type { API } from "@api/types";
-import type { DrugInfo } from "@src/types/drug";
+import { simulateAPIOperation } from '@api/helpers';
+import mockDrugs from './data';
+import type { API } from '@api/types';
+import type { DrugInfo } from '@src/types/drug';
 
 const drugsApi = {
   $searchDrugs: async (query: string): Promise<DrugInfo[]> => {
@@ -29,17 +29,17 @@ const drugsApi = {
     await simulateAPIOperation(400);
     // Map display category names to internal category values
     const categoryMap: Record<string, string> = {
-      cardiovascular: "cardiovascular",
-      antibiotics: "antibiotics",
-      "pain relief": "pain_relief",
-      diabetes: "diabetes",
-      "mental health": "mental_health",
-      respiratory: "respiratory",
-      gastrointestinal: "gastrointestinal",
+      cardiovascular: 'cardiovascular',
+      antibiotics: 'antibiotics',
+      'pain relief': 'pain_relief',
+      diabetes: 'diabetes',
+      'mental health': 'mental_health',
+      respiratory: 'respiratory',
+      gastrointestinal: 'gastrointestinal',
     };
     const normalizedCategory =
       categoryMap[category.toLowerCase()] ||
-      category.toLowerCase().replace(" ", "_");
+      category.toLowerCase().replace(' ', '_');
     return mockDrugs.filter((d) => d.category === normalizedCategory);
   },
 
@@ -50,7 +50,7 @@ const drugsApi = {
     interactions: {
       drug1: DrugInfo;
       drug2: DrugInfo;
-      severity: "mild" | "moderate" | "severe";
+      severity: 'mild' | 'moderate' | 'severe';
       description: string;
     }[];
   }> => {
@@ -58,7 +58,7 @@ const drugsApi = {
     const interactions: {
       drug1: DrugInfo;
       drug2: DrugInfo;
-      severity: "mild" | "moderate" | "severe";
+      severity: 'mild' | 'moderate' | 'severe';
       description: string;
     }[] = [];
 

@@ -1,0 +1,157 @@
+import React from 'react';
+import { Switch, Text, View } from 'react-native';
+import Card from '@components/Card';
+import MenuItem from '#app/Profile/MenuItem';
+import { useContent } from '@src/context/ContentContext';
+import values from '@src/values';
+import styles from './styles';
+import type { ProfileMenuProps } from './types';
+
+function ProfileMenu({
+  router,
+  colors,
+  isDarkMode,
+  notificationsEnabled,
+  selectedLanguage,
+  onNotificationsToggle,
+  onDarkModeToggle,
+  onLanguageSelect,
+  onVerification,
+  onSignOut,
+}: ProfileMenuProps) {
+  const { content, contentGroup } = useContent();
+  const menuLabels = contentGroup('profile.menuItems');
+  const sectionLabels = contentGroup('profile.sections');
+
+  return (
+    <>
+      {/* Account Section */}
+      <View style={styles.section}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
+          {sectionLabels.account}
+        </Text>
+        <Card style={styles.card}>
+          <MenuItem
+            icon="person-outline"
+            label={menuLabels.editProfile}
+            onPress={() => router.push('/edit-profile')}
+          />
+          <MenuItem
+            icon="shield-checkmark-outline"
+            label={menuLabels.verification}
+            value={content('profile.verified')}
+            onPress={onVerification}
+          />
+          <MenuItem
+            icon="lock-closed-outline"
+            label={menuLabels.privacyAndSecurity}
+            onPress={() => router.push('/privacy-security')}
+          />
+        </Card>
+      </View>
+
+      {/* Preferences Section */}
+      <View style={styles.section}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
+          {sectionLabels.preferences}
+        </Text>
+        <Card style={styles.card}>
+          <MenuItem
+            icon="notifications-outline"
+            label={menuLabels.notifications}
+            onPress={() => {}}
+            showArrow={false}
+            rightElement={
+              <Switch
+                value={notificationsEnabled}
+                onValueChange={onNotificationsToggle}
+                trackColor={{
+                  false: colors.neutral[400],
+                  true: colors.primary[500],
+                }}
+                thumbColor={
+                  isDarkMode ? colors.text.primary : colors.neutral[50]
+                }
+              />
+            }
+          />
+          <MenuItem
+            icon="moon-outline"
+            label={menuLabels.darkMode}
+            onPress={onDarkModeToggle}
+            showArrow={false}
+            rightElement={
+              <Switch
+                value={isDarkMode}
+                onValueChange={onDarkModeToggle}
+                trackColor={{
+                  false: colors.neutral[400],
+                  true: colors.primary[500],
+                }}
+                thumbColor={
+                  isDarkMode ? colors.text.primary : colors.neutral[50]
+                }
+              />
+            }
+          />
+          <MenuItem
+            icon="language-outline"
+            label={menuLabels.language}
+            value={values.languages[selectedLanguage]}
+            onPress={onLanguageSelect}
+          />
+        </Card>
+      </View>
+
+      {/* Support Section */}
+      <View style={styles.section}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
+          {sectionLabels.support}
+        </Text>
+        <Card style={styles.card}>
+          <MenuItem
+            icon="help-circle-outline"
+            label={menuLabels.helpCenter}
+            onPress={() => router.push('/help-center')}
+          />
+          <MenuItem
+            icon="document-text-outline"
+            label={menuLabels.termsOfService}
+            onPress={() => router.push('/terms-of-service')}
+          />
+          <MenuItem
+            icon="shield-outline"
+            label={menuLabels.privacyPolicy}
+            onPress={() => router.push('/privacy-policy')}
+          />
+          <MenuItem
+            icon="information-circle-outline"
+            label={menuLabels.aboutRecoMed}
+            value={content('profile.version')}
+            onPress={() => router.push('/about')}
+          />
+        </Card>
+      </View>
+
+      {/* Sign Out Section */}
+      <View style={styles.section}>
+        <Card style={styles.card}>
+          <MenuItem
+            icon="log-out-outline"
+            label={menuLabels.signOut}
+            onPress={onSignOut}
+            showArrow={false}
+            color={colors.error}
+          />
+        </Card>
+      </View>
+
+      {/* Footer */}
+      <Text style={[styles.footer, { color: colors.text.tertiary }]}>
+        {content('profile.footer')}
+      </Text>
+    </>
+  );
+}
+
+export default ProfileMenu;

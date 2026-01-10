@@ -1,6 +1,6 @@
-import type { MedicalCase } from "@src/types/case";
+import type { MedicalCase } from '@src/types/case';
 
-type SortFilter = "latest" | "mostLiked" | "mostDiscussed" | "withImages";
+type SortFilter = 'latest' | 'mostLiked' | 'mostDiscussed' | 'withImages';
 
 type CasesListProps = {
   onSelect: (caseData: MedicalCase) => void;

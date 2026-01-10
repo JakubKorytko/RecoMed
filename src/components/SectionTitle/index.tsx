@@ -1,8 +1,8 @@
-import React from "react";
-import { Text, TouchableOpacity, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import type { SectionTitleProps } from "./types";
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles from './styles';
+import type { SectionTitleProps } from './types';
 
 const SectionTitle = ({
   title,

@@ -1,7 +1,7 @@
-import React, { createContext, useContext, useState } from "react";
-import CustomModal from "@components/CustomModal";
-import type { Ionicons } from "@expo/vector-icons";
-import type { ModalButton } from "@components/CustomModal/types";
+import React, { createContext, useContext, useState } from 'react';
+import CustomModal from '@components/CustomModal';
+import type { Ionicons } from '@expo/vector-icons';
+import type { ModalButton } from '@components/CustomModal/types';
 
 interface ModalConfig {
   title: string;
@@ -23,8 +23,8 @@ const ModalProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [visible, setVisible] = useState(false);
   const [config, setConfig] = useState<ModalConfig>({
-    title: "",
-    message: "",
+    title: '',
+    message: '',
     buttons: [],
   });
 
@@ -56,7 +56,7 @@ const ModalProvider: React.FC<{ children: React.ReactNode }> = ({
 const useModal = (): ModalContextType => {
   const context = useContext(ModalContext);
   if (!context) {
-    throw new Error("useModal must be used within a ModalProvider");
+    throw new Error('useModal must be used within a ModalProvider');
   }
   return context;
 };
@@ -83,7 +83,7 @@ const useAlert = () => {
       message,
       icon,
       iconColor,
-      buttons: [{ text: "OK", onPress: onOk, primary: true }],
+      buttons: [{ text: 'OK', onPress: onOk, primary: true }],
     });
   };
 };
@@ -114,11 +114,11 @@ const useConfirm = () => {
       icon,
       iconColor,
       buttons: [
-        { text: "Cancel", style: "cancel" },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: confirmText ?? "Confirm",
+          text: confirmText ?? 'Confirm',
           onPress: onConfirm,
-          style: isDestructive ? "destructive" : "default",
+          style: isDestructive ? 'destructive' : 'default',
           primary: !isDestructive,
         },
       ],

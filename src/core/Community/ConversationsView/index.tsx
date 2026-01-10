@@ -1,0 +1,118 @@
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useModal } from '@src/context/ModalContext';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import EmptyState from '@components/EmptyState';
+import ConversationItem from '@components/ConversationItem';
+import styles from './styles';
+import { getFilteredConversations } from './helpers';
+import type { ConversationsViewProps } from './types';
+import type { Conversation } from '@src/types/message';
+
+const ConversationsView = ({
+  conversations,
+  searchQuery,
+  currentUser,
+}: ConversationsViewProps) => {
+  const router = useRouter();
+  const { colors } = useTheme();
+  const { showModal } = useModal();
+  const { content } = useContent();
+  const [activeFilter, setActiveFilter] = useState<
+    'all' | 'unread' | 'archived'
+  >('all');
+
+  const filteredConversations = getFilteredConversations({
+    currentUser,
+    conversations,
+    searchQuery,
+    activeFilter,
+  });
+
+  const handleConversationPress = (conversation: Conversation) => {
+    router.push(`/chat/${conversation.id}`);
+  };
+
+  return (
+    <View style={styles.section}>
+      <View style={styles.header}>
+        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+          {content('chat.messages.conversations')}
+        </Text>
+        <TouchableOpacity
+          style={styles.filterButton}
+          onPress={() =>
+            showModal({
+              title: content('chat.messages.filterConversations'),
+              message: content('chat.messages.showWhichConversations'),
+              icon: 'filter',
+              buttons: [
+                {
+                  text: content('chat.messages.all'),
+                  primary: activeFilter === 'all',
+                  onPress: () => setActiveFilter('all'),
+                },
+                {
+                  text: content('chat.messages.unread'),
+                  primary: activeFilter === 'unread',
+                  onPress: () => setActiveFilter('unread'),
+                },
+                {
+                  text: content('chat.messages.archived'),
+                  primary: activeFilter === 'archived',
+                  onPress: () => setActiveFilter('archived'),
+                },
+                { text: content('common.cancel'), style: 'cancel' },
+              ],
+            })
+          }
+        >
+          <Text
+            style={[styles.filterButtonText, { color: colors.primary[500] }]}
+          >
+            {(() => {
+              if (activeFilter === 'all') return content('chat.messages.all');
+              if (activeFilter === 'unread')
+                return content('chat.messages.unread');
+              return content('chat.messages.archived');
+            })()}
+          </Text>
+          <Ionicons name="chevron-down" size={14} color={colors.primary[500]} />
+        </TouchableOpacity>
+      </View>
+
+      {filteredConversations.length === 0 ? (
+        <EmptyState
+          icon="chatbubbles-outline"
+          title={content('chat.messages.noConversationsYet')}
+          description={content('chat.messages.noConversationsDescription')}
+          actionLabel={content('chat.messages.findColleagues')}
+          onAction={() => router.push('/(tabs)/community')}
+        />
+      ) : (
+        <View
+          style={[
+            styles.list,
+            {
+              backgroundColor: colors.background.secondary,
+              borderColor: colors.border.default,
+            },
+          ]}
+        >
+          {filteredConversations.map((conversation) => (
+            <ConversationItem
+              key={conversation.id}
+              conversation={conversation}
+              onPress={() => handleConversationPress(conversation)}
+            />
+          ))}
+        </View>
+      )}
+    </View>
+  );
+};
+
+export default ConversationsView;

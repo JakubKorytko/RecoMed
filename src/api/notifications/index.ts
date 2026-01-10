@@ -1,8 +1,8 @@
 // ============ Notifications API ============
-import { simulateAPIOperation } from "@api/helpers";
-import mockNotifications from "./data";
-import type { API } from "@api/types";
-import type { Notification } from "@src/types/misc";
+import { simulateAPIOperation } from '@api/helpers';
+import mockNotifications from './data';
+import type { API } from '@api/types';
+import type { Notification } from '@src/types/misc';
 
 const notificationsApi = {
   $getNotifications: async (): Promise<Notification[]> => {

@@ -1,15 +1,17 @@
-import React from "react";
-import { Text, TouchableOpacity, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import { capitalize, formatDateAndTime } from "@src/utils/formatters";
-import Avatar from "@components/Avatar";
-import { useDataBank } from "@src/context/DataBankContext";
-import styles from "./styles";
-import type { ConversationItemProps } from "./types";
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import { capitalize, formatDateAndTime } from '@src/utils/formatters';
+import Avatar from '@components/Avatar';
+import { useDataBank } from '@src/context/DataBankContext';
+import { useContent } from '@src/context/ContentContext';
+import styles from './styles';
+import type { ConversationItemProps } from './types';
 
 const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
   const { colors } = useTheme();
   const { currentUser } = useDataBank();
+  const { locale } = useContent();
 
   const otherParticipant = conversation.participants.find(
     (p) => p.id !== currentUser?.id,
@@ -28,7 +30,7 @@ const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
           borderBottomColor: colors.border.default,
           backgroundColor: colors.background.card,
         },
-        hasUnread && { backgroundColor: colors.primary[500] + "08" },
+        hasUnread && { backgroundColor: colors.primary[500] + '08' },
       ]}
       onPress={onPress}
       activeOpacity={0.7}
@@ -58,7 +60,7 @@ const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
               hasUnread && { color: colors.primary[400] },
             ]}
           >
-            {formatDateAndTime(conversation.updatedAt, "messageTime")}
+            {formatDateAndTime(conversation.updatedAt, 'messageTime', locale)}
           </Text>
         </View>
         <View style={styles.messageRow}>
@@ -83,14 +85,14 @@ const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
               ]}
             >
               <Text style={styles.unreadCount}>
-                {conversation.unreadCount > 9 ? "9+" : conversation.unreadCount}
+                {conversation.unreadCount > 9 ? '9+' : conversation.unreadCount}
               </Text>
             </View>
           )}
         </View>
         <Text style={[styles.role, { color: colors.text.tertiary }]}>
-          {capitalize(otherParticipant.specialization)} •{" "}
-          {otherParticipant.hospital.split(" ")[0]}
+          {capitalize(otherParticipant.specialization)} •{' '}
+          {otherParticipant.hospital.split(' ')[0]}
         </Text>
       </View>
     </TouchableOpacity>

@@ -1,11 +1,11 @@
 // ============ Messages API ============
-import { simulateAPIOperation } from "@api/helpers";
-import mockUsers from "@api/user/data";
-import userApi from "@api/user";
-import mockMessages from "./messages";
-import mockConversations from "./conversations";
-import type { API } from "@api/types";
-import type { Conversation, Message } from "@src/types/message";
+import { simulateAPIOperation } from '@api/helpers';
+import mockUsers from '@api/user/users';
+import userApi from '@api/user';
+import mockMessages from './messages';
+import mockConversations from './conversations';
+import type { API } from '@api/types';
+import type { Conversation, Message } from '@src/types/message';
 
 const currentUser = userApi._currentUser;
 
@@ -39,7 +39,7 @@ const messagesApi = {
       id: `msg-${Date.now()}`,
       senderId: currentUser.id,
       content,
-      status: "sent",
+      status: 'sent',
       createdAt: new Date().toISOString(),
     };
     return newMessage;
@@ -59,8 +59,8 @@ const messagesApi = {
       lastMessage: {
         id: `msg-${Date.now()}`,
         senderId: currentUser.id,
-        content: "",
-        status: "sent",
+        content: '',
+        status: 'sent',
         createdAt: new Date().toISOString(),
       },
       unreadCount: 0,

@@ -1,4 +1,4 @@
-import type { MedicalCase } from "@src/types/case";
+import type { MedicalCase } from '@src/types/case';
 
 interface CaseCardProps {
   caseData: MedicalCase;

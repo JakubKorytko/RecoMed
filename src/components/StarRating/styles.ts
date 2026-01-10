@@ -1,15 +1,15 @@
-import { StyleSheet } from "react-native";
-import Typography from "@src/theme/typography";
-import Sizes from "@src/theme/sizes";
+import { StyleSheet } from 'react-native';
+import Typography from '@src/theme/typography';
+import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.sm,
   },
   starsContainer: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: 2,
   },
   ratingText: {

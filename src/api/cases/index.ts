@@ -1,9 +1,9 @@
 // ============ Cases API ============
-import { simulateAPIOperation } from "@api/helpers";
-import userApi from "@api/user";
-import mockCases from "./data";
-import type { API } from "@api/types";
-import type { MedicalCase } from "@src/types/case";
+import { simulateAPIOperation } from '@api/helpers';
+import userApi from '@api/user';
+import mockCases from './data';
+import type { API } from '@api/types';
+import type { MedicalCase } from '@src/types/case';
 
 const currentUser = userApi._currentUser;
 
@@ -46,16 +46,16 @@ const casesApi = {
     await simulateAPIOperation(800);
     const newCase: MedicalCase = {
       id: `case-${Date.now()}`,
-      title: caseData.title || "",
-      description: caseData.description || "",
+      title: caseData.title || '',
+      description: caseData.description || '',
       patientAge: caseData.patientAge || 0,
-      patientGender: caseData.patientGender || "other",
+      patientGender: caseData.patientGender || 'other',
       symptoms: caseData.symptoms || [],
       diagnosis: caseData.diagnosis,
       currentMedications: caseData.currentMedications || [],
       proposedTreatment: caseData.proposedTreatment,
       images: caseData.images || [],
-      status: "open",
+      status: 'open',
       author: currentUser,
       contributors: [],
       comments: [],

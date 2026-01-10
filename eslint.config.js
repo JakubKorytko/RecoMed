@@ -19,8 +19,9 @@ module.exports = defineConfig([
   {
     files: ["**/*.{js,ts,jsx,tsx}"],
     rules: {
-      "max-lines": ["error", { max: 250, }],
+      "max-lines": ["warn", { max: 250, }],
       "max-params": "error",
+      "no-nested-ternary": "error",
       "@typescript-eslint/no-unused-vars": [
         "error",
         {

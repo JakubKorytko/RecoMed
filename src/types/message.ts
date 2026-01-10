@@ -1,6 +1,6 @@
-import type { User } from "@src/types/user";
+import type { User } from '@src/types/user';
 
-type MessageStatus = "sent" | "delivered" | "read";
+type MessageStatus = 'sent' | 'delivered' | 'read';
 
 interface Conversation {
   id: string;
@@ -21,7 +21,7 @@ interface Message {
 
 interface MessageAttachment {
   id: string;
-  type: "image" | "document" | "case_reference";
+  type: 'image' | 'document' | 'case_reference';
   url: string;
   name: string;
 }

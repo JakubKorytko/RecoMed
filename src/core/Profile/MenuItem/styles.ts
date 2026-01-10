@@ -1,12 +1,12 @@
-import { StyleSheet } from "react-native";
-import Colors from "@src/theme/colors";
-import Sizes from "@src/theme/sizes";
-import Typography from "@src/theme/typography";
+import { StyleSheet } from 'react-native';
+import Colors from '@src/theme/colors';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   menuItem: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     padding: Sizes.spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border.default,
@@ -15,8 +15,8 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: Sizes.borderRadius.sm,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     marginRight: Sizes.spacing.md,
   },
   menuContent: {

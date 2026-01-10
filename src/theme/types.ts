@@ -1,4 +1,4 @@
-type AllSizes = "xs" | "sm" | "md" | "lg" | "xl" | "xxl" | "xxxl" | "full";
+type AllSizes = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'xxxl' | 'full';
 
 type SizeVariants = { [key in AllSizes]?: unknown };
 

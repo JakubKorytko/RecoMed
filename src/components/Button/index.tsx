@@ -1,18 +1,18 @@
-import React from "react";
-import { ActivityIndicator, Text, TouchableOpacity } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import styles, { getVariantStyles, buttonSizes } from "./styles";
-import type { ButtonProps } from "./types";
+import React from 'react';
+import { ActivityIndicator, Text, TouchableOpacity } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles, { getVariantStyles, buttonSizes } from './styles';
+import type { ButtonProps } from './types';
 
 const Button = ({
   title,
   onPress,
-  variant = "primary",
-  size = "md",
+  variant = 'primary',
+  size = 'md',
   disabled = false,
   loading = false,
   icon,
-  iconPosition = "left",
+  iconPosition = 'left',
   fullWidth = false,
   style,
   textStyle,
@@ -46,16 +46,16 @@ const Button = ({
         <ActivityIndicator color={variantStyles.text.color} size="small" />
       ) : (
         <>
-          {icon && iconPosition === "left" && icon}
+          {icon && iconPosition === 'left' && icon}
           <Text
             style={[
               styles.text,
               { fontSize: sizeStyle.fontSize },
               variantStyles.text,
-              icon && iconPosition === "left"
+              icon && iconPosition === 'left'
                 ? styles.textWithLeftIcon
                 : undefined,
-              icon && iconPosition === "right"
+              icon && iconPosition === 'right'
                 ? styles.textWithRightIcon
                 : undefined,
               textStyle,
@@ -63,7 +63,7 @@ const Button = ({
           >
             {title}
           </Text>
-          {icon && iconPosition === "right" && icon}
+          {icon && iconPosition === 'right' && icon}
         </>
       )}
     </TouchableOpacity>

@@ -1,12 +1,12 @@
-import user from "./user";
-import cases from "./cases";
-import discussions from "./discussions";
-import messages from "./messages";
-import notifications from "./notifications";
-import feed from "./feed";
-import drugs from "./drugs";
-import stats from "./stats";
-import type { APIs } from "./types";
+import user from './user';
+import cases from './cases';
+import discussions from './discussions';
+import messages from './messages';
+import notifications from './notifications';
+import feed from './feed';
+import drugs from './drugs';
+import stats from './stats';
+import type { APIs } from './types';
 
 const availableAPIs = {
   user,

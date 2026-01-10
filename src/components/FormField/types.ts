@@ -1,6 +1,6 @@
-import type { TextInputProps, ViewStyle } from "react-native";
+import type { TextInputProps, ViewStyle } from 'react-native';
 
-interface FormFieldProps extends Omit<TextInputProps, "style"> {
+interface FormFieldProps extends Omit<TextInputProps, 'style'> {
   label: string;
   required?: boolean;
   error?: string;

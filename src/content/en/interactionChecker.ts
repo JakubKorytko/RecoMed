@@ -1,0 +1,68 @@
+import { merge } from '@src/content/helpers';
+
+const interactionChecker = {
+  title: 'Interaction Checker',
+  loadingDrugs: 'Loading drugs...',
+  searching: 'Searching...',
+  howToUse: {
+    title: 'How to Use',
+    message: merge(
+      'Add up to 5 medications to check for potential drug-drug interactions.',
+      'Search and select each medication, then tap "Check Interactions".',
+    ),
+  },
+  addMedications: 'Add Medications',
+  searchPlaceholder: 'Search medications...',
+  category: 'Category',
+  orBrowseByCategory: 'Or browse by category',
+  allMedications: 'All medications',
+  selectedMedications: (count: number, max: number) =>
+    `Selected Medications (${count}/${max})`,
+  checkInteractions: 'Check Interactions',
+  checking: 'Checking...',
+  results: 'Results',
+  noInteractionsFound: {
+    title: 'No Interactions Found',
+    message:
+      'No significant drug-drug interactions were detected between the selected medications.',
+  },
+  severity: {
+    severe: 'Severe',
+    moderate: 'Moderate',
+    mild: 'Mild',
+  },
+  disclaimer: {
+    title: 'Important Disclaimer',
+    message: merge(
+      'This tool is for informational purposes only and should not replace professional medical advice.',
+      'Always consult with a qualified healthcare provider before making any medication changes.',
+    ),
+  },
+  limitReached: {
+    title: 'Limit Reached',
+    message: 'You can check up to 5 drugs at a time.',
+  },
+  selectMoreDrugs: {
+    title: 'Select More Drugs',
+    message: 'Please select at least 2 medications to check for interactions.',
+  },
+  error: {
+    title: 'Error',
+    message: 'Failed to check drug interactions. Please try again.',
+  },
+  recommendations: {
+    severe: 'Consider alternative medications or close monitoring required.',
+    moderate: 'Dosage adjustment may be necessary. Monitor patient closely.',
+    mild: 'No immediate action required. Continue standard monitoring.',
+  },
+  categories: {
+    cardiovascular: 'Cardiovascular',
+    antibiotics: 'Antibiotics',
+    painRelief: 'Pain Relief',
+    diabetes: 'Diabetes',
+    mentalHealth: 'Mental Health',
+    respiratory: 'Respiratory',
+  },
+} as const;
+
+export default interactionChecker;

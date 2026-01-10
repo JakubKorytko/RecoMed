@@ -1,6 +1,6 @@
-import { StyleSheet } from "react-native";
-import Typography from "@src/theme/typography";
-import Sizes from "@src/theme/sizes";
+import { StyleSheet } from 'react-native';
+import Typography from '@src/theme/typography';
+import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
   container: {
@@ -9,13 +9,13 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.lg,
   },
   header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   headerLeft: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     flex: 1,
   },
   textContainer: {
@@ -31,9 +31,9 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   actionButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     gap: Sizes.spacing.sm,
     paddingVertical: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.md,
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   },
   actionText: {
     ...Typography.label.lg,
-    color: "#FFFFFF",
+    color: '#FFFFFF',
   },
 });
 

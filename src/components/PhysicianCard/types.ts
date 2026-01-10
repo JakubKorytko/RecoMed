@@ -1,9 +1,9 @@
-import type { User } from "@src/types/user";
+import type { User } from '@src/types/user';
 
 interface PhysicianCardProps {
   physician: User;
   onPress: () => void;
-  variant?: "default" | "compact";
+  variant?: 'default' | 'compact';
 }
 
 export type { PhysicianCardProps };

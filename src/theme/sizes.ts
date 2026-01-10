@@ -1,4 +1,4 @@
-import type { SizeObject } from "./types";
+import type { SizeObject } from './types';
 
 const Sizes = {
   borderRadius: {
@@ -19,15 +19,15 @@ const Sizes = {
   },
   shadows: {
     sm: {
-      boxShadow: "0px 1px 2px rgba(0,0,0,0.18)",
+      boxShadow: '0px 1px 2px rgba(0,0,0,0.18)',
       elevation: 1,
     },
     md: {
-      boxShadow: "0px 3px 6px rgba(0,0,0,0.22)",
+      boxShadow: '0px 3px 6px rgba(0,0,0,0.22)',
       elevation: 3,
     },
     lg: {
-      boxShadow: "0px 6px 12px rgba(0,0,0,0.28)",
+      boxShadow: '0px 6px 12px rgba(0,0,0,0.28)',
       elevation: 6,
     },
   },

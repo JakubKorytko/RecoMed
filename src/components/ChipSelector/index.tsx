@@ -1,16 +1,16 @@
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { Text, TouchableOpacity, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import type { ChipSelectorProps } from "./types";
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles from './styles';
+import type { ChipSelectorProps } from './types';
 
 const ChipSelector = ({
   options,
   selected,
   onToggle,
   showCheckmark = true,
-  prefix = "",
+  prefix = '',
   containerStyle,
 }: ChipSelectorProps) => {
   const { colors } = useTheme();
@@ -39,7 +39,7 @@ const ChipSelector = ({
             <Text
               style={[
                 styles.chipText,
-                { color: isSelected ? "#FFFFFF" : colors.text.secondary },
+                { color: isSelected ? '#FFFFFF' : colors.text.secondary },
               ]}
             >
               {prefix}

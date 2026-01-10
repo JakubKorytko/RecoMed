@@ -1,6 +1,6 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import React, { useEffect, useRef, useState } from "react";
+import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   FlatList,
   KeyboardAvoidingView,
@@ -10,21 +10,22 @@ import {
   TextInput,
   TouchableOpacity,
   View,
-} from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useTheme } from "@src/context/ThemeContext";
-import Avatar from "@components/Avatar";
-import LoadingSpinner from "@components/LoadingSpinner";
-import Header from "@components/Header";
-import { useModal } from "@src/context/ModalContext";
-import Sizes from "@src/theme/sizes";
-import Colors from "@src/theme/colors";
-import Typography from "@src/theme/typography";
-import { useDataBank } from "@src/context/DataBankContext";
-import { callAPI } from "@api";
-import { formatDateAndTime } from "@src/utils/formatters";
-import type { User } from "@src/types/user";
-import type { Conversation, Message } from "@src/types/message";
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import Avatar from '@components/Avatar';
+import LoadingSpinner from '@components/LoadingSpinner';
+import Header from '@components/Header';
+import { useModal } from '@src/context/ModalContext';
+import Sizes from '@src/theme/sizes';
+import Colors from '@src/theme/colors';
+import Typography from '@src/theme/typography';
+import { useDataBank } from '@src/context/DataBankContext';
+import { callAPI } from '@api';
+import { formatDateAndTime } from '@src/utils/formatters';
+import type { User } from '@src/types/user';
+import type { Conversation, Message } from '@src/types/message';
 
 function ChatScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -34,46 +35,48 @@ function ChatScreen() {
   const flatListRef = useRef<FlatList>(null);
   const { colors } = useTheme();
   const { showModal } = useModal();
+  const { content, contentGroup, locale } = useContent();
 
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [otherUser, setOtherUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [newMessage, setNewMessage] = useState("");
+  const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [attachment, setAttachment] = useState<{
-    type: "photo" | "document" | "case";
+    type: 'photo' | 'document' | 'case';
     name: string;
   } | null>(null);
 
   const handleAttachment = () => {
+    const sendAttachment = contentGroup('chat.sendAttachment');
     showModal({
-      title: "Send Attachment",
-      message: "Choose what to share",
-      icon: "attach",
+      title: sendAttachment.title,
+      message: sendAttachment.message,
+      icon: 'attach',
       buttons: [
         {
-          text: "Photo",
+          text: sendAttachment.photo,
           onPress: () => {
-            setAttachment({ type: "photo", name: "medical_image.jpg" });
+            setAttachment({ type: 'photo', name: 'medical_image.jpg' });
           },
         },
         {
-          text: "Document",
+          text: sendAttachment.document,
           onPress: () => {
-            setAttachment({ type: "document", name: "patient_report.pdf" });
+            setAttachment({ type: 'document', name: 'patient_report.pdf' });
           },
         },
         {
-          text: "Case Reference",
+          text: sendAttachment.caseReference,
           onPress: () => {
             setAttachment({
-              type: "case",
-              name: "Case: Complex Cardiac Arrhythmia",
+              type: 'case',
+              name: 'Case: Complex Cardiac Arrhythmia',
             });
           },
         },
-        { text: "Cancel", style: "cancel" },
+        { text: content('common.cancel'), style: 'cancel' },
       ],
     });
   };
@@ -84,46 +87,47 @@ function ChatScreen() {
 
   const getAttachmentIcon = (type: string): keyof typeof Ionicons.glyphMap => {
     switch (type) {
-      case "photo":
-        return "image";
-      case "document":
-        return "document-text";
-      case "case":
-        return "folder-open";
+      case 'photo':
+        return 'image';
+      case 'document':
+        return 'document-text';
+      case 'case':
+        return 'folder-open';
       default:
-        return "attach";
+        return 'attach';
     }
   };
 
   const handleCall = () => {
+    const call = contentGroup('chat.call');
     showModal({
-      title: "Start Call",
-      message: `Would you like to call ${otherUser?.name || "this physician"}?`,
-      icon: "call",
+      title: call.title,
+      message: call.message(otherUser?.name || 'this physician'),
+      icon: 'call',
       iconColor: colors.success,
       buttons: [
-        { text: "Cancel", style: "cancel" },
+        { text: content('common.cancel'), style: 'cancel' },
         {
-          text: "Voice Call",
+          text: call.voiceCall,
           onPress: () =>
             showModal({
-              title: "Calling...",
-              message: `Connecting to ${otherUser?.name}...`,
-              icon: "call",
+              title: call.calling,
+              message: call.connecting(otherUser?.name || ''),
+              icon: 'call',
               iconColor: colors.success,
-              buttons: [{ text: "End Call", style: "destructive" }],
+              buttons: [{ text: call.endCall, style: 'destructive' }],
             }),
         },
         {
-          text: "Video Call",
+          text: call.videoCall,
           primary: true,
           onPress: () =>
             showModal({
-              title: "Video Call",
-              message: `Starting video call with ${otherUser?.name}...`,
-              icon: "videocam",
+              title: call.videoCall,
+              message: call.startingVideoCall(otherUser?.name || ''),
+              icon: 'videocam',
               iconColor: colors.success,
-              buttons: [{ text: "End Call", style: "destructive" }],
+              buttons: [{ text: call.endCall, style: 'destructive' }],
             }),
         },
       ],
@@ -131,47 +135,48 @@ function ChatScreen() {
   };
 
   const handleMoreOptions = () => {
+    const options = contentGroup('chat.options');
+    const notificationsMuted = contentGroup('chat.notificationsMuted');
+    const clearChat = contentGroup('chat.clearChat');
     showModal({
-      title: "Chat Options",
-      message: "What would you like to do?",
-      icon: "ellipsis-horizontal",
+      title: options.title,
+      message: options.message,
+      icon: 'ellipsis-horizontal',
       buttons: [
         {
-          text: "View Profile",
+          text: options.viewProfile,
           onPress: () => router.push(`/physician/${otherUser?.id}`),
         },
         {
-          text: "Mute Notifications",
+          text: options.muteNotifications,
           onPress: () =>
             showModal({
-              title: "Notifications Muted",
-              message:
-                "You will no longer receive notifications from this conversation.",
-              icon: "notifications-off",
-              buttons: [{ text: "OK", primary: true }],
+              title: notificationsMuted.title,
+              message: notificationsMuted.message,
+              icon: 'notifications-off',
+              buttons: [{ text: content('common.ok'), primary: true }],
             }),
         },
         {
-          text: "Clear Chat",
-          style: "destructive",
+          text: options.clearChat,
+          style: 'destructive',
           onPress: () =>
             showModal({
-              title: "Clear Chat?",
-              message:
-                "This will delete all messages in this conversation. This action cannot be undone.",
-              icon: "trash",
+              title: clearChat.title,
+              message: clearChat.message,
+              icon: 'trash',
               iconColor: colors.error,
               buttons: [
-                { text: "Cancel", style: "cancel" },
+                { text: content('common.cancel'), style: 'cancel' },
                 {
-                  text: "Clear",
-                  style: "destructive",
+                  text: clearChat.clear,
+                  style: 'destructive',
                   onPress: () => setMessages([]),
                 },
               ],
             }),
         },
-        { text: "Cancel", style: "cancel" },
+        { text: content('common.cancel'), style: 'cancel' },
       ],
     });
   };
@@ -180,25 +185,25 @@ function ChatScreen() {
     const loadData = async () => {
       try {
         // Handle new conversation
-        if (id.startsWith("new-")) {
-          const userId = id.replace("new-", "");
-          const user = await callAPI("user$getUserById", userId);
+        if (id.startsWith('new-')) {
+          const userId = id.replace('new-', '');
+          const user = await callAPI('user$getUserById', userId);
           setOtherUser(user);
           setMessages([]);
         } else {
-          const conv = await callAPI("messages$getConversationById", id);
+          const conv = await callAPI('messages$getConversationById', id);
           if (conv) {
             setConversation(conv);
             const other = conv.participants.find(
               (p) => p.id !== currentUser?.id,
             );
             setOtherUser(other || null);
-            const msgs = await callAPI("messages$getMessages", id);
+            const msgs = await callAPI('messages$getMessages', id);
             setMessages(msgs ?? []);
           }
         }
       } catch (error) {
-        console.error("Error loading chat:", error);
+        console.error('Error loading chat:', error);
       } finally {
         setLoading(false);
       }
@@ -211,9 +216,9 @@ function ChatScreen() {
 
     setSending(true);
     const messageContent = attachment
-      ? `${newMessage.trim()}${newMessage.trim() ? "\n" : ""}[Attachment: ${attachment.name}]`
+      ? `${newMessage.trim()}${newMessage.trim() ? '\n' : ''}[Attachment: ${attachment.name}]`
       : newMessage.trim();
-    setNewMessage("");
+    setNewMessage('');
     setAttachment(null);
 
     // Optimistically add message
@@ -221,14 +226,14 @@ function ChatScreen() {
       id: `temp-${Date.now()}`,
       senderId: currentUser.id,
       content: messageContent,
-      status: "sent",
+      status: 'sent',
       createdAt: new Date().toISOString(),
     };
     setMessages((prev) => [...prev, tempMessage]);
 
     try {
       const sentMessage = await callAPI(
-        "messages$sendMessage",
+        'messages$sendMessage',
         conversation?.id || `new-${otherUser?.id}`,
         messageContent,
       );
@@ -240,7 +245,7 @@ function ChatScreen() {
         ),
       );
     } catch (error) {
-      console.error("Error sending message:", error);
+      console.error('Error sending message:', error);
     } finally {
       setSending(false);
     }
@@ -254,7 +259,12 @@ function ChatScreen() {
   };
 
   if (loading || !currentUser) {
-    return <LoadingSpinner fullScreen message="Loading conversation..." />;
+    return (
+      <LoadingSpinner
+        fullScreen
+        message={content('chat.loadingConversation')}
+      />
+    );
   }
 
   const renderMessage = ({ item, index }: { item: Message; index: number }) => {
@@ -275,7 +285,7 @@ function ChatScreen() {
                 },
               ]}
             >
-              {formatDateAndTime(item.createdAt, "createdAtDate")}
+              {formatDateAndTime(item.createdAt, 'createdAtDate', locale)}
             </Text>
           </View>
         )}
@@ -287,7 +297,7 @@ function ChatScreen() {
         >
           {!isOwn && (
             <Avatar
-              name={otherUser?.name || ""}
+              name={otherUser?.name || ''}
               uri={otherUser?.avatar}
               size="sm"
             />
@@ -309,7 +319,7 @@ function ChatScreen() {
             <Text
               style={[
                 styles.messageText,
-                isOwn ? { color: "#FFFFFF" } : { color: colors.text.primary },
+                isOwn ? { color: '#FFFFFF' } : { color: colors.text.primary },
               ]}
             >
               {item.content}
@@ -319,30 +329,33 @@ function ChatScreen() {
                 style={[
                   styles.messageTime,
                   isOwn
-                    ? { color: "rgba(255,255,255,0.7)" }
+                    ? { color: 'rgba(255,255,255,0.7)' }
                     : { color: colors.text.tertiary },
                 ]}
               >
-                {formatDateAndTime(item.createdAt, "time")}
+                {formatDateAndTime(item.createdAt, 'time', locale)}
               </Text>
-              {isOwn && (
-                <Ionicons
-                  name={
-                    item.status === "read"
-                      ? "checkmark-done"
-                      : item.status === "delivered"
-                        ? "checkmark-done"
-                        : "checkmark"
+              {isOwn &&
+                (() => {
+                  let iconName: 'checkmark-done' | 'checkmark';
+                  if (item.status === 'read' || item.status === 'delivered') {
+                    iconName = 'checkmark-done';
+                  } else {
+                    iconName = 'checkmark';
                   }
-                  size={14}
-                  color={
-                    item.status === "read"
-                      ? "rgba(255,255,255,0.9)"
-                      : "rgba(255,255,255,0.6)"
-                  }
-                  style={styles.statusIcon}
-                />
-              )}
+                  const iconColor =
+                    item.status === 'read'
+                      ? 'rgba(255,255,255,0.9)'
+                      : 'rgba(255,255,255,0.6)';
+                  return (
+                    <Ionicons
+                      name={iconName}
+                      size={14}
+                      color={iconColor}
+                      style={styles.statusIcon}
+                    />
+                  );
+                })()}
             </View>
           </View>
         </View>
@@ -358,7 +371,11 @@ function ChatScreen() {
           { backgroundColor: colors.background.primary },
         ]}
       >
-        <Header title="Chat" showBack onBack={() => router.back()} />
+        <Header
+          title={content('chat.title')}
+          showBack
+          onBack={() => router.back()}
+        />
         <View style={styles.errorContainer}>
           <Ionicons
             name="alert-circle-outline"
@@ -366,7 +383,7 @@ function ChatScreen() {
             color={colors.neutral[500]}
           />
           <Text style={[styles.errorText, { color: colors.text.secondary }]}>
-            Conversation not found
+            {content('chat.conversationNotFound')}
           </Text>
         </View>
       </View>
@@ -376,7 +393,7 @@ function ChatScreen() {
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       keyboardVerticalOffset={0}
     >
       {/* Custom Header */}
@@ -421,7 +438,9 @@ function ChatScreen() {
                 },
               ]}
             >
-              {otherUser.isOnline ? "Online" : "Offline"}
+              {otherUser.isOnline
+                ? content('chat.online')
+                : content('chat.offline')}
             </Text>
           </View>
         </TouchableOpacity>
@@ -465,11 +484,11 @@ function ChatScreen() {
               style={[styles.emptySubtitle, { color: colors.text.secondary }]}
             >
               {otherUser.specialization.charAt(0).toUpperCase() +
-                otherUser.specialization.slice(1)}{" "}
+                otherUser.specialization.slice(1)}{' '}
               at {otherUser.hospital}
             </Text>
             <Text style={[styles.emptyHint, { color: colors.text.tertiary }]}>
-              Start the conversation by sending a message
+              {content('chat.startConversation')}
             </Text>
           </View>
         }
@@ -489,7 +508,7 @@ function ChatScreen() {
           <View
             style={[
               styles.attachmentChip,
-              { backgroundColor: colors.primary[500] + "15" },
+              { backgroundColor: colors.primary[500] + '15' },
             ]}
           >
             <Ionicons
@@ -524,7 +543,7 @@ function ChatScreen() {
           {
             paddingBottom: insets.bottom + Sizes.spacing.sm,
             backgroundColor: colors.background.secondary,
-            borderTopColor: attachment ? "transparent" : colors.border.default,
+            borderTopColor: attachment ? 'transparent' : colors.border.default,
           },
         ]}
       >
@@ -546,7 +565,11 @@ function ChatScreen() {
               backgroundColor: colors.background.tertiary,
             },
           ]}
-          placeholder={attachment ? "Add a message..." : "Type a message..."}
+          placeholder={
+            attachment
+              ? content('chat.addMessage')
+              : content('chat.typeMessage')
+          }
           placeholderTextColor={colors.text.tertiary}
           value={newMessage}
           onChangeText={setNewMessage}
@@ -569,7 +592,7 @@ function ChatScreen() {
             name="send"
             size={20}
             color={
-              newMessage.trim() || attachment ? "#FFFFFF" : colors.neutral[500]
+              newMessage.trim() || attachment ? '#FFFFFF' : colors.neutral[500]
             }
           />
         </TouchableOpacity>
@@ -584,8 +607,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background.primary,
   },
   headerContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: Colors.background.secondary,
     paddingHorizontal: Sizes.spacing.md,
     paddingBottom: Sizes.spacing.md,
@@ -598,8 +621,8 @@ const styles = StyleSheet.create({
   },
   headerProfile: {
     flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   headerInfo: {
     marginLeft: Sizes.spacing.sm,
@@ -613,7 +636,7 @@ const styles = StyleSheet.create({
     color: Colors.text.secondary,
   },
   headerActions: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.sm,
   },
   headerAction: {
@@ -621,8 +644,8 @@ const styles = StyleSheet.create({
   },
   errorContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   errorText: {
     ...Typography.title.md,
@@ -634,7 +657,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   dateContainer: {
-    alignItems: "center",
+    alignItems: 'center',
     marginVertical: Sizes.spacing.md,
   },
   dateText: {
@@ -646,21 +669,21 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.full,
   },
   messageContainer: {
-    flexDirection: "row",
+    flexDirection: 'row',
     marginBottom: Sizes.spacing.sm,
-    maxWidth: "80%",
+    maxWidth: '80%',
   },
   ownMessageContainer: {
-    alignSelf: "flex-end",
+    alignSelf: 'flex-end',
   },
   otherMessageContainer: {
-    alignSelf: "flex-start",
+    alignSelf: 'flex-start',
   },
   messageBubble: {
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
     borderRadius: Sizes.borderRadius.lg,
-    maxWidth: "100%",
+    maxWidth: '100%',
   },
   ownMessageBubble: {
     backgroundColor: Colors.primary[600],
@@ -682,9 +705,9 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
   },
   messageFooter: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "flex-end",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
     marginTop: 4,
   },
   messageTime: {
@@ -702,8 +725,8 @@ const styles = StyleSheet.create({
   },
   emptyContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingVertical: Sizes.spacing.xxxl,
   },
   emptyTitle: {
@@ -729,22 +752,22 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.border.default,
   },
   attachmentChip: {
-    flexDirection: "row",
-    alignItems: "center",
-    alignSelf: "flex-start",
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-start',
     gap: Sizes.spacing.xs,
     paddingHorizontal: Sizes.spacing.sm,
     paddingVertical: Sizes.spacing.xs,
     borderRadius: Sizes.borderRadius.md,
-    maxWidth: "80%",
+    maxWidth: '80%',
   },
   attachmentName: {
     ...Typography.label.sm,
     flex: 1,
   },
   inputContainer: {
-    flexDirection: "row",
-    alignItems: "flex-end",
+    flexDirection: 'row',
+    alignItems: 'flex-end',
     padding: Sizes.spacing.md,
     backgroundColor: Colors.background.secondary,
     borderTopWidth: 1,
@@ -770,8 +793,8 @@ const styles = StyleSheet.create({
     height: 44,
     borderRadius: 22,
     backgroundColor: Colors.primary[500],
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 });
 

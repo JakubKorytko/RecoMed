@@ -1,0 +1,72 @@
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import styles from './styles';
+import type { ResourcesProps } from './types';
+
+function Resources({ router }: ResourcesProps) {
+  const { colors } = useTheme();
+  const { contentGroup } = useContent();
+  const resources = contentGroup('helpCenter.resources');
+
+  const resourceItems = [
+    {
+      icon: 'videocam-outline' as const,
+      iconColor: colors.primary[500],
+      title: resources.videoTutorials,
+      subtitle: resources.videoTutorialsSubtitle,
+      onPress: () => {},
+    },
+    {
+      icon: 'newspaper-outline' as const,
+      iconColor: colors.secondary[500],
+      title: resources.blog,
+      subtitle: resources.blogSubtitle,
+      onPress: () => {},
+    },
+    {
+      icon: 'shield-outline' as const,
+      iconColor: colors.success,
+      title: resources.privacyPolicy,
+      subtitle: resources.privacyPolicySubtitle,
+      onPress: () => router.push('/privacy-policy'),
+    },
+    {
+      icon: 'document-text-outline' as const,
+      iconColor: colors.warning,
+      title: resources.termsOfService,
+      subtitle: resources.termsOfServiceSubtitle,
+      onPress: () => router.push('/terms-of-service'),
+    },
+  ];
+
+  return (
+    <View style={styles.grid}>
+      {resourceItems.map((item, index) => (
+        <TouchableOpacity
+          key={index}
+          style={[
+            styles.card,
+            {
+              backgroundColor: colors.background.secondary,
+              borderColor: colors.border.default,
+            },
+          ]}
+          onPress={item.onPress}
+        >
+          <Ionicons name={item.icon} size={28} color={item.iconColor} />
+          <Text style={[styles.title, { color: colors.text.primary }]}>
+            {item.title}
+          </Text>
+          <Text style={[styles.subtitle, { color: colors.text.tertiary }]}>
+            {item.subtitle}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+}
+
+export default Resources;

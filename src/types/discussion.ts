@@ -1,11 +1,7 @@
-import type { User } from "@src/types/user";
+import type { ContentPrimitiveValue } from '@src/content/types';
+import type { User } from '@src/types/user';
 
-type DiscussionCategory =
-  | "drug_interaction"
-  | "diagnosis"
-  | "treatment"
-  | "side_effects"
-  | "general";
+type DiscussionCategory = keyof ContentPrimitiveValue<'discussions.categories'>;
 
 interface Discussion {
   id: string;

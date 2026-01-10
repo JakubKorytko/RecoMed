@@ -1,11 +1,11 @@
-import { StyleSheet } from "react-native";
-import Typography from "@src/theme/typography";
-import Sizes from "@src/theme/sizes";
+import { StyleSheet } from 'react-native';
+import Typography from '@src/theme/typography';
+import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    alignItems: 'flex-start',
     padding: Sizes.spacing.lg,
     borderBottomWidth: 1,
   },
@@ -14,24 +14,24 @@ const styles = StyleSheet.create({
     marginLeft: Sizes.spacing.md,
   },
   header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: 4,
   },
   name: {
     ...Typography.title.sm,
   },
   unreadName: {
-    fontWeight: "700",
+    fontWeight: '700',
   },
   time: {
     ...Typography.body.sm,
   },
   messageRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     marginBottom: 4,
   },
   message: {
@@ -46,14 +46,14 @@ const styles = StyleSheet.create({
     minWidth: 20,
     height: 20,
     borderRadius: 10,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     paddingHorizontal: Sizes.spacing.xs,
   },
   unreadCount: {
     ...Typography.label.sm,
-    color: "#FFFFFF",
-    fontWeight: "700",
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
 });
 

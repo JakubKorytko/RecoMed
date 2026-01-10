@@ -1,14 +1,15 @@
-import { Text, TouchableOpacity, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import React, { useState } from "react";
-import { useRouter } from "expo-router";
-import CommentInput from "#app/Cases/CaseComments/CommentInput";
-import Card from "@components/Card";
-import Avatar from "@components/Avatar";
-import { formatDateAndTime } from "@src/utils/formatters";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import type { MedicalCase } from "@src/types/case";
+import { Text, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import React, { useState } from 'react';
+import { useRouter } from 'expo-router';
+import CommentInput from '#app/Cases/CaseComments/CommentInput';
+import Card from '@components/Card';
+import Avatar from '@components/Avatar';
+import { formatDateAndTime } from '@src/utils/formatters';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import styles from './styles';
+import type { MedicalCase } from '@src/types/case';
 
 function CaseComments({
   caseData,
@@ -18,6 +19,7 @@ function CaseComments({
   onReply: (commentId: string, authorName: string) => void;
 }) {
   const { colors } = useTheme();
+  const { content, locale } = useContent();
   const [likedComments, setLikedComments] = useState<Set<string>>(new Set());
   const router = useRouter();
 
@@ -36,7 +38,7 @@ function CaseComments({
   return (
     <View style={styles.commentsSection}>
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-        Comments ({caseData.comments.length})
+        {content('cases.comments', caseData.comments.length)}
       </Text>
       {caseData.comments.map((comment) => (
         <Card key={comment.id} style={styles.commentCard}>
@@ -62,7 +64,7 @@ function CaseComments({
                 <Text
                   style={[styles.commentTime, { color: colors.text.tertiary }]}
                 >
-                  {formatDateAndTime(comment.createdAt, "date")}
+                  {formatDateAndTime(comment.createdAt, 'date', locale)}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -70,7 +72,7 @@ function CaseComments({
               <View
                 style={[
                   styles.acceptedBadge,
-                  { backgroundColor: colors.success + "15" },
+                  { backgroundColor: colors.success + '15' },
                 ]}
               >
                 <Ionicons
@@ -79,7 +81,7 @@ function CaseComments({
                   color={colors.success}
                 />
                 <Text style={[styles.acceptedText, { color: colors.success }]}>
-                  Accepted
+                  {content('cases.accepted')}
                 </Text>
               </View>
             )}
@@ -95,7 +97,7 @@ function CaseComments({
               onPress={() => handleCommentLike(comment.id)}
             >
               <Ionicons
-                name={likedComments.has(comment.id) ? "heart" : "heart-outline"}
+                name={likedComments.has(comment.id) ? 'heart' : 'heart-outline'}
                 size={16}
                 color={
                   likedComments.has(comment.id)
@@ -128,7 +130,7 @@ function CaseComments({
                   { color: colors.text.tertiary },
                 ]}
               >
-                Reply
+                {content('cases.reply')}
               </Text>
             </TouchableOpacity>
           </View>

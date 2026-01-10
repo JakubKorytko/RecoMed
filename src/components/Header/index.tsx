@@ -1,11 +1,11 @@
-import React from "react";
-import { View, Text, TouchableOpacity } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useTheme } from "@src/context/ThemeContext";
-import Sizes from "@src/theme/sizes";
-import styles from "./styles";
-import type { HeaderProps } from "./types";
+import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '@src/context/ThemeContext';
+import Sizes from '@src/theme/sizes';
+import styles from './styles';
+import type { HeaderProps } from './types';
 
 const Header = ({
   title,
@@ -86,7 +86,7 @@ const Header = ({
                     <Text
                       style={[styles.badgeText, { color: colors.text.primary }]}
                     >
-                      {action.badge > 9 ? "9+" : action.badge}
+                      {action.badge > 9 ? '9+' : action.badge}
                     </Text>
                   </View>
                 )}

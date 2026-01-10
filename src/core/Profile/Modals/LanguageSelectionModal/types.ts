@@ -1,4 +1,4 @@
-import type { Language } from "@src/content/types";
+import type { Language } from '@src/content/types';
 
 type LanguageSelectionModalProps = {
   visible: boolean;

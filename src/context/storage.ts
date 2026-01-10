@@ -1,4 +1,4 @@
-import type { StorageValues } from "@src/context/storageKeys";
+import type { StorageValues } from '@src/context/storageKeys';
 
 declare global {
   var __RecoStorage: Partial<StorageValues>;
@@ -8,7 +8,7 @@ declare global {
 const storage = {
   getItem: <T extends keyof StorageValues>(key: T): StorageValues[T] | null => {
     try {
-      if (typeof global !== "undefined" && global.__RecoStorage) {
+      if (typeof global !== 'undefined' && global.__RecoStorage) {
         return global.__RecoStorage[key] || null;
       }
       return null;
@@ -21,7 +21,7 @@ const storage = {
     value: StorageValues[T],
   ): void => {
     try {
-      if (typeof global !== "undefined") {
+      if (typeof global !== 'undefined') {
         if (!global.__RecoStorage) {
           global.__RecoStorage = {};
         }

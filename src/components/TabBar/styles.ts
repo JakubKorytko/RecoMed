@@ -1,17 +1,17 @@
-import { StyleSheet } from "react-native";
-import Typography from "@src/theme/typography";
-import Sizes from "@src/theme/sizes";
+import { StyleSheet } from 'react-native';
+import Typography from '@src/theme/typography';
+import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
+    flexDirection: 'row',
     paddingHorizontal: Sizes.spacing.lg,
     paddingVertical: Sizes.spacing.sm,
     gap: Sizes.spacing.sm,
   },
   tab: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: Sizes.spacing.lg,
     paddingVertical: Sizes.spacing.sm,
     borderRadius: Sizes.borderRadius.full,
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
     borderRadius: Sizes.borderRadius.full,
     minWidth: 20,
-    alignItems: "center",
+    alignItems: 'center',
   },
   countText: {
     ...Typography.label.sm,

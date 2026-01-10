@@ -1,11 +1,11 @@
 type DrugCategory =
-  | "cardiovascular"
-  | "antibiotics"
-  | "pain_relief"
-  | "diabetes"
-  | "mental_health"
-  | "respiratory"
-  | "gastrointestinal";
+  | 'cardiovascular'
+  | 'antibiotics'
+  | 'pain_relief'
+  | 'diabetes'
+  | 'mental_health'
+  | 'respiratory'
+  | 'gastrointestinal';
 
 interface DrugInfo {
   id: string;
@@ -25,7 +25,7 @@ interface DrugInfo {
 interface DrugInteraction {
   drugId: string;
   drugName: string;
-  severity: "mild" | "moderate" | "severe";
+  severity: 'mild' | 'moderate' | 'severe';
   description: string;
 }
 

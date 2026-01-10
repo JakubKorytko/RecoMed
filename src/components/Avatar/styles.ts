@@ -1,5 +1,5 @@
-import { StyleSheet } from "react-native";
-import type { SizeVariants } from "@src/theme/types";
+import { StyleSheet } from 'react-native';
+import type { SizeVariants } from '@src/theme/types';
 
 const avatarSizes = {
   sm: {
@@ -22,18 +22,18 @@ const avatarSizes = {
 
 const styles = StyleSheet.create({
   container: {
-    position: "relative",
+    position: 'relative',
   },
   image: {},
   fallback: {
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   initials: {
-    fontWeight: "600",
+    fontWeight: '600',
   },
   statusIndicator: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     right: 0,
   },

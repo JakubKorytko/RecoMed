@@ -5,80 +5,80 @@
 const SharedColors = {
   // Primary palette - Deep teal/emerald medical theme
   primary: {
-    50: "#E6FAF5",
-    100: "#B3F0E3",
-    200: "#80E6D0",
-    300: "#4DDCBE",
-    400: "#26D4AF",
-    500: "#0FBE9F", // Main primary
-    600: "#0CA788",
-    700: "#098A70",
-    800: "#066D59",
-    900: "#034F41",
+    50: '#E6FAF5',
+    100: '#B3F0E3',
+    200: '#80E6D0',
+    300: '#4DDCBE',
+    400: '#26D4AF',
+    500: '#0FBE9F', // Main primary
+    600: '#0CA788',
+    700: '#098A70',
+    800: '#066D59',
+    900: '#034F41',
   },
 
   // Secondary palette - Warm coral for accents
   secondary: {
-    50: "#FFF0ED",
-    100: "#FFD6CC",
-    200: "#FFB8A8",
-    300: "#FF9985",
-    400: "#FF7A62",
-    500: "#FF5C40", // Main secondary
-    600: "#E64A30",
-    700: "#CC3920",
-    800: "#B32810",
-    900: "#991800",
+    50: '#FFF0ED',
+    100: '#FFD6CC',
+    200: '#FFB8A8',
+    300: '#FF9985',
+    400: '#FF7A62',
+    500: '#FF5C40', // Main secondary
+    600: '#E64A30',
+    700: '#CC3920',
+    800: '#B32810',
+    900: '#991800',
   },
 
   // Neutral palette - Slate grays
   neutral: {
-    50: "#F8FAFC",
-    100: "#F1F5F9",
-    200: "#E2E8F0",
-    300: "#CBD5E1",
-    400: "#94A3B8",
-    500: "#64748B",
-    600: "#475569",
-    700: "#334155",
-    800: "#1E293B",
-    900: "#0F172A",
+    50: '#F8FAFC',
+    100: '#F1F5F9',
+    200: '#E2E8F0',
+    300: '#CBD5E1',
+    400: '#94A3B8',
+    500: '#64748B',
+    600: '#475569',
+    700: '#334155',
+    800: '#1E293B',
+    900: '#0F172A',
   },
 
   // Semantic colors
-  success: "#10B981",
-  warning: "#F59E0B",
-  error: "#EF4444",
-  info: "#3B82F6",
+  success: '#10B981',
+  warning: '#F59E0B',
+  error: '#EF4444',
+  info: '#3B82F6',
 
   // Special colors
   gradient: {
-    start: "#0FBE9F",
-    end: "#06B6D4",
+    start: '#0FBE9F',
+    end: '#06B6D4',
   },
 
   // Status indicators
   status: {
-    online: "#10B981",
-    offline: "#64748B",
-    busy: "#EF4444",
-    away: "#F59E0B",
+    online: '#10B981',
+    offline: '#64748B',
+    busy: '#EF4444',
+    away: '#F59E0B',
   },
 
   // Medical specialization colors
   specializations: {
-    cardiology: "#EF4444",
-    neurology: "#8B5CF6",
-    oncology: "#F97316",
-    pediatrics: "#10B981",
-    radiology: "#3B82F6",
-    surgery: "#EC4899",
-    emergency: "#DC2626",
-    internal: "#0EA5E9",
-    dermatology: "#FF5722",
-    psychiatry: "#FFAB00",
-    orthopedics: "#64DD17",
-    gastroenterology: "#0FBE9F",
+    cardiology: '#EF4444',
+    neurology: '#8B5CF6',
+    oncology: '#F97316',
+    pediatrics: '#10B981',
+    radiology: '#3B82F6',
+    surgery: '#EC4899',
+    emergency: '#DC2626',
+    internal: '#0EA5E9',
+    dermatology: '#FF5722',
+    psychiatry: '#FFAB00',
+    orthopedics: '#64DD17',
+    gastroenterology: '#0FBE9F',
   },
 };
 
@@ -88,27 +88,27 @@ const DarkColors = {
 
   // Background colors
   background: {
-    primary: "#0F172A",
-    secondary: "#1E293B",
-    tertiary: "#334155",
-    card: "#1E293B",
-    elevated: "#334155",
+    primary: '#0F172A',
+    secondary: '#1E293B',
+    tertiary: '#334155',
+    card: '#1E293B',
+    elevated: '#334155',
   },
 
   // Text colors
   text: {
-    primary: "#F8FAFC",
-    secondary: "#94A3B8",
-    tertiary: "#64748B",
-    inverse: "#0F172A",
-    accent: "#0FBE9F",
+    primary: '#F8FAFC',
+    secondary: '#94A3B8',
+    tertiary: '#64748B',
+    inverse: '#0F172A',
+    accent: '#0FBE9F',
   },
 
   // Border colors
   border: {
-    default: "#334155",
-    light: "#475569",
-    focus: "#0FBE9F",
+    default: '#334155',
+    light: '#475569',
+    focus: '#0FBE9F',
   },
 };
 
@@ -118,27 +118,27 @@ const LightColors = {
 
   // Background colors
   background: {
-    primary: "#FFFFFF",
-    secondary: "#F8FAFC",
-    tertiary: "#F1F5F9",
-    card: "#FFFFFF",
-    elevated: "#FFFFFF",
+    primary: '#FFFFFF',
+    secondary: '#F8FAFC',
+    tertiary: '#F1F5F9',
+    card: '#FFFFFF',
+    elevated: '#FFFFFF',
   },
 
   // Text colors
   text: {
-    primary: "#0F172A",
-    secondary: "#475569",
-    tertiary: "#64748B",
-    inverse: "#F8FAFC",
-    accent: "#0CA788",
+    primary: '#0F172A',
+    secondary: '#475569',
+    tertiary: '#64748B',
+    inverse: '#F8FAFC',
+    accent: '#0CA788',
   },
 
   // Border colors
   border: {
-    default: "#E2E8F0",
-    light: "#CBD5E1",
-    focus: "#0FBE9F",
+    default: '#E2E8F0',
+    light: '#CBD5E1',
+    focus: '#0FBE9F',
   },
 };
 

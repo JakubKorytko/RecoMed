@@ -1,17 +1,17 @@
-import { StyleSheet } from "react-native";
-import Typography from "@src/theme/typography";
-import Sizes from "@src/theme/sizes";
+import { StyleSheet } from 'react-native';
+import Typography from '@src/theme/typography';
+import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
   header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "flex-start",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     marginBottom: Sizes.spacing.md,
   },
   authorInfo: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     flex: 1,
   },
   authorTextContainer: {
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   badges: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.xs,
   },
   title: {
@@ -39,8 +39,8 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.md,
   },
   patientInfo: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
     borderRadius: Sizes.borderRadius.sm,
@@ -57,8 +57,8 @@ const styles = StyleSheet.create({
     marginHorizontal: Sizes.spacing.sm,
   },
   imagesPreview: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: Sizes.spacing.md,
   },
   imagesText: {
@@ -66,8 +66,8 @@ const styles = StyleSheet.create({
     marginLeft: Sizes.spacing.xs,
   },
   tags: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: Sizes.spacing.xs,
     marginBottom: Sizes.spacing.md,
   },
@@ -80,19 +80,19 @@ const styles = StyleSheet.create({
     ...Typography.body.sm,
   },
   footer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingTop: Sizes.spacing.md,
     borderTopWidth: 1,
   },
   stats: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.lg,
   },
   stat: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.xs,
   },
   statText: {
@@ -105,7 +105,7 @@ const styles = StyleSheet.create({
   },
   statusText: {
     ...Typography.label.sm,
-    fontWeight: "600",
+    fontWeight: '600',
   },
 });
 

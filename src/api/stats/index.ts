@@ -1,7 +1,7 @@
 // ============ Stats API ============
-import { simulateAPIOperation } from "@api/helpers";
-import mockUsers from "@api/user/data";
-import type { API } from "@api/types";
+import { simulateAPIOperation } from '@api/helpers';
+import mockUsers from '@api/user/users';
+import type { API } from '@api/types';
 
 const statsApi = {
   $getUserStats: async (

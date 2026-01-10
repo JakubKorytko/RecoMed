@@ -1,5 +1,5 @@
-import type { Simplify, UnionToIntersection, ValueOf } from "type-fest";
-import type availableAPIs from "./availableAPIs";
+import type { Simplify, UnionToIntersection, ValueOf } from 'type-fest';
+import type availableAPIs from './availableAPIs';
 
 type MethodName = `$${string}`;
 type InternalName = `_${string}`;

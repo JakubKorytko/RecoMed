@@ -1,9 +1,9 @@
-const normalizeSize = (size: "sm" | "lg") => {
+const normalizeSize = (size: 'sm' | 'lg') => {
   switch (size) {
-    case "sm":
-      return "small";
-    case "lg":
-      return "large";
+    case 'sm':
+      return 'small';
+    case 'lg':
+      return 'large';
   }
 };
 

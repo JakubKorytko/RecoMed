@@ -1,11 +1,12 @@
-import { Modal, Text, TouchableOpacity, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import values from "@src/values";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import type { Language } from "@src/content/types";
-import type { LanguageSelectionModalProps } from "./types";
+import { Modal, Text, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import values from '@src/values';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import styles from './styles';
+import type { Language } from '@src/content/types';
+import type { LanguageSelectionModalProps } from './types';
 
 function LanguageSelectionModal({
   visible,
@@ -14,6 +15,7 @@ function LanguageSelectionModal({
   selectedLanguage,
 }: LanguageSelectionModalProps) {
   const { colors } = useTheme();
+  const { content } = useContent();
 
   return (
     <Modal
@@ -37,7 +39,7 @@ function LanguageSelectionModal({
           ]}
         >
           <Text style={[styles.modalTitle, { color: colors.text.primary }]}>
-            Select Language
+            {content('profile.languageSelection.selectLanguage')}
           </Text>
           {Object.entries(values.languages).map(([lang, label]) => (
             <TouchableOpacity
@@ -45,7 +47,7 @@ function LanguageSelectionModal({
               style={[
                 styles.languageOption,
                 selectedLanguage === lang && {
-                  backgroundColor: colors.primary[500] + "15",
+                  backgroundColor: colors.primary[500] + '15',
                 },
               ]}
               onPress={() => onSelect(lang as Language)}
@@ -56,7 +58,7 @@ function LanguageSelectionModal({
                   { color: colors.text.secondary },
                   selectedLanguage === lang && {
                     color: colors.primary[500],
-                    fontWeight: "600",
+                    fontWeight: '600',
                   },
                 ]}
               >
@@ -81,7 +83,7 @@ function LanguageSelectionModal({
             <Text
               style={[styles.modalCancelText, { color: colors.text.tertiary }]}
             >
-              Cancel
+              {content('common.cancel')}
             </Text>
           </TouchableOpacity>
         </View>

@@ -1,4 +1,4 @@
-import type { Get, UnknownRecord } from "type-fest";
+import type { Get, Paths, UnknownRecord } from 'type-fest';
 
 type LeafPath<T> = T extends UnknownRecord
   ? {
@@ -10,4 +10,10 @@ type LeafPath<T> = T extends UnknownRecord
 
 type LeafValue<O extends object, P extends LeafPath<O>> = Get<O, P>;
 
-export type { LeafPath, LeafValue };
+type GroupPath<T> = T extends UnknownRecord
+  ? Exclude<Paths<T>, Paths<T, { leavesOnly: true }>>
+  : never;
+
+type GroupValue<O extends object, P extends GroupPath<O>> = Get<O, P>;
+
+export type { LeafPath, LeafValue, GroupPath, GroupValue };

@@ -1,18 +1,20 @@
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { Text, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import { capitalize, formatDateAndTime } from "@src/utils/formatters";
-import Avatar from "@components/Avatar";
-import Badge from "@components/Badge";
-import Card from "@components/Card";
-import values from "@src/values";
-import styles from "./styles";
-import { getStatusColors } from "./helpers";
-import type { CaseCardProps } from "./types";
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import { capitalize, formatDateAndTime } from '@src/utils/formatters';
+import Avatar from '@components/Avatar';
+import Badge from '@components/Badge';
+import Card from '@components/Card';
+import { useContent } from '@src/context/ContentContext';
+import styles from './styles';
+import { getStatusColors } from './helpers';
+import type { CaseCardProps } from './types';
 
 const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
   const { colors } = useTheme();
+  const { contentGroup, locale } = useContent();
+
   const statusColors = getStatusColors(colors);
 
   return (
@@ -33,8 +35,8 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
             <Text
               style={[styles.specialization, { color: colors.text.secondary }]}
             >
-              {capitalize(caseData.author.specialization)} •{" "}
-              {formatDateAndTime(caseData.createdAt, "relativeDate")}
+              {capitalize(caseData.author.specialization)} •{' '}
+              {formatDateAndTime(caseData.createdAt, 'relativeDate', locale)}
             </Text>
           </View>
         </View>
@@ -72,7 +74,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
           style={[styles.separator, { backgroundColor: colors.neutral[500] }]}
         />
         <Text style={[styles.patientText, { color: colors.text.secondary }]}>
-          {caseData.symptoms.slice(0, 3).join(", ")}
+          {caseData.symptoms.slice(0, 3).join(', ')}
           {caseData.symptoms.length > 3 && ` +${caseData.symptoms.length - 3}`}
         </Text>
       </View>
@@ -86,7 +88,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
           />
           <Text style={[styles.imagesText, { color: colors.primary[400] }]}>
             {caseData.images.length} medical image
-            {caseData.images.length > 1 ? "s" : ""}
+            {caseData.images.length > 1 ? 's' : ''}
           </Text>
         </View>
       )}
@@ -152,7 +154,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
               { color: statusColors[caseData.status].text },
             ]}
           >
-            {values.case.status[caseData.status]}
+            {contentGroup('cases.status')[caseData.status]}
           </Text>
         </View>
       </View>

@@ -1,10 +1,10 @@
-import React from "react";
-import { View, Text } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { useTheme } from "@src/context/ThemeContext";
-import Button from "@components/Button";
-import styles from "./styles";
-import type { EmptyStateProps } from "./types";
+import React from 'react';
+import { View, Text } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '@src/context/ThemeContext';
+import Button from '@components/Button';
+import styles from './styles';
+import type { EmptyStateProps } from './types';
 
 const EmptyState = ({
   icon,

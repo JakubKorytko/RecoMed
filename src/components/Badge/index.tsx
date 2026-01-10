@@ -1,13 +1,13 @@
-import React from "react";
-import { Text, View } from "react-native";
-import Sizes from "@src/theme/sizes";
-import styles, { variantColors, badgeSizes } from "./styles";
-import type { BadgeProps } from "./types";
+import React from 'react';
+import { Text, View } from 'react-native';
+import Sizes from '@src/theme/sizes';
+import styles, { variantColors, badgeSizes } from './styles';
+import type { BadgeProps } from './types';
 
 const Badge = ({
   label,
-  variant = "primary",
-  size = "sm",
+  variant = 'primary',
+  size = 'sm',
   style,
   icon,
 }: BadgeProps) => {

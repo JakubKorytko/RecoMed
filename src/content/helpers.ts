@@ -1,9 +1,13 @@
-import type { Join } from "type-fest";
+import type { Join } from 'type-fest';
 
-const squash = <T extends readonly string[]>(...list: T): Join<T, "\n"> => {
-  return list.join("\n") as Join<T, "\n">;
+const squash = <T extends readonly string[]>(...list: T): Join<T, '\n'> => {
+  return list.join('\n') as Join<T, '\n'>;
 };
 
-squash._ = "" as const;
+const merge = <T extends readonly string[]>(...list: T): Join<T, ' '> => {
+  return list.join(' ') as Join<T, ' '>;
+};
 
-export { squash };
+squash._ = '' as const;
+
+export { squash, merge };

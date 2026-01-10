@@ -1,8 +1,8 @@
-import type React from "react";
-import type { Ionicons } from "@expo/vector-icons";
-import type { ViewStyle } from "react-native";
+import type React from 'react';
+import type { Ionicons } from '@expo/vector-icons';
+import type { ViewStyle } from 'react-native';
 
-type InfoBannerVariant = "info" | "warning" | "error" | "success";
+type InfoBannerVariant = 'info' | 'warning' | 'error' | 'success';
 
 interface InfoBannerProps {
   title: string;

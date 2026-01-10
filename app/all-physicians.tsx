@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -6,39 +6,33 @@ import {
   ScrollView,
   TouchableOpacity,
   RefreshControl,
-} from "react-native";
-import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-import Colors from "@src/theme/colors";
-import Sizes from "@src/theme/sizes";
-import Typography from "@src/theme/typography";
-import { useTheme } from "@src/context/ThemeContext";
-import Header from "@components/Header";
-import SearchBar from "@components/SearchBar";
-import LoadingSpinner from "@components/LoadingSpinner";
-import Avatar from "@components/Avatar";
-import { useAPI } from "@api";
+} from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import Colors from '@src/theme/colors';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import Header from '@components/Header';
+import SearchBar from '@components/SearchBar';
+import LoadingSpinner from '@components/LoadingSpinner';
+import Avatar from '@components/Avatar';
+import { useAPI } from '@api';
 
-const SPECIALIZATION_FILTERS = [
-  { key: "all", label: "All" },
-  { key: "cardiology", label: "Cardiology" },
-  { key: "neurology", label: "Neurology" },
-  { key: "oncology", label: "Oncology" },
-  { key: "pediatrics", label: "Pediatrics" },
-  { key: "surgery", label: "Surgery" },
-  { key: "radiology", label: "Radiology" },
-];
+// Specialization filters will be built dynamically using translations
 
-type SortOption = "reputation" | "name" | "online";
+type SortOption = 'reputation' | 'name' | 'online';
 
 function AllPhysiciansScreen() {
   const router = useRouter();
   const { colors } = useTheme();
-  const [physicians, refetchPhysicians] = useAPI("user$getAllPhysicians");
+  const { content, contentGroup } = useContent();
+  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians');
   const [refreshing, setRefreshing] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedFilter, setSelectedFilter] = useState("all");
-  const [sortBy, setSortBy] = useState<SortOption>("reputation");
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedFilter, setSelectedFilter] = useState('all');
+  const [sortBy, setSortBy] = useState<SortOption>('reputation');
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -47,12 +41,19 @@ function AllPhysiciansScreen() {
   };
 
   if (!physicians) {
-    return <LoadingSpinner fullScreen message="Loading physicians..." />;
+    return (
+      <LoadingSpinner
+        fullScreen
+        message={content('physician.all.loadingPhysicians')}
+      />
+    );
   }
+
+  const filters = contentGroup('physician.all.filters');
 
   const filteredPhysicians = physicians
     .filter((p) => {
-      if (selectedFilter !== "all" && p.specialization !== selectedFilter)
+      if (selectedFilter !== 'all' && p.specialization !== selectedFilter)
         return false;
       if (searchQuery) {
         const query = searchQuery.toLowerCase();
@@ -66,11 +67,11 @@ function AllPhysiciansScreen() {
     })
     .sort((a, b) => {
       switch (sortBy) {
-        case "reputation":
+        case 'reputation':
           return b.reputation - a.reputation;
-        case "name":
+        case 'name':
           return a.name.localeCompare(b.name);
-        case "online":
+        case 'online':
           return (b.isOnline ? 1 : 0) - (a.isOnline ? 1 : 0);
         default:
           return 0;
@@ -84,8 +85,8 @@ function AllPhysiciansScreen() {
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
       <Header
-        title="All Physicians"
-        subtitle={`${physicians.length} registered`}
+        title={content('physician.all.title')}
+        subtitle={content('physician.all.registered', physicians.length)}
         showBack
         onBack={() => router.back()}
       />
@@ -109,7 +110,7 @@ function AllPhysiciansScreen() {
           <SearchBar
             value={searchQuery}
             onChangeText={setSearchQuery}
-            placeholder="Search physicians..."
+            placeholder={content('physician.all.searchPlaceholder')}
           />
         </View>
 
@@ -122,7 +123,7 @@ function AllPhysiciansScreen() {
             ]}
           />
           <Text style={[styles.onlineText, { color: colors.success }]}>
-            {onlineCount} physicians online
+            {content('physician.all.physiciansOnline', onlineCount)}
           </Text>
         </View>
 
@@ -132,30 +133,40 @@ function AllPhysiciansScreen() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.filtersScroll}
         >
-          {SPECIALIZATION_FILTERS.map((filter) => (
+          {(
+            [
+              'all',
+              'cardiology',
+              'neurology',
+              'oncology',
+              'pediatrics',
+              'surgery',
+              'radiology',
+            ] as const
+          ).map((key) => (
             <TouchableOpacity
-              key={filter.key}
+              key={key}
               style={[
                 styles.filterChip,
                 {
                   backgroundColor: colors.background.secondary,
                   borderColor: colors.border.default,
                 },
-                selectedFilter === filter.key && {
+                selectedFilter === key && {
                   backgroundColor: colors.primary[500],
                   borderColor: colors.primary[500],
                 },
               ]}
-              onPress={() => setSelectedFilter(filter.key)}
+              onPress={() => setSelectedFilter(key)}
             >
               <Text
                 style={[
                   styles.filterText,
                   { color: colors.text.secondary },
-                  selectedFilter === filter.key && { color: "#FFFFFF" },
+                  selectedFilter === key && { color: '#FFFFFF' },
                 ]}
               >
-                {filter.label}
+                {filters[key]}
               </Text>
             </TouchableOpacity>
           ))}
@@ -164,24 +175,24 @@ function AllPhysiciansScreen() {
         {/* Sort Options */}
         <View style={styles.sortContainer}>
           <Text style={[styles.sortLabel, { color: colors.text.tertiary }]}>
-            Sort by:
+            {content('physician.all.sortBy')}
           </Text>
           <View style={styles.sortOptions}>
             <TouchableOpacity
               style={[
                 styles.sortButton,
                 { backgroundColor: colors.background.secondary },
-                sortBy === "reputation" && {
-                  backgroundColor: colors.primary[500] + "20",
+                sortBy === 'reputation' && {
+                  backgroundColor: colors.primary[500] + '20',
                 },
               ]}
-              onPress={() => setSortBy("reputation")}
+              onPress={() => setSortBy('reputation')}
             >
               <Ionicons
                 name="star-outline"
                 size={14}
                 color={
-                  sortBy === "reputation"
+                  sortBy === 'reputation'
                     ? colors.primary[500]
                     : colors.text.secondary
                 }
@@ -190,27 +201,27 @@ function AllPhysiciansScreen() {
                 style={[
                   styles.sortText,
                   { color: colors.text.secondary },
-                  sortBy === "reputation" && { color: colors.primary[500] },
+                  sortBy === 'reputation' && { color: colors.primary[500] },
                 ]}
               >
-                Reputation
+                {content('physician.all.reputation')}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[
                 styles.sortButton,
                 { backgroundColor: colors.background.secondary },
-                sortBy === "name" && {
-                  backgroundColor: colors.primary[500] + "20",
+                sortBy === 'name' && {
+                  backgroundColor: colors.primary[500] + '20',
                 },
               ]}
-              onPress={() => setSortBy("name")}
+              onPress={() => setSortBy('name')}
             >
               <Ionicons
                 name="text-outline"
                 size={14}
                 color={
-                  sortBy === "name"
+                  sortBy === 'name'
                     ? colors.primary[500]
                     : colors.text.secondary
                 }
@@ -219,27 +230,27 @@ function AllPhysiciansScreen() {
                 style={[
                   styles.sortText,
                   { color: colors.text.secondary },
-                  sortBy === "name" && { color: colors.primary[500] },
+                  sortBy === 'name' && { color: colors.primary[500] },
                 ]}
               >
-                Name
+                {content('physician.all.name')}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={[
                 styles.sortButton,
                 { backgroundColor: colors.background.secondary },
-                sortBy === "online" && {
-                  backgroundColor: colors.primary[500] + "20",
+                sortBy === 'online' && {
+                  backgroundColor: colors.primary[500] + '20',
                 },
               ]}
-              onPress={() => setSortBy("online")}
+              onPress={() => setSortBy('online')}
             >
               <Ionicons
                 name="radio-button-on-outline"
                 size={14}
                 color={
-                  sortBy === "online"
+                  sortBy === 'online'
                     ? colors.primary[500]
                     : colors.text.secondary
                 }
@@ -248,10 +259,10 @@ function AllPhysiciansScreen() {
                 style={[
                   styles.sortText,
                   { color: colors.text.secondary },
-                  sortBy === "online" && { color: colors.primary[500] },
+                  sortBy === 'online' && { color: colors.primary[500] },
                 ]}
               >
-                Online
+                {content('physician.all.online')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -267,7 +278,7 @@ function AllPhysiciansScreen() {
                 color={colors.neutral[500]}
               />
               <Text style={[styles.emptyText, { color: colors.text.tertiary }]}>
-                No physicians found
+                {content('physician.all.noPhysiciansFound')}
               </Text>
             </View>
           ) : (
@@ -321,7 +332,7 @@ function AllPhysiciansScreen() {
                   <View
                     style={[
                       styles.reputationBadge,
-                      { backgroundColor: colors.warning + "15" },
+                      { backgroundColor: colors.warning + '15' },
                     ]}
                   >
                     <Ionicons name="star" size={12} color={colors.warning} />
@@ -363,8 +374,8 @@ const styles = StyleSheet.create({
     paddingBottom: Sizes.spacing.sm,
   },
   onlineStatusBar: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.md,
     gap: Sizes.spacing.sm,
@@ -404,8 +415,8 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
   },
   sortContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.lg,
     gap: Sizes.spacing.md,
@@ -415,12 +426,12 @@ const styles = StyleSheet.create({
     color: Colors.text.tertiary,
   },
   sortOptions: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.sm,
   },
   sortButton: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.xs,
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.xs,
@@ -428,7 +439,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background.secondary,
   },
   sortButtonActive: {
-    backgroundColor: Colors.primary[500] + "20",
+    backgroundColor: Colors.primary[500] + '20',
   },
   sortText: {
     ...Typography.label.sm,
@@ -441,8 +452,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.lg,
   },
   physicianCard: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: Colors.background.secondary,
     padding: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.lg,
@@ -469,14 +480,14 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   physicianStats: {
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
     gap: Sizes.spacing.sm,
   },
   reputationBadge: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 4,
-    backgroundColor: Colors.warning + "15",
+    backgroundColor: Colors.warning + '15',
     paddingHorizontal: Sizes.spacing.sm,
     paddingVertical: 2,
     borderRadius: Sizes.borderRadius.full,
@@ -486,7 +497,7 @@ const styles = StyleSheet.create({
     color: Colors.warning,
   },
   emptyState: {
-    alignItems: "center",
+    alignItems: 'center',
     paddingVertical: Sizes.spacing.xxl,
   },
   emptyText: {

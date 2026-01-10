@@ -1,8 +1,15 @@
-import type { content } from "@src/content/index";
-import type en from "@src/content/en";
-import type { LeafPath, LeafValue } from "@src/utils/leafs/types";
+import type { Get, Paths, Simplify } from 'type-fest';
+import type { content } from '@src/content/index';
+import type en from '@src/content/en';
+import type { GroupPath, LeafPath, LeafValue } from '@src/utils/leafs/types';
 
-type LanguageMethod = (...args: never[]) => string;
+type LanguageMethod<P extends unknown[] = never[]> = (...args: P) => string;
+
+type MetaType = {
+  locale: Intl.LocalesArgument;
+};
+
+type MetaRecordType = Record<Language, MetaType>;
 
 type LanguageValue = string | LanguageMethod;
 
@@ -14,37 +21,59 @@ type Content = typeof content;
 
 type Language = keyof Content;
 
-type LiteralToPrimitive<T extends EnglishType | LanguageValue> = {
-  [K in keyof T]: T[K] extends LanguageMethod
-    ? T[K]
+type LiteralToPrimitive<T extends EnglishType | LanguageValue> = Simplify<{
+  [K in keyof T]: T[K] extends (...args: infer P) => string
+    ? LanguageMethod<P>
     : T[K] extends EnglishType
       ? LiteralToPrimitive<T[K]>
       : string;
-};
+}>;
 
-type LanguageType = LiteralToPrimitive<typeof en>;
+type ContentPrimitiveType = LiteralToPrimitive<typeof en>;
 
-type ContentType = Record<string, LanguageType>;
+type ContentRecordType = Record<string, ContentPrimitiveType>;
 
-type EnglishLanguagePath = LeafPath<Content["en"]>;
+type EnglishContentPath = LeafPath<Content['en']>;
 
-type LanguagePath<T extends Language = "en"> = Extract<
-  LeafPath<Content[T]>,
-  EnglishLanguagePath
+type EnglishGroupPath = GroupPath<Content['en']>;
+
+type ContentPrimitiveValue<T extends Paths<ContentPrimitiveType>> = Get<
+  ContentPrimitiveType,
+  T
 >;
 
-type LanguageMethodParams<T extends LanguagePath> =
-  LeafValue<Content["en"], T> extends (...args: infer P) => string
+type ContentPath<T extends Language = 'en'> = Extract<
+  LeafPath<Content[T]>,
+  EnglishContentPath
+>;
+
+type ContentGroupPath<T extends Language = 'en'> = Extract<
+  GroupPath<Content[T]>,
+  EnglishGroupPath
+>;
+
+type ContentMethodParams<T extends ContentPath> =
+  LeafValue<Content['en'], T> extends (...args: infer P) => string
     ? P
     : never[];
 
+type ContentFunction = <T extends ContentPath>(
+  path: T,
+  ...args: ContentMethodParams<T>
+) => string;
+
 export type {
   EnglishType,
-  LanguageType,
+  ContentPrimitiveType,
   Language,
-  ContentType,
+  ContentRecordType,
   Content,
+  ContentPrimitiveValue,
   LanguageValue,
-  LanguagePath,
-  LanguageMethodParams,
+  ContentPath,
+  ContentMethodParams,
+  ContentGroupPath,
+  ContentFunction,
+  MetaType,
+  MetaRecordType,
 };

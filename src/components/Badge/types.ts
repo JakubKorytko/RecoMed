@@ -1,15 +1,15 @@
-import type React from "react";
-import type { ViewStyle } from "react-native";
-import type { badgeSizes } from "@components/Badge/styles";
+import type React from 'react';
+import type { ViewStyle } from 'react-native';
+import type { badgeSizes } from '@components/Badge/styles';
 
 type BadgeVariant =
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "error"
-  | "neutral"
-  | "info";
+  | 'primary'
+  | 'secondary'
+  | 'success'
+  | 'warning'
+  | 'error'
+  | 'neutral'
+  | 'info';
 
 interface BadgeProps {
   label: string;

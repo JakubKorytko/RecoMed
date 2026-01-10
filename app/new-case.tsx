@@ -1,6 +1,6 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -11,63 +11,37 @@ import {
   TextInput,
   TouchableOpacity,
   View,
-} from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Button from "@components/Button";
-import Card from "@components/Card";
-import ChipSelector from "@components/ChipSelector";
-import FormField from "@components/FormField";
-import Header from "@components/Header";
-import InfoBanner from "@components/InfoBanner";
-import ListItem from "@components/ListItem";
-import SectionTitle from "@components/SectionTitle";
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Button from '@components/Button';
+import Card from '@components/Card';
+import ChipSelector from '@components/ChipSelector';
+import FormField from '@components/FormField';
+import Header from '@components/Header';
+import InfoBanner from '@components/InfoBanner';
+import ListItem from '@components/ListItem';
+import SectionTitle from '@components/SectionTitle';
 
-import { useTheme } from "@src/context/ThemeContext";
-import Sizes from "@src/theme/sizes";
-import Typography from "@src/theme/typography";
-import { useModal } from "@src/context/ModalContext";
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+import { useModal } from '@src/context/ModalContext';
 
 interface UploadedImage {
   id: string;
   name: string;
-  type: "xray" | "mri" | "ct" | "ultrasound" | "photo" | "ecg" | "pathology";
+  type: 'xray' | 'mri' | 'ct' | 'ultrasound' | 'photo' | 'ecg' | 'pathology';
 }
 
-const SYMPTOM_SUGGESTIONS = [
-  "fever",
-  "headache",
-  "fatigue",
-  "nausea",
-  "chest pain",
-  "shortness of breath",
-  "cough",
-  "dizziness",
-  "abdominal pain",
-  "joint pain",
-  "rash",
-  "swelling",
-];
-
-const TAG_SUGGESTIONS = [
-  "cardiology",
-  "neurology",
-  "oncology",
-  "pediatrics",
-  "emergency",
-  "internal-medicine",
-  "radiology",
-  "surgery",
-  "infectious-disease",
-];
-
 const IMAGE_TYPE_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
-  xray: "scan-outline",
-  mri: "fitness-outline",
-  ct: "fitness-outline",
-  ultrasound: "pulse-outline",
-  ecg: "pulse-outline",
-  photo: "image-outline",
-  pathology: "flask-outline",
+  xray: 'scan-outline',
+  mri: 'fitness-outline',
+  ct: 'fitness-outline',
+  ultrasound: 'pulse-outline',
+  ecg: 'pulse-outline',
+  photo: 'image-outline',
+  pathology: 'flask-outline',
 };
 
 function NewCaseScreen() {
@@ -75,68 +49,85 @@ function NewCaseScreen() {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { showModal } = useModal();
+  const { content, contentGroup } = useContent();
 
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [patientAge, setPatientAge] = useState("");
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [patientAge, setPatientAge] = useState('');
   const [patientGender, setPatientGender] = useState<
-    "male" | "female" | "other"
-  >("male");
+    'male' | 'female' | 'other'
+  >('male');
   const [symptoms, setSymptoms] = useState<string[]>([]);
-  const [customSymptom, setCustomSymptom] = useState("");
-  const [currentMedications, setCurrentMedications] = useState("");
-  const [diagnosis, setDiagnosis] = useState("");
-  const [proposedTreatment, setProposedTreatment] = useState("");
+  const [customSymptom, setCustomSymptom] = useState('');
+  const [currentMedications, setCurrentMedications] = useState('');
+  const [diagnosis, setDiagnosis] = useState('');
+  const [proposedTreatment, setProposedTreatment] = useState('');
   const [tags, setTags] = useState<string[]>([]);
   const [isUrgent, setIsUrgent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [uploadedImages, setUploadedImages] = useState<UploadedImage[]>([]);
 
+  const modals = contentGroup('cases.new.modals');
+  const symptomSuggestions = contentGroup('cases.new.symptomSuggestions');
+  const tagSuggestions = contentGroup('cases.new.tagSuggestions');
+
+  const SYMPTOM_SUGGESTIONS = Object.values(symptomSuggestions);
+  const TAG_SUGGESTIONS = Object.values(tagSuggestions);
+
   const handleUploadImage = () => {
     showModal({
-      title: "Upload Medical Image",
-      message: "Choose an image source",
-      icon: "camera-outline",
+      title: modals.uploadMedicalImage,
+      message: modals.chooseImageSource,
+      icon: 'camera-outline',
       buttons: [
         {
-          text: "Take Photo",
-          onPress: () => showImageTypeSelector("camera"),
+          text: content('common.takePhoto'),
+          onPress: () => showImageTypeSelector('camera'),
           primary: true,
         },
         {
-          text: "Choose from Library",
-          onPress: () => showImageTypeSelector("library"),
+          text: content('common.chooseFromLibrary'),
+          onPress: () => showImageTypeSelector('library'),
         },
-        { text: "Cancel", style: "cancel" },
+        { text: content('common.cancel'), style: 'cancel' },
       ],
     });
   };
 
-  const showImageTypeSelector = (_source: "camera" | "library") => {
+  const showImageTypeSelector = (_source: 'camera' | 'library') => {
     showModal({
-      title: "Select Image Type",
-      message: "What type of medical image is this?",
-      icon: "document-outline",
+      title: modals.selectImageType,
+      message: modals.selectImageTypeMessage,
+      icon: 'document-outline',
       buttons: [
-        { text: "X-Ray", onPress: () => addMockImage("xray", "X-Ray") },
-        { text: "MRI", onPress: () => addMockImage("mri", "MRI") },
-        { text: "CT Scan", onPress: () => addMockImage("ct", "CT Scan") },
         {
-          text: "Ultrasound",
-          onPress: () => addMockImage("ultrasound", "Ultrasound"),
+          text: modals.xray,
+          onPress: () => addMockImage('xray', modals.xray),
         },
-        { text: "ECG", onPress: () => addMockImage("ecg", "ECG") },
-        { text: "Photo", onPress: () => addMockImage("photo", "Photo") },
+        { text: modals.mri, onPress: () => addMockImage('mri', modals.mri) },
         {
-          text: "Pathology",
-          onPress: () => addMockImage("pathology", "Pathology"),
+          text: modals.ctScan,
+          onPress: () => addMockImage('ct', modals.ctScan),
         },
-        { text: "Cancel", style: "cancel" },
+        {
+          text: modals.ultrasound,
+          onPress: () => addMockImage('ultrasound', modals.ultrasound),
+        },
+        { text: modals.ecg, onPress: () => addMockImage('ecg', modals.ecg) },
+        {
+          text: modals.photo,
+          onPress: () => addMockImage('photo', modals.photo),
+        },
+        {
+          text: modals.pathology,
+          onPress: () => addMockImage('pathology', modals.pathology),
+        },
+        { text: content('common.cancel'), style: 'cancel' },
       ],
     });
   };
 
-  const addMockImage = (type: UploadedImage["type"], label: string) => {
+  const addMockImage = (type: UploadedImage['type'], label: string) => {
     const newImage: UploadedImage = {
       id: `img-${Date.now()}`,
       name: `${label}_${uploadedImages.length + 1}.jpg`,
@@ -145,11 +136,11 @@ function NewCaseScreen() {
     setUploadedImages((prev) => [...prev, newImage]);
     setTimeout(() => {
       showModal({
-        title: "Image Added",
-        message: `${label} image has been added to your case.`,
-        icon: "checkmark-circle",
+        title: content('cases.new.imageUploaded'),
+        message: content('cases.new.imageUploadedMessage'),
+        icon: 'checkmark-circle',
         iconColor: colors.success,
-        buttons: [{ text: "OK", primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
     }, 100);
   };
@@ -172,7 +163,7 @@ function NewCaseScreen() {
       !symptoms.includes(customSymptom.trim().toLowerCase())
     ) {
       setSymptoms((prev) => [...prev, customSymptom.trim().toLowerCase()]);
-      setCustomSymptom("");
+      setCustomSymptom('');
     }
   };
 
@@ -185,41 +176,41 @@ function NewCaseScreen() {
   const handleSubmit = async () => {
     if (!title.trim()) {
       showModal({
-        title: "Missing Information",
-        message: "Please enter a case title.",
-        icon: "alert-circle",
+        title: content('common.missingInformation'),
+        message: content('cases.new.enterTitle'),
+        icon: 'alert-circle',
         iconColor: colors.warning,
-        buttons: [{ text: "OK", primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
     if (!description.trim()) {
       showModal({
-        title: "Missing Information",
-        message: "Please enter a case description.",
-        icon: "alert-circle",
+        title: content('common.missingInformation'),
+        message: content('cases.new.enterDescription'),
+        icon: 'alert-circle',
         iconColor: colors.warning,
-        buttons: [{ text: "OK", primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
     if (!patientAge.trim()) {
       showModal({
-        title: "Missing Information",
-        message: "Please enter patient age.",
-        icon: "alert-circle",
+        title: content('common.missingInformation'),
+        message: content('cases.new.enterAge'),
+        icon: 'alert-circle',
         iconColor: colors.warning,
-        buttons: [{ text: "OK", primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
     if (symptoms.length === 0) {
       showModal({
-        title: "Missing Information",
-        message: "Please add at least one symptom.",
-        icon: "alert-circle",
+        title: content('common.missingInformation'),
+        message: content('cases.new.addSymptomRequired'),
+        icon: 'alert-circle',
         iconColor: colors.warning,
-        buttons: [{ text: "OK", primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
@@ -228,27 +219,36 @@ function NewCaseScreen() {
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     showModal({
-      title: "Case Submitted",
-      message:
-        "Your case has been submitted successfully and is now visible to the community.",
-      icon: "checkmark-circle",
+      title: content('cases.new.caseSubmitted'),
+      message: content('cases.new.caseSubmittedMessage'),
+      icon: 'checkmark-circle',
       iconColor: colors.success,
-      buttons: [{ text: "OK", onPress: () => router.back(), primary: true }],
+      buttons: [
+        {
+          text: content('common.ok'),
+          onPress: () => router.back(),
+          primary: true,
+        },
+      ],
     });
 
     setSubmitting(false);
   };
 
   const customSymptoms = symptoms.filter(
-    (s) => !SYMPTOM_SUGGESTIONS.includes(s),
+    (s) => !Object.values(symptomSuggestions).includes(s),
   );
 
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <Header title="New Case" showBack onBack={() => router.back()} />
+      <Header
+        title={content('cases.new.title')}
+        showBack
+        onBack={() => router.back()}
+      />
 
       <ScrollView
         style={styles.scrollView}
@@ -262,8 +262,8 @@ function NewCaseScreen() {
         {/* Urgent Toggle */}
         <InfoBanner
           variant="error"
-          title="Mark as Urgent"
-          message="Urgent cases get priority visibility"
+          title={content('cases.urgentLabel')}
+          message={content('cases.new.urgentPriorityMessage')}
           icon="warning"
           rightElement={
             <Switch
@@ -278,9 +278,9 @@ function NewCaseScreen() {
 
         {/* Title */}
         <FormField
-          label="Case Title"
+          label={content('cases.new.caseTitle')}
           required
-          placeholder="Brief, descriptive title for the case"
+          placeholder={content('cases.new.caseTitlePlaceholder')}
           value={title}
           onChangeText={setTitle}
           maxLength={150}
@@ -289,7 +289,7 @@ function NewCaseScreen() {
 
         {/* Patient Information */}
         <View style={styles.section}>
-          <SectionTitle title="Patient Information *" />
+          <SectionTitle title={`${content('cases.patientInformation')} *`} />
           <View style={styles.patientRow}>
             <View style={styles.ageInput}>
               <TextInput
@@ -301,7 +301,7 @@ function NewCaseScreen() {
                     color: colors.text.primary,
                   },
                 ]}
-                placeholder="Age"
+                placeholder={content('cases.age')}
                 placeholderTextColor={colors.neutral[500]}
                 value={patientAge}
                 onChangeText={setPatientAge}
@@ -310,7 +310,7 @@ function NewCaseScreen() {
               />
             </View>
             <View style={styles.genderButtons}>
-              {(["male", "female", "other"] as const).map((gender) => (
+              {(['male', 'female', 'other'] as const).map((gender) => (
                 <TouchableOpacity
                   key={gender}
                   style={[
@@ -330,10 +330,10 @@ function NewCaseScreen() {
                     style={[
                       styles.genderButtonText,
                       { color: colors.text.secondary },
-                      patientGender === gender && { color: "#FFFFFF" },
+                      patientGender === gender && { color: '#FFFFFF' },
                     ]}
                   >
-                    {gender.charAt(0).toUpperCase() + gender.slice(1)}
+                    {content(`cases.new.${gender}`)}
                   </Text>
                 </TouchableOpacity>
               ))}
@@ -343,7 +343,7 @@ function NewCaseScreen() {
 
         {/* Symptoms */}
         <View style={styles.section}>
-          <SectionTitle title="Presenting Symptoms *" />
+          <SectionTitle title={`${content('cases.presentingSymptoms')} *`} />
           <ChipSelector
             options={SYMPTOM_SUGGESTIONS}
             selected={symptoms}
@@ -360,7 +360,7 @@ function NewCaseScreen() {
                   color: colors.text.primary,
                 },
               ]}
-              placeholder="Add custom symptom"
+              placeholder={content('cases.new.addCustomSymptom')}
               placeholderTextColor={colors.neutral[500]}
               value={customSymptom}
               onChangeText={setCustomSymptom}
@@ -390,7 +390,7 @@ function NewCaseScreen() {
                   ]}
                   onPress={() => toggleSymptom(symptom)}
                 >
-                  <Text style={[styles.chipText, { color: "#FFFFFF" }]}>
+                  <Text style={[styles.chipText, { color: '#FFFFFF' }]}>
                     {symptom}
                   </Text>
                   <Ionicons name="close" size={14} color="#FFFFFF" />
@@ -402,9 +402,9 @@ function NewCaseScreen() {
 
         {/* Description */}
         <FormField
-          label="Case Description"
+          label={content('cases.new.description')}
           required
-          placeholder="Provide detailed case history, presentation, and relevant clinical findings..."
+          placeholder={content('cases.new.descriptionPlaceholder')}
           value={description}
           onChangeText={setDescription}
           multiline
@@ -413,8 +413,8 @@ function NewCaseScreen() {
 
         {/* Current Medications */}
         <FormField
-          label="Current Medications"
-          placeholder="List current medications with dosages (one per line)"
+          label={content('cases.currentMedications')}
+          placeholder={content('cases.new.medicationsPlaceholder')}
           value={currentMedications}
           onChangeText={setCurrentMedications}
           multiline
@@ -423,16 +423,16 @@ function NewCaseScreen() {
 
         {/* Diagnosis */}
         <FormField
-          label="Working Diagnosis"
-          placeholder="Your suspected diagnosis (optional)"
+          label={content('cases.new.workingDiagnosis')}
+          placeholder={content('cases.new.diagnosisPlaceholder')}
           value={diagnosis}
           onChangeText={setDiagnosis}
         />
 
         {/* Proposed Treatment */}
         <FormField
-          label="Proposed Treatment"
-          placeholder="Your treatment considerations or questions for the community"
+          label={content('cases.proposedTreatment')}
+          placeholder={content('cases.new.treatmentPlaceholder')}
           value={proposedTreatment}
           onChangeText={setProposedTreatment}
           multiline
@@ -441,7 +441,7 @@ function NewCaseScreen() {
 
         {/* Medical Images */}
         <View style={styles.section}>
-          <SectionTitle title="Medical Images" />
+          <SectionTitle title={content('cases.medicalImages', 0)} />
           <TouchableOpacity
             style={[
               styles.imageUploadButton,
@@ -460,12 +460,12 @@ function NewCaseScreen() {
             <Text
               style={[styles.imageUploadText, { color: colors.text.secondary }]}
             >
-              Tap to upload images
+              {content('cases.new.tapToUploadImages')}
             </Text>
             <Text
               style={[styles.imageUploadHint, { color: colors.text.tertiary }]}
             >
-              X-rays, MRIs, CT scans, ECGs, or photos
+              {content('cases.new.imageUploadHint')}
             </Text>
           </TouchableOpacity>
 
@@ -474,9 +474,9 @@ function NewCaseScreen() {
               {uploadedImages.map((image, index) => (
                 <ListItem
                   key={image.id}
-                  icon={IMAGE_TYPE_ICONS[image.type] || "image-outline"}
+                  icon={IMAGE_TYPE_ICONS[image.type] || 'image-outline'}
                   iconColor={colors.primary[500]}
-                  iconBackground={colors.primary[500] + "20"}
+                  iconBackground={colors.primary[500] + '20'}
                   title={image.name}
                   subtitle={image.type.toUpperCase()}
                   showChevron={false}
@@ -501,7 +501,7 @@ function NewCaseScreen() {
 
         {/* Tags */}
         <View style={styles.section}>
-          <SectionTitle title="Tags" />
+          <SectionTitle title={content('common.tags')} />
           <ChipSelector
             options={TAG_SUGGESTIONS}
             selected={tags}
@@ -524,7 +524,11 @@ function NewCaseScreen() {
         ]}
       >
         <Button
-          title={submitting ? "Submitting..." : "Submit Case"}
+          title={
+            submitting
+              ? content('common.submitting')
+              : content('cases.new.submitCase')
+          }
           onPress={() => {
             void handleSubmit();
           }}
@@ -561,7 +565,7 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
   },
   patientRow: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.md,
   },
   ageInput: {
@@ -569,7 +573,7 @@ const styles = StyleSheet.create({
   },
   genderButtons: {
     flex: 1,
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.sm,
   },
   genderButton: {
@@ -577,13 +581,13 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.md,
     borderWidth: 1,
-    alignItems: "center",
+    alignItems: 'center',
   },
   genderButtonText: {
     ...Typography.label.md,
   },
   addSymptomRow: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.sm,
     marginTop: Sizes.spacing.md,
   },
@@ -594,18 +598,18 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: Sizes.borderRadius.md,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   customSymptoms: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: Sizes.spacing.sm,
     marginTop: Sizes.spacing.md,
   },
   chip: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.xs,
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
@@ -618,9 +622,9 @@ const styles = StyleSheet.create({
   imageUploadButton: {
     borderRadius: Sizes.borderRadius.lg,
     borderWidth: 2,
-    borderStyle: "dashed",
+    borderStyle: 'dashed',
     paddingVertical: Sizes.spacing.xxl,
-    alignItems: "center",
+    alignItems: 'center',
   },
   imageUploadText: {
     ...Typography.label.lg,
@@ -633,7 +637,7 @@ const styles = StyleSheet.create({
   uploadedImagesCard: {
     marginTop: Sizes.spacing.md,
     padding: 0,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   footer: {
     padding: Sizes.spacing.lg,

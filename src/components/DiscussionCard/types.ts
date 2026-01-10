@@ -1,4 +1,4 @@
-import type { Discussion } from "@src/types/discussion";
+import type { Discussion } from '@src/types/discussion';
 
 interface DiscussionCardProps {
   discussion: Discussion;

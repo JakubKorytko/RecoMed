@@ -1,15 +1,16 @@
-import React from "react";
-import { View, Text, StyleSheet, ScrollView } from "react-native";
-import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-import Colors from "@src/theme/colors";
-import { useTheme } from "@src/context/ThemeContext";
-import Header from "@components/Header";
-import Typography from "@src/theme/typography";
-import Sizes from "@src/theme/sizes";
-import Card from "@components/Card";
-import { useContent } from "@src/context/ContentContext";
-import type { ThemeColors } from "@src/theme/colors";
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import Colors from '@src/theme/colors';
+import { useTheme } from '@src/context/ThemeContext';
+import Header from '@components/Header';
+import Typography from '@src/theme/typography';
+import Sizes from '@src/theme/sizes';
+import Card from '@components/Card';
+import { useContent } from '@src/context/ContentContext';
+import values from '@src/values';
+import type { ThemeColors } from '@src/theme/colors';
 
 interface TermsSectionProps {
   number: string;
@@ -50,7 +51,11 @@ function TermsOfServiceScreen() {
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
-      <Header title="Terms of Service" showBack onBack={() => router.back()} />
+      <Header
+        title={content('termsOfService.title')}
+        showBack
+        onBack={() => router.back()}
+      />
 
       <ScrollView
         style={styles.scrollView}
@@ -67,7 +72,7 @@ function TermsOfServiceScreen() {
           <Text
             style={[styles.lastUpdatedText, { color: colors.text.tertiary }]}
           >
-            Effective: December 1, 2024
+            {content('termsOfService.lastUpdated')}
           </Text>
         </View>
 
@@ -79,11 +84,10 @@ function TermsOfServiceScreen() {
           ]}
         >
           <Text style={[styles.introTitle, { color: colors.text.primary }]}>
-            Welcome to RecoMed
+            {content('termsOfService.welcome')}
           </Text>
           <Text style={[styles.introText, { color: colors.text.secondary }]}>
-            By accessing or using RecoMed, you agree to be bound by these Terms
-            of Service. Please read them carefully before using our platform.
+            {content('termsOfService.introduction')}
           </Text>
         </Card>
 
@@ -92,21 +96,19 @@ function TermsOfServiceScreen() {
           style={[
             styles.warningCard,
             {
-              backgroundColor: colors.warning + "10",
-              borderColor: colors.warning + "30",
+              backgroundColor: colors.warning + '10',
+              borderColor: colors.warning + '30',
             },
           ]}
         >
           <View style={styles.warningHeader}>
             <Ionicons name="warning" size={20} color={colors.warning} />
             <Text style={[styles.warningTitle, { color: colors.warning }]}>
-              Important Notice
+              {content('termsOfService.warningTitle')}
             </Text>
           </View>
           <Text style={[styles.warningText, { color: colors.text.secondary }]}>
-            RecoMed is a collaboration tool for healthcare professionals. It is
-            NOT intended to replace professional medical judgment. All clinical
-            decisions remain the responsibility of the treating physician.
+            {content('termsOfService.warningText')}
           </Text>
         </Card>
 
@@ -118,126 +120,71 @@ function TermsOfServiceScreen() {
         >
           <TermsSection
             number="1"
-            title="Eligibility"
+            title={content('termsOfService.sectionTitles.eligibility')}
             colors={colors}
-            content={content("termsOfService.toUseRecoMed")}
+            content={content('termsOfService.toUseRecoMed')}
           />
 
           <TermsSection
             number="2"
-            title="Account Responsibilities"
+            title={content(
+              'termsOfService.sectionTitles.accountResponsibilities',
+            )}
             colors={colors}
-            content={`You are responsible for:
-
-• Maintaining the confidentiality of your account
-• All activities that occur under your account
-• Notifying us immediately of unauthorized access
-• Keeping your professional information current
-• Using a strong, unique password
-
-You may not share your account credentials or allow others to access your account.`}
+            content={content('termsOfService.accountResponsibilities')}
           />
 
           <TermsSection
             number="3"
-            title="Professional Conduct"
+            title={content('termsOfService.sectionTitles.professionalConduct')}
             colors={colors}
-            content={`When using RecoMed, you agree to:
-
-• Maintain professional and respectful communication
-• Provide accurate and evidence-based information
-• Respect patient confidentiality at all times
-• Never share identifiable patient information
-• Report inaccurate or harmful content
-• Comply with all applicable medical regulations
-• Acknowledge limitations of remote consultations`}
+            content={content('termsOfService.professionalConduct')}
           />
 
           <TermsSection
             number="4"
-            title="Patient Privacy & HIPAA"
+            title={content(
+              'termsOfService.sectionTitles.patientPrivacyAndHIPAA',
+            )}
             colors={colors}
-            content={`You must comply with HIPAA and all applicable privacy laws:
-
-• Never share Protected Health Information (PHI)
-• De-identify all patient information in cases
-• Use case studies for educational purposes only
-• Obtain proper consent when required
-• Report any suspected privacy breaches
-
-Violation of patient privacy may result in immediate termination and legal action.`}
+            content={content('termsOfService.patientPrivacyAndHIPAA')}
           />
 
           <TermsSection
             number="5"
-            title="Content Guidelines"
+            title={content('termsOfService.sectionTitles.contentGuidelines')}
             colors={colors}
-            content={`Content you share must:
-
-• Be accurate and evidence-based
-• Not infringe on intellectual property rights
-• Not contain spam or promotional material
-• Not include malicious or harmful content
-• Comply with professional medical standards
-
-We reserve the right to remove content that violates these guidelines.`}
+            content={content('termsOfService.contentGuidelines')}
           />
 
           <TermsSection
             number="6"
-            title="Intellectual Property"
+            title={content('termsOfService.sectionTitles.intellectualProperty')}
             colors={colors}
-            content={`• RecoMed owns all platform content and technology
-• You retain rights to content you create
-• You grant us license to display your content
-• You may not copy or reproduce platform features
-• Trademarks and logos are protected
-
-Content shared on RecoMed may be used for platform improvement and research (anonymized).`}
+            content={content('termsOfService.intellectualProperty')}
           />
 
           <TermsSection
             number="7"
-            title="Limitation of Liability"
+            title={content(
+              'termsOfService.sectionTitles.limitationOfLiability',
+            )}
             colors={colors}
-            content={`RecoMed is provided "as is" without warranties:
-
-• We do not guarantee accuracy of user content
-• We are not liable for clinical decisions
-• We are not responsible for third-party content
-• Our liability is limited to the fullest extent by law
-• We do not provide medical advice or diagnosis
-
-You use RecoMed at your own professional discretion.`}
+            content={content('termsOfService.limitationOfLiability')}
           />
 
           <TermsSection
             number="8"
-            title="Termination"
+            title={content('termsOfService.sectionTitles.termination')}
             colors={colors}
-            content={`We may terminate or suspend your account for:
-
-• Violation of these Terms
-• Unprofessional conduct
-• False credential information
-• Privacy or security breaches
-• Extended periods of inactivity
-
-You may delete your account at any time through Settings.`}
+            content={content('termsOfService.termination')}
           />
 
           <TermsSection
             number="9"
-            title="Changes to Terms"
+            title={content('termsOfService.sectionTitles.changesToTerms')}
             colors={colors}
-            content={`We may update these Terms at any time:
-
-• We will notify you of material changes
-• Continued use constitutes acceptance
-• You may terminate if you disagree with changes
-• Previous versions available upon request
-
-We encourage you to review these Terms periodically.`}
+            content={content('termsOfService.changesToTerms')}
           />
         </Card>
 
@@ -246,8 +193,8 @@ We encourage you to review these Terms periodically.`}
           style={[
             styles.agreementCard,
             {
-              backgroundColor: colors.success + "10",
-              borderColor: colors.success + "30",
+              backgroundColor: colors.success + '10',
+              borderColor: colors.success + '30',
             },
           ]}
         >
@@ -255,18 +202,17 @@ We encourage you to review these Terms periodically.`}
           <Text
             style={[styles.agreementText, { color: colors.text.secondary }]}
           >
-            By using RecoMed, you acknowledge that you have read, understood,
-            and agree to be bound by these Terms of Service.
+            {content('termsOfService.agreement')}
           </Text>
         </Card>
 
         {/* Contact */}
         <View style={styles.contactSection}>
           <Text style={[styles.contactTitle, { color: colors.text.tertiary }]}>
-            Questions about these terms?
+            {content('termsOfService.questions')}
           </Text>
           <Text style={[styles.contactLink, { color: colors.primary[500] }]}>
-            legal@recomed.com
+            {values.email.legal}
           </Text>
         </View>
       </ScrollView>
@@ -287,8 +233,8 @@ const styles = StyleSheet.create({
     paddingBottom: Sizes.spacing.xxxl,
   },
   lastUpdated: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.xs,
     marginBottom: Sizes.spacing.lg,
   },
@@ -311,13 +257,13 @@ const styles = StyleSheet.create({
   },
   warningCard: {
     marginBottom: Sizes.spacing.lg,
-    backgroundColor: Colors.warning + "10",
-    borderColor: Colors.warning + "30",
+    backgroundColor: Colors.warning + '10',
+    borderColor: Colors.warning + '30',
     borderWidth: 1,
   },
   warningHeader: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.sm,
     marginBottom: Sizes.spacing.sm,
   },
@@ -337,8 +283,8 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.xl,
   },
   termsTitleRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: Sizes.spacing.md,
   },
   termsNumber: {
@@ -346,14 +292,14 @@ const styles = StyleSheet.create({
     height: 28,
     borderRadius: 14,
     backgroundColor: Colors.primary[500],
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     marginRight: Sizes.spacing.md,
   },
   termsNumberText: {
     ...Typography.label.md,
-    color: "#FFFFFF",
-    fontWeight: "700",
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
   termsTitle: {
     ...Typography.title.md,
@@ -367,20 +313,20 @@ const styles = StyleSheet.create({
     marginLeft: 40,
   },
   agreementCard: {
-    alignItems: "center",
-    backgroundColor: Colors.success + "10",
-    borderColor: Colors.success + "30",
+    alignItems: 'center',
+    backgroundColor: Colors.success + '10',
+    borderColor: Colors.success + '30',
     borderWidth: 1,
   },
   agreementText: {
     ...Typography.body.md,
     color: Colors.text.secondary,
-    textAlign: "center",
+    textAlign: 'center',
     marginTop: Sizes.spacing.md,
     lineHeight: 22,
   },
   contactSection: {
-    alignItems: "center",
+    alignItems: 'center',
     marginTop: Sizes.spacing.lg,
   },
   contactTitle: {

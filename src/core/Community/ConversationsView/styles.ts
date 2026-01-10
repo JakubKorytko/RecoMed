@@ -1,0 +1,42 @@
+import { StyleSheet } from 'react-native';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+import Colors from '@src/theme/colors';
+
+const styles = StyleSheet.create({
+  section: {
+    flex: 1,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingRight: Sizes.spacing.lg,
+    marginBottom: Sizes.spacing.md,
+  },
+  filterButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.xs,
+  },
+  filterButtonText: {
+    ...Typography.label.md,
+    color: Colors.primary[500],
+  },
+  list: {
+    backgroundColor: Colors.background.secondary,
+    borderRadius: Sizes.borderRadius.lg,
+    marginHorizontal: Sizes.spacing.lg,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: Colors.border.default,
+  },
+  sectionTitle: {
+    ...Typography.title.lg,
+    color: Colors.text.primary,
+    paddingHorizontal: Sizes.spacing.lg,
+    marginBottom: Sizes.spacing.md,
+  },
+});
+
+export default styles;

@@ -1,13 +1,14 @@
-import type { User } from "@src/types/user";
+import type { ContentPrimitiveValue } from '@src/content/types';
+import type { User } from '@src/types/user';
 
-type CaseStatus = "open" | "in_review" | "resolved" | "archived";
+type CaseStatus = keyof ContentPrimitiveValue<'cases.status'>;
 
 interface MedicalCase {
   id: string;
   title: string;
   description: string;
   patientAge: number;
-  patientGender: "male" | "female" | "other";
+  patientGender: 'male' | 'female' | 'other';
   symptoms: string[];
   diagnosis?: string;
   currentMedications: string[];
@@ -28,7 +29,7 @@ interface MedicalCase {
 interface CaseImage {
   id: string;
   url: string;
-  type: "xray" | "mri" | "ct" | "ultrasound" | "photo" | "ecg" | "pathology";
+  type: 'xray' | 'mri' | 'ct' | 'ultrasound' | 'photo' | 'ecg' | 'pathology';
   description: string;
   uploadedAt: string;
 }

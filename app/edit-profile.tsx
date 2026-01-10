@@ -1,6 +1,6 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -9,35 +9,21 @@ import {
   Text,
   TouchableOpacity,
   View,
-} from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Avatar from "@components/Avatar";
-import FormField from "@components/FormField";
-import Header from "@components/Header";
-import Button from "@components/Button";
-import InfoBanner from "@components/InfoBanner";
-import SectionTitle from "@components/SectionTitle";
-import { useTheme } from "@src/context/ThemeContext";
-import Sizes from "@src/theme/sizes";
-import Typography from "@src/theme/typography";
-import { useModal } from "@src/context/ModalContext";
-import { useDataBank } from "@src/context/DataBankContext";
-import type { Specialization } from "@src/types/user";
-
-const SPECIALIZATIONS: { key: Specialization; label: string }[] = [
-  { key: "cardiology", label: "Cardiology" },
-  { key: "neurology", label: "Neurology" },
-  { key: "oncology", label: "Oncology" },
-  { key: "pediatrics", label: "Pediatrics" },
-  { key: "radiology", label: "Radiology" },
-  { key: "surgery", label: "Surgery" },
-  { key: "emergency", label: "Emergency Medicine" },
-  { key: "internal", label: "Internal Medicine" },
-  { key: "dermatology", label: "Dermatology" },
-  { key: "psychiatry", label: "Psychiatry" },
-  { key: "orthopedics", label: "Orthopedics" },
-  { key: "gastroenterology", label: "Gastroenterology" },
-];
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Avatar from '@components/Avatar';
+import FormField from '@components/FormField';
+import Header from '@components/Header';
+import Button from '@components/Button';
+import InfoBanner from '@components/InfoBanner';
+import SectionTitle from '@components/SectionTitle';
+import { useTheme } from '@src/context/ThemeContext';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+import { useModal } from '@src/context/ModalContext';
+import { useDataBank } from '@src/context/DataBankContext';
+import { useContent } from '@src/context/ContentContext';
+import type { Specialization } from '@src/types/user';
 
 function EditProfileScreen() {
   const router = useRouter();
@@ -45,59 +31,63 @@ function EditProfileScreen() {
   const { currentUser } = useDataBank();
   const { colors } = useTheme();
   const { showModal } = useModal();
+  const { content, contentGroup } = useContent();
 
-  const [name, setName] = useState(currentUser?.name ?? "Unnamed User");
-  const [email, setEmail] = useState(currentUser?.email ?? "No email");
+  const [name, setName] = useState(currentUser?.name ?? 'Unnamed User');
+  const [email, setEmail] = useState(currentUser?.email ?? 'No email');
   const [hospital, setHospital] = useState(
-    currentUser?.hospital ?? "No hospital",
+    currentUser?.hospital ?? 'No hospital',
   );
   const [specialization, setSpecialization] = useState<Specialization>(
-    currentUser?.specialization ?? "internal",
+    currentUser?.specialization ?? 'internal',
   );
   const [yearsOfExperience, setYearsOfExperience] = useState(
     String(currentUser?.yearsOfExperience ?? 0),
   );
-  const [bio, setBio] = useState(currentUser?.bio ?? "No bio");
+  const [bio, setBio] = useState(currentUser?.bio ?? 'No bio');
   const [credentials, setCredentials] = useState(
-    currentUser?.credentials.join(", ") ?? "No credentials",
+    currentUser?.credentials.join(', ') ?? 'No credentials',
   );
 
   const [saving, setSaving] = useState(false);
   const [showSpecPicker, setShowSpecPicker] = useState(false);
 
   if (!currentUser) {
-    router.replace("/");
+    router.replace('/');
     return null;
   }
+
+  const modals = contentGroup('profile.edit.modals');
+  const specializations = contentGroup('profile.edit.specializations');
 
   const handleSave = async () => {
     if (!name?.trim()) {
       showModal({
-        title: "Missing Information",
-        message: "Please enter your name.",
-        icon: "alert-circle",
+        title: content('common.missingInformation'),
+        message: modals.enterName,
+        icon: 'alert-circle',
         iconColor: colors.warning,
-        buttons: [{ text: "OK", primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
     if (!email?.trim()) {
       showModal({
-        title: "Missing Information",
-        message: "Please enter your email.",
-        icon: "alert-circle",
+        title: content('common.missingInformation'),
+        message: modals.enterEmail,
+        icon: 'alert-circle',
         iconColor: colors.warning,
-        buttons: [{ text: "OK", primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
     if (!hospital.trim()) {
       showModal({
-        title: "Missing Information",
-        message: "Please enter your hospital/institution.",
-        icon: "alert-circle",
+        title: content('common.missingInformation'),
+        message: modals.enterHospital,
+        icon: 'alert-circle',
         iconColor: colors.warning,
-        buttons: [{ text: "OK", primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
@@ -106,11 +96,17 @@ function EditProfileScreen() {
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     showModal({
-      title: "Profile Updated",
-      message: "Your profile has been updated successfully.",
-      icon: "checkmark-circle",
+      title: modals.profileUpdated,
+      message: modals.profileUpdatedMessage,
+      icon: 'checkmark-circle',
       iconColor: colors.success,
-      buttons: [{ text: "OK", onPress: () => router.back(), primary: true }],
+      buttons: [
+        {
+          text: content('common.ok'),
+          onPress: () => router.back(),
+          primary: true,
+        },
+      ],
     });
 
     setSaving(false);
@@ -118,80 +114,79 @@ function EditProfileScreen() {
 
   const handleChangePhoto = () => {
     showModal({
-      title: "Change Photo",
-      message: "Choose how you want to update your photo",
-      icon: "camera",
+      title: modals.changePhoto,
+      message: modals.changePhotoMessage,
+      icon: 'camera',
       buttons: [
         {
-          text: "Take Photo",
+          text: content('common.takePhoto'),
           onPress: () =>
             showModal({
-              title: "Photo Updated",
-              message: "Your profile photo has been updated successfully.",
-              icon: "checkmark-circle",
+              title: modals.photoUpdated,
+              message: modals.photoUpdatedMessage,
+              icon: 'checkmark-circle',
               iconColor: colors.success,
-              buttons: [{ text: "OK", primary: true }],
+              buttons: [{ text: content('common.ok'), primary: true }],
             }),
         },
         {
-          text: "Choose from Library",
+          text: content('common.chooseFromLibrary'),
           primary: true,
           onPress: () =>
             showModal({
-              title: "Photo Updated",
-              message: "Your profile photo has been updated successfully.",
-              icon: "checkmark-circle",
+              title: modals.photoUpdated,
+              message: modals.photoUpdatedMessage,
+              icon: 'checkmark-circle',
               iconColor: colors.success,
-              buttons: [{ text: "OK", primary: true }],
+              buttons: [{ text: content('common.ok'), primary: true }],
             }),
         },
-        { text: "Remove Photo", style: "destructive" },
-        { text: "Cancel", style: "cancel" },
+        { text: content('common.removePhoto'), style: 'destructive' },
+        { text: content('common.cancel'), style: 'cancel' },
       ],
     });
   };
 
   const handleUpdateVerification = () => {
     showModal({
-      title: "Update Verification",
-      message: "Upload new verification documents to update your credentials.",
-      icon: "document-text",
+      title: modals.updateVerification,
+      message: modals.updateVerificationMessage,
+      icon: 'document-text',
       buttons: [
         {
-          text: "Upload Medical License",
+          text: modals.uploadMedicalLicense,
           onPress: () =>
             showModal({
-              title: "Document Submitted",
-              message: "Your medical license has been submitted for review.",
-              icon: "checkmark-circle",
+              title: modals.documentSubmitted,
+              message: modals.medicalLicenseSubmitted,
+              icon: 'checkmark-circle',
               iconColor: colors.success,
-              buttons: [{ text: "OK", primary: true }],
+              buttons: [{ text: content('common.ok'), primary: true }],
             }),
         },
         {
-          text: "Upload Board Certification",
+          text: modals.uploadBoardCertification,
           onPress: () =>
             showModal({
-              title: "Document Submitted",
-              message:
-                "Your board certification has been submitted for review.",
-              icon: "checkmark-circle",
+              title: modals.documentSubmitted,
+              message: modals.boardCertificationSubmitted,
+              icon: 'checkmark-circle',
               iconColor: colors.success,
-              buttons: [{ text: "OK", primary: true }],
+              buttons: [{ text: content('common.ok'), primary: true }],
             }),
         },
         {
-          text: "Upload Other Document",
+          text: modals.uploadOtherDocument,
           onPress: () =>
             showModal({
-              title: "Document Submitted",
-              message: "Your document has been submitted for review.",
-              icon: "checkmark-circle",
+              title: modals.documentSubmitted,
+              message: modals.documentSubmittedMessage,
+              icon: 'checkmark-circle',
               iconColor: colors.success,
-              buttons: [{ text: "OK", primary: true }],
+              buttons: [{ text: content('common.ok'), primary: true }],
             }),
         },
-        { text: "Cancel", style: "cancel" },
+        { text: content('common.cancel'), style: 'cancel' },
       ],
     });
   };
@@ -199,9 +194,13 @@ function EditProfileScreen() {
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <Header title="Edit Profile" showBack onBack={() => router.back()} />
+      <Header
+        title={content('profile.edit.title')}
+        showBack
+        onBack={() => router.back()}
+      />
 
       <ScrollView
         style={styles.scrollView}
@@ -233,25 +232,25 @@ function EditProfileScreen() {
             <Text
               style={[styles.changePhotoText, { color: colors.primary[500] }]}
             >
-              Change Profile Photo
+              {content('profile.edit.changeProfilePhoto')}
             </Text>
           </TouchableOpacity>
         </View>
 
         {/* Basic Information */}
         <View style={styles.section}>
-          <SectionTitle title="Basic Information" />
+          <SectionTitle title={content('profile.edit.basicInformation')} />
           <FormField
-            label="Full Name"
+            label={content('profile.edit.fullName')}
             required
-            placeholder="Enter your full name"
+            placeholder={content('profile.edit.enterFullName')}
             value={name}
             onChangeText={setName}
           />
           <FormField
-            label="Email"
+            label={content('profile.edit.email')}
             required
-            placeholder="Enter your email"
+            placeholder={content('profile.edit.enterEmail')}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
@@ -261,18 +260,20 @@ function EditProfileScreen() {
 
         {/* Professional Information */}
         <View style={styles.section}>
-          <SectionTitle title="Professional Information" />
+          <SectionTitle
+            title={content('profile.edit.professionalInformation')}
+          />
           <FormField
-            label="Hospital/Institution"
+            label={content('profile.edit.hospitalInstitution')}
             required
-            placeholder="Enter your hospital or institution"
+            placeholder={content('profile.edit.enterHospital')}
             value={hospital}
             onChangeText={setHospital}
           />
 
           <View style={styles.inputGroup}>
             <Text style={[styles.label, { color: colors.text.primary }]}>
-              Specialization *
+              {content('profile.edit.specializationRequired')}
             </Text>
             <TouchableOpacity
               style={[
@@ -290,11 +291,11 @@ function EditProfileScreen() {
                   { color: colors.text.primary },
                 ]}
               >
-                {SPECIALIZATIONS.find((s) => s.key === specialization)?.label ||
-                  "Select specialization"}
+                {specializations[specialization] ||
+                  content('profile.edit.selectSpecialization')}
               </Text>
               <Ionicons
-                name={showSpecPicker ? "chevron-up" : "chevron-down"}
+                name={showSpecPicker ? 'chevron-up' : 'chevron-down'}
                 size={20}
                 color={colors.neutral[400]}
               />
@@ -310,49 +311,52 @@ function EditProfileScreen() {
                   },
                 ]}
               >
-                {SPECIALIZATIONS.map((spec) => (
-                  <TouchableOpacity
-                    key={spec.key}
-                    style={[
-                      styles.specOption,
-                      { borderBottomColor: colors.border.default },
-                      specialization === spec.key && {
-                        backgroundColor: colors.primary[500] + "15",
-                      },
-                    ]}
-                    onPress={() => {
-                      setSpecialization(spec.key);
-                      setShowSpecPicker(false);
-                    }}
-                  >
-                    <Text
+                {Object.keys(specializations).map((specKey) => {
+                  const key = specKey as Specialization;
+                  return (
+                    <TouchableOpacity
+                      key={key}
                       style={[
-                        styles.specOptionText,
-                        { color: colors.text.secondary },
-                        specialization === spec.key && {
-                          color: colors.primary[500],
-                          fontWeight: "600",
+                        styles.specOption,
+                        { borderBottomColor: colors.border.default },
+                        specialization === key && {
+                          backgroundColor: colors.primary[500] + '15',
                         },
                       ]}
+                      onPress={() => {
+                        setSpecialization(key);
+                        setShowSpecPicker(false);
+                      }}
                     >
-                      {spec.label}
-                    </Text>
-                    {specialization === spec.key && (
-                      <Ionicons
-                        name="checkmark"
-                        size={18}
-                        color={colors.primary[500]}
-                      />
-                    )}
-                  </TouchableOpacity>
-                ))}
+                      <Text
+                        style={[
+                          styles.specOptionText,
+                          { color: colors.text.secondary },
+                          specialization === key && {
+                            color: colors.primary[500],
+                            fontWeight: '600',
+                          },
+                        ]}
+                      >
+                        {specializations[key]}
+                      </Text>
+                      {specialization === key && (
+                        <Ionicons
+                          name="checkmark"
+                          size={18}
+                          color={colors.primary[500]}
+                        />
+                      )}
+                    </TouchableOpacity>
+                  );
+                })}
               </View>
             )}
           </View>
 
           <FormField
-            label="Years of Experience"
-            placeholder="Years"
+            label={content('profile.edit.yearsOfExperience')}
+            placeholder={content('profile.edit.years')}
             value={yearsOfExperience}
             onChangeText={setYearsOfExperience}
             keyboardType="numeric"
@@ -361,35 +365,35 @@ function EditProfileScreen() {
           />
 
           <FormField
-            label="Credentials"
-            placeholder="Enter your credentials"
+            label={content('profile.edit.credentials')}
+            placeholder={content('profile.edit.enterCredentials')}
             value={credentials}
             onChangeText={setCredentials}
-            hint="Separate with commas (e.g., MD, FACC, PhD)"
+            hint={content('profile.edit.credentialsHint')}
           />
         </View>
 
         {/* About */}
         <View style={styles.section}>
-          <SectionTitle title="About" />
+          <SectionTitle title={content('profile.about')} />
           <FormField
-            label="Bio"
-            placeholder="Write a brief bio..."
+            label={content('profile.edit.bio')}
+            placeholder={content('profile.edit.writeBio')}
             value={bio}
             onChangeText={setBio}
             multiline
             numberOfLines={4}
             maxLength={500}
             showCharCount
-            hint="Tell other physicians about yourself"
+            hint={content('profile.edit.bioHint')}
           />
         </View>
 
         {/* Verification Status */}
         <InfoBanner
           variant="success"
-          title="Verified Physician"
-          message="Your credentials have been verified"
+          title={content('profile.edit.verifiedPhysician')}
+          message={content('profile.edit.credentialsVerified')}
           icon="shield-checkmark"
           rightElement={
             <TouchableOpacity
@@ -402,7 +406,7 @@ function EditProfileScreen() {
                   { color: colors.primary[500] },
                 ]}
               >
-                Update
+                {content('common.update')}
               </Text>
               <Ionicons
                 name="chevron-forward"
@@ -426,7 +430,11 @@ function EditProfileScreen() {
         ]}
       >
         <Button
-          title={saving ? "Saving..." : "Save Changes"}
+          title={
+            saving
+              ? content('common.saving')
+              : content('profile.edit.saveChanges')
+          }
           onPress={() => {
             void handleSave();
           }}
@@ -450,22 +458,22 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.lg,
   },
   photoSection: {
-    alignItems: "center",
+    alignItems: 'center',
     marginBottom: Sizes.spacing.xl,
   },
   avatarContainer: {
-    position: "relative",
+    position: 'relative',
     marginBottom: Sizes.spacing.md,
   },
   changePhotoButton: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     right: 0,
     width: 36,
     height: 36,
     borderRadius: 18,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     borderWidth: 3,
   },
   changePhotoText: {
@@ -482,9 +490,9 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.sm,
   },
   selectButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     borderRadius: Sizes.borderRadius.md,
     borderWidth: 1,
     paddingHorizontal: Sizes.spacing.md,
@@ -498,12 +506,12 @@ const styles = StyleSheet.create({
     marginTop: Sizes.spacing.sm,
     borderWidth: 1,
     maxHeight: 200,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   specOption: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.md,
     borderBottomWidth: 1,
@@ -512,8 +520,8 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
   },
   verificationLink: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.xs,
   },
   verificationLinkText: {

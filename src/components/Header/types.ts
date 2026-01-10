@@ -1,4 +1,4 @@
-import type { Ionicons } from "@expo/vector-icons";
+import type { Ionicons } from '@expo/vector-icons';
 
 interface HeaderAction {
   icon: keyof typeof Ionicons.glyphMap;

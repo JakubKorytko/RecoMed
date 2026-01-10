@@ -1,7 +1,8 @@
-import { simulateAPIOperation } from "@api/helpers";
-import mockUsers from "./data";
-import type { API } from "@api/types";
-import type { User } from "@src/types/user";
+import { simulateAPIOperation } from '@api/helpers';
+import mockUsers from './users';
+import mockedActiveSessions from './activeSessions';
+import type { API } from '@api/types';
+import type { ActiveSession, User } from '@src/types/user';
 
 const currentUser = mockUsers[0];
 
@@ -31,6 +32,11 @@ const userApi = {
         u.specialization.toLowerCase().includes(lowerQuery) ||
         u.hospital.toLowerCase().includes(lowerQuery),
     );
+  },
+
+  $getActiveSessions: async (): Promise<ActiveSession[]> => {
+    await simulateAPIOperation(400);
+    return mockedActiveSessions;
   },
 
   $updateProfile: async (updates: Partial<User>): Promise<User> => {

@@ -1,9 +1,9 @@
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { Text, TouchableOpacity, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import type { ListItemProps } from "./types";
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles from './styles';
+import type { ListItemProps } from './types';
 
 const ListItem = ({
   title,
@@ -25,7 +25,7 @@ const ListItem = ({
         <View
           style={[
             styles.iconContainer,
-            { backgroundColor: iconBackground || colors.primary[500] + "20" },
+            { backgroundColor: iconBackground || colors.primary[500] + '20' },
           ]}
         >
           <Ionicons
@@ -58,7 +58,7 @@ const ListItem = ({
 
   const containerStyles = [
     styles.container,
-    { borderBottomColor: showBorder ? colors.border.default : "transparent" },
+    { borderBottomColor: showBorder ? colors.border.default : 'transparent' },
     containerStyle,
   ];
 

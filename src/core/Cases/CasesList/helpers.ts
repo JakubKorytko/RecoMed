@@ -1,5 +1,5 @@
-import type { SortFilter } from "./types";
-import type { MedicalCase } from "@src/types/case";
+import type { SortFilter } from './types';
+import type { MedicalCase } from '@src/types/case';
 
 const getFilteredCases = ({
   cases,
@@ -14,7 +14,7 @@ const getFilteredCases = ({
 }) => {
   let filtered = cases;
 
-  if (activeTab !== "all" && activeTab !== "my_cases") {
+  if (activeTab !== 'all' && activeTab !== 'myCases') {
     filtered = filtered.filter((c) => c.status === activeTab);
   }
 
@@ -31,19 +31,19 @@ const getFilteredCases = ({
 
   // Apply sorting based on an active filter
   switch (activeFilter) {
-    case "latest":
+    case 'latest':
       filtered.sort(
         (a, b) =>
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
       );
       break;
-    case "mostLiked":
+    case 'mostLiked':
       filtered.sort((a, b) => b.likes - a.likes);
       break;
-    case "mostDiscussed":
+    case 'mostDiscussed':
       filtered.sort((a, b) => b.comments.length - a.comments.length);
       break;
-    case "withImages":
+    case 'withImages':
       filtered = filtered.filter((c) => c.images.length > 0);
       filtered.sort(
         (a, b) =>

@@ -1,9 +1,9 @@
 const StorageKeys = {
-  themeMode: "themeMode",
+  themeMode: 'themeMode',
 } as const;
 
 type StorageValues = {
-  [StorageKeys.themeMode]: "light" | "dark" | "system";
+  [StorageKeys.themeMode]: 'light' | 'dark' | 'system';
 };
 
 export default StorageKeys;

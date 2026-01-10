@@ -1,9 +1,9 @@
 // ============ Discussions API ============
-import { simulateAPIOperation } from "@api/helpers";
-import userApi from "@api/user";
-import mockDiscussions from "./data";
-import type { API } from "@api/types";
-import type { Discussion } from "@src/types/discussion";
+import { simulateAPIOperation } from '@api/helpers';
+import userApi from '@api/user';
+import mockDiscussions from './data';
+import type { API } from '@api/types';
+import type { Discussion } from '@src/types/discussion';
 
 const currentUser = userApi._currentUser;
 
@@ -41,9 +41,9 @@ const discussionsApi = {
     await simulateAPIOperation(700);
     const newDiscussion: Discussion = {
       id: `disc-${Date.now()}`,
-      title: data.title || "",
-      content: data.content || "",
-      category: data.category || "general",
+      title: data.title || '',
+      content: data.content || '',
+      category: data.category || 'general',
       author: currentUser,
       participants: [],
       replies: [],

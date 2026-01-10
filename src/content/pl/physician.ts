@@ -1,0 +1,113 @@
+import values from '@src/values';
+import { merge, squash } from '@src/content/helpers';
+
+const { _ } = squash;
+
+const physician = {
+  title: 'Profil lekarza',
+  loadingProfile: 'Ładowanie profilu...',
+  notFound: {
+    title: 'Lekarz nie znaleziony',
+    message: 'Lekarz nie znaleziony',
+  },
+  yearsOfExperience: (years: number) => {
+    let word = 'lat';
+    if (years === 1) {
+      word = 'rok';
+    } else if (years < 5) {
+      word = 'lata';
+    }
+    return `${years} ${word} doświadczenia`;
+  },
+  message: 'Wiadomość',
+  follow: 'Obserwuj',
+  following: 'Obserwujesz',
+  cases: 'Przypadki',
+  discussions: 'Dyskusje',
+  reputation: 'Reputacja',
+  about: 'O',
+  memberSince: 'Członek od',
+  noCases: 'Brak udostępnionych przypadków',
+  noDiscussions: 'Brak rozpoczętych dyskusji',
+  options: {
+    title: 'Opcje',
+    message: 'Co chcesz zrobić?',
+    shareProfile: 'Udostępnij profil',
+    reportUser: 'Zgłoś użytkownika',
+    blockUser: 'Zablokuj użytkownika',
+  },
+  shareProfile: {
+    title: 'Link do profilu skopiowany',
+    message: 'Link do profilu został skopiowany do schowka.',
+    shareMessage: (name: string, specialization: string, hospital: string) =>
+      squash(
+        `Sprawdź profil ${name} na ${values.appName}!`,
+        _,
+        `${specialization} w ${hospital}`,
+        _,
+        `Otwórz w aplikacji ${values.appName}, aby się połączyć.`,
+      ),
+  },
+  reportUser: {
+    title: 'Zgłoś użytkownika',
+    message: 'Proszę wybrać powód zgłoszenia tego użytkownika.',
+    reasons: {
+      inappropriateContent: 'Nieodpowiednia treść',
+      spam: 'Spam',
+      fakeProfile: 'Fałszywy profil',
+      other: 'Inne',
+    },
+    submitted: {
+      title: 'Zgłoszenie przesłane',
+      message: 'Dziękujemy za zgłoszenie. Nasz zespół przejrzy je wkrótce.',
+    },
+  },
+  blockUser: {
+    title: 'Zablokować użytkownika?',
+    message: (name: string) =>
+      merge(
+        `Czy na pewno chcesz zablokować ${name}?`,
+        'Nie będzie mógł wysyłać Ci wiadomości ani widzieć Twojej aktywności.',
+      ),
+    blocked: {
+      title: 'Użytkownik zablokowany',
+      message: (name: string) => `${name} został zablokowany.`,
+    },
+    block: 'Zablokuj',
+  },
+  all: {
+    title: 'Wszyscy lekarze',
+    registered: (count: number) => {
+      let word = 'zarejestrowanych';
+      if (count === 1) {
+        word = 'zarejestrowany';
+      }
+      return `${count} ${word}`;
+    },
+    loadingPhysicians: 'Ładowanie lekarzy...',
+    searchPlaceholder: 'Szukaj lekarzy...',
+    physiciansOnline: (count: number) => {
+      let word = 'lekarzy online';
+      if (count === 1) {
+        word = 'lekarz online';
+      }
+      return `${count} ${word}`;
+    },
+    sortBy: 'Sortuj według:',
+    reputation: 'Reputacja',
+    name: 'Nazwa',
+    online: 'Online',
+    noPhysiciansFound: 'Nie znaleziono lekarzy',
+    filters: {
+      all: 'Wszyscy',
+      cardiology: 'Kardiologia',
+      neurology: 'Neurologia',
+      oncology: 'Onkologia',
+      pediatrics: 'Pediatria',
+      surgery: 'Chirurgia',
+      radiology: 'Radiologia',
+    },
+  },
+} as const;
+
+export default physician;

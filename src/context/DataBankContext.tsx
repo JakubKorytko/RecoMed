@@ -1,7 +1,7 @@
-import React, { createContext, useContext } from "react";
-import { useAPI } from "@api";
-import type { User } from "@src/types/user";
-import type { ReactNode } from "react";
+import React, { createContext, useContext } from 'react';
+import { useAPI } from '@api';
+import type { User } from '@src/types/user';
+import type { ReactNode } from 'react';
 
 interface DataBankContextType {
   currentUser: User | null;
@@ -16,7 +16,7 @@ interface DataBankProviderProps {
 }
 
 const DataBankProvider = ({ children }: DataBankProviderProps) => {
-  const [currentUser] = useAPI("user$getCurrentUser");
+  const [currentUser] = useAPI('user$getCurrentUser');
 
   return (
     <DataBankContext.Provider value={{ currentUser }}>
@@ -28,7 +28,7 @@ const DataBankProvider = ({ children }: DataBankProviderProps) => {
 const useDataBank = (): DataBankContextType => {
   const context = useContext(DataBankContext);
   if (context === undefined) {
-    throw new Error("useDataBank must be used within a DataBankProvider");
+    throw new Error('useDataBank must be used within a DataBankProvider');
   }
 
   return context;

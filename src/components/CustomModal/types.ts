@@ -1,9 +1,9 @@
-import type { Ionicons } from "@expo/vector-icons";
+import type { Ionicons } from '@expo/vector-icons';
 
 interface ModalButton {
   text: string;
   onPress?: () => void;
-  style?: "default" | "cancel" | "destructive";
+  style?: 'default' | 'cancel' | 'destructive';
   primary?: boolean;
 }
 

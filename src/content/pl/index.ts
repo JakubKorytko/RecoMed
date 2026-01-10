@@ -1,8 +1,42 @@
-import termsOfService from "./termsOfService";
-import type { LanguageType } from "@src/content/types";
+import common from './common';
+import termsOfService from './termsOfService';
+import faq from './faq';
+import cases from './cases';
+import privacyAndPolicy from './privacyAndPolicy';
+import privacyAndSecurity from './privacyAndSecurity';
+import discussions from './discussions';
+import profile from './profile';
+import notifications from './notifications';
+import helpCenter from './helpCenter';
+import about from './about';
+import drugLookup from './drugLookup';
+import interactionChecker from './interactionChecker';
+import home from './home';
+import chat from './chat';
+import physician from './physician';
+import community from './community';
+import meta from './meta';
+import type { ContentPrimitiveType } from '@src/content/types';
 
 const pl = {
+  common,
   termsOfService,
-} as const satisfies LanguageType;
+  faq,
+  cases,
+  privacyAndPolicy,
+  privacyAndSecurity,
+  discussions,
+  profile,
+  notifications,
+  helpCenter,
+  about,
+  drugLookup,
+  interactionChecker,
+  home,
+  chat,
+  physician,
+  community,
+} as const satisfies ContentPrimitiveType;
 
+export { meta };
 export default pl;

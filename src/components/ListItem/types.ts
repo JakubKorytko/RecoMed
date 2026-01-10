@@ -1,6 +1,6 @@
-import type React from "react";
-import type { Ionicons } from "@expo/vector-icons";
-import type { ViewStyle } from "react-native";
+import type React from 'react';
+import type { Ionicons } from '@expo/vector-icons';
+import type { ViewStyle } from 'react-native';
 
 interface ListItemProps {
   title: string;

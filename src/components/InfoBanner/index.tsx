@@ -1,16 +1,16 @@
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { Text, TouchableOpacity, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import { getVariantColor, getDefaultIcon } from "./helpers";
-import type { InfoBannerProps } from "./types";
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles from './styles';
+import { getVariantColor, getDefaultIcon } from './helpers';
+import type { InfoBannerProps } from './types';
 
 const InfoBanner = ({
   title,
   message,
   icon,
-  variant = "info",
+  variant = 'info',
   actionLabel,
   onAction,
   rightElement,
@@ -25,8 +25,8 @@ const InfoBanner = ({
       style={[
         styles.container,
         {
-          backgroundColor: variantColor + "10",
-          borderColor: variantColor + "30",
+          backgroundColor: variantColor + '10',
+          borderColor: variantColor + '30',
         },
         containerStyle,
       ]}

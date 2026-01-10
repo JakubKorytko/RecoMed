@@ -1,8 +1,8 @@
-import React from "react";
-import { Text, TextInput, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import type { FormFieldProps } from "./types";
+import React from 'react';
+import { Text, TextInput, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles from './styles';
+import type { FormFieldProps } from './types';
 
 const FormField = ({
   label,
@@ -41,20 +41,20 @@ const FormField = ({
         maxLength={maxLength}
         multiline={multiline}
         numberOfLines={numberOfLines}
-        textAlignVertical={multiline ? "top" : "center"}
+        textAlignVertical={multiline ? 'top' : 'center'}
         {...inputProps}
       />
       {(hint || showCharCount || error) && (
         <View style={styles.footer}>
-          {error ? (
+          {error && (
             <Text style={[styles.error, { color: colors.error }]}>{error}</Text>
-          ) : hint ? (
+          )}
+          {!error && hint && (
             <Text style={[styles.hint, { color: colors.text.tertiary }]}>
               {hint}
             </Text>
-          ) : (
-            <View />
           )}
+          {!error && !hint && <View />}
           {showCharCount && maxLength && (
             <Text style={[styles.charCount, { color: colors.text.tertiary }]}>
               {(value as string)?.length || 0}/{maxLength}

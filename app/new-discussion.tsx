@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -9,124 +9,124 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
-} from "react-native";
-import { useRouter } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Colors from "@src/theme/colors";
-import Sizes from "@src/theme/sizes";
-import Typography from "@src/theme/typography";
-import { useTheme } from "@src/context/ThemeContext";
-import Header from "@components/Header";
-import Button from "@components/Button";
-import Card from "@components/Card";
-import type { DiscussionCategory } from "@src/types/discussion";
-
-const CATEGORY_KEYS: {
-  key: DiscussionCategory;
-  label: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  colorKey: string;
-}[] = [
-  {
-    key: "drug_interaction",
-    label: "Drug Interaction",
-    icon: "flask-outline",
-    colorKey: "cardiology",
-  },
-  {
-    key: "diagnosis",
-    label: "Diagnosis",
-    icon: "search-outline",
-    colorKey: "neurology",
-  },
-  {
-    key: "treatment",
-    label: "Treatment",
-    icon: "medkit-outline",
-    colorKey: "oncology",
-  },
-  {
-    key: "side_effects",
-    label: "Side Effects",
-    icon: "warning-outline",
-    colorKey: "emergency",
-  },
-  {
-    key: "general",
-    label: "General",
-    icon: "chatbubbles-outline",
-    colorKey: "primary",
-  },
-];
-
-const TAG_SUGGESTIONS = [
-  "clinical-practice",
-  "evidence-based",
-  "case-study",
-  "guidelines",
-  "pharmacology",
-  "patient-care",
-  "best-practices",
-  "research",
-  "education",
-  "collaboration",
-  "AI-medicine",
-  "telemedicine",
-];
+} from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Colors from '@src/theme/colors';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import Header from '@components/Header';
+import Button from '@components/Button';
+import Card from '@components/Card';
+import type { DiscussionCategory } from '@src/types/discussion';
 
 function NewDiscussionScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
+  const { content, contentGroup } = useContent();
 
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
+  const tagSuggestions = contentGroup('discussions.new.tagSuggestions');
+  const TAG_SUGGESTIONS = Object.values(tagSuggestions);
+  const tips = contentGroup('discussions.new.tips');
+
+  const [title, setTitle] = useState('');
+  const [contentText, setContentText] = useState('');
   const [category, setCategory] = useState<DiscussionCategory | null>(null);
   const [tags, setTags] = useState<string[]>([]);
-  const [customTag, setCustomTag] = useState("");
+  const [customTag, setCustomTag] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  const categoryLabels = contentGroup('discussions.categories');
+
   // Build categories with dynamic colors
-  const CATEGORIES = CATEGORY_KEYS.map((cat) => ({
-    ...cat,
-    color:
-      cat.colorKey === "primary"
-        ? colors.primary[500]
-        : colors.specializations[
-            cat.colorKey as keyof typeof colors.specializations
-          ],
-  }));
+  const CATEGORIES: {
+    key: DiscussionCategory;
+    label: string;
+    icon: keyof typeof Ionicons.glyphMap;
+    colorKey: string;
+    color: string;
+  }[] = [
+    {
+      key: 'drug_interaction',
+      label: categoryLabels.drug_interaction,
+      icon: 'flask-outline',
+      colorKey: 'cardiology',
+      color: colors.specializations.cardiology,
+    },
+    {
+      key: 'diagnosis',
+      label: categoryLabels.diagnosis,
+      icon: 'search-outline',
+      colorKey: 'neurology',
+      color: colors.specializations.neurology,
+    },
+    {
+      key: 'treatment',
+      label: categoryLabels.treatment,
+      icon: 'medkit-outline',
+      colorKey: 'oncology',
+      color: colors.specializations.oncology,
+    },
+    {
+      key: 'side_effects',
+      label: categoryLabels.side_effects,
+      icon: 'warning-outline',
+      colorKey: 'emergency',
+      color: colors.specializations.emergency,
+    },
+    {
+      key: 'general',
+      label: categoryLabels.general,
+      icon: 'chatbubbles-outline',
+      colorKey: 'primary',
+      color: colors.primary[500],
+    },
+  ];
 
   const toggleTag = (tag: string) => {
-    setTags((prev) =>
-      prev.includes(tag)
-        ? prev.filter((t) => t !== tag)
-        : prev.length < 5
-          ? [...prev, tag]
-          : prev,
-    );
+    setTags((prev) => {
+      if (prev.includes(tag)) {
+        return prev.filter((t) => t !== tag);
+      }
+      if (prev.length < 5) {
+        return [...prev, tag];
+      }
+      return prev;
+    });
   };
 
   const addCustomTag = () => {
-    const tag = customTag.trim().toLowerCase().replace(/\s+/g, "-");
+    const tag = customTag.trim().toLowerCase().replace(/\s+/g, '-');
     if (tag && !tags.includes(tag) && tags.length < 5) {
       setTags((prev) => [...prev, tag]);
-      setCustomTag("");
+      setCustomTag('');
     }
   };
 
   const handleSubmit = async () => {
     if (!title.trim()) {
-      Alert.alert("Missing Information", "Please enter a discussion title.");
+      Alert.alert(
+        content('common.missingInformation'),
+        content('discussions.new.enterTitle'),
+      );
       return;
     }
-    if (!content.trim()) {
-      Alert.alert("Missing Information", "Please enter discussion content.");
+    if (!contentText.trim()) {
+      Alert.alert(
+        content('common.missingInformation'),
+        content('discussions.new.enterContent'),
+      );
       return;
     }
     if (!category) {
-      Alert.alert("Missing Information", "Please select a category.");
+      Alert.alert(
+        content('common.missingInformation'),
+        content('discussions.new.selectCategoryRequired'),
+      );
       return;
     }
 
@@ -136,9 +136,14 @@ function NewDiscussionScreen() {
     await new Promise((resolve) => setTimeout(resolve, 1500));
 
     Alert.alert(
-      "Discussion Started",
-      "Your discussion has been posted successfully.",
-      [{ text: "OK", onPress: () => router.back() }],
+      content('discussions.new.discussionStarted'),
+      content('discussions.new.discussionPosted'),
+      [
+        {
+          text: content('common.ok'),
+          onPress: () => router.back(),
+        },
+      ],
     );
 
     setSubmitting(false);
@@ -147,9 +152,13 @@ function NewDiscussionScreen() {
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <Header title="Start Discussion" showBack onBack={() => router.back()} />
+      <Header
+        title={content('discussions.new.title')}
+        showBack
+        onBack={() => router.back()}
+      />
 
       <ScrollView
         style={styles.scrollView}
@@ -163,10 +172,10 @@ function NewDiscussionScreen() {
         {/* Category Selection */}
         <View style={styles.section}>
           <Text style={[styles.label, { color: colors.text.primary }]}>
-            Category *
+            {content('common.category')} *
           </Text>
           <Text style={[styles.hint, { color: colors.text.tertiary }]}>
-            Choose the most relevant category for your discussion
+            {content('discussions.new.selectCategory')}
           </Text>
           <View style={styles.categoriesGrid}>
             {CATEGORIES.map((cat) => (
@@ -188,7 +197,7 @@ function NewDiscussionScreen() {
                 <View
                   style={[
                     styles.categoryIcon,
-                    { backgroundColor: cat.color + "20" },
+                    { backgroundColor: cat.color + '20' },
                   ]}
                 >
                   <Ionicons name={cat.icon} size={24} color={cat.color} />
@@ -220,10 +229,10 @@ function NewDiscussionScreen() {
         {/* Title */}
         <View style={styles.section}>
           <Text style={[styles.label, { color: colors.text.primary }]}>
-            Title *
+            {content('discussions.new.titleLabel')} *
           </Text>
           <Text style={[styles.hint, { color: colors.text.tertiary }]}>
-            Write a clear, specific question or topic
+            {content('discussions.new.titleHint')}
           </Text>
           <TextInput
             style={[
@@ -234,7 +243,7 @@ function NewDiscussionScreen() {
                 color: colors.text.primary,
               },
             ]}
-            placeholder="e.g., Best practices for managing drug interactions in elderly patients"
+            placeholder={content('discussions.new.titlePlaceholder')}
             placeholderTextColor={colors.neutral[500]}
             value={title}
             onChangeText={setTitle}
@@ -248,10 +257,10 @@ function NewDiscussionScreen() {
         {/* Content */}
         <View style={styles.section}>
           <Text style={[styles.label, { color: colors.text.primary }]}>
-            Discussion Content *
+            {content('discussions.new.discussionContent')} *
           </Text>
           <Text style={[styles.hint, { color: colors.text.tertiary }]}>
-            Provide context, share your experience, or ask specific questions
+            {content('discussions.new.contentHint')}
           </Text>
           <TextInput
             style={[
@@ -263,10 +272,10 @@ function NewDiscussionScreen() {
                 color: colors.text.primary,
               },
             ]}
-            placeholder="Share your thoughts, experiences, or questions. Be specific to encourage meaningful responses from the community..."
+            placeholder={content('discussions.new.contentPlaceholder')}
             placeholderTextColor={colors.neutral[500]}
-            value={content}
-            onChangeText={setContent}
+            value={contentText}
+            onChangeText={setContentText}
             multiline
             numberOfLines={8}
             textAlignVertical="top"
@@ -278,29 +287,29 @@ function NewDiscussionScreen() {
           style={[
             styles.tipsCard,
             {
-              backgroundColor: colors.warning + "10",
-              borderColor: colors.warning + "30",
+              backgroundColor: colors.warning + '10',
+              borderColor: colors.warning + '30',
             },
           ]}
         >
           <View style={styles.tipsHeader}>
             <Ionicons name="bulb-outline" size={20} color={colors.warning} />
             <Text style={[styles.tipsTitle, { color: colors.warning }]}>
-              Tips for Great Discussions
+              {content('discussions.new.tipsTitle')}
             </Text>
           </View>
           <View style={styles.tipsList}>
             <Text style={[styles.tipItem, { color: colors.text.secondary }]}>
-              • Be specific and provide context
+              • {tips.beSpecific}
             </Text>
             <Text style={[styles.tipItem, { color: colors.text.secondary }]}>
-              • Reference relevant studies or guidelines
+              • {tips.referenceStudies}
             </Text>
             <Text style={[styles.tipItem, { color: colors.text.secondary }]}>
-              • Ask open-ended questions to encourage discussion
+              • {tips.askQuestions}
             </Text>
             <Text style={[styles.tipItem, { color: colors.text.secondary }]}>
-              • Include your own experience or perspective
+              • {tips.shareExperience}
             </Text>
           </View>
         </Card>
@@ -308,10 +317,10 @@ function NewDiscussionScreen() {
         {/* Tags */}
         <View style={styles.section}>
           <Text style={[styles.label, { color: colors.text.primary }]}>
-            Tags (up to 5)
+            {content('common.tags')} ({content('discussions.new.maxTags')})
           </Text>
           <Text style={[styles.hint, { color: colors.text.tertiary }]}>
-            Add tags to help others find your discussion
+            {content('discussions.new.addTag')}
           </Text>
           <View style={styles.chipContainer}>
             {TAG_SUGGESTIONS.map((tag) => (
@@ -358,7 +367,7 @@ function NewDiscussionScreen() {
                   color: colors.text.primary,
                 },
               ]}
-              placeholder="Add custom tag"
+              placeholder={content('discussions.new.addTag')}
               placeholderTextColor={colors.neutral[500]}
               value={customTag}
               onChangeText={setCustomTag}
@@ -377,7 +386,7 @@ function NewDiscussionScreen() {
               <Ionicons
                 name="add"
                 size={24}
-                color={tags.length >= 5 ? colors.neutral[400] : "#FFFFFF"}
+                color={tags.length >= 5 ? colors.neutral[400] : '#FFFFFF'}
               />
             </TouchableOpacity>
           </View>
@@ -391,14 +400,14 @@ function NewDiscussionScreen() {
                   { color: colors.text.tertiary },
                 ]}
               >
-                Selected:{" "}
+                {content('discussions.new.selectedTags')}{' '}
               </Text>
               {tags.map((tag) => (
                 <TouchableOpacity
                   key={tag}
                   style={[
                     styles.selectedTag,
-                    { backgroundColor: colors.primary[500] + "20" },
+                    { backgroundColor: colors.primary[500] + '20' },
                   ]}
                   onPress={() => toggleTag(tag)}
                 >
@@ -431,14 +440,12 @@ function NewDiscussionScreen() {
           <Text
             style={[styles.guidelinesTitle, { color: colors.text.primary }]}
           >
-            Community Guidelines
+            {content('discussions.new.communityGuidelines')}
           </Text>
           <Text
             style={[styles.guidelinesText, { color: colors.text.tertiary }]}
           >
-            By posting, you agree to maintain professional discourse, respect
-            patient privacy, and provide evidence-based information when
-            possible.
+            {content('discussions.new.guidelinesText')}
           </Text>
         </Card>
       </ScrollView>
@@ -455,7 +462,9 @@ function NewDiscussionScreen() {
         ]}
       >
         <Button
-          title={submitting ? "Posting..." : "Post Discussion"}
+          title={
+            submitting ? content('common.submitting') : content('common.submit')
+          }
           onPress={() => {
             void handleSubmit();
           }}
@@ -504,28 +513,28 @@ const styles = StyleSheet.create({
   },
   textArea: {
     minHeight: 160,
-    textAlignVertical: "top",
+    textAlignVertical: 'top',
   },
   charCount: {
     ...Typography.body.sm,
     color: Colors.text.tertiary,
-    textAlign: "right",
+    textAlign: 'right',
     marginTop: Sizes.spacing.xs,
   },
   categoriesGrid: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: Sizes.spacing.md,
   },
   categoryCard: {
-    width: "47%",
+    width: '47%',
     padding: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.lg,
     backgroundColor: Colors.background.secondary,
     borderWidth: 2,
     borderColor: Colors.border.default,
-    alignItems: "center",
-    position: "relative",
+    alignItems: 'center',
+    position: 'relative',
   },
   categoryCardActive: {
     backgroundColor: Colors.background.tertiary,
@@ -534,34 +543,34 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     marginBottom: Sizes.spacing.sm,
   },
   categoryLabel: {
     ...Typography.label.md,
     color: Colors.text.secondary,
-    textAlign: "center",
+    textAlign: 'center',
   },
   categoryCheck: {
-    position: "absolute",
+    position: 'absolute',
     top: Sizes.spacing.sm,
     right: Sizes.spacing.sm,
     width: 20,
     height: 20,
     borderRadius: 10,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   tipsCard: {
     marginBottom: Sizes.spacing.xl,
-    backgroundColor: Colors.warning + "10",
-    borderColor: Colors.warning + "30",
+    backgroundColor: Colors.warning + '10',
+    borderColor: Colors.warning + '30',
     borderWidth: 1,
   },
   tipsHeader: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.sm,
     marginBottom: Sizes.spacing.sm,
   },
@@ -577,8 +586,8 @@ const styles = StyleSheet.create({
     color: Colors.text.secondary,
   },
   chipContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: Sizes.spacing.sm,
   },
   chip: {
@@ -604,7 +613,7 @@ const styles = StyleSheet.create({
     color: Colors.neutral[600],
   },
   addTagRow: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.sm,
     marginTop: Sizes.spacing.md,
   },
@@ -616,16 +625,16 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: Sizes.borderRadius.md,
     backgroundColor: Colors.primary[500],
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   addButtonDisabled: {
     backgroundColor: Colors.neutral[700],
   },
   selectedTags: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
     marginTop: Sizes.spacing.md,
     gap: Sizes.spacing.sm,
   },
@@ -634,8 +643,8 @@ const styles = StyleSheet.create({
     color: Colors.text.tertiary,
   },
   selectedTag: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.xs,
     paddingHorizontal: Sizes.spacing.sm,
     paddingVertical: 4,

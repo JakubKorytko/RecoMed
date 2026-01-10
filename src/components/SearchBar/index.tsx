@@ -1,14 +1,14 @@
-import React from "react";
-import { View, TextInput, TouchableOpacity } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import type { SearchBarProps } from "./types";
+import React from 'react';
+import { View, TextInput, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '@src/context/ThemeContext';
+import styles from './styles';
+import type { SearchBarProps } from './types';
 
 const SearchBar = ({
   value,
   onChangeText,
-  placeholder = "Search...",
+  placeholder = 'Search...',
   onSubmit,
   onClear,
   style,
@@ -17,7 +17,7 @@ const SearchBar = ({
   const { colors } = useTheme();
 
   const handleClear = () => {
-    onChangeText("");
+    onChangeText('');
     onClear?.();
   };
 

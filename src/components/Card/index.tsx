@@ -1,14 +1,14 @@
-import React from "react";
-import { View, TouchableOpacity } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import styles, { getVariantStyle } from "./styles";
-import type { CardProps } from "./types";
+import React from 'react';
+import { View, TouchableOpacity } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles, { getVariantStyle } from './styles';
+import type { CardProps } from './types';
 
 const Card: React.FC<CardProps> = ({
   children,
   onPress,
   style,
-  variant = "default",
+  variant = 'default',
 }) => {
   const { colors } = useTheme();
 

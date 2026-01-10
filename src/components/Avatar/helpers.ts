@@ -1,8 +1,8 @@
 const getInitials = (name: string) =>
   name
-    .split(" ")
+    .split(' ')
     .map((n) => n[0])
-    .join("")
+    .join('')
     .toUpperCase()
     .slice(0, 2);
 

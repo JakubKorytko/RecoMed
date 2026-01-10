@@ -1,11 +1,11 @@
-import { StyleSheet } from "react-native";
-import Typography from "@src/theme/typography";
-import Sizes from "@src/theme/sizes";
+import { StyleSheet } from 'react-native';
+import Typography from '@src/theme/typography';
+import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
   header: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: Sizes.spacing.md,
   },
   headerInfo: {
@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   credentialsRow: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.xs,
   },
   credential: {
@@ -29,8 +29,8 @@ const styles = StyleSheet.create({
     ...Typography.label.sm,
   },
   specializationBadge: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
     borderRadius: Sizes.borderRadius.md,
@@ -44,11 +44,11 @@ const styles = StyleSheet.create({
   },
   specializationText: {
     ...Typography.label.md,
-    fontWeight: "600",
+    fontWeight: '600',
   },
   experienceText: {
     ...Typography.body.sm,
-    marginLeft: "auto",
+    marginLeft: 'auto',
   },
   hospital: {
     ...Typography.body.md,
@@ -60,16 +60,16 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   stats: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-around",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
     paddingVertical: Sizes.spacing.md,
     borderTopWidth: 1,
     borderBottomWidth: 1,
     marginBottom: Sizes.spacing.md,
   },
   stat: {
-    alignItems: "center",
+    alignItems: 'center',
   },
   statValue: {
     ...Typography.title.md,
@@ -83,14 +83,14 @@ const styles = StyleSheet.create({
     height: 30,
   },
   actions: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.md,
   },
   actionButton: {
     flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     paddingVertical: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.md,
     borderWidth: 1,
@@ -103,11 +103,11 @@ const styles = StyleSheet.create({
     ...Typography.label.md,
   },
   primaryActionText: {
-    color: "#FFFFFF",
+    color: '#FFFFFF',
   },
   compactContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     padding: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.md,
     marginRight: Sizes.spacing.md,

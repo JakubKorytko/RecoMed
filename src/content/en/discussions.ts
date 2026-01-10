@@ -1,0 +1,87 @@
+import { merge } from '@src/content/helpers';
+
+const discussions = {
+  categories: {
+    all: 'All',
+    drug_interaction: 'Drug Interaction',
+    diagnosis: 'Diagnosis',
+    treatment: 'Treatment',
+    side_effects: 'Side Effects',
+    general: 'General',
+  },
+  title: 'Discussion',
+  loadingDiscussion: 'Loading discussion...',
+  notFound: {
+    title: 'Discussion Not Found',
+    message: 'Discussion not found',
+  },
+  pinned: 'Pinned',
+  started: 'Started',
+  participating: (count: number) => `Participating (${count})`,
+  replies: (count: number) => `Replies (${count})`,
+  addReply: 'Add a reply...',
+  reply: 'Reply',
+  report: 'Report',
+  edited: 'edited',
+  allDiscussions: 'All Discussions',
+  sortBy: {
+    latest: 'Latest',
+    popular: 'Popular',
+    mostReplies: 'Most Replies',
+  },
+  noDiscussionsFound: 'No discussions found',
+  noDiscussionsDescription:
+    'Be the first to start a discussion in this category',
+  startDiscussion: 'Start Discussion',
+  new: {
+    title: 'New Discussion',
+    selectCategory: 'Select a category',
+    addTag: 'Add Tag',
+    maxTags: 'Maximum 5 tags',
+    enterTitle: 'Please enter a discussion title.',
+    enterContent: 'Please enter discussion content.',
+    selectCategoryRequired: 'Please select a category.',
+    discussionStarted: 'Discussion Started',
+    discussionPosted: 'Your discussion has been posted successfully.',
+    titleLabel: 'Title',
+    titleHint: 'Write a clear, specific question or topic',
+    titlePlaceholder:
+      'e.g., Best practices for managing drug interactions in elderly patients',
+    discussionContent: 'Discussion Content',
+    contentHint:
+      'Provide context, share your experience, or ask specific questions',
+    contentPlaceholder: merge(
+      'Share your thoughts, experiences, or questions.',
+      'Be specific to encourage meaningful responses from the community...',
+    ),
+    tipsTitle: 'Tips for Great Discussions',
+    tips: {
+      beSpecific: 'Be specific and provide context',
+      referenceStudies: 'Reference relevant studies or guidelines',
+      askQuestions: 'Ask open-ended questions to encourage discussion',
+      shareExperience: 'Include your own experience or perspective',
+    },
+    selectedTags: 'Selected:',
+    communityGuidelines: 'Community Guidelines',
+    guidelinesText: merge(
+      'By posting, you agree to maintain professional discourse,',
+      'respect patient privacy, and provide evidence-based information when possible.',
+    ),
+    tagSuggestions: {
+      clinicalPractice: 'clinical-practice',
+      evidenceBased: 'evidence-based',
+      caseStudy: 'case-study',
+      guidelines: 'guidelines',
+      pharmacology: 'pharmacology',
+      patientCare: 'patient-care',
+      bestPractices: 'best-practices',
+      research: 'research',
+      education: 'education',
+      collaboration: 'collaboration',
+      aiMedicine: 'AI-medicine',
+      telemedicine: 'telemedicine',
+    },
+  },
+} as const;
+
+export default discussions;

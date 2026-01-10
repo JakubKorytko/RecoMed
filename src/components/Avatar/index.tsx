@@ -1,14 +1,14 @@
-import React from "react";
-import { Image, Text, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import styles, { getImageStyle, avatarSizes } from "./styles";
-import { getInitials } from "./helpers";
-import type { AvatarProps } from "./types";
+import React from 'react';
+import { Image, Text, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles, { getImageStyle, avatarSizes } from './styles';
+import { getInitials } from './helpers';
+import type { AvatarProps } from './types';
 
 const Avatar = ({
   uri,
   name,
-  size = "md",
+  size = 'md',
   isOnline = false,
   showStatus = false,
 }: AvatarProps) => {

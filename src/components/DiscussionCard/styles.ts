@@ -1,25 +1,25 @@
-import { StyleSheet } from "react-native";
-import Typography from "@src/theme/typography";
-import Sizes from "@src/theme/sizes";
+import { StyleSheet } from 'react-native';
+import Typography from '@src/theme/typography';
+import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
   header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: Sizes.spacing.md,
   },
   categoryBadge: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.sm,
   },
   pinnedBadge: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   categoryTag: {
     paddingHorizontal: Sizes.spacing.sm,
@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
   },
   categoryText: {
     ...Typography.label.sm,
-    fontWeight: "600",
+    fontWeight: '600',
   },
   timestamp: {
     ...Typography.body.sm,
@@ -43,8 +43,8 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.md,
   },
   authorRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
     borderTopWidth: 1,
@@ -61,8 +61,8 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   tags: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.xs,
     marginBottom: Sizes.spacing.md,
   },
@@ -79,25 +79,25 @@ const styles = StyleSheet.create({
     marginLeft: Sizes.spacing.xs,
   },
   footer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   stats: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: Sizes.spacing.lg,
   },
   stat: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.xs,
   },
   statText: {
     ...Typography.body.sm,
   },
   participants: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   participantAvatar: {
     borderWidth: 2,
@@ -107,8 +107,8 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     borderWidth: 2,
   },
   participantMoreText: {

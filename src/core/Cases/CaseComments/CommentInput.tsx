@@ -1,14 +1,15 @@
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import React, { useState } from "react";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams } from "expo-router";
-import styles from "#app/Cases/CaseComments/styles";
-import Sizes from "@src/theme/sizes";
-import { useTheme } from "@src/context/ThemeContext";
-import { callAPI } from "@api";
-import { useModal } from "@src/context/ModalContext";
-import type { ReplyingTo } from "#app/Cases/CaseComments/types";
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import React, { useState } from 'react';
+import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams } from 'expo-router';
+import styles from '#app/Cases/CaseComments/styles';
+import Sizes from '@src/theme/sizes';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import { callAPI } from '@api';
+import { useModal } from '@src/context/ModalContext';
+import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 
 function CommentInput({
   replyingTo,
@@ -20,26 +21,27 @@ function CommentInput({
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useTheme();
   const { showModal } = useModal();
+  const { content } = useContent();
   const insets = useSafeAreaInsets();
-  const [newComment, setNewComment] = useState("");
+  const [newComment, setNewComment] = useState('');
 
   const handleComment = async () => {
     if (!newComment.trim()) return;
 
-    await callAPI("cases$addComment", id, newComment);
+    await callAPI('cases$addComment', id, newComment);
 
     // Mock adding comment
     showModal({
-      title: "Comment Posted",
+      title: content('cases.commentPosted'),
       message: replyingTo
-        ? `Your reply to ${replyingTo.name} has been posted.`
-        : "Your comment has been posted.",
-      icon: "checkmark-circle",
+        ? content('cases.replyPosted', replyingTo.name)
+        : content('cases.commentPostedMessage'),
+      icon: 'checkmark-circle',
       iconColor: colors.success,
-      buttons: [{ text: "OK", primary: true }],
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
 
-    setNewComment("");
+    setNewComment('');
     clearReplyingTo();
   };
 
@@ -58,11 +60,11 @@ function CommentInput({
         <View
           style={[
             styles.replyingToBar,
-            { backgroundColor: colors.primary[500] + "15" },
+            { backgroundColor: colors.primary[500] + '15' },
           ]}
         >
           <Text style={[styles.replyingToText, { color: colors.primary[500] }]}>
-            Replying to {replyingTo.name}
+            {content('cases.replyingTo', replyingTo.name)}
           </Text>
           <TouchableOpacity onPress={() => clearReplyingTo()}>
             <Ionicons name="close" size={18} color={colors.text.tertiary} />
@@ -79,7 +81,9 @@ function CommentInput({
             },
           ]}
           placeholder={
-            replyingTo ? `Reply to ${replyingTo.name}...` : "Add a comment..."
+            replyingTo
+              ? content('cases.replyTo', replyingTo.name)
+              : content('cases.addComment')
           }
           placeholderTextColor={colors.text.tertiary}
           value={newComment}
@@ -102,7 +106,7 @@ function CommentInput({
           <Ionicons
             name="send"
             size={20}
-            color={newComment.trim() ? "#FFFFFF" : colors.neutral[500]}
+            color={newComment.trim() ? '#FFFFFF' : colors.neutral[500]}
           />
         </TouchableOpacity>
       </View>

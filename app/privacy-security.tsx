@@ -1,88 +1,24 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import React, { useState } from "react";
-import {
-  ScrollView,
-  StyleSheet,
-  Switch,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
-import Card from "@components/Card";
-import Header from "@components/Header";
-import { useTheme } from "@src/context/ThemeContext";
-import Colors from "@src/theme/colors";
-import Sizes from "@src/theme/sizes";
-import Typography from "@src/theme/typography";
-import { useModal } from "@src/context/ModalContext";
-
-interface SettingItemProps {
-  icon: keyof typeof Ionicons.glyphMap;
-  label: string;
-  description?: string;
-  value?: string;
-  onPress?: () => void;
-  showArrow?: boolean;
-  rightElement?: React.ReactNode;
-  color?: string;
-}
-
-const SettingItem: React.FC<SettingItemProps> = ({
-  icon,
-  label,
-  description,
-  value,
-  onPress,
-  showArrow = true,
-  rightElement,
-  color,
-}) => {
-  const { colors } = useTheme();
-  const itemColor = color || colors.text.primary;
-
-  return (
-    <TouchableOpacity
-      style={[styles.settingItem, { borderBottomColor: colors.border.default }]}
-      onPress={onPress}
-      activeOpacity={onPress ? 0.7 : 1}
-      disabled={!onPress && !rightElement}
-    >
-      <View style={[styles.settingIcon, { backgroundColor: itemColor + "15" }]}>
-        <Ionicons name={icon} size={20} color={itemColor} />
-      </View>
-      <View style={styles.settingContent}>
-        <Text style={[styles.settingLabel, { color: itemColor }]}>{label}</Text>
-        {description && (
-          <Text
-            style={[styles.settingDescription, { color: colors.text.tertiary }]}
-          >
-            {description}
-          </Text>
-        )}
-        {value && (
-          <Text style={[styles.settingValue, { color: colors.text.secondary }]}>
-            {value}
-          </Text>
-        )}
-      </View>
-      {rightElement}
-      {showArrow && !rightElement && onPress && (
-        <Ionicons
-          name="chevron-forward"
-          size={20}
-          color={colors.neutral[500]}
-        />
-      )}
-    </TouchableOpacity>
-  );
-};
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import Card from '@components/Card';
+import Header from '@components/Header';
+import SettingItem from '#app/PrivacySecurity/SettingItem';
+import { useTheme } from '@src/context/ThemeContext';
+import Colors from '@src/theme/colors';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+import { useModal } from '@src/context/ModalContext';
+import { useContent } from '@src/context/ContentContext';
+import { useAPI } from '@api';
 
 function PrivacySecurityScreen() {
   const router = useRouter();
   const { colors, isDarkMode } = useTheme();
   const { showModal } = useModal();
-
+  const { content } = useContent();
+  const [activeSessions] = useAPI('user$getActiveSessions', []);
   const [showOnlineStatus, setShowOnlineStatus] = useState(true);
   const [allowMessages, setAllowMessages] = useState(true);
   const [showActivity, setShowActivity] = useState(true);
@@ -91,45 +27,52 @@ function PrivacySecurityScreen() {
 
   const handleChangePassword = () => {
     showModal({
-      title: "Change Password",
-      message: "A password reset link will be sent to your email address.",
-      icon: "key-outline",
+      title: content('privacyAndSecurity.changePassword'),
+      message: content('privacyAndSecurity.changePasswordMessage'),
+      icon: 'key-outline',
       buttons: [
-        { text: "Cancel", style: "cancel" },
+        { text: content('privacyAndSecurity.cancel'), style: 'cancel' },
         {
-          text: "Send Link",
+          text: content('privacyAndSecurity.sendLink'),
           primary: true,
           onPress: () =>
             showModal({
-              title: "Email Sent",
-              message: "Check your inbox for the password reset link.",
-              icon: "mail-outline",
+              title: content('privacyAndSecurity.emailSent'),
+              message: content('privacyAndSecurity.emailSentMessage'),
+              icon: 'mail-outline',
               iconColor: colors.success,
-              buttons: [{ text: "OK", primary: true }],
+              buttons: [
+                { text: content('privacyAndSecurity.ok'), primary: true },
+              ],
             }),
         },
       ],
     });
   };
 
+  const activeSessionsMessage = activeSessions
+    .map((session) => content('privacyAndSecurity.activeSessionsItem', session))
+    .join('\n');
+
   const handleActiveSessions = () => {
     showModal({
-      title: "Active Sessions",
-      message:
-        "You are currently logged in on:\n\n📱 iPhone 15 Pro\n    Current session\n    San Francisco, CA\n\n💻 MacBook Pro\n    Last active: 2 hours ago\n    San Francisco, CA",
-      icon: "laptop-outline",
+      title: content('privacyAndSecurity.activeSessions'),
+      message: activeSessionsMessage,
+      icon: 'laptop-outline',
       buttons: [
-        { text: "OK" },
+        { text: content('privacyAndSecurity.ok') },
         {
-          text: "Sign Out All",
-          style: "destructive",
+          text: content('privacyAndSecurity.signOutAll'),
+          style: 'destructive',
           onPress: () =>
             showModal({
-              title: "Sessions Ended",
-              message: "All other sessions have been signed out.",
-              icon: "checkmark-circle",
+              title: content('privacyAndSecurity.sessionsEnded'),
+              message: content('privacyAndSecurity.sessionsEndedMessage'),
+              icon: 'checkmark-circle',
               iconColor: colors.success,
-              buttons: [{ text: "OK", primary: true }],
+              buttons: [
+                { text: content('privacyAndSecurity.ok'), primary: true },
+              ],
             }),
         },
       ],
@@ -138,23 +81,27 @@ function PrivacySecurityScreen() {
 
   const handleDeleteAccount = () => {
     showModal({
-      title: "Delete Account",
-      message:
-        "This action cannot be undone. All your data will be permanently deleted including:\n\n• Your profile\n• All cases and discussions\n• Messages and comments\n• Reputation and contributions",
-      icon: "warning",
+      title: content('privacyAndSecurity.deleteAccountTitle'),
+      message: content('privacyAndSecurity.deleteAccountConfirmationMessage'),
+      icon: 'warning',
       iconColor: colors.error,
       buttons: [
-        { text: "Cancel", style: "cancel" },
+        { text: content('privacyAndSecurity.cancel'), style: 'cancel' },
         {
-          text: "Delete Account",
-          style: "destructive",
+          text: content('privacyAndSecurity.deleteAccount'),
+          style: 'destructive',
           onPress: () =>
             showModal({
-              title: "Confirmation Required",
-              message:
-                "Please contact support@recomed.com to complete account deletion.",
-              icon: "mail-outline",
-              buttons: [{ text: "OK", primary: true }],
+              title: content(
+                'privacyAndSecurity.deleteAccountConfirmationTitle',
+              ),
+              message: content(
+                'privacyAndSecurity.deleteAccountConfirmationContact',
+              ),
+              icon: 'mail-outline',
+              buttons: [
+                { text: content('privacyAndSecurity.ok'), primary: true },
+              ],
             }),
         },
       ],
@@ -168,11 +115,15 @@ function PrivacySecurityScreen() {
   ) => {
     setter(value);
     showModal({
-      title: "Setting Updated",
-      message: `${setting} has been ${value ? "enabled" : "disabled"}.`,
-      icon: value ? "checkmark-circle" : "close-circle",
+      title: content('privacyAndSecurity.settingUpdated'),
+      message: content(
+        'privacyAndSecurity.settingUpdatedMessage',
+        setting,
+        value,
+      ),
+      icon: value ? 'checkmark-circle' : 'close-circle',
       iconColor: value ? colors.success : colors.neutral[400],
-      buttons: [{ text: "OK", primary: true }],
+      buttons: [{ text: content('privacyAndSecurity.ok'), primary: true }],
     });
   };
 
@@ -181,7 +132,7 @@ function PrivacySecurityScreen() {
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
       <Header
-        title="Privacy & Security"
+        title={content('privacyAndSecurity.pageTitle')}
         showBack
         onBack={() => router.back()}
       />
@@ -194,20 +145,22 @@ function PrivacySecurityScreen() {
         {/* Privacy Settings */}
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.text.secondary }]}>
-            Privacy
+            {content('privacyAndSecurity.privacy')}
           </Text>
           <Card style={styles.sectionCard}>
             <SettingItem
               icon="eye-outline"
-              label="Show Online Status"
-              description="Let others see when you're online"
+              label={content('privacyAndSecurity.showOnlineStatus')}
+              description={content(
+                'privacyAndSecurity.showOnlineStatusMessage',
+              )}
               showArrow={false}
               rightElement={
                 <Switch
                   value={showOnlineStatus}
                   onValueChange={(v) =>
                     handleToggle(
-                      "Online status visibility",
+                      content('privacyAndSecurity.onlineStatusVisibility'),
                       v,
                       setShowOnlineStatus,
                     )
@@ -224,14 +177,18 @@ function PrivacySecurityScreen() {
             />
             <SettingItem
               icon="chatbubble-ellipses-outline"
-              label="Allow Messages"
-              description="Receive direct messages from any physician"
+              label={content('privacyAndSecurity.allowMessages')}
+              description={content('privacyAndSecurity.allowMessagesMessage')}
               showArrow={false}
               rightElement={
                 <Switch
                   value={allowMessages}
                   onValueChange={(v) =>
-                    handleToggle("Direct messages", v, setAllowMessages)
+                    handleToggle(
+                      content('privacyAndSecurity.directMessages'),
+                      v,
+                      setAllowMessages,
+                    )
                   }
                   trackColor={{
                     false: colors.neutral[400],
@@ -245,14 +202,18 @@ function PrivacySecurityScreen() {
             />
             <SettingItem
               icon="pulse-outline"
-              label="Show Activity"
-              description="Display your cases and discussions publicly"
+              label={content('privacyAndSecurity.showActivity')}
+              description={content('privacyAndSecurity.showActivityMessage')}
               showArrow={false}
               rightElement={
                 <Switch
                   value={showActivity}
                   onValueChange={(v) =>
-                    handleToggle("Public activity", v, setShowActivity)
+                    handleToggle(
+                      content('privacyAndSecurity.publicActivity'),
+                      v,
+                      setShowActivity,
+                    )
                   }
                   trackColor={{
                     false: colors.neutral[400],
@@ -270,25 +231,31 @@ function PrivacySecurityScreen() {
         {/* Security Settings */}
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.text.secondary }]}>
-            Security
+            {content('privacyAndSecurity.security')}
           </Text>
           <Card style={styles.sectionCard}>
             <SettingItem
               icon="key-outline"
-              label="Change Password"
-              description="Update your account password"
+              label={content('privacyAndSecurity.changePassword')}
+              description={content(
+                'privacyAndSecurity.changePasswordDescription',
+              )}
               onPress={handleChangePassword}
             />
             <SettingItem
               icon="finger-print-outline"
-              label="Biometric Login"
-              description="Use Face ID or fingerprint to sign in"
+              label={content('privacyAndSecurity.biometricLogin')}
+              description={content('privacyAndSecurity.biometricLoginMessage')}
               showArrow={false}
               rightElement={
                 <Switch
                   value={biometricEnabled}
                   onValueChange={(v) =>
-                    handleToggle("Biometric login", v, setBiometricEnabled)
+                    handleToggle(
+                      content('privacyAndSecurity.biometricLoginToggle'),
+                      v,
+                      setBiometricEnabled,
+                    )
                   }
                   trackColor={{
                     false: colors.neutral[400],
@@ -302,15 +269,19 @@ function PrivacySecurityScreen() {
             />
             <SettingItem
               icon="phone-portrait-outline"
-              label="Two-Factor Authentication"
-              description="Extra security for your account"
+              label={content('privacyAndSecurity.twoFactorAuthentication')}
+              description={content(
+                'privacyAndSecurity.twoFactorAuthentication',
+              )}
               showArrow={false}
               rightElement={
                 <Switch
                   value={twoFactorEnabled}
                   onValueChange={(v) =>
                     handleToggle(
-                      "Two-factor authentication",
+                      content(
+                        'privacyAndSecurity.twoFactorAuthenticationToggle',
+                      ),
                       v,
                       setTwoFactorEnabled,
                     )
@@ -327,9 +298,14 @@ function PrivacySecurityScreen() {
             />
             <SettingItem
               icon="laptop-outline"
-              label="Active Sessions"
-              description="Manage devices where you're signed in"
-              value="2 devices"
+              label={content('privacyAndSecurity.activeSessions')}
+              description={content(
+                'privacyAndSecurity.activeSessionsDescription',
+              )}
+              value={content(
+                'privacyAndSecurity.activeSessionsValue',
+                activeSessions.length,
+              )}
               onPress={handleActiveSessions}
             />
           </Card>
@@ -338,13 +314,13 @@ function PrivacySecurityScreen() {
         {/* Data Management */}
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.text.secondary }]}>
-            Data Management
+            {content('privacyAndSecurity.dataManagement')}
           </Text>
           <Card style={styles.sectionCard}>
             <SettingItem
               icon="trash-outline"
-              label="Delete Account"
-              description="Permanently delete your account and all data"
+              label={content('privacyAndSecurity.deleteAccount')}
+              description={content('privacyAndSecurity.deleteAccountMessage')}
               onPress={handleDeleteAccount}
               color={colors.error}
             />
@@ -356,8 +332,8 @@ function PrivacySecurityScreen() {
           style={[
             styles.infoCard,
             {
-              backgroundColor: colors.success + "10",
-              borderColor: colors.success + "30",
+              backgroundColor: colors.success + '10',
+              borderColor: colors.success + '30',
             },
           ]}
         >
@@ -368,13 +344,11 @@ function PrivacySecurityScreen() {
               color={colors.success}
             />
             <Text style={[styles.infoTitle, { color: colors.success }]}>
-              Your Data is Protected
+              {content('privacyAndSecurity.yourDataIsProtected')}
             </Text>
           </View>
           <Text style={[styles.infoText, { color: colors.text.secondary }]}>
-            RecoMed uses industry-standard encryption and security practices to
-            protect your data. We are HIPAA compliant and never sell your
-            personal information.
+            {content('privacyAndSecurity.yourDataIsProtectedMessage')}
           </Text>
         </Card>
       </ScrollView>
@@ -405,47 +379,16 @@ const styles = StyleSheet.create({
   },
   sectionCard: {
     padding: 0,
-    overflow: "hidden",
-  },
-  settingItem: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: Sizes.spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border.default,
-  },
-  settingIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: Sizes.borderRadius.md,
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: Sizes.spacing.md,
-  },
-  settingContent: {
-    flex: 1,
-  },
-  settingLabel: {
-    ...Typography.body.lg,
-  },
-  settingDescription: {
-    ...Typography.body.sm,
-    color: Colors.text.tertiary,
-    marginTop: 2,
-  },
-  settingValue: {
-    ...Typography.body.sm,
-    color: Colors.text.secondary,
-    marginTop: 2,
+    overflow: 'hidden',
   },
   infoCard: {
-    backgroundColor: Colors.success + "10",
-    borderColor: Colors.success + "30",
+    backgroundColor: Colors.success + '10',
+    borderColor: Colors.success + '30',
     borderWidth: 1,
   },
   infoHeader: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.sm,
     marginBottom: Sizes.spacing.sm,
   },

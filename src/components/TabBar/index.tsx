@@ -1,8 +1,8 @@
-import React from "react";
-import { View, ScrollView, TouchableOpacity, Text } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import styles from "./styles";
-import type { TabBarProps } from "./types";
+import React from 'react';
+import { View, ScrollView, TouchableOpacity, Text } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles from './styles';
+import type { TabBarProps } from './types';
 
 const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
   const { colors } = useTheme();
@@ -35,7 +35,7 @@ const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
             <Text
               style={[
                 styles.label,
-                { color: isActive ? "#FFFFFF" : colors.text.secondary },
+                { color: isActive ? '#FFFFFF' : colors.text.secondary },
               ]}
             >
               {tab.label}
@@ -46,7 +46,7 @@ const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
                   styles.countBadge,
                   {
                     backgroundColor: isActive
-                      ? "rgba(255, 255, 255, 0.2)"
+                      ? 'rgba(255, 255, 255, 0.2)'
                       : colors.background.tertiary,
                   },
                 ]}
@@ -54,7 +54,7 @@ const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
                 <Text
                   style={[
                     styles.countText,
-                    { color: isActive ? "#FFFFFF" : colors.text.secondary },
+                    { color: isActive ? '#FFFFFF' : colors.text.secondary },
                   ]}
                 >
                   {tab.count}

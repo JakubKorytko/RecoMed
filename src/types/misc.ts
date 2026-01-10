@@ -1,16 +1,16 @@
-import type { Discussion } from "@src/types/discussion";
-import type { MedicalCase } from "@src/types/case";
-import type values from "@src/values";
-import type { ValueOf } from "type-fest";
+import type { Discussion } from '@src/types/discussion';
+import type { MedicalCase } from '@src/types/case';
+import type values from '@src/values';
+import type { ValueOf } from 'type-fest';
 
 interface Notification {
   id: string;
   type:
-    | "case_comment"
-    | "discussion_reply"
-    | "mention"
-    | "case_update"
-    | "new_message";
+    | 'case_comment'
+    | 'discussion_reply'
+    | 'mention'
+    | 'case_update'
+    | 'new_message';
   title: string;
   body: string;
   isRead: boolean;
@@ -20,11 +20,11 @@ interface Notification {
 
 interface FeedItem {
   id: string;
-  type: "case" | "discussion" | "recommendation";
+  type: 'case' | 'discussion' | 'recommendation';
   data: MedicalCase | Discussion;
   createdAt: string;
 }
 
-type Language = ValueOf<typeof values.languages>;
+type LanguageName = ValueOf<typeof values.languages>;
 
-export type { Notification, FeedItem, Language };
+export type { Notification, FeedItem, LanguageName };

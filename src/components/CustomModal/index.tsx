@@ -1,5 +1,5 @@
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
 import {
   Modal,
   ScrollView,
@@ -7,17 +7,17 @@ import {
   TouchableOpacity,
   TouchableWithoutFeedback,
   View,
-} from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import { getButtonStyle } from "@components/CustomModal/helpers";
-import styles from "./styles";
-import type { CustomModalProps, ModalButton } from "./types";
+} from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import { getButtonStyle } from '@components/CustomModal/helpers';
+import styles from './styles';
+import type { CustomModalProps, ModalButton } from './types';
 
 const CustomModal = ({
   visible,
   title,
   message,
-  buttons = [{ text: "OK", style: "default" }],
+  buttons = [{ text: 'OK', style: 'default' }],
   onClose,
   icon,
   iconColor,
@@ -41,7 +41,7 @@ const CustomModal = ({
     >
       <TouchableWithoutFeedback onPress={onClose}>
         <View
-          style={[styles.overlay, { backgroundColor: "rgba(0, 0, 0, 0.6)" }]}
+          style={[styles.overlay, { backgroundColor: 'rgba(0, 0, 0, 0.6)' }]}
         >
           <TouchableWithoutFeedback>
             <View
@@ -60,7 +60,7 @@ const CustomModal = ({
                     styles.iconContainer,
                     {
                       backgroundColor:
-                        (iconColor || colors.primary[500]) + "15",
+                        (iconColor || colors.primary[500]) + '15',
                     },
                   ]}
                 >

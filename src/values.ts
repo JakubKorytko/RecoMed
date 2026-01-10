@@ -1,22 +1,21 @@
 const values = {
-  case: {
-    status: {
-      open: "Open",
-      in_review: "In Review",
-      resolved: "Resolved",
-      archived: "Archived",
-    },
-    category: {
-      drug_interaction: "Drug Interaction",
-      diagnosis: "Diagnosis",
-      treatment: "Treatment",
-      side_effects: "Side Effects",
-      general: "General",
-    },
-  },
+  appName: 'RecoMed',
+  version: '1.0.0',
+  copyrightYear: 2024,
   languages: {
-    en: "English",
-    pl: "Polski",
+    en: 'English',
+    pl: 'Polski',
+  },
+  email: {
+    legal: 'legal@email.com',
+    support: 'support@recomed.com',
+  },
+  address: {
+    city: 'San Francisco',
+    state: 'CA',
+    zip: '94102',
+    country: 'United States',
+    street: '123 Medical Center Drive',
   },
 } as const;
 

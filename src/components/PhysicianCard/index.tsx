@@ -1,24 +1,26 @@
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { Text, TouchableOpacity, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import { capitalize } from "@src/utils/formatters";
-import Avatar from "@components/Avatar";
-import Card from "@components/Card";
-import styles from "./styles";
-import type { PhysicianCardProps } from "./types";
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import { capitalize } from '@src/utils/formatters';
+import Avatar from '@components/Avatar';
+import Card from '@components/Card';
+import styles from './styles';
+import type { PhysicianCardProps } from './types';
 
 const PhysicianCard = ({
   physician,
   onPress,
-  variant = "default",
+  variant = 'default',
 }: PhysicianCardProps) => {
   const { colors } = useTheme();
+  const { content } = useContent();
 
   const specColor =
     colors.specializations[physician.specialization] || colors.primary[500];
 
-  if (variant === "compact") {
+  if (variant === 'compact') {
     return (
       <TouchableOpacity
         style={[
@@ -96,7 +98,7 @@ const PhysicianCard = ({
       <View
         style={[
           styles.specializationBadge,
-          { backgroundColor: specColor + "20" },
+          { backgroundColor: specColor + '20' },
         ]}
       >
         <View
@@ -106,12 +108,12 @@ const PhysicianCard = ({
           {capitalize(physician.specialization)}
         </Text>
         <Text style={[styles.experienceText, { color: colors.text.tertiary }]}>
-          {physician.yearsOfExperience} years experience
+          {content('physician.yearsOfExperience', physician.yearsOfExperience)}
         </Text>
       </View>
 
       <Text style={[styles.hospital, { color: colors.text.secondary }]}>
-        <Ionicons name="medical" size={12} color={colors.neutral[400]} />{" "}
+        <Ionicons name="medical" size={12} color={colors.neutral[400]} />{' '}
         {physician.hospital}
       </Text>
 
@@ -128,7 +130,7 @@ const PhysicianCard = ({
             {physician.casesContributed}
           </Text>
           <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-            Cases
+            {content('physician.cases')}
           </Text>
         </View>
         <View
@@ -142,7 +144,7 @@ const PhysicianCard = ({
             {physician.discussionsStarted}
           </Text>
           <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-            Discussions
+            {content('physician.discussions')}
           </Text>
         </View>
         <View
@@ -156,7 +158,7 @@ const PhysicianCard = ({
             {physician.reputation.toLocaleString()}
           </Text>
           <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-            Reputation
+            {content('physician.reputation')}
           </Text>
         </View>
       </View>
@@ -171,7 +173,7 @@ const PhysicianCard = ({
             color={colors.primary[500]}
           />
           <Text style={[styles.actionText, { color: colors.primary[500] }]}>
-            Message
+            {content('physician.message')}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -183,7 +185,7 @@ const PhysicianCard = ({
         >
           <Ionicons name="person-add-outline" size={18} color="#FFFFFF" />
           <Text style={[styles.actionText, styles.primaryActionText]}>
-            Follow
+            {content('physician.follow')}
           </Text>
         </TouchableOpacity>
       </View>

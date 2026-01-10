@@ -1,23 +1,25 @@
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { Text, View } from "react-native";
-import { useTheme } from "@src/context/ThemeContext";
-import { capitalize, formatDateAndTime } from "@src/utils/formatters";
-import Avatar from "@components/Avatar";
-import Card from "@components/Card";
-import values from "@src/values";
-import styles from "./styles";
-import { getCategoryColors } from "./helpers";
-import type { DiscussionCardProps } from "./types";
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, View } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import { capitalize, formatDateAndTime } from '@src/utils/formatters';
+import Avatar from '@components/Avatar';
+import Card from '@components/Card';
+import { useContent } from '@src/context/ContentContext';
+import styles from './styles';
+import { getCategoryColors } from './helpers';
+import type { DiscussionCardProps } from './types';
 
 const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
   const { colors } = useTheme();
+  const { contentGroup, locale } = useContent();
 
   const categoryColors = getCategoryColors(colors);
   const categoryStyle =
     categoryColors[discussion.category] || categoryColors.general;
-  const categoryLabel =
-    values.case.category[discussion.category] || values.case.category.general;
+  const categoryLabel = contentGroup('discussions.categories')[
+    discussion.category
+  ];
 
   return (
     <Card onPress={onPress} variant="default">
@@ -27,7 +29,7 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
             <View
               style={[
                 styles.pinnedBadge,
-                { backgroundColor: colors.warning + "20" },
+                { backgroundColor: colors.warning + '20' },
               ]}
             >
               <Ionicons name="pin" size={12} color={colors.warning} />
@@ -42,7 +44,7 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
           </View>
         </View>
         <Text style={[styles.timestamp, { color: colors.text.tertiary }]}>
-          {formatDateAndTime(discussion.createdAt, "relativeDate")}
+          {formatDateAndTime(discussion.createdAt, 'relativeDate', locale)}
         </Text>
       </View>
 
@@ -72,8 +74,8 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
             {discussion.author.name}
           </Text>
           <Text style={[styles.authorRole, { color: colors.text.secondary }]}>
-            {capitalize(discussion.author.specialization)} at{" "}
-            {discussion.author.hospital.split(" ")[0]}
+            {capitalize(discussion.author.specialization)} at{' '}
+            {discussion.author.hospital.split(' ')[0]}
           </Text>
         </View>
       </View>

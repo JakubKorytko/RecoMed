@@ -1,6 +1,6 @@
-import { StyleSheet } from "react-native";
-import Typography from "@src/theme/typography";
-import Sizes from "@src/theme/sizes";
+import { StyleSheet } from 'react-native';
+import Typography from '@src/theme/typography';
+import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
   container: {
@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.sm,
   },
   required: {
-    color: "#EF4444",
+    color: '#EF4444',
   },
   input: {
     borderRadius: Sizes.borderRadius.md,
@@ -22,11 +22,11 @@ const styles = StyleSheet.create({
   },
   textArea: {
     minHeight: 120,
-    textAlignVertical: "top",
+    textAlignVertical: 'top',
   },
   footer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     marginTop: Sizes.spacing.xs,
   },
   hint: {
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
   },
   charCount: {
     ...Typography.body.sm,
-    textAlign: "right",
+    textAlign: 'right',
   },
   error: {
     ...Typography.body.sm,

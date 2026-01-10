@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
-import availableAPIs from "./availableAPIs";
-import type { Split } from "type-fest";
-import type { APIMethods, WithUndefined } from "./types";
+import { useEffect, useState } from 'react';
+import availableAPIs from './availableAPIs';
+import type { Split } from 'type-fest';
+import type { APIMethods, WithUndefined } from './types';
 
 const getMethod = <const T extends keyof APIMethods>(apiMethod: T) => {
-  const [apiName, methodName] = apiMethod.split("$") as Split<
+  const [apiName, methodName] = apiMethod.split('$') as Split<
     T,
-    "$",
+    '$',
     { strictLiteralChecks: true }
   >;
 

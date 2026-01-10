@@ -1,4 +1,4 @@
-import type { avatarSizes } from "./styles";
+import type { avatarSizes } from './styles';
 
 interface AvatarProps {
   uri?: string;
