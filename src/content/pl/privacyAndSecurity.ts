@@ -2,7 +2,7 @@ import { merge, squash } from '@src/content/helpers';
 import formatDateAndTime from '@src/utils/formatDateAndTime';
 import values from '@src/values';
 import meta from './meta';
-import type { ActiveSession } from '@src/types/user';
+import type { APITypes } from '@api';
 
 const { _ } = squash;
 
@@ -30,7 +30,7 @@ const privacyAndSecurity = {
     location,
     time,
     isCurrentSession,
-  }: ActiveSession) =>
+  }: APITypes.User.ActiveSession) =>
     merge(
       `${device}`,
       `• ${isCurrentSession ? 'Bieżąca sesja' : formatDateAndTime(time, 'relativeDateLong', meta.locale)}`,

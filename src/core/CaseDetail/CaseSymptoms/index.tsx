@@ -4,10 +4,7 @@ import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type CaseSymptomsProps = {
-  symptoms: string[];
-};
+import type { CaseSymptomsProps } from './types';
 
 function CaseSymptoms({ symptoms }: CaseSymptomsProps) {
   const { colors } = useTheme();

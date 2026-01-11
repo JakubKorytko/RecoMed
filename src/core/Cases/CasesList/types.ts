@@ -1,13 +1,12 @@
-import type { MedicalCase } from '@src/types/case';
-
-type SortFilter = 'latest' | 'mostLiked' | 'mostDiscussed' | 'withImages';
+import type { APITypes } from '@api';
+import type { SortFilter } from '@src/types/filters';
 
 type CasesListProps = {
-  onSelect: (caseData: MedicalCase) => void;
-  cases: MedicalCase[];
+  onSelect: (caseData: APITypes.Cases.MedicalCase) => void;
+  cases: APITypes.Cases.MedicalCase[];
   searchQuery: string;
   activeFilter: SortFilter;
   activeTab: string;
 };
 
-export type { SortFilter, CasesListProps };
+export type { CasesListProps };

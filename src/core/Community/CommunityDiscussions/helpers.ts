@@ -1,5 +1,5 @@
-import type { Discussion } from '@src/types/discussion';
-import type { SortOption } from './types';
+import type { APITypes } from '@api';
+import type { DiscussionSortFilter } from '@src/types/filters';
 
 const getFilteredDiscussions = ({
   discussions,
@@ -7,10 +7,10 @@ const getFilteredDiscussions = ({
   searchQuery,
   sortBy,
 }: {
-  discussions: Discussion[];
+  discussions: APITypes.Discussions.Discussion[];
   activeTab: string;
   searchQuery: string;
-  sortBy: SortOption;
+  sortBy: DiscussionSortFilter;
 }) =>
   discussions
     .filter((d) => {

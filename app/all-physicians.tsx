@@ -19,10 +19,9 @@ import SearchBar from '@components/SearchBar';
 import LoadingSpinner from '@components/LoadingSpinner';
 import Avatar from '@components/Avatar';
 import { useAPI } from '@api';
+import type { Refs } from '@src/refs';
 
-// Specialization filters will be built dynamically using translations
-
-type SortOption = 'reputation' | 'name' | 'online';
+type SortOption = Refs['sort']['physician'];
 
 function AllPhysiciansScreen() {
   const router = useRouter();

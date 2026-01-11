@@ -1,0 +1,103 @@
+import { ref } from '@src/refs/helpers';
+import type { RefType } from '@src/refs/types';
+
+const refs = {
+  language: ref('en', 'pl'),
+  theme: ref('light', 'dark', 'system'),
+  discussion: {
+    category: ref(
+      'drugInteraction',
+      'diagnosis',
+      'treatment',
+      'sideEffects',
+      'general',
+    ),
+    all: ref('all'),
+  },
+  case: {
+    imageTypeLabel: ref(
+      'xray',
+      'mri',
+      'ct',
+      'ultrasound',
+      'photo',
+      'ecg',
+      'pathology',
+    ),
+    status: ref('open', 'inReview', 'resolved', 'archived'),
+  },
+  user: {
+    specialization: ref(
+      'cardiology',
+      'neurology',
+      'oncology',
+      'pediatrics',
+      'radiology',
+      'surgery',
+      'emergency',
+      'internal',
+      'dermatology',
+      'psychiatry',
+      'orthopedics',
+      'gastroenterology',
+    ),
+    role: ref('physician', 'specialist', 'resident', 'nurse', 'admin'),
+  },
+  patient: {
+    gender: ref('male', 'female', 'other'),
+  },
+  notification: {
+    type: ref(
+      'caseComment',
+      'discussionReply',
+      'mention',
+      'caseUpdate',
+      'newMessage',
+    ),
+  },
+  feed: {
+    itemType: ref('case', 'discussion', 'recommendation'),
+  },
+  chat: {
+    message: {
+      attachmentType: ref('image', 'document', 'caseReference'),
+      status: ref('sent', 'delivered', 'read'),
+    },
+  },
+  drug: {
+    category: ref(
+      'cardiovascular',
+      'antibiotics',
+      'painRelief',
+      'diabetes',
+      'mentalHealth',
+      'respiratory',
+      'gastrointestinal',
+    ),
+    severity: ref('mild', 'moderate', 'severe'),
+  },
+  sort: {
+    physician: ref('reputation', 'name', 'online'),
+    case: ref('latest', 'mostLiked', 'mostDiscussed', 'withImages'),
+    discussion: ref('latest', 'popular', 'mostReplies'),
+  },
+  filter: {
+    conversation: ref('all', 'unread', 'archived'),
+  },
+  sizes: ref('xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'xxxl', 'full'),
+  userCredential: ref(
+    'MD',
+    'FACC',
+    'FSCAI',
+    'PhD',
+    'FAAN',
+    'FACP',
+    'FASCO',
+    'MD',
+    'FACR',
+    'FAAP',
+  ),
+} as const satisfies RefType;
+
+export default refs;
+export type { Refs } from './types';

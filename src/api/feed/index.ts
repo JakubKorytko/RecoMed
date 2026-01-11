@@ -1,21 +1,21 @@
 // ============ Feed API ============
-import mockDiscussions from '@api/discussions/data';
+import discussions from '@api/db/discussions';
 import { simulateAPIOperation } from '@api/helpers';
-import mockCases from '@api/cases/data';
-import type { API } from '@api/types';
-import type { FeedItem } from '@src/types/misc';
+import cases from '@api/db/cases';
+import type { APITypes } from '@api';
+import type { API } from '@api/internal.types';
 
 const feedApi = {
-  $getFeed: async (): Promise<FeedItem[]> => {
+  $getFeed: async (): Promise<APITypes.Feed.FeedItem[]> => {
     await simulateAPIOperation(600);
-    const caseItems: FeedItem[] = mockCases.map((c) => ({
+    const caseItems: APITypes.Feed.FeedItem[] = cases.map((c) => ({
       id: c.id,
       type: 'case' as const,
       data: c,
       createdAt: c.createdAt,
     }));
 
-    const discussionItems: FeedItem[] = mockDiscussions.map((d) => ({
+    const discussionItems: APITypes.Feed.FeedItem[] = discussions.map((d) => ({
       id: d.id,
       type: 'discussion' as const,
       data: d,
@@ -28,10 +28,11 @@ const feedApi = {
     );
   },
 
-  $refreshFeed: async (): Promise<FeedItem[]> => {
+  $refreshFeed: async (): Promise<APITypes.Feed.FeedItem[]> => {
     await simulateAPIOperation(800);
     return feedApi.$getFeed();
   },
 } as const satisfies API;
 
 export default feedApi;
+export type * as FeedTypes from './models';

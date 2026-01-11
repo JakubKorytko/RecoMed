@@ -20,7 +20,7 @@ import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import { useDataBank } from '@src/context/DataBankContext';
 import { callAPI, useAPI } from '@api';
-import type { User } from '@src/types/user';
+import type { APITypes } from '@api';
 
 function MessagesScreen() {
   const router = useRouter();
@@ -39,7 +39,7 @@ function MessagesScreen() {
     setNewMessageModalVisible(true);
   };
 
-  const handleSelectPhysician = (physician: User) => {
+  const handleSelectPhysician = (physician: APITypes.User.User) => {
     router.push(`/chat/new-${physician.id}`);
   };
 
@@ -50,7 +50,7 @@ function MessagesScreen() {
     setRefreshing(false);
   };
 
-  const handleNewConversation = async (physician: User) => {
+  const handleNewConversation = async (physician: APITypes.User.User) => {
     // In a real app, this would create or find existing conversation
     await callAPI('messages$startConversation', physician.id);
     router.push(`/chat/new-${physician.id}`);

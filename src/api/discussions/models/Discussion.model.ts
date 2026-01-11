@@ -1,0 +1,20 @@
+import type { APITypes } from '@api';
+
+interface Discussion {
+  id: string;
+  title: string;
+  content: string;
+  category: APITypes.Discussions.DiscussionCategory;
+  author: APITypes.User.User;
+  participants: APITypes.User.User[];
+  replies: APITypes.Discussions.DiscussionReply[];
+  tags: string[];
+  isPinned: boolean;
+  isLocked: boolean;
+  createdAt: string;
+  updatedAt: string;
+  views: number;
+  likes: number;
+}
+
+export default Discussion;

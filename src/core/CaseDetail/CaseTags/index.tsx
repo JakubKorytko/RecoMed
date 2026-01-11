@@ -2,10 +2,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
-
-type CaseTagsProps = {
-  tags: string[];
-};
+import type { CaseTagsProps } from './types';
 
 function CaseTags({ tags }: CaseTagsProps) {
   const { colors } = useTheme();

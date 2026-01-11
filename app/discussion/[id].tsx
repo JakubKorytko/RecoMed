@@ -26,8 +26,12 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import { callAPI, useAPI } from '@api';
 
+type URLParams = {
+  id: string;
+};
+
 function DiscussionDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();

@@ -6,12 +6,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import styles from './styles';
-
-type ReplyInputProps = {
-  value: string;
-  onChangeText: (text: string) => void;
-  onSend: () => void;
-};
+import type { ReplyInputProps } from './types';
 
 function ReplyInput({ value, onChangeText, onSend }: ReplyInputProps) {
   const insets = useSafeAreaInsets();

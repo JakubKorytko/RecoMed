@@ -1,11 +1,10 @@
-import type { Discussion, DiscussionCategory } from '@src/types/discussion';
-
-type SortOption = 'latest' | 'popular' | 'mostReplies';
+import type { APITypes } from '@api';
+import type { DiscussionCategoryFilter } from '@src/types/filters';
 
 type CommunityDiscussionsProps = {
-  discussions: Discussion[];
-  activeTab: DiscussionCategory;
+  discussions: APITypes.Discussions.Discussion[];
+  activeTab: DiscussionCategoryFilter;
   searchQuery: string;
 };
 
-export type { SortOption, CommunityDiscussionsProps };
+export type { CommunityDiscussionsProps };

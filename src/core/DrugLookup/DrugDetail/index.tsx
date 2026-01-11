@@ -7,14 +7,7 @@ import StarRating from '@components/StarRating';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { DrugInfo } from '@src/types/drug';
-
-type DrugDetailProps = {
-  drug: DrugInfo;
-  onClose: () => void;
-  onPrescribingInfo: (drug: DrugInfo) => void;
-  onShare: (drug: DrugInfo) => void;
-};
+import type { DrugDetailProps } from './types';
 
 function DrugDetail({
   drug,

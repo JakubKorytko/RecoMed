@@ -3,7 +3,7 @@ import type { ThemeColors } from '@src/theme/colors';
 const getCategoryColors = (
   colors: ThemeColors,
 ): Record<string, { bg: string; text: string }> => ({
-  drug_interaction: {
+  drugInteraction: {
     bg: colors.specializations.cardiology + '20',
     text: colors.specializations.cardiology,
   },
@@ -15,7 +15,7 @@ const getCategoryColors = (
     bg: colors.specializations.oncology + '20',
     text: colors.specializations.oncology,
   },
-  side_effects: {
+  sideEffects: {
     bg: colors.specializations.emergency + '20',
     text: colors.specializations.emergency,
   },

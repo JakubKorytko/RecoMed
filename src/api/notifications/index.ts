@@ -1,13 +1,15 @@
 // ============ Notifications API ============
 import { simulateAPIOperation } from '@api/helpers';
-import mockNotifications from './data';
-import type { API } from '@api/types';
-import type { Notification } from '@src/types/misc';
+import notifications from '@api/db/notifications';
+import type { APITypes } from '@api';
+import type { API } from '@api/internal.types';
 
 const notificationsApi = {
-  $getNotifications: async (): Promise<Notification[]> => {
+  $getNotifications: async (): Promise<
+    APITypes.Notifications.Notification[]
+  > => {
     await simulateAPIOperation(400);
-    return mockNotifications.sort(
+    return notifications.sort(
       (a, b) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
@@ -15,7 +17,7 @@ const notificationsApi = {
 
   $getUnreadCount: async (): Promise<number> => {
     await simulateAPIOperation(200);
-    return mockNotifications.filter((n) => !n.isRead).length;
+    return notifications.filter((n) => !n.isRead).length;
   },
 
   $markAsRead: async (notificationId: string): Promise<boolean> => {
@@ -30,3 +32,4 @@ const notificationsApi = {
 } as const satisfies API;
 
 export default notificationsApi;
+export type * as NotificationsTypes from './models';

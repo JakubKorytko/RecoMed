@@ -1,10 +1,10 @@
-import type { User } from '@src/types/user';
+import type { APITypes } from '@api';
 
 type NewMessageModalProps = {
   visible: boolean;
-  physicians: User[];
+  physicians: APITypes.User.User[];
   onClose: () => void;
-  onSelectPhysician: (physician: User) => void;
+  onSelectPhysician: (physician: APITypes.User.User) => void;
 };
 
 export type { NewMessageModalProps };

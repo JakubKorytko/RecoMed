@@ -1,18 +1,18 @@
 // ============ Messages API ============
 import { simulateAPIOperation } from '@api/helpers';
-import mockUsers from '@api/user/users';
+import users from '@api/db/users';
 import userApi from '@api/user';
-import mockMessages from './messages';
-import mockConversations from './conversations';
-import type { API } from '@api/types';
-import type { Conversation, Message } from '@src/types/message';
+import messages from '@api/db/messages';
+import conversations from '@api/db/conversations';
+import type { APITypes } from '@api';
+import type { API } from '@api/internal.types';
 
 const currentUser = userApi._currentUser;
 
 const messagesApi = {
-  $getConversations: async (): Promise<Conversation[]> => {
+  $getConversations: async (): Promise<APITypes.Messages.Conversation[]> => {
     await simulateAPIOperation(500);
-    return mockConversations.sort(
+    return conversations.sort(
       (a, b) =>
         new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
     );
@@ -20,22 +20,24 @@ const messagesApi = {
 
   $getConversationById: async (
     conversationId: string,
-  ): Promise<Conversation | null> => {
+  ): Promise<APITypes.Messages.Conversation | null> => {
     await simulateAPIOperation(300);
-    return mockConversations.find((c) => c.id === conversationId) || null;
+    return conversations.find((c) => c.id === conversationId) || null;
   },
 
-  $getMessages: async (conversationId: string): Promise<Message[]> => {
+  $getMessages: async (
+    conversationId: string,
+  ): Promise<APITypes.Messages.Message[]> => {
     await simulateAPIOperation(400);
-    return mockMessages[conversationId] || [];
+    return messages[conversationId] || [];
   },
 
   $sendMessage: async (
     conversationId: string,
     content: string,
-  ): Promise<Message> => {
+  ): Promise<APITypes.Messages.Message> => {
     await simulateAPIOperation(300, conversationId);
-    const newMessage: Message = {
+    const newMessage: APITypes.Messages.Message = {
       id: `msg-${Date.now()}`,
       senderId: currentUser.id,
       content,
@@ -50,10 +52,12 @@ const messagesApi = {
     return true;
   },
 
-  $startConversation: async (userId: string): Promise<Conversation> => {
+  $startConversation: async (
+    userId: string,
+  ): Promise<APITypes.Messages.Conversation> => {
     await simulateAPIOperation(500);
-    const otherUser = mockUsers.find((u) => u.id === userId);
-    const newConversation: Conversation = {
+    const otherUser = users.find((u) => u.id === userId);
+    const newConversation: APITypes.Messages.Conversation = {
       id: `conv-${Date.now()}`,
       participants: [currentUser, otherUser!],
       lastMessage: {
@@ -71,3 +75,4 @@ const messagesApi = {
 } as const satisfies API;
 
 export default messagesApi;
+export type * as MessagesTypes from './models';

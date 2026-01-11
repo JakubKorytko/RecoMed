@@ -23,7 +23,7 @@ import Typography from '@src/theme/typography';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useContent } from '@src/context/ContentContext';
-import type { Specialization } from '@src/types/user';
+import type { APITypes } from '@api';
 
 function EditProfileScreen() {
   const router = useRouter();
@@ -38,9 +38,10 @@ function EditProfileScreen() {
   const [hospital, setHospital] = useState(
     currentUser?.hospital ?? 'No hospital',
   );
-  const [specialization, setSpecialization] = useState<Specialization>(
-    currentUser?.specialization ?? 'internal',
-  );
+  const [specialization, setSpecialization] =
+    useState<APITypes.User.Specialization>(
+      currentUser?.specialization ?? 'internal',
+    );
   const [yearsOfExperience, setYearsOfExperience] = useState(
     String(currentUser?.yearsOfExperience ?? 0),
   );
@@ -312,7 +313,7 @@ function EditProfileScreen() {
                 ]}
               >
                 {Object.keys(specializations).map((specKey) => {
-                  const key = specKey as Specialization;
+                  const key = specKey as APITypes.User.Specialization;
                   return (
                     <TouchableOpacity
                       key={key}

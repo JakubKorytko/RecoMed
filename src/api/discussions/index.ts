@@ -1,16 +1,16 @@
 // ============ Discussions API ============
 import { simulateAPIOperation } from '@api/helpers';
 import userApi from '@api/user';
-import mockDiscussions from './data';
-import type { API } from '@api/types';
-import type { Discussion } from '@src/types/discussion';
+import discussions from '@api/db/discussions';
+import type { APITypes } from '@api';
+import type { API } from '@api/internal.types';
 
 const currentUser = userApi._currentUser;
 
 const discussionsApi = {
-  $getAllDiscussions: async (): Promise<Discussion[]> => {
+  $getAllDiscussions: async (): Promise<APITypes.Discussions.Discussion[]> => {
     await simulateAPIOperation(500);
-    return mockDiscussions.sort((a, b) => {
+    return discussions.sort((a, b) => {
       // Pinned first, then by date
       if (a.isPinned && !b.isPinned) return -1;
       if (!a.isPinned && b.isPinned) return 1;
@@ -20,26 +20,28 @@ const discussionsApi = {
 
   $getDiscussionById: async (
     discussionId: string,
-  ): Promise<Discussion | null> => {
+  ): Promise<APITypes.Discussions.Discussion | null> => {
     await simulateAPIOperation(400);
-    return mockDiscussions.find((d) => d.id === discussionId) || null;
+    return discussions.find((d) => d.id === discussionId) || null;
   },
 
   $getDiscussionsByCategory: async (
     category: string,
-  ): Promise<Discussion[]> => {
+  ): Promise<APITypes.Discussions.Discussion[]> => {
     await simulateAPIOperation(400);
-    return mockDiscussions.filter((d) => d.category === category);
+    return discussions.filter((d) => d.category === category);
   },
 
-  $getMyDiscussions: async (): Promise<Discussion[]> => {
+  $getMyDiscussions: async (): Promise<APITypes.Discussions.Discussion[]> => {
     await simulateAPIOperation(400);
-    return mockDiscussions.filter((d) => d.author.id === currentUser.id);
+    return discussions.filter((d) => d.author.id === currentUser.id);
   },
 
-  $createDiscussion: async (data: Partial<Discussion>): Promise<Discussion> => {
+  $createDiscussion: async (
+    data: Partial<APITypes.Discussions.Discussion>,
+  ): Promise<APITypes.Discussions.Discussion> => {
     await simulateAPIOperation(700);
-    const newDiscussion: Discussion = {
+    const newDiscussion: APITypes.Discussions.Discussion = {
       id: `disc-${Date.now()}`,
       title: data.title || '',
       content: data.content || '',
@@ -73,3 +75,4 @@ const discussionsApi = {
 } as const satisfies API;
 
 export default discussionsApi;
+export type * as DiscussionsTypes from './models';

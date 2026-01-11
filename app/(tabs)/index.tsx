@@ -13,15 +13,14 @@ import ActivityFeed from '#app/Home/ActivityFeed';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
-import type { MedicalCase } from '@src/types/case';
-import type { Discussion } from '@src/types/discussion';
+import type { APITypes } from '@api';
 
 const emptyStats = {
   totalPhysicians: 0,
   activeToday: 0,
   totalCases: 0,
   totalDiscussions: 0,
-};
+} as const satisfies APITypes.Stats.CommunityStats;
 
 function HomeScreen() {
   const router = useRouter();
@@ -46,11 +45,13 @@ function HomeScreen() {
     setRefreshing(false);
   };
 
-  const handleCasePress = (caseData: MedicalCase) => {
+  const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
     router.push(`/case/${caseData.id}`);
   };
 
-  const handleDiscussionPress = (discussion: Discussion) => {
+  const handleDiscussionPress = (
+    discussion: APITypes.Discussions.Discussion,
+  ) => {
     router.push(`/discussion/${discussion.id}`);
   };
 
@@ -107,14 +108,9 @@ function HomeScreen() {
         />
 
         <ActivityFeed
-          feed={
-            feed.filter(
-              (item) => item.type === 'case' || item.type === 'discussion',
-            ) as Extract<
-              (typeof feed)[number],
-              { type: 'case' | 'discussion' }
-            >[]
-          }
+          feed={feed.filter(
+            (item) => item.type === 'case' || item.type === 'discussion',
+          )}
           onCasePress={handleCasePress}
           onDiscussionPress={handleDiscussionPress}
         />

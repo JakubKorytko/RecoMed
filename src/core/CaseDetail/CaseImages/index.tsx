@@ -5,19 +5,7 @@ import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { ContentPrimitiveValue } from '@src/content/types';
-
-type CaseImage = {
-  id: string;
-  url: string;
-  type: keyof ContentPrimitiveValue<'cases.imageTypeLabels'>;
-  description: string;
-};
-
-type CaseImagesProps = {
-  images: CaseImage[];
-  onImagePress: (image: CaseImage) => void;
-};
+import type { CaseImagesProps } from './types';
 
 function CaseImages({ images, onImagePress }: CaseImagesProps) {
   const { colors } = useTheme();

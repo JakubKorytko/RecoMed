@@ -7,30 +7,21 @@ import InfoBanner from '@components/InfoBanner';
 import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import refs from '@src/refs';
 import styles from './styles';
-
-type InteractionResult = {
-  drug1: string;
-  drug2: string;
-  severity: 'mild' | 'moderate' | 'severe';
-  description: string;
-  recommendation: string;
-};
-
-type InteractionResultsProps = {
-  interactions: InteractionResult[];
-};
+import type { APITypes } from '@api';
+import type { InteractionResultsProps } from './types';
 
 function InteractionResults({ interactions }: InteractionResultsProps) {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const severity = contentGroup('interactionChecker.severity');
 
-  const getSeverityColor = (severity: string) => {
+  const getSeverityColor = (severity: APITypes.Drugs.DrugSeverity) => {
     switch (severity) {
-      case 'severe':
+      case refs.drug.severity.severe:
         return colors.error;
-      case 'moderate':
+      case refs.drug.severity.moderate:
         return colors.warning;
       default:
         return colors.info;
@@ -107,7 +98,7 @@ function InteractionResults({ interactions }: InteractionResultsProps) {
                       { color: colors.text.primary },
                     ]}
                   >
-                    {interaction.drug1}
+                    {interaction.drug1.name}
                   </Text>
                   <Ionicons
                     name="swap-horizontal"
@@ -120,7 +111,7 @@ function InteractionResults({ interactions }: InteractionResultsProps) {
                       { color: colors.text.primary },
                     ]}
                   >
-                    {interaction.drug2}
+                    {interaction.drug2.name}
                   </Text>
                 </View>
                 <Badge

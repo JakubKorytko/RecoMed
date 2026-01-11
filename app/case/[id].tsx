@@ -31,11 +31,15 @@ import CaseComments from '#app/Cases/CaseComments';
 import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
 import Typography from '@src/theme/typography';
-import type { ContentPrimitiveValue } from '@src/content/types';
+import type { APITypes } from '@api';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 
+type URLParams = {
+  id: string;
+};
+
 function CaseDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -48,11 +52,8 @@ function CaseDetailScreen() {
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
   const [isLiked, setIsLiked] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
-  const [selectedImage, setSelectedImage] = useState<{
-    uri: string;
-    type: keyof ContentPrimitiveValue<'cases.imageTypeLabels'>;
-    description: string;
-  } | null>(null);
+  const [selectedImage, setSelectedImage] =
+    useState<APITypes.Cases.CaseImage | null>(null);
 
   const handleLike = async () => {
     await callAPI('cases$likeCase', id);
@@ -100,17 +101,8 @@ function CaseDetailScreen() {
     setReplyingTo({ id: commentId, name: authorName });
   };
 
-  const handleImagePress = (image: {
-    id: string;
-    type: keyof ContentPrimitiveValue<'cases.imageTypeLabels'>;
-    description: string;
-    url: string;
-  }) => {
-    setSelectedImage({
-      uri: image.url,
-      type: image.type,
-      description: image.description,
-    });
+  const handleImagePress = (image: APITypes.Cases.CaseImage) => {
+    setSelectedImage(image);
   };
 
   const closeImageViewer = () => {

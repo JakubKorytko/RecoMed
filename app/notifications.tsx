@@ -10,13 +10,16 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
 import { callAPI, useAPI } from '@api';
-import type { Notification } from '@src/types/misc';
+
+import type { APITypes } from '@api';
 
 function NotificationsScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [notifications, setNotifications] = useState<
+    APITypes.Notifications.Notification[]
+  >([]);
   const [APINotifications, refetchNotifications, areNotificationsLoading] =
     useAPI('notifications$getNotifications', []);
   const [refreshing, setRefreshing] = useState(false);
@@ -33,7 +36,9 @@ function NotificationsScreen() {
     setRefreshing(false);
   };
 
-  const handleNotificationPress = async (notification: Notification) => {
+  const handleNotificationPress = async (
+    notification: APITypes.Notifications.Notification,
+  ) => {
     // Mark as read
     await callAPI('notifications$markAsRead', notification.id);
     setNotifications((prev) =>
@@ -42,15 +47,15 @@ function NotificationsScreen() {
 
     // Navigate based on type
     switch (notification.type) {
-      case 'case_comment':
-      case 'case_update':
+      case 'caseComment':
+      case 'caseUpdate':
         router.push(`/case/${notification.relatedId}`);
         break;
-      case 'discussion_reply':
+      case 'discussionReply':
       case 'mention':
         router.push(`/discussion/${notification.relatedId}`);
         break;
-      case 'new_message':
+      case 'newMessage':
         router.push(`/chat/${notification.relatedId}`);
         break;
     }

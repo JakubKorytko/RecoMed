@@ -1,4 +1,4 @@
-import type { VerificationStatus } from '@src/types/user';
+import type { APITypes } from '@api';
 import type { ModalConfig } from '@src/context/ModalContext';
 import type { ThemeColors } from '@src/theme/colors';
 import type { ContentFunction } from '@src/content/types';
@@ -129,7 +129,7 @@ const createHandleVerificationModal = ({
   showModal: (config: ModalConfig) => void;
   colors: ThemeColors;
   content: ContentFunction;
-  verificationStatus: VerificationStatus;
+  verificationStatus: APITypes.User.VerificationStatus;
 }) => ({
   title: content('profile.modals.verificationStatus'),
   message: content(

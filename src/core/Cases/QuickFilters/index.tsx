@@ -4,7 +4,7 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { SortFilter } from '#app/Cases/CasesList/types';
+import type { SortFilter } from '@src/types/filters';
 import type { QuickFiltersProps } from './types';
 
 function QuickFilters({ activeFilter, onFilterChange }: QuickFiltersProps) {

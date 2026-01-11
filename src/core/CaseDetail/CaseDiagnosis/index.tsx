@@ -5,10 +5,7 @@ import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type CaseDiagnosisProps = {
-  diagnosis: string;
-};
+import type { CaseDiagnosisProps } from './types';
 
 function CaseDiagnosis({ diagnosis }: CaseDiagnosisProps) {
   const { colors } = useTheme();

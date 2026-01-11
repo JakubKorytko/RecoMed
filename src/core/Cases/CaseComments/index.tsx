@@ -9,13 +9,13 @@ import { formatDateAndTime } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { MedicalCase } from '@src/types/case';
+import type { APITypes } from '@api';
 
 function CaseComments({
   caseData,
   onReply,
 }: {
-  caseData: MedicalCase;
+  caseData: APITypes.Cases.MedicalCase;
   onReply: (commentId: string, authorName: string) => void;
 }) {
   const { colors } = useTheme();
@@ -40,7 +40,7 @@ function CaseComments({
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
         {content('cases.comments', caseData.comments.length)}
       </Text>
-      {caseData.comments.map((comment) => (
+      {caseData.comments.map((comment: APITypes.Cases.CaseComment) => (
         <Card key={comment.id} style={styles.commentCard}>
           <View style={styles.commentHeader}>
             <TouchableOpacity

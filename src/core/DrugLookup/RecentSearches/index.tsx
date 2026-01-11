@@ -2,25 +2,17 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import { useAPI } from '@api';
 import styles from './styles';
-
-const RECENT_SEARCHES = [
-  'Metformin',
-  'Lisinopril',
-  'Atorvastatin',
-  'Omeprazole',
-];
-
-type RecentSearchesProps = {
-  onSearch: (query: string) => void;
-};
+import type { RecentSearchesProps } from './types';
 
 function RecentSearches({ onSearch }: RecentSearchesProps) {
   const { colors } = useTheme();
+  const [recentSearches] = useAPI('user$getRecentSearches', []);
 
   return (
     <View style={styles.container}>
-      {RECENT_SEARCHES.map((search, index) => (
+      {recentSearches.map((search, index) => (
         <TouchableOpacity
           key={index}
           style={styles.item}

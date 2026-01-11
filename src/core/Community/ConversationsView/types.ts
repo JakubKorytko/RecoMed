@@ -1,10 +1,9 @@
-import type { Conversation } from '@src/types/message';
-import type { User } from '@src/types/user';
+import type { APITypes } from '@api';
 
 interface ConversationsViewProps {
-  conversations: Conversation[];
+  conversations: APITypes.Messages.Conversation[];
   searchQuery: string;
-  currentUser: User;
+  currentUser: APITypes.User.User;
 }
 
 export type { ConversationsViewProps };

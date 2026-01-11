@@ -20,8 +20,8 @@ import UrgentCases from '#app/Cases/UrgentCases';
 import QuickFilters from '#app/Cases/QuickFilters';
 import { useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
-import type { SortFilter } from '#app/Cases/CasesList/types';
-import type { MedicalCase } from '@src/types/case';
+import type { APITypes } from '@api';
+import type { SortFilter } from '@src/types/filters';
 
 function CasesScreen() {
   const router = useRouter();
@@ -41,7 +41,7 @@ function CasesScreen() {
     setRefreshing(false);
   };
 
-  const handleCasePress = (caseData: MedicalCase) => {
+  const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
     router.push(`/case/${caseData.id}`);
   };
 

@@ -4,12 +4,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import styles, { getVariantStyle } from './styles';
 import type { CardProps } from './types';
 
-const Card: React.FC<CardProps> = ({
-  children,
-  onPress,
-  style,
-  variant = 'default',
-}) => {
+const Card = ({ children, onPress, style, variant = 'default' }: CardProps) => {
   const { colors } = useTheme();
 
   const Container = onPress ? TouchableOpacity : View;

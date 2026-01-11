@@ -3,17 +3,7 @@ import React from 'react';
 import { Image, Modal, Text, TouchableOpacity, View } from 'react-native';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { ContentPrimitiveValue } from '@src/content/types';
-
-type ImageViewerModalProps = {
-  visible: boolean;
-  image: {
-    uri: string;
-    type: keyof ContentPrimitiveValue<'cases.imageTypeLabels'>;
-    description: string;
-  } | null;
-  onClose: () => void;
-};
+import type { ImageViewerModalProps } from './types';
 
 function ImageViewerModal({ visible, image, onClose }: ImageViewerModalProps) {
   const { contentGroup } = useContent();
@@ -34,7 +24,7 @@ function ImageViewerModal({ visible, image, onClose }: ImageViewerModalProps) {
         {image && (
           <>
             <Image
-              source={{ uri: image.uri }}
+              source={{ uri: image.url }}
               style={styles.image}
               resizeMode="contain"
             />

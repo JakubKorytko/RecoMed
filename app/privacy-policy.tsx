@@ -18,12 +18,7 @@ interface PolicySectionProps {
   color?: string;
 }
 
-const PolicySection: React.FC<PolicySectionProps> = ({
-  icon,
-  title,
-  content,
-  color,
-}) => {
+const PolicySection = ({ icon, title, content, color }: PolicySectionProps) => {
   const { colors } = useTheme();
   const iconColor = color || colors.primary[500];
 

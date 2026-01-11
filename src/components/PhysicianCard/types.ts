@@ -1,7 +1,7 @@
-import type { User } from '@src/types/user';
+import type { APITypes } from '@api';
 
 interface PhysicianCardProps {
-  physician: User;
+  physician: APITypes.User.User;
   onPress: () => void;
   variant?: 'default' | 'compact';
 }

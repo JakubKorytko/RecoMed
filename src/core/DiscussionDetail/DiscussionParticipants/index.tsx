@@ -5,17 +5,7 @@ import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type Participant = {
-  id: string;
-  name: string;
-  avatar: string;
-  isOnline: boolean;
-};
-
-type DiscussionParticipantsProps = {
-  participants: Participant[];
-};
+import type { DiscussionParticipantsProps } from './types';
 
 function DiscussionParticipants({ participants }: DiscussionParticipantsProps) {
   const router = useRouter();

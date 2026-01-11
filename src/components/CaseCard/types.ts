@@ -1,7 +1,7 @@
-import type { MedicalCase } from '@src/types/case';
+import type { APITypes } from '@api';
 
 interface CaseCardProps {
-  caseData: MedicalCase;
+  caseData: APITypes.Cases.MedicalCase;
   onPress: () => void;
 }
 

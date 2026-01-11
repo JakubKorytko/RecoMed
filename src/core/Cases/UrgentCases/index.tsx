@@ -4,14 +4,14 @@ import React from 'react';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { MedicalCase } from '@src/types/case';
+import type { APITypes } from '@api';
 
 function UrgentCases({
   onPress,
   cases,
 }: {
   onPress: () => void;
-  cases: MedicalCase[];
+  cases: APITypes.Cases.MedicalCase[];
 }) {
   const { colors } = useTheme();
   const { content } = useContent();

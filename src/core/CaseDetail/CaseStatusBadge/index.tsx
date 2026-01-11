@@ -4,11 +4,7 @@ import Badge from '@components/Badge';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type CaseStatusBadgeProps = {
-  status: string;
-  isUrgent: boolean;
-};
+import type { CaseStatusBadgeProps } from './types';
 
 function CaseStatusBadge({ status, isUrgent }: CaseStatusBadgeProps) {
   const { colors } = useTheme();

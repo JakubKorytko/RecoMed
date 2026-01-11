@@ -20,6 +20,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import values from '@src/values';
 
 function HelpCenterScreen() {
   const router = useRouter();
@@ -46,7 +47,7 @@ function HelpCenterScreen() {
       {
         text: contactSupport.email,
         onPress: () => {
-          void Linking.openURL('mailto:support@recomed.com');
+          void Linking.openURL(`mailto:${values.email.support}`);
         },
       },
       {
@@ -156,7 +157,7 @@ function HelpCenterScreen() {
           message={emergency.message}
           actionLabel={emergency.call911}
           onAction={() => {
-            void Linking.openURL('tel:911');
+            void Linking.openURL(`tel:${values.emergency.phone}`);
           }}
         />
       </ScrollView>

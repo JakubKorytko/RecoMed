@@ -1,16 +1,16 @@
 // ============ Cases API ============
 import { simulateAPIOperation } from '@api/helpers';
 import userApi from '@api/user';
-import mockCases from './data';
-import type { API } from '@api/types';
-import type { MedicalCase } from '@src/types/case';
+import cases from '@api/db/cases';
+import type MedicalCase from './models/MedicalCase.model';
+import type { API } from '@api/internal.types';
 
 const currentUser = userApi._currentUser;
 
 const casesApi = {
   $getAllCases: async (): Promise<MedicalCase[]> => {
     await simulateAPIOperation(600);
-    return mockCases.sort(
+    return cases.sort(
       (a, b) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
@@ -18,19 +18,19 @@ const casesApi = {
 
   $getCaseById: async (caseId: string): Promise<MedicalCase | null> => {
     await simulateAPIOperation(400);
-    return mockCases.find((c) => c.id === caseId) || null;
+    return cases.find((c) => c.id === caseId) || null;
   },
 
   $getUrgentCases: async (): Promise<MedicalCase[]> => {
     await simulateAPIOperation(400);
-    return mockCases.filter((c) => c.isUrgent);
+    return cases.filter((c) => c.isUrgent);
   },
 
   $getCasesBySpecialization: async (
     specialization: string,
   ): Promise<MedicalCase[]> => {
     await simulateAPIOperation(500);
-    return mockCases.filter((c) =>
+    return cases.filter((c) =>
       c.tags.some((tag) =>
         tag.toLowerCase().includes(specialization.toLowerCase()),
       ),
@@ -39,7 +39,7 @@ const casesApi = {
 
   $getMyCases: async (): Promise<MedicalCase[]> => {
     await simulateAPIOperation(400);
-    return mockCases.filter((c) => c.author.id === currentUser.id);
+    return cases.filter((c) => c.author.id === currentUser.id);
   },
 
   $createCase: async (caseData: Partial<MedicalCase>): Promise<MedicalCase> => {
@@ -81,3 +81,4 @@ const casesApi = {
 } as const satisfies API;
 
 export default casesApi;
+export type * as CasesTypes from './models';

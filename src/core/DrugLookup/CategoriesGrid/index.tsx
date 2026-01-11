@@ -3,20 +3,38 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import refs from '@src/refs';
 import styles from './styles';
+import type { CategoriesGridProps } from './types';
 
 const CATEGORY_KEYS = [
-  { key: 'cardiovascular', icon: 'heart-outline', colorKey: 'cardiology' },
-  { key: 'antibiotics', icon: 'medical-outline', colorKey: 'success' },
-  { key: 'painRelief', icon: 'bandage-outline', colorKey: 'warning' },
-  { key: 'diabetes', icon: 'water-outline', colorKey: 'info' },
-  { key: 'mentalHealth', icon: 'sad-outline', colorKey: 'neurology' },
-  { key: 'respiratory', icon: 'cloud-outline', colorKey: 'internal' },
+  {
+    key: refs.drug.category.cardiovascular,
+    icon: 'heart-outline',
+    colorKey: 'cardiology',
+  },
+  {
+    key: refs.drug.category.antibiotics,
+    icon: 'medical-outline',
+    colorKey: 'success',
+  },
+  {
+    key: refs.drug.category.painRelief,
+    icon: 'bandage-outline',
+    colorKey: 'warning',
+  },
+  { key: refs.drug.category.diabetes, icon: 'water-outline', colorKey: 'info' },
+  {
+    key: refs.drug.category.mentalHealth,
+    icon: 'sad-outline',
+    colorKey: 'neurology',
+  },
+  {
+    key: refs.drug.category.respiratory,
+    icon: 'cloud-outline',
+    colorKey: 'internal',
+  },
 ] as const;
-
-type CategoriesGridProps = {
-  onCategorySelect: (category: string) => void;
-};
 
 function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
   const { colors } = useTheme();
@@ -42,7 +60,7 @@ function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
             styles.card,
             { backgroundColor: colors.background.secondary },
           ]}
-          onPress={() => onCategorySelect(category.label)}
+          onPress={() => onCategorySelect(category.key)}
         >
           <View
             style={[styles.icon, { backgroundColor: category.color + '20' }]}

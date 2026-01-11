@@ -1,0 +1,81 @@
+const drugIndications: Record<string, string[]> = {
+  'drug-1': [
+    'Type 2 diabetes mellitus',
+    'Heart failure with reduced ejection fraction',
+    'Heart failure with preserved ejection fraction',
+  ],
+  'drug-2': [
+    'Heart failure with reduced ejection fraction',
+    'Heart failure with preserved ejection fraction',
+  ],
+  'drug-3': [
+    'Hypertension',
+    'Heart failure',
+    'Post-MI',
+    'Diabetic nephropathy',
+  ],
+  'drug-4': [
+    'Hyperlipidemia',
+    'Primary prevention of cardiovascular disease',
+    'Secondary prevention post-MI',
+  ],
+  'drug-5': [
+    'Hypertension',
+    'Angina',
+    'Heart failure',
+    'Post-MI',
+    'Arrhythmias',
+  ],
+  'drug-6': ['Hypertension', 'Chronic stable angina', 'Vasospastic angina'],
+  'drug-7': [
+    'Bacterial infections',
+    'H. pylori eradication',
+    'Strep pharyngitis',
+    'Pneumonia',
+  ],
+  'drug-8': [
+    'Community-acquired pneumonia',
+    'Sinusitis',
+    'Pharyngitis',
+    'STIs',
+  ],
+  'drug-9': [
+    'UTI',
+    'Respiratory infections',
+    'GI infections',
+    'Bone/joint infections',
+  ],
+  'drug-10': [
+    'Acne',
+    'Lyme disease',
+    'Malaria prophylaxis',
+    'Respiratory infections',
+  ],
+  'drug-11': ['Pain', 'Fever', 'Inflammation', 'Arthritis'],
+  'drug-12': ['Mild to moderate pain', 'Fever'],
+  'drug-13': ['Moderate to severe pain'],
+  'drug-14': ['Type 2 diabetes mellitus', 'PCOS', 'Prediabetes'],
+  'drug-15': ['Type 1 diabetes', 'Type 2 diabetes requiring insulin'],
+  'drug-16': ['Type 2 diabetes mellitus'],
+  'drug-17': ['Major depressive disorder', 'Generalized anxiety disorder'],
+  'drug-18': ['Depression', 'OCD', 'PTSD', 'Panic disorder', 'Social anxiety'],
+  'drug-19': ['Anxiety disorders', 'Panic disorder'],
+  'drug-20': ['Asthma', 'COPD', 'Bronchospasm'],
+  'drug-21': [
+    'Asthma',
+    'Allergic rhinitis',
+    'Exercise-induced bronchoconstriction',
+  ],
+  'drug-22': ['Asthma', 'COPD'],
+  'drug-23': [
+    'GERD',
+    'Peptic ulcer disease',
+    'H. pylori eradication',
+    'Zollinger-Ellison syndrome',
+  ],
+  'drug-24': ['Atrial fibrillation', 'DVT/PE', 'Mechanical heart valves'],
+  'drug-25': ['Neuropathic pain', 'Epilepsy', 'Postherpetic neuralgia'],
+  'drug-26': ['Hypertension', 'Heart failure', 'Post-MI'],
+};
+
+export default drugIndications;

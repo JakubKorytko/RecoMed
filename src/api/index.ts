@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import availableAPIs from './availableAPIs';
 import type { Split } from 'type-fest';
-import type { APIMethods, WithUndefined } from './types';
+import type { APIMethods, WithUndefined } from './internal.types';
 
 const getMethod = <const T extends keyof APIMethods>(apiMethod: T) => {
   const [apiName, methodName] = apiMethod.split('$') as Split<
@@ -118,3 +118,4 @@ function useAPI<const T extends keyof APIMethods>(
 }
 
 export { callAPI, useAPI, useWeakAPI };
+export type * as APITypes from './types';

@@ -10,30 +10,38 @@ import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
+import refs from '@src/refs';
 import styles from './styles';
-import type { DrugInfo } from '@src/types/drug';
+import type { SearchSectionProps } from './types';
 
 const CATEGORY_KEYS = [
-  { key: 'cardiovascular', icon: 'heart-outline', colorKey: 'cardiology' },
-  { key: 'antibiotics', icon: 'medical-outline', colorKey: 'success' },
-  { key: 'painRelief', icon: 'bandage-outline', colorKey: 'warning' },
-  { key: 'diabetes', icon: 'water-outline', colorKey: 'info' },
-  { key: 'mentalHealth', icon: 'sad-outline', colorKey: 'neurology' },
-  { key: 'respiratory', icon: 'cloud-outline', colorKey: 'internal' },
+  {
+    key: refs.drug.category.cardiovascular,
+    icon: 'heart-outline',
+    colorKey: 'cardiology',
+  },
+  {
+    key: refs.drug.category.antibiotics,
+    icon: 'medical-outline',
+    colorKey: 'success',
+  },
+  {
+    key: refs.drug.category.painRelief,
+    icon: 'bandage-outline',
+    colorKey: 'warning',
+  },
+  { key: refs.drug.category.diabetes, icon: 'water-outline', colorKey: 'info' },
+  {
+    key: refs.drug.category.mentalHealth,
+    icon: 'sad-outline',
+    colorKey: 'neurology',
+  },
+  {
+    key: refs.drug.category.respiratory,
+    icon: 'cloud-outline',
+    colorKey: 'internal',
+  },
 ] as const;
-
-type SearchSectionProps = {
-  searchQuery: string;
-  onSearch: (query: string) => void;
-  searching: boolean;
-  searchResults: DrugInfo[];
-  selectedCategory: string | null;
-  onCategorySelect: (category: string) => void;
-  onClearCategory: () => void;
-  onAddDrug: (drug: DrugInfo) => void;
-  selectedDrugIds: string[];
-  availableDrugs: DrugInfo[];
-};
 
 function SearchSection({
   searchQuery,
@@ -155,7 +163,7 @@ function SearchSection({
                     { backgroundColor: colors.background.secondary },
                   ]}
                   onPress={() => {
-                    void onCategorySelect(category.label);
+                    void onCategorySelect(category.key);
                   }}
                 >
                   <View

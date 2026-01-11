@@ -24,11 +24,14 @@ import Typography from '@src/theme/typography';
 import { useDataBank } from '@src/context/DataBankContext';
 import { callAPI } from '@api';
 import { formatDateAndTime } from '@src/utils/formatters';
-import type { User } from '@src/types/user';
-import type { Conversation, Message } from '@src/types/message';
+import type { APITypes } from '@api';
+
+type URLParams = {
+  id: string;
+};
 
 function ChatScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
   const { currentUser } = useDataBank();
   const insets = useSafeAreaInsets();
@@ -37,16 +40,15 @@ function ChatScreen() {
   const { showModal } = useModal();
   const { content, contentGroup, locale } = useContent();
 
-  const [conversation, setConversation] = useState<Conversation | null>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [otherUser, setOtherUser] = useState<User | null>(null);
+  const [conversation, setConversation] =
+    useState<APITypes.Messages.Conversation | null>(null);
+  const [messages, setMessages] = useState<APITypes.Messages.Message[]>([]);
+  const [otherUser, setOtherUser] = useState<APITypes.User.User | null>(null);
   const [loading, setLoading] = useState(true);
   const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const [attachment, setAttachment] = useState<{
-    type: 'photo' | 'document' | 'case';
-    name: string;
-  } | null>(null);
+  const [attachment, setAttachment] =
+    useState<APITypes.Messages.MessageAttachment | null>(null);
 
   const handleAttachment = () => {
     const sendAttachment = contentGroup('chat.sendAttachment');
@@ -58,20 +60,32 @@ function ChatScreen() {
         {
           text: sendAttachment.photo,
           onPress: () => {
-            setAttachment({ type: 'photo', name: 'medical_image.jpg' });
+            setAttachment({
+              type: 'image',
+              id: '1',
+              url: 'https://example.com/image.jpg',
+              name: 'medical_image.jpg',
+            });
           },
         },
         {
           text: sendAttachment.document,
           onPress: () => {
-            setAttachment({ type: 'document', name: 'patient_report.pdf' });
+            setAttachment({
+              type: 'document',
+              id: '2',
+              url: 'https://example.com/document.pdf',
+              name: 'patient_report.pdf',
+            });
           },
         },
         {
           text: sendAttachment.caseReference,
           onPress: () => {
             setAttachment({
-              type: 'case',
+              type: 'caseReference',
+              id: '3',
+              url: 'https://example.com/case.pdf',
               name: 'Case: Complex Cardiac Arrhythmia',
             });
           },
@@ -85,13 +99,15 @@ function ChatScreen() {
     setAttachment(null);
   };
 
-  const getAttachmentIcon = (type: string): keyof typeof Ionicons.glyphMap => {
+  const getAttachmentIcon = (
+    type: APITypes.Messages.MessageAttachmentType,
+  ): keyof typeof Ionicons.glyphMap => {
     switch (type) {
-      case 'photo':
+      case 'image':
         return 'image';
       case 'document':
         return 'document-text';
-      case 'case':
+      case 'caseReference':
         return 'folder-open';
       default:
         return 'attach';
@@ -222,7 +238,7 @@ function ChatScreen() {
     setAttachment(null);
 
     // Optimistically add message
-    const tempMessage: Message = {
+    const tempMessage: APITypes.Messages.Message = {
       id: `temp-${Date.now()}`,
       senderId: currentUser.id,
       content: messageContent,
@@ -251,7 +267,10 @@ function ChatScreen() {
     }
   };
 
-  const shouldShowDate = (currentMsg: Message, prevMsg?: Message) => {
+  const shouldShowDate = (
+    currentMsg: APITypes.Messages.Message,
+    prevMsg?: APITypes.Messages.Message,
+  ) => {
     if (!prevMsg) return true;
     const currentDate = new Date(currentMsg.createdAt).toDateString();
     const prevDate = new Date(prevMsg.createdAt).toDateString();
@@ -267,7 +286,13 @@ function ChatScreen() {
     );
   }
 
-  const renderMessage = ({ item, index }: { item: Message; index: number }) => {
+  const renderMessage = ({
+    item,
+    index,
+  }: {
+    item: APITypes.Messages.Message;
+    index: number;
+  }) => {
     const isOwn = item.senderId === currentUser.id;
     const prevMessage = index > 0 ? messages[index - 1] : undefined;
     const showDate = shouldShowDate(item, prevMessage);

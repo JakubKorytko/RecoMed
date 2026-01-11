@@ -3,14 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
-
-type CaseEngagementBarProps = {
-  likes: number;
-  views: number;
-  commentsCount: number;
-  isLiked: boolean;
-  onLike: () => void;
-};
+import type { CaseEngagementBarProps } from './types';
 
 function CaseEngagementBar({
   likes,

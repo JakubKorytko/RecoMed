@@ -13,21 +13,7 @@ import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { useModal } from '@src/context/ModalContext';
 import { callAPI, useAPI } from '@api';
-import type { DrugInfo } from '@src/types/drug';
-
-interface SelectedDrug {
-  id: string;
-  name: string;
-  genericName: string;
-}
-
-interface InteractionResult {
-  drug1: string;
-  drug2: string;
-  severity: 'mild' | 'moderate' | 'severe';
-  description: string;
-  recommendation: string;
-}
+import type { APITypes } from '@api';
 
 function InteractionCheckerScreen() {
   const router = useRouter();
@@ -35,15 +21,22 @@ function InteractionCheckerScreen() {
   const { showModal } = useModal();
   const { content, contentGroup } = useContent();
 
-  const [selectedDrugs, setSelectedDrugs] = useState<SelectedDrug[]>([]);
+  const [selectedDrugs, setSelectedDrugs] = useState<APITypes.Drugs.DrugInfo[]>(
+    [],
+  );
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState<DrugInfo[]>([]);
+  const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
+    [],
+  );
   const [allDrugs] = useAPI('drugs$getAllDrugs');
   const [searching, setSearching] = useState(false);
   const [checking, setChecking] = useState(false);
-  const [interactions, setInteractions] = useState<InteractionResult[]>([]);
+  const [interactions, setInteractions] = useState<
+    APITypes.Drugs.InteractionResult[]
+  >([]);
   const [hasChecked, setHasChecked] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] =
+    useState<APITypes.Drugs.DrugCategory | null>(null);
 
   const handleSearch = async (query: string) => {
     setSearchQuery(query);
@@ -68,7 +61,9 @@ function InteractionCheckerScreen() {
     }
   };
 
-  const handleCategorySelect = async (category: string) => {
+  const handleCategorySelect = async (
+    category: APITypes.Drugs.DrugCategory,
+  ) => {
     setSelectedCategory(category);
     setSearchQuery('');
     setSearching(true);
@@ -90,7 +85,7 @@ function InteractionCheckerScreen() {
     setSearchResults([]);
   };
 
-  const handleAddDrug = (drug: DrugInfo) => {
+  const handleAddDrug = (drug: APITypes.Drugs.DrugInfo) => {
     if (selectedDrugs.length >= 5) {
       showModal({
         title: content('interactionChecker.limitReached.title'),
@@ -101,10 +96,7 @@ function InteractionCheckerScreen() {
       });
       return;
     }
-    setSelectedDrugs((prev) => [
-      ...prev,
-      { id: drug.id, name: drug.name, genericName: drug.genericName },
-    ]);
+    setSelectedDrugs((prev) => [...prev, drug]);
     setSearchQuery('');
     setSearchResults([]);
     setHasChecked(false);
@@ -139,7 +131,7 @@ function InteractionCheckerScreen() {
       const recommendations = contentGroup(
         'interactionChecker.recommendations',
       );
-      const interactionResults: InteractionResult[] = (
+      const interactionResults: APITypes.Drugs.InteractionResult[] = (
         result?.interactions ?? []
       ).map((int) => {
         let recommendation: string;
@@ -151,8 +143,8 @@ function InteractionCheckerScreen() {
           recommendation = recommendations.mild;
         }
         return {
-          drug1: int.drug1.name,
-          drug2: int.drug2.name,
+          drug1: int.drug1,
+          drug2: int.drug2,
           severity: int.severity,
           description: int.description,
           recommendation,

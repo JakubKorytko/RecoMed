@@ -1,7 +1,7 @@
-import type { Discussion } from '@src/types/discussion';
+import type { APITypes } from '@api';
 
 interface DiscussionCardProps {
-  discussion: Discussion;
+  discussion: APITypes.Discussions.Discussion;
   onPress: () => void;
 }
 

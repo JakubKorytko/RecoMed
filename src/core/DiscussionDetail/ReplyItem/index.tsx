@@ -8,23 +8,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import styles from './styles';
-
-type Reply = {
-  id: string;
-  author: {
-    id: string;
-    name: string;
-    avatar: string;
-  };
-  content: string;
-  createdAt: string;
-  isEdited: boolean;
-  likes: number;
-};
-
-type ReplyItemProps = {
-  reply: Reply;
-};
+import type { ReplyItemProps } from './types';
 
 function ReplyItem({ reply }: ReplyItemProps) {
   const router = useRouter();

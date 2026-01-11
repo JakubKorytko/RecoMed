@@ -1,9 +1,11 @@
+import type { Refs } from '@src/refs';
+
 const StorageKeys = {
   themeMode: 'themeMode',
 } as const;
 
 type StorageValues = {
-  [StorageKeys.themeMode]: 'light' | 'dark' | 'system';
+  [StorageKeys.themeMode]: Refs['theme'];
 };
 
 export default StorageKeys;

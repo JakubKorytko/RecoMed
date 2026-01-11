@@ -14,6 +14,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
+import values from '@src/values';
 
 function AboutScreen() {
   const router = useRouter();
@@ -22,11 +23,11 @@ function AboutScreen() {
 
   const handleSocialLink = (platform: string) => {
     const urls: Record<string, string> = {
-      twitter: 'https://twitter.com/',
-      linkedin: 'https://linkedin.com/',
-      website: 'https://google.com',
+      twitter: values.links.twitter,
+      linkedin: values.links.linkedin,
+      website: values.links.website,
     };
-    void Linking.openURL(urls[platform] || 'https://google.com');
+    void Linking.openURL(urls[platform] || values.links.website);
   };
 
   return (

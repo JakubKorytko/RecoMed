@@ -1,5 +1,5 @@
-import type { Conversation } from '@src/types/message';
-import type { User } from '@src/types/user';
+import type { APITypes } from '@api';
+import type { ConversationFilter } from '@src/types/filters';
 
 const getFilteredConversations = ({
   currentUser,
@@ -7,10 +7,10 @@ const getFilteredConversations = ({
   activeFilter,
   conversations,
 }: {
-  currentUser: User;
-  conversations: Conversation[];
+  currentUser: APITypes.User.User;
+  conversations: APITypes.Messages.Conversation[];
   searchQuery: string;
-  activeFilter: 'all' | 'unread' | 'archived';
+  activeFilter: ConversationFilter;
 }) =>
   conversations.filter((conv) => {
     const otherParticipant = conv.participants.find(

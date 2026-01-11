@@ -1,10 +1,10 @@
 import { simulateAPIOperation } from '@api/helpers';
-import mockUsers from './users';
-import mockedActiveSessions from './activeSessions';
-import type { API } from '@api/types';
-import type { ActiveSession, User } from '@src/types/user';
+import users from '@api/db/users';
+import activeSessions from '@api/db/activeSessions';
+import type { API } from '@api/internal.types';
+import type { ActiveSession, User } from './models';
 
-const currentUser = mockUsers[0];
+const currentUser = users[0];
 
 // ============ User API ============
 const userApi = {
@@ -15,18 +15,18 @@ const userApi = {
 
   $getUserById: async (userId: string): Promise<User | null> => {
     await simulateAPIOperation(400);
-    return mockUsers.find((u) => u.id === userId) || null;
+    return users.find((u) => u.id === userId) || null;
   },
 
   $getAllPhysicians: async (): Promise<User[]> => {
     await simulateAPIOperation(500);
-    return mockUsers;
+    return users;
   },
 
   $searchPhysicians: async (query: string): Promise<User[]> => {
     await simulateAPIOperation(400);
     const lowerQuery = query.toLowerCase();
-    return mockUsers.filter(
+    return users.filter(
       (u) =>
         u.name.toLowerCase().includes(lowerQuery) ||
         u.specialization.toLowerCase().includes(lowerQuery) ||
@@ -36,7 +36,7 @@ const userApi = {
 
   $getActiveSessions: async (): Promise<ActiveSession[]> => {
     await simulateAPIOperation(400);
-    return mockedActiveSessions;
+    return activeSessions;
   },
 
   $updateProfile: async (updates: Partial<User>): Promise<User> => {
@@ -44,7 +44,13 @@ const userApi = {
     return { ...currentUser, ...updates };
   },
 
+  $getRecentSearches: async (): Promise<string[]> => {
+    await simulateAPIOperation(400);
+    return currentUser.recentSearches;
+  },
+
   _currentUser: currentUser,
 } as const satisfies API;
 
 export default userApi;
+export type * as UserTypes from './models';

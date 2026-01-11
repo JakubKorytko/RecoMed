@@ -2,7 +2,7 @@ import { merge, squash } from '@src/content/helpers';
 import { formatDateAndTime } from '@src/utils/formatters';
 import values from '@src/values';
 import meta from './meta';
-import type { VerificationStatus } from '@src/types/user';
+import type { APITypes } from '@api';
 
 const { _ } = squash;
 
@@ -75,7 +75,7 @@ const profile = {
       date,
       credentials,
       institution,
-    }: VerificationStatus) =>
+    }: APITypes.User.VerificationStatus) =>
       squash(
         'Twoje dane lekarza zostały zweryfikowane.',
         _,
