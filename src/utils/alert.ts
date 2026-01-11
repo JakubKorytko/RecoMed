@@ -1,19 +1,10 @@
 import { Alert, Platform } from 'react-native';
-
-interface AlertButton {
-  text: string;
-  onPress?: () => void;
-  style?: 'default' | 'cancel' | 'destructive';
-}
+import type { ConfirmButton, SimpleAlert, CustomAlert } from '@src/utils/types';
 
 /**
  * Cross-platform alert that works on iOS, Android, and Web
  */
-const showAlert = (
-  title: string,
-  message?: string,
-  buttons?: AlertButton[],
-) => {
+const showAlert = ({ message, buttons, title }: CustomAlert) => {
   if (Platform.OS === 'web') {
     // Web implementation
     if (!buttons || buttons.length === 0) {
@@ -27,7 +18,7 @@ const showAlert = (
       return;
     }
 
-    // For multiple buttons, use confirm for 2 buttons or a series of confirms
+    // For multiple buttons, use confirm for 2 buttons or a series of confirmations
     const cancelButton = buttons.find((b) => b.style === 'cancel');
     const actionButtons = buttons.filter((b) => b.style !== 'cancel');
 
@@ -62,14 +53,10 @@ const showAlert = (
 };
 
 /**
- * Simple alert with just OK button
+ * Simple alert with just an OK button
  */
-const showSimpleAlert = (
-  title: string,
-  message?: string,
-  onOk?: () => void,
-) => {
-  showAlert(title, message, [{ text: 'OK', onPress: onOk }]);
+const showSimpleAlert = ({ title, message, onOk }: SimpleAlert) => {
+  showAlert({ title, message, buttons: [{ text: 'OK', onPress: onOk }] });
 };
 
 /**
@@ -81,21 +68,19 @@ const showConfirm = ({
   confirmText,
   onConfirm,
   isDestructive,
-}: {
-  title: string;
-  message: string;
-  confirmText?: string;
-  onConfirm: () => void;
-  isDestructive: boolean;
-}) => {
-  showAlert(title, message, [
-    { text: 'Cancel', style: 'cancel' },
-    {
-      text: confirmText ?? 'Confirm',
-      onPress: onConfirm,
-      style: isDestructive ? 'destructive' : 'default',
-    },
-  ]);
+}: ConfirmButton) => {
+  showAlert({
+    title,
+    message,
+    buttons: [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: confirmText ?? 'Confirm',
+        onPress: onConfirm,
+        style: isDestructive ? 'destructive' : 'default',
+      },
+    ],
+  });
 };
 
 export { showConfirm, showAlert, showSimpleAlert };

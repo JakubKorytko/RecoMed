@@ -1,3 +1,4 @@
+import { getTimeContentByLocale } from '@src/content/time';
 import type {
   DateAndTimeAdditionalCheck,
   DateAndTimeFormats,
@@ -35,16 +36,15 @@ const options = {
   },
 } as const satisfies DateAndTimeOptions;
 
-const relativeTimeAdditionalCheck: DateAndTimeAdditionalCheck = ({
-  mins,
-  hours,
-  days,
-}) => {
-  if (mins < 1) return 'Just now';
-  if (mins < 60) return `${mins}m ago`;
-  if (hours < 24) return `${hours}h ago`;
-  if (days === 1) return 'Yesterday';
-  if (days < 7) return `${days}d ago`;
+const relativeTimeAdditionalCheck: DateAndTimeAdditionalCheck = (
+  { mins, hours, days },
+  locale,
+) => {
+  if (mins < 1) return getTimeContentByLocale(locale, 'justNow');
+  if (mins < 60) return getTimeContentByLocale(locale, 'minsAgo', mins);
+  if (hours < 24) return getTimeContentByLocale(locale, 'hoursAgo', hours);
+  if (days === 1) return getTimeContentByLocale(locale, 'yesterday');
+  if (days < 7) return getTimeContentByLocale(locale, 'daysAgo', days);
 };
 
 const formats = {
@@ -61,21 +61,21 @@ const formats = {
   },
   createdAtDate: {
     option: 'monthDayYear',
-    additionalCheck: ({ days, years }) => {
-      if (days === 0) return 'Today';
-      if (days === 1) return 'Yesterday';
+    additionalCheck: ({ days, years }, locale) => {
+      if (days === 0) return getTimeContentByLocale(locale, 'today');
+      if (days === 1) return getTimeContentByLocale(locale, 'yesterday');
       if (years === 0) return { option: 'longMonthDay' };
     },
   },
   messageTime: {
     option: 'monthDay',
-    additionalCheck: ({ days }) => {
+    additionalCheck: ({ days }, locale) => {
       if (days === 0)
         return {
           option: 'time',
           time: true,
         };
-      if (days === 1) return 'Yesterday';
+      if (days === 1) return getTimeContentByLocale(locale, 'yesterday');
       if (days < 7)
         return {
           option: 'weekDay',

@@ -15,7 +15,6 @@ import home from './home';
 import chat from './chat';
 import physician from './physician';
 import community from './community';
-import meta from './meta';
 import type { ContentPrimitiveType } from '@src/content/types';
 
 const pl = {
@@ -38,5 +37,4 @@ const pl = {
   community,
 } as const satisfies ContentPrimitiveType;
 
-export { meta };
 export default pl;

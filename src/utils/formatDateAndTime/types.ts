@@ -1,3 +1,4 @@
+import type { Locale } from '@src/content/meta.types';
 import type { formats, options } from './options';
 
 type DateAndTimeOptions = Record<string, Intl.DateTimeFormatOptions>;
@@ -22,6 +23,7 @@ type DateAndTimeFormats = Record<
 
 type DateAndTimeAdditionalCheck = (
   relativeTime: DateAndTimeRelativeTime,
+  locale: Locale,
 ) => string | undefined | DateAndTimeFormatInfo;
 
 type DateAndTimeRelativeTime = {
@@ -29,6 +31,13 @@ type DateAndTimeRelativeTime = {
   hours: number;
   days: number;
   years: number;
+};
+
+type FormatDateStringParams = {
+  dateString: string | Date;
+  option: DateAndTimeOption;
+  locale: Locale;
+  time?: boolean;
 };
 
 export type {
@@ -40,4 +49,5 @@ export type {
   DateAndTimeFormats,
   DateAndTimeAdditionalCheck,
   DateAndTimeRelativeTime,
+  FormatDateStringParams,
 };

@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState } from 'react';
-import { getContent, getGroupContent, getMeta } from '@src/content';
+import { getContent, getGroupContent } from '@src/content';
+import { getMeta } from '@src/content/meta';
+import type { Locale } from '@src/content/meta.types';
 import type { Get } from 'type-fest';
 import type {
   Language,
@@ -19,7 +21,7 @@ interface ContentContextType {
     path: T,
   ) => Get<ContentPrimitiveType, T>;
   language: Language;
-  locale: Intl.LocalesArgument;
+  locale: Locale;
   changeLanguage: (language: Language) => void;
 }
 

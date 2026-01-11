@@ -1,15 +1,10 @@
+import type values from '@src/values';
 import type { Get, Paths, Simplify } from 'type-fest';
 import type { content } from '@src/content/index';
 import type en from '@src/content/en';
 import type { GroupPath, LeafPath, LeafValue } from '@src/utils/leafs/types';
 
 type LanguageMethod<P extends unknown[] = never[]> = (...args: P) => string;
-
-type MetaType = {
-  locale: Intl.LocalesArgument;
-};
-
-type MetaRecordType = Record<Language, MetaType>;
 
 type LanguageValue = string | LanguageMethod;
 
@@ -19,7 +14,7 @@ type EnglishType = {
 
 type Content = typeof content;
 
-type Language = keyof Content;
+type Language = keyof typeof values.languages;
 
 type LiteralToPrimitive<T extends EnglishType | LanguageValue> = Simplify<{
   [K in keyof T]: T[K] extends (...args: infer P) => string
@@ -31,7 +26,7 @@ type LiteralToPrimitive<T extends EnglishType | LanguageValue> = Simplify<{
 
 type ContentPrimitiveType = LiteralToPrimitive<typeof en>;
 
-type ContentRecordType = Record<string, ContentPrimitiveType>;
+type ContentRecordType = Record<Language, ContentPrimitiveType>;
 
 type EnglishContentPath = LeafPath<Content['en']>;
 
@@ -74,6 +69,4 @@ export type {
   ContentMethodParams,
   ContentGroupPath,
   ContentFunction,
-  MetaType,
-  MetaRecordType,
 };

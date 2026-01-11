@@ -1,14 +1,16 @@
 import { formats, options } from './options';
+import type { Locale } from '@src/content/meta.types';
 import type {
   DateAndTimeFormat,
   DateAndTimeOption,
   DateAndTimeRelativeTime,
+  FormatDateStringParams,
 } from './types';
 
 const formatDateAndTime = (
   dateString: string | Date,
   formatType: DateAndTimeFormat,
-  locale: Intl.LocalesArgument,
+  locale: Locale,
 ) => {
   const format = formats[formatType];
   const relativeTime = getRelativeTime(dateString);
@@ -22,7 +24,7 @@ const formatDateAndTime = (
     return originalResult;
   }
 
-  const additionalCheckResult = format.additionalCheck(relativeTime);
+  const additionalCheckResult = format.additionalCheck(relativeTime, locale);
   if (typeof additionalCheckResult === 'string') return additionalCheckResult;
   if (!additionalCheckResult) return originalResult;
 
@@ -37,12 +39,7 @@ const formatDateString = ({
   option,
   locale,
   time,
-}: {
-  dateString: string | Date;
-  option: DateAndTimeOption;
-  locale: Intl.LocalesArgument;
-  time?: boolean;
-}) => {
+}: FormatDateStringParams) => {
   const date = new Date(dateString);
   if (time) return date.toLocaleTimeString(locale, options[option]);
   return date.toLocaleDateString(locale, options[option]);

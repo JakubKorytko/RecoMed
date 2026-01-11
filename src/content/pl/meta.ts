@@ -1,4 +1,4 @@
-import type { MetaType } from '@src/content/types';
+import type { MetaType } from '@src/content/meta.types';
 
 const meta = {
   locale: 'pl-PL',

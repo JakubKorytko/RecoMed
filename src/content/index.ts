@@ -1,6 +1,6 @@
 import { getGroup, getLeaf } from '@src/utils/leafs';
-import en, { meta as enMeta } from './en';
-import pl, { meta as plMeta } from './pl';
+import en from './en';
+import pl from './pl';
 import type { GroupPath } from '@src/utils/leafs/types';
 import type {
   Content,
@@ -9,12 +9,16 @@ import type {
   ContentMethodParams,
   ContentPath,
   LanguageValue,
-  MetaRecordType,
 } from '@src/content/types';
 
-const content = { en, pl } as const satisfies ContentRecordType;
+/**
+ * When adding a new language, remember to also add:
+ * - meta object to the meta.ts file
+ * - time object to the time.ts file
+ * - new language value to the values.ts file
+ */
 
-const meta = { en: enMeta, pl: plMeta } as const satisfies MetaRecordType;
+const content = { en, pl } as const satisfies ContentRecordType;
 
 const getContent = <T extends Language, P extends ContentPath<T>>(
   language: T,
@@ -36,8 +40,4 @@ const getGroupContent = <T extends Language, P extends GroupPath<Content[T]>>(
   return getGroup<Content[T], P>(content[language], path);
 };
 
-const getMeta = <T extends Language>(language: T) => {
-  return meta[language];
-};
-
-export { getContent, getGroupContent, content, getMeta };
+export { getContent, getGroupContent, content };

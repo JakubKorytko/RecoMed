@@ -1,9 +1,11 @@
 import type { Ionicons } from '@expo/vector-icons';
 
+type ButtonType = 'default' | 'cancel' | 'destructive';
+
 interface ModalButton {
   text: string;
   onPress?: () => void;
-  style?: 'default' | 'cancel' | 'destructive';
+  style?: ButtonType;
   primary?: boolean;
 }
 
@@ -17,4 +19,4 @@ interface CustomModalProps {
   iconColor?: string;
 }
 
-export type { CustomModalProps, ModalButton };
+export type { CustomModalProps, ModalButton, ButtonType };
