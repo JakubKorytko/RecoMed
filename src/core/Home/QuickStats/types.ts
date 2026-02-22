@@ -1,11 +1,7 @@
-type CommunityStats = {
-  totalCases: number;
-  totalDiscussions: number;
-  totalPhysicians: number;
-};
+import type { APITypes } from '@api';
 
 type QuickStatsProps = {
-  communityStats: CommunityStats;
+  communityStats: APITypes.Stats.CommunityStats;
 };
 
 export type { QuickStatsProps };

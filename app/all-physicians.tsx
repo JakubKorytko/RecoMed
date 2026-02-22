@@ -19,16 +19,15 @@ import SearchBar from '@components/SearchBar';
 import LoadingSpinner from '@components/LoadingSpinner';
 import Avatar from '@components/Avatar';
 import { useAPI } from '@api';
+import type { Refs } from '@src/refs';
 
-// Specialization filters will be built dynamically using translations
-
-type SortOption = 'reputation' | 'name' | 'online';
+type SortOption = Refs['sort']['physician'];
 
 function AllPhysiciansScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
-  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians');
+  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians', {});
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('all');

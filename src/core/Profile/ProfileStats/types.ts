@@ -1,12 +1,7 @@
-type UserStats = {
-  casesContributed: number;
-  discussionsStarted: number;
-  totalLikes: number;
-  reputation: number;
-};
+import type { APITypes } from '@api';
 
 type ProfileStatsProps = {
-  stats: UserStats;
+  stats: APITypes.User.UserStats;
 };
 
 export type { ProfileStatsProps };

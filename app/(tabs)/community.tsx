@@ -21,17 +21,18 @@ import TabBar from '@components/TabBar';
 import { useAPI } from '@api';
 import CommunityDiscussions from '#app/Community/CommunityDiscussions';
 import { useContent } from '@src/context/ContentContext';
-import type { User } from '@src/types/user';
-import type { DiscussionCategory } from '@src/types/discussion';
+import type { DiscussionCategoryFilter } from '@src/types/filters';
+import type { APITypes } from '@api';
 
 function CommunityScreen() {
   const router = useRouter();
   const { colors } = useTheme();
-  const [activeTab, setActiveTab] = useState<DiscussionCategory>('all');
+  const [activeTab, setActiveTab] = useState<DiscussionCategoryFilter>('all');
   const [discussions, refetchDiscussions] = useAPI(
     'discussions$getAllDiscussions',
+    {},
   );
-  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians');
+  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians', {});
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { content, contentGroup } = useContent();
@@ -44,7 +45,7 @@ function CommunityScreen() {
     setRefreshing(false);
   };
 
-  const handlePhysicianPress = (physician: User) => {
+  const handlePhysicianPress = (physician: APITypes.User.User) => {
     router.push(`/physician/${physician.id}`);
   };
 
@@ -135,7 +136,9 @@ function CommunityScreen() {
                 : discussions.filter((d) => d.category === key).length,
           }))}
           activeTab={activeTab}
-          onTabChange={(key: string) => setActiveTab(key as DiscussionCategory)}
+          onTabChange={(key: string) =>
+            setActiveTab(key as DiscussionCategoryFilter)
+          }
         />
 
         {/* Discussions */}

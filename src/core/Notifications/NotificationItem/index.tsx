@@ -15,11 +15,11 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
     string,
     { icon: keyof typeof Ionicons.glyphMap; color: string }
   > = {
-    case_comment: { icon: 'chatbubble', color: colors.primary[500] },
-    discussion_reply: { icon: 'chatbubbles', color: colors.secondary[500] },
+    caseComment: { icon: 'chatbubble', color: colors.primary[500] },
+    discussionReply: { icon: 'chatbubbles', color: colors.secondary[500] },
     mention: { icon: 'at', color: colors.info },
-    case_update: { icon: 'folder', color: colors.success },
-    new_message: { icon: 'mail', color: colors.warning },
+    caseUpdate: { icon: 'folder', color: colors.success },
+    newMessage: { icon: 'mail', color: colors.warning },
   };
 
   const config = notificationConfig[notification.type] || {

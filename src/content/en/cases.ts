@@ -38,10 +38,10 @@ const cases = {
   proposedTreatment: 'Proposed Treatment',
   medicalImages: (count: number) => `Medical Images (${count})`,
   category: {
-    drug_interaction: 'Drug Interaction',
+    drugInteraction: 'Drug Interaction',
     diagnosis: 'Diagnosis',
     treatment: 'Treatment',
-    side_effects: 'Side Effects',
+    sideEffects: 'Side Effects',
     general: 'General',
   },
   status: {

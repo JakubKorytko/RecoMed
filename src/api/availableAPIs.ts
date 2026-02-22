@@ -6,7 +6,7 @@ import notifications from './notifications';
 import feed from './feed';
 import drugs from './drugs';
 import stats from './stats';
-import type { APIs } from './types';
+import type { APIs } from './internal.types';
 
 const availableAPIs = {
   user,

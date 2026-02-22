@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import availableAPIs from './availableAPIs';
 import type { Split } from 'type-fest';
-import type { APIMethods, WithUndefined } from './types';
+import type { APIMethods, WithUndefined } from './internal.types';
 
 const getMethod = <const T extends keyof APIMethods>(apiMethod: T) => {
   const [apiName, methodName] = apiMethod.split('$') as Split<
@@ -20,16 +20,16 @@ const getMethod = <const T extends keyof APIMethods>(apiMethod: T) => {
   const typedName = name as keyof typeof api;
 
   return api[typedName] as (
-    ...params: Parameters<APIMethods[T]>
+    params: Parameters<APIMethods[T]>[0],
   ) => ReturnType<APIMethods[T]>;
 };
 
 const callAPI = async <const T extends keyof APIMethods>(
   api: T,
-  ...params: Parameters<APIMethods[T]>
+  params: Parameters<APIMethods[T]>[0],
 ): Promise<Awaited<ReturnType<APIMethods[T]>> | null> => {
   try {
-    return await getMethod(api)(...params);
+    return await getMethod(api)(params);
   } catch (error) {
     console.error(
       `Error loading data for call ${api} with params`,
@@ -42,18 +42,22 @@ const callAPI = async <const T extends keyof APIMethods>(
 
 function useWeakAPI<const T extends keyof APIMethods>(
   api: T,
-  placeholder: Awaited<ReturnType<APIMethods[T]>>,
-  ...params: WithUndefined<Parameters<APIMethods[T]>>
-): [Awaited<ReturnType<APIMethods[T]>>, () => Promise<void>, boolean];
+  params: WithUndefined<Parameters<APIMethods[T]>[0]>,
+  placeholder: NonNullable<Awaited<ReturnType<APIMethods[T]>>>,
+): [
+  NonNullable<Awaited<ReturnType<APIMethods[T]>>>,
+  () => Promise<void>,
+  boolean,
+];
 function useWeakAPI<const T extends keyof APIMethods>(
   api: T,
+  params: WithUndefined<Parameters<APIMethods[T]>[0]>,
   placeholder?: null,
-  ...params: WithUndefined<Parameters<APIMethods[T]>>
 ): [Awaited<ReturnType<APIMethods[T]>> | null, () => Promise<void>, boolean];
 function useWeakAPI<const T extends keyof APIMethods>(
   api: T,
+  params: WithUndefined<Parameters<APIMethods[T]>[0]>,
   placeholder: Awaited<ReturnType<APIMethods[T]>> | null = null,
-  ...params: WithUndefined<Parameters<APIMethods[T]>>
 ) {
   const [data, setData] = useState<{
     value: Awaited<ReturnType<APIMethods[T]>> | typeof placeholder;
@@ -64,11 +68,11 @@ function useWeakAPI<const T extends keyof APIMethods>(
   });
 
   const fetchData = async () => {
-    if (params.some((p) => p === undefined)) {
+    if (Object.values(params).some((p) => p === undefined)) {
       return;
     }
 
-    const result = await callAPI(api, ...(params as Parameters<APIMethods[T]>));
+    const result = await callAPI(api, params);
     setData({
       value: result ?? placeholder,
       isLoading: false,
@@ -84,18 +88,22 @@ function useWeakAPI<const T extends keyof APIMethods>(
 
 function useAPI<const T extends keyof APIMethods>(
   api: T,
-  placeholder: Awaited<ReturnType<APIMethods[T]>>,
-  ...params: Parameters<APIMethods[T]>
-): [Awaited<ReturnType<APIMethods[T]>>, () => Promise<void>, boolean];
+  params: Parameters<APIMethods[T]>[0],
+  placeholder: NonNullable<Awaited<ReturnType<APIMethods[T]>>>,
+): [
+  NonNullable<Awaited<ReturnType<APIMethods[T]>>>,
+  () => Promise<void>,
+  boolean,
+];
 function useAPI<const T extends keyof APIMethods>(
   api: T,
+  params: Parameters<APIMethods[T]>[0],
   placeholder?: null,
-  ...params: Parameters<APIMethods[T]>
 ): [Awaited<ReturnType<APIMethods[T]>> | null, () => Promise<void>, boolean];
 function useAPI<const T extends keyof APIMethods>(
   api: T,
+  params: Parameters<APIMethods[T]>[0],
   placeholder: Awaited<ReturnType<APIMethods[T]>> | null = null,
-  ...params: Parameters<APIMethods[T]>
 ) {
   const [data, setData] = useState<{
     value: Awaited<ReturnType<APIMethods[T]>> | typeof placeholder;
@@ -106,7 +114,7 @@ function useAPI<const T extends keyof APIMethods>(
   });
 
   const fetchData = async () => {
-    const result = await callAPI(api, ...params);
+    const result = await callAPI(api, params);
     setData({ value: result ?? placeholder, isLoading: false });
   };
 
@@ -118,3 +126,4 @@ function useAPI<const T extends keyof APIMethods>(
 }
 
 export { callAPI, useAPI, useWeakAPI };
+export type * as APITypes from './types';

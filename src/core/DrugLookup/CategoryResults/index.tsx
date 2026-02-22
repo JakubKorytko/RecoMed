@@ -7,15 +7,7 @@ import LoadingSpinner from '@components/LoadingSpinner';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { DrugInfo } from '@src/types/drug';
-
-type CategoryResultsProps = {
-  category: string;
-  searching: boolean;
-  results: DrugInfo[];
-  onBack: () => void;
-  onDrugSelect: (drug: DrugInfo) => void;
-};
+import type { CategoryResultsProps } from './types';
 
 function CategoryResults({
   category,

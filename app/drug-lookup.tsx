@@ -17,7 +17,7 @@ import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { useModal } from '@src/context/ModalContext';
 import { callAPI, useAPI } from '@api';
-import type { DrugInfo } from '@src/types/drug';
+import type { APITypes } from '@api';
 
 function DrugLookupScreen() {
   const router = useRouter();
@@ -30,10 +30,14 @@ function DrugLookupScreen() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searching, setSearching] = useState(false);
-  const [searchResults, setSearchResults] = useState<DrugInfo[]>([]);
-  const [allDrugs] = useAPI('drugs$getAllDrugs');
-  const [selectedDrug, setSelectedDrug] = useState<DrugInfo | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
+    [],
+  );
+  const [allDrugs] = useAPI('drugs$getAllDrugs', {});
+  const [selectedDrug, setSelectedDrug] =
+    useState<APITypes.Drugs.DrugInfo | null>(null);
+  const [selectedCategory, setSelectedCategory] =
+    useState<APITypes.Drugs.DrugCategory | null>(null);
 
   const handleSearch = async (query: string) => {
     setSearchQuery(query);
@@ -46,7 +50,7 @@ function DrugLookupScreen() {
 
     setSearching(true);
     try {
-      const results = await callAPI('drugs$searchDrugs', query);
+      const results = await callAPI('drugs$searchDrugs', { query });
       setSearchResults(results ?? []);
     } catch (error) {
       console.error('Error searching drugs:', error);
@@ -55,7 +59,7 @@ function DrugLookupScreen() {
     }
   };
 
-  const handleDrugSelect = (drug: DrugInfo) => {
+  const handleDrugSelect = (drug: APITypes.Drugs.DrugInfo) => {
     setSelectedDrug(drug);
     setSearchQuery('');
     setSearchResults([]);
@@ -65,11 +69,13 @@ function DrugLookupScreen() {
     setSelectedDrug(null);
   };
 
-  const handleCategorySelect = async (category: string) => {
+  const handleCategorySelect = async (
+    category: APITypes.Drugs.DrugCategory,
+  ) => {
     setSelectedCategory(category);
     setSearching(true);
     try {
-      const results = await callAPI('drugs$getDrugsByCategory', category);
+      const results = await callAPI('drugs$getDrugsByCategory', { category });
       setSearchResults(results ?? []);
     } catch (error) {
       console.error('Error fetching category:', error);
@@ -83,7 +89,7 @@ function DrugLookupScreen() {
     setSearchResults([]);
   };
 
-  const handleShareDrug = async (drug: DrugInfo) => {
+  const handleShareDrug = async (drug: APITypes.Drugs.DrugInfo) => {
     try {
       await Share.share({
         title: drug.name,
@@ -100,7 +106,7 @@ function DrugLookupScreen() {
     }
   };
 
-  const handlePrescribingInfo = (drug: DrugInfo) => {
+  const handlePrescribingInfo = (drug: APITypes.Drugs.DrugInfo) => {
     const message = content('drugLookup.prescribingInfo.message', drug);
     showModal({
       title: `${drug.name} - ${content('drugLookup.prescribingInfo.fullPrescribingInformation')}`,

@@ -1,12 +1,8 @@
-import type { User } from '@src/types/user';
-
-type CommunityStats = {
-  activeToday: number;
-};
+import type { APITypes } from '@api';
 
 type WelcomeBannerProps = {
-  currentUser: User;
-  communityStats: CommunityStats;
+  currentUser: APITypes.User.User;
+  communityStats: APITypes.Stats.CommunityStats;
 };
 
 export type { WelcomeBannerProps };

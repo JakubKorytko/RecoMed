@@ -26,15 +26,20 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import { callAPI, useAPI } from '@api';
 
+type URLParams = {
+  id: string;
+};
+
 function DiscussionDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const [discussion, _, isLoadingDiscussion] = useAPI(
     'discussions$getDiscussionById',
-    null,
-    id,
+    {
+      discussionId: id,
+    },
   );
   const [newReply, setNewReply] = useState('');
   const [isLiked, setIsLiked] = useState(false);
@@ -45,7 +50,14 @@ function DiscussionDetailScreen() {
 
   const handleReply = async () => {
     if (!newReply.trim()) return;
-    await callAPI('discussions$addReply', id, newReply);
+    await callAPI('discussions$addReply', {
+      params: {
+        discussionId: id,
+      },
+      body: {
+        content: newReply,
+      },
+    });
     setNewReply('');
   };
 

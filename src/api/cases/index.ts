@@ -1,83 +1,54 @@
 // ============ Cases API ============
-import { simulateAPIOperation } from '@api/helpers';
-import userApi from '@api/user';
-import mockCases from './data';
-import type { API } from '@api/types';
-import type { MedicalCase } from '@src/types/case';
-
-const currentUser = userApi._currentUser;
+import APIEndpoint from '@api/APIEndpoint.internal';
+import type MedicalCase from './models/MedicalCase.model';
+import type { APITypes } from '@api';
+import type { API, PaginatedResponse } from '@api/internal.types';
 
 const casesApi = {
-  $getAllCases: async (): Promise<MedicalCase[]> => {
-    await simulateAPIOperation(600);
-    return mockCases.sort(
+  $getAllCases: APIEndpoint('/cases/').get<
+    PaginatedResponse<APITypes.Cases.MedicalCase>,
+    APITypes.Cases.MedicalCase[]
+  >((data) => {
+    if (!data) return [];
+
+    return data.results.sort(
       (a, b) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
-  },
+  }),
 
-  $getCaseById: async (caseId: string): Promise<MedicalCase | null> => {
-    await simulateAPIOperation(400);
-    return mockCases.find((c) => c.id === caseId) || null;
-  },
+  $getCaseById: APIEndpoint('/cases/:caseId').get<APITypes.Cases.MedicalCase>(),
 
-  $getUrgentCases: async (): Promise<MedicalCase[]> => {
-    await simulateAPIOperation(400);
-    return mockCases.filter((c) => c.isUrgent);
-  },
+  $getUrgentCases:
+    APIEndpoint('/cases/urgent/').get<APITypes.Cases.MedicalCase[]>(),
 
-  $getCasesBySpecialization: async (
-    specialization: string,
-  ): Promise<MedicalCase[]> => {
-    await simulateAPIOperation(500);
-    return mockCases.filter((c) =>
-      c.tags.some((tag) =>
-        tag.toLowerCase().includes(specialization.toLowerCase()),
-      ),
-    );
-  },
+  $getCasesBySpecialization: APIEndpoint(
+    '/cases/by_specialization/?specialization=:specialization',
+  ).get<MedicalCase[]>(),
 
-  $getMyCases: async (): Promise<MedicalCase[]> => {
-    await simulateAPIOperation(400);
-    return mockCases.filter((c) => c.author.id === currentUser.id);
-  },
+  $getMyCases: APIEndpoint('/cases/my_cases/').get<MedicalCase[]>(),
 
-  $createCase: async (caseData: Partial<MedicalCase>): Promise<MedicalCase> => {
-    await simulateAPIOperation(800);
-    const newCase: MedicalCase = {
-      id: `case-${Date.now()}`,
-      title: caseData.title || '',
-      description: caseData.description || '',
-      patientAge: caseData.patientAge || 0,
-      patientGender: caseData.patientGender || 'other',
-      symptoms: caseData.symptoms || [],
-      diagnosis: caseData.diagnosis,
-      currentMedications: caseData.currentMedications || [],
-      proposedTreatment: caseData.proposedTreatment,
-      images: caseData.images || [],
-      status: 'open',
-      author: currentUser,
-      contributors: [],
-      comments: [],
-      tags: caseData.tags || [],
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      views: 0,
-      likes: 0,
-      isUrgent: caseData.isUrgent || false,
-    };
-    return newCase;
-  },
+  $createCase: APIEndpoint('/cases/').post<
+    Partial<MedicalCase>,
+    APITypes.Cases.MedicalCase
+  >(),
 
-  $addComment: async (caseId: string, content: string): Promise<boolean> => {
-    await simulateAPIOperation(400, caseId, content);
-    return true;
-  },
+  $addComment: APIEndpoint('/cases/:caseId/comments').post<
+    { content: string },
+    APITypes.Cases.CaseComment,
+    boolean
+  >((comment) => {
+    return !!comment && !!comment.content;
+  }),
 
-  $likeCase: async (caseId: string): Promise<boolean> => {
-    await simulateAPIOperation(200, caseId);
-    return true;
-  },
+  $likeCase: APIEndpoint('/cases/:caseId/like').post<
+    undefined,
+    { likes: number },
+    boolean
+  >((data) => {
+    return !!data && !!data.likes;
+  }),
 } as const satisfies API;
 
 export default casesApi;
+export type * as CasesTypes from './models';

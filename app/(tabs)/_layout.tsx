@@ -7,6 +7,7 @@ import Sizes from '@src/theme/sizes';
 import { useContent } from '@src/context/ContentContext';
 import type * as React from 'react';
 import type { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
+import type { Ionicon } from '@src/types/misc';
 
 function TabLayout() {
   const { colors } = useTheme();
@@ -67,8 +68,6 @@ function TabLayout() {
     </Tabs>
   );
 }
-
-type Ionicon = keyof typeof Ionicons.glyphMap;
 
 type TabBarIconProps = {
   focused: boolean;

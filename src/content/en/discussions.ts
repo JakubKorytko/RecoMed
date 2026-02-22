@@ -3,10 +3,10 @@ import { merge } from '@src/content/helpers';
 const discussions = {
   categories: {
     all: 'All',
-    drug_interaction: 'Drug Interaction',
+    drugInteraction: 'Drug Interaction',
     diagnosis: 'Diagnosis',
     treatment: 'Treatment',
-    side_effects: 'Side Effects',
+    sideEffects: 'Side Effects',
     general: 'General',
   },
   title: 'Discussion',

@@ -1,4 +1,6 @@
-type AllSizes = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | 'xxxl' | 'full';
+import type { Refs } from '@src/refs';
+
+type AllSizes = Refs['sizes'];
 
 type SizeVariants = { [key in AllSizes]?: unknown };
 

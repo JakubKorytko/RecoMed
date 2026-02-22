@@ -39,10 +39,10 @@ const cases = {
   proposedTreatment: 'Proponowana terapia',
   medicalImages: (count: number) => `Obrazy medyczne (${count})`,
   category: {
-    drug_interaction: 'Interakcja leków',
+    drugInteraction: 'Interakcja leków',
     diagnosis: 'Diagnoza',
     treatment: 'Terapia',
-    side_effects: 'Działania niepożądane',
+    sideEffects: 'Działania niepożądane',
     general: 'Ogólne',
   },
   status: {

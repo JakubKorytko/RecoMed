@@ -1,8 +1,8 @@
-import type { User } from '@src/types/user';
+import type { APITypes } from '@api';
 
 type OnlinePhysiciansProps = {
-  physicians: User[];
-  onPhysicianPress: (physician: User) => void;
+  physicians: APITypes.User.User[];
+  onPhysicianPress: (physician: APITypes.User.User) => void;
 };
 
 export type { OnlinePhysiciansProps };

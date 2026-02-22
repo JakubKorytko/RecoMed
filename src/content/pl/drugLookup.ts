@@ -1,6 +1,7 @@
 import { squash } from '@src/content/helpers';
 import values from '@src/values';
-import type { DrugInfo } from '@src/types/drug';
+
+import type { APITypes } from '@api';
 
 const { _ } = squash;
 
@@ -46,7 +47,7 @@ const drugLookup = {
     successTitle: 'Informacja o leku udostępniona',
     successMessage: 'Informacja o leku została skopiowana do schowka.',
     ok: 'OK',
-    message: (drug: DrugInfo) =>
+    message: (drug: APITypes.Drugs.DrugInfo) =>
       squash(
         `${drug.name} (${drug.genericName})`,
         _,
@@ -66,7 +67,7 @@ const drugLookup = {
     close: 'Zamknij',
     downloadPDF: 'Pobierz PDF',
     fullPrescribingInformation: 'Pełna informacja o przepisywaniu',
-    message: (drug: DrugInfo) => {
+    message: (drug: APITypes.Drugs.DrugInfo) => {
       const interactionsList =
         drug.interactions.length > 0
           ? drug.interactions

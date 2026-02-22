@@ -19,12 +19,12 @@ interface TermsSectionProps {
   colors: ThemeColors;
 }
 
-const TermsSection: React.FC<TermsSectionProps> = ({
+const TermsSection = ({
   number,
   title,
   content,
   colors,
-}) => (
+}: TermsSectionProps) => (
   <View style={styles.termsSection}>
     <View style={styles.termsTitleRow}>
       <View
@@ -212,7 +212,7 @@ function TermsOfServiceScreen() {
             {content('termsOfService.questions')}
           </Text>
           <Text style={[styles.contactLink, { color: colors.primary[500] }]}>
-            {values.email.legal}
+            {values.email.support}
           </Text>
         </View>
       </ScrollView>

@@ -3,13 +3,7 @@ import Card from '@components/Card';
 import ListItem from '@components/ListItem';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
-import type { DrugInfo } from '@src/types/drug';
-
-type DrugListProps = {
-  drugs: DrugInfo[];
-  showLimit?: number;
-  onDrugSelect: (drug: DrugInfo) => void;
-};
+import type { DrugListProps } from './types';
 
 function DrugList({ drugs, showLimit, onDrugSelect }: DrugListProps) {
   const { colors } = useTheme();

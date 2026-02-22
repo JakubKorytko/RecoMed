@@ -6,10 +6,12 @@ import DiscussionCard from '@components/DiscussionCard';
 import EmptyState from '@components/EmptyState';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import refs from '@src/refs';
 import styles from './styles';
 import { getFilteredDiscussions } from './helpers';
-import type { CommunityDiscussionsProps, SortOption } from './types';
-import type { Discussion } from '@src/types/discussion';
+import type { APITypes } from '@api';
+import type { DiscussionSortFilter } from '@src/types/filters';
+import type { CommunityDiscussionsProps } from './types';
 
 function CommunityDiscussions({
   discussions,
@@ -18,12 +20,14 @@ function CommunityDiscussions({
 }: CommunityDiscussionsProps) {
   const { colors } = useTheme();
   const router = useRouter();
-  const [sortBy, setSortBy] = useState<SortOption>('latest');
+  const [sortBy, setSortBy] = useState<DiscussionSortFilter>('latest');
   const { content, contentGroup } = useContent();
   const categories = contentGroup('discussions.categories');
   const sortByLabels = contentGroup('discussions.sortBy');
 
-  const handleDiscussionPress = (discussion: Discussion) => {
+  const handleDiscussionPress = (
+    discussion: APITypes.Discussions.Discussion,
+  ) => {
     router.push(`/discussion/${discussion.id}`);
   };
 
@@ -45,7 +49,11 @@ function CommunityDiscussions({
         <TouchableOpacity
           style={styles.sortButton}
           onPress={() => {
-            const options: SortOption[] = ['latest', 'popular', 'mostReplies'];
+            const options: DiscussionSortFilter[] = [
+              refs.sort.discussion.latest,
+              refs.sort.discussion.popular,
+              refs.sort.discussion.mostReplies,
+            ];
             const currentIndex = options.indexOf(sortBy);
             const nextIndex = (currentIndex + 1) % options.length;
             setSortBy(options[nextIndex]);
@@ -72,13 +80,15 @@ function CommunityDiscussions({
           onAction={() => router.push('/new-discussion')}
         />
       ) : (
-        filteredDiscussions.map((discussion) => (
-          <DiscussionCard
-            key={discussion.id}
-            discussion={discussion}
-            onPress={() => handleDiscussionPress(discussion)}
-          />
-        ))
+        filteredDiscussions.map(
+          (discussion: APITypes.Discussions.Discussion) => (
+            <DiscussionCard
+              key={discussion.id}
+              discussion={discussion}
+              onPress={() => handleDiscussionPress(discussion)}
+            />
+          ),
+        )
       )}
     </View>
   );

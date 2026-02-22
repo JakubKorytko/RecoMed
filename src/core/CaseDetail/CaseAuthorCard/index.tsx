@@ -7,18 +7,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import styles from './styles';
-
-type CaseAuthorCardProps = {
-  author: {
-    id: string;
-    name: string;
-    avatar: string;
-    specialization: string;
-    hospital: string;
-    isOnline: boolean;
-  };
-  createdAt: string;
-};
+import type { CaseAuthorCardProps } from './types';
 
 function CaseAuthorCard({ author, createdAt }: CaseAuthorCardProps) {
   const router = useRouter();

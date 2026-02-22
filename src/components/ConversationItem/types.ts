@@ -1,7 +1,7 @@
-import type { Conversation } from '@src/types/message';
+import type { APITypes } from '@api';
 
 interface ConversationItemProps {
-  conversation: Conversation;
+  conversation: APITypes.Messages.Conversation;
   onPress: () => void;
 }
 

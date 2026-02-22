@@ -4,10 +4,7 @@ import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type CaseProposedTreatmentProps = {
-  treatment: string;
-};
+import type { CaseProposedTreatmentProps } from './types';
 
 function CaseProposedTreatment({ treatment }: CaseProposedTreatmentProps) {
   const { colors } = useTheme();

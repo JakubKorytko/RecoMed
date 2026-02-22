@@ -18,7 +18,7 @@ function PrivacySecurityScreen() {
   const { colors, isDarkMode } = useTheme();
   const { showModal } = useModal();
   const { content } = useContent();
-  const [activeSessions] = useAPI('user$getActiveSessions', []);
+  const [activeSessions] = useAPI('user$getActiveSessions', {}, []);
   const [showOnlineStatus, setShowOnlineStatus] = useState(true);
   const [allowMessages, setAllowMessages] = useState(true);
   const [showActivity, setShowActivity] = useState(true);

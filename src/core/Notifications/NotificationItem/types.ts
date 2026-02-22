@@ -1,8 +1,8 @@
-import type { Notification } from '@src/types/misc';
+import type { APITypes } from '@api';
 
 type NotificationItemProps = {
-  notification: Notification;
-  onPress: (notification: Notification) => void;
+  notification: APITypes.Notifications.Notification;
+  onPress: (notification: APITypes.Notifications.Notification) => void;
 };
 
 export type { NotificationItemProps };

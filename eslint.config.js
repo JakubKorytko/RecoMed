@@ -16,6 +16,7 @@ module.exports = defineConfig([
   importEslintRules.api,
   typescriptEslintRules.recommended,
   typescriptEslintRules.additional,
+  typescriptEslintRules.api,
   {
     files: ["**/*.{js,ts,jsx,tsx}"],
     rules: {

@@ -5,11 +5,7 @@ import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type CasePatientInfoProps = {
-  age: number;
-  gender: string;
-};
+import type { CasePatientInfoProps } from './types';
 
 function CasePatientInfo({ age, gender }: CasePatientInfoProps) {
   const { colors } = useTheme();

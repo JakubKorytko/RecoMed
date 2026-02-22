@@ -5,17 +5,7 @@ import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type SelectedDrug = {
-  id: string;
-  name: string;
-  genericName: string;
-};
-
-type SelectedDrugsProps = {
-  drugs: SelectedDrug[];
-  onRemove: (id: string) => void;
-};
+import type { SelectedDrugsProps } from './types';
 
 function SelectedDrugs({ drugs, onRemove }: SelectedDrugsProps) {
   const { colors } = useTheme();

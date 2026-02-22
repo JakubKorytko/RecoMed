@@ -4,10 +4,7 @@ import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type CaseDescriptionProps = {
-  description: string;
-};
+import type { CaseDescriptionProps } from './types';
 
 function CaseDescription({ description }: CaseDescriptionProps) {
   const { colors } = useTheme();

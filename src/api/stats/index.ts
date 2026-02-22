@@ -1,34 +1,16 @@
 // ============ Stats API ============
-import { simulateAPIOperation } from '@api/helpers';
-import mockUsers from '@api/user/users';
-import mockCommunityStats from './data';
-import type { API } from '@api/types';
-import type { UserStats, CommunityStats } from '@src/types/misc';
+import APIEndpoint from '@api/APIEndpoint.internal';
+import type { APITypes } from '@api';
+import type { API } from '@api/internal.types';
 
 const statsApi = {
-  $getUserStats: async (userId: string): Promise<UserStats> => {
-    await simulateAPIOperation(300);
-    const user = mockUsers.find((u) => u.id === userId);
-    if (!user) {
-      return {
-        casesContributed: 0,
-        discussionsStarted: 0,
-        totalLikes: 0,
-        reputation: 0,
-      };
-    }
-    return {
-      casesContributed: user.casesContributed,
-      discussionsStarted: user.discussionsStarted,
-      totalLikes: user.reputation * 2,
-      reputation: user.reputation,
-    };
-  },
+  $getUserStats: APIEndpoint(
+    '/stats/user/:userId/',
+  ).get<APITypes.User.UserStats>(),
 
-  $getCommunityStats: async (): Promise<CommunityStats> => {
-    await simulateAPIOperation(400);
-    return mockCommunityStats;
-  },
+  $getCommunityStats:
+    APIEndpoint('/stats/community/').get<APITypes.Stats.CommunityStats>(),
 } as const satisfies API;
 
 export default statsApi;
+export type * as StatsTypes from './models';

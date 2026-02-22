@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
 import CustomModal from '@components/CustomModal';
+import type { ReactNode } from 'react';
 import type { Ionicons } from '@expo/vector-icons';
 import type { ModalButton } from '@components/CustomModal/types';
 
@@ -18,9 +19,11 @@ interface ModalContextType {
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
-const ModalProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
+interface ModalProviderProps {
+  children: ReactNode;
+}
+
+const ModalProvider = ({ children }: ModalProviderProps) => {
   const [visible, setVisible] = useState(false);
   const [config, setConfig] = useState<ModalConfig>({
     title: '',

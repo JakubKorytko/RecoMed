@@ -9,6 +9,13 @@ const typescriptEslintRules = {
       },
     },
   },
+  api: {
+    files: ["src/api/**/*.model.{ts,tsx}"],
+    rules: {
+      '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],
+      'import/prefer-default-export': 'error',
+    },
+  },
 }
 
 module.exports = typescriptEslintRules;

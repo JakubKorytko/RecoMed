@@ -1,5 +1,5 @@
-import type { SortFilter } from './types';
-import type { MedicalCase } from '@src/types/case';
+import type { APITypes } from '@api';
+import type { SortFilter } from '@src/types/filters';
 
 const getFilteredCases = ({
   cases,
@@ -7,7 +7,7 @@ const getFilteredCases = ({
   searchQuery,
   activeFilter,
 }: {
-  cases: MedicalCase[];
+  cases: APITypes.Cases.MedicalCase[];
   activeTab: string;
   searchQuery: string;
   activeFilter: SortFilter;

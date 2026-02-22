@@ -1,0 +1,97 @@
+import type {
+  CamelCase,
+  Replace,
+  Simplify,
+  SnakeCase,
+  Split,
+  TupleToUnion,
+  UnionToIntersection,
+  ValueOf,
+} from 'type-fest';
+import type availableAPIs from './availableAPIs';
+
+type MethodName = `$${string}`;
+type InternalName = `_${string}`;
+
+type API = {
+  [key: MethodName]: (args: never) => Promise<unknown>;
+  [key: InternalName]: unknown;
+};
+
+type APIs = Record<string, API>;
+
+type AvailableAPIs = typeof availableAPIs;
+
+type APIMethodNames<T extends keyof AvailableAPIs> = Extract<
+  keyof AvailableAPIs[T],
+  MethodName
+>;
+
+type APIMethods = Simplify<
+  UnionToIntersection<
+    ValueOf<{
+      [key in keyof AvailableAPIs]: {
+        [method in APIMethodNames<key> as `${key}${method}`]: AvailableAPIs[key][method];
+      };
+    }>
+  >
+>;
+
+type WithUndefined<T extends Record<string, unknown>> = {
+  [K in keyof T]: T[K] | undefined;
+};
+
+type DjangoValue<T> =
+  T extends Record<string, unknown>
+    ? {
+        [key in keyof T as SnakeCase<key>]: DjangoValue<T[key]>;
+      }
+    : T;
+
+type DjangoOriginalValue<T> =
+  T extends Record<string, unknown>
+    ? {
+        [key in keyof T as CamelCase<key>]: DjangoOriginalValue<T[key]>;
+      }
+    : T;
+
+type PaginatedResponse<T> = {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+};
+
+type _ExtractParams<T extends string> = Split<T, '/'>;
+
+type _SplitQuery<T extends string> = Split<
+  T,
+  `?${string}=`,
+  { strictLiteralChecks: false }
+>;
+
+type _RoutePartsToTuple<T extends string[]> =
+  | TupleToUnion<_ExtractParams<T[0]>>
+  | TupleToUnion<Split<T[1], `&${string}=`, { strictLiteralChecks: false }>>;
+
+type _ExtractVariables<T extends string> = Replace<
+  Extract<T, `:${string}`>,
+  ':',
+  ''
+>;
+
+type RouteParams<T extends `/${string}`> = {
+  [key in _ExtractVariables<_RoutePartsToTuple<_SplitQuery<T>>>]: string;
+};
+
+export type {
+  API,
+  APIs,
+  AvailableAPIs,
+  APIMethods,
+  WithUndefined,
+  DjangoValue,
+  DjangoOriginalValue,
+  PaginatedResponse,
+  RouteParams,
+};

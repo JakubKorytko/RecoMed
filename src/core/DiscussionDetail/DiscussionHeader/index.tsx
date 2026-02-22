@@ -4,11 +4,8 @@ import { Text, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type DiscussionHeaderProps = {
-  category: string;
-  isPinned: boolean;
-};
+import type { APITypes } from '@api';
+import type { DiscussionHeaderProps } from './types';
 
 function DiscussionHeader({ category, isPinned }: DiscussionHeaderProps) {
   const { colors } = useTheme();
@@ -16,13 +13,13 @@ function DiscussionHeader({ category, isPinned }: DiscussionHeaderProps) {
   const categories = contentGroup('discussions.categories');
 
   const categoryColors: Record<
-    string,
+    APITypes.Discussions.DiscussionCategory,
     { bg: string; text: string; label: string }
   > = {
-    drug_interaction: {
+    drugInteraction: {
       bg: colors.specializations.cardiology + '20',
       text: colors.specializations.cardiology,
-      label: categories.drug_interaction,
+      label: categories.drugInteraction,
     },
     diagnosis: {
       bg: colors.specializations.neurology + '20',
@@ -34,10 +31,10 @@ function DiscussionHeader({ category, isPinned }: DiscussionHeaderProps) {
       text: colors.specializations.oncology,
       label: categories.treatment,
     },
-    side_effects: {
+    sideEffects: {
       bg: colors.specializations.emergency + '20',
       text: colors.specializations.emergency,
-      label: categories.side_effects,
+      label: categories.sideEffects,
     },
     general: {
       bg: colors.primary[500] + '20',

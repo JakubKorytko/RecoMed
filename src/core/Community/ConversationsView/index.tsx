@@ -9,8 +9,9 @@ import EmptyState from '@components/EmptyState';
 import ConversationItem from '@components/ConversationItem';
 import styles from './styles';
 import { getFilteredConversations } from './helpers';
+import type { APITypes } from '@api';
+import type { ConversationFilter } from '@src/types/filters';
 import type { ConversationsViewProps } from './types';
-import type { Conversation } from '@src/types/message';
 
 const ConversationsView = ({
   conversations,
@@ -21,9 +22,7 @@ const ConversationsView = ({
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content } = useContent();
-  const [activeFilter, setActiveFilter] = useState<
-    'all' | 'unread' | 'archived'
-  >('all');
+  const [activeFilter, setActiveFilter] = useState<ConversationFilter>('all');
 
   const filteredConversations = getFilteredConversations({
     currentUser,
@@ -32,7 +31,9 @@ const ConversationsView = ({
     activeFilter,
   });
 
-  const handleConversationPress = (conversation: Conversation) => {
+  const handleConversationPress = (
+    conversation: APITypes.Messages.Conversation,
+  ) => {
     router.push(`/chat/${conversation.id}`);
   };
 
@@ -102,13 +103,15 @@ const ConversationsView = ({
             },
           ]}
         >
-          {filteredConversations.map((conversation) => (
-            <ConversationItem
-              key={conversation.id}
-              conversation={conversation}
-              onPress={() => handleConversationPress(conversation)}
-            />
-          ))}
+          {filteredConversations.map(
+            (conversation: APITypes.Messages.Conversation) => (
+              <ConversationItem
+                key={conversation.id}
+                conversation={conversation}
+                onPress={() => handleConversationPress(conversation)}
+              />
+            ),
+          )}
         </View>
       )}
     </View>

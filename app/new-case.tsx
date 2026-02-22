@@ -27,14 +27,18 @@ import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import { useModal } from '@src/context/ModalContext';
+import type { APITypes } from '@api';
 
 interface UploadedImage {
   id: string;
   name: string;
-  type: 'xray' | 'mri' | 'ct' | 'ultrasound' | 'photo' | 'ecg' | 'pathology';
+  type: APITypes.Cases.CaseImageType;
 }
 
-const IMAGE_TYPE_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
+const IMAGE_TYPE_ICONS: Record<
+  APITypes.Cases.CaseImageType,
+  keyof typeof Ionicons.glyphMap
+> = {
   xray: 'scan-outline',
   mri: 'fitness-outline',
   ct: 'fitness-outline',
@@ -54,9 +58,8 @@ function NewCaseScreen() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [patientAge, setPatientAge] = useState('');
-  const [patientGender, setPatientGender] = useState<
-    'male' | 'female' | 'other'
-  >('male');
+  const [patientGender, setPatientGender] =
+    useState<APITypes.Cases.PatientGender>('male');
   const [symptoms, setSymptoms] = useState<string[]>([]);
   const [customSymptom, setCustomSymptom] = useState('');
   const [currentMedications, setCurrentMedications] = useState('');

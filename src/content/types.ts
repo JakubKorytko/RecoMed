@@ -1,4 +1,4 @@
-import type values from '@src/values';
+import type { Refs } from '@src/refs';
 import type { Get, Paths, Simplify } from 'type-fest';
 import type { content } from '@src/content/index';
 import type en from '@src/content/en';
@@ -14,7 +14,7 @@ type EnglishType = {
 
 type Content = typeof content;
 
-type Language = keyof typeof values.languages;
+type Language = Refs['language'];
 
 type LiteralToPrimitive<T extends EnglishType | LanguageValue> = Simplify<{
   [K in keyof T]: T[K] extends (...args: infer P) => string

@@ -3,10 +3,10 @@ import { merge } from '@src/content/helpers';
 const discussions = {
   categories: {
     all: 'Wszystkie',
-    drug_interaction: 'Interakcje lekowe',
+    drugInteraction: 'Interakcje lekowe',
     diagnosis: 'Diagnozy',
     treatment: 'Leczenie',
-    side_effects: 'Zwroty',
+    sideEffects: 'Zwroty',
     general: 'Generalne',
   },
   title: 'Dyskusje',

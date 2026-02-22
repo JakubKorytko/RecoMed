@@ -1,4 +1,4 @@
-import type { SortFilter } from '#app/Cases/CasesList/types';
+import type { SortFilter } from '@src/types/filters';
 
 type QuickFiltersProps = {
   activeFilter: SortFilter;

@@ -20,8 +20,9 @@
       ],
       "#app/*": [
         "./src/core/*"
-      ]
-    }
+      ],
+    },
+    "typeRoots": ["./node_modules/@types", "./types/root"]
   },
   "include": [
     "**/*.ts",

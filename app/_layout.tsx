@@ -7,6 +7,7 @@ import ThemeProvider, { useTheme } from '@src/context/ThemeContext';
 import ModalProvider from '@src/context/ModalContext';
 import DataBankProvider from '@src/context/DataBankContext';
 import ContentProvider from '@src/context/ContentContext';
+import refs from '@src/refs';
 
 function RootLayoutContent() {
   const { isDarkMode, colors } = useTheme();
@@ -15,7 +16,7 @@ function RootLayoutContent() {
     <SafeAreaView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
-      <StatusBar style={isDarkMode ? 'light' : 'dark'} />
+      <StatusBar style={isDarkMode ? refs.theme.light : refs.theme.dark} />
       <Stack
         screenOptions={{
           headerShown: false,

@@ -1,32 +1,39 @@
 // ============ Notifications API ============
-import { simulateAPIOperation } from '@api/helpers';
-import mockNotifications from './data';
-import type { API } from '@api/types';
-import type { Notification } from '@src/types/misc';
+import APIEndpoint from '@api/APIEndpoint.internal';
+import type { APITypes } from '@api';
+import type { API, PaginatedResponse } from '@api/internal.types';
 
 const notificationsApi = {
-  $getNotifications: async (): Promise<Notification[]> => {
-    await simulateAPIOperation(400);
-    return mockNotifications.sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+  $getNotifications: APIEndpoint('/notifications/').get<
+    PaginatedResponse<APITypes.Notifications.Notification>,
+    APITypes.Notifications.Notification[]
+  >((data) => {
+    if (!data) return [];
+    return data.results.sort(
+      (
+        a: APITypes.Notifications.Notification,
+        b: APITypes.Notifications.Notification,
+      ) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
-  },
+  }),
 
-  $getUnreadCount: async (): Promise<number> => {
-    await simulateAPIOperation(200);
-    return mockNotifications.filter((n) => !n.isRead).length;
-  },
+  $getUnreadCount: APIEndpoint('/notifications/unread_count/').get<
+    { count: number },
+    number
+  >((data) => (data ? data.count : 0)),
 
-  $markAsRead: async (notificationId: string): Promise<boolean> => {
-    await simulateAPIOperation(200, notificationId);
-    return true;
-  },
+  $markAsRead: APIEndpoint('/notifications/:notificationId/mark_as_read').post<
+    undefined,
+    { status: string } | { detail: string },
+    boolean
+  >((data) => !!data && 'status' in data && data.status === 'read'),
 
-  $markAllAsRead: async (): Promise<boolean> => {
-    await simulateAPIOperation(300);
-    return true;
-  },
+  $markAllAsRead: APIEndpoint('/notifications/mark_all_as_read/').post<
+    undefined,
+    { status: string } | { detail: string },
+    boolean
+  >((data) => !!data && 'status' in data && data.status === 'all_read'),
 } as const satisfies API;
 
 export default notificationsApi;
+export type * as NotificationsTypes from './models';

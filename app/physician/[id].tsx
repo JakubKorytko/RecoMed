@@ -24,22 +24,26 @@ import Typography from '@src/theme/typography';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useAPI } from '@api';
 
+type URLParams = {
+  id: string;
+};
+
+type PhysicianTab = 'cases' | 'discussions';
+
 function PhysicianProfileScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
   const { currentUser } = useDataBank();
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content, contentGroup } = useContent();
-  const [activeTab, setActiveTab] = useState<'cases' | 'discussions'>('cases');
+  const [activeTab, setActiveTab] = useState<PhysicianTab>('cases');
   const [isFollowing, setIsFollowing] = useState(false);
-  const [physician, _, isLoadingPhysician] = useAPI(
-    'user$getUserById',
-    null,
-    id,
-  );
-  const [allCases] = useAPI('cases$getAllCases', []);
-  const [allDiscussions] = useAPI('discussions$getAllDiscussions', []);
+  const [physician, _, isLoadingPhysician] = useAPI('user$getUserById', {
+    userId: id,
+  });
+  const [allCases] = useAPI('cases$getAllCases', {}, []);
+  const [allDiscussions] = useAPI('discussions$getAllDiscussions', {}, []);
 
   const isOwnProfile = id === currentUser?.id;
 

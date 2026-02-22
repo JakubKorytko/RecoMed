@@ -21,7 +21,7 @@ import { useContent } from '@src/context/ContentContext';
 import Header from '@components/Header';
 import Button from '@components/Button';
 import Card from '@components/Card';
-import type { DiscussionCategory } from '@src/types/discussion';
+import type { APITypes } from '@api';
 
 function NewDiscussionScreen() {
   const router = useRouter();
@@ -35,7 +35,8 @@ function NewDiscussionScreen() {
 
   const [title, setTitle] = useState('');
   const [contentText, setContentText] = useState('');
-  const [category, setCategory] = useState<DiscussionCategory | null>(null);
+  const [category, setCategory] =
+    useState<APITypes.Discussions.DiscussionCategory | null>(null);
   const [tags, setTags] = useState<string[]>([]);
   const [customTag, setCustomTag] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -44,15 +45,15 @@ function NewDiscussionScreen() {
 
   // Build categories with dynamic colors
   const CATEGORIES: {
-    key: DiscussionCategory;
+    key: APITypes.Discussions.DiscussionCategory;
     label: string;
     icon: keyof typeof Ionicons.glyphMap;
     colorKey: string;
     color: string;
   }[] = [
     {
-      key: 'drug_interaction',
-      label: categoryLabels.drug_interaction,
+      key: 'drugInteraction',
+      label: categoryLabels.drugInteraction,
       icon: 'flask-outline',
       colorKey: 'cardiology',
       color: colors.specializations.cardiology,
@@ -72,8 +73,8 @@ function NewDiscussionScreen() {
       color: colors.specializations.oncology,
     },
     {
-      key: 'side_effects',
-      label: categoryLabels.side_effects,
+      key: 'sideEffects',
+      label: categoryLabels.sideEffects,
       icon: 'warning-outline',
       colorKey: 'emergency',
       color: colors.specializations.emergency,

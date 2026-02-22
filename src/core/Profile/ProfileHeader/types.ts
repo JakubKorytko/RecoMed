@@ -1,7 +1,7 @@
-import type { User } from '@src/types/user';
+import type { APITypes } from '@api';
 
 type ProfileHeaderProps = {
-  currentUser: User;
+  currentUser: APITypes.User.User;
   onEditAvatar: () => void;
 };
 
