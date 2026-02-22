@@ -155,6 +155,7 @@ const profile = {
       psychiatry: 'Psychiatria',
       orthopedics: 'Ortopedia',
       gastroenterology: 'Gastroenterologia',
+      none: 'Brak',
     },
   },
 } as const;

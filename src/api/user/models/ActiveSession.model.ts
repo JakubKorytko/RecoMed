@@ -1,8 +1,9 @@
 interface ActiveSession {
+  id: string;
   device: string;
   location: string;
-  time: Date;
-  isCurrentSession?: boolean;
+  time: string;
+  isCurrentSession: boolean;
 }
 
 export default ActiveSession;

@@ -44,11 +44,9 @@ function CaseDetailScreen() {
   const { colors } = useTheme();
   const { content } = useContent();
   const { showModal } = useModal();
-  const [caseData, _, isLoadingCaseData] = useAPI(
-    'cases$getCaseById',
-    null,
-    id,
-  );
+  const [caseData, _, isLoadingCaseData] = useAPI('cases$getCaseById', {
+    caseId: id,
+  });
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
   const [isLiked, setIsLiked] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
@@ -56,7 +54,12 @@ function CaseDetailScreen() {
     useState<APITypes.Cases.CaseImage | null>(null);
 
   const handleLike = async () => {
-    await callAPI('cases$likeCase', id);
+    await callAPI('cases$likeCase', {
+      params: {
+        caseId: id,
+      },
+      body: undefined,
+    });
     setIsLiked(!isLiked);
   };
 

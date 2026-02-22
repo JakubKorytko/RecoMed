@@ -16,7 +16,7 @@ interface DataBankProviderProps {
 }
 
 const DataBankProvider = ({ children }: DataBankProviderProps) => {
-  const [currentUser] = useAPI('user$getCurrentUser');
+  const [currentUser] = useAPI('user$getCurrentUser', {});
 
   return (
     <DataBankContext.Provider value={{ currentUser }}>

@@ -45,7 +45,7 @@ function ActivityFeed({
           if (item.type === 'case') {
             return (
               <CaseCard
-                key={item.id}
+                key={`case-${item.id}`}
                 caseData={item.data as APITypes.Cases.MedicalCase}
                 onPress={() =>
                   onCasePress(item.data as APITypes.Cases.MedicalCase)
@@ -55,7 +55,7 @@ function ActivityFeed({
           } else if (item.type === 'discussion') {
             return (
               <DiscussionCard
-                key={item.id}
+                key={`discussion-${item.id}`}
                 discussion={item.data as APITypes.Discussions.Discussion}
                 onPress={() =>
                   onDiscussionPress(

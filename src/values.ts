@@ -27,6 +27,7 @@ const values = {
   emergency: {
     phone: '911',
   },
+  apiUrl: process.env.EXPO_PUBLIC_API_BASE_URL || 'http://localhost:8000/api',
 } as const;
 
 export default values;

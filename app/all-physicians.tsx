@@ -27,7 +27,7 @@ function AllPhysiciansScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
-  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians');
+  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians', {});
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('all');

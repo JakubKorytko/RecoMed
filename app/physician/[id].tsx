@@ -39,13 +39,11 @@ function PhysicianProfileScreen() {
   const { content, contentGroup } = useContent();
   const [activeTab, setActiveTab] = useState<PhysicianTab>('cases');
   const [isFollowing, setIsFollowing] = useState(false);
-  const [physician, _, isLoadingPhysician] = useAPI(
-    'user$getUserById',
-    null,
-    id,
-  );
-  const [allCases] = useAPI('cases$getAllCases', []);
-  const [allDiscussions] = useAPI('discussions$getAllDiscussions', []);
+  const [physician, _, isLoadingPhysician] = useAPI('user$getUserById', {
+    userId: id,
+  });
+  const [allCases] = useAPI('cases$getAllCases', {}, []);
+  const [allDiscussions] = useAPI('discussions$getAllDiscussions', {}, []);
 
   const isOwnProfile = id === currentUser?.id;
 

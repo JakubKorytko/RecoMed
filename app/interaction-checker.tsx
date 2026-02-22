@@ -28,7 +28,7 @@ function InteractionCheckerScreen() {
   const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
     [],
   );
-  const [allDrugs] = useAPI('drugs$getAllDrugs');
+  const [allDrugs] = useAPI('drugs$getAllDrugs', {});
   const [searching, setSearching] = useState(false);
   const [checking, setChecking] = useState(false);
   const [interactions, setInteractions] = useState<
@@ -49,7 +49,7 @@ function InteractionCheckerScreen() {
 
     setSearching(true);
     try {
-      const results = await callAPI('drugs$searchDrugs', query);
+      const results = await callAPI('drugs$searchDrugs', { query });
       const filtered = results?.filter(
         (drug) => !selectedDrugs.some((s) => s.id === drug.id),
       );
@@ -68,7 +68,7 @@ function InteractionCheckerScreen() {
     setSearchQuery('');
     setSearching(true);
     try {
-      const results = await callAPI('drugs$getDrugsByCategory', category);
+      const results = await callAPI('drugs$getDrugsByCategory', { category });
       const filtered = results?.filter(
         (drug) => !selectedDrugs.some((s) => s.id === drug.id),
       );
@@ -124,10 +124,11 @@ function InteractionCheckerScreen() {
     setChecking(true);
 
     try {
-      const result = await callAPI(
-        'drugs$checkInteractions',
-        selectedDrugs.map((d) => d.id),
-      );
+      const result = await callAPI('drugs$checkInteractions', {
+        body: {
+          drugIds: selectedDrugs.map((d) => d.id),
+        },
+      });
       const recommendations = contentGroup(
         'interactionChecker.recommendations',
       );

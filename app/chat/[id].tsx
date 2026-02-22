@@ -203,18 +203,24 @@ function ChatScreen() {
         // Handle new conversation
         if (id.startsWith('new-')) {
           const userId = id.replace('new-', '');
-          const user = await callAPI('user$getUserById', userId);
+          const user = await callAPI('user$getUserById', {
+            userId,
+          });
           setOtherUser(user);
           setMessages([]);
         } else {
-          const conv = await callAPI('messages$getConversationById', id);
+          const conv = await callAPI('messages$getConversationById', {
+            conversationId: id,
+          });
           if (conv) {
             setConversation(conv);
             const other = conv.participants.find(
               (p) => p.id !== currentUser?.id,
             );
             setOtherUser(other || null);
-            const msgs = await callAPI('messages$getMessages', id);
+            const msgs = await callAPI('messages$getMessages', {
+              conversationId: id,
+            });
             setMessages(msgs ?? []);
           }
         }
@@ -248,11 +254,14 @@ function ChatScreen() {
     setMessages((prev) => [...prev, tempMessage]);
 
     try {
-      const sentMessage = await callAPI(
-        'messages$sendMessage',
-        conversation?.id || `new-${otherUser?.id}`,
-        messageContent,
-      );
+      const sentMessage = await callAPI('messages$sendMessage', {
+        params: {
+          conversationId: conversation?.id || `new-${otherUser?.id}`,
+        },
+        body: {
+          content: messageContent,
+        },
+      });
 
       // Replace temp message with actual message
       setMessages((prev) =>

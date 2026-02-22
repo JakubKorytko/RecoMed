@@ -28,7 +28,14 @@ function CommentInput({
   const handleComment = async () => {
     if (!newComment.trim()) return;
 
-    await callAPI('cases$addComment', id, newComment);
+    await callAPI('cases$addComment', {
+      params: {
+        caseId: id,
+      },
+      body: {
+        content: newComment,
+      },
+    });
 
     // Mock adding comment
     showModal({

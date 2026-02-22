@@ -1,77 +1,43 @@
 // ============ Messages API ============
-import { simulateAPIOperation } from '@api/helpers';
-import users from '@api/db/users';
-import userApi from '@api/user';
-import messages from '@api/db/messages';
-import conversations from '@api/db/conversations';
+import APIEndpoint from '@api/APIEndpoint.internal';
 import type { APITypes } from '@api';
-import type { API } from '@api/internal.types';
-
-const currentUser = userApi._currentUser;
+import type { API, PaginatedResponse } from '@api/internal.types';
 
 const messagesApi = {
-  $getConversations: async (): Promise<APITypes.Messages.Conversation[]> => {
-    await simulateAPIOperation(500);
-    return conversations.sort(
-      (a, b) =>
+  $getConversations: APIEndpoint('/messages/').get<
+    PaginatedResponse<APITypes.Messages.Conversation>,
+    APITypes.Messages.Conversation[]
+  >((data) => {
+    if (!data) return [];
+    return data.results.sort(
+      (a: APITypes.Messages.Conversation, b: APITypes.Messages.Conversation) =>
         new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
     );
-  },
+  }),
 
-  $getConversationById: async (
-    conversationId: string,
-  ): Promise<APITypes.Messages.Conversation | null> => {
-    await simulateAPIOperation(300);
-    return conversations.find((c) => c.id === conversationId) || null;
-  },
+  $getConversationById: APIEndpoint(
+    '/messages/:conversationId',
+  ).get<APITypes.Messages.Conversation>(),
 
-  $getMessages: async (
-    conversationId: string,
-  ): Promise<APITypes.Messages.Message[]> => {
-    await simulateAPIOperation(400);
-    return messages[conversationId] || [];
-  },
+  $getMessages: APIEndpoint('/messages/:conversationId/messages/').get<
+    APITypes.Messages.Message[]
+  >(),
 
-  $sendMessage: async (
-    conversationId: string,
-    content: string,
-  ): Promise<APITypes.Messages.Message> => {
-    await simulateAPIOperation(300, conversationId);
-    const newMessage: APITypes.Messages.Message = {
-      id: `msg-${Date.now()}`,
-      senderId: currentUser.id,
-      content,
-      status: 'sent',
-      createdAt: new Date().toISOString(),
-    };
-    return newMessage;
-  },
+  $sendMessage: APIEndpoint('/messages/:conversationId/send_message/').post<
+    { content: string },
+    APITypes.Messages.Message
+  >(),
 
-  $markAsRead: async (conversationId: string): Promise<boolean> => {
-    await simulateAPIOperation(200, conversationId);
-    return true;
-  },
+  $markAsRead: APIEndpoint('/messages/:conversationId/mark_as_read/').post<
+    undefined,
+    { status: string } | { detail: string },
+    boolean
+  >((data) => !!data && 'status' in data && data.status === 'success'),
 
-  $startConversation: async (
-    userId: string,
-  ): Promise<APITypes.Messages.Conversation> => {
-    await simulateAPIOperation(500);
-    const otherUser = users.find((u) => u.id === userId);
-    const newConversation: APITypes.Messages.Conversation = {
-      id: `conv-${Date.now()}`,
-      participants: [currentUser, otherUser!],
-      lastMessage: {
-        id: `msg-${Date.now()}`,
-        senderId: currentUser.id,
-        content: '',
-        status: 'sent',
-        createdAt: new Date().toISOString(),
-      },
-      unreadCount: 0,
-      updatedAt: new Date().toISOString(),
-    };
-    return newConversation;
-  },
+  $startConversation: APIEndpoint('/messages/start_conversation/').post<
+    { userId: string },
+    APITypes.Messages.Conversation
+  >(),
 } as const satisfies API;
 
 export default messagesApi;

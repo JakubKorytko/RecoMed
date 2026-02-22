@@ -28,12 +28,14 @@ function HomeScreen() {
   const { colors } = useTheme();
   const { content } = useContent();
   const [refreshing, setRefreshing] = useState(false);
-  const [feed, refetchFeedData, isFeedLoading] = useAPI('feed$getFeed', []);
+  const [feed, refetchFeedData, isFeedLoading] = useAPI('feed$getFeed', {}, []);
   const [unreadCount, refetchNotifCount, isNotifCountLoading] = useAPI(
     'notifications$getUnreadCount',
+    {},
   );
   const [communityStats, refetchStats, areStatsLoading] = useAPI(
     'stats$getCommunityStats',
+    {},
     emptyStats,
   );
 

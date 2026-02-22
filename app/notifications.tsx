@@ -21,7 +21,7 @@ function NotificationsScreen() {
     APITypes.Notifications.Notification[]
   >([]);
   const [APINotifications, refetchNotifications, areNotificationsLoading] =
-    useAPI('notifications$getNotifications', []);
+    useAPI('notifications$getNotifications', {}, []);
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -40,7 +40,12 @@ function NotificationsScreen() {
     notification: APITypes.Notifications.Notification,
   ) => {
     // Mark as read
-    await callAPI('notifications$markAsRead', notification.id);
+    await callAPI('notifications$markAsRead', {
+      params: {
+        notificationId: notification.id,
+      },
+      body: undefined,
+    });
     setNotifications((prev) =>
       prev.map((n) => (n.id === notification.id ? { ...n, isRead: true } : n)),
     );
@@ -62,7 +67,10 @@ function NotificationsScreen() {
   };
 
   const handleMarkAllRead = async () => {
-    await callAPI('notifications$markAllAsRead');
+    await callAPI('notifications$markAllAsRead', {
+      params: undefined,
+      body: undefined,
+    });
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
   };
 

@@ -28,8 +28,8 @@ function CasesScreen() {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const [activeTab, setActiveTab] = useState('all');
-  const [cases, refetchCases] = useAPI('cases$getAllCases');
-  const [myCases, refetchMyCases] = useAPI('cases$getMyCases');
+  const [cases, refetchCases] = useAPI('cases$getAllCases', {});
+  const [myCases, refetchMyCases] = useAPI('cases$getMyCases', {});
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<SortFilter>('latest');

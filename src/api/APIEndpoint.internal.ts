@@ -1,0 +1,127 @@
+import values from '@src/values';
+import DjangoTransform from '@api/transformer';
+import type { EmptyObject } from 'type-fest';
+import type { RouteParams } from '@api/internal.types';
+
+const defaultHeaders: HeadersInit & { Authorization?: string } = {
+  'Content-Type': 'application/json',
+};
+
+const urlWithParams = <T extends `/${string}`>(
+  route: T,
+  params: RouteParams<T> | undefined,
+) => {
+  if (!params) return route;
+  return route.replaceAll(/:(\w+)/g, (_, key) =>
+    encodeURIComponent(params[key as keyof typeof params]),
+  );
+};
+
+type TransformType<T extends object, R> = (data: T | null) => R | null;
+
+type PostParamsType<T extends `/${string}`> =
+  RouteParams<T> extends EmptyObject
+    ? { params?: undefined }
+    : { params: RouteParams<T> };
+
+type PostType<
+  T extends `/${string}`,
+  B extends object | undefined,
+> = PostParamsType<T> &
+  (B extends EmptyObject ? { body?: undefined } : { body: B });
+
+function APIEndpoint<T extends `/${string}`>(route: T) {
+  const makeRequest =
+    (method: 'POST' | 'PATCH') =>
+    <B extends object | undefined, R extends object, RT = R>(
+      transform?: TransformType<R, RT>,
+    ) => {
+      return async ({
+        params,
+        body,
+      }: PostType<T, B>): Promise<
+        (typeof transform extends undefined ? R : RT) | null
+      > => {
+        const url = urlWithParams(route, params);
+        try {
+          const data = await apiRequest<R>(url, {
+            method,
+            body: body ? JSON.stringify(DjangoTransform.to(body)) : undefined,
+          });
+          return transform ? transform(data) : (data as RT);
+        } catch (error) {
+          console.error(error);
+          return null;
+        }
+      };
+    };
+
+  return {
+    get: <R extends object, RT = R>(transform?: TransformType<R, RT>) => {
+      return async (
+        params: RouteParams<T>,
+      ): Promise<(typeof transform extends undefined ? R : RT) | null> => {
+        const url = urlWithParams(route, params);
+        try {
+          const data = await apiRequest<R>(url, { method: 'GET' });
+          return transform ? transform(data) : (data as RT);
+        } catch (error) {
+          console.error(error);
+          return null;
+        }
+      };
+    },
+    post: makeRequest('POST'),
+    patch: makeRequest('PATCH'),
+  };
+}
+
+async function apiRequest<T extends object>(
+  endpoint: string,
+  options: RequestInit = {},
+) {
+  const url = `${values.apiUrl}${endpoint}`;
+
+  // Add auth token if available (implement auth later)
+  const token = localStorage.getItem('auth_token');
+  if (token) {
+    defaultHeaders['Authorization'] = `Bearer ${token}`;
+  }
+
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      method: options.method || 'GET',
+      ...defaultHeaders,
+      ...options.headers,
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      `API request failed: ${response.status} ${response.statusText}`,
+    );
+  }
+
+  const contentType = response.headers.get('content-type');
+
+  if (!contentType?.includes('application/json')) {
+    throw new Error(`API returned unexpected content type: ${contentType}`);
+  }
+
+  const data = (await response.json()) as T;
+
+  const keys = Object.keys(data);
+
+  if (keys.find((key) => key.includes('_'))) {
+    console.error(
+      'API response contains underscored keys, representation of the API response is incorrect. ' +
+        'DjangoTransform.from is used to prevent app from crashing. This needs to be fixed.',
+    );
+    return DjangoTransform.from(data) as T;
+  }
+
+  return data;
+}
+
+export default APIEndpoint;

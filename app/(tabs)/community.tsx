@@ -30,8 +30,9 @@ function CommunityScreen() {
   const [activeTab, setActiveTab] = useState<DiscussionCategoryFilter>('all');
   const [discussions, refetchDiscussions] = useAPI(
     'discussions$getAllDiscussions',
+    {},
   );
-  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians');
+  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians', {});
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { content, contentGroup } = useContent();

@@ -1,55 +1,46 @@
-import { simulateAPIOperation } from '@api/helpers';
-import users from '@api/db/users';
-import activeSessions from '@api/db/activeSessions';
+import APIEndpoint from '@api/APIEndpoint.internal';
 import type { API } from '@api/internal.types';
-import type { ActiveSession, User } from './models';
+import type { User } from './models';
+import type { APITypes } from '@api';
 
-const currentUser = users[0];
+// Cache current user
+let cachedCurrentUser: User | null = null;
 
 // ============ User API ============
 const userApi = {
-  $getCurrentUser: async (): Promise<User> => {
-    await simulateAPIOperation(300);
-    return currentUser;
-  },
+  $getCurrentUser: APIEndpoint('/users/current/').get<APITypes.User.User>(
+    (data) => {
+      cachedCurrentUser = data;
+      return data;
+    },
+  ),
 
-  $getUserById: async (userId: string): Promise<User | null> => {
-    await simulateAPIOperation(400);
-    return users.find((u) => u.id === userId) || null;
-  },
+  $getUserById: APIEndpoint('/users/:userId/').get<APITypes.User.User>(),
 
-  $getAllPhysicians: async (): Promise<User[]> => {
-    await simulateAPIOperation(500);
-    return users;
-  },
+  $getAllPhysicians:
+    APIEndpoint('/users/physicians/').get<APITypes.User.User[]>(),
 
-  $searchPhysicians: async (query: string): Promise<User[]> => {
-    await simulateAPIOperation(400);
-    const lowerQuery = query.toLowerCase();
-    return users.filter(
-      (u) =>
-        u.name.toLowerCase().includes(lowerQuery) ||
-        u.specialization.toLowerCase().includes(lowerQuery) ||
-        u.hospital.toLowerCase().includes(lowerQuery),
-    );
-  },
+  $searchPhysicians: APIEndpoint('/users/search/?q=:query').get<
+    APITypes.User.User[]
+  >(),
 
-  $getActiveSessions: async (): Promise<ActiveSession[]> => {
-    await simulateAPIOperation(400);
-    return activeSessions;
-  },
+  $getActiveSessions: APIEndpoint('/users/active_sessions/').get<
+    APITypes.User.ActiveSession[]
+  >(),
 
-  $updateProfile: async (updates: Partial<User>): Promise<User> => {
-    await simulateAPIOperation(600);
-    return { ...currentUser, ...updates };
-  },
+  $updateProfile: APIEndpoint('/users/update_profile/').patch<
+    Partial<User>,
+    APITypes.User.User
+  >((data) => {
+    cachedCurrentUser = data;
+    return data;
+  }),
 
-  $getRecentSearches: async (): Promise<string[]> => {
-    await simulateAPIOperation(400);
-    return currentUser.recentSearches;
-  },
+  $getRecentSearches: APIEndpoint('/users/recent_searches/').get<string[]>(),
 
-  _currentUser: currentUser,
+  get _currentUser() {
+    return cachedCurrentUser;
+  },
 } as const satisfies API;
 
 export default userApi;

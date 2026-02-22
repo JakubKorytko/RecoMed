@@ -33,7 +33,7 @@ function DrugLookupScreen() {
   const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
     [],
   );
-  const [allDrugs] = useAPI('drugs$getAllDrugs');
+  const [allDrugs] = useAPI('drugs$getAllDrugs', {});
   const [selectedDrug, setSelectedDrug] =
     useState<APITypes.Drugs.DrugInfo | null>(null);
   const [selectedCategory, setSelectedCategory] =
@@ -50,7 +50,7 @@ function DrugLookupScreen() {
 
     setSearching(true);
     try {
-      const results = await callAPI('drugs$searchDrugs', query);
+      const results = await callAPI('drugs$searchDrugs', { query });
       setSearchResults(results ?? []);
     } catch (error) {
       console.error('Error searching drugs:', error);
@@ -75,7 +75,7 @@ function DrugLookupScreen() {
     setSelectedCategory(category);
     setSearching(true);
     try {
-      const results = await callAPI('drugs$getDrugsByCategory', category);
+      const results = await callAPI('drugs$getDrugsByCategory', { category });
       setSearchResults(results ?? []);
     } catch (error) {
       console.error('Error fetching category:', error);

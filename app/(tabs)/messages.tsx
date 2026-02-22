@@ -28,8 +28,9 @@ function MessagesScreen() {
   const { content } = useContent();
   const [conversations, refetchConversations] = useAPI(
     'messages$getConversations',
+    {},
   );
-  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians');
+  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians', {});
   const { currentUser } = useDataBank();
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -52,7 +53,11 @@ function MessagesScreen() {
 
   const handleNewConversation = async (physician: APITypes.User.User) => {
     // In a real app, this would create or find existing conversation
-    await callAPI('messages$startConversation', physician.id);
+    await callAPI('messages$startConversation', {
+      body: {
+        userId: physician.id,
+      },
+    });
     router.push(`/chat/new-${physician.id}`);
   };
 
