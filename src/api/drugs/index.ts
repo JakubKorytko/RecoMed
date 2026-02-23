@@ -1,29 +1,47 @@
 // ============ Drugs API ============
-import APIEndpoint from '@api/APIEndpoint.internal';
+import bindRoutes from '@api/bindRoutes';
 import type { APITypes } from '@api';
-import type { API } from '@api/internal.types';
+import type { API, PaginatedResponse } from '@api/internal.types';
+import type {
+  CheckInteractionsRequest,
+  CheckInteractionsResponse,
+} from '@api/request.types';
 
+// All drug routes are public
+const routes = bindRoutes({
+  getAllDrugs: '/drugs/',
+  searchDrugs: '/drugs/search/?q=:query',
+  getDrugById: '/drugs/:drugId/',
+  getDrugsByCategory: '/drugs/by_category/?category=:category',
+  checkInteractions: '/drugs/check_interactions/',
+});
+
+const transforms = {
+  getAllDrugs: (data: PaginatedResponse<APITypes.Drugs.DrugInfo> | null) => {
+    if (!data) return [];
+    return data.results;
+  },
+};
+
+// All endpoints are public (no auth required)
 const drugsApi = {
-  $searchDrugs: APIEndpoint('/drugs/search/?q=:query').get<
+  $getAllDrugs: routes.getAllDrugs.get<
+    PaginatedResponse<APITypes.Drugs.DrugInfo>,
     APITypes.Drugs.DrugInfo[]
+  >(transforms.getAllDrugs),
+
+  $searchDrugs: routes.searchDrugs.get<APITypes.Drugs.DrugInfo[]>(),
+
+  $getDrugById: routes.getDrugById.get<APITypes.Drugs.DrugInfo>(),
+
+  $getDrugsByCategory:
+    routes.getDrugsByCategory.get<APITypes.Drugs.DrugInfo[]>(),
+
+  $checkInteractions: routes.checkInteractions.post<
+    CheckInteractionsRequest,
+    CheckInteractionsResponse
   >(),
-
-  $getDrugById: APIEndpoint('/drugs/:drugId').get<APITypes.Drugs.DrugInfo>(),
-
-  $getAllDrugs: APIEndpoint('/drugs/').get<APITypes.Drugs.DrugInfo[]>(),
-
-  $getDrugsByCategory: APIEndpoint(
-    '/drugs/by_category/?category=:category',
-  ).get<APITypes.Drugs.DrugInfo[]>(),
-
-  $checkInteractions: APIEndpoint('/drugs/check_interactions/').post<
-    { drugIds: string[] },
-    {
-      hasInteractions: boolean;
-      interactions: APITypes.Drugs.InteractionResult[];
-    }
-  >(),
-} as const satisfies API;
+} satisfies API;
 
 export default drugsApi;
 export type * as DrugsTypes from './models';

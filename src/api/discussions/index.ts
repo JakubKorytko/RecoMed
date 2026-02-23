@@ -1,13 +1,32 @@
 // ============ Discussions API ============
-import APIEndpoint from '@api/APIEndpoint.internal';
+import bindRoutes from '@api/bindRoutes';
+import { Auth } from '@api/APIWrappers';
+import type { ContentObject, LikesObject } from '@api/request.types';
 import type { APITypes } from '@api';
 import type { API, PaginatedResponse } from '@api/internal.types';
 
-const discussionsApi = {
-  $getAllDiscussions: APIEndpoint('/discussions/').get<
-    PaginatedResponse<APITypes.Discussions.Discussion>,
-    APITypes.Discussions.Discussion[]
-  >((data) => {
+const publicRoutes = {
+  getAllDiscussions: '/discussions/',
+  getDiscussionById: '/discussions/:discussionId/',
+  getDiscussionsByCategory: '/discussions/by_category/?category=:category',
+} as const;
+
+const authRoutes = {
+  getMyDiscussions: '/discussions/my_discussions/',
+  createDiscussion: '/discussions/',
+  addReply: '/discussions/:discussionId/add_reply/',
+  likeDiscussion: '/discussions/:discussionId/like/',
+} as const;
+
+const routes = bindRoutes({
+  ...publicRoutes,
+  ...authRoutes,
+});
+
+const transforms = {
+  getAllDiscussions: (
+    data: PaginatedResponse<APITypes.Discussions.Discussion> | null,
+  ) => {
     if (!data) return [];
     return data.results.sort((a, b) => {
       // Pinned first, then by date
@@ -15,37 +34,51 @@ const discussionsApi = {
       if (!a.isPinned && b.isPinned) return 1;
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
     });
-  }),
+  },
+  addReply: (data: APITypes.Discussions.DiscussionReply | null) =>
+    !!data?.content,
+  likeDiscussion: (data: LikesObject | null) => !!data?.likes,
+};
 
-  $getDiscussionById: APIEndpoint(
-    '/discussions/:discussionId',
-  ).get<APITypes.Discussions.Discussion>(),
+// Auth required endpoints
+const authApi = Auth({
+  $getMyDiscussions:
+    routes.getMyDiscussions.get<APITypes.Discussions.Discussion[]>(),
 
-  $getDiscussionsByCategory: APIEndpoint(
-    '/discussions/by_category/:category',
-  ).get<APITypes.Discussions.Discussion[]>(),
-
-  $getMyDiscussions: APIEndpoint('/discussions/my_discussions/').get<
-    APITypes.Discussions.Discussion[]
-  >(),
-
-  $createDiscussion: APIEndpoint('/discussions/').post<
+  $createDiscussion: routes.createDiscussion.post<
     Partial<APITypes.Discussions.Discussion>,
     APITypes.Discussions.Discussion
   >(),
 
-  $addReply: APIEndpoint('/discussions/:discussionId/add_reply').post<
-    { content: string },
+  $addReply: routes.addReply.post<
+    ContentObject,
     APITypes.Discussions.DiscussionReply,
     boolean
-  >((data) => !!data?.content),
+  >(transforms.addReply),
 
-  $likeDiscussion: APIEndpoint('/discussions/:discussionId/like').post<
-    undefined,
-    { likes: number },
-    boolean
-  >((data) => !!data?.likes),
-} as const satisfies API;
+  $likeDiscussion: routes.likeDiscussion.post<undefined, LikesObject, boolean>(
+    transforms.likeDiscussion,
+  ),
+}) satisfies API;
+
+// Public endpoints (no auth required)
+const publicApi = {
+  $getAllDiscussions: routes.getAllDiscussions.get<
+    PaginatedResponse<APITypes.Discussions.Discussion>,
+    APITypes.Discussions.Discussion[]
+  >(transforms.getAllDiscussions),
+
+  $getDiscussionById:
+    routes.getDiscussionById.get<APITypes.Discussions.Discussion>(),
+
+  $getDiscussionsByCategory:
+    routes.getDiscussionsByCategory.get<APITypes.Discussions.Discussion[]>(),
+};
+
+const discussionsApi = {
+  ...authApi,
+  ...publicApi,
+} satisfies API;
 
 export default discussionsApi;
 export type * as DiscussionsTypes from './models';

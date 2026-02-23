@@ -12,7 +12,6 @@ interface User {
   specialization: APITypes.User.Specialization;
   hospital: string;
   avatar: string;
-  avatarUrl: string;
   isOnline: boolean;
   yearsOfExperience: number;
   bio: string;

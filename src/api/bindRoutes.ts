@@ -1,6 +1,6 @@
 import values from '@src/values';
 import DjangoTransform from '@api/transformer';
-import type { EmptyObject } from 'type-fest';
+import type { EmptyObject, Entries } from 'type-fest';
 import type { RouteParams } from '@api/internal.types';
 
 const defaultHeaders: HeadersInit & { Authorization?: string } = {
@@ -36,15 +36,14 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
     <B extends object | undefined, R extends object, RT = R>(
       transform?: TransformType<R, RT>,
     ) => {
-      return async ({
-        params,
-        body,
-      }: PostType<T, B>): Promise<
-        (typeof transform extends undefined ? R : RT) | null
-      > => {
+      return async (
+        { params, body }: PostType<T, B>,
+        options: RequestInit = {},
+      ): Promise<(typeof transform extends undefined ? R : RT) | null> => {
         const url = urlWithParams(route, params);
         try {
           const data = await apiRequest<R>(url, {
+            ...options,
             method,
             body: body ? JSON.stringify(DjangoTransform.to(body)) : undefined,
           });
@@ -60,10 +59,11 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
     get: <R extends object, RT = R>(transform?: TransformType<R, RT>) => {
       return async (
         params: RouteParams<T>,
+        options: RequestInit = {},
       ): Promise<(typeof transform extends undefined ? R : RT) | null> => {
         const url = urlWithParams(route, params);
         try {
-          const data = await apiRequest<R>(url, { method: 'GET' });
+          const data = await apiRequest<R>(url, { ...options, method: 'GET' });
           return transform ? transform(data) : (data as RT);
         } catch (error) {
           console.error(error);
@@ -124,4 +124,17 @@ async function apiRequest<T extends object>(
   return data;
 }
 
-export default APIEndpoint;
+function bindRoutes<T extends Record<string, `/${string}`>>(routes: T) {
+  const entries = Object.entries(routes) as Entries<T>;
+  const api: Record<string, unknown> = {};
+
+  for (const [key, value] of entries) {
+    api[key] = APIEndpoint(value);
+  }
+
+  return api as {
+    [K in keyof T]: ReturnType<typeof APIEndpoint<T[K]>>;
+  };
+}
+
+export default bindRoutes;

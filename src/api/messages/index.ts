@@ -1,44 +1,64 @@
 // ============ Messages API ============
-import APIEndpoint from '@api/APIEndpoint.internal';
+import bindRoutes from '@api/bindRoutes';
+import { Auth } from '@api/APIWrappers';
 import type { APITypes } from '@api';
 import type { API, PaginatedResponse } from '@api/internal.types';
+import type {
+  SendMessageRequest,
+  StartConversationRequest,
+  StatusResponse,
+} from '@api/request.types';
 
-const messagesApi = {
-  $getConversations: APIEndpoint('/messages/').get<
-    PaginatedResponse<APITypes.Messages.Conversation>,
-    APITypes.Messages.Conversation[]
-  >((data) => {
+// All message routes require auth
+const routes = bindRoutes({
+  getConversations: '/messages/',
+  getConversationById: '/messages/:conversationId/',
+  getMessages: '/messages/:conversationId/messages/',
+  sendMessage: '/messages/:conversationId/send_message/',
+  markAsRead: '/messages/:conversationId/mark_as_read/',
+  startConversation: '/messages/start_conversation/',
+});
+
+const transforms = {
+  getConversations: (
+    data: PaginatedResponse<APITypes.Messages.Conversation> | null,
+  ) => {
     if (!data) return [];
     return data.results.sort(
       (a: APITypes.Messages.Conversation, b: APITypes.Messages.Conversation) =>
         new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
     );
-  }),
+  },
+  markAsRead: (data: StatusResponse | null) =>
+    !!data && 'status' in data && data.status === 'success',
+};
 
-  $getConversationById: APIEndpoint(
-    '/messages/:conversationId',
-  ).get<APITypes.Messages.Conversation>(),
+// All message endpoints require auth
+const messagesApi = Auth({
+  $getConversations: routes.getConversations.get<
+    PaginatedResponse<APITypes.Messages.Conversation>,
+    APITypes.Messages.Conversation[]
+  >(transforms.getConversations),
 
-  $getMessages: APIEndpoint('/messages/:conversationId/messages/').get<
-    APITypes.Messages.Message[]
-  >(),
+  $getConversationById:
+    routes.getConversationById.get<APITypes.Messages.Conversation>(),
 
-  $sendMessage: APIEndpoint('/messages/:conversationId/send_message/').post<
-    { content: string },
+  $getMessages: routes.getMessages.get<APITypes.Messages.Message[]>(),
+
+  $sendMessage: routes.sendMessage.post<
+    SendMessageRequest,
     APITypes.Messages.Message
   >(),
 
-  $markAsRead: APIEndpoint('/messages/:conversationId/mark_as_read/').post<
-    undefined,
-    { status: string } | { detail: string },
-    boolean
-  >((data) => !!data && 'status' in data && data.status === 'success'),
+  $markAsRead: routes.markAsRead.post<undefined, StatusResponse, boolean>(
+    transforms.markAsRead,
+  ),
 
-  $startConversation: APIEndpoint('/messages/start_conversation/').post<
-    { userId: string },
+  $startConversation: routes.startConversation.post<
+    StartConversationRequest,
     APITypes.Messages.Conversation
   >(),
-} as const satisfies API;
+}) satisfies API;
 
 export default messagesApi;
 export type * as MessagesTypes from './models';

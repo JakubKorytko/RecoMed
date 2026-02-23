@@ -45,7 +45,7 @@ function DrugDetail({
           {drug.manufacturer}
         </Text>
         <StarRating
-          rating={drug.averageRating}
+          rating={Number(drug.averageRating)}
           showText
           reviewCount={drug.reviewCount}
         />

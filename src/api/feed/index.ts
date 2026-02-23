@@ -1,13 +1,20 @@
 // ============ Feed API ============
-import APIEndpoint from '@api/APIEndpoint.internal';
+import bindRoutes from '@api/bindRoutes';
 import type { APITypes } from '@api';
 import type { API } from '@api/internal.types';
 
-const feedApi = {
-  $getFeed: APIEndpoint('/feed/').get<APITypes.Feed.FeedItem[]>(),
+// All feed routes are public
+const routes = bindRoutes({
+  getFeed: '/feed/',
+  refreshFeed: '/feed/',
+});
 
-  $refreshFeed: APIEndpoint('/feed/').get<APITypes.Feed.FeedItem[]>(),
-} as const satisfies API;
+// All feed endpoints are public (no auth required)
+const feedApi = {
+  $getFeed: routes.getFeed.get<APITypes.Feed.FeedItem[]>(),
+
+  $refreshFeed: routes.refreshFeed.get<APITypes.Feed.FeedItem[]>(),
+} satisfies API;
 
 export default feedApi;
 export type * as FeedTypes from './models';

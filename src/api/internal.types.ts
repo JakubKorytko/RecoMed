@@ -10,12 +10,20 @@ import type {
 } from 'type-fest';
 import type availableAPIs from './availableAPIs';
 
+type Middleware = 'AuthMiddleware';
+
 type MethodName = `$${string}`;
 type InternalName = `_${string}`;
+type OptionsName = `opt${MethodName}`;
+
+type APIEndpointOptions = RequestInit & {
+  middlewares?: Middleware[];
+};
 
 type API = {
   [key: MethodName]: (args: never) => Promise<unknown>;
   [key: InternalName]: unknown;
+  [key: OptionsName]: APIEndpointOptions;
 };
 
 type APIs = Record<string, API>;
@@ -94,4 +102,6 @@ export type {
   DjangoOriginalValue,
   PaginatedResponse,
   RouteParams,
+  Middleware,
+  APIEndpointOptions,
 };

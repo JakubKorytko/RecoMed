@@ -1,54 +1,83 @@
 // ============ Cases API ============
-import APIEndpoint from '@api/APIEndpoint.internal';
-import type MedicalCase from './models/MedicalCase.model';
+import bindRoutes from '@api/bindRoutes';
+import { Auth } from '@api/APIWrappers';
 import type { APITypes } from '@api';
 import type { API, PaginatedResponse } from '@api/internal.types';
+import type { AddCommentResponse, LikesObject } from '@api/request.types';
 
-const casesApi = {
-  $getAllCases: APIEndpoint('/cases/').get<
-    PaginatedResponse<APITypes.Cases.MedicalCase>,
-    APITypes.Cases.MedicalCase[]
-  >((data) => {
+const publicRoutes = {
+  getAllCases: '/cases/',
+  getCaseById: '/cases/:caseId/',
+  getUrgentCases: '/cases/urgent/',
+  getCasesBySpecialization:
+    '/cases/by_specialization/?specialization=:specialization',
+} as const;
+
+const authRoutes = {
+  getMyCases: '/cases/my_cases/',
+  createCase: '/cases/',
+  addComment: '/cases/:caseId/comments/',
+  likeCase: '/cases/:caseId/like/',
+} as const;
+
+const routes = bindRoutes({
+  ...publicRoutes,
+  ...authRoutes,
+});
+
+const transforms = {
+  getAllCases: (data: PaginatedResponse<APITypes.Cases.MedicalCase> | null) => {
     if (!data) return [];
 
     return data.results.sort(
       (a, b) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
-  }),
+  },
+  addComment: (comment: APITypes.Cases.CaseComment | null) =>
+    !!comment && !!comment.content,
+  likeCase: (data: LikesObject | null) => !!data && !!data.likes,
+};
 
-  $getCaseById: APIEndpoint('/cases/:caseId').get<APITypes.Cases.MedicalCase>(),
+// Auth required endpoints
+const authApi = Auth({
+  $getMyCases: routes.getMyCases.get<APITypes.Cases.MedicalCase[]>(),
 
-  $getUrgentCases:
-    APIEndpoint('/cases/urgent/').get<APITypes.Cases.MedicalCase[]>(),
-
-  $getCasesBySpecialization: APIEndpoint(
-    '/cases/by_specialization/?specialization=:specialization',
-  ).get<MedicalCase[]>(),
-
-  $getMyCases: APIEndpoint('/cases/my_cases/').get<MedicalCase[]>(),
-
-  $createCase: APIEndpoint('/cases/').post<
-    Partial<MedicalCase>,
+  $createCase: routes.createCase.post<
+    Partial<APITypes.Cases.MedicalCase>,
     APITypes.Cases.MedicalCase
   >(),
 
-  $addComment: APIEndpoint('/cases/:caseId/comments').post<
-    { content: string },
+  $addComment: routes.addComment.post<
+    AddCommentResponse,
     APITypes.Cases.CaseComment,
     boolean
-  >((comment) => {
-    return !!comment && !!comment.content;
-  }),
+  >(transforms.addComment),
 
-  $likeCase: APIEndpoint('/cases/:caseId/like').post<
-    undefined,
-    { likes: number },
-    boolean
-  >((data) => {
-    return !!data && !!data.likes;
-  }),
-} as const satisfies API;
+  $likeCase: routes.likeCase.post<undefined, LikesObject, boolean>(
+    transforms.likeCase,
+  ),
+}) satisfies API;
+
+// Public endpoints (no auth required)
+const publicApi = {
+  $getAllCases: routes.getAllCases.get<
+    PaginatedResponse<APITypes.Cases.MedicalCase>,
+    APITypes.Cases.MedicalCase[]
+  >(transforms.getAllCases),
+
+  $getCaseById: routes.getCaseById.get<APITypes.Cases.MedicalCase>(),
+
+  $getUrgentCases: routes.getUrgentCases.get<APITypes.Cases.MedicalCase[]>(),
+
+  $getCasesBySpecialization:
+    routes.getCasesBySpecialization.get<APITypes.Cases.MedicalCase[]>(),
+};
+
+const casesApi = {
+  ...authApi,
+  ...publicApi,
+} satisfies API;
 
 export default casesApi;
 export type * as CasesTypes from './models';

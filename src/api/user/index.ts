@@ -1,4 +1,6 @@
-import APIEndpoint from '@api/APIEndpoint.internal';
+// ============ User API ============
+import bindRoutes from '@api/bindRoutes';
+import { Auth } from '@api/APIWrappers';
 import type { API } from '@api/internal.types';
 import type { User } from './models';
 import type { APITypes } from '@api';
@@ -6,37 +8,102 @@ import type { APITypes } from '@api';
 // Cache current user
 let cachedCurrentUser: User | null = null;
 
-// ============ User API ============
-const userApi = {
-  $getCurrentUser: APIEndpoint('/users/current/').get<APITypes.User.User>(
-    (data) => {
-      cachedCurrentUser = data;
-      return data;
-    },
+const publicRoutes = {
+  register: '/users/register/',
+  login: '/users/login/',
+  getUserById: '/users/:userId/',
+  getAllPhysicians: '/users/physicians/',
+  searchPhysicians: '/users/search/?q=:query',
+} as const;
+
+const authRoutes = {
+  getCurrentUser: '/users/current/',
+  getActiveSessions: '/users/active_sessions/',
+  updateProfile: '/users/update_profile/',
+  completeProfile: '/users/complete_profile/',
+  profileStatus: '/users/profile_status/',
+  getRecentSearches: '/users/recent_searches/',
+  logout: '/users/logout/',
+} as const;
+
+const routes = bindRoutes({
+  ...publicRoutes,
+  ...authRoutes,
+});
+
+const transforms = {
+  register: (data: { user: APITypes.User.User; token: string } | null) => {
+    if (data?.user) cachedCurrentUser = data.user;
+    return data;
+  },
+  login: (data: { user: APITypes.User.User; token: string } | null) => {
+    if (data?.user) cachedCurrentUser = data.user;
+    return data;
+  },
+  getCurrentUser: (data: APITypes.User.User | null) => {
+    if (data) cachedCurrentUser = data;
+    return data;
+  },
+  updateProfile: (data: APITypes.User.User | null) => {
+    if (data) cachedCurrentUser = data;
+    return data;
+  },
+  completeProfile: (data: APITypes.User.User | null) => {
+    if (data) cachedCurrentUser = data;
+    return data;
+  },
+};
+
+// Auth required endpoints
+const authApi = Auth({
+  $getCurrentUser: routes.getCurrentUser.get<APITypes.User.User>(
+    transforms.getCurrentUser,
   ),
 
-  $getUserById: APIEndpoint('/users/:userId/').get<APITypes.User.User>(),
+  $updateProfile: routes.updateProfile.patch<Partial<User>, APITypes.User.User>(
+    transforms.updateProfile,
+  ),
 
-  $getAllPhysicians:
-    APIEndpoint('/users/physicians/').get<APITypes.User.User[]>(),
-
-  $searchPhysicians: APIEndpoint('/users/search/?q=:query').get<
-    APITypes.User.User[]
-  >(),
-
-  $getActiveSessions: APIEndpoint('/users/active_sessions/').get<
-    APITypes.User.ActiveSession[]
-  >(),
-
-  $updateProfile: APIEndpoint('/users/update_profile/').patch<
+  $completeProfile: routes.completeProfile.post<
     Partial<User>,
     APITypes.User.User
-  >((data) => {
-    cachedCurrentUser = data;
-    return data;
-  }),
+  >(transforms.completeProfile),
 
-  $getRecentSearches: APIEndpoint('/users/recent_searches/').get<string[]>(),
+  $profileStatus: routes.profileStatus.get<{
+    isProfileComplete: boolean;
+    missingFields: string[];
+  }>(),
+
+  $getActiveSessions:
+    routes.getActiveSessions.get<APITypes.User.ActiveSession[]>(),
+
+  $getRecentSearches: routes.getRecentSearches.get<string[]>(),
+
+  $logout: routes.logout.post<undefined, { message: string }>(),
+}) satisfies API;
+
+// Public endpoints (no auth required)
+const publicApi = {
+  $register: routes.register.post<
+    { username: string; password: string; email: string },
+    { user: APITypes.User.User; token: string }
+  >(transforms.register),
+
+  $login: routes.login.post<
+    { username: string; password: string },
+    { user: APITypes.User.User; token: string }
+  >(transforms.login),
+
+  $getUserById: routes.getUserById.get<APITypes.User.User>(),
+
+  $getAllPhysicians: routes.getAllPhysicians.get<APITypes.User.User[]>(),
+
+  $searchPhysicians: routes.searchPhysicians.get<APITypes.User.User[]>(),
+};
+
+const userApi = {
+  ...authApi,
+  ...publicApi,
 
   get _currentUser() {
     return cachedCurrentUser;
