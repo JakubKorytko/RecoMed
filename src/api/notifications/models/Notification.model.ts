@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 interface Notification {
-  id: string;
+  id: number;
   type: APITypes.Notifications.NotificationType;
   title: string;
   body: string;

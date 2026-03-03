@@ -13,13 +13,13 @@ const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
   const { currentUser } = useDataBank();
   const { locale } = useContent();
 
-  const otherParticipant = conversation.participants.find(
-    (p) => p.id !== currentUser?.id,
-  );
+  const otherParticipant =
+    conversation.participants.find((p) => p.id !== currentUser?.id) ||
+    conversation.participants[0];
 
   if (!otherParticipant) return null;
 
-  const isOwnMessage = conversation.lastMessage.senderId === currentUser?.id;
+  const isOwnMessage = conversation.lastMessage?.senderId === currentUser?.id;
   const hasUnread = conversation.unreadCount > 0;
 
   return (
@@ -75,7 +75,7 @@ const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
             {isOwnMessage && (
               <Text style={{ color: colors.text.tertiary }}>You: </Text>
             )}
-            {conversation.lastMessage.content}
+            {conversation.lastMessage?.content || 'No messages yet'}
           </Text>
           {hasUnread && (
             <View

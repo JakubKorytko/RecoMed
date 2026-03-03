@@ -45,7 +45,7 @@ function PhysicianProfileScreen() {
   const [allCases] = useAPI('cases$getAllCases', {}, []);
   const [allDiscussions] = useAPI('discussions$getAllDiscussions', {}, []);
 
-  const isOwnProfile = id === currentUser?.id;
+  const isOwnProfile = id === currentUser?.id?.toString();
 
   const handleMoreOptions = () => {
     const options = contentGroup('physician.options');
@@ -139,8 +139,9 @@ function PhysicianProfileScreen() {
     });
   };
 
-  const cases = allCases.filter((c) => c.author.id === id);
-  const discussions = allDiscussions.filter((d) => d.author.id === id);
+  const numericId = id ? parseInt(id, 10) : undefined;
+  const cases = allCases.filter((c) => c.author.id === numericId);
+  const discussions = allDiscussions.filter((d) => d.author.id === numericId);
 
   const handleMessage = () => {
     router.push(`/chat/new-${id}`);

@@ -3,7 +3,7 @@ import type { APITypes } from '@api';
 // Optional values are added for physician endpoints
 
 interface User {
-  id: string;
+  id: number;
   username?: string;
   email: string;
   firstName?: string;

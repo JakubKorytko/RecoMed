@@ -62,7 +62,7 @@ function ChatScreen() {
           onPress: () => {
             setAttachment({
               type: 'image',
-              id: '1',
+              id: 1,
               url: 'https://example.com/image.jpg',
               name: 'medical_image.jpg',
             });
@@ -73,7 +73,7 @@ function ChatScreen() {
           onPress: () => {
             setAttachment({
               type: 'document',
-              id: '2',
+              id: 2,
               url: 'https://example.com/document.pdf',
               name: 'patient_report.pdf',
             });
@@ -84,7 +84,7 @@ function ChatScreen() {
           onPress: () => {
             setAttachment({
               type: 'caseReference',
-              id: '3',
+              id: 3,
               url: 'https://example.com/case.pdf',
               name: 'Case: Complex Cardiac Arrhythmia',
             });
@@ -201,14 +201,14 @@ function ChatScreen() {
     const loadData = async () => {
       try {
         // Handle new conversation
-        if (id.startsWith('new-')) {
+        if (id?.startsWith('new-')) {
           const userId = id.replace('new-', '');
           const user = await callAPI('user$getUserById', {
             userId,
           });
           setOtherUser(user);
           setMessages([]);
-        } else {
+        } else if (id) {
           const conv = await callAPI('messages$getConversationById', {
             conversationId: id,
           });
@@ -244,9 +244,10 @@ function ChatScreen() {
     setAttachment(null);
 
     // Optimistically add message
+    const tempId = -Date.now(); // Use negative ID for temp messages
     const tempMessage: APITypes.Messages.Message = {
-      id: `temp-${Date.now()}`,
-      senderId: currentUser.id,
+      id: tempId,
+      senderId: currentUser?.id ?? 0,
       content: messageContent,
       status: 'sent',
       createdAt: new Date().toISOString(),
@@ -254,9 +255,11 @@ function ChatScreen() {
     setMessages((prev) => [...prev, tempMessage]);
 
     try {
+      const conversationId =
+        conversation?.id || (otherUser?.id ? Number(otherUser.id) : 0);
       const sentMessage = await callAPI('messages$sendMessage', {
         params: {
-          conversationId: conversation?.id || `new-${otherUser?.id}`,
+          conversationId: conversationId.toString(),
         },
         body: {
           content: messageContent,
@@ -265,9 +268,7 @@ function ChatScreen() {
 
       // Replace temp message with actual message
       setMessages((prev) =>
-        prev.map((m) =>
-          m.id === tempMessage.id && sentMessage ? sentMessage : m,
-        ),
+        prev.map((m) => (m.id === tempId && sentMessage ? sentMessage : m)),
       );
     } catch (error) {
       console.error('Error sending message:', error);
@@ -302,7 +303,7 @@ function ChatScreen() {
     item: APITypes.Messages.Message;
     index: number;
   }) => {
-    const isOwn = item.senderId === currentUser.id;
+    const isOwn = item.senderId === currentUser?.id;
     const prevMessage = index > 0 ? messages[index - 1] : undefined;
     const showDate = shouldShowDate(item, prevMessage);
 
@@ -503,7 +504,7 @@ function ChatScreen() {
       <FlatList
         ref={flatListRef}
         data={messages}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={renderMessage}
         contentContainerStyle={styles.messagesList}
         showsVerticalScrollIndicator={false}

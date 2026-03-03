@@ -1,8 +1,8 @@
 import type { APITypes } from '@api';
 
 interface Message {
-  id: string;
-  senderId: string;
+  id: number;
+  senderId: number;
   content: string;
   status: APITypes.Messages.MessageStatus;
   createdAt: string;

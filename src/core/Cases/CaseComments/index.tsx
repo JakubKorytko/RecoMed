@@ -94,13 +94,17 @@ function CaseComments({
           <View style={styles.commentActions}>
             <TouchableOpacity
               style={styles.commentAction}
-              onPress={() => handleCommentLike(comment.id)}
+              onPress={() => handleCommentLike(comment.id.toString())}
             >
               <Ionicons
-                name={likedComments.has(comment.id) ? 'heart' : 'heart-outline'}
+                name={
+                  likedComments.has(comment.id.toString())
+                    ? 'heart'
+                    : 'heart-outline'
+                }
                 size={16}
                 color={
-                  likedComments.has(comment.id)
+                  likedComments.has(comment.id.toString())
                     ? colors.error
                     : colors.neutral[400]
                 }
@@ -109,15 +113,20 @@ function CaseComments({
                 style={[
                   styles.commentActionText,
                   { color: colors.text.tertiary },
-                  likedComments.has(comment.id) && { color: colors.error },
+                  likedComments.has(comment.id.toString()) && {
+                    color: colors.error,
+                  },
                 ]}
               >
-                {comment.likes + (likedComments.has(comment.id) ? 1 : 0)}
+                {comment.likes +
+                  (likedComments.has(comment.id.toString()) ? 1 : 0)}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.commentAction}
-              onPress={() => onReply(comment.id, comment.author.name)}
+              onPress={() =>
+                onReply(comment.id.toString(), comment.author.name)
+              }
             >
               <Ionicons
                 name="chatbubble-outline"

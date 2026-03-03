@@ -1,5 +1,5 @@
 interface ActiveSession {
-  id: string;
+  id: number;
   device: string;
   location: string;
   time: string;

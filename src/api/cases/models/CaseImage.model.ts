@@ -1,7 +1,7 @@
 import type { CaseImageType } from './types';
 
 interface CaseImage {
-  id: string;
+  id: number;
   url: string;
   type: CaseImageType;
   description: string;

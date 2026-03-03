@@ -55,7 +55,7 @@ function MessagesScreen() {
     // In a real app, this would create or find existing conversation
     await callAPI('messages$startConversation', {
       body: {
-        userId: physician.id,
+        userId: physician.id.toString(),
       },
     });
     router.push(`/chat/new-${physician.id}`);

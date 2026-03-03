@@ -1,9 +1,9 @@
 import type { APITypes } from '@api';
 
 interface Conversation {
-  id: string;
+  id: number;
   participants: APITypes.User.User[];
-  lastMessage: APITypes.Messages.Message;
+  lastMessage?: APITypes.Messages.Message;
   unreadCount: number;
   updatedAt: string;
 }

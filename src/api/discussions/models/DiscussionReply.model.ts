@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 interface DiscussionReply {
-  id: string;
+  id: number;
   author: APITypes.User.User;
   content: string;
   createdAt: string;

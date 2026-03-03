@@ -103,7 +103,7 @@ function InteractionCheckerScreen() {
     setInteractions([]);
   };
 
-  const handleRemoveDrug = (id: string) => {
+  const handleRemoveDrug = (id: number) => {
     setSelectedDrugs((prev) => prev.filter((d) => d.id !== id));
     setHasChecked(false);
     setInteractions([]);
@@ -126,7 +126,7 @@ function InteractionCheckerScreen() {
     try {
       const result = await callAPI('drugs$checkInteractions', {
         body: {
-          drugIds: selectedDrugs.map((d) => d.id),
+          drugIds: selectedDrugs.map((d) => d.id.toString()),
         },
       });
       const recommendations = contentGroup(
@@ -212,11 +212,14 @@ function InteractionCheckerScreen() {
           onCategorySelect={(category) => void handleCategorySelect(category)}
           onClearCategory={handleClearCategory}
           onAddDrug={handleAddDrug}
-          selectedDrugIds={selectedDrugs.map((d) => d.id)}
+          selectedDrugIds={selectedDrugs.map((d) => d.id.toString())}
           availableDrugs={availableDrugs}
         />
 
-        <SelectedDrugs drugs={selectedDrugs} onRemove={handleRemoveDrug} />
+        <SelectedDrugs
+          drugs={selectedDrugs}
+          onRemove={(id) => handleRemoveDrug(id)}
+        />
 
         {selectedDrugs.length >= 2 && (
           <Button

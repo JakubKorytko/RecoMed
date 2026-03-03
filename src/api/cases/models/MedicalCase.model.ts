@@ -2,7 +2,7 @@ import type { APITypes } from '@api';
 import type { CaseStatus, PatientGender } from './types';
 
 interface MedicalCase {
-  id: string;
+  id: number;
   title: string;
   description: string;
   patientAge: number;

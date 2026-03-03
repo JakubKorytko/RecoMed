@@ -42,7 +42,7 @@ function NotificationsScreen() {
     // Mark as read
     await callAPI('notifications$markAsRead', {
       params: {
-        notificationId: notification.id,
+        notificationId: notification.id.toString(),
       },
       body: undefined,
     });
@@ -114,7 +114,7 @@ function NotificationsScreen() {
 
       <FlatList
         data={notifications}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
           <NotificationItem
             notification={item}

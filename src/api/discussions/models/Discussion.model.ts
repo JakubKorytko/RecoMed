@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 interface Discussion {
-  id: string;
+  id: number;
   title: string;
   content: string;
   category: APITypes.Discussions.DiscussionCategory;

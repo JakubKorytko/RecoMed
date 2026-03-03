@@ -27,7 +27,7 @@ const getFilteredConversations = ({
     const query = searchQuery.toLowerCase();
     return (
       otherParticipant.name.toLowerCase().includes(query) ||
-      conv.lastMessage.content.toLowerCase().includes(query)
+      conv.lastMessage?.content?.toLowerCase().includes(query)
     );
   });
 

@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 interface MessageAttachment {
-  id: string;
+  id: number;
   type: APITypes.Messages.MessageAttachmentType;
   url: string;
   name: string;

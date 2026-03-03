@@ -2,7 +2,7 @@ import type { DrugCategory } from './types';
 import type DrugInteraction from './DrugInteraction.model';
 
 interface DrugInfo {
-  id: string;
+  id: number;
   name: string;
   genericName: string;
   manufacturer: string;

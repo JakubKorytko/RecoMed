@@ -37,7 +37,7 @@ function ProfileScreen() {
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const [stats] = useWeakAPI('stats$getUserStats', {
-    userId: currentUser?.id,
+    userId: currentUser?.id?.toString(),
   });
 
   const handleNotificationsToggle = (value: boolean) => {

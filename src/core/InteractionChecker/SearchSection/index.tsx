@@ -204,7 +204,7 @@ function SearchSection({
             </Text>
             <Card style={styles.resultsCard}>
               {availableDrugs
-                .filter((drug) => !selectedDrugIds.includes(drug.id))
+                .filter((drug) => !selectedDrugIds.includes(drug.id.toString()))
                 .slice(0, 6)
                 .map((drug, index) => (
                   <ListItem

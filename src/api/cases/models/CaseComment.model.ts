@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 interface CaseComment {
-  id: string;
+  id: number;
   author: APITypes.User.User;
   content: string;
   createdAt: string;
