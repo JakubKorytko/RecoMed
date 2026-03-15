@@ -1,0 +1,70 @@
+import React from 'react';
+import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import SectionTitle from '@components/SectionTitle';
+import { useTheme } from '@src/context/ThemeContext';
+import { useCaseNew } from '#app/CaseNew/Context';
+import styles from './styles';
+
+function PatientInfoSection() {
+  const { colors } = useTheme();
+  const { labels, state, genderLabels, actions } = useCaseNew();
+
+  return (
+    <View style={styles.section}>
+      <SectionTitle title={labels.patientInfoTitle} />
+      <View style={styles.patientRow}>
+        <View style={styles.ageInput}>
+          <TextInput
+            style={[
+              styles.input,
+              {
+                backgroundColor: colors.background.secondary,
+                borderColor: colors.border.default,
+                color: colors.text.primary,
+              },
+            ]}
+            placeholder={labels.agePlaceholder}
+            placeholderTextColor={colors.neutral[500]}
+            value={state.patientAge}
+            onChangeText={actions.setPatientAge}
+            keyboardType="numeric"
+            maxLength={3}
+          />
+        </View>
+        <View style={styles.genderButtons}>
+          {(Object.keys(genderLabels) as (keyof typeof genderLabels)[]).map(
+            (gender) => (
+              <TouchableOpacity
+                key={gender}
+                style={[
+                  styles.genderButton,
+                  {
+                    backgroundColor: colors.background.secondary,
+                    borderColor: colors.border.default,
+                  },
+                  state.patientGender === gender && {
+                    backgroundColor: colors.primary[500],
+                    borderColor: colors.primary[500],
+                  },
+                ]}
+                onPress={() => actions.setPatientGender(gender)}
+              >
+                <Text
+                  style={[
+                    styles.genderButtonText,
+                    { color: colors.text.secondary },
+                    state.patientGender === gender && { color: '#FFFFFF' },
+                  ]}
+                >
+                  {genderLabels[gender]}
+                </Text>
+              </TouchableOpacity>
+            ),
+          )}
+        </View>
+      </View>
+    </View>
+  );
+}
+
+export default PatientInfoSection;

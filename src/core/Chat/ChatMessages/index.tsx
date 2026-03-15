@@ -1,0 +1,52 @@
+import React, { useRef } from 'react';
+import { FlatList } from 'react-native';
+import ApiStatusView from '@components/ApiStatusView';
+import ChatEmptyState from '#app/Chat/ChatEmptyState';
+import ChatMessageItem from '#app/Chat/ChatMessageItem';
+import styles from './styles';
+import type { ChatMessagesProps } from './types';
+import type { APITypes } from '@api';
+
+function ChatMessages({
+  status,
+  loadingMessage,
+  messages,
+  otherUser,
+  currentUserId,
+}: ChatMessagesProps) {
+  const listRef = useRef<FlatList<APITypes.Messages.Message>>(null);
+
+  const shouldShowDate = (
+    currentMsg: APITypes.Messages.Message,
+    prevMsg?: APITypes.Messages.Message,
+  ) => {
+    if (!prevMsg) return true;
+    const currentDate = new Date(currentMsg.createdAt).toDateString();
+    const prevDate = new Date(prevMsg.createdAt).toDateString();
+    return currentDate !== prevDate;
+  };
+
+  return (
+    <ApiStatusView status={status} loadingMessage={loadingMessage}>
+      <FlatList
+        ref={listRef}
+        data={messages}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item, index }) => (
+          <ChatMessageItem
+            item={item}
+            isOwn={item.senderId === currentUserId}
+            showDate={shouldShowDate(item, messages[index - 1])}
+            otherUser={otherUser}
+          />
+        )}
+        contentContainerStyle={styles.messagesList}
+        showsVerticalScrollIndicator={false}
+        onContentSizeChange={() => listRef.current?.scrollToEnd()}
+        ListEmptyComponent={<ChatEmptyState otherUser={otherUser} />}
+      />
+    </ApiStatusView>
+  );
+}
+
+export default ChatMessages;

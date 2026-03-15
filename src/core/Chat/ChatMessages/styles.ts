@@ -1,0 +1,11 @@
+import { StyleSheet } from 'react-native';
+import Sizes from '@src/theme/sizes';
+
+const styles = StyleSheet.create({
+  messagesList: {
+    padding: Sizes.spacing.md,
+    flexGrow: 1,
+  },
+});
+
+export default styles;

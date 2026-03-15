@@ -1,0 +1,66 @@
+import type { ContentPrimitiveValue } from '@src/content/types';
+import type { APITypes } from '@api';
+
+type ProfileEditContextValue = {
+  labels: {
+    title: string;
+    changePhoto: string;
+    basicInfo: string;
+    fullName: string;
+    enterFullName: string;
+    email: string;
+    enterEmail: string;
+    professionalInfo: string;
+    hospitalInstitution: string;
+    enterHospital: string;
+    specializationRequired: string;
+    selectSpecialization: string;
+    yearsOfExperience: string;
+    years: string;
+    credentials: string;
+    enterCredentials: string;
+    credentialsHint: string;
+    about: string;
+    bio: string;
+    writeBio: string;
+    bioHint: string;
+    verifiedTitle: string;
+    verifiedMessage: string;
+    save: string;
+    saving: string;
+    update: string;
+  };
+  modals: ContentPrimitiveValue<'profile.edit.modals'>;
+  specializations: Record<APITypes.User.Specialization, string>;
+  insetsBottom: number;
+  currentUser: APITypes.User.User;
+  form: {
+    name: string;
+    email: string;
+    hospital: string;
+    specialization: APITypes.User.Specialization;
+    yearsOfExperience: string;
+    bio: string;
+    credentials: string;
+  };
+  ui: {
+    saving: boolean;
+    showSpecPicker: boolean;
+  };
+  actions: {
+    setName: (value: string) => void;
+    setEmail: (value: string) => void;
+    setHospital: (value: string) => void;
+    setSpecialization: (value: APITypes.User.Specialization) => void;
+    setYearsOfExperience: (value: string) => void;
+    setBio: (value: string) => void;
+    setCredentials: (value: string) => void;
+    toggleSpecPicker: () => void;
+    handleChangePhoto: () => void;
+    handleUpdateVerification: () => void;
+    handleSave: () => Promise<void>;
+    handleBack: () => void;
+  };
+};
+
+export type { ProfileEditContextValue };
