@@ -1,5 +1,6 @@
 import values from '@src/values';
 import DjangoTransform from '@api/transformer';
+import Storage from '@src/Storage';
 import type { EmptyObject, Entries } from 'type-fest';
 import type { RouteParams } from '@api/internal.types';
 
@@ -83,7 +84,7 @@ async function apiRequest<T extends object>(
   const url = `${values.apiUrl}${endpoint}`;
 
   // Add auth token if available (implement auth later)
-  const token = localStorage.getItem('auth_token');
+  const token = await Storage.getItem(Storage.keys.authToken);
   if (token) {
     defaultHeaders['Authorization'] = `Bearer ${token}`;
   }
