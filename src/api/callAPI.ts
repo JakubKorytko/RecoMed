@@ -17,12 +17,9 @@ const isOffline = () => {
   return navigatorRef.onLine === false;
 };
 
-const isOfflineError = (error: unknown) => {
-  if (isOffline()) return true;
-  if (error instanceof TypeError) {
-    return /Network request failed|Failed to fetch/i.test(error.message);
-  }
-  return false;
+const isNetworkError = (error: unknown) => {
+  if (!(error instanceof TypeError)) return false;
+  return /Network request failed|Failed to fetch/i.test(error.message);
 };
 
 const splitAPIMethod = <const T extends keyof APIMethods>(apiMethod: T) => {
@@ -104,15 +101,19 @@ const callAPI = async <const T extends keyof APIMethods>(
       error,
     );
 
-    if (isOfflineError(error)) {
-      return { value: null as APIValue<T>, status: APIStatus.offline };
-    }
-
     if (error instanceof APIRequestError) {
       return {
         value: null as APIValue<T>,
         status: error.status >= 500 ? APIStatus.fatal : APIStatus.failed,
       };
+    }
+
+    if (isOffline()) {
+      return { value: null as APIValue<T>, status: APIStatus.offline };
+    }
+
+    if (isNetworkError(error)) {
+      return { value: null as APIValue<T>, status: APIStatus.fatal };
     }
 
     return { value: null as APIValue<T>, status: APIStatus.failed };

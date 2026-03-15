@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Header from '@components/Header';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import ProfileHeader from '#app/Profile/ProfileHeader';
 import ProfileStats from '#app/Profile/ProfileStats';
 import ProfileBio from '#app/Profile/ProfileBio';
@@ -21,7 +21,7 @@ import {
 } from '#app/Profile/Modals/helpers';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
 import { useDataBank } from '@src/context/DataBankContext';
-import { useAPI } from '@api';
+import { APIStatus, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
 import type { Language } from '@src/content/types';
@@ -31,12 +31,12 @@ function ProfileScreen() {
   const { isDarkMode, toggleDarkMode, colors } = useTheme();
   const { changeLanguage, content, language } = useContent();
 
-  const { currentUser } = useDataBank();
+  const { currentUser, currentUserStatus } = useDataBank();
   const { showModal } = useModal();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
-  const { value: stats } = useAPI('stats$getUserStats', {
+  const { value: stats, status: statsStatus } = useAPI('stats$getUserStats', {
     weak: true,
     userId: currentUser?.id?.toString(),
   });
@@ -80,16 +80,11 @@ function ProfileScreen() {
     handlePhotoUpload();
   };
 
-  if (!currentUser || !stats) {
-    return (
-      <LoadingSpinner fullScreen message={content('profile.loadingProfile')} />
-    );
-  }
+  const safeUser = currentUser;
+  const userStatus = currentUserStatus;
 
   const handleVerification = () => {
-    const { verificationStatus } = currentUser;
-
-    if (!verificationStatus) {
+    if (!safeUser?.verificationStatus) {
       return;
     }
 
@@ -98,7 +93,7 @@ function ProfileScreen() {
         showModal,
         colors,
         content,
-        verificationStatus,
+        verificationStatus: safeUser.verificationStatus,
       }),
     );
   };
@@ -120,27 +115,53 @@ function ProfileScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <ProfileHeader
-          currentUser={currentUser}
-          onEditAvatar={handleEditAvatar}
-        />
+        <ApiStatusView
+          status={safeUser ? APIStatus.success : userStatus}
+          loadingMessage={content('profile.loadingProfile')}
+        >
+          {safeUser ? (
+            <ProfileHeader
+              currentUser={safeUser}
+              onEditAvatar={handleEditAvatar}
+            />
+          ) : null}
+        </ApiStatusView>
 
-        <ProfileStats stats={stats} />
+        <ApiStatusView
+          status={safeUser ? statsStatus : userStatus}
+          loadingMessage={content('profile.loadingProfile')}
+        >
+          {stats ? <ProfileStats stats={stats} /> : null}
+        </ApiStatusView>
 
-        <ProfileBio bio={currentUser.bio} onEdit={handleEditBio} />
+        <ApiStatusView
+          status={safeUser ? APIStatus.success : userStatus}
+          loadingMessage={content('profile.loadingProfile')}
+        >
+          {safeUser ? (
+            <ProfileBio bio={safeUser.bio} onEdit={handleEditBio} />
+          ) : null}
+        </ApiStatusView>
 
-        <ProfileMenu
-          router={router}
-          colors={colors}
-          isDarkMode={isDarkMode}
-          notificationsEnabled={notificationsEnabled}
-          selectedLanguage={selectedLanguage}
-          onNotificationsToggle={handleNotificationsToggle}
-          onDarkModeToggle={handleDarkModeToggle}
-          onLanguageSelect={handleLanguageSelect}
-          onVerification={handleVerification}
-          onSignOut={handleSignOut}
-        />
+        <ApiStatusView
+          status={safeUser ? APIStatus.success : userStatus}
+          loadingMessage={content('profile.loadingProfile')}
+        >
+          {safeUser ? (
+            <ProfileMenu
+              router={router}
+              colors={colors}
+              isDarkMode={isDarkMode}
+              notificationsEnabled={notificationsEnabled}
+              selectedLanguage={selectedLanguage}
+              onNotificationsToggle={handleNotificationsToggle}
+              onDarkModeToggle={handleDarkModeToggle}
+              onLanguageSelect={handleLanguageSelect}
+              onVerification={handleVerification}
+              onSignOut={handleSignOut}
+            />
+          ) : null}
+        </ApiStatusView>
       </ScrollView>
 
       {/* Language Selection Modal */}

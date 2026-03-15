@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native';
 import Header from '@components/Header';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import SearchBar from '@components/SearchBar';
 import OnlinePhysicians from '#app/Community/OnlinePhysicians';
 import NewMessageModal from '#app/Community/NewMessageModal';
@@ -19,7 +19,7 @@ import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import { useDataBank } from '@src/context/DataBankContext';
-import { APIStatus, callAPI, useAPI } from '@api';
+import { callAPI, useAPI } from '@api';
 import type { APITypes } from '@api';
 
 function MessagesScreen() {
@@ -36,7 +36,7 @@ function MessagesScreen() {
     status: physiciansStatus,
     refresh: refetchPhysicians,
   } = useAPI('user$getAllPhysicians');
-  const { currentUser } = useDataBank();
+  const { currentUser, currentUserStatus } = useDataBank();
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [newMessageModalVisible, setNewMessageModalVisible] = useState(false);
@@ -66,22 +66,13 @@ function MessagesScreen() {
     router.push(`/chat/new-${physician.id}`);
   };
 
-  if (
-    !currentUser ||
-    conversationsStatus === APIStatus.loading ||
-    physiciansStatus === APIStatus.loading ||
-    !conversations ||
-    !physicians
-  ) {
-    return (
-      <LoadingSpinner
-        fullScreen
-        message={content('chat.messages.loadingMessages')}
-      />
-    );
-  }
+  const safeConversations = conversations ?? [];
+  const safePhysicians = physicians ?? [];
 
-  const unreadCount = conversations.reduce((sum, c) => sum + c.unreadCount, 0);
+  const unreadCount = safeConversations.reduce(
+    (sum, c) => sum + c.unreadCount,
+    0,
+  );
 
   return (
     <View
@@ -124,19 +115,31 @@ function MessagesScreen() {
         </View>
 
         {/* Online Physicians */}
-        <OnlinePhysicians
-          physicians={physicians}
-          onPhysicianPress={(physician) => {
-            void handleNewConversation(physician);
-          }}
-        />
+        <ApiStatusView
+          status={physiciansStatus}
+          loadingMessage={content('chat.messages.loadingMessages')}
+        >
+          <OnlinePhysicians
+            physicians={safePhysicians}
+            onPhysicianPress={(physician) => {
+              void handleNewConversation(physician);
+            }}
+          />
+        </ApiStatusView>
 
         {/* Conversations */}
-        <ConversationsView
-          conversations={conversations}
-          searchQuery={searchQuery}
-          currentUser={currentUser}
-        />
+        <ApiStatusView
+          status={currentUser ? conversationsStatus : currentUserStatus}
+          loadingMessage={content('chat.messages.loadingMessages')}
+        >
+          {currentUser ? (
+            <ConversationsView
+              conversations={safeConversations}
+              searchQuery={searchQuery}
+              currentUser={currentUser}
+            />
+          ) : null}
+        </ApiStatusView>
       </ScrollView>
 
       {/* Floating Action Button */}
@@ -156,7 +159,7 @@ function MessagesScreen() {
       {/* New Message Modal */}
       <NewMessageModal
         visible={newMessageModalVisible}
-        physicians={physicians}
+        physicians={safePhysicians}
         onClose={() => setNewMessageModalVisible(false)}
         onSelectPhysician={handleSelectPhysician}
       />

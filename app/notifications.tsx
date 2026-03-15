@@ -2,14 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, FlatList, RefreshControl } from 'react-native';
 import { useRouter } from 'expo-router';
 import Header from '@components/Header';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import EmptyState from '@components/EmptyState';
 import NotificationItem from '#app/Notifications/NotificationItem';
 import UnreadBanner from '#app/Notifications/UnreadBanner';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
-import { APIStatus, callAPI, useAPI } from '@api';
+import { callAPI, useAPI } from '@api';
 
 import type { APITypes } from '@api';
 
@@ -79,15 +79,6 @@ function NotificationsScreen() {
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
-  if (notificationsStatus === APIStatus.loading) {
-    return (
-      <LoadingSpinner
-        fullScreen
-        message={content('notifications.loadingNotifications')}
-      />
-    );
-  }
-
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -115,44 +106,49 @@ function NotificationsScreen() {
         }}
       />
 
-      <FlatList
-        data={notifications}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => (
-          <NotificationItem
-            notification={item}
-            onPress={(notification) => {
-              void handleNotificationPress(notification);
-            }}
-          />
-        )}
-        contentContainerStyle={styles.listContent}
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => {
-              void onRefresh();
-            }}
-            tintColor={colors.primary[500]}
-          />
-        }
-        ListEmptyComponent={
-          <EmptyState
-            icon="notifications-off-outline"
-            title={content('notifications.emptyTitle')}
-            description={content('notifications.emptyDescription')}
-          />
-        }
-        ItemSeparatorComponent={() => (
-          <View
-            style={[
-              styles.separator,
-              { backgroundColor: colors.border.default },
-            ]}
-          />
-        )}
-      />
+      <ApiStatusView
+        status={notificationsStatus}
+        loadingMessage={content('notifications.loadingNotifications')}
+      >
+        <FlatList
+          data={notifications}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={({ item }) => (
+            <NotificationItem
+              notification={item}
+              onPress={(notification) => {
+                void handleNotificationPress(notification);
+              }}
+            />
+          )}
+          contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={() => {
+                void onRefresh();
+              }}
+              tintColor={colors.primary[500]}
+            />
+          }
+          ListEmptyComponent={
+            <EmptyState
+              icon="notifications-off-outline"
+              title={content('notifications.emptyTitle')}
+              description={content('notifications.emptyDescription')}
+            />
+          }
+          ItemSeparatorComponent={() => (
+            <View
+              style={[
+                styles.separator,
+                { backgroundColor: colors.border.default },
+              ]}
+            />
+          )}
+        />
+      </ApiStatusView>
     </View>
   );
 }

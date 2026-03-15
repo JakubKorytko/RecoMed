@@ -5,7 +5,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Header from '@components/Header';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import WelcomeBanner from '#app/Home/WelcomeBanner';
 import QuickStats from '#app/Home/QuickStats';
 import QuickActions from '#app/Home/QuickActions';
@@ -24,7 +24,7 @@ const emptyStats = {
 
 function HomeScreen() {
   const router = useRouter();
-  const { currentUser } = useDataBank();
+  const { currentUser, currentUserStatus } = useDataBank();
   const { colors } = useTheme();
   const { content } = useContent();
   const [refreshing, setRefreshing] = useState(false);
@@ -62,14 +62,8 @@ function HomeScreen() {
     router.push(`/discussion/${discussion.id}`);
   };
 
-  if (
-    statsStatus === APIStatus.loading ||
-    feedStatus === APIStatus.loading ||
-    notifCountStatus === APIStatus.loading ||
-    !currentUser
-  ) {
-    return <LoadingSpinner fullScreen message={content('home.loadingFeed')} />;
-  }
+  const safeUser = currentUser;
+  const userStatus = currentUserStatus;
 
   return (
     <View
@@ -82,7 +76,10 @@ function HomeScreen() {
           {
             icon: 'notifications-outline',
             onPress: () => router.push('/notifications'),
-            badge: unreadCount ?? undefined,
+            badge:
+              notifCountStatus === APIStatus.success
+                ? (unreadCount ?? undefined)
+                : undefined,
           },
           {
             icon: 'search-outline',
@@ -106,26 +103,43 @@ function HomeScreen() {
           />
         }
       >
-        <WelcomeBanner
-          currentUser={currentUser}
-          communityStats={communityStats}
-        />
+        {safeUser ? (
+          <ApiStatusView status={statsStatus}>
+            <WelcomeBanner
+              currentUser={safeUser}
+              communityStats={communityStats}
+            />
+          </ApiStatusView>
+        ) : (
+          <ApiStatusView status={userStatus} />
+        )}
 
-        <QuickStats communityStats={communityStats} />
+        <ApiStatusView status={statsStatus}>
+          <QuickStats communityStats={communityStats} />
+        </ApiStatusView>
 
-        <QuickActions
-          onNewCase={() => router.push('/new-case')}
-          onNewDiscussion={() => router.push('/new-discussion')}
-          onDrugLookup={() => router.push('/drug-lookup')}
-        />
+        {safeUser ? (
+          <QuickActions
+            onNewCase={() => router.push('/new-case')}
+            onNewDiscussion={() => router.push('/new-discussion')}
+            onDrugLookup={() => router.push('/drug-lookup')}
+          />
+        ) : (
+          <ApiStatusView status={userStatus} />
+        )}
 
-        <ActivityFeed
-          feed={feed.filter(
-            (item) => item.type === 'case' || item.type === 'discussion',
-          )}
-          onCasePress={handleCasePress}
-          onDiscussionPress={handleDiscussionPress}
-        />
+        <ApiStatusView
+          status={feedStatus}
+          loadingMessage={content('home.loadingFeed')}
+        >
+          <ActivityFeed
+            feed={feed.filter(
+              (item) => item.type === 'case' || item.type === 'discussion',
+            )}
+            onCasePress={handleCasePress}
+            onDiscussionPress={handleDiscussionPress}
+          />
+        </ApiStatusView>
       </ScrollView>
     </View>
   );

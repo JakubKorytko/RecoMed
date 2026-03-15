@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { ScrollView, Share, StyleSheet, View } from 'react-native';
 import Header from '@components/Header';
+import ApiStatusView from '@components/ApiStatusView';
 import LoadingSpinner from '@components/LoadingSpinner';
 import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
@@ -16,7 +17,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { useModal } from '@src/context/ModalContext';
-import { APIStatus, callAPI, useAPI } from '@api';
+import { callAPI, useAPI } from '@api';
 import type { APITypes } from '@api';
 
 function DrugLookupScreen() {
@@ -135,11 +136,7 @@ function DrugLookupScreen() {
     });
   };
 
-  if (allDrugsStatus === APIStatus.loading) {
-    return (
-      <LoadingSpinner fullScreen message={content('drugLookup.loadingDrugs')} />
-    );
-  }
+  const safeAllDrugs = allDrugs ?? [];
 
   return (
     <View
@@ -223,11 +220,16 @@ function DrugLookupScreen() {
             </View>
             <View style={styles.section}>
               <SectionTitle title={content('drugLookup.allMedications')} />
-              <DrugList
-                drugs={allDrugs}
-                showLimit={8}
-                onDrugSelect={handleDrugSelect}
-              />
+              <ApiStatusView
+                status={allDrugsStatus}
+                loadingMessage={content('drugLookup.loadingDrugs')}
+              >
+                <DrugList
+                  drugs={safeAllDrugs}
+                  showLimit={8}
+                  onDrugSelect={handleDrugSelect}
+                />
+              </ApiStatusView>
             </View>
             <InteractionCheckerCard />
           </>

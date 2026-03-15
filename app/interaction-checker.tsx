@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import Button from '@components/Button';
 import Header from '@components/Header';
 import InfoBanner from '@components/InfoBanner';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import SearchSection from '#app/InteractionChecker/SearchSection';
 import SelectedDrugs from '#app/InteractionChecker/SelectedDrugs';
 import InteractionResults from '#app/InteractionChecker/InteractionResults';
@@ -12,7 +12,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { useModal } from '@src/context/ModalContext';
-import { APIStatus, callAPI, useAPI } from '@api';
+import { callAPI, useAPI } from '@api';
 import type { APITypes } from '@api';
 
 function InteractionCheckerScreen() {
@@ -172,15 +172,6 @@ function InteractionCheckerScreen() {
     }
   };
 
-  if (allDrugsStatus === APIStatus.loading) {
-    return (
-      <LoadingSpinner
-        fullScreen
-        message={content('interactionChecker.loadingDrugs')}
-      />
-    );
-  }
-
   const availableDrugs = allDrugs.filter(
     (drug) => !selectedDrugs.some((s) => s.id === drug.id),
   );
@@ -208,42 +199,51 @@ function InteractionCheckerScreen() {
           containerStyle={styles.instructionsCard}
         />
 
-        <SearchSection
-          searchQuery={searchQuery}
-          onSearch={(query) => void handleSearch(query)}
-          searching={searching}
-          searchResults={searchResults}
-          selectedCategory={selectedCategory}
-          onCategorySelect={(category) => void handleCategorySelect(category)}
-          onClearCategory={handleClearCategory}
-          onAddDrug={handleAddDrug}
-          selectedDrugIds={selectedDrugs.map((d) => d.id.toString())}
-          availableDrugs={availableDrugs}
-        />
+        <ApiStatusView
+          status={allDrugsStatus}
+          loadingMessage={content('interactionChecker.loadingDrugs')}
+        >
+          <>
+            <SearchSection
+              searchQuery={searchQuery}
+              onSearch={(query) => void handleSearch(query)}
+              searching={searching}
+              searchResults={searchResults}
+              selectedCategory={selectedCategory}
+              onCategorySelect={(category) =>
+                void handleCategorySelect(category)
+              }
+              onClearCategory={handleClearCategory}
+              onAddDrug={handleAddDrug}
+              selectedDrugIds={selectedDrugs.map((d) => d.id.toString())}
+              availableDrugs={availableDrugs}
+            />
 
-        <SelectedDrugs
-          drugs={selectedDrugs}
-          onRemove={(id) => handleRemoveDrug(id)}
-        />
+            <SelectedDrugs
+              drugs={selectedDrugs}
+              onRemove={(id) => handleRemoveDrug(id)}
+            />
 
-        {selectedDrugs.length >= 2 && (
-          <Button
-            title={
-              checking
-                ? content('interactionChecker.checking')
-                : content('interactionChecker.checkInteractions')
-            }
-            onPress={() => {
-              void handleCheckInteractions();
-            }}
-            loading={checking}
-            fullWidth
-            size="lg"
-            style={styles.checkButton}
-          />
-        )}
+            {selectedDrugs.length >= 2 && (
+              <Button
+                title={
+                  checking
+                    ? content('interactionChecker.checking')
+                    : content('interactionChecker.checkInteractions')
+                }
+                onPress={() => {
+                  void handleCheckInteractions();
+                }}
+                loading={checking}
+                fullWidth
+                size="lg"
+                style={styles.checkButton}
+              />
+            )}
 
-        {hasChecked && <InteractionResults interactions={interactions} />}
+            {hasChecked && <InteractionResults interactions={interactions} />}
+          </>
+        </ApiStatusView>
 
         <InfoBanner
           variant="warning"

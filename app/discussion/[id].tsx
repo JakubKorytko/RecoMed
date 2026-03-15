@@ -11,7 +11,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import Card from '@components/Card';
 import DiscussionHeader from '#app/DiscussionDetail/DiscussionHeader';
@@ -61,16 +61,7 @@ function DiscussionDetailScreen() {
     setNewReply('');
   };
 
-  if (discussionStatus === APIStatus.loading) {
-    return (
-      <LoadingSpinner
-        fullScreen
-        message={content('discussions.loadingDiscussion')}
-      />
-    );
-  }
-
-  if (!discussion) {
+  if (discussionStatus === APIStatus.success && !discussion) {
     return (
       <View
         style={[
@@ -117,55 +108,70 @@ function DiscussionDetailScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <DiscussionHeader
-          category={discussion.category}
-          isPinned={discussion.isPinned}
-        />
+        <ApiStatusView
+          status={discussionStatus}
+          loadingMessage={content('discussions.loadingDiscussion')}
+        >
+          {discussion ? (
+            <>
+              <DiscussionHeader
+                category={discussion.category}
+                isPinned={discussion.isPinned}
+              />
 
-        <Text style={[styles.title, { color: colors.text.primary }]}>
-          {discussion.title}
-        </Text>
+              <Text style={[styles.title, { color: colors.text.primary }]}>
+                {discussion.title}
+              </Text>
 
-        <DiscussionAuthorCard
-          author={discussion.author}
-          createdAt={discussion.createdAt}
-        />
+              <DiscussionAuthorCard
+                author={discussion.author}
+                createdAt={discussion.createdAt}
+              />
 
-        <Card style={styles.contentCard}>
-          <Text style={[styles.contentText, { color: colors.text.secondary }]}>
-            {discussion.content}
-          </Text>
-        </Card>
+              <Card style={styles.contentCard}>
+                <Text
+                  style={[styles.contentText, { color: colors.text.secondary }]}
+                >
+                  {discussion.content}
+                </Text>
+              </Card>
 
-        <CaseTags tags={discussion.tags} />
+              <CaseTags tags={discussion.tags} />
 
-        <CaseEngagementBar
-          likes={discussion.likes}
-          views={discussion.views}
-          commentsCount={discussion.replies.length}
-          isLiked={isLiked}
-          onLike={handleLike}
-        />
+              <CaseEngagementBar
+                likes={discussion.likes}
+                views={discussion.views}
+                commentsCount={discussion.replies.length}
+                isLiked={isLiked}
+                onLike={handleLike}
+              />
 
-        <DiscussionParticipants participants={discussion.participants} />
+              <DiscussionParticipants participants={discussion.participants} />
 
-        <View style={styles.repliesSection}>
-          <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-            {content('discussions.replies', discussion.replies.length)}
-          </Text>
-          {discussion.replies.map((reply) => (
-            <ReplyItem key={reply.id} reply={reply} />
-          ))}
-        </View>
+              <View style={styles.repliesSection}>
+                <Text
+                  style={[styles.sectionTitle, { color: colors.text.primary }]}
+                >
+                  {content('discussions.replies', discussion.replies.length)}
+                </Text>
+                {discussion.replies.map((reply) => (
+                  <ReplyItem key={reply.id} reply={reply} />
+                ))}
+              </View>
+            </>
+          ) : null}
+        </ApiStatusView>
       </ScrollView>
 
-      <ReplyInput
-        value={newReply}
-        onChangeText={setNewReply}
-        onSend={() => {
-          void handleReply();
-        }}
-      />
+      {discussion ? (
+        <ReplyInput
+          value={newReply}
+          onChangeText={setNewReply}
+          onSend={() => {
+            void handleReply();
+          }}
+        />
+      ) : null}
     </KeyboardAvoidingView>
   );
 }

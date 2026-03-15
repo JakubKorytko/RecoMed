@@ -12,7 +12,7 @@ import {
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
@@ -158,16 +158,7 @@ function PhysicianProfileScreen() {
     setIsFollowing(!isFollowing);
   };
 
-  if (physicianStatus === APIStatus.loading) {
-    return (
-      <LoadingSpinner
-        fullScreen
-        message={content('physician.loadingProfile')}
-      />
-    );
-  }
-
-  if (!physician) {
+  if (physicianStatus === APIStatus.success && !physician) {
     return (
       <View
         style={[
@@ -194,10 +185,11 @@ function PhysicianProfileScreen() {
     );
   }
 
-  const specColor =
-    colors.specializations[
-      physician.specialization as keyof typeof colors.specializations
-    ] || colors.primary[500];
+  const specColor = physician
+    ? colors.specializations[
+        physician.specialization as keyof typeof colors.specializations
+      ] || colors.primary[500]
+    : colors.primary[500];
 
   return (
     <View
@@ -218,320 +210,372 @@ function PhysicianProfileScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Profile Header */}
-        <View style={styles.profileHeader}>
-          <Avatar
-            name={physician.name}
-            uri={physician.avatar}
-            size="xl"
-            isOnline={physician.isOnline}
-            showStatus
-          />
-          <Text style={[styles.name, { color: colors.text.primary }]}>
-            {physician.name}
-          </Text>
+        <ApiStatusView
+          status={physicianStatus}
+          loadingMessage={content('physician.loadingProfile')}
+        >
+          {physician ? (
+            <>
+              {/* Profile Header */}
+              <View style={styles.profileHeader}>
+                <Avatar
+                  name={physician.name}
+                  uri={physician.avatar}
+                  size="xl"
+                  isOnline={physician.isOnline}
+                  showStatus
+                />
+                <Text style={[styles.name, { color: colors.text.primary }]}>
+                  {physician.name}
+                </Text>
 
-          <View style={styles.credentialsRow}>
-            {physician.credentials.map((cred, index) => (
-              <View
-                key={index}
-                style={[
-                  styles.credentialBadge,
-                  { backgroundColor: colors.background.tertiary },
-                ]}
-              >
-                <Text
+                <View style={styles.credentialsRow}>
+                  {physician.credentials.map((cred, index) => (
+                    <View
+                      key={index}
+                      style={[
+                        styles.credentialBadge,
+                        { backgroundColor: colors.background.tertiary },
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.credentialText,
+                          { color: colors.text.secondary },
+                        ]}
+                      >
+                        {cred}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+
+                <View
                   style={[
-                    styles.credentialText,
-                    { color: colors.text.secondary },
+                    styles.specializationBadge,
+                    { backgroundColor: specColor + '20' },
                   ]}
                 >
-                  {cred}
+                  <View
+                    style={[
+                      styles.specializationDot,
+                      { backgroundColor: specColor },
+                    ]}
+                  />
+                  <Text
+                    style={[styles.specializationText, { color: specColor }]}
+                  >
+                    {physician.specialization.charAt(0).toUpperCase() +
+                      physician.specialization.slice(1)}
+                  </Text>
+                </View>
+
+                <View style={styles.hospitalRow}>
+                  <Ionicons
+                    name="medical"
+                    size={16}
+                    color={colors.neutral[400]}
+                  />
+                  <Text
+                    style={[
+                      styles.hospitalText,
+                      { color: colors.text.secondary },
+                    ]}
+                  >
+                    {physician.hospital}
+                  </Text>
+                </View>
+
+                <Text
+                  style={[styles.experience, { color: colors.text.tertiary }]}
+                >
+                  {content(
+                    'physician.yearsOfExperience',
+                    physician.yearsOfExperience,
+                  )}
+                </Text>
+
+                {/* Action Buttons */}
+                {!isOwnProfile && (
+                  <View style={styles.actionsRow}>
+                    <TouchableOpacity
+                      style={[
+                        styles.messageButton,
+                        { borderColor: colors.primary[500] },
+                      ]}
+                      onPress={handleMessage}
+                    >
+                      <Ionicons
+                        name="chatbubble-outline"
+                        size={20}
+                        color={colors.primary[500]}
+                      />
+                      <Text
+                        style={[
+                          styles.messageButtonText,
+                          { color: colors.primary[500] },
+                        ]}
+                      >
+                        {content('physician.message')}
+                      </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[
+                        styles.followButton,
+                        { backgroundColor: colors.primary[500] },
+                        isFollowing && { backgroundColor: colors.success },
+                      ]}
+                      onPress={handleFollow}
+                    >
+                      <Ionicons
+                        name={isFollowing ? 'checkmark' : 'person-add-outline'}
+                        size={20}
+                        color="#FFFFFF"
+                      />
+                      <Text style={styles.followButtonText}>
+                        {isFollowing
+                          ? content('physician.following')
+                          : content('physician.follow')}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                )}
+              </View>
+
+              {/* Stats */}
+              <View
+                style={[
+                  styles.statsContainer,
+                  {
+                    backgroundColor: colors.background.secondary,
+                    borderColor: colors.border.default,
+                  },
+                ]}
+              >
+                <View style={styles.statItem}>
+                  <Text
+                    style={[styles.statValue, { color: colors.text.primary }]}
+                  >
+                    {physician.casesContributed}
+                  </Text>
+                  <Text
+                    style={[styles.statLabel, { color: colors.text.tertiary }]}
+                  >
+                    {content('physician.cases')}
+                  </Text>
+                </View>
+                <View
+                  style={[
+                    styles.statDivider,
+                    { backgroundColor: colors.border.default },
+                  ]}
+                />
+                <View style={styles.statItem}>
+                  <Text
+                    style={[styles.statValue, { color: colors.text.primary }]}
+                  >
+                    {physician.discussionsStarted}
+                  </Text>
+                  <Text
+                    style={[styles.statLabel, { color: colors.text.tertiary }]}
+                  >
+                    {content('physician.discussions')}
+                  </Text>
+                </View>
+                <View
+                  style={[
+                    styles.statDivider,
+                    { backgroundColor: colors.border.default },
+                  ]}
+                />
+                <View style={styles.statItem}>
+                  <View style={styles.reputationRow}>
+                    <Ionicons name="star" size={14} color={colors.warning} />
+                    <Text
+                      style={[styles.statValue, { color: colors.text.primary }]}
+                    >
+                      {physician.reputation.toLocaleString()}
+                    </Text>
+                  </View>
+                  <Text
+                    style={[styles.statLabel, { color: colors.text.tertiary }]}
+                  >
+                    {content('physician.reputation')}
+                  </Text>
+                </View>
+              </View>
+
+              {/* Bio */}
+              <Card style={styles.bioCard}>
+                <Text
+                  style={[styles.sectionTitle, { color: colors.text.primary }]}
+                >
+                  {content('physician.about')}
+                </Text>
+                <Text
+                  style={[styles.bioText, { color: colors.text.secondary }]}
+                >
+                  {physician.bio}
+                </Text>
+              </Card>
+
+              {/* Member Since */}
+              <View style={styles.memberSince}>
+                <Ionicons
+                  name="calendar-outline"
+                  size={16}
+                  color={colors.neutral[400]}
+                />
+                <Text
+                  style={[
+                    styles.memberSinceText,
+                    { color: colors.text.tertiary },
+                  ]}
+                >
+                  {content('physician.memberSince')}{' '}
+                  {new Date(physician.joinedAt).toLocaleDateString('en-US', {
+                    month: 'long',
+                    year: 'numeric',
+                  })}
                 </Text>
               </View>
-            ))}
-          </View>
 
-          <View
-            style={[
-              styles.specializationBadge,
-              { backgroundColor: specColor + '20' },
-            ]}
-          >
-            <View
-              style={[styles.specializationDot, { backgroundColor: specColor }]}
-            />
-            <Text style={[styles.specializationText, { color: specColor }]}>
-              {physician.specialization.charAt(0).toUpperCase() +
-                physician.specialization.slice(1)}
-            </Text>
-          </View>
-
-          <View style={styles.hospitalRow}>
-            <Ionicons name="medical" size={16} color={colors.neutral[400]} />
-            <Text
-              style={[styles.hospitalText, { color: colors.text.secondary }]}
-            >
-              {physician.hospital}
-            </Text>
-          </View>
-
-          <Text style={[styles.experience, { color: colors.text.tertiary }]}>
-            {content(
-              'physician.yearsOfExperience',
-              physician.yearsOfExperience,
-            )}
-          </Text>
-
-          {/* Action Buttons */}
-          {!isOwnProfile && (
-            <View style={styles.actionsRow}>
-              <TouchableOpacity
+              {/* Tabs */}
+              <View
                 style={[
-                  styles.messageButton,
-                  { borderColor: colors.primary[500] },
+                  styles.tabsContainer,
+                  { backgroundColor: colors.background.secondary },
                 ]}
-                onPress={handleMessage}
               >
-                <Ionicons
-                  name="chatbubble-outline"
-                  size={20}
-                  color={colors.primary[500]}
-                />
-                <Text
+                <TouchableOpacity
                   style={[
-                    styles.messageButtonText,
-                    { color: colors.primary[500] },
+                    styles.tab,
+                    activeTab === 'cases' && [
+                      styles.activeTab,
+                      { backgroundColor: colors.background.tertiary },
+                    ],
                   ]}
+                  onPress={() => setActiveTab('cases')}
                 >
-                  {content('physician.message')}
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[
-                  styles.followButton,
-                  { backgroundColor: colors.primary[500] },
-                  isFollowing && { backgroundColor: colors.success },
-                ]}
-                onPress={handleFollow}
-              >
-                <Ionicons
-                  name={isFollowing ? 'checkmark' : 'person-add-outline'}
-                  size={20}
-                  color="#FFFFFF"
-                />
-                <Text style={styles.followButtonText}>
-                  {isFollowing
-                    ? content('physician.following')
-                    : content('physician.follow')}
-                </Text>
-              </TouchableOpacity>
-            </View>
-          )}
-        </View>
-
-        {/* Stats */}
-        <View
-          style={[
-            styles.statsContainer,
-            {
-              backgroundColor: colors.background.secondary,
-              borderColor: colors.border.default,
-            },
-          ]}
-        >
-          <View style={styles.statItem}>
-            <Text style={[styles.statValue, { color: colors.text.primary }]}>
-              {physician.casesContributed}
-            </Text>
-            <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-              {content('physician.cases')}
-            </Text>
-          </View>
-          <View
-            style={[
-              styles.statDivider,
-              { backgroundColor: colors.border.default },
-            ]}
-          />
-          <View style={styles.statItem}>
-            <Text style={[styles.statValue, { color: colors.text.primary }]}>
-              {physician.discussionsStarted}
-            </Text>
-            <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-              {content('physician.discussions')}
-            </Text>
-          </View>
-          <View
-            style={[
-              styles.statDivider,
-              { backgroundColor: colors.border.default },
-            ]}
-          />
-          <View style={styles.statItem}>
-            <View style={styles.reputationRow}>
-              <Ionicons name="star" size={14} color={colors.warning} />
-              <Text style={[styles.statValue, { color: colors.text.primary }]}>
-                {physician.reputation.toLocaleString()}
-              </Text>
-            </View>
-            <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-              {content('physician.reputation')}
-            </Text>
-          </View>
-        </View>
-
-        {/* Bio */}
-        <Card style={styles.bioCard}>
-          <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-            {content('physician.about')}
-          </Text>
-          <Text style={[styles.bioText, { color: colors.text.secondary }]}>
-            {physician.bio}
-          </Text>
-        </Card>
-
-        {/* Member Since */}
-        <View style={styles.memberSince}>
-          <Ionicons
-            name="calendar-outline"
-            size={16}
-            color={colors.neutral[400]}
-          />
-          <Text
-            style={[styles.memberSinceText, { color: colors.text.tertiary }]}
-          >
-            {content('physician.memberSince')}{' '}
-            {new Date(physician.joinedAt).toLocaleDateString('en-US', {
-              month: 'long',
-              year: 'numeric',
-            })}
-          </Text>
-        </View>
-
-        {/* Tabs */}
-        <View
-          style={[
-            styles.tabsContainer,
-            { backgroundColor: colors.background.secondary },
-          ]}
-        >
-          <TouchableOpacity
-            style={[
-              styles.tab,
-              activeTab === 'cases' && [
-                styles.activeTab,
-                { backgroundColor: colors.background.tertiary },
-              ],
-            ]}
-            onPress={() => setActiveTab('cases')}
-          >
-            <Ionicons
-              name="folder-outline"
-              size={18}
-              color={
-                activeTab === 'cases'
-                  ? colors.primary[500]
-                  : colors.text.tertiary
-              }
-            />
-            <Text
-              style={[
-                styles.tabText,
-                { color: colors.text.tertiary },
-                activeTab === 'cases' && { color: colors.primary[500] },
-              ]}
-            >
-              {content('physician.cases')} ({cases.length})
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[
-              styles.tab,
-              activeTab === 'discussions' && [
-                styles.activeTab,
-                { backgroundColor: colors.background.tertiary },
-              ],
-            ]}
-            onPress={() => setActiveTab('discussions')}
-          >
-            <Ionicons
-              name="chatbubbles-outline"
-              size={18}
-              color={
-                activeTab === 'discussions'
-                  ? colors.primary[500]
-                  : colors.text.tertiary
-              }
-            />
-            <Text
-              style={[
-                styles.tabText,
-                { color: colors.text.tertiary },
-                activeTab === 'discussions' && { color: colors.primary[500] },
-              ]}
-            >
-              {content('physician.discussions')} ({discussions.length})
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Content */}
-        <View style={styles.contentSection}>
-          {activeTab === 'cases' && (
-            <>
-              {cases.length === 0 ? (
-                <View style={styles.emptyState}>
                   <Ionicons
-                    name="folder-open-outline"
-                    size={48}
-                    color={colors.neutral[500]}
+                    name="folder-outline"
+                    size={18}
+                    color={
+                      activeTab === 'cases'
+                        ? colors.primary[500]
+                        : colors.text.tertiary
+                    }
                   />
                   <Text
-                    style={[styles.emptyText, { color: colors.text.tertiary }]}
+                    style={[
+                      styles.tabText,
+                      { color: colors.text.tertiary },
+                      activeTab === 'cases' && { color: colors.primary[500] },
+                    ]}
                   >
-                    {content('physician.noCases')}
+                    {content('physician.cases')} ({cases.length})
                   </Text>
-                </View>
-              ) : (
-                cases.map((caseData) => (
-                  <CaseCard
-                    key={caseData.id}
-                    caseData={caseData}
-                    onPress={() => router.push(`/case/${caseData.id}`)}
-                  />
-                ))
-              )}
-            </>
-          )}
-
-          {activeTab === 'discussions' && (
-            <>
-              {discussions.length === 0 ? (
-                <View style={styles.emptyState}>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[
+                    styles.tab,
+                    activeTab === 'discussions' && [
+                      styles.activeTab,
+                      { backgroundColor: colors.background.tertiary },
+                    ],
+                  ]}
+                  onPress={() => setActiveTab('discussions')}
+                >
                   <Ionicons
                     name="chatbubbles-outline"
-                    size={48}
-                    color={colors.neutral[500]}
+                    size={18}
+                    color={
+                      activeTab === 'discussions'
+                        ? colors.primary[500]
+                        : colors.text.tertiary
+                    }
                   />
                   <Text
-                    style={[styles.emptyText, { color: colors.text.tertiary }]}
+                    style={[
+                      styles.tabText,
+                      { color: colors.text.tertiary },
+                      activeTab === 'discussions' && {
+                        color: colors.primary[500],
+                      },
+                    ]}
                   >
-                    {content('physician.noDiscussions')}
+                    {content('physician.discussions')} ({discussions.length})
                   </Text>
-                </View>
-              ) : (
-                discussions.map((discussion) => (
-                  <DiscussionCard
-                    key={discussion.id}
-                    discussion={discussion}
-                    onPress={() => router.push(`/discussion/${discussion.id}`)}
-                  />
-                ))
-              )}
+                </TouchableOpacity>
+              </View>
+
+              {/* Content */}
+              <View style={styles.contentSection}>
+                {activeTab === 'cases' && (
+                  <>
+                    {cases.length === 0 ? (
+                      <View style={styles.emptyState}>
+                        <Ionicons
+                          name="folder-open-outline"
+                          size={48}
+                          color={colors.neutral[500]}
+                        />
+                        <Text
+                          style={[
+                            styles.emptyText,
+                            { color: colors.text.tertiary },
+                          ]}
+                        >
+                          {content('physician.noCases')}
+                        </Text>
+                      </View>
+                    ) : (
+                      cases.map((caseData) => (
+                        <CaseCard
+                          key={caseData.id}
+                          caseData={caseData}
+                          onPress={() => router.push(`/case/${caseData.id}`)}
+                        />
+                      ))
+                    )}
+                  </>
+                )}
+
+                {activeTab === 'discussions' && (
+                  <>
+                    {discussions.length === 0 ? (
+                      <View style={styles.emptyState}>
+                        <Ionicons
+                          name="chatbubbles-outline"
+                          size={48}
+                          color={colors.neutral[500]}
+                        />
+                        <Text
+                          style={[
+                            styles.emptyText,
+                            { color: colors.text.tertiary },
+                          ]}
+                        >
+                          {content('physician.noDiscussions')}
+                        </Text>
+                      </View>
+                    ) : (
+                      discussions.map((discussion) => (
+                        <DiscussionCard
+                          key={discussion.id}
+                          discussion={discussion}
+                          onPress={() =>
+                            router.push(`/discussion/${discussion.id}`)
+                          }
+                        />
+                      ))
+                    )}
+                  </>
+                )}
+              </View>
             </>
-          )}
-        </View>
+          ) : null}
+        </ApiStatusView>
       </ScrollView>
     </View>
   );

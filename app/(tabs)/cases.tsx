@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import Header from '@components/Header';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
 import Colors from '@src/theme/colors';
@@ -58,16 +58,11 @@ function CasesScreen() {
     ...contentGroup('cases.additionalFilters'),
   });
 
-  if (
-    casesStatus === APIStatus.loading ||
-    myCasesStatus === APIStatus.loading ||
-    !cases ||
-    !myCases
-  ) {
-    return (
-      <LoadingSpinner fullScreen message={content('cases.loadingCases')} />
-    );
-  }
+  const safeCases = cases ?? [];
+  const safeMyCases = myCases ?? [];
+
+  const casesListStatus =
+    casesStatus !== APIStatus.success ? casesStatus : myCasesStatus;
 
   return (
     <View
@@ -75,7 +70,7 @@ function CasesScreen() {
     >
       <Header
         title={content('cases.medicalCases')}
-        subtitle={content('cases.sharedCases', cases.length)}
+        subtitle={content('cases.sharedCases', safeCases.length)}
         rightAction={{
           icon: 'add-circle-outline',
           onPress: () => router.push('/new-case'),
@@ -105,18 +100,23 @@ function CasesScreen() {
           />
         </View>
 
-        <UrgentCases onPress={() => setActiveTab('open')} cases={cases} />
+        <ApiStatusView
+          status={casesStatus}
+          loadingMessage={content('cases.loadingCases')}
+        >
+          <UrgentCases onPress={() => setActiveTab('open')} cases={safeCases} />
+        </ApiStatusView>
 
         {/* Status Tabs */}
         <TabBar
           tabs={tabs.map(([key, label]) => {
             let count: number;
             if (key === 'all') {
-              count = cases.length;
+              count = safeCases.length;
             } else if (key === 'myCases') {
-              count = myCases.length;
+              count = safeMyCases.length;
             } else {
-              count = cases.filter((c) => c.status === key).length;
+              count = safeCases.filter((c) => c.status === key).length;
             }
             return { key, label, count };
           })}
@@ -131,13 +131,18 @@ function CasesScreen() {
         />
 
         {/* Cases List */}
-        <CasesList
-          activeTab={activeTab}
-          searchQuery={searchQuery}
-          activeFilter={activeFilter}
-          onSelect={handleCasePress}
-          cases={activeTab === 'myCases' ? myCases : cases}
-        />
+        <ApiStatusView
+          status={casesListStatus}
+          loadingMessage={content('cases.loadingCases')}
+        >
+          <CasesList
+            activeTab={activeTab}
+            searchQuery={searchQuery}
+            activeFilter={activeFilter}
+            onSelect={handleCasePress}
+            cases={activeTab === 'myCases' ? safeMyCases : safeCases}
+          />
+        </ApiStatusView>
       </ScrollView>
 
       {/* Floating Action Button */}

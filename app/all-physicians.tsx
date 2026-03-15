@@ -16,9 +16,9 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Header from '@components/Header';
 import SearchBar from '@components/SearchBar';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import Avatar from '@components/Avatar';
-import { APIStatus, useAPI } from '@api';
+import { useAPI } from '@api';
 import type { Refs } from '@src/refs';
 
 type SortOption = Refs['sort']['physician'];
@@ -43,18 +43,11 @@ function AllPhysiciansScreen() {
     setRefreshing(false);
   };
 
-  if (physiciansStatus === APIStatus.loading || !physicians) {
-    return (
-      <LoadingSpinner
-        fullScreen
-        message={content('physician.all.loadingPhysicians')}
-      />
-    );
-  }
+  const safePhysicians = physicians ?? [];
 
   const filters = contentGroup('physician.all.filters');
 
-  const filteredPhysicians = physicians
+  const filteredPhysicians = safePhysicians
     .filter((p) => {
       if (selectedFilter !== 'all' && p.specialization !== selectedFilter)
         return false;
@@ -89,7 +82,7 @@ function AllPhysiciansScreen() {
     >
       <Header
         title={content('physician.all.title')}
-        subtitle={content('physician.all.registered', physicians.length)}
+        subtitle={content('physician.all.registered', safePhysicians.length)}
         showBack
         onBack={() => router.back()}
       />
@@ -272,89 +265,99 @@ function AllPhysiciansScreen() {
         </View>
 
         {/* Physicians List */}
-        <View style={styles.physiciansContainer}>
-          {filteredPhysicians.length === 0 ? (
-            <View style={styles.emptyState}>
-              <Ionicons
-                name="people-outline"
-                size={48}
-                color={colors.neutral[500]}
-              />
-              <Text style={[styles.emptyText, { color: colors.text.tertiary }]}>
-                {content('physician.all.noPhysiciansFound')}
-              </Text>
-            </View>
-          ) : (
-            filteredPhysicians.map((physician) => (
-              <TouchableOpacity
-                key={physician.id}
-                style={[
-                  styles.physicianCard,
-                  {
-                    backgroundColor: colors.background.secondary,
-                    borderColor: colors.border.default,
-                  },
-                ]}
-                onPress={() => router.push(`/physician/${physician.id}`)}
-              >
-                <Avatar
-                  name={physician.name}
-                  uri={physician.avatar}
-                  size="lg"
-                  isOnline={physician.isOnline}
-                  showStatus
+        <ApiStatusView
+          status={physiciansStatus}
+          loadingMessage={content('physician.all.loadingPhysicians')}
+        >
+          <View style={styles.physiciansContainer}>
+            {filteredPhysicians.length === 0 ? (
+              <View style={styles.emptyState}>
+                <Ionicons
+                  name="people-outline"
+                  size={48}
+                  color={colors.neutral[500]}
                 />
-                <View style={styles.physicianInfo}>
-                  <Text
-                    style={[
-                      styles.physicianName,
-                      { color: colors.text.primary },
-                    ]}
-                  >
-                    {physician.name}
-                  </Text>
-                  <Text
-                    style={[
-                      styles.physicianSpecialization,
-                      { color: colors.primary[500] },
-                    ]}
-                  >
-                    {physician.specialization.charAt(0).toUpperCase() +
-                      physician.specialization.slice(1)}
-                  </Text>
-                  <Text
-                    style={[
-                      styles.physicianHospital,
-                      { color: colors.text.tertiary },
-                    ]}
-                  >
-                    {physician.hospital}
-                  </Text>
-                </View>
-                <View style={styles.physicianStats}>
-                  <View
-                    style={[
-                      styles.reputationBadge,
-                      { backgroundColor: colors.warning + '15' },
-                    ]}
-                  >
-                    <Ionicons name="star" size={12} color={colors.warning} />
+                <Text
+                  style={[styles.emptyText, { color: colors.text.tertiary }]}
+                >
+                  {content('physician.all.noPhysiciansFound')}
+                </Text>
+              </View>
+            ) : (
+              filteredPhysicians.map((physician) => (
+                <TouchableOpacity
+                  key={physician.id}
+                  style={[
+                    styles.physicianCard,
+                    {
+                      backgroundColor: colors.background.secondary,
+                      borderColor: colors.border.default,
+                    },
+                  ]}
+                  onPress={() => router.push(`/physician/${physician.id}`)}
+                >
+                  <Avatar
+                    name={physician.name}
+                    uri={physician.avatar}
+                    size="lg"
+                    isOnline={physician.isOnline}
+                    showStatus
+                  />
+                  <View style={styles.physicianInfo}>
                     <Text
-                      style={[styles.reputationText, { color: colors.warning }]}
+                      style={[
+                        styles.physicianName,
+                        { color: colors.text.primary },
+                      ]}
                     >
-                      {physician.reputation}
+                      {physician.name}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.physicianSpecialization,
+                        { color: colors.primary[500] },
+                      ]}
+                    >
+                      {physician.specialization.charAt(0).toUpperCase() +
+                        physician.specialization.slice(1)}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.physicianHospital,
+                        { color: colors.text.tertiary },
+                      ]}
+                    >
+                      {physician.hospital}
                     </Text>
                   </View>
-                  <Ionicons
-                    name="chevron-forward"
-                    size={20}
-                    color={colors.neutral[500]}
-                  />
-                </View>
-              </TouchableOpacity>
-            ))
-          )}
-        </View>
+                  <View style={styles.physicianStats}>
+                    <View
+                      style={[
+                        styles.reputationBadge,
+                        { backgroundColor: colors.warning + '15' },
+                      ]}
+                    >
+                      <Ionicons name="star" size={12} color={colors.warning} />
+                      <Text
+                        style={[
+                          styles.reputationText,
+                          { color: colors.warning },
+                        ]}
+                      >
+                        {physician.reputation}
+                      </Text>
+                    </View>
+                    <Ionicons
+                      name="chevron-forward"
+                      size={20}
+                      color={colors.neutral[500]}
+                    />
+                  </View>
+                </TouchableOpacity>
+              ))
+            )}
+          </View>
+        </ApiStatusView>
       </ScrollView>
     </View>
   );

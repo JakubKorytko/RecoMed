@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import CaseStatusBadge from '#app/CaseDetail/CaseStatusBadge';
 import CaseAuthorCard from '#app/CaseDetail/CaseAuthorCard';
@@ -112,11 +112,7 @@ function CaseDetailScreen() {
     setSelectedImage(null);
   };
 
-  if (caseStatus === APIStatus.loading) {
-    return <LoadingSpinner fullScreen message={content('cases.loadingCase')} />;
-  }
-
-  if (!caseData) {
+  if (caseStatus === APIStatus.success && !caseData) {
     return <CaseNotFound />;
   }
 
@@ -148,60 +144,76 @@ function CaseDetailScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <CaseStatusBadge
-          status={caseData.status}
-          isUrgent={caseData.isUrgent}
-        />
+        <ApiStatusView
+          status={caseStatus}
+          loadingMessage={content('cases.loadingCase')}
+        >
+          {caseData ? (
+            <>
+              <CaseStatusBadge
+                status={caseData.status}
+                isUrgent={caseData.isUrgent}
+              />
 
-        <Text style={[styles.title, { color: colors.text.primary }]}>
-          {caseData.title}
-        </Text>
+              <Text style={[styles.title, { color: colors.text.primary }]}>
+                {caseData.title}
+              </Text>
 
-        <CaseAuthorCard
-          author={caseData.author}
-          createdAt={caseData.createdAt}
-        />
+              <CaseAuthorCard
+                author={caseData.author}
+                createdAt={caseData.createdAt}
+              />
 
-        <CasePatientInfo
-          age={caseData.patientAge}
-          gender={caseData.patientGender}
-        />
+              <CasePatientInfo
+                age={caseData.patientAge}
+                gender={caseData.patientGender}
+              />
 
-        <CaseSymptoms symptoms={caseData.symptoms} />
+              <CaseSymptoms symptoms={caseData.symptoms} />
 
-        <CaseDescription description={caseData.description} />
+              <CaseDescription description={caseData.description} />
 
-        <CaseMedications medications={caseData.currentMedications} />
+              <CaseMedications medications={caseData.currentMedications} />
 
-        {caseData.diagnosis && <CaseDiagnosis diagnosis={caseData.diagnosis} />}
+              {caseData.diagnosis && (
+                <CaseDiagnosis diagnosis={caseData.diagnosis} />
+              )}
 
-        {caseData.proposedTreatment && (
-          <CaseProposedTreatment treatment={caseData.proposedTreatment} />
-        )}
+              {caseData.proposedTreatment && (
+                <CaseProposedTreatment treatment={caseData.proposedTreatment} />
+              )}
 
-        <CaseImages images={caseData.images} onImagePress={handleImagePress} />
+              <CaseImages
+                images={caseData.images}
+                onImagePress={handleImagePress}
+              />
 
-        <CaseTags tags={caseData.tags} />
+              <CaseTags tags={caseData.tags} />
 
-        <CaseEngagementBar
-          likes={caseData.likes}
-          views={caseData.views}
-          commentsCount={caseData.comments.length}
-          isLiked={isLiked}
-          onLike={() => {
-            void handleLike();
-          }}
-        />
+              <CaseEngagementBar
+                likes={caseData.likes}
+                views={caseData.views}
+                commentsCount={caseData.comments.length}
+                isLiked={isLiked}
+                onLike={() => {
+                  void handleLike();
+                }}
+              />
 
-        {/* Comments Section */}
-        <CaseComments caseData={caseData} onReply={handleReply} />
+              {/* Comments Section */}
+              <CaseComments caseData={caseData} onReply={handleReply} />
+            </>
+          ) : null}
+        </ApiStatusView>
       </ScrollView>
 
       {/* Comment Input */}
-      <CaseComments.Input
-        replyingTo={replyingTo}
-        clearReplyingTo={() => setReplyingTo(null)}
-      />
+      {caseData ? (
+        <CaseComments.Input
+          replyingTo={replyingTo}
+          clearReplyingTo={() => setReplyingTo(null)}
+        />
+      ) : null}
 
       <ImageViewerModal
         visible={selectedImage !== null}

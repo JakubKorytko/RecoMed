@@ -15,14 +15,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Avatar from '@components/Avatar';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import { useModal } from '@src/context/ModalContext';
 import Sizes from '@src/theme/sizes';
 import Colors from '@src/theme/colors';
 import Typography from '@src/theme/typography';
 import { useDataBank } from '@src/context/DataBankContext';
-import { callAPI } from '@api';
+import { APIStatus, callAPI } from '@api';
 import { formatDateAndTime } from '@src/utils/formatters';
 import type { APITypes } from '@api';
 
@@ -33,7 +33,7 @@ type URLParams = {
 function ChatScreen() {
   const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
-  const { currentUser } = useDataBank();
+  const { currentUser, currentUserStatus } = useDataBank();
   const insets = useSafeAreaInsets();
   const flatListRef = useRef<FlatList>(null);
   const { colors } = useTheme();
@@ -290,13 +290,9 @@ function ChatScreen() {
     return currentDate !== prevDate;
   };
 
-  if (loading || !currentUser) {
-    return (
-      <LoadingSpinner
-        fullScreen
-        message={content('chat.loadingConversation')}
-      />
-    );
+  let conversationStatus = currentUserStatus;
+  if (currentUser) {
+    conversationStatus = loading ? APIStatus.loading : APIStatus.success;
   }
 
   const renderMessage = ({
@@ -401,7 +397,7 @@ function ChatScreen() {
     );
   };
 
-  if (!otherUser) {
+  if (!otherUser && !loading) {
     return (
       <View
         style={[
@@ -424,6 +420,27 @@ function ChatScreen() {
             {content('chat.conversationNotFound')}
           </Text>
         </View>
+      </View>
+    );
+  }
+
+  if (!otherUser) {
+    return (
+      <View
+        style={[
+          styles.container,
+          { backgroundColor: colors.background.primary },
+        ]}
+      >
+        <Header
+          title={content('chat.title')}
+          showBack
+          onBack={() => router.back()}
+        />
+        <ApiStatusView
+          status={APIStatus.loading}
+          loadingMessage={content('chat.loadingConversation')}
+        />
       </View>
     );
   }
@@ -504,33 +521,38 @@ function ChatScreen() {
       </View>
 
       {/* Messages */}
-      <FlatList
-        ref={flatListRef}
-        data={messages}
-        keyExtractor={(item) => item.id.toString()}
-        renderItem={renderMessage}
-        contentContainerStyle={styles.messagesList}
-        showsVerticalScrollIndicator={false}
-        onContentSizeChange={() => flatListRef.current?.scrollToEnd()}
-        ListEmptyComponent={
-          <View style={styles.emptyContainer}>
-            <Avatar name={otherUser.name} uri={otherUser.avatar} size="xl" />
-            <Text style={[styles.emptyTitle, { color: colors.text.primary }]}>
-              {otherUser.name}
-            </Text>
-            <Text
-              style={[styles.emptySubtitle, { color: colors.text.secondary }]}
-            >
-              {otherUser.specialization.charAt(0).toUpperCase() +
-                otherUser.specialization.slice(1)}{' '}
-              at {otherUser.hospital}
-            </Text>
-            <Text style={[styles.emptyHint, { color: colors.text.tertiary }]}>
-              {content('chat.startConversation')}
-            </Text>
-          </View>
-        }
-      />
+      <ApiStatusView
+        status={conversationStatus}
+        loadingMessage={content('chat.loadingConversation')}
+      >
+        <FlatList
+          ref={flatListRef}
+          data={messages}
+          keyExtractor={(item) => item.id.toString()}
+          renderItem={renderMessage}
+          contentContainerStyle={styles.messagesList}
+          showsVerticalScrollIndicator={false}
+          onContentSizeChange={() => flatListRef.current?.scrollToEnd()}
+          ListEmptyComponent={
+            <View style={styles.emptyContainer}>
+              <Avatar name={otherUser.name} uri={otherUser.avatar} size="xl" />
+              <Text style={[styles.emptyTitle, { color: colors.text.primary }]}>
+                {otherUser.name}
+              </Text>
+              <Text
+                style={[styles.emptySubtitle, { color: colors.text.secondary }]}
+              >
+                {otherUser.specialization.charAt(0).toUpperCase() +
+                  otherUser.specialization.slice(1)}{' '}
+                at {otherUser.hospital}
+              </Text>
+              <Text style={[styles.emptyHint, { color: colors.text.tertiary }]}>
+                {content('chat.startConversation')}
+              </Text>
+            </View>
+          }
+        />
+      </ApiStatusView>
 
       {/* Attachment Preview */}
       {attachment && (

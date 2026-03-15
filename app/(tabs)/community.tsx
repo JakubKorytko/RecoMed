@@ -14,11 +14,11 @@ import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import Header from '@components/Header';
-import LoadingSpinner from '@components/LoadingSpinner';
+import ApiStatusView from '@components/ApiStatusView';
 import PhysicianCard from '@components/PhysicianCard';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
-import { APIStatus, useAPI } from '@api';
+import { useAPI } from '@api';
 import CommunityDiscussions from '#app/Community/CommunityDiscussions';
 import { useContent } from '@src/context/ContentContext';
 import type { DiscussionCategoryFilter } from '@src/types/filters';
@@ -54,19 +54,8 @@ function CommunityScreen() {
     router.push(`/physician/${physician.id}`);
   };
 
-  if (
-    discussionsStatus === APIStatus.loading ||
-    physiciansStatus === APIStatus.loading ||
-    !discussions ||
-    !physicians
-  ) {
-    return (
-      <LoadingSpinner
-        fullScreen
-        message={content('community.loadingCommunity')}
-      />
-    );
-  }
+  const discussionItems = discussions ?? [];
+  const physicianItems = physicians ?? [];
 
   return (
     <View
@@ -116,23 +105,28 @@ function CommunityScreen() {
               </Text>
             </TouchableOpacity>
           </View>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.physiciansScroll}
+          <ApiStatusView
+            status={physiciansStatus}
+            loadingMessage={content('community.loadingCommunity')}
           >
-            {physicians
-              .filter((p) => p.isOnline)
-              .slice(0, 6)
-              .map((physician) => (
-                <PhysicianCard
-                  key={physician.id}
-                  physician={physician}
-                  variant="compact"
-                  onPress={() => handlePhysicianPress(physician)}
-                />
-              ))}
-          </ScrollView>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.physiciansScroll}
+            >
+              {physicianItems
+                .filter((p) => p.isOnline)
+                .slice(0, 6)
+                .map((physician) => (
+                  <PhysicianCard
+                    key={physician.id}
+                    physician={physician}
+                    variant="compact"
+                    onPress={() => handlePhysicianPress(physician)}
+                  />
+                ))}
+            </ScrollView>
+          </ApiStatusView>
         </View>
 
         {/* Category Tabs */}
@@ -142,8 +136,8 @@ function CommunityScreen() {
             label: value,
             count:
               key === 'all'
-                ? discussions.length
-                : discussions.filter((d) => d.category === key).length,
+                ? discussionItems.length
+                : discussionItems.filter((d) => d.category === key).length,
           }))}
           activeTab={activeTab}
           onTabChange={(key: string) =>
@@ -152,11 +146,16 @@ function CommunityScreen() {
         />
 
         {/* Discussions */}
-        <CommunityDiscussions
-          discussions={discussions}
-          activeTab={activeTab}
-          searchQuery={searchQuery}
-        />
+        <ApiStatusView
+          status={discussionsStatus}
+          loadingMessage={content('community.loadingCommunity')}
+        >
+          <CommunityDiscussions
+            discussions={discussionItems}
+            activeTab={activeTab}
+            searchQuery={searchQuery}
+          />
+        </ApiStatusView>
       </ScrollView>
 
       {/* Floating Action Button */}
