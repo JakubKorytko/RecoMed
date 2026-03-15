@@ -18,7 +18,7 @@ import Sizes from '@src/theme/sizes';
 import CasesList from '#app/Cases/CasesList';
 import UrgentCases from '#app/Cases/UrgentCases';
 import QuickFilters from '#app/Cases/QuickFilters';
-import { useAPI } from '@api';
+import { APIStatus, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import type { APITypes } from '@api';
 import type { SortFilter } from '@src/types/filters';
@@ -28,8 +28,16 @@ function CasesScreen() {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const [activeTab, setActiveTab] = useState('all');
-  const [cases, refetchCases] = useAPI('cases$getAllCases', {});
-  const [myCases, refetchMyCases] = useAPI('cases$getMyCases', {});
+  const {
+    value: cases,
+    status: casesStatus,
+    refresh: refetchCases,
+  } = useAPI('cases$getAllCases');
+  const {
+    value: myCases,
+    status: myCasesStatus,
+    refresh: refetchMyCases,
+  } = useAPI('cases$getMyCases');
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<SortFilter>('latest');
@@ -50,7 +58,12 @@ function CasesScreen() {
     ...contentGroup('cases.additionalFilters'),
   });
 
-  if (!cases || !myCases) {
+  if (
+    casesStatus === APIStatus.loading ||
+    myCasesStatus === APIStatus.loading ||
+    !cases ||
+    !myCases
+  ) {
     return (
       <LoadingSpinner fullScreen message={content('cases.loadingCases')} />
     );

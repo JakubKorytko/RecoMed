@@ -22,7 +22,7 @@ import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import { useDataBank } from '@src/context/DataBankContext';
-import { useAPI } from '@api';
+import { APIStatus, useAPI } from '@api';
 
 type URLParams = {
   id: string;
@@ -39,11 +39,18 @@ function PhysicianProfileScreen() {
   const { content, contentGroup } = useContent();
   const [activeTab, setActiveTab] = useState<PhysicianTab>('cases');
   const [isFollowing, setIsFollowing] = useState(false);
-  const [physician, _, isLoadingPhysician] = useAPI('user$getUserById', {
-    userId: id,
+  const { value: physician, status: physicianStatus } = useAPI(
+    'user$getUserById',
+    {
+      userId: id,
+    },
+  );
+  const { value: allCases } = useAPI('cases$getAllCases', {
+    placeholder: [],
   });
-  const [allCases] = useAPI('cases$getAllCases', {}, []);
-  const [allDiscussions] = useAPI('discussions$getAllDiscussions', {}, []);
+  const { value: allDiscussions } = useAPI('discussions$getAllDiscussions', {
+    placeholder: [],
+  });
 
   const isOwnProfile = id === currentUser?.id?.toString();
 
@@ -151,7 +158,7 @@ function PhysicianProfileScreen() {
     setIsFollowing(!isFollowing);
   };
 
-  if (isLoadingPhysician) {
+  if (physicianStatus === APIStatus.loading) {
     return (
       <LoadingSpinner
         fullScreen

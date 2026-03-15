@@ -24,7 +24,7 @@ import ReplyInput from '#app/DiscussionDetail/ReplyInput';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
-import { callAPI, useAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 
 type URLParams = {
   id: string;
@@ -35,7 +35,7 @@ function DiscussionDetailScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
-  const [discussion, _, isLoadingDiscussion] = useAPI(
+  const { value: discussion, status: discussionStatus } = useAPI(
     'discussions$getDiscussionById',
     {
       discussionId: id,
@@ -61,7 +61,7 @@ function DiscussionDetailScreen() {
     setNewReply('');
   };
 
-  if (isLoadingDiscussion) {
+  if (discussionStatus === APIStatus.loading) {
     return (
       <LoadingSpinner
         fullScreen

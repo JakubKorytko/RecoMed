@@ -8,7 +8,9 @@ import type { RecentSearchesProps } from './types';
 
 function RecentSearches({ onSearch }: RecentSearchesProps) {
   const { colors } = useTheme();
-  const [recentSearches] = useAPI('user$getRecentSearches', {}, []);
+  const { value: recentSearches } = useAPI('user$getRecentSearches', {
+    placeholder: [],
+  });
 
   return (
     <View style={styles.container}>

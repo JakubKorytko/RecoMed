@@ -203,22 +203,25 @@ function ChatScreen() {
         // Handle new conversation
         if (id?.startsWith('new-')) {
           const userId = id.replace('new-', '');
-          const user = await callAPI('user$getUserById', {
+          const { value: user } = await callAPI('user$getUserById', {
             userId,
           });
           setOtherUser(user);
           setMessages([]);
         } else if (id) {
-          const conv = await callAPI('messages$getConversationById', {
-            conversationId: id,
-          });
+          const { value: conv } = await callAPI(
+            'messages$getConversationById',
+            {
+              conversationId: id,
+            },
+          );
           if (conv) {
             setConversation(conv);
             const other = conv.participants.find(
               (p) => p.id !== currentUser?.id,
             );
             setOtherUser(other || null);
-            const msgs = await callAPI('messages$getMessages', {
+            const { value: msgs } = await callAPI('messages$getMessages', {
               conversationId: id,
             });
             setMessages(msgs ?? []);
@@ -257,7 +260,7 @@ function ChatScreen() {
     try {
       const conversationId =
         conversation?.id || (otherUser?.id ? Number(otherUser.id) : 0);
-      const sentMessage = await callAPI('messages$sendMessage', {
+      const { value: sentMessage } = await callAPI('messages$sendMessage', {
         params: {
           conversationId: conversationId.toString(),
         },

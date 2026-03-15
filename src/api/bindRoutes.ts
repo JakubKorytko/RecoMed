@@ -20,6 +20,16 @@ const urlWithParams = <T extends `/${string}`>(
 
 type TransformType<T extends object, R> = (data: T | null) => R | null;
 
+class APIRequestError extends Error {
+  status: number;
+
+  constructor(status: number, statusText: string) {
+    super(`API request failed: ${status} ${statusText}`);
+    this.name = 'APIRequestError';
+    this.status = status;
+  }
+}
+
 type PostParamsType<T extends `/${string}`> =
   RouteParams<T> extends EmptyObject
     ? { params?: undefined }
@@ -51,7 +61,7 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
           return transform ? transform(data) : (data as RT);
         } catch (error) {
           console.error(error);
-          return null;
+          throw error;
         }
       };
     };
@@ -68,7 +78,7 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
           return transform ? transform(data) : (data as RT);
         } catch (error) {
           console.error(error);
-          return null;
+          throw error;
         }
       };
     },
@@ -99,9 +109,7 @@ async function apiRequest<T extends object>(
   });
 
   if (!response.ok) {
-    throw new Error(
-      `API request failed: ${response.status} ${response.statusText}`,
-    );
+    throw new APIRequestError(response.status, response.statusText);
   }
 
   const contentType = response.headers.get('content-type');
@@ -139,3 +147,4 @@ function bindRoutes<T extends Record<string, `/${string}`>>(routes: T) {
 }
 
 export default bindRoutes;
+export { APIRequestError };

@@ -21,7 +21,7 @@ import {
 } from '#app/Profile/Modals/helpers';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
 import { useDataBank } from '@src/context/DataBankContext';
-import { useWeakAPI } from '@api';
+import { useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
 import type { Language } from '@src/content/types';
@@ -36,7 +36,8 @@ function ProfileScreen() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
-  const [stats] = useWeakAPI('stats$getUserStats', {
+  const { value: stats } = useAPI('stats$getUserStats', {
+    weak: true,
     userId: currentUser?.id?.toString(),
   });
 

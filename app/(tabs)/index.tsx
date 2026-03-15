@@ -11,7 +11,7 @@ import QuickStats from '#app/Home/QuickStats';
 import QuickActions from '#app/Home/QuickActions';
 import ActivityFeed from '#app/Home/ActivityFeed';
 import { useDataBank } from '@src/context/DataBankContext';
-import { useAPI } from '@api';
+import { APIStatus, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import type { APITypes } from '@api';
 
@@ -28,16 +28,21 @@ function HomeScreen() {
   const { colors } = useTheme();
   const { content } = useContent();
   const [refreshing, setRefreshing] = useState(false);
-  const [feed, refetchFeedData, isFeedLoading] = useAPI('feed$getFeed', {}, []);
-  const [unreadCount, refetchNotifCount, isNotifCountLoading] = useAPI(
-    'notifications$getUnreadCount',
-    {},
-  );
-  const [communityStats, refetchStats, areStatsLoading] = useAPI(
-    'stats$getCommunityStats',
-    {},
-    emptyStats,
-  );
+  const {
+    value: feed,
+    status: feedStatus,
+    refresh: refetchFeedData,
+  } = useAPI('feed$getFeed', { placeholder: [] });
+  const {
+    value: unreadCount,
+    status: notifCountStatus,
+    refresh: refetchNotifCount,
+  } = useAPI('notifications$getUnreadCount');
+  const {
+    value: communityStats,
+    status: statsStatus,
+    refresh: refetchStats,
+  } = useAPI('stats$getCommunityStats', { placeholder: emptyStats });
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -57,7 +62,12 @@ function HomeScreen() {
     router.push(`/discussion/${discussion.id}`);
   };
 
-  if (areStatsLoading || isFeedLoading || isNotifCountLoading || !currentUser) {
+  if (
+    statsStatus === APIStatus.loading ||
+    feedStatus === APIStatus.loading ||
+    notifCountStatus === APIStatus.loading ||
+    !currentUser
+  ) {
     return <LoadingSpinner fullScreen message={content('home.loadingFeed')} />;
   }
 

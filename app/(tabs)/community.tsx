@@ -18,7 +18,7 @@ import LoadingSpinner from '@components/LoadingSpinner';
 import PhysicianCard from '@components/PhysicianCard';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
-import { useAPI } from '@api';
+import { APIStatus, useAPI } from '@api';
 import CommunityDiscussions from '#app/Community/CommunityDiscussions';
 import { useContent } from '@src/context/ContentContext';
 import type { DiscussionCategoryFilter } from '@src/types/filters';
@@ -28,11 +28,16 @@ function CommunityScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const [activeTab, setActiveTab] = useState<DiscussionCategoryFilter>('all');
-  const [discussions, refetchDiscussions] = useAPI(
-    'discussions$getAllDiscussions',
-    {},
-  );
-  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians', {});
+  const {
+    value: discussions,
+    status: discussionsStatus,
+    refresh: refetchDiscussions,
+  } = useAPI('discussions$getAllDiscussions');
+  const {
+    value: physicians,
+    status: physiciansStatus,
+    refresh: refetchPhysicians,
+  } = useAPI('user$getAllPhysicians');
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { content, contentGroup } = useContent();
@@ -49,7 +54,12 @@ function CommunityScreen() {
     router.push(`/physician/${physician.id}`);
   };
 
-  if (!discussions || !physicians) {
+  if (
+    discussionsStatus === APIStatus.loading ||
+    physiciansStatus === APIStatus.loading ||
+    !discussions ||
+    !physicians
+  ) {
     return (
       <LoadingSpinner
         fullScreen

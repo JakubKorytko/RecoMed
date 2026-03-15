@@ -9,7 +9,7 @@ import UnreadBanner from '#app/Notifications/UnreadBanner';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
-import { callAPI, useAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 
 import type { APITypes } from '@api';
 
@@ -20,8 +20,11 @@ function NotificationsScreen() {
   const [notifications, setNotifications] = useState<
     APITypes.Notifications.Notification[]
   >([]);
-  const [APINotifications, refetchNotifications, areNotificationsLoading] =
-    useAPI('notifications$getNotifications', {}, []);
+  const {
+    value: APINotifications,
+    status: notificationsStatus,
+    refresh: refetchNotifications,
+  } = useAPI('notifications$getNotifications', { placeholder: [] });
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -76,7 +79,7 @@ function NotificationsScreen() {
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
 
-  if (areNotificationsLoading) {
+  if (notificationsStatus === APIStatus.loading) {
     return (
       <LoadingSpinner
         fullScreen

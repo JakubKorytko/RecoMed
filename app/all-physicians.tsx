@@ -18,7 +18,7 @@ import Header from '@components/Header';
 import SearchBar from '@components/SearchBar';
 import LoadingSpinner from '@components/LoadingSpinner';
 import Avatar from '@components/Avatar';
-import { useAPI } from '@api';
+import { APIStatus, useAPI } from '@api';
 import type { Refs } from '@src/refs';
 
 type SortOption = Refs['sort']['physician'];
@@ -27,7 +27,11 @@ function AllPhysiciansScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
-  const [physicians, refetchPhysicians] = useAPI('user$getAllPhysicians', {});
+  const {
+    value: physicians,
+    status: physiciansStatus,
+    refresh: refetchPhysicians,
+  } = useAPI('user$getAllPhysicians');
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('all');
@@ -39,7 +43,7 @@ function AllPhysiciansScreen() {
     setRefreshing(false);
   };
 
-  if (!physicians) {
+  if (physiciansStatus === APIStatus.loading || !physicians) {
     return (
       <LoadingSpinner
         fullScreen

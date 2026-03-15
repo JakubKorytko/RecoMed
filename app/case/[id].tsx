@@ -25,7 +25,7 @@ import CaseTags from '#app/CaseDetail/CaseTags';
 import CaseEngagementBar from '#app/CaseDetail/CaseEngagementBar';
 import ImageViewerModal from '#app/CaseDetail/ImageViewerModal';
 import Sizes from '@src/theme/sizes';
-import { callAPI, useAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 import CaseNotFound from '#app/Cases/CaseNotFound';
 import CaseComments from '#app/Cases/CaseComments';
 import { useContent } from '@src/context/ContentContext';
@@ -44,7 +44,7 @@ function CaseDetailScreen() {
   const { colors } = useTheme();
   const { content } = useContent();
   const { showModal } = useModal();
-  const [caseData, _, isLoadingCaseData] = useAPI('cases$getCaseById', {
+  const { value: caseData, status: caseStatus } = useAPI('cases$getCaseById', {
     caseId: id,
   });
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
@@ -112,7 +112,7 @@ function CaseDetailScreen() {
     setSelectedImage(null);
   };
 
-  if (isLoadingCaseData) {
+  if (caseStatus === APIStatus.loading) {
     return <LoadingSpinner fullScreen message={content('cases.loadingCase')} />;
   }
 

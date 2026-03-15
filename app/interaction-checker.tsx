@@ -12,7 +12,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { useModal } from '@src/context/ModalContext';
-import { callAPI, useAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 import type { APITypes } from '@api';
 
 function InteractionCheckerScreen() {
@@ -28,7 +28,10 @@ function InteractionCheckerScreen() {
   const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
     [],
   );
-  const [allDrugs] = useAPI('drugs$getAllDrugs', {});
+  const { value: allDrugs, status: allDrugsStatus } = useAPI(
+    'drugs$getAllDrugs',
+    { placeholder: [] },
+  );
   const [searching, setSearching] = useState(false);
   const [checking, setChecking] = useState(false);
   const [interactions, setInteractions] = useState<
@@ -49,7 +52,7 @@ function InteractionCheckerScreen() {
 
     setSearching(true);
     try {
-      const results = await callAPI('drugs$searchDrugs', { query });
+      const { value: results } = await callAPI('drugs$searchDrugs', { query });
       const filtered = results?.filter(
         (drug) => !selectedDrugs.some((s) => s.id === drug.id),
       );
@@ -68,7 +71,9 @@ function InteractionCheckerScreen() {
     setSearchQuery('');
     setSearching(true);
     try {
-      const results = await callAPI('drugs$getDrugsByCategory', { category });
+      const { value: results } = await callAPI('drugs$getDrugsByCategory', {
+        category,
+      });
       const filtered = results?.filter(
         (drug) => !selectedDrugs.some((s) => s.id === drug.id),
       );
@@ -133,7 +138,7 @@ function InteractionCheckerScreen() {
         'interactionChecker.recommendations',
       );
       const interactionResults: APITypes.Drugs.InteractionResult[] = (
-        result?.interactions ?? []
+        result.value?.interactions ?? []
       ).map((int) => {
         let recommendation: string;
         if (int.severity === 'severe') {
@@ -167,7 +172,7 @@ function InteractionCheckerScreen() {
     }
   };
 
-  if (!allDrugs) {
+  if (allDrugsStatus === APIStatus.loading) {
     return (
       <LoadingSpinner
         fullScreen

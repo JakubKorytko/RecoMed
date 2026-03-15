@@ -16,7 +16,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { useModal } from '@src/context/ModalContext';
-import { callAPI, useAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 import type { APITypes } from '@api';
 
 function DrugLookupScreen() {
@@ -33,7 +33,10 @@ function DrugLookupScreen() {
   const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
     [],
   );
-  const [allDrugs] = useAPI('drugs$getAllDrugs', {});
+  const { value: allDrugs, status: allDrugsStatus } = useAPI(
+    'drugs$getAllDrugs',
+    { placeholder: [] },
+  );
   const [selectedDrug, setSelectedDrug] =
     useState<APITypes.Drugs.DrugInfo | null>(null);
   const [selectedCategory, setSelectedCategory] =
@@ -50,7 +53,7 @@ function DrugLookupScreen() {
 
     setSearching(true);
     try {
-      const results = await callAPI('drugs$searchDrugs', { query });
+      const { value: results } = await callAPI('drugs$searchDrugs', { query });
       setSearchResults(results ?? []);
     } catch (error) {
       console.error('Error searching drugs:', error);
@@ -75,7 +78,9 @@ function DrugLookupScreen() {
     setSelectedCategory(category);
     setSearching(true);
     try {
-      const results = await callAPI('drugs$getDrugsByCategory', { category });
+      const { value: results } = await callAPI('drugs$getDrugsByCategory', {
+        category,
+      });
       setSearchResults(results ?? []);
     } catch (error) {
       console.error('Error fetching category:', error);
@@ -130,7 +135,7 @@ function DrugLookupScreen() {
     });
   };
 
-  if (!allDrugs) {
+  if (allDrugsStatus === APIStatus.loading) {
     return (
       <LoadingSpinner fullScreen message={content('drugLookup.loadingDrugs')} />
     );

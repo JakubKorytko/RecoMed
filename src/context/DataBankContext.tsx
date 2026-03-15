@@ -1,10 +1,11 @@
 import React, { createContext, useContext } from 'react';
 import { useAPI } from '@api';
-import type { APITypes } from '@api';
+import type { APITypes, APIStatusValue } from '@api';
 import type { ReactNode } from 'react';
 
 interface DataBankContextType {
   currentUser: APITypes.User.User | null;
+  currentUserStatus: APIStatusValue;
 }
 
 const DataBankContext = createContext<DataBankContextType | undefined>(
@@ -16,10 +17,12 @@ interface DataBankProviderProps {
 }
 
 const DataBankProvider = ({ children }: DataBankProviderProps) => {
-  const [currentUser] = useAPI('user$getCurrentUser', {});
+  const { value: currentUser, status: currentUserStatus } = useAPI(
+    'user$getCurrentUser',
+  );
 
   return (
-    <DataBankContext.Provider value={{ currentUser }}>
+    <DataBankContext.Provider value={{ currentUser, currentUserStatus }}>
       {children}
     </DataBankContext.Provider>
   );
