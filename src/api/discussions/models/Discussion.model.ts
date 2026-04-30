@@ -7,6 +7,7 @@ interface Discussion {
   category: APITypes.Discussions.DiscussionCategory;
   author: APITypes.User.User;
   participants: APITypes.User.User[];
+  likedBy?: APITypes.User.User[];
   replies: APITypes.Discussions.DiscussionReply[];
   tags: string[];
   isPinned: boolean;

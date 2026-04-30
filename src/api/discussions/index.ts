@@ -16,6 +16,7 @@ const authRoutes = {
   createDiscussion: '/discussions/',
   addReply: '/discussions/:discussionId/add_reply/',
   likeDiscussion: '/discussions/:discussionId/like/',
+  likeReply: '/discussions/:discussionId/like_reply/',
 } as const;
 
 const routes = bindRoutes({
@@ -37,7 +38,7 @@ const transforms = {
   },
   addReply: (data: APITypes.Discussions.DiscussionReply | null) =>
     !!data?.content,
-  likeDiscussion: (data: LikesObject | null) => !!data?.likes,
+  likeDiscussion: (data: LikesObject | null) => data,
 };
 
 // Auth required endpoints
@@ -56,9 +57,17 @@ const authApi = Auth({
     boolean
   >(transforms.addReply),
 
-  $likeDiscussion: routes.likeDiscussion.post<undefined, LikesObject, boolean>(
-    transforms.likeDiscussion,
-  ),
+  $likeDiscussion: routes.likeDiscussion.post<
+    undefined,
+    LikesObject,
+    LikesObject | null
+  >(transforms.likeDiscussion),
+
+  $likeReply: routes.likeReply.post<
+    { replyId: number },
+    LikesObject,
+    LikesObject | null
+  >((data) => data),
 }) satisfies API;
 
 // Public endpoints (no auth required)

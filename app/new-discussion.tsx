@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Alert } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { APIStatus, callAPI } from '@api';
 import CategorySelector from '#app/DiscussionNew/CategorySelector';
 import ContentField from '#app/DiscussionNew/ContentField';
 import GuidelinesCard from '#app/DiscussionNew/GuidelinesCard';
@@ -55,6 +56,7 @@ function NewDiscussionScreen() {
   };
 
   const handleSubmit = async () => {
+    if (submitting) return;
     if (!title.trim()) {
       Alert.alert(
         content('common.missingInformation'),
@@ -79,20 +81,26 @@ function NewDiscussionScreen() {
 
     setSubmitting(true);
 
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    Alert.alert(
-      content('discussions.new.discussionStarted'),
-      content('discussions.new.discussionPosted'),
-      [
-        {
-          text: content('common.ok'),
-          onPress: () => router.back(),
-        },
-      ],
-    );
+    const result = await callAPI('discussions$createDiscussion', {
+      params: undefined,
+      body: {
+        title: title.trim(),
+        content: contentText.trim(),
+        category,
+        tags,
+      },
+    });
 
     setSubmitting(false);
+
+    if (result.status !== APIStatus.success || !result.value) {
+      Alert.alert(
+        content('discussions.new.discussionFailedTitle'),
+        content('discussions.new.discussionFailedMessage'),
+      );
+      return;
+    }
+    router.replace(`/discussion/${result.value.id}` as never);
   };
 
   return (

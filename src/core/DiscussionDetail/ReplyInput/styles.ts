@@ -3,11 +3,24 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
+  wrapper: {
+    borderTopWidth: 1,
+  },
+  replyingToBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Sizes.spacing.md,
+    paddingTop: Sizes.spacing.sm,
+    paddingBottom: Sizes.spacing.xs,
+  },
+  replyingToText: {
+    ...Typography.label.sm,
+  },
   container: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     padding: Sizes.spacing.md,
-    borderTopWidth: 1,
   },
   input: {
     flex: 1,

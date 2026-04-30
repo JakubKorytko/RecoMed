@@ -10,7 +10,13 @@ import { formatDateAndTime } from '@src/utils/formatters';
 import styles from './styles';
 import type { ReplyItemProps } from './types';
 
-function ReplyItem({ reply }: ReplyItemProps) {
+function ReplyItem({
+  reply,
+  isLiked,
+  likesCount,
+  onLike,
+  onReply,
+}: ReplyItemProps) {
   const router = useRouter();
   const { colors } = useTheme();
   const { content, locale } = useContent();
@@ -57,17 +63,23 @@ function ReplyItem({ reply }: ReplyItemProps) {
         {reply.content}
       </Text>
       <View style={styles.actions}>
-        <TouchableOpacity style={styles.action}>
+        <TouchableOpacity style={styles.action} onPress={onLike}>
           <Ionicons
-            name="heart-outline"
+            name={isLiked ? 'heart' : 'heart-outline'}
             size={16}
-            color={colors.neutral[400]}
+            color={isLiked ? colors.error : colors.neutral[400]}
           />
-          <Text style={[styles.actionText, { color: colors.text.tertiary }]}>
-            {reply.likes}
+          <Text
+            style={[
+              styles.actionText,
+              { color: colors.text.tertiary },
+              isLiked && { color: colors.error },
+            ]}
+          >
+            {likesCount}
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.action}>
+        <TouchableOpacity style={styles.action} onPress={onReply}>
           <Ionicons
             name="chatbubble-outline"
             size={16}

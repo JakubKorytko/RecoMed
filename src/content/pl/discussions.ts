@@ -21,6 +21,8 @@ const discussions = {
     `${count} uczestniczy${count > 1 ? 'ą' : ''}`,
   replies: (count: number) => `${count} odpowiedzi${count > 1 ? 'i' : ''}`,
   addReply: 'Dodaj odpowiedź...',
+  replyingTo: ({ name }: { name: string }) => `Odpowiadanie do ${name}`,
+  replyTo: ({ name }: { name: string }) => `Odpowiedz do ${name}...`,
   reply: 'Odpowiedź',
   report: 'Zgłoś',
   edited: 'edytowane',
@@ -44,6 +46,9 @@ const discussions = {
     selectCategoryRequired: 'Proszę wybrać kategorię.',
     discussionStarted: 'Dyskusja rozpoczęta',
     discussionPosted: 'Twoja dyskusja została pomyślnie opublikowana.',
+    discussionFailedTitle: 'Nieudane opublikowanie dyskusji',
+    discussionFailedMessage:
+      'Nie można opublikować dyskusji. Sprawdź połączenie i spróbuj ponownie.',
     titleLabel: 'Tytuł',
     titleHint: 'Napisz jasne, konkretne pytanie lub temat',
     titlePlaceholder:

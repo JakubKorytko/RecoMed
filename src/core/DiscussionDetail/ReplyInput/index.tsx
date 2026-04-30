@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { TextInput, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -8,7 +8,13 @@ import Sizes from '@src/theme/sizes';
 import styles from './styles';
 import type { ReplyInputProps } from './types';
 
-function ReplyInput({ value, onChangeText, onSend }: ReplyInputProps) {
+function ReplyInput({
+  value,
+  replyingToName,
+  onChangeText,
+  onClearReplyingTo,
+  onSend,
+}: ReplyInputProps) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -16,7 +22,7 @@ function ReplyInput({ value, onChangeText, onSend }: ReplyInputProps) {
   return (
     <View
       style={[
-        styles.container,
+        styles.wrapper,
         {
           paddingBottom: insets.bottom + Sizes.spacing.sm,
           backgroundColor: colors.background.secondary,
@@ -24,35 +30,56 @@ function ReplyInput({ value, onChangeText, onSend }: ReplyInputProps) {
         },
       ]}
     >
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            backgroundColor: colors.background.tertiary,
-          },
-        ]}
-        placeholder={content('discussions.addReply')}
-        placeholderTextColor={colors.text.tertiary}
-        value={value}
-        onChangeText={onChangeText}
-        multiline
-      />
-      <TouchableOpacity
-        style={[
-          styles.sendButton,
-          { backgroundColor: colors.primary[500] },
-          !value.trim() && { backgroundColor: colors.background.tertiary },
-        ]}
-        onPress={onSend}
-        disabled={!value.trim()}
-      >
-        <Ionicons
-          name="send"
-          size={20}
-          color={value.trim() ? '#FFFFFF' : colors.neutral[500]}
+      {replyingToName ? (
+        <View
+          style={[
+            styles.replyingToBar,
+            { backgroundColor: colors.primary[500] + '15' },
+          ]}
+        >
+          <Text style={[styles.replyingToText, { color: colors.primary[500] }]}>
+            {content('discussions.replyingTo', { name: replyingToName })}
+          </Text>
+          <TouchableOpacity onPress={onClearReplyingTo}>
+            <Ionicons name="close" size={18} color={colors.text.tertiary} />
+          </TouchableOpacity>
+        </View>
+      ) : null}
+      <View style={styles.container}>
+        <TextInput
+          style={[
+            styles.input,
+            {
+              color: colors.text.primary,
+              backgroundColor: colors.background.tertiary,
+            },
+          ]}
+          placeholder={
+            replyingToName
+              ? content('discussions.replyTo', { name: replyingToName })
+              : content('discussions.addReply')
+          }
+          placeholderTextColor={colors.text.tertiary}
+          value={value}
+          onChangeText={onChangeText}
+          multiline
         />
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={[
+            styles.sendButton,
+            { backgroundColor: colors.primary[500] },
+            !value.trim() && { backgroundColor: colors.background.tertiary },
+          ]}
+          onPress={onSend}
+          disabled={!value.trim()}
+        >
+          <Ionicons
+            name="send"
+            size={20}
+            color={value.trim() ? '#FFFFFF' : colors.neutral[500]}
+          />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }

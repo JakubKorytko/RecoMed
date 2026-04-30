@@ -20,6 +20,8 @@ const discussions = {
   participating: (count: number) => `Participating (${count})`,
   replies: (count: number) => `Replies (${count})`,
   addReply: 'Add a reply...',
+  replyingTo: ({ name }: { name: string }) => `Replying to ${name}`,
+  replyTo: ({ name }: { name: string }) => `Reply to ${name}...`,
   reply: 'Reply',
   report: 'Report',
   edited: 'edited',
@@ -43,6 +45,9 @@ const discussions = {
     selectCategoryRequired: 'Please select a category.',
     discussionStarted: 'Discussion Started',
     discussionPosted: 'Your discussion has been posted successfully.',
+    discussionFailedTitle: 'Discussion Failed',
+    discussionFailedMessage:
+      'Could not post discussion. Please check your connection and try again.',
     titleLabel: 'Title',
     titleHint: 'Write a clear, specific question or topic',
     titlePlaceholder:

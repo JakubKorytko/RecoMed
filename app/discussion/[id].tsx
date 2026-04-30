@@ -25,6 +25,9 @@ import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import { APIStatus, callAPI, useAPI } from '@api';
+import { useModal } from '@src/context/ModalContext';
+import { useDataBank } from '@src/context/DataBankContext';
+import type { APITypes } from '@api';
 
 type URLParams = {
   id: string;
@@ -35,22 +38,54 @@ function DiscussionDetailScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
-  const { value: discussion, status: discussionStatus } = useAPI(
-    'discussions$getDiscussionById',
-    {
-      discussionId: id,
-    },
-  );
+  const { showModal } = useModal();
+  const { currentUser } = useDataBank();
+  const {
+    value: discussion,
+    status: discussionStatus,
+    refresh: refreshDiscussion,
+  } = useAPI('discussions$getDiscussionById', {
+    discussionId: id,
+  });
   const [newReply, setNewReply] = useState('');
-  const [isLiked, setIsLiked] = useState(false);
+  const [replyingToName, setReplyingToName] = useState<string | null>(null);
+  const [replyLikeState, setReplyLikeState] = useState<
+    Record<number, { likes: number; liked: boolean }>
+  >({});
+  const [localLikeState, setLocalLikeState] = useState<{
+    likes: number;
+    liked: boolean;
+  } | null>(null);
+  const isLiked =
+    localLikeState?.liked ??
+    Boolean(discussion?.likedBy?.some((user) => user.id === currentUser?.id));
+  const likesCount = localLikeState?.likes ?? discussion?.likes ?? 0;
 
-  const handleLike = () => {
-    setIsLiked(!isLiked);
+  const handleLike = async () => {
+    if (!discussion) return;
+    const result = await callAPI('discussions$likeDiscussion', {
+      params: { discussionId: discussion.id.toString() },
+      body: undefined,
+    });
+    if (result.status === APIStatus.success && result.value) {
+      setLocalLikeState({
+        likes: result.value.likes,
+        liked: Boolean(result.value.liked),
+      });
+      return;
+    }
+    showModal({
+      title: content('discussions.new.discussionFailedTitle'),
+      message: content('discussions.new.discussionFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
   };
 
   const handleReply = async () => {
     if (!newReply.trim()) return;
-    await callAPI('discussions$addReply', {
+    const result = await callAPI('discussions$addReply', {
       params: {
         discussionId: id,
       },
@@ -58,7 +93,62 @@ function DiscussionDetailScreen() {
         content: newReply,
       },
     });
+    if (result.status !== APIStatus.success || !result.value) {
+      showModal({
+        title: content('discussions.new.discussionFailedTitle'),
+        message: content('discussions.new.discussionFailedMessage'),
+        icon: 'alert-circle-outline',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
     setNewReply('');
+    setReplyingToName(null);
+    await refreshDiscussion();
+  };
+  const handleReplyToReply = (reply: APITypes.Discussions.DiscussionReply) => {
+    const quotedMessage = reply.content.replace(/\s+/g, ' ').trim();
+    setNewReply(`@${reply.author.name} "${quotedMessage}"\n`);
+    setReplyingToName(reply.author.name);
+  };
+  const handleReplyLike = async (
+    reply: APITypes.Discussions.DiscussionReply,
+  ) => {
+    const result = await callAPI('discussions$likeReply', {
+      params: { discussionId: id },
+      body: { replyId: reply.id },
+    });
+    if (result.status !== APIStatus.success || !result.value) {
+      return;
+    }
+    const likeResult = result.value;
+    setReplyLikeState((prev) => ({
+      ...prev,
+      [reply.id]: {
+        likes: likeResult.likes,
+        liked: Boolean(likeResult.liked),
+      },
+    }));
+  };
+  const handleBookmark = () => {
+    showModal({
+      title: content('common.comingSoonTitle'),
+      message: content('common.comingSoonMessage'),
+      icon: 'bookmark-outline',
+      iconColor: colors.primary[500],
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
+  const handleShare = () => {
+    showModal({
+      title: content('common.comingSoonTitle'),
+      message: content('common.comingSoonMessage'),
+      icon: 'share-outline',
+      iconColor: colors.primary[500],
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
   };
 
   if (discussionStatus === APIStatus.success && !discussion) {
@@ -98,8 +188,8 @@ function DiscussionDetailScreen() {
         showBack
         onBack={() => router.back()}
         rightActions={[
-          { icon: 'bookmark-outline', onPress: () => {} },
-          { icon: 'share-outline', onPress: () => {} },
+          { icon: 'bookmark-outline', onPress: handleBookmark },
+          { icon: 'share-outline', onPress: handleShare },
         ]}
       />
 
@@ -139,11 +229,13 @@ function DiscussionDetailScreen() {
               <CaseTags tags={discussion.tags} />
 
               <CaseEngagementBar
-                likes={discussion.likes}
+                likes={likesCount}
                 views={discussion.views}
                 commentsCount={discussion.replies.length}
                 isLiked={isLiked}
-                onLike={handleLike}
+                onLike={() => {
+                  void handleLike();
+                }}
               />
 
               <DiscussionParticipants participants={discussion.participants} />
@@ -154,9 +246,29 @@ function DiscussionDetailScreen() {
                 >
                   {content('discussions.replies', discussion.replies.length)}
                 </Text>
-                {discussion.replies.map((reply) => (
-                  <ReplyItem key={reply.id} reply={reply} />
-                ))}
+                {discussion.replies.map((reply) => {
+                  const local = replyLikeState[reply.id];
+                  const isReplyLiked =
+                    local?.liked ??
+                    Boolean(
+                      reply.likedBy?.some(
+                        (user) => user.id === currentUser?.id,
+                      ),
+                    );
+                  const likesCount = local?.likes ?? reply.likes;
+                  return (
+                    <ReplyItem
+                      key={reply.id}
+                      reply={reply}
+                      isLiked={isReplyLiked}
+                      likesCount={likesCount}
+                      onLike={() => {
+                        void handleReplyLike(reply);
+                      }}
+                      onReply={() => handleReplyToReply(reply)}
+                    />
+                  );
+                })}
               </View>
             </>
           ) : null}
@@ -166,7 +278,11 @@ function DiscussionDetailScreen() {
       {discussion ? (
         <ReplyInput
           value={newReply}
+          replyingToName={replyingToName}
           onChangeText={setNewReply}
+          onClearReplyingTo={() => {
+            setReplyingToName(null);
+          }}
           onSend={() => {
             void handleReply();
           }}
