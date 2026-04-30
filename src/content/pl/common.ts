@@ -23,6 +23,8 @@ const common = {
   takePhoto: 'Zrób zdjęcie',
   chooseFromLibrary: 'Wybierz z biblioteki',
   removePhoto: 'Usuń zdjęcie',
+  comingSoonTitle: 'Wkrótce',
+  comingSoonMessage: 'Ta akcja nie jest jeszcze dostępna.',
   reviews: (count: number) => {
     if (count === 1) return 'recenzja';
     if (count < 5) return 'recenzje';

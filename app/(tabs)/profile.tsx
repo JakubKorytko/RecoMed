@@ -16,12 +16,13 @@ import {
   createHandlePhotoUploadModal,
   createHandleVerificationModal,
   createNotificationModal,
-  createSelectedLanguageModal,
   createSignOutModal,
 } from '#app/Profile/Modals/helpers';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
 import { useDataBank } from '@src/context/DataBankContext';
-import { APIStatus, useAPI } from '@api';
+import { APIStatus, useAPI, callAPI } from '@api';
+import { getContent } from '@src/content';
+import Storage from '@src/Storage';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
 import type { Language } from '@src/content/types';
@@ -31,7 +32,7 @@ function ProfileScreen() {
   const { isDarkMode, toggleDarkMode, colors } = useTheme();
   const { changeLanguage, content, language } = useContent();
 
-  const { currentUser, currentUserStatus } = useDataBank();
+  const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();
   const { showModal } = useModal();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
@@ -59,9 +60,17 @@ function ProfileScreen() {
     setSelectedLanguage(lang);
     changeLanguage(lang);
     setLanguageModalVisible(false);
-    showModal(
-      createSelectedLanguageModal(values.languages[lang], colors, content),
-    );
+    showModal({
+      title: getContent(lang, 'profile.modals.languageUpdated'),
+      message: getContent(
+        lang,
+        'profile.modals.languageUpdatedMessage',
+        values.languages[lang],
+      ),
+      icon: 'language',
+      iconColor: colors.success,
+      buttons: [{ text: getContent(lang, 'common.ok'), primary: true }],
+    });
   };
 
   const handlePhotoUpload = () => {
@@ -69,7 +78,24 @@ function ProfileScreen() {
   };
 
   const handleSignOut = () => {
-    showModal(createSignOutModal(showModal, colors, content));
+    showModal(
+      createSignOutModal({
+        showModal,
+        colors,
+        content,
+        onConfirmSignOut: () => {
+          void (async () => {
+            await callAPI('user$logout', {
+              params: undefined,
+              body: undefined,
+            });
+            await Storage.removeItem(Storage.keys.authToken);
+            await refreshCurrentUser();
+            router.replace('/login' as never);
+          })();
+        },
+      }),
+    );
   };
 
   const handleEditBio = () => {

@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { getContent, getGroupContent } from '@src/content';
 import { getMeta } from '@src/content/meta';
+import Storage from '@src/Storage';
 import type { Locale } from '@src/content/meta.types';
 import type { Get } from 'type-fest';
 import type {
@@ -32,7 +33,22 @@ interface ContentProviderProps {
 }
 
 const ContentProvider = ({ children }: ContentProviderProps) => {
-  const [language, changeLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>('en');
+
+  useEffect(() => {
+    const loadLanguage = async () => {
+      const storedLanguage = await Storage.getItem(Storage.keys.language);
+      if (storedLanguage === 'en' || storedLanguage === 'pl') {
+        setLanguage(storedLanguage);
+      }
+    };
+    void loadLanguage();
+  }, []);
+
+  const changeLanguage = (nextLanguage: Language) => {
+    setLanguage(nextLanguage);
+    void Storage.setItem(Storage.keys.language, nextLanguage);
+  };
 
   const content = <T extends ContentPath>(
     path: T,

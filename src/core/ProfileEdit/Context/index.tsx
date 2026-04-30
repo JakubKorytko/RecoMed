@@ -5,6 +5,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
+import { APIStatus, callAPI } from '@api';
 import useProfileEditLabels from '#app/ProfileEdit/Context/useProfileEditLabels';
 import type { ProfileEditContextValue } from '#app/ProfileEdit/Context/types';
 import type { APITypes } from '@api';
@@ -14,7 +15,7 @@ const ProfileEditContext = createContext<ProfileEditContextValue | null>(null);
 function ProfileEditProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { currentUser } = useDataBank();
+  const { currentUser, refreshCurrentUser } = useDataBank();
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content, contentGroup } = useContent();
@@ -77,8 +78,31 @@ function ProfileEditProvider({ children }: { children: React.ReactNode }) {
     }
 
     setSaving(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
+    const [firstName, ...restName] = name.trim().split(' ');
+    const lastName = restName.join(' ').trim();
+    const result = await callAPI('user$updateProfile', {
+      params: undefined,
+      body: {
+        firstName,
+        lastName: lastName || firstName,
+        email: email.trim(),
+        hospital: hospital.trim(),
+        specialization,
+        yearsOfExperience: Number(yearsOfExperience) || 0,
+        bio: bio.trim(),
+      },
+    });
+    setSaving(false);
+    if (result.status !== APIStatus.success || !result.value) {
+      showModal({
+        title: modals.profileUpdateFailed,
+        message: modals.profileUpdateFailedMessage,
+        icon: 'alert-circle-outline',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
     showModal({
       title: modals.profileUpdated,
       message: modals.profileUpdatedMessage,
@@ -87,91 +111,31 @@ function ProfileEditProvider({ children }: { children: React.ReactNode }) {
       buttons: [
         {
           text: content('common.ok'),
-          onPress: () => router.back(),
+          onPress: () => {
+            void refreshCurrentUser();
+            router.back();
+          },
           primary: true,
         },
       ],
     });
-
-    setSaving(false);
   };
 
   const handleChangePhoto = () => {
     showModal({
       title: modals.changePhoto,
-      message: modals.changePhotoMessage,
+      message: content('common.comingSoonMessage'),
       icon: 'camera',
-      buttons: [
-        {
-          text: content('common.takePhoto'),
-          onPress: () =>
-            showModal({
-              title: modals.photoUpdated,
-              message: modals.photoUpdatedMessage,
-              icon: 'checkmark-circle',
-              iconColor: colors.success,
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
-        },
-        {
-          text: content('common.chooseFromLibrary'),
-          primary: true,
-          onPress: () =>
-            showModal({
-              title: modals.photoUpdated,
-              message: modals.photoUpdatedMessage,
-              icon: 'checkmark-circle',
-              iconColor: colors.success,
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
-        },
-        { text: content('common.removePhoto'), style: 'destructive' },
-        { text: content('common.cancel'), style: 'cancel' },
-      ],
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
   };
 
   const handleUpdateVerification = () => {
     showModal({
       title: modals.updateVerification,
-      message: modals.updateVerificationMessage,
+      message: content('common.comingSoonMessage'),
       icon: 'document-text',
-      buttons: [
-        {
-          text: modals.uploadMedicalLicense,
-          onPress: () =>
-            showModal({
-              title: modals.documentSubmitted,
-              message: modals.medicalLicenseSubmitted,
-              icon: 'checkmark-circle',
-              iconColor: colors.success,
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
-        },
-        {
-          text: modals.uploadBoardCertification,
-          onPress: () =>
-            showModal({
-              title: modals.documentSubmitted,
-              message: modals.boardCertificationSubmitted,
-              icon: 'checkmark-circle',
-              iconColor: colors.success,
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
-        },
-        {
-          text: modals.uploadOtherDocument,
-          onPress: () =>
-            showModal({
-              title: modals.documentSubmitted,
-              message: modals.documentSubmittedMessage,
-              icon: 'checkmark-circle',
-              iconColor: colors.success,
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
-        },
-        { text: content('common.cancel'), style: 'cancel' },
-      ],
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
   };
 

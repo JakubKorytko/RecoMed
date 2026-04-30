@@ -148,11 +148,17 @@ const createHandleVerificationModal = ({
   ],
 });
 
-const createSignOutModal = (
-  showModal: (config: ModalConfig) => void,
-  colors: ThemeColors,
-  content: ContentFunction,
-) => ({
+const createSignOutModal = ({
+  showModal,
+  colors,
+  content,
+  onConfirmSignOut,
+}: {
+  showModal: (config: ModalConfig) => void;
+  colors: ThemeColors;
+  content: ContentFunction;
+  onConfirmSignOut: () => void;
+}) => ({
   title: content('profile.modals.signOut'),
   message: content('profile.modals.signOutMessage'),
   icon: 'log-out' as const,
@@ -163,6 +169,7 @@ const createSignOutModal = (
       text: content('profile.modals.signOut'),
       style: 'destructive' as const,
       onPress: () => {
+        onConfirmSignOut();
         showModal(createSignedOutModal(colors, content));
       },
     },

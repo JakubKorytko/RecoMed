@@ -121,6 +121,9 @@ const profile = {
       enterName: 'Wprowadź swoje imię.',
       enterEmail: 'Wprowadź swój e-mail.',
       enterHospital: 'Wprowadź swój szpital/instytucję.',
+      profileUpdateFailed: 'Aktualizacja nieudana',
+      profileUpdateFailedMessage:
+        'Nie udało się zaktualizować profilu. Spróbuj ponownie.',
       profileUpdated: 'Profil zaktualizowany',
       profileUpdatedMessage: 'Twój profil został pomyślnie zaktualizowany.',
       changePhoto: 'Zmień zdjęcie',

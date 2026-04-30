@@ -119,6 +119,9 @@ const profile = {
       enterName: 'Please enter your name.',
       enterEmail: 'Please enter your email.',
       enterHospital: 'Please enter your hospital/institution.',
+      profileUpdateFailed: 'Update Failed',
+      profileUpdateFailedMessage:
+        'We could not update your profile. Please try again.',
       profileUpdated: 'Profile Updated',
       profileUpdatedMessage: 'Your profile has been updated successfully.',
       changePhoto: 'Change Photo',
