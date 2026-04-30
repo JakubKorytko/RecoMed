@@ -14,6 +14,8 @@ function ActivityFeed({
   feed,
   onCasePress,
   onDiscussionPress,
+  onSeeAll,
+  canCreateCase = true,
 }: ActivityFeedProps) {
   const { colors } = useTheme();
   const { content } = useContent();
@@ -25,7 +27,7 @@ function ActivityFeed({
         <Text style={[styles.title, { color: colors.text.primary }]}>
           {content('home.activityFeed')}
         </Text>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={onSeeAll}>
           <Text style={[styles.seeAll, { color: colors.primary[500] }]}>
             {content('home.seeAll')}
           </Text>
@@ -37,8 +39,10 @@ function ActivityFeed({
           icon="newspaper-outline"
           title={content('home.noActivityFound')}
           description={content('home.noActivityDescription')}
-          actionLabel={content('home.startActivity')}
-          onAction={() => router.push('/new-case')}
+          actionLabel={
+            canCreateCase ? content('home.startActivity') : undefined
+          }
+          onAction={canCreateCase ? () => router.push('/new-case') : undefined}
         />
       ) : (
         feed.map((item) => {

@@ -10,18 +10,23 @@ function QuickActions({
   onNewCase,
   onNewDiscussion,
   onDrugLookup,
+  showNewCase = true,
 }: QuickActionsProps) {
   const { colors } = useTheme();
   const { content } = useContent();
 
   const actions = [
-    {
-      icon: 'add' as keyof typeof Ionicons.glyphMap,
-      label: content('home.newCase'),
-      onPress: onNewCase,
-      backgroundColor: colors.primary[500] + '20',
-      iconColor: colors.primary[500],
-    },
+    ...(showNewCase
+      ? [
+          {
+            icon: 'add' as keyof typeof Ionicons.glyphMap,
+            label: content('home.newCase'),
+            onPress: onNewCase,
+            backgroundColor: colors.primary[500] + '20',
+            iconColor: colors.primary[500],
+          },
+        ]
+      : []),
     {
       icon: 'create-outline' as keyof typeof Ionicons.glyphMap,
       label: content('home.startDiscussion'),

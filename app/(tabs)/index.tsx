@@ -13,6 +13,7 @@ import ActivityFeed from '#app/Home/ActivityFeed';
 import { useDataBank } from '@src/context/DataBankContext';
 import { APIStatus, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
+import canCreateMedicalCase from '@src/utils/userCapabilities';
 import type { APITypes } from '@api';
 
 const emptyStats = {
@@ -64,6 +65,7 @@ function HomeScreen() {
 
   const safeUser = currentUser;
   const userStatus = currentUserStatus;
+  const userCanCreateCase = canCreateMedicalCase(safeUser?.role);
 
   return (
     <View
@@ -120,6 +122,7 @@ function HomeScreen() {
 
         {safeUser ? (
           <QuickActions
+            showNewCase={userCanCreateCase}
             onNewCase={() => router.push('/new-case')}
             onNewDiscussion={() => router.push('/new-discussion')}
             onDrugLookup={() => router.push('/drug-lookup')}
@@ -138,6 +141,8 @@ function HomeScreen() {
             )}
             onCasePress={handleCasePress}
             onDiscussionPress={handleDiscussionPress}
+            onSeeAll={() => router.push('/(tabs)/community')}
+            canCreateCase={userCanCreateCase}
           />
         </ApiStatusView>
       </ScrollView>

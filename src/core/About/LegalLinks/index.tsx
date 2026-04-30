@@ -26,7 +26,7 @@ function LegalLinks({ router }: LegalLinksProps) {
     {
       icon: 'document-outline' as const,
       label: legal.openSourceLicenses,
-      onPress: () => {},
+      onPress: () => router.push('/about'),
     },
   ];
 

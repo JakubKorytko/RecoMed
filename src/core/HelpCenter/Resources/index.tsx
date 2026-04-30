@@ -17,14 +17,14 @@ function Resources({ router }: ResourcesProps) {
       iconColor: colors.primary[500],
       title: resources.videoTutorials,
       subtitle: resources.videoTutorialsSubtitle,
-      onPress: () => {},
+      onPress: () => router.push('/about'),
     },
     {
       icon: 'newspaper-outline' as const,
       iconColor: colors.secondary[500],
       title: resources.blog,
       subtitle: resources.blogSubtitle,
-      onPress: () => {},
+      onPress: () => router.push('/help-center'),
     },
     {
       icon: 'shield-outline' as const,
