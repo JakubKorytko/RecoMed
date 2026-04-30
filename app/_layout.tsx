@@ -7,6 +7,7 @@ import ThemeProvider, { useTheme } from '@src/context/ThemeContext';
 import ModalProvider from '@src/context/ModalContext';
 import DataBankProvider from '@src/context/DataBankContext';
 import ContentProvider from '@src/context/ContentContext';
+import AuthGate from '@components/AuthGate';
 import refs from '@src/refs';
 
 function RootLayoutContent() {
@@ -16,6 +17,7 @@ function RootLayoutContent() {
     <SafeAreaView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
+      <AuthGate />
       <StatusBar style={isDarkMode ? refs.theme.light : refs.theme.dark} />
       <Stack
         screenOptions={{
@@ -25,6 +27,8 @@ function RootLayoutContent() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="login" options={{ presentation: 'card' }} />
+        <Stack.Screen name="register" options={{ presentation: 'card' }} />
         <Stack.Screen
           name="case/[id]"
           options={{
