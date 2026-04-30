@@ -28,6 +28,17 @@ function ChatScreen() {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { content } = useContent();
+  const handleBack = () => {
+    const canGoBack =
+      typeof (router as { canGoBack?: () => boolean }).canGoBack === 'function'
+        ? (router as { canGoBack: () => boolean }).canGoBack()
+        : false;
+    if (!canGoBack) {
+      router.replace('/(tabs)/messages' as never);
+      return;
+    }
+    router.back();
+  };
 
   const [conversation, setConversation] =
     useState<APITypes.Messages.Conversation | null>(null);
@@ -41,8 +52,10 @@ function ChatScreen() {
 
   const { handleAttachment, handleCall, handleMoreOptions } = useChatActions({
     otherUser,
+    conversationId: conversation?.id?.toString(),
     setAttachment,
     setMessages,
+    setConversation,
   });
 
   useEffect(() => {
@@ -104,22 +117,41 @@ function ChatScreen() {
     setMessages((prev) => [...prev, tempMessage]);
 
     try {
-      const conversationId =
-        conversation?.id || (otherUser?.id ? Number(otherUser.id) : 0);
+      let targetConversation = conversation;
+      if (!targetConversation && otherUser?.id) {
+        const startResult = await callAPI('messages$startConversation', {
+          params: undefined,
+          body: { userId: otherUser.id.toString() },
+        });
+        if (startResult.status === APIStatus.success && startResult.value) {
+          targetConversation = startResult.value;
+          setConversation(startResult.value);
+          router.replace(`/chat/${startResult.value.id}` as never);
+        }
+      }
+      if (!targetConversation) {
+        setMessages((prev) => prev.filter((m) => m.id !== tempId));
+        return;
+      }
+
       const { value: sentMessage } = await callAPI('messages$sendMessage', {
         params: {
-          conversationId: conversationId.toString(),
+          conversationId: targetConversation.id.toString(),
         },
         body: {
           content: messageContent,
         },
       });
-
-      setMessages((prev) =>
-        prev.map((m) => (m.id === tempId && sentMessage ? sentMessage : m)),
-      );
+      if (sentMessage) {
+        setMessages((prev) =>
+          prev.map((m) => (m.id === tempId ? sentMessage : m)),
+        );
+      } else {
+        setMessages((prev) => prev.filter((m) => m.id !== tempId));
+      }
     } catch (error) {
       console.error('Error sending message:', error);
+      setMessages((prev) => prev.filter((m) => m.id !== tempId));
     } finally {
       setSending(false);
     }
@@ -138,11 +170,7 @@ function ChatScreen() {
           { backgroundColor: colors.background.primary },
         ]}
       >
-        <Header
-          title={content('chat.title')}
-          showBack
-          onBack={() => router.back()}
-        />
+        <Header title={content('chat.title')} showBack onBack={handleBack} />
         <View style={styles.errorContainer}>
           <Ionicons
             name="alert-circle-outline"
@@ -165,11 +193,7 @@ function ChatScreen() {
           { backgroundColor: colors.background.primary },
         ]}
       >
-        <Header
-          title={content('chat.title')}
-          showBack
-          onBack={() => router.back()}
-        />
+        <Header title={content('chat.title')} showBack onBack={handleBack} />
         <ApiStatusView
           status={APIStatus.loading}
           loadingMessage={content('chat.loadingConversation')}
@@ -187,7 +211,7 @@ function ChatScreen() {
       <ChatHeader
         otherUser={otherUser}
         topInset={insets.top}
-        onBack={() => router.back()}
+        onBack={handleBack}
         onCall={handleCall}
         onMoreOptions={handleMoreOptions}
       />

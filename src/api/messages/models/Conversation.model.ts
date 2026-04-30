@@ -6,6 +6,7 @@ interface Conversation {
   lastMessage?: APITypes.Messages.Message;
   unreadCount: number;
   updatedAt: string;
+  isMuted?: boolean;
 }
 
 export default Conversation;

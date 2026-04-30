@@ -16,6 +16,8 @@ const routes = bindRoutes({
   getMessages: '/messages/:conversationId/messages/',
   sendMessage: '/messages/:conversationId/send_message/',
   markAsRead: '/messages/:conversationId/mark_as_read/',
+  muteNotifications: '/messages/:conversationId/mute_notifications/',
+  clearMessages: '/messages/:conversationId/clear_messages/',
   startConversation: '/messages/start_conversation/',
 });
 
@@ -53,6 +55,16 @@ const messagesApi = Auth({
   $markAsRead: routes.markAsRead.post<undefined, StatusResponse, boolean>(
     transforms.markAsRead,
   ),
+
+  $muteNotifications: routes.muteNotifications.post<
+    undefined,
+    { status: string; isMuted: boolean; message: string }
+  >(),
+
+  $clearMessages: routes.clearMessages.post<
+    undefined,
+    { status: string; deleted: number; message: string }
+  >(),
 
   $startConversation: routes.startConversation.post<
     StartConversationRequest,

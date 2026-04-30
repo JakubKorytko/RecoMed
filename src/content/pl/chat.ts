@@ -47,6 +47,12 @@ const chat = {
     ),
     clear: 'Wyczyść',
   },
+  attachmentsNotAvailable: 'Przesyłanie załączników nie jest jeszcze dostępne.',
+  callsNotAvailable: 'Połączenia nie są jeszcze dostępne w tej wersji.',
+  actionFailedTitle: 'Akcja nieudana',
+  actionFailedMessage: 'Nie udało się wykonać tej akcji. Spróbuj ponownie.',
+  muteNotAvailable: 'Wyciszanie powiadomień nie jest jeszcze dostępne.',
+  clearChatNotAvailable: 'Czyszczenie czatu nie jest jeszcze dostępne.',
   messages: {
     title: 'Wiadomości',
     loadingMessages: 'Ładowanie wiadomości...',

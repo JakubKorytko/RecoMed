@@ -2,21 +2,28 @@ import { useRouter } from 'expo-router';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
+import { APIStatus, callAPI } from '@api';
 import type { Dispatch, SetStateAction } from 'react';
 import type { APITypes } from '@api';
 
 type UseChatActionsParams = {
   otherUser: APITypes.User.User | null;
+  conversationId?: string;
   setAttachment: Dispatch<
     SetStateAction<APITypes.Messages.MessageAttachment | null>
   >;
   setMessages: Dispatch<SetStateAction<APITypes.Messages.Message[]>>;
+  setConversation: Dispatch<
+    SetStateAction<APITypes.Messages.Conversation | null>
+  >;
 };
 
 function useChatActions({
   otherUser,
+  conversationId,
   setAttachment,
   setMessages,
+  setConversation,
 }: UseChatActionsParams) {
   const router = useRouter();
   const { colors } = useTheme();
@@ -24,90 +31,28 @@ function useChatActions({
   const { content, contentGroup } = useContent();
 
   const handleAttachment = () => {
-    const sendAttachment = contentGroup('chat.sendAttachment');
     showModal({
-      title: sendAttachment.title,
-      message: sendAttachment.message,
+      title: content('common.comingSoonTitle'),
+      message: content('chat.attachmentsNotAvailable'),
       icon: 'attach',
-      buttons: [
-        {
-          text: sendAttachment.photo,
-          onPress: () => {
-            setAttachment({
-              type: 'image',
-              id: 1,
-              url: 'https://example.com/image.jpg',
-              name: 'medical_image.jpg',
-            });
-          },
-        },
-        {
-          text: sendAttachment.document,
-          onPress: () => {
-            setAttachment({
-              type: 'document',
-              id: 2,
-              url: 'https://example.com/document.pdf',
-              name: 'patient_report.pdf',
-            });
-          },
-        },
-        {
-          text: sendAttachment.caseReference,
-          onPress: () => {
-            setAttachment({
-              type: 'caseReference',
-              id: 3,
-              url: 'https://example.com/case.pdf',
-              name: 'Case: Complex Cardiac Arrhythmia',
-            });
-          },
-        },
-        { text: content('common.cancel'), style: 'cancel' },
-      ],
+      iconColor: colors.warning,
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
+    setAttachment(null);
   };
 
   const handleCall = () => {
-    const call = contentGroup('chat.call');
     showModal({
-      title: call.title,
-      message: call.message(otherUser?.name || 'this physician'),
+      title: content('common.comingSoonTitle'),
+      message: content('chat.callsNotAvailable'),
       icon: 'call',
-      iconColor: colors.success,
-      buttons: [
-        { text: content('common.cancel'), style: 'cancel' },
-        {
-          text: call.voiceCall,
-          onPress: () =>
-            showModal({
-              title: call.calling,
-              message: call.connecting(otherUser?.name || ''),
-              icon: 'call',
-              iconColor: colors.success,
-              buttons: [{ text: call.endCall, style: 'destructive' }],
-            }),
-        },
-        {
-          text: call.videoCall,
-          primary: true,
-          onPress: () =>
-            showModal({
-              title: call.videoCall,
-              message: call.startingVideoCall(otherUser?.name || ''),
-              icon: 'videocam',
-              iconColor: colors.success,
-              buttons: [{ text: call.endCall, style: 'destructive' }],
-            }),
-        },
-      ],
+      iconColor: colors.warning,
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
   };
 
   const handleMoreOptions = () => {
     const options = contentGroup('chat.options');
-    const notificationsMuted = contentGroup('chat.notificationsMuted');
-    const clearChat = contentGroup('chat.clearChat');
     showModal({
       title: options.title,
       message: options.message,
@@ -119,18 +64,44 @@ function useChatActions({
         },
         {
           text: options.muteNotifications,
-          onPress: () =>
-            showModal({
-              title: notificationsMuted.title,
-              message: notificationsMuted.message,
-              icon: 'notifications-off',
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
+          onPress: () => {
+            void (async () => {
+              if (!conversationId) return;
+              const result = await callAPI('messages$muteNotifications', {
+                params: { conversationId },
+                body: undefined,
+              });
+              if (result.status !== APIStatus.success || !result.value) {
+                showModal({
+                  title: content('chat.actionFailedTitle'),
+                  message: content('chat.actionFailedMessage'),
+                  icon: 'alert-circle-outline',
+                  iconColor: colors.error,
+                  buttons: [{ text: content('common.ok'), primary: true }],
+                });
+                return;
+              }
+              const mutePayload = result.value;
+
+              const muted = contentGroup('chat.notificationsMuted');
+              setConversation((prev) =>
+                prev ? { ...prev, isMuted: mutePayload.isMuted } : prev,
+              );
+              showModal({
+                title: muted.title,
+                message: muted.message,
+                icon: 'notifications-off',
+                iconColor: colors.success,
+                buttons: [{ text: content('common.ok'), primary: true }],
+              });
+            })();
+          },
         },
         {
           text: options.clearChat,
           style: 'destructive',
-          onPress: () =>
+          onPress: () => {
+            const clearChat = contentGroup('chat.clearChat');
             showModal({
               title: clearChat.title,
               message: clearChat.message,
@@ -141,10 +112,35 @@ function useChatActions({
                 {
                   text: clearChat.clear,
                   style: 'destructive',
-                  onPress: () => setMessages([]),
+                  onPress: () => {
+                    void (async () => {
+                      if (!conversationId) return;
+                      const result = await callAPI('messages$clearMessages', {
+                        params: { conversationId },
+                        body: undefined,
+                      });
+                      if (
+                        result.status !== APIStatus.success ||
+                        !result.value
+                      ) {
+                        showModal({
+                          title: content('chat.actionFailedTitle'),
+                          message: content('chat.actionFailedMessage'),
+                          icon: 'alert-circle-outline',
+                          iconColor: colors.error,
+                          buttons: [
+                            { text: content('common.ok'), primary: true },
+                          ],
+                        });
+                        return;
+                      }
+                      setMessages([]);
+                    })();
+                  },
                 },
               ],
-            }),
+            });
+          },
         },
         { text: content('common.cancel'), style: 'cancel' },
       ],

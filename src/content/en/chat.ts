@@ -46,6 +46,12 @@ const chat = {
     ),
     clear: 'Clear',
   },
+  attachmentsNotAvailable: 'Attachment uploads are not yet available.',
+  callsNotAvailable: 'Calling is not yet available in this build.',
+  actionFailedTitle: 'Action Failed',
+  actionFailedMessage: 'We could not complete this action. Please try again.',
+  muteNotAvailable: 'Mute notifications is not yet available.',
+  clearChatNotAvailable: 'Clear chat is not yet available.',
   messages: {
     title: 'Messages',
     loadingMessages: 'Loading messages...',

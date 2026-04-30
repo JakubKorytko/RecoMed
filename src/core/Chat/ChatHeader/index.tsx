@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import Sizes from '@src/theme/sizes';
 import styles from './styles';
 import type { ChatHeaderProps } from './types';
 
@@ -24,7 +25,7 @@ function ChatHeader({
       style={[
         styles.headerContainer,
         {
-          paddingTop: topInset,
+          paddingTop: topInset + Sizes.spacing.sm,
           backgroundColor: colors.background.secondary,
           borderBottomColor: colors.border.default,
         },
