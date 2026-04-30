@@ -77,7 +77,11 @@ const callAPI = async <const T extends keyof APIMethods>(
   params: Parameters<APIMethods[T]>[0],
 ): Promise<APIResult<T>> => {
   if (isOffline()) {
-    return { value: null as APIValue<T>, status: APIStatus.offline };
+    return {
+      value: null as APIValue<T>,
+      status: APIStatus.offline,
+      error: null,
+    };
   }
 
   try {
@@ -93,7 +97,7 @@ const callAPI = async <const T extends keyof APIMethods>(
     );
 
     const value = await getMethod(api)(params, options);
-    return { value, status: APIStatus.success };
+    return { value, status: APIStatus.success, error: null };
   } catch (error) {
     console.error(
       `Error loading data for call ${api} with params`,
@@ -105,18 +109,31 @@ const callAPI = async <const T extends keyof APIMethods>(
       return {
         value: null as APIValue<T>,
         status: error.status >= 500 ? APIStatus.fatal : APIStatus.failed,
+        error: error.data ?? error.message,
       };
     }
 
     if (isOffline()) {
-      return { value: null as APIValue<T>, status: APIStatus.offline };
+      return {
+        value: null as APIValue<T>,
+        status: APIStatus.offline,
+        error: null,
+      };
     }
 
     if (isNetworkError(error)) {
-      return { value: null as APIValue<T>, status: APIStatus.fatal };
+      return {
+        value: null as APIValue<T>,
+        status: APIStatus.fatal,
+        error: error instanceof Error ? error.message : null,
+      };
     }
 
-    return { value: null as APIValue<T>, status: APIStatus.failed };
+    return {
+      value: null as APIValue<T>,
+      status: APIStatus.failed,
+      error: error instanceof Error ? error.message : null,
+    };
   }
 };
 

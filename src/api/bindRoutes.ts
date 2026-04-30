@@ -22,11 +22,13 @@ type TransformType<T extends object, R> = (data: T | null) => R | null;
 
 class APIRequestError extends Error {
   status: number;
+  data: unknown;
 
-  constructor(status: number, statusText: string) {
+  constructor(status: number, statusText: string, data: unknown = null) {
     super(`API request failed: ${status} ${statusText}`);
     this.name = 'APIRequestError';
     this.status = status;
+    this.data = data;
   }
 }
 
@@ -96,7 +98,7 @@ async function apiRequest<T extends object>(
   // Add auth token if available (implement auth later)
   const token = await Storage.getItem(Storage.keys.authToken);
   if (token) {
-    defaultHeaders['Authorization'] = `Bearer ${token}`;
+    defaultHeaders['Authorization'] = `Token ${token}`;
   }
 
   const response = await fetch(url, {
@@ -109,7 +111,14 @@ async function apiRequest<T extends object>(
   });
 
   if (!response.ok) {
-    throw new APIRequestError(response.status, response.statusText);
+    let errorData: unknown = null;
+    const contentType = response.headers.get('content-type');
+    if (contentType?.includes('application/json')) {
+      errorData = await response.json();
+    } else {
+      errorData = await response.text();
+    }
+    throw new APIRequestError(response.status, response.statusText, errorData);
   }
 
   const contentType = response.headers.get('content-type');
