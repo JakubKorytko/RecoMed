@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
@@ -12,6 +12,8 @@ import type { Ionicon } from '@src/types/misc';
 function TabLayout() {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { width } = useWindowDimensions();
+  const isNarrowLayout = width < 420;
 
   return (
     <Tabs
@@ -19,6 +21,7 @@ function TabLayout() {
         headerShown: false,
         tabBarStyle: [
           styles.tabBar,
+          isNarrowLayout ? styles.tabBarNarrow : styles.tabBarRegular,
           {
             backgroundColor: colors.background.secondary,
             borderTopColor: colors.border.default,
@@ -110,17 +113,25 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background.secondary,
     borderTopColor: Colors.border.default,
     borderTopWidth: 1,
+    paddingTop: Sizes.spacing.xs,
+    paddingBottom: Platform.OS === 'ios' ? 14 : Sizes.spacing.sm,
+  },
+  tabBarRegular: {
     height: Platform.OS === 'ios' ? 88 : 74,
-    paddingTop: Sizes.spacing.sm,
-    paddingBottom: Platform.OS === 'ios' ? 28 : Sizes.spacing.sm,
+  },
+  tabBarNarrow: {
+    height: Platform.OS === 'ios' ? 98 : 88,
   },
   tabBarLabel: {
-    fontSize: 11,
+    fontSize: 10,
+    lineHeight: 12,
     fontWeight: '500',
-    marginTop: 4,
+    textAlign: 'center',
+    marginTop: 2,
   },
   tabBarItem: {
-    paddingTop: 4,
+    paddingTop: 2,
+    paddingBottom: 4,
   },
   iconContainer: {
     width: 40,

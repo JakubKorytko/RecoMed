@@ -6,15 +6,30 @@ const getFilteredCases = ({
   activeTab,
   searchQuery,
   activeFilter,
+  currentUserId,
 }: {
   cases: APITypes.Cases.MedicalCase[];
   activeTab: string;
   searchQuery: string;
   activeFilter: SortFilter;
+  currentUserId?: number;
 }) => {
   let filtered = cases;
 
-  if (activeTab !== 'all' && activeTab !== 'myCases') {
+  if (activeTab === 'doctorQueue') {
+    filtered = filtered.filter((c) => {
+      const reviewStates = [
+        'in_review',
+        'awaiting_clarification',
+        'escalated',
+        'reopened',
+      ];
+      const stateMatch = reviewStates.includes(c.status);
+      const assignedToMe = c.currentAssignee?.id === currentUserId;
+      const unassigned = !c.currentAssignee;
+      return stateMatch && (assignedToMe || unassigned);
+    });
+  } else if (activeTab !== 'all' && activeTab !== 'myCases') {
     filtered = filtered.filter((c) => c.status === activeTab);
   }
 

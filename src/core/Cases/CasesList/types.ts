@@ -7,6 +7,8 @@ type CasesListProps = {
   searchQuery: string;
   activeFilter: SortFilter;
   activeTab: string;
+  canCreateCase?: boolean;
+  currentUserId?: number;
 };
 
 export type { CasesListProps };

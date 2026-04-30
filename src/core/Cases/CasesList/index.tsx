@@ -14,6 +14,8 @@ function CasesList({
   searchQuery,
   activeFilter,
   activeTab,
+  canCreateCase = true,
+  currentUserId,
 }: CasesListProps) {
   const router = useRouter();
   const { content } = useContent();
@@ -23,6 +25,7 @@ function CasesList({
     activeTab,
     searchQuery,
     activeFilter,
+    currentUserId,
   });
 
   return (
@@ -36,8 +39,10 @@ function CasesList({
               ? content('cases.tryAdjustingSearch')
               : content('cases.shareCaseToGetInsights')
           }
-          actionLabel={content('cases.shareNewCase')}
-          onAction={() => router.push('/new-case')}
+          actionLabel={
+            canCreateCase ? content('cases.shareNewCase') : undefined
+          }
+          onAction={canCreateCase ? () => router.push('/new-case') : undefined}
         />
       ) : (
         filteredCases.map((caseData) => (

@@ -16,6 +16,10 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
   const { contentGroup, locale } = useContent();
 
   const statusColors = getStatusColors(colors);
+  const currentStatusColors =
+    statusColors[caseData.status] ?? statusColors.draft;
+  const statusLabel =
+    contentGroup('cases.status')[caseData.status] ?? caseData.status;
 
   return (
     <Card onPress={onPress} variant="default">
@@ -145,16 +149,13 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
         <View
           style={[
             styles.statusBadge,
-            { backgroundColor: statusColors[caseData.status].bg },
+            { backgroundColor: currentStatusColors.bg },
           ]}
         >
           <Text
-            style={[
-              styles.statusText,
-              { color: statusColors[caseData.status].text },
-            ]}
+            style={[styles.statusText, { color: currentStatusColors.text }]}
           >
-            {contentGroup('cases.status')[caseData.status]}
+            {statusLabel}
           </Text>
         </View>
       </View>

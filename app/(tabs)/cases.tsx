@@ -18,15 +18,19 @@ import Sizes from '@src/theme/sizes';
 import CasesList from '#app/Cases/CasesList';
 import UrgentCases from '#app/Cases/UrgentCases';
 import QuickFilters from '#app/Cases/QuickFilters';
-import { APIStatus, useAPI } from '@api';
+import { useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
+import { useDataBank } from '@src/context/DataBankContext';
+import canCreateMedicalCase from '@src/utils/userCapabilities';
 import type { APITypes } from '@api';
 import type { SortFilter } from '@src/types/filters';
 
 function CasesScreen() {
   const router = useRouter();
+  const { currentUser } = useDataBank();
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
+  const userCanCreateCase = canCreateMedicalCase(currentUser?.role);
   const [activeTab, setActiveTab] = useState('all');
   const {
     value: cases,
@@ -38,6 +42,11 @@ function CasesScreen() {
     status: myCasesStatus,
     refresh: refetchMyCases,
   } = useAPI('cases$getMyCases');
+  const {
+    value: doctorQueueCases,
+    status: doctorQueueStatus,
+    refresh: refetchDoctorQueue,
+  } = useAPI('cases$getDoctorQueue');
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<SortFilter>('latest');
@@ -46,6 +55,7 @@ function CasesScreen() {
     setRefreshing(true);
     await refetchCases();
     await refetchMyCases();
+    await refetchDoctorQueue();
     setRefreshing(false);
   };
 
@@ -60,9 +70,21 @@ function CasesScreen() {
 
   const safeCases = cases ?? [];
   const safeMyCases = myCases ?? [];
+  const safeDoctorQueue = doctorQueueCases ?? [];
 
-  const casesListStatus =
-    casesStatus !== APIStatus.success ? casesStatus : myCasesStatus;
+  let casesListStatus = casesStatus;
+  if (activeTab === 'myCases') {
+    casesListStatus = myCasesStatus;
+  } else if (activeTab === 'doctorQueue') {
+    casesListStatus = doctorQueueStatus;
+  }
+
+  let visibleCases = safeCases;
+  if (activeTab === 'myCases') {
+    visibleCases = safeMyCases;
+  } else if (activeTab === 'doctorQueue') {
+    visibleCases = safeDoctorQueue;
+  }
 
   return (
     <View
@@ -71,10 +93,14 @@ function CasesScreen() {
       <Header
         title={content('cases.medicalCases')}
         subtitle={content('cases.sharedCases', safeCases.length)}
-        rightAction={{
-          icon: 'add-circle-outline',
-          onPress: () => router.push('/new-case'),
-        }}
+        rightAction={
+          userCanCreateCase
+            ? {
+                icon: 'add-circle-outline',
+                onPress: () => router.push('/new-case'),
+              }
+            : undefined
+        }
       />
 
       <ScrollView
@@ -140,24 +166,28 @@ function CasesScreen() {
             searchQuery={searchQuery}
             activeFilter={activeFilter}
             onSelect={handleCasePress}
-            cases={activeTab === 'myCases' ? safeMyCases : safeCases}
+            cases={visibleCases}
+            canCreateCase={userCanCreateCase}
+            currentUserId={currentUser?.id}
           />
         </ApiStatusView>
       </ScrollView>
 
       {/* Floating Action Button */}
-      <TouchableOpacity
-        style={[
-          styles.fab,
-          {
-            backgroundColor: colors.primary[500],
-            shadowColor: colors.primary[500],
-          },
-        ]}
-        onPress={() => router.push('/new-case')}
-      >
-        <Ionicons name="add" size={28} color="#FFFFFF" />
-      </TouchableOpacity>
+      {userCanCreateCase ? (
+        <TouchableOpacity
+          style={[
+            styles.fab,
+            {
+              backgroundColor: colors.primary[500],
+              shadowColor: colors.primary[500],
+            },
+          ]}
+          onPress={() => router.push('/new-case')}
+        >
+          <Ionicons name="add" size={28} color="#FFFFFF" />
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 }

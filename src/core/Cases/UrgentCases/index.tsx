@@ -16,7 +16,13 @@ function UrgentCases({
   const { colors } = useTheme();
   const { content } = useContent();
 
-  const urgentCases = cases.filter((c) => c.isUrgent && c.status === 'open');
+  const urgentCases = cases.filter(
+    (c) =>
+      c.isUrgent &&
+      ['in_review', 'awaiting_clarification', 'escalated', 'reopened'].includes(
+        c.status,
+      ),
+  );
 
   if (urgentCases.length === 0) return null;
 
