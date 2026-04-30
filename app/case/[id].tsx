@@ -9,6 +9,7 @@ import {
   Text,
 } from 'react-native';
 import { useModal } from '@src/context/ModalContext';
+import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
@@ -24,6 +25,7 @@ import CaseImages from '#app/CaseDetail/CaseImages';
 import CaseTags from '#app/CaseDetail/CaseTags';
 import CaseEngagementBar from '#app/CaseDetail/CaseEngagementBar';
 import ImageViewerModal from '#app/CaseDetail/ImageViewerModal';
+import CaseManagementPanels from '#app/CaseDetail/CaseManagementPanels';
 import Sizes from '@src/theme/sizes';
 import { APIStatus, callAPI, useAPI } from '@api';
 import CaseNotFound from '#app/Cases/CaseNotFound';
@@ -44,24 +46,55 @@ function CaseDetailScreen() {
   const { colors } = useTheme();
   const { content } = useContent();
   const { showModal } = useModal();
-  const { value: caseData, status: caseStatus } = useAPI('cases$getCaseById', {
+  const { currentUser } = useDataBank();
+  const {
+    value: caseData,
+    status: caseStatus,
+    refresh: refreshCase,
+  } = useAPI('cases$getCaseById', {
+    caseId: id,
+  });
+  const {
+    value: historyEvents,
+    status: historyStatus,
+    refresh: refreshHistory,
+  } = useAPI('cases$getCaseHistory', {
+    caseId: id,
+  });
+  const {
+    value: recommendations,
+    status: recommendationsStatus,
+    refresh: refreshRecommendations,
+  } = useAPI('cases$getRecommendations', {
     caseId: id,
   });
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
-  const [isLiked, setIsLiked] = useState(false);
+  const [localLikeState, setLocalLikeState] = useState<{
+    likes: number;
+    liked: boolean;
+  } | null>(null);
   const [isSaved, setIsSaved] = useState(false);
   const [selectedImage, setSelectedImage] =
     useState<APITypes.Cases.CaseImage | null>(null);
 
   const handleLike = async () => {
-    await callAPI('cases$likeCase', {
+    const result = await callAPI('cases$likeCase', {
       params: {
         caseId: id,
       },
       body: undefined,
     });
-    setIsLiked(!isLiked);
+    if (result.status === APIStatus.success && result.value) {
+      setLocalLikeState({
+        likes: result.value.likes,
+        liked: Boolean(result.value.liked),
+      });
+    }
   };
+  const isLiked =
+    localLikeState?.liked ??
+    Boolean(caseData?.likedBy?.some((user) => user.id === currentUser?.id));
+  const likesCount = localLikeState?.likes ?? caseData?.likes ?? 0;
 
   const handleSave = () => {
     setIsSaved(!isSaved);
@@ -100,8 +133,12 @@ function CaseDetailScreen() {
     }
   };
 
-  const handleReply = (commentId: string, authorName: string) => {
-    setReplyingTo({ id: commentId, name: authorName });
+  const handleReply = (
+    commentId: string,
+    authorName: string,
+    commentContent: string,
+  ) => {
+    setReplyingTo({ id: commentId, name: authorName, content: commentContent });
   };
 
   const handleImagePress = (image: APITypes.Cases.CaseImage) => {
@@ -110,6 +147,66 @@ function CaseDetailScreen() {
 
   const closeImageViewer = () => {
     setSelectedImage(null);
+  };
+
+  const handleExportCase = async () => {
+    const result = await callAPI('cases$exportCase', { caseId: id });
+    if (result.status === APIStatus.success && result.value) {
+      showModal({
+        title: content('cases.exportSuccessTitle'),
+        message: content('cases.exportSuccessMessage', {
+          auditCount: result.value.auditEvents.length,
+        }),
+        icon: 'download-outline',
+        iconColor: colors.primary[500],
+        buttons: [{ text: 'OK', primary: true }],
+      });
+      return;
+    }
+    showModal({
+      title: content('cases.exportFailedTitle'),
+      message: content('cases.exportFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: 'OK', primary: true }],
+    });
+  };
+
+  const handleApproveRecommendation = async (recommendationId: number) => {
+    const result = await callAPI('cases$approveRecommendation', {
+      params: { caseId: id },
+      body: { recommendationId },
+    });
+    if (result.status === APIStatus.success) {
+      await refreshRecommendations();
+      return;
+    }
+    showModal({
+      title: content('cases.recommendationApprovalFailed'),
+      message: content('cases.recommendationApprovalFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: 'OK', primary: true }],
+    });
+  };
+
+  const handleStateTransition = async (toState: APITypes.Cases.CaseStatus) => {
+    const result = await callAPI('cases$changeCaseState', {
+      params: { caseId: id },
+      body: { toState },
+    });
+    if (result.status === APIStatus.success) {
+      await refreshCase();
+      await refreshHistory();
+      return;
+    }
+    showModal({
+      title: content('cases.workflowUpdateFailed'),
+      message: content('cases.workflowUpdateFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: 'OK', primary: true }],
+    });
   };
 
   if (caseStatus === APIStatus.success && !caseData) {
@@ -189,9 +286,22 @@ function CaseDetailScreen() {
               />
 
               <CaseTags tags={caseData.tags} />
+              <CaseManagementPanels
+                caseData={caseData}
+                historyEvents={historyEvents}
+                historyStatus={historyStatus}
+                recommendations={recommendations}
+                recommendationsStatus={recommendationsStatus}
+                currentUserRole={currentUser?.role}
+                colors={colors}
+                content={content}
+                onApproveRecommendation={handleApproveRecommendation}
+                onStateTransition={handleStateTransition}
+                onExportCase={handleExportCase}
+              />
 
               <CaseEngagementBar
-                likes={caseData.likes}
+                likes={likesCount}
                 views={caseData.views}
                 commentsCount={caseData.comments.length}
                 isLiked={isLiked}
@@ -201,7 +311,11 @@ function CaseDetailScreen() {
               />
 
               {/* Comments Section */}
-              <CaseComments caseData={caseData} onReply={handleReply} />
+              <CaseComments
+                caseData={caseData}
+                onReply={handleReply}
+                onCommentsChanged={refreshCase}
+              />
             </>
           ) : null}
         </ApiStatusView>
@@ -212,6 +326,7 @@ function CaseDetailScreen() {
         <CaseComments.Input
           replyingTo={replyingTo}
           clearReplyingTo={() => setReplyingTo(null)}
+          onCommentPosted={refreshCase}
         />
       ) : null}
 

@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { Platform, View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
@@ -16,9 +17,36 @@ const Header = ({
   rightActions = [],
   transparent = false,
 }: HeaderProps) => {
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const allRightActions = rightAction ? [rightAction] : rightActions;
+  const handleBackPress = () => {
+    const canGoBack =
+      typeof (router as { canGoBack?: () => boolean }).canGoBack === 'function'
+        ? (router as { canGoBack: () => boolean }).canGoBack()
+        : false;
+
+    if (!canGoBack) {
+      router.replace('/(tabs)' as never);
+      return;
+    }
+
+    // On hard refresh deep-links in web, in-app stack may be empty.
+    if (
+      Platform.OS === 'web' &&
+      typeof window !== 'undefined' &&
+      window.history.length <= 1
+    ) {
+      router.replace('/(tabs)' as never);
+      return;
+    }
+    if (onBack) {
+      onBack();
+      return;
+    }
+    router.back();
+  };
 
   return (
     <View
@@ -37,7 +65,7 @@ const Header = ({
           {showBack && (
             <TouchableOpacity
               style={styles.backButton}
-              onPress={onBack}
+              onPress={handleBackPress}
               hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
             >
               <Ionicons

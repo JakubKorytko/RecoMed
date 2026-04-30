@@ -8,31 +8,47 @@ import Avatar from '@components/Avatar';
 import { formatDateAndTime } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import { useDataBank } from '@src/context/DataBankContext';
+import { APIStatus, callAPI } from '@api';
 import styles from './styles';
 import type { APITypes } from '@api';
 
 function CaseComments({
   caseData,
   onReply,
+  onCommentsChanged: _onCommentsChanged,
 }: {
   caseData: APITypes.Cases.MedicalCase;
-  onReply: (commentId: string, authorName: string) => void;
+  onReply: (
+    commentId: string,
+    authorName: string,
+    commentContent: string,
+  ) => void;
+  onCommentsChanged: () => Promise<void>;
 }) {
   const { colors } = useTheme();
   const { content, locale } = useContent();
-  const [likedComments, setLikedComments] = useState<Set<string>>(new Set());
+  const { currentUser } = useDataBank();
+  const [likedComments, setLikedComments] = useState<Record<string, boolean>>(
+    {},
+  );
+  const [likeCounts, setLikeCounts] = useState<Record<string, number>>({});
   const router = useRouter();
 
-  const handleCommentLike = (commentId: string) => {
-    setLikedComments((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(commentId)) {
-        newSet.delete(commentId);
-      } else {
-        newSet.add(commentId);
-      }
-      return newSet;
+  const handleCommentLike = async (commentId: string) => {
+    const result = await callAPI('cases$likeComment', {
+      params: { caseId: caseData.id.toString() },
+      body: { commentId: Number(commentId) },
     });
+    if (result.status !== APIStatus.success || !result.value) {
+      return;
+    }
+    const likeResult = result.value;
+    setLikeCounts((prev) => ({ ...prev, [commentId]: likeResult.likes }));
+    setLikedComments((prev) => ({
+      ...prev,
+      [commentId]: Boolean(likeResult.liked),
+    }));
   };
 
   return (
@@ -40,111 +56,127 @@ function CaseComments({
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
         {content('cases.comments', caseData.comments.length)}
       </Text>
-      {caseData.comments.map((comment: APITypes.Cases.CaseComment) => (
-        <Card key={comment.id} style={styles.commentCard}>
-          <View style={styles.commentHeader}>
-            <TouchableOpacity
-              style={styles.commentAuthor}
-              onPress={() => router.push(`/physician/${comment.author.id}`)}
-            >
-              <Avatar
-                name={comment.author.name}
-                uri={comment.author.avatar}
-                size="sm"
-              />
-              <View style={styles.commentAuthorInfo}>
-                <Text
-                  style={[
-                    styles.commentAuthorName,
-                    { color: colors.text.primary },
-                  ]}
+      {caseData.comments.map((comment: APITypes.Cases.CaseComment) =>
+        (() => {
+          const commentId = comment.id.toString();
+          const isLiked =
+            likedComments[commentId] ??
+            Boolean(
+              comment.likedBy?.some((user) => user.id === currentUser?.id),
+            );
+          const likesCount = likeCounts[commentId] ?? comment.likes;
+          return (
+            <Card key={comment.id} style={styles.commentCard}>
+              <View style={styles.commentHeader}>
+                <TouchableOpacity
+                  style={styles.commentAuthor}
+                  onPress={() => router.push(`/physician/${comment.author.id}`)}
                 >
-                  {comment.author.name}
-                </Text>
-                <Text
-                  style={[styles.commentTime, { color: colors.text.tertiary }]}
-                >
-                  {formatDateAndTime(comment.createdAt, 'date', locale)}
-                </Text>
+                  <Avatar
+                    name={comment.author.name}
+                    uri={comment.author.avatar}
+                    size="sm"
+                  />
+                  <View style={styles.commentAuthorInfo}>
+                    <Text
+                      style={[
+                        styles.commentAuthorName,
+                        { color: colors.text.primary },
+                      ]}
+                    >
+                      {comment.author.name}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.commentTime,
+                        { color: colors.text.tertiary },
+                      ]}
+                    >
+                      {formatDateAndTime(comment.createdAt, 'date', locale)}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+                {comment.isAcceptedAnswer && (
+                  <View
+                    style={[
+                      styles.acceptedBadge,
+                      { backgroundColor: colors.success + '15' },
+                    ]}
+                  >
+                    <Ionicons
+                      name="checkmark-circle"
+                      size={14}
+                      color={colors.success}
+                    />
+                    <Text
+                      style={[styles.acceptedText, { color: colors.success }]}
+                    >
+                      {content('cases.accepted')}
+                    </Text>
+                  </View>
+                )}
               </View>
-            </TouchableOpacity>
-            {comment.isAcceptedAnswer && (
-              <View
-                style={[
-                  styles.acceptedBadge,
-                  { backgroundColor: colors.success + '15' },
-                ]}
-              >
-                <Ionicons
-                  name="checkmark-circle"
-                  size={14}
-                  color={colors.success}
-                />
-                <Text style={[styles.acceptedText, { color: colors.success }]}>
-                  {content('cases.accepted')}
-                </Text>
-              </View>
-            )}
-          </View>
-          <Text
-            style={[styles.commentContent, { color: colors.text.secondary }]}
-          >
-            {comment.content}
-          </Text>
-          <View style={styles.commentActions}>
-            <TouchableOpacity
-              style={styles.commentAction}
-              onPress={() => handleCommentLike(comment.id.toString())}
-            >
-              <Ionicons
-                name={
-                  likedComments.has(comment.id.toString())
-                    ? 'heart'
-                    : 'heart-outline'
-                }
-                size={16}
-                color={
-                  likedComments.has(comment.id.toString())
-                    ? colors.error
-                    : colors.neutral[400]
-                }
-              />
               <Text
                 style={[
-                  styles.commentActionText,
-                  { color: colors.text.tertiary },
-                  likedComments.has(comment.id.toString()) && {
-                    color: colors.error,
-                  },
+                  styles.commentContent,
+                  { color: colors.text.secondary },
                 ]}
               >
-                {comment.likes +
-                  (likedComments.has(comment.id.toString()) ? 1 : 0)}
+                {comment.content}
               </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.commentAction}
-              onPress={() =>
-                onReply(comment.id.toString(), comment.author.name)
-              }
-            >
-              <Ionicons
-                name="chatbubble-outline"
-                size={16}
-                color={colors.neutral[400]}
-              />
-              <Text
-                style={[
-                  styles.commentActionText,
-                  { color: colors.text.tertiary },
-                ]}
-              >
-                {content('cases.reply')}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </Card>
-      ))}
+              <View style={styles.commentActions}>
+                <TouchableOpacity
+                  style={styles.commentAction}
+                  onPress={() => {
+                    void handleCommentLike(comment.id.toString());
+                  }}
+                >
+                  <Ionicons
+                    name={isLiked ? 'heart' : 'heart-outline'}
+                    size={16}
+                    color={isLiked ? colors.error : colors.neutral[400]}
+                  />
+                  <Text
+                    style={[
+                      styles.commentActionText,
+                      { color: colors.text.tertiary },
+                      isLiked && {
+                        color: colors.error,
+                      },
+                    ]}
+                  >
+                    {likesCount}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.commentAction}
+                  onPress={() =>
+                    onReply(
+                      comment.id.toString(),
+                      comment.author.name,
+                      comment.content,
+                    )
+                  }
+                >
+                  <Ionicons
+                    name="chatbubble-outline"
+                    size={16}
+                    color={colors.neutral[400]}
+                  />
+                  <Text
+                    style={[
+                      styles.commentActionText,
+                      { color: colors.text.tertiary },
+                    ]}
+                  >
+                    {content('cases.reply')}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </Card>
+          );
+        })(),
+      )}
     </View>
   );
 }

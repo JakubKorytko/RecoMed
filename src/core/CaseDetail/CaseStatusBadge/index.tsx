@@ -11,10 +11,17 @@ function CaseStatusBadge({ status, isUrgent }: CaseStatusBadgeProps) {
   const { content } = useContent();
 
   const statusColors: Record<string, { bg: string; text: string }> = {
-    open: { bg: 'rgba(16, 185, 129, 0.15)', text: colors.success },
-    inReview: { bg: 'rgba(245, 158, 11, 0.15)', text: colors.warning },
-    resolved: { bg: 'rgba(59, 130, 246, 0.15)', text: colors.info },
-    archived: { bg: colors.background.tertiary, text: colors.neutral[400] },
+    draft: { bg: colors.background.tertiary, text: colors.neutral[400] },
+    in_review: { bg: 'rgba(245, 158, 11, 0.15)', text: colors.warning },
+    awaiting_clarification: {
+      bg: 'rgba(245, 158, 11, 0.15)',
+      text: colors.warning,
+    },
+    escalated: { bg: 'rgba(239, 68, 68, 0.15)', text: colors.error },
+    approved: { bg: 'rgba(16, 185, 129, 0.15)', text: colors.success },
+    updated: { bg: 'rgba(59, 130, 246, 0.15)', text: colors.info },
+    closed: { bg: colors.background.tertiary, text: colors.neutral[400] },
+    reopened: { bg: 'rgba(245, 158, 11, 0.15)', text: colors.warning },
   };
 
   return (

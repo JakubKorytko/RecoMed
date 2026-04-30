@@ -1,10 +1,13 @@
 import { useRouter } from 'expo-router';
-import { useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
+import Storage from '@src/Storage';
+import { APIStatus, callAPI } from '@api';
 import IMAGE_TYPE_ICONS from '#app/CaseNew/Context/helpers';
 import { initialState, reducer } from '#app/CaseNew/Context/state';
 import useNewCaseContent from '#app/CaseNew/Context/useNewCaseContent';
+import type { APITypes } from '@api';
 import type { UploadedImage } from '#app/CaseNew/types';
 import type {
   NewCaseActions,
@@ -25,75 +28,71 @@ function useNewCaseForm(): UseNewCaseFormReturn {
   } = useNewCaseContent();
 
   const [state, dispatch] = useReducer(reducer, initialState);
+
+  useEffect(() => {
+    const loadDraft = async () => {
+      const draft = await Storage.getItem(Storage.keys.caseDraft);
+      if (!draft) return;
+      try {
+        const parsed = JSON.parse(draft) as Partial<typeof initialState>;
+        (Object.keys(parsed) as (keyof typeof initialState)[]).forEach(
+          (key) => {
+            const value = parsed[key];
+            if (value !== undefined) {
+              if (key === 'patientGender') {
+                dispatch({
+                  type: 'setPatientGender',
+                  value: value as APITypes.Cases.PatientGender,
+                });
+                return;
+              }
+              if (key === 'symptoms') {
+                dispatch({ type: 'setSymptoms', value: value as string[] });
+                return;
+              }
+              if (key === 'tags') {
+                dispatch({ type: 'setTags', value: value as string[] });
+                return;
+              }
+              if (key === 'uploadedImages') {
+                (value as UploadedImage[]).forEach((img) => {
+                  dispatch({ type: 'addImage', value: img });
+                });
+                return;
+              }
+              dispatch({
+                type: 'setField',
+                field: key,
+                value: value as string | boolean,
+              });
+            }
+          },
+        );
+      } catch {
+        await Storage.removeItem(Storage.keys.caseDraft);
+      }
+    };
+    void loadDraft();
+  }, []);
+
+  useEffect(() => {
+    const persistDraft = async () => {
+      const payload = {
+        ...state,
+        submitting: false,
+      };
+      await Storage.setItem(Storage.keys.caseDraft, JSON.stringify(payload));
+    };
+    void persistDraft();
+  }, [state]);
   const handleUploadImage = () => {
     showModal({
       title: modals.uploadMedicalImage,
-      message: modals.chooseImageSource,
+      message: content('cases.new.imageUploadNotAvailable'),
       icon: 'camera-outline',
-      buttons: [
-        {
-          text: content('common.takePhoto'),
-          onPress: () => showImageTypeSelector('camera'),
-          primary: true,
-        },
-        {
-          text: content('common.chooseFromLibrary'),
-          onPress: () => showImageTypeSelector('library'),
-        },
-        { text: content('common.cancel'), style: 'cancel' },
-      ],
+      iconColor: colors.warning,
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
-  };
-
-  const showImageTypeSelector = (_source: 'camera' | 'library') => {
-    showModal({
-      title: modals.selectImageType,
-      message: modals.selectImageTypeMessage,
-      icon: 'document-outline',
-      buttons: [
-        {
-          text: modals.xray,
-          onPress: () => addMockImage('xray', modals.xray),
-        },
-        { text: modals.mri, onPress: () => addMockImage('mri', modals.mri) },
-        {
-          text: modals.ctScan,
-          onPress: () => addMockImage('ct', modals.ctScan),
-        },
-        {
-          text: modals.ultrasound,
-          onPress: () => addMockImage('ultrasound', modals.ultrasound),
-        },
-        { text: modals.ecg, onPress: () => addMockImage('ecg', modals.ecg) },
-        {
-          text: modals.photo,
-          onPress: () => addMockImage('photo', modals.photo),
-        },
-        {
-          text: modals.pathology,
-          onPress: () => addMockImage('pathology', modals.pathology),
-        },
-        { text: content('common.cancel'), style: 'cancel' },
-      ],
-    });
-  };
-
-  const addMockImage = (type: UploadedImage['type'], label: string) => {
-    const newImage: UploadedImage = {
-      id: `img-${Date.now()}`,
-      name: `${label}_${state.uploadedImages.length + 1}.jpg`,
-      type,
-    };
-    dispatch({ type: 'addImage', value: newImage });
-    setTimeout(() => {
-      showModal({
-        title: content('cases.new.imageUploaded'),
-        message: content('cases.new.imageUploadedMessage'),
-        icon: 'checkmark-circle',
-        iconColor: colors.success,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-    }, 100);
   };
 
   const removeImage = (id: string) => {
@@ -169,23 +168,45 @@ function useNewCaseForm(): UseNewCaseFormReturn {
     }
 
     dispatch({ type: 'setField', field: 'submitting', value: true });
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    showModal({
-      title: content('cases.new.caseSubmitted'),
-      message: content('cases.new.caseSubmittedMessage'),
-      icon: 'checkmark-circle',
-      iconColor: colors.success,
-      buttons: [
-        {
-          text: content('common.ok'),
-          onPress: () => router.back(),
-          primary: true,
-        },
-      ],
+    const result = await callAPI('cases$createCase', {
+      params: undefined,
+      body: {
+        title: state.title.trim(),
+        description: state.description.trim(),
+        patientAge: Number(state.patientAge),
+        patientGender: state.patientGender,
+        symptoms: state.symptoms,
+        currentMedications: state.currentMedications
+          .split('\n')
+          .map((m) => m.trim())
+          .filter(Boolean),
+        diagnosis: state.diagnosis.trim() || undefined,
+        proposedTreatment: state.proposedTreatment.trim() || undefined,
+        tags: state.tags,
+        isUrgent: state.isUrgent,
+        images: state.uploadedImages.map((image) => ({
+          imageUrl: '',
+          type: image.type,
+          description: image.name,
+        })),
+      },
     });
 
+    if (result.status === APIStatus.success && result.value) {
+      await Storage.removeItem(Storage.keys.caseDraft);
+      dispatch({ type: 'setField', field: 'submitting', value: false });
+      router.replace(`/case/${result.value.id}` as never);
+      return;
+    }
+
     dispatch({ type: 'setField', field: 'submitting', value: false });
+    showModal({
+      title: content('cases.new.draftSavedOfflineTitle'),
+      message: content('cases.new.draftSavedOfflineMessage'),
+      icon: 'cloud-offline-outline',
+      iconColor: colors.warning,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
   };
 
   const handleBack = () => {

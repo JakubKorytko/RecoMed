@@ -1,5 +1,5 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
@@ -7,16 +7,18 @@ import styles from '#app/Cases/CaseComments/styles';
 import Sizes from '@src/theme/sizes';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { callAPI } from '@api';
+import { APIStatus, callAPI } from '@api';
 import { useModal } from '@src/context/ModalContext';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 
 function CommentInput({
   replyingTo,
   clearReplyingTo,
+  onCommentPosted,
 }: {
   replyingTo: ReplyingTo | null;
   clearReplyingTo: () => void;
+  onCommentPosted: () => Promise<void>;
 }) {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useTheme();
@@ -25,10 +27,16 @@ function CommentInput({
   const insets = useSafeAreaInsets();
   const [newComment, setNewComment] = useState('');
 
+  useEffect(() => {
+    if (!replyingTo) return;
+    const quotedMessage = replyingTo.content.replace(/\s+/g, ' ').trim();
+    setNewComment(`@${replyingTo.name} "${quotedMessage}"\n`);
+  }, [replyingTo]);
+
   const handleComment = async () => {
     if (!newComment.trim()) return;
 
-    await callAPI('cases$addComment', {
+    const result = await callAPI('cases$addComment', {
       params: {
         caseId: id,
       },
@@ -37,19 +45,20 @@ function CommentInput({
       },
     });
 
-    // Mock adding comment
-    showModal({
-      title: content('cases.commentPosted'),
-      message: replyingTo
-        ? content('cases.replyPosted', replyingTo.name)
-        : content('cases.commentPostedMessage'),
-      icon: 'checkmark-circle',
-      iconColor: colors.success,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
+    if (result.status !== APIStatus.success || !result.value) {
+      showModal({
+        title: content('cases.commentFailedTitle'),
+        message: content('cases.commentFailedMessage'),
+        icon: 'alert-circle-outline',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
 
     setNewComment('');
     clearReplyingTo();
+    await onCommentPosted();
   };
 
   return (

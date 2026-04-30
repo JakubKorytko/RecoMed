@@ -31,7 +31,7 @@ function CaseEngagementBar({
             isLiked && { color: colors.error },
           ]}
         >
-          {likes + (isLiked ? 1 : 0)}
+          {likes}
         </Text>
       </TouchableOpacity>
       <View style={styles.button}>
