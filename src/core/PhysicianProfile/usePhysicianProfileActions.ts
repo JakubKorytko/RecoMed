@@ -3,6 +3,7 @@ import { Share } from 'react-native';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
+import { APIStatus, callAPI } from '@api';
 import type { APITypes } from '@api';
 
 type UsePhysicianProfileActionsParams = {
@@ -24,7 +25,6 @@ function usePhysicianProfileActions({
     const shareProfile = contentGroup('physician.shareProfile');
     const reportUser = contentGroup('physician.reportUser');
     const blockUser = contentGroup('physician.blockUser');
-    const reasons = contentGroup('physician.reportUser.reasons');
 
     showModal({
       title: options.title,
@@ -59,26 +59,10 @@ function usePhysicianProfileActions({
           onPress: () =>
             showModal({
               title: reportUser.title,
-              message: reportUser.message,
+              message: content('common.comingSoonMessage'),
               icon: 'flag',
               iconColor: colors.warning,
-              buttons: [
-                { text: reasons.inappropriateContent },
-                { text: reasons.spam },
-                { text: reasons.fakeProfile },
-                {
-                  text: reasons.other,
-                  onPress: () =>
-                    showModal({
-                      title: reportUser.submitted.title,
-                      message: reportUser.submitted.message,
-                      icon: 'checkmark-circle',
-                      iconColor: colors.success,
-                      buttons: [{ text: content('common.ok'), primary: true }],
-                    }),
-                },
-                { text: content('common.cancel'), style: 'cancel' },
-              ],
+              buttons: [{ text: content('common.ok'), primary: true }],
             }),
         },
         {
@@ -87,24 +71,10 @@ function usePhysicianProfileActions({
           onPress: () =>
             showModal({
               title: blockUser.title,
-              message: blockUser.message(physician.name),
+              message: content('common.comingSoonMessage'),
               icon: 'ban',
               iconColor: colors.error,
-              buttons: [
-                { text: content('common.cancel'), style: 'cancel' },
-                {
-                  text: blockUser.block,
-                  style: 'destructive',
-                  onPress: () =>
-                    showModal({
-                      title: blockUser.blocked.title,
-                      message: blockUser.blocked.message(physician.name),
-                      icon: 'checkmark-circle',
-                      iconColor: colors.success,
-                      buttons: [{ text: content('common.ok'), primary: true }],
-                    }),
-                },
-              ],
+              buttons: [{ text: content('common.ok'), primary: true }],
             }),
         },
         { text: content('common.cancel'), style: 'cancel' },
@@ -112,9 +82,23 @@ function usePhysicianProfileActions({
     });
   };
 
-  const handleMessage = () => {
+  const handleMessage = async () => {
     if (!physician) return;
-    router.push(`/chat/new-${physician.id}`);
+    const result = await callAPI('messages$startConversation', {
+      params: undefined,
+      body: { userId: physician.id.toString() },
+    });
+    if (result.status === APIStatus.success && result.value?.id) {
+      router.push(`/chat/${result.value.id}`);
+      return;
+    }
+    showModal({
+      title: content('common.comingSoonTitle'),
+      message: content('common.comingSoonMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
   };
 
   return { handleMoreOptions, handleMessage };

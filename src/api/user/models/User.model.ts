@@ -22,6 +22,8 @@ interface User {
   joinedAt: string;
   recentSearches: string[];
   verificationStatus: APITypes.User.VerificationStatus | null;
+  followers?: number[];
+  following?: number[];
   isProfileComplete: boolean;
   name: string;
 }

@@ -1,6 +1,7 @@
 // ============ User API ============
 import bindRoutes from '@api/bindRoutes';
 import { Auth } from '@api/APIWrappers';
+import Storage from '@src/Storage';
 import type { API } from '@api/internal.types';
 import type { User } from './models';
 import type { APITypes } from '@api';
@@ -22,6 +23,7 @@ const authRoutes = {
   updateProfile: '/users/update_profile/',
   completeProfile: '/users/complete_profile/',
   profileStatus: '/users/profile_status/',
+  toggleFollow: '/users/:userId/toggle_follow/',
   getRecentSearches: '/users/recent_searches/',
   logout: '/users/logout/',
 } as const;
@@ -33,11 +35,21 @@ const routes = bindRoutes({
 
 const transforms = {
   register: (data: { user: APITypes.User.User; token: string } | null) => {
-    if (data?.user) cachedCurrentUser = data.user;
+    if (data?.user) {
+      cachedCurrentUser = data.user;
+    }
+    if (data?.token) {
+      void Storage.setItem(Storage.keys.authToken, data.token);
+    }
     return data;
   },
   login: (data: { user: APITypes.User.User; token: string } | null) => {
-    if (data?.user) cachedCurrentUser = data.user;
+    if (data?.user) {
+      cachedCurrentUser = data.user;
+    }
+    if (data?.token) {
+      void Storage.setItem(Storage.keys.authToken, data.token);
+    }
     return data;
   },
   getCurrentUser: (data: APITypes.User.User | null) => {
@@ -79,13 +91,23 @@ const authApi = Auth({
 
   $getRecentSearches: routes.getRecentSearches.get<string[]>(),
 
+  $toggleFollow: routes.toggleFollow.post<
+    undefined,
+    { following: boolean; targetId: number }
+  >(),
+
   $logout: routes.logout.post<undefined, { message: string }>(),
 }) satisfies API;
 
 // Public endpoints (no auth required)
 const publicApi = {
   $register: routes.register.post<
-    { username: string; password: string; email: string },
+    {
+      username: string;
+      password: string;
+      passwordConfirm: string;
+      email: string;
+    },
     { user: APITypes.User.User; token: string }
   >(transforms.register),
 
@@ -101,8 +123,19 @@ const publicApi = {
   $searchPhysicians: routes.searchPhysicians.get<APITypes.User.User[]>(),
 };
 
+const logoutAndClearSession = async (
+  args: Parameters<typeof authApi.$logout>[0],
+  options?: RequestInit,
+) => {
+  const response = await authApi.$logout(args, options);
+  cachedCurrentUser = null;
+  void Storage.removeItem(Storage.keys.authToken);
+  return response;
+};
+
 const userApi = {
   ...authApi,
+  $logout: logoutAndClearSession,
   ...publicApi,
 
   get _currentUser() {

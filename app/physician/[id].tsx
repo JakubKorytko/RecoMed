@@ -14,7 +14,7 @@ import usePhysicianProfileActions from '#app/PhysicianProfile/usePhysicianProfil
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
-import { APIStatus, useAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 import styles from '#app/PhysicianProfile/PhysicianScreen/styles';
 import type { PhysicianTab } from '#app/PhysicianProfile/types';
 
@@ -29,7 +29,7 @@ function PhysicianProfileScreen() {
   const { colors } = useTheme();
   const { content } = useContent();
   const [activeTab, setActiveTab] = useState<PhysicianTab>('cases');
-  const [isFollowing, setIsFollowing] = useState(false);
+  const [followOverride, setFollowOverride] = useState<boolean | null>(null);
   const { value: physician, status: physicianStatus } = useAPI(
     'user$getUserById',
     {
@@ -48,12 +48,24 @@ function PhysicianProfileScreen() {
   });
 
   const isOwnProfile = id === currentUser?.id?.toString();
+  const isFollowing =
+    followOverride ??
+    Boolean(physician?.followers?.includes(currentUser?.id ?? -1));
   const numericId = id ? parseInt(id, 10) : undefined;
   const cases = allCases.filter((c) => c.author.id === numericId);
   const discussions = allDiscussions.filter((d) => d.author.id === numericId);
 
   const handleFollow = () => {
-    setIsFollowing((prev) => !prev);
+    if (!physician) return;
+    void (async () => {
+      const result = await callAPI('user$toggleFollow', {
+        params: { userId: physician.id.toString() },
+        body: undefined,
+      });
+      if (result.status === APIStatus.success && result.value) {
+        setFollowOverride(result.value.following);
+      }
+    })();
   };
 
   if (physicianStatus === APIStatus.success && !physician) {
@@ -119,7 +131,9 @@ function PhysicianProfileScreen() {
                 specColor={specColor}
                 isOwnProfile={isOwnProfile}
                 isFollowing={isFollowing}
-                onMessage={handleMessage}
+                onMessage={() => {
+                  void handleMessage();
+                }}
                 onFollow={handleFollow}
               />
               <PhysicianStats physician={physician} />
