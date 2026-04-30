@@ -24,7 +24,26 @@ const refs = {
       'ecg',
       'pathology',
     ),
-    status: ref('open', 'inReview', 'resolved', 'archived'),
+    status: ref(
+      'draft',
+      'in_review',
+      'awaiting_clarification',
+      'escalated',
+      'approved',
+      'updated',
+      'closed',
+      'reopened',
+    ),
+    workflowAction: ref(
+      'created',
+      'assigned',
+      'state_changed',
+      'escalated',
+      'clarification_requested',
+      'approved',
+      'closed',
+      'reopened',
+    ),
   },
   user: {
     specialization: ref(
