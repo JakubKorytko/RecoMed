@@ -46,14 +46,19 @@ const cases = {
     general: 'Ogólne',
   },
   status: {
-    open: 'Otwarty',
-    inReview: 'W ocenie',
-    resolved: 'Rozwiązany',
-    archived: 'Zarchiwizowany',
+    draft: 'Szkic',
+    in_review: 'W ocenie',
+    awaiting_clarification: 'Oczekuje doprecyzowania',
+    escalated: 'Eskalowany',
+    approved: 'Zatwierdzony',
+    updated: 'Zaktualizowany',
+    closed: 'Zamknięty',
+    reopened: 'Ponownie otwarty',
   },
   additionalFilters: {
     all: 'Wszystkie przypadki',
     myCases: 'Moje przypadki',
+    doctorQueue: 'Kolejka lekarza',
   },
   imageTypeLabels: {
     xray: 'RTG',
@@ -82,12 +87,63 @@ const cases = {
   caseNotFoundMessage: 'Przypadek nie znaleziony',
   comments: (count: number) => `Komentarze (${count})`,
   commentPosted: 'Komentarz opublikowany',
+  commentFailedTitle: 'Nie udało się opublikować komentarza',
+  commentFailedMessage:
+    'Nie można opublikować komentarza. Sprawdź połączenie i spróbuj ponownie.',
   replyPosted: (name: string) =>
     `Twoja odpowiedź do ${name} została opublikowana.`,
   commentPostedMessage: 'Twój komentarz został opublikowany.',
   replyingTo: (name: string) => `Odpowiadanie do ${name}`,
   replyTo: (name: string) => `Odpowiedz do ${name}...`,
   addComment: 'Dodaj komentarz...',
+  workflowHistory: 'Historia workflow',
+  workflowNoEvents: 'Brak zarejestrowanych zdarzeń workflow.',
+  availableTransitions: 'Dostępne zmiany statusu',
+  workflowUpdateFailed: 'Nie udało się zaktualizować workflow',
+  workflowUpdateFailedMessage:
+    'Nie można wykonać wybranej zmiany statusu. Spróbuj ponownie.',
+  workflowActions: {
+    created: 'Utworzono przypadek',
+    assigned: 'Przypisano przypadek',
+    state_changed: 'Zmieniono status',
+    escalated: 'Eskalowano przypadek',
+    clarification_requested: 'Poproszono o doprecyzowanie',
+    approved: 'Zatwierdzono przypadek',
+    closed: 'Zamknięto przypadek',
+    reopened: 'Ponownie otwarto przypadek',
+  },
+  finalRecommendations: 'Rekomendacje końcowe',
+  aiDraftRecommendations: 'Wersje robocze AI',
+  doctorDraftRecommendations: 'Wersje robocze lekarza',
+  approveRecommendation: 'Zatwierdź rekomendację',
+  recommendationApprovalFailed: 'Nie udało się zatwierdzić rekomendacji',
+  recommendationApprovalFailedMessage:
+    'Nie można zatwierdzić tej rekomendacji. Sprawdź ostrzeżenia lub brakujące dane.',
+  confidenceLabel: ({ confidence }: { confidence: number }) =>
+    `Pewność: ${confidence}%`,
+  approvedBy: ({ name }: { name: string }) => `Zatwierdził: ${name}`,
+  draftBy: ({ name }: { name: string }) => `Wersja robocza: ${name}`,
+  warningStates: {
+    none: 'Brak ostrzeżeń',
+    missing_context: 'Ostrzeżenie: brak kontekstu',
+    high_risk_drug: 'Ostrzeżenie: lek wysokiego ryzyka',
+    contraindicated: 'Ostrzeżenie: przeciwwskazane',
+  },
+  complianceTitle: 'Zgodność i udostępnianie',
+  consentToShare: ({ value }: { value: string }) =>
+    `Zgoda na udostępnianie: ${value}`,
+  deidentified: ({ value }: { value: string }) =>
+    `Dane zanonimizowane: ${value}`,
+  legalHold: ({ value }: { value: string }) => `Blokada prawna: ${value}`,
+  yes: 'Tak',
+  no: 'Nie',
+  exportCaseReport: 'Eksportuj raport zgodności przypadku',
+  exportSuccessTitle: 'Wyeksportowano przypadek',
+  exportSuccessMessage: ({ auditCount }: { auditCount: number }) =>
+    `Eksport zakończony. Liczba zdarzeń audytowych: ${auditCount}.`,
+  exportFailedTitle: 'Nieudany eksport',
+  exportFailedMessage:
+    'Nie można wyeksportować raportu przypadku. Sprawdź uprawnienia i spróbuj ponownie.',
   accepted: 'Zaakceptowane',
   reply: 'Odpowiedz',
   new: {
@@ -111,6 +167,11 @@ const cases = {
     ),
     imageUploaded: 'Obraz przesłany',
     imageUploadedMessage: 'Obraz medyczny został pomyślnie przesłany.',
+    imageUploadNotAvailable:
+      'Przesyłanie obrazów medycznych nie jest jeszcze dostępne. Nadal możesz przesłać przypadek bez obrazów.',
+    draftSavedOfflineTitle: 'Wersja robocza zapisana lokalnie',
+    draftSavedOfflineMessage:
+      'Wysłanie nie powiodło się. Wersja robocza została zapisana lokalnie i pozostanie dostępna.',
     urgentPriorityMessage: 'Pilne przypadki mają priorytetową widoczność',
     caseTitlePlaceholder: 'Krótki, opisowy tytuł przypadku',
     addCustomSymptom: 'Dodaj niestandardowy objaw',

@@ -77,6 +77,15 @@ const privacyAndSecurity = {
   sendLink: 'Send Link',
   ok: 'OK',
   signOutAll: 'Sign Out All',
+  auditAndRetentionTitle: 'Audit and Retention',
+  auditAndRetentionMessage: merge(
+    'Clinical case actions are recorded in structured audit events (who, what, when, and changes).',
+    'Case deletion uses a soft-delete flow so audit history remains available, and legal-hold records are excluded from retention deletion.',
+  ),
+  consentAndDeidentificationMessage: merge(
+    'Case records include consent-to-share and de-identification flags for compliance review and controlled sharing.',
+    'Admin/compliance users can export case-level compliance reports when permitted.',
+  ),
 } as const;
 
 export default privacyAndSecurity;

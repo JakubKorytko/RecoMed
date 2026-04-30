@@ -79,6 +79,15 @@ const privacyAndSecurity = {
   sendLink: 'Wyślij link',
   ok: 'OK',
   signOutAll: 'Wyloguj wszystkie',
+  auditAndRetentionTitle: 'Audyt i retencja',
+  auditAndRetentionMessage: merge(
+    'Działania kliniczne na przypadkach są zapisywane jako strukturalne zdarzenia audytowe (kto, co, kiedy i jakie zmiany).',
+    'Usuwanie przypadków korzysta z soft-delete, aby zachować historię audytu, a rekordy z blokadą prawną są pomijane przez retencje.',
+  ),
+  consentAndDeidentificationMessage: merge(
+    'Rekordy przypadów zawieraja flagi zgody na udostepnianie oraz anonimizacji do celów zgodności i kontrolowanego udostępniania.',
+    'Użytkownicy admin/compliance mogą eksportować raporty zgodności przypadku, jeśli mają uprawnienia.',
+  ),
 } as const;
 
 export default privacyAndSecurity;
