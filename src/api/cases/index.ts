@@ -9,6 +9,7 @@ const publicRoutes = {
   getAllCases: '/cases/',
   getCaseById: '/cases/:caseId/',
   getUrgentCases: '/cases/urgent/',
+  getDoctorQueue: '/cases/doctor_queue/',
   getCasesBySpecialization:
     '/cases/by_specialization/?specialization=:specialization',
 } as const;
@@ -16,8 +17,18 @@ const publicRoutes = {
 const authRoutes = {
   getMyCases: '/cases/my_cases/',
   createCase: '/cases/',
-  addComment: '/cases/:caseId/comments/',
+  addComment: '/cases/:caseId/add_comment/',
+  likeComment: '/cases/:caseId/like_comment/',
   likeCase: '/cases/:caseId/like/',
+  getCaseHistory: '/cases/:caseId/history/',
+  changeCaseState: '/cases/:caseId/change_state/',
+  getRecommendations: '/cases/:caseId/recommendations/',
+  createRecommendation: '/cases/:caseId/recommendations/',
+  approveRecommendation: '/cases/:caseId/approve_recommendation/',
+  overrideRecommendation: '/cases/:caseId/override_recommendation/',
+  getRecommendationEvents: '/cases/:caseId/recommendation_events/',
+  getAuditEvents: '/cases/:caseId/audit_events/',
+  exportCase: '/cases/:caseId/export_case/',
 } as const;
 
 const routes = bindRoutes({
@@ -36,7 +47,7 @@ const transforms = {
   },
   addComment: (comment: APITypes.Cases.CaseComment | null) =>
     !!comment && !!comment.content,
-  likeCase: (data: LikesObject | null) => !!data && !!data.likes,
+  likeCase: (data: LikesObject | null) => data,
 };
 
 // Auth required endpoints
@@ -44,7 +55,23 @@ const authApi = Auth({
   $getMyCases: routes.getMyCases.get<APITypes.Cases.MedicalCase[]>(),
 
   $createCase: routes.createCase.post<
-    Partial<APITypes.Cases.MedicalCase>,
+    {
+      title: string;
+      description: string;
+      patientAge: number;
+      patientGender: APITypes.Cases.PatientGender;
+      symptoms: string[];
+      currentMedications: string[];
+      diagnosis?: string;
+      proposedTreatment?: string;
+      tags: string[];
+      isUrgent: boolean;
+      images: {
+        imageUrl: string;
+        type: APITypes.Cases.CaseImageType;
+        description: string;
+      }[];
+    },
     APITypes.Cases.MedicalCase
   >(),
 
@@ -54,9 +81,72 @@ const authApi = Auth({
     boolean
   >(transforms.addComment),
 
-  $likeCase: routes.likeCase.post<undefined, LikesObject, boolean>(
+  $likeCase: routes.likeCase.post<undefined, LikesObject, LikesObject | null>(
     transforms.likeCase,
   ),
+
+  $likeComment: routes.likeComment.post<
+    { commentId: number },
+    LikesObject,
+    LikesObject | null
+  >((data) => data),
+
+  $getCaseHistory:
+    routes.getCaseHistory.get<APITypes.Cases.CaseWorkflowEvent[]>(),
+
+  $changeCaseState: routes.changeCaseState.patch<
+    {
+      toState: APITypes.Cases.CaseStatus;
+      reason?: string;
+    },
+    APITypes.Cases.MedicalCase
+  >(),
+
+  $getRecommendations:
+    routes.getRecommendations.get<APITypes.Cases.RecommendationDraft[]>(),
+
+  $createRecommendation: routes.createRecommendation.post<
+    {
+      text: string;
+      rationale: string;
+      confidence: number;
+      citations: string[];
+      modelMeta: Record<string, unknown>;
+      sourceTimestamps: string[];
+      createdBy: 'ai' | 'doctor';
+    },
+    APITypes.Cases.RecommendationDraft
+  >(),
+
+  $approveRecommendation: routes.approveRecommendation.post<
+    { recommendationId: number },
+    APITypes.Cases.RecommendationDraft
+  >(),
+
+  $overrideRecommendation: routes.overrideRecommendation.post<
+    {
+      recommendationId: number;
+      text: string;
+      rationale?: string;
+      confidence?: number;
+      citations?: string[];
+    },
+    APITypes.Cases.RecommendationDraft
+  >(),
+
+  $getRecommendationEvents:
+    routes.getRecommendationEvents.get<
+      APITypes.Cases.RecommendationReviewEvent[]
+    >(),
+
+  $getAuditEvents: routes.getAuditEvents.get<APITypes.Cases.AuditEvent[]>(),
+
+  $exportCase: routes.exportCase.get<{
+    case: APITypes.Cases.MedicalCase;
+    workflowEvents: APITypes.Cases.CaseWorkflowEvent[];
+    recommendations: APITypes.Cases.RecommendationDraft[];
+    auditEvents: APITypes.Cases.AuditEvent[];
+  }>(),
 }) satisfies API;
 
 // Public endpoints (no auth required)
@@ -69,6 +159,8 @@ const publicApi = {
   $getCaseById: routes.getCaseById.get<APITypes.Cases.MedicalCase>(),
 
   $getUrgentCases: routes.getUrgentCases.get<APITypes.Cases.MedicalCase[]>(),
+
+  $getDoctorQueue: routes.getDoctorQueue.get<APITypes.Cases.MedicalCase[]>(),
 
   $getCasesBySpecialization:
     routes.getCasesBySpecialization.get<APITypes.Cases.MedicalCase[]>(),

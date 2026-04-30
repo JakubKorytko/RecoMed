@@ -2,6 +2,7 @@ import type { APITypes } from '@api';
 
 type LikesObject = {
   likes: number;
+  liked?: boolean;
 };
 
 type ContentObject = {

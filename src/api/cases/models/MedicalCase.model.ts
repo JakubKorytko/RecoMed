@@ -13,15 +13,25 @@ interface MedicalCase {
   proposedTreatment?: string;
   images: APITypes.Cases.CaseImage[];
   status: CaseStatus;
+  allowedTransitions?: CaseStatus[];
   author: APITypes.User.User;
+  owner?: APITypes.User.User | null;
+  currentAssignee?: APITypes.User.User | null;
+  secondOpinionAssignee?: APITypes.User.User | null;
+  escalationReason?: string;
   contributors: APITypes.User.User[];
   comments: APITypes.Cases.CaseComment[];
+  likedBy?: APITypes.User.User[];
   tags: string[];
   createdAt: string;
   updatedAt: string;
   views: number;
   likes: number;
   isUrgent: boolean;
+  consentToShare?: boolean;
+  isDeidentified?: boolean;
+  legalHold?: boolean;
+  retentionUntil?: string | null;
 }
 
 export default MedicalCase;
