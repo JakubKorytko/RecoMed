@@ -12,56 +12,129 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { APIStatus, callAPI } from '@api';
+import Storage from '@src/Storage';
 import { useTheme } from '@src/context/ThemeContext';
-import { useModal } from '@src/context/ModalContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 function RegisterScreen() {
   const router = useRouter();
   const { colors } = useTheme();
-  const { showModal } = useModal();
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<{
+    username?: string;
+    email?: string;
+    password?: string;
+  }>({});
+  const [formError, setFormError] = useState<string | null>(null);
 
-  const getErrorMessage = (payload: unknown) => {
-    if (typeof payload === 'string' && payload.trim()) return payload;
+  const toUserFieldLabel = (field: string) => {
+    if (field === 'username') return 'Username';
+    if (field === 'email') return 'Email';
+    if (field === 'password') return 'Password';
+    return '';
+  };
+
+  const parseServerErrors = (payload: unknown) => {
+    const nextFieldErrors: {
+      username?: string;
+      email?: string;
+      password?: string;
+    } = {};
+    let nextFormError: string | null = null;
+
+    if (typeof payload === 'string' && payload.trim()) {
+      nextFormError = payload;
+      return { fieldErrors: nextFieldErrors, formError: nextFormError };
+    }
 
     if (payload && typeof payload === 'object') {
       const entries = Object.entries(payload as Record<string, unknown>);
-      const messages = entries
-        .map(([field, value]) => {
+
+      entries.forEach(([field, value]) => {
+        const normalizedField =
+          field === 'password_confirm' || field === 'passwordConfirm'
+            ? 'password'
+            : field;
+
+        const getMessage = () => {
           if (Array.isArray(value) && value.length > 0) {
-            return `${field}: ${value.join(', ')}`;
+            return value.join(', ');
           }
           if (typeof value === 'string') {
-            return field === 'error' ? value : `${field}: ${value}`;
+            return value;
           }
           return null;
-        })
-        .filter((message): message is string => Boolean(message));
+        };
 
-      if (messages.length > 0) {
-        return messages.join('\n');
-      }
+        const message = getMessage();
+        if (!message) return;
+
+        if (
+          normalizedField === 'username' ||
+          normalizedField === 'email' ||
+          normalizedField === 'password'
+        ) {
+          const key = normalizedField;
+          const existing = nextFieldErrors[key];
+          if (!existing) {
+            nextFieldErrors[key] = message;
+            return;
+          }
+          if (!existing.includes(message)) {
+            nextFieldErrors[key] = `${existing} ${message}`;
+          }
+          return;
+        }
+
+        if (!nextFormError) {
+          const label = toUserFieldLabel(normalizedField);
+          nextFormError = label ? `${label}: ${message}` : message;
+          return;
+        }
+        if (!nextFormError.includes(message)) {
+          nextFormError = `${nextFormError}\n${message}`;
+        }
+      });
     }
 
-    return 'Could not create account. Please try again.';
+    if (
+      !nextFieldErrors.username &&
+      !nextFieldErrors.email &&
+      !nextFieldErrors.password &&
+      !nextFormError
+    ) {
+      nextFormError = 'Could not create account. Please try again.';
+    }
+
+    return { fieldErrors: nextFieldErrors, formError: nextFormError };
   };
 
   const handleRegister = async () => {
-    if (!username.trim() || !email.trim() || !password.trim()) {
-      showModal({
-        title: 'Missing fields',
-        message: 'Enter username, email, and password.',
-        icon: 'alert-circle-outline',
-        iconColor: colors.warning,
-        buttons: [{ text: 'OK', primary: true }],
-      });
+    const nextErrors: {
+      username?: string;
+      email?: string;
+      password?: string;
+    } = {};
+    if (!username.trim()) {
+      nextErrors.username = 'Username is required.';
+    }
+    if (!email.trim()) {
+      nextErrors.email = 'Email is required.';
+    }
+    if (!password.trim()) {
+      nextErrors.password = 'Password is required.';
+    }
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      setFormError(null);
       return;
     }
+
+    setFormError(null);
     setSubmitting(true);
     const result = await callAPI('user$register', {
       params: undefined,
@@ -73,18 +146,18 @@ function RegisterScreen() {
       },
     });
     if (result.status === APIStatus.success && result.value?.token) {
-      router.replace('/(tabs)');
+      await Storage.removeItem(Storage.keys.authToken);
+      router.replace({
+        pathname: '/login',
+        params: { username: username.trim() },
+      });
       setSubmitting(false);
       return;
     }
 
-    showModal({
-      title: 'Registration failed',
-      message: getErrorMessage(result.error),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: 'OK', primary: true }],
-    });
+    const serverErrors = parseServerErrors(result.error);
+    setFieldErrors(serverErrors.fieldErrors);
+    setFormError(serverErrors.formError);
     setSubmitting(false);
   };
 
@@ -123,9 +196,22 @@ function RegisterScreen() {
             placeholder="Username"
             placeholderTextColor={colors.text.tertiary}
             value={username}
-            onChangeText={setUsername}
+            onChangeText={(value) => {
+              setUsername(value);
+              if (fieldErrors.username) {
+                setFieldErrors((prev) => ({ ...prev, username: undefined }));
+              }
+            }}
             autoCapitalize="none"
+            autoComplete="username-new"
+            textContentType="username"
+            returnKeyType="next"
           />
+          {fieldErrors.username ? (
+            <Text style={[styles.inlineError, { color: colors.error }]}>
+              {fieldErrors.username}
+            </Text>
+          ) : null}
           <TextInput
             style={[
               styles.input,
@@ -137,10 +223,23 @@ function RegisterScreen() {
             placeholder="Email"
             placeholderTextColor={colors.text.tertiary}
             value={email}
-            onChangeText={setEmail}
+            onChangeText={(value) => {
+              setEmail(value);
+              if (fieldErrors.email) {
+                setFieldErrors((prev) => ({ ...prev, email: undefined }));
+              }
+            }}
             autoCapitalize="none"
             keyboardType="email-address"
+            autoComplete="email"
+            textContentType="emailAddress"
+            returnKeyType="next"
           />
+          {fieldErrors.email ? (
+            <Text style={[styles.inlineError, { color: colors.error }]}>
+              {fieldErrors.email}
+            </Text>
+          ) : null}
           <TextInput
             style={[
               styles.input,
@@ -152,9 +251,30 @@ function RegisterScreen() {
             placeholder="Password"
             placeholderTextColor={colors.text.tertiary}
             value={password}
-            onChangeText={setPassword}
+            onChangeText={(value) => {
+              setPassword(value);
+              if (fieldErrors.password) {
+                setFieldErrors((prev) => ({ ...prev, password: undefined }));
+              }
+            }}
             secureTextEntry
+            autoComplete="new-password"
+            textContentType="newPassword"
+            returnKeyType="go"
+            onSubmitEditing={() => {
+              void handleRegister();
+            }}
           />
+          {fieldErrors.password ? (
+            <Text style={[styles.inlineError, { color: colors.error }]}>
+              {fieldErrors.password}
+            </Text>
+          ) : null}
+          {formError ? (
+            <Text style={[styles.formError, { color: colors.error }]}>
+              {formError}
+            </Text>
+          ) : null}
           <TouchableOpacity
             style={[styles.button, { backgroundColor: colors.primary[500] }]}
             onPress={() => {
@@ -219,6 +339,15 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.md,
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.md,
+  },
+  inlineError: {
+    ...Typography.body.sm,
+    marginTop: -Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.sm,
+  },
+  formError: {
+    ...Typography.body.sm,
     marginBottom: Sizes.spacing.md,
   },
   button: {

@@ -1,4 +1,4 @@
-import { Link, useRouter } from 'expo-router';
+import { Link, useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -13,17 +13,25 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { APIStatus, callAPI } from '@api';
 import { useTheme } from '@src/context/ThemeContext';
-import { useModal } from '@src/context/ModalContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
+type LoginParams = {
+  username?: string;
+};
+
 function LoginScreen() {
+  const { username: usernameFromParams } = useLocalSearchParams<LoginParams>();
   const router = useRouter();
   const { colors } = useTheme();
-  const { showModal } = useModal();
-  const [username, setUsername] = useState('');
+  const [username, setUsername] = useState(usernameFromParams ?? '');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<{
+    username?: string;
+    password?: string;
+  }>({});
+  const [formError, setFormError] = useState<string | null>(null);
 
   const getErrorMessage = (payload: unknown) => {
     if (typeof payload === 'string' && payload.trim()) return payload;
@@ -39,16 +47,20 @@ function LoginScreen() {
   };
 
   const handleLogin = async () => {
-    if (!username.trim() || !password.trim()) {
-      showModal({
-        title: 'Missing credentials',
-        message: 'Enter both username and password.',
-        icon: 'alert-circle-outline',
-        iconColor: colors.warning,
-        buttons: [{ text: 'OK', primary: true }],
-      });
+    const nextErrors: { username?: string; password?: string } = {};
+    if (!username.trim()) {
+      nextErrors.username = 'Username is required.';
+    }
+    if (!password.trim()) {
+      nextErrors.password = 'Password is required.';
+    }
+    setFieldErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      setFormError(null);
       return;
     }
+
+    setFormError(null);
     setSubmitting(true);
     try {
       const result = await callAPI('user$login', {
@@ -59,13 +71,7 @@ function LoginScreen() {
         router.replace('/(tabs)');
         return;
       }
-      showModal({
-        title: 'Login failed',
-        message: getErrorMessage(result.error),
-        icon: 'alert-circle-outline',
-        iconColor: colors.error,
-        buttons: [{ text: 'OK', primary: true }],
-      });
+      setFormError(getErrorMessage(result.error));
     } finally {
       setSubmitting(false);
     }
@@ -106,9 +112,22 @@ function LoginScreen() {
             placeholder="Username"
             placeholderTextColor={colors.text.tertiary}
             value={username}
-            onChangeText={setUsername}
+            onChangeText={(value) => {
+              setUsername(value);
+              if (fieldErrors.username) {
+                setFieldErrors((prev) => ({ ...prev, username: undefined }));
+              }
+            }}
             autoCapitalize="none"
+            autoComplete="username"
+            textContentType="username"
+            returnKeyType="next"
           />
+          {fieldErrors.username ? (
+            <Text style={[styles.inlineError, { color: colors.error }]}>
+              {fieldErrors.username}
+            </Text>
+          ) : null}
           <TextInput
             style={[
               styles.input,
@@ -120,9 +139,30 @@ function LoginScreen() {
             placeholder="Password"
             placeholderTextColor={colors.text.tertiary}
             value={password}
-            onChangeText={setPassword}
+            onChangeText={(value) => {
+              setPassword(value);
+              if (fieldErrors.password) {
+                setFieldErrors((prev) => ({ ...prev, password: undefined }));
+              }
+            }}
             secureTextEntry
+            autoComplete="current-password"
+            textContentType="password"
+            returnKeyType="go"
+            onSubmitEditing={() => {
+              void handleLogin();
+            }}
           />
+          {fieldErrors.password ? (
+            <Text style={[styles.inlineError, { color: colors.error }]}>
+              {fieldErrors.password}
+            </Text>
+          ) : null}
+          {formError ? (
+            <Text style={[styles.formError, { color: colors.error }]}>
+              {formError}
+            </Text>
+          ) : null}
           <TouchableOpacity
             style={[styles.button, { backgroundColor: colors.primary[500] }]}
             onPress={() => {
@@ -187,6 +227,15 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.md,
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.md,
+  },
+  inlineError: {
+    ...Typography.body.sm,
+    marginTop: -Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.sm,
+  },
+  formError: {
+    ...Typography.body.sm,
     marginBottom: Sizes.spacing.md,
   },
   button: {

@@ -4,7 +4,7 @@ import Storage from '@src/Storage';
 import type { EmptyObject, Entries } from 'type-fest';
 import type { RouteParams } from '@api/internal.types';
 
-const defaultHeaders: HeadersInit & { Authorization?: string } = {
+const defaultHeaders: HeadersInit = {
   'Content-Type': 'application/json',
 };
 
@@ -95,17 +95,18 @@ async function apiRequest<T extends object>(
 ) {
   const url = `${values.apiUrl}${endpoint}`;
 
-  // Add auth token if available (implement auth later)
+  // Build per-request headers to avoid leaking stale auth across sessions.
   const token = await Storage.getItem(Storage.keys.authToken);
-  if (token) {
-    defaultHeaders['Authorization'] = `Token ${token}`;
-  }
+  const authHeaders: HeadersInit = token
+    ? { Authorization: `Token ${token}` }
+    : {};
 
   const response = await fetch(url, {
     ...options,
     headers: {
       method: options.method || 'GET',
       ...defaultHeaders,
+      ...authHeaders,
       ...options.headers,
     },
   });
