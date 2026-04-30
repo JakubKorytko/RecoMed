@@ -73,7 +73,6 @@ function CaseDetailScreen() {
     likes: number;
     liked: boolean;
   } | null>(null);
-  const [isSaved, setIsSaved] = useState(false);
   const [selectedImage, setSelectedImage] =
     useState<APITypes.Cases.CaseImage | null>(null);
 
@@ -97,17 +96,12 @@ function CaseDetailScreen() {
   const likesCount = localLikeState?.likes ?? caseData?.likes ?? 0;
 
   const handleSave = () => {
-    setIsSaved(!isSaved);
     showModal({
-      title: isSaved
-        ? content('cases.removedFromSaved')
-        : content('cases.caseSaved'),
-      message: isSaved
-        ? content('cases.caseRemovedFromSaved')
-        : content('cases.caseSavedMessage'),
-      icon: isSaved ? 'bookmark-outline' : 'bookmark',
-      iconColor: colors.primary[500],
-      buttons: [{ text: 'OK', primary: true }],
+      title: content('common.comingSoonTitle'),
+      message: content('common.comingSoonMessage'),
+      icon: 'bookmark-outline',
+      iconColor: colors.warning,
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
   };
 
@@ -224,7 +218,7 @@ function CaseDetailScreen() {
         onBack={() => router.back()}
         rightActions={[
           {
-            icon: isSaved ? 'bookmark' : 'bookmark-outline',
+            icon: 'bookmark-outline',
             onPress: handleSave,
           },
           {

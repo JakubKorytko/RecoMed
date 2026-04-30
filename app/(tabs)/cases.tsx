@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import { usePathname, useRouter } from 'expo-router';
+import React, { useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
@@ -26,6 +26,7 @@ import type { APITypes } from '@api';
 import type { SortFilter } from '@src/types/filters';
 
 function CasesScreen() {
+  const pathname = usePathname();
   const router = useRouter();
   const { currentUser } = useDataBank();
   const { colors } = useTheme();
@@ -58,6 +59,16 @@ function CasesScreen() {
     await refetchDoctorQueue();
     setRefreshing(false);
   };
+
+  useEffect(() => {
+    const onCasesRoute = pathname === '/cases' || pathname === '/(tabs)/cases';
+    if (!onCasesRoute) {
+      return;
+    }
+    void refetchCases();
+    void refetchMyCases();
+    void refetchDoctorQueue();
+  }, [pathname, refetchCases, refetchMyCases, refetchDoctorQueue]);
 
   const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
     router.push(`/case/${caseData.id}`);

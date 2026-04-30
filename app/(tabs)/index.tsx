@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import { usePathname, useRouter } from 'expo-router';
+import React, { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
@@ -24,6 +24,7 @@ const emptyStats = {
 } as const satisfies APITypes.Stats.CommunityStats;
 
 function HomeScreen() {
+  const pathname = usePathname();
   const router = useRouter();
   const { currentUser, currentUserStatus } = useDataBank();
   const { colors } = useTheme();
@@ -52,6 +53,16 @@ function HomeScreen() {
     await refetchStats();
     setRefreshing(false);
   };
+
+  useEffect(() => {
+    const onHomeRoute = pathname === '/' || pathname === '/(tabs)';
+    if (!onHomeRoute) {
+      return;
+    }
+    void refetchFeedData();
+    void refetchNotifCount();
+    void refetchStats();
+  }, [pathname, refetchFeedData, refetchNotifCount, refetchStats]);
 
   const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
     router.push(`/case/${caseData.id}`);

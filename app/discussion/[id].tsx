@@ -6,6 +6,7 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Share,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -141,14 +142,22 @@ function DiscussionDetailScreen() {
     });
   };
 
-  const handleShare = () => {
-    showModal({
-      title: content('common.comingSoonTitle'),
-      message: content('common.comingSoonMessage'),
-      icon: 'share-outline',
-      iconColor: colors.primary[500],
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
+  const handleShare = async () => {
+    if (!discussion) return;
+    try {
+      await Share.share({
+        title: discussion.title,
+        message: `${discussion.title}\n\n${discussion.content}`,
+      });
+    } catch (_) {
+      showModal({
+        title: content('discussions.new.discussionFailedTitle'),
+        message: content('discussions.new.discussionFailedMessage'),
+        icon: 'alert-circle-outline',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+    }
   };
 
   if (discussionStatus === APIStatus.success && !discussion) {
@@ -189,7 +198,12 @@ function DiscussionDetailScreen() {
         onBack={() => router.back()}
         rightActions={[
           { icon: 'bookmark-outline', onPress: handleBookmark },
-          { icon: 'share-outline', onPress: handleShare },
+          {
+            icon: 'share-outline',
+            onPress: () => {
+              void handleShare();
+            },
+          },
         ]}
       />
 

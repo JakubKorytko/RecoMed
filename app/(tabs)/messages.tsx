@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import { usePathname, useRouter } from 'expo-router';
+import React, { useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
@@ -23,6 +23,7 @@ import { callAPI, useAPI } from '@api';
 import type { APITypes } from '@api';
 
 function MessagesScreen() {
+  const pathname = usePathname();
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -46,6 +47,7 @@ function MessagesScreen() {
   };
 
   const handleSelectPhysician = (physician: APITypes.User.User) => {
+    setNewMessageModalVisible(false);
     router.push(`/chat/new-${physician.id}`);
   };
 
@@ -55,6 +57,16 @@ function MessagesScreen() {
     await refetchPhysicians();
     setRefreshing(false);
   };
+
+  useEffect(() => {
+    const onMessagesRoute =
+      pathname === '/messages' || pathname === '/(tabs)/messages';
+    if (!onMessagesRoute) {
+      return;
+    }
+    void refetchConversations();
+    void refetchPhysicians();
+  }, [pathname, refetchConversations, refetchPhysicians]);
 
   const handleNewConversation = async (physician: APITypes.User.User) => {
     // In a real app, this would create or find existing conversation
