@@ -19,6 +19,7 @@ import {
   createSignOutModal,
 } from '#app/Profile/Modals/helpers';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
+import { shouldShowVerificationSection } from '@src/utils/featureFlags';
 import { useDataBank } from '@src/context/DataBankContext';
 import { APIStatus, useAPI, callAPI } from '@api';
 import { getContent } from '@src/content';
@@ -37,6 +38,7 @@ function ProfileScreen() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
+  const showExtendedProfile = shouldShowVerificationSection();
   const { value: stats, status: statsStatus } = useAPI('stats$getUserStats', {
     weak: true,
     userId: currentUser?.id?.toString(),
@@ -124,6 +126,70 @@ function ProfileScreen() {
     );
   };
 
+  const handleChangePassword = () => {
+    showModal({
+      title: content('privacyAndSecurity.changePassword'),
+      message: content('privacyAndSecurity.changePasswordMessage'),
+      icon: 'key-outline',
+      buttons: [
+        { text: content('privacyAndSecurity.cancel'), style: 'cancel' },
+        {
+          text: content('privacyAndSecurity.sendLink'),
+          primary: true,
+          onPress: () =>
+            showModal({
+              title: content('privacyAndSecurity.emailSent'),
+              message: content('privacyAndSecurity.emailSentMessage'),
+              icon: 'mail-outline',
+              iconColor: colors.success,
+              buttons: [
+                { text: content('privacyAndSecurity.ok'), primary: true },
+              ],
+            }),
+        },
+      ],
+    });
+  };
+
+  const handleDeleteAccount = () => {
+    showModal({
+      title: content('privacyAndSecurity.deleteAccountTitle'),
+      message: content('privacyAndSecurity.deleteAccountConfirmationMessage'),
+      icon: 'warning',
+      iconColor: colors.error,
+      buttons: [
+        { text: content('privacyAndSecurity.cancel'), style: 'cancel' },
+        {
+          text: content('privacyAndSecurity.deleteAccount'),
+          style: 'destructive',
+          onPress: () =>
+            showModal({
+              title: content(
+                'privacyAndSecurity.deleteAccountConfirmationTitle',
+              ),
+              message: content(
+                'privacyAndSecurity.deleteAccountConfirmationContact',
+              ),
+              icon: 'mail-outline',
+              buttons: [
+                { text: content('privacyAndSecurity.ok'), primary: true },
+              ],
+            }),
+        },
+      ],
+    });
+  };
+
+  const handleDataProtectionInfo = () => {
+    showModal({
+      title: content('privacyAndSecurity.yourDataIsProtected'),
+      message: content('privacyAndSecurity.yourDataIsProtectedMessage'),
+      icon: 'shield-checkmark',
+      iconColor: colors.success,
+      buttons: [{ text: content('privacyAndSecurity.ok'), primary: true }],
+    });
+  };
+
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -188,7 +254,14 @@ function ProfileScreen() {
               onNotificationsToggle={handleNotificationsToggle}
               onDarkModeToggle={handleDarkModeToggle}
               onLanguageSelect={handleLanguageSelect}
-              onVerification={handleVerification}
+              onVerification={
+                showExtendedProfile
+                  ? handleVerification
+                  : handleDataProtectionInfo
+              }
+              onChangePassword={handleChangePassword}
+              onDeleteAccount={handleDeleteAccount}
+              onDataProtectionInfo={handleDataProtectionInfo}
               onSignOut={handleSignOut}
             />
           ) : null}

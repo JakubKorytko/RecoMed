@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useMemo, useState } from 'react';
+import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useAPI } from '@api';
 import { FILTER_KEYS } from '#app/PhysiciansAll/options';
@@ -47,7 +48,10 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<FilterKey>('all');
-  const [sortBy, setSortBy] = useState<SortOption>('reputation');
+  const showExtendedProfile = shouldShowReputationSurfaces();
+  const [sortBy, setSortBy] = useState<SortOption>(
+    showExtendedProfile ? 'reputation' : 'name',
+  );
 
   const safePhysicians = physicians ?? [];
 
@@ -72,10 +76,16 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
       .sort((a, b) => {
         switch (sortBy) {
           case 'reputation':
+            if (!showExtendedProfile) {
+              return a.name.localeCompare(b.name);
+            }
             return b.reputation - a.reputation;
           case 'name':
             return a.name.localeCompare(b.name);
           case 'online':
+            if (!showExtendedProfile) {
+              return a.name.localeCompare(b.name);
+            }
             return (b.isOnline ? 1 : 0) - (a.isOnline ? 1 : 0);
           default:
             return 0;
@@ -83,9 +93,9 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
       });
   }, [safePhysicians, searchQuery, selectedFilter, sortBy]);
 
-  const onlineCount = filteredPhysicians.filter(
-    (physician) => physician.isOnline,
-  ).length;
+  const onlineCount = showExtendedProfile
+    ? filteredPhysicians.filter((physician) => physician.isOnline).length
+    : 0;
 
   const filters = contentGroup('physician.all.filters') as Record<
     FilterKey,
@@ -96,7 +106,9 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
     title: content('physician.all.title'),
     registered: content('physician.all.registered', safePhysicians.length),
     searchPlaceholder: content('physician.all.searchPlaceholder'),
-    onlineText: content('physician.all.physiciansOnline', onlineCount),
+    onlineText: showExtendedProfile
+      ? content('physician.all.physiciansOnline', onlineCount)
+      : '',
     sortBy: content('physician.all.sortBy'),
     sortReputation: content('physician.all.reputation'),
     sortName: content('physician.all.name'),

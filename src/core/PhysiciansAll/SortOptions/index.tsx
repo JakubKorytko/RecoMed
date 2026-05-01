@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import { usePhysiciansAll } from '#app/PhysiciansAll/Context';
 import styles from './styles';
@@ -8,6 +9,7 @@ import styles from './styles';
 function SortOptions() {
   const { colors } = useTheme();
   const { labels, sortBy, setSortBy } = usePhysiciansAll();
+  const showExtendedProfile = shouldShowReputationSurfaces();
 
   return (
     <View style={styles.container}>
@@ -15,35 +17,37 @@ function SortOptions() {
         {labels.sortBy}
       </Text>
       <View style={styles.options}>
-        <TouchableOpacity
-          style={[
-            styles.button,
-            { backgroundColor: colors.background.secondary },
-            sortBy === 'reputation' && {
-              backgroundColor: colors.primary[500] + '20',
-            },
-          ]}
-          onPress={() => setSortBy('reputation')}
-        >
-          <Ionicons
-            name="star-outline"
-            size={14}
-            color={
-              sortBy === 'reputation'
-                ? colors.primary[500]
-                : colors.text.secondary
-            }
-          />
-          <Text
+        {showExtendedProfile ? (
+          <TouchableOpacity
             style={[
-              styles.text,
-              { color: colors.text.secondary },
-              sortBy === 'reputation' && { color: colors.primary[500] },
+              styles.button,
+              { backgroundColor: colors.background.secondary },
+              sortBy === 'reputation' && {
+                backgroundColor: colors.primary[500] + '20',
+              },
             ]}
+            onPress={() => setSortBy('reputation')}
           >
-            {labels.sortReputation}
-          </Text>
-        </TouchableOpacity>
+            <Ionicons
+              name="star-outline"
+              size={14}
+              color={
+                sortBy === 'reputation'
+                  ? colors.primary[500]
+                  : colors.text.secondary
+              }
+            />
+            <Text
+              style={[
+                styles.text,
+                { color: colors.text.secondary },
+                sortBy === 'reputation' && { color: colors.primary[500] },
+              ]}
+            >
+              {labels.sortReputation}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
         <TouchableOpacity
           style={[
             styles.button,
@@ -71,33 +75,37 @@ function SortOptions() {
             {labels.sortName}
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity
-          style={[
-            styles.button,
-            { backgroundColor: colors.background.secondary },
-            sortBy === 'online' && {
-              backgroundColor: colors.primary[500] + '20',
-            },
-          ]}
-          onPress={() => setSortBy('online')}
-        >
-          <Ionicons
-            name="radio-button-on-outline"
-            size={14}
-            color={
-              sortBy === 'online' ? colors.primary[500] : colors.text.secondary
-            }
-          />
-          <Text
+        {showExtendedProfile ? (
+          <TouchableOpacity
             style={[
-              styles.text,
-              { color: colors.text.secondary },
-              sortBy === 'online' && { color: colors.primary[500] },
+              styles.button,
+              { backgroundColor: colors.background.secondary },
+              sortBy === 'online' && {
+                backgroundColor: colors.primary[500] + '20',
+              },
             ]}
+            onPress={() => setSortBy('online')}
           >
-            {labels.sortOnline}
-          </Text>
-        </TouchableOpacity>
+            <Ionicons
+              name="radio-button-on-outline"
+              size={14}
+              color={
+                sortBy === 'online'
+                  ? colors.primary[500]
+                  : colors.text.secondary
+              }
+            />
+            <Text
+              style={[
+                styles.text,
+                { color: colors.text.secondary },
+                sortBy === 'online' && { color: colors.primary[500] },
+              ]}
+            >
+              {labels.sortOnline}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
       </View>
     </View>
   );

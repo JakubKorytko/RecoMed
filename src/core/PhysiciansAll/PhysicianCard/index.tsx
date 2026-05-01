@@ -2,12 +2,14 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
+import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 import type { PhysicianCardProps } from './types';
 
 function PhysicianCard({ physician, onPress }: PhysicianCardProps) {
   const { colors } = useTheme();
+  const showExtendedProfile = shouldShowReputationSurfaces();
 
   return (
     <TouchableOpacity
@@ -40,17 +42,19 @@ function PhysicianCard({ physician, onPress }: PhysicianCardProps) {
         </Text>
       </View>
       <View style={styles.stats}>
-        <View
-          style={[
-            styles.reputationBadge,
-            { backgroundColor: colors.warning + '15' },
-          ]}
-        >
-          <Ionicons name="star" size={12} color={colors.warning} />
-          <Text style={[styles.reputationText, { color: colors.warning }]}>
-            {physician.reputation}
-          </Text>
-        </View>
+        {showExtendedProfile ? (
+          <View
+            style={[
+              styles.reputationBadge,
+              { backgroundColor: colors.warning + '15' },
+            ]}
+          >
+            <Ionicons name="star" size={12} color={colors.warning} />
+            <Text style={[styles.reputationText, { color: colors.warning }]}>
+              {physician.reputation}
+            </Text>
+          </View>
+        ) : null}
         <Ionicons
           name="chevron-forward"
           size={20}

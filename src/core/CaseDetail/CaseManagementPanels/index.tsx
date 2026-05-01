@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -56,6 +57,8 @@ function CaseManagementPanels({
     caseData,
   });
   const isAdmin = currentUserRole === 'admin';
+  const canExportCaseReport =
+    Platform.OS === 'web' && currentUserRole === 'admin';
   const finalRecommendations = (recommendations ?? []).filter(
     (item) => item.isFinal && !item.hasOverrides,
   );
@@ -348,23 +351,21 @@ function CaseManagementPanels({
         </View>
       ) : null}
 
-      {currentUserRole === 'admin' ? (
+      {canExportCaseReport ? (
         <View style={styles.transitionsContainer}>
           <TouchableOpacity
             style={[
-              styles.transitionButton,
-              { borderColor: colors.border.default },
+              styles.exportButton,
+              {
+                backgroundColor: colors.primary[500],
+                borderColor: colors.primary[500],
+              },
             ]}
             onPress={() => {
               void onExportCase();
             }}
           >
-            <Text
-              style={[
-                styles.transitionButtonText,
-                { color: colors.primary[500] },
-              ]}
-            >
+            <Text style={[styles.exportButtonText, { color: '#FFFFFF' }]}>
               {content('cases.exportCaseReport')}
             </Text>
           </TouchableOpacity>
@@ -447,6 +448,18 @@ const styles = StyleSheet.create({
   compactEmptyState: {
     paddingVertical: Sizes.spacing.lg,
     paddingHorizontal: Sizes.spacing.md,
+  },
+  exportButton: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.md,
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingVertical: Sizes.spacing.sm,
+    alignSelf: 'flex-start',
+    marginTop: Sizes.spacing.xs,
+  },
+  exportButtonText: {
+    ...Typography.label.md,
+    fontWeight: '700',
   },
 });
 

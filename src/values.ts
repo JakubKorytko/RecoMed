@@ -35,6 +35,11 @@ const values = {
     phone: '911',
   },
   apiUrl: process.env.EXPO_PUBLIC_API_BASE_URL || defaultApiUrl,
+  beta: {
+    expandedChats: process.env.EXPO_PUBLIC_BETA_EXPANDED_CHATS,
+    extendedProfile: process.env.EXPO_PUBLIC_BETA_EXTENDED_PROFILE,
+    marketing: process.env.EXPO_PUBLIC_BETA_MARKETING,
+  },
 } as const;
 
 export default values;

@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
+import { shouldShowProfileFollowAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
@@ -21,6 +22,7 @@ function PhysicianProfileHeader({
 }: PhysicianProfileHeaderProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const showExtendedProfile = shouldShowProfileFollowAction();
 
   return (
     <View style={styles.profileHeader}>
@@ -122,25 +124,27 @@ function PhysicianProfileHeader({
               </Text>
             </TouchableOpacity>
           ) : null}
-          <TouchableOpacity
-            style={[
-              styles.followButton,
-              { backgroundColor: colors.primary[500] },
-              isFollowing && { backgroundColor: colors.success },
-            ]}
-            onPress={onFollow}
-          >
-            <Ionicons
-              name={isFollowing ? 'checkmark' : 'person-add-outline'}
-              size={20}
-              color="#FFFFFF"
-            />
-            <Text style={styles.followButtonText}>
-              {isFollowing
-                ? content('physician.following')
-                : content('physician.follow')}
-            </Text>
-          </TouchableOpacity>
+          {showExtendedProfile ? (
+            <TouchableOpacity
+              style={[
+                styles.followButton,
+                { backgroundColor: colors.primary[500] },
+                isFollowing && { backgroundColor: colors.success },
+              ]}
+              onPress={onFollow}
+            >
+              <Ionicons
+                name={isFollowing ? 'checkmark' : 'person-add-outline'}
+                size={20}
+                color="#FFFFFF"
+              />
+              <Text style={styles.followButtonText}>
+                {isFollowing
+                  ? content('physician.following')
+                  : content('physician.follow')}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
         </View>
       )}
     </View>

@@ -2,6 +2,11 @@ import React from 'react';
 import { Switch, Text, View } from 'react-native';
 import Card from '@components/Card';
 import MenuItem from '#app/Profile/MenuItem';
+import {
+  shouldShowAccountSecurityCopiedItems,
+  shouldShowPrivacySecurityPage,
+  shouldShowVerificationSection,
+} from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { canAccessModerationPanel } from '@src/utils/moderationAccess';
 import values from '@src/values';
@@ -19,11 +24,17 @@ function ProfileMenu({
   onDarkModeToggle,
   onLanguageSelect,
   onVerification,
+  onChangePassword,
+  onDeleteAccount,
+  onDataProtectionInfo,
   onSignOut,
 }: ProfileMenuProps) {
   const { content, contentGroup } = useContent();
   const menuLabels = contentGroup('profile.menuItems');
   const sectionLabels = contentGroup('profile.sections');
+  const showVerificationSection = shouldShowVerificationSection();
+  const showPrivacySecurityPage = shouldShowPrivacySecurityPage();
+  const showAccountSecurityCopiedItems = shouldShowAccountSecurityCopiedItems();
 
   const isReviewer = canAccessModerationPanel(currentUserRole);
 
@@ -40,17 +51,40 @@ function ProfileMenu({
             label={menuLabels.editProfile}
             onPress={() => router.push('/edit-profile')}
           />
-          <MenuItem
-            icon="shield-checkmark-outline"
-            label={menuLabels.verification}
-            value={content('profile.verified')}
-            onPress={onVerification}
-          />
-          <MenuItem
-            icon="lock-closed-outline"
-            label={menuLabels.privacyAndSecurity}
-            onPress={() => router.push('/privacy-security')}
-          />
+          {showVerificationSection ? (
+            <MenuItem
+              icon="shield-checkmark-outline"
+              label={menuLabels.verification}
+              value={content('profile.verified')}
+              onPress={onVerification}
+            />
+          ) : null}
+          {showPrivacySecurityPage ? (
+            <MenuItem
+              icon="lock-closed-outline"
+              label={menuLabels.privacyAndSecurity}
+              onPress={() => router.push('/privacy-security')}
+            />
+          ) : null}
+          {showAccountSecurityCopiedItems ? (
+            <>
+              <MenuItem
+                icon="key-outline"
+                label={menuLabels.changePassword}
+                onPress={onChangePassword}
+              />
+              <MenuItem
+                icon="trash-outline"
+                label={menuLabels.deleteAccount}
+                onPress={onDeleteAccount}
+              />
+              <MenuItem
+                icon="shield-outline"
+                label={menuLabels.dataProtectionInfo}
+                onPress={onDataProtectionInfo}
+              />
+            </>
+          ) : null}
         </Card>
       </View>
 

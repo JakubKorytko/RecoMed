@@ -3,6 +3,10 @@ import { useRouter } from 'expo-router';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
+import {
+  shouldShowChatExpandedActions,
+  shouldShowOnlineIndicators,
+} from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
@@ -20,6 +24,8 @@ function ChatHeader({
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
+  const showExpandedChatActions = shouldShowChatExpandedActions();
+  const showOnlineStatus = shouldShowOnlineIndicators();
 
   return (
     <View
@@ -50,36 +56,46 @@ function ChatHeader({
           <Text style={[styles.headerName, { color: colors.text.primary }]}>
             {otherUser.name}
           </Text>
-          <Text
-            style={[
-              styles.headerStatus,
-              {
-                color: otherUser.isOnline
-                  ? colors.success
-                  : colors.text.secondary,
-              },
-            ]}
-          >
-            {otherUser.isOnline
-              ? content('chat.online')
-              : content('chat.offline')}
-          </Text>
+          {showOnlineStatus ? (
+            <Text
+              style={[
+                styles.headerStatus,
+                {
+                  color: otherUser.isOnline
+                    ? colors.success
+                    : colors.text.secondary,
+                },
+              ]}
+            >
+              {otherUser.isOnline
+                ? content('chat.online')
+                : content('chat.offline')}
+            </Text>
+          ) : null}
         </View>
       </TouchableOpacity>
       <View style={styles.headerActions}>
-        <TouchableOpacity style={styles.headerAction} onPress={onCall}>
-          <Ionicons name="call-outline" size={22} color={colors.text.primary} />
-        </TouchableOpacity>
+        {showExpandedChatActions ? (
+          <TouchableOpacity style={styles.headerAction} onPress={onCall}>
+            <Ionicons
+              name="call-outline"
+              size={22}
+              color={colors.text.primary}
+            />
+          </TouchableOpacity>
+        ) : null}
         <TouchableOpacity style={styles.headerAction} onPress={onReportProfile}>
           <Ionicons name="flag-outline" size={22} color={colors.error} />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.headerAction} onPress={onMoreOptions}>
-          <Ionicons
-            name="ellipsis-vertical"
-            size={22}
-            color={colors.text.primary}
-          />
-        </TouchableOpacity>
+        {showExpandedChatActions ? (
+          <TouchableOpacity style={styles.headerAction} onPress={onMoreOptions}>
+            <Ionicons
+              name="ellipsis-vertical"
+              size={22}
+              color={colors.text.primary}
+            />
+          </TouchableOpacity>
+        ) : null}
       </View>
     </View>
   );

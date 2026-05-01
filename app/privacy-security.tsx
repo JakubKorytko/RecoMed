@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import Card from '@components/Card';
 import Header from '@components/Header';
 import SettingItem from '#app/PrivacySecurity/SettingItem';
+import { shouldShowPrivacySecurityPage } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
@@ -21,6 +22,7 @@ function PrivacySecurityScreen() {
   const { value: activeSessions } = useAPI('user$getActiveSessions', {
     placeholder: [],
   });
+  const showExtendedProfile = shouldShowPrivacySecurityPage();
   const [showOnlineStatus, setShowOnlineStatus] = useState(true);
   const [allowMessages, setAllowMessages] = useState(true);
   const [showActivity, setShowActivity] = useState(true);
@@ -128,6 +130,16 @@ function PrivacySecurityScreen() {
       buttons: [{ text: content('privacyAndSecurity.ok'), primary: true }],
     });
   };
+
+  useEffect(() => {
+    if (!showExtendedProfile) {
+      router.replace('/(tabs)/profile');
+    }
+  }, [router, showExtendedProfile]);
+
+  if (!showExtendedProfile) {
+    return null;
+  }
 
   return (
     <View

@@ -21,6 +21,7 @@ import TabBar from '@components/TabBar';
 import { useAPI } from '@api';
 import CommunityDiscussions from '#app/Community/CommunityDiscussions';
 import { useContent } from '@src/context/ContentContext';
+import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import type { DiscussionCategoryFilter } from '@src/types/filters';
 import type { APITypes } from '@api';
 
@@ -41,6 +42,7 @@ function CommunityScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { content, contentGroup } = useContent();
+  const showActivePhysicians = shouldShowOnlineIndicators();
   const categories = contentGroup('discussions.categories');
 
   const onRefresh = async () => {
@@ -93,49 +95,56 @@ function CommunityScreen() {
           />
         </View>
 
-        {/* Active Physicians */}
-        <View style={styles.section}>
-          <View style={styles.sectionHeader}>
-            <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-              {content('community.activePhysicians')}
-            </Text>
-            <TouchableOpacity onPress={() => router.push('/all-physicians')}>
-              <Text style={[styles.seeAllText, { color: colors.primary[500] }]}>
-                {content('community.seeAll')}
+        {showActivePhysicians ? (
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text
+                style={[styles.sectionTitle, { color: colors.text.primary }]}
+              >
+                {content('community.activePhysicians')}
               </Text>
-            </TouchableOpacity>
-          </View>
-          <ApiStatusView
-            status={physiciansStatus}
-            placeholderItemStyle={{
-              width: 164,
-              minHeight: 88,
-              borderRadius: 14,
-            }}
-            placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
-            placeholderListStyle={{ flexDirection: 'row' }}
-            placeholderGap={Sizes.spacing.sm}
-            placeholderCount={3}
-          >
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.physiciansScroll}
+              <TouchableOpacity onPress={() => router.push('/all-physicians')}>
+                <Text
+                  style={[styles.seeAllText, { color: colors.primary[500] }]}
+                >
+                  {content('community.seeAll')}
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <ApiStatusView
+              status={physiciansStatus}
+              placeholderItemStyle={{
+                width: 164,
+                minHeight: 88,
+                borderRadius: 14,
+              }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
+              placeholderListStyle={{ flexDirection: 'row' }}
+              placeholderGap={Sizes.spacing.sm}
+              placeholderCount={3}
             >
-              {physicianItems
-                .filter((p) => p.isOnline)
-                .slice(0, 6)
-                .map((physician) => (
-                  <PhysicianCard
-                    key={physician.id}
-                    physician={physician}
-                    variant="compact"
-                    onPress={() => handlePhysicianPress(physician)}
-                  />
-                ))}
-            </ScrollView>
-          </ApiStatusView>
-        </View>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.physiciansScroll}
+              >
+                {physicianItems
+                  .filter((p) => p.isOnline)
+                  .slice(0, 6)
+                  .map((physician) => (
+                    <PhysicianCard
+                      key={physician.id}
+                      physician={physician}
+                      variant="compact"
+                      onPress={() => handlePhysicianPress(physician)}
+                    />
+                  ))}
+              </ScrollView>
+            </ApiStatusView>
+          </View>
+        ) : null}
 
         {/* Category Tabs */}
         <TabBar

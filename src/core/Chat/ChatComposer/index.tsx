@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { TextInput, TouchableOpacity, View } from 'react-native';
+import { shouldShowChatAttachmentAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
@@ -19,6 +20,7 @@ function ChatComposer({
   const { colors } = useTheme();
   const { content } = useContent();
   const isSendDisabled = (!message.trim() && !attachment) || sending;
+  const showAttachmentButton = shouldShowChatAttachmentAction();
 
   return (
     <View
@@ -31,13 +33,15 @@ function ChatComposer({
         },
       ]}
     >
-      <TouchableOpacity style={styles.attachButton} onPress={onAttach}>
-        <Ionicons
-          name="attach"
-          size={24}
-          color={attachment ? colors.primary[500] : colors.neutral[400]}
-        />
-      </TouchableOpacity>
+      {showAttachmentButton ? (
+        <TouchableOpacity style={styles.attachButton} onPress={onAttach}>
+          <Ionicons
+            name="attach"
+            size={24}
+            color={attachment ? colors.primary[500] : colors.neutral[400]}
+          />
+        </TouchableOpacity>
+      ) : null}
       <TextInput
         style={[
           styles.input,

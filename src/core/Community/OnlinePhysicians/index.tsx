@@ -1,6 +1,7 @@
 import React from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
+import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
@@ -12,6 +13,11 @@ function OnlinePhysicians({
 }: OnlinePhysiciansProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const showExtendedProfile = shouldShowOnlineIndicators();
+
+  if (!showExtendedProfile) {
+    return null;
+  }
 
   const onlinePhysicians = physicians.filter((p) => p.isOnline);
 

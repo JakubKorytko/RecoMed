@@ -1,0 +1,56 @@
+import values from '@src/values';
+
+const parseBooleanFlag = (value: unknown, defaultValue = false) => {
+  if (typeof value !== 'string') {
+    return defaultValue;
+  }
+  const normalized = value.trim().toLowerCase();
+  if (
+    normalized === '1' ||
+    normalized === 'true' ||
+    normalized === 'yes' ||
+    normalized === 'on'
+  ) {
+    return true;
+  }
+  if (
+    normalized === '0' ||
+    normalized === 'false' ||
+    normalized === 'no' ||
+    normalized === 'off'
+  ) {
+    return false;
+  }
+  return defaultValue;
+};
+
+const featureFlags = {
+  betaExpandedChats: parseBooleanFlag(values.beta.expandedChats),
+  betaExtendedProfile: parseBooleanFlag(values.beta.extendedProfile),
+  betaMarketing: parseBooleanFlag(values.beta.marketing),
+} as const;
+
+const shouldShowChatExpandedActions = () => featureFlags.betaExpandedChats;
+const shouldShowChatAttachmentAction = () => featureFlags.betaExpandedChats;
+const shouldShowOnlineIndicators = () => featureFlags.betaExtendedProfile;
+const shouldShowReputationSurfaces = () => featureFlags.betaExtendedProfile;
+const shouldShowProfileFollowAction = () => featureFlags.betaExtendedProfile;
+const shouldShowVerificationSection = () => featureFlags.betaExtendedProfile;
+const shouldShowPrivacySecurityPage = () => featureFlags.betaExtendedProfile;
+const shouldShowAccountSecurityCopiedItems = () =>
+  !featureFlags.betaExtendedProfile;
+const shouldShowMarketingResources = () => featureFlags.betaMarketing;
+
+export {
+  parseBooleanFlag,
+  featureFlags,
+  shouldShowAccountSecurityCopiedItems,
+  shouldShowChatAttachmentAction,
+  shouldShowChatExpandedActions,
+  shouldShowMarketingResources,
+  shouldShowOnlineIndicators,
+  shouldShowPrivacySecurityPage,
+  shouldShowProfileFollowAction,
+  shouldShowReputationSurfaces,
+  shouldShowVerificationSection,
+};

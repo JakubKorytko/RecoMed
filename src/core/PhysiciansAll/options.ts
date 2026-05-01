@@ -1,3 +1,4 @@
+import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import type { Refs } from '@src/refs';
 
 const FILTER_KEYS = [
@@ -10,10 +11,8 @@ const FILTER_KEYS = [
   'radiology',
 ] as const;
 
-const SORT_OPTIONS: Refs['sort']['physician'][] = [
-  'reputation',
-  'name',
-  'online',
-];
+const SORT_OPTIONS: Refs['sort']['physician'][] = shouldShowReputationSurfaces()
+  ? ['reputation', 'name', 'online']
+  : ['name'];
 
 export { FILTER_KEYS, SORT_OPTIONS };

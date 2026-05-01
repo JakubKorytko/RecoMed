@@ -14,6 +14,9 @@ type ProfileMenuProps = {
   onDarkModeToggle: () => void;
   onLanguageSelect: () => void;
   onVerification: () => void;
+  onChangePassword: () => void;
+  onDeleteAccount: () => void;
+  onDataProtectionInfo: () => void;
   onSignOut: () => void;
 };
 

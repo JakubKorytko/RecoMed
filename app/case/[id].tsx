@@ -161,6 +161,26 @@ function CaseDetailScreen() {
   const handleExportCase = async () => {
     const result = await callAPI('cases$exportCase', { caseId: id });
     if (result.status === APIStatus.success && result.value) {
+      try {
+        const exportPayload = JSON.stringify(result.value, null, 2);
+        const exportBlob = new Blob([exportPayload], {
+          type: 'application/json;charset=utf-8',
+        });
+        const downloadUrl = URL.createObjectURL(exportBlob);
+        const link = document.createElement('a');
+        link.href = downloadUrl;
+        link.download = `case-${id}-compliance-export.json`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(downloadUrl);
+      } catch (downloadError) {
+        console.error(
+          'Could not download compliance export JSON:',
+          downloadError,
+        );
+      }
+
       showModal({
         title: content('cases.exportSuccessTitle'),
         message: content('cases.exportSuccessMessage', {
