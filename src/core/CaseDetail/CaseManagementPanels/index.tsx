@@ -1,8 +1,14 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { APIStatus } from '@api';
+import Button from '@components/Button';
+import EmptyState from '@components/EmptyState';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import {
+  canManageRecommendations,
+  isApprovalBlockedByWarning,
+} from '#app/CaseDetail/recommendationAccess';
 import type { APITypes, APIStatusValue } from '@api';
 import type { ContentFunction } from '@src/content/types';
 import type { ThemeColors } from '@src/theme/colors';
@@ -19,6 +25,7 @@ type CaseManagementPanelsProps = {
   onApproveRecommendation: (recommendationId: number) => Promise<void>;
   onStateTransition: (toState: APITypes.Cases.CaseStatus) => Promise<void>;
   onExportCase: () => Promise<void>;
+  onOpenRecommendations: () => void;
 };
 
 function CaseManagementPanels({
@@ -33,7 +40,19 @@ function CaseManagementPanels({
   onApproveRecommendation,
   onStateTransition,
   onExportCase,
+  onOpenRecommendations,
 }: CaseManagementPanelsProps) {
+  const canManage = canManageRecommendations(currentUserRole);
+  const finalRecommendations = (recommendations ?? []).filter(
+    (item) => item.isFinal,
+  );
+  const aiDraftRecommendations = (recommendations ?? []).filter(
+    (item) => item.createdBy === 'ai' && !item.isFinal,
+  );
+  const doctorDraftRecommendations = (recommendations ?? []).filter(
+    (item) => item.createdBy === 'doctor' && !item.isFinal,
+  );
+
   return (
     <>
       <View
@@ -67,6 +86,23 @@ function CaseManagementPanels({
 
       {recommendationsStatus === APIStatus.success && recommendations ? (
         <>
+          <View style={styles.linkRow}>
+            <TouchableOpacity
+              style={[
+                styles.linkButton,
+                {
+                  backgroundColor: colors.primary[500] + '12',
+                  borderColor: colors.primary[500] + '35',
+                },
+              ]}
+              onPress={onOpenRecommendations}
+            >
+              <Text style={[styles.linkText, { color: colors.primary[400] }]}>
+                Open recommendation review
+              </Text>
+            </TouchableOpacity>
+          </View>
+
           <View
             style={[
               styles.card,
@@ -76,9 +112,8 @@ function CaseManagementPanels({
             <Text style={[styles.title, { color: colors.text.primary }]}>
               {content('cases.finalRecommendations')}
             </Text>
-            {recommendations
-              .filter((item) => item.isFinal)
-              .map((item) => (
+            {finalRecommendations.length > 0 ? (
+              finalRecommendations.map((item) => (
                 <View key={`final-${item.id}`} style={styles.row}>
                   <Text style={[styles.action, { color: colors.text.primary }]}>
                     {item.text}
@@ -89,7 +124,17 @@ function CaseManagementPanels({
                     })}
                   </Text>
                 </View>
-              ))}
+              ))
+            ) : (
+              <EmptyState
+                icon="checkmark-done-outline"
+                title="No final recommendation yet"
+                description="Approve a reviewed draft to publish the final clinical recommendation."
+                actionLabel="Open recommendation review"
+                onAction={onOpenRecommendations}
+                style={styles.compactEmptyState}
+              />
+            )}
           </View>
 
           <View
@@ -101,9 +146,8 @@ function CaseManagementPanels({
             <Text style={[styles.title, { color: colors.text.primary }]}>
               {content('cases.aiDraftRecommendations')}
             </Text>
-            {recommendations
-              .filter((item) => item.createdBy === 'ai' && !item.isFinal)
-              .map((item) => (
+            {aiDraftRecommendations.length > 0 ? (
+              aiDraftRecommendations.map((item) => (
                 <View key={`ai-${item.id}`} style={styles.recommendationCard}>
                   <Text style={[styles.action, { color: colors.text.primary }]}>
                     {item.text}
@@ -116,26 +160,37 @@ function CaseManagementPanels({
                   <Text style={[styles.meta, { color: colors.text.secondary }]}>
                     {content(`cases.warningStates.${item.warningState}`)}
                   </Text>
-                  <TouchableOpacity
-                    style={[
-                      styles.transitionButton,
-                      { borderColor: colors.border.default },
-                    ]}
+                  <Button
+                    title={content('cases.approveRecommendation')}
                     onPress={() => {
                       void onApproveRecommendation(item.id);
                     }}
-                  >
-                    <Text
-                      style={[
-                        styles.transitionButtonText,
-                        { color: colors.primary[500] },
-                      ]}
-                    >
-                      {content('cases.approveRecommendation')}
+                    variant="primary"
+                    size="md"
+                    disabled={
+                      !canManage ||
+                      isApprovalBlockedByWarning(item.warningState)
+                    }
+                    style={styles.approveButton}
+                  />
+                  {isApprovalBlockedByWarning(item.warningState) ? (
+                    <Text style={[styles.warningText, { color: colors.error }]}>
+                      Approval is blocked by warning state. Use override or
+                      escalation.
                     </Text>
-                  </TouchableOpacity>
+                  ) : null}
                 </View>
-              ))}
+              ))
+            ) : (
+              <EmptyState
+                icon="sparkles-outline"
+                title="No AI drafts yet"
+                description="Generate or create a draft recommendation to start review."
+                actionLabel="Open recommendation review"
+                onAction={onOpenRecommendations}
+                style={styles.compactEmptyState}
+              />
+            )}
           </View>
 
           <View
@@ -147,9 +202,8 @@ function CaseManagementPanels({
             <Text style={[styles.title, { color: colors.text.primary }]}>
               {content('cases.doctorDraftRecommendations')}
             </Text>
-            {recommendations
-              .filter((item) => item.createdBy === 'doctor' && !item.isFinal)
-              .map((item) => (
+            {doctorDraftRecommendations.length > 0 ? (
+              doctorDraftRecommendations.map((item) => (
                 <View
                   key={`doctor-${item.id}`}
                   style={styles.recommendationCard}
@@ -163,7 +217,17 @@ function CaseManagementPanels({
                     })}
                   </Text>
                 </View>
-              ))}
+              ))
+            ) : (
+              <EmptyState
+                icon="create-outline"
+                title="No doctor drafts yet"
+                description="Doctor overrides and manual drafts will appear here."
+                actionLabel="Open recommendation review"
+                onAction={onOpenRecommendations}
+                style={styles.compactEmptyState}
+              />
+            )}
           </View>
         </>
       ) : null}
@@ -178,7 +242,7 @@ function CaseManagementPanels({
         historyEvents &&
         historyEvents.length > 0 ? (
           historyEvents.map((event) => (
-            <View key={event.id} style={styles.row}>
+            <View key={event.id} style={styles.historyRow}>
               <Text style={[styles.action, { color: colors.text.primary }]}>
                 {content(`cases.workflowActions.${event.action}`)}
               </Text>
@@ -265,20 +329,43 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.lg,
   },
   title: {
-    ...Typography.label.md,
-    marginBottom: Sizes.spacing.sm,
+    ...Typography.title.md,
+    marginBottom: Sizes.spacing.md,
   },
   row: {
     marginBottom: Sizes.spacing.sm,
   },
+  historyRow: {
+    marginBottom: Sizes.spacing.sm,
+    paddingBottom: Sizes.spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(148, 163, 184, 0.15)',
+  },
   action: {
-    ...Typography.body.md,
+    ...Typography.body.lg,
   },
   meta: {
-    ...Typography.body.sm,
+    ...Typography.body.md,
+  },
+  warningText: {
+    ...Typography.body.md,
+    marginTop: Sizes.spacing.xs,
   },
   transitionsContainer: {
     marginBottom: Sizes.spacing.lg,
+  },
+  linkRow: {
+    marginBottom: Sizes.spacing.md,
+  },
+  linkButton: {
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.md,
+    paddingVertical: Sizes.spacing.sm,
+    paddingHorizontal: Sizes.spacing.md,
+  },
+  linkText: {
+    ...Typography.title.md,
   },
   transitionButtonsRow: {
     flexDirection: 'row',
@@ -293,11 +380,18 @@ const styles = StyleSheet.create({
     marginTop: Sizes.spacing.xs,
   },
   transitionButtonText: {
-    ...Typography.label.sm,
+    ...Typography.label.md,
     textTransform: 'capitalize',
   },
   recommendationCard: {
-    marginBottom: Sizes.spacing.md,
+    marginBottom: Sizes.spacing.lg,
+  },
+  approveButton: {
+    marginTop: Sizes.spacing.sm,
+  },
+  compactEmptyState: {
+    paddingVertical: Sizes.spacing.lg,
+    paddingHorizontal: Sizes.spacing.md,
   },
 });
 
