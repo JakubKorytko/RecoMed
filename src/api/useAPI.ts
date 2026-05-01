@@ -31,6 +31,9 @@ const hasUndefinedParams = (params: object) =>
     (param) => param === undefined,
   );
 
+const getParamsKey = (params: object) =>
+  JSON.stringify(params, Object.keys(params).sort());
+
 type APIHookReturn<T extends keyof APIMethods> = {
   value: APIValue<T>;
   status: APIStatusValue;
@@ -101,6 +104,7 @@ function useAPI<const T extends keyof APIMethods>(
   const resolvedOptions = (args[0] ?? {}) as APIHookOptions<T>;
   // `weak` controls whether undefined params should block the request.
   const { weak, ...requestParams } = resolvedOptions;
+  const paramsKey = getParamsKey(requestParams);
   // `placeholder` makes the value non-nullable at the type level.
   const placeholder =
     'placeholder' in resolvedOptions ? resolvedOptions.placeholder : null;
@@ -153,7 +157,7 @@ function useAPI<const T extends keyof APIMethods>(
   // Auto-fire on mount (and keep manual refresh available).
   useEffect(() => {
     void fetchData();
-  }, []);
+  }, [api, weak, paramsKey]);
 
   return { value: data.value, status: data.status, refresh: fetchData };
 }
