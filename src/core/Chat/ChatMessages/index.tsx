@@ -12,6 +12,7 @@ function ChatMessages({
   messages,
   otherUser,
   currentUserId,
+  onReportMessage,
 }: ChatMessagesProps) {
   const listRef = useRef<FlatList<APITypes.Messages.Message>>(null);
   const currentUserIdNormalized =
@@ -48,6 +49,7 @@ function ChatMessages({
             }
             showDate={shouldShowDate(item, messages[index - 1])}
             otherUser={otherUser}
+            onReport={onReportMessage}
           />
         )}
         contentContainerStyle={styles.messagesList}

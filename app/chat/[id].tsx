@@ -5,6 +5,7 @@ import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
+import ReportModal from '@components/ReportModal';
 import ChatAttachmentPreview from '#app/Chat/ChatAttachmentPreview';
 import ChatComposer from '#app/Chat/ChatComposer';
 import ChatHeader from '#app/Chat/ChatHeader';
@@ -12,6 +13,7 @@ import ChatMessages from '#app/Chat/ChatMessages';
 import useChatActions from '#app/Chat/useChatActions';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
+import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import { APIStatus, callAPI } from '@api';
@@ -26,6 +28,7 @@ function ChatScreen() {
   const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
   const { currentUser, currentUserStatus } = useDataBank();
+  const { showModal } = useModal();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -50,6 +53,11 @@ function ChatScreen() {
   const [sending, setSending] = useState(false);
   const [attachment, setAttachment] =
     useState<APITypes.Messages.MessageAttachment | null>(null);
+  const [reportTarget, setReportTarget] = useState<{
+    targetType: APITypes.Reports.ReportTargetType;
+    targetId: number;
+    targetAuthorId?: number;
+  } | null>(null);
 
   const { handleAttachment, handleCall, handleMoreOptions } = useChatActions({
     otherUser,
@@ -158,6 +166,35 @@ function ChatScreen() {
     }
   };
 
+  const handleSubmitReport = async (reason: string, details: string) => {
+    if (!reportTarget) return;
+    const createResult = await callAPI('reports$createReport', {
+      body: {
+        targetType: reportTarget.targetType,
+        targetId: reportTarget.targetId,
+        reason,
+        details,
+      },
+    });
+    if (createResult.status === APIStatus.success) {
+      showModal({
+        title: content('common.reportSubmitted'),
+        message: content('common.reportSubmittedMessage'),
+        icon: 'checkmark-circle-outline',
+        iconColor: colors.success,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
+    showModal({
+      title: content('common.reportFailedTitle'),
+      message: content('common.reportFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
   let conversationStatus = currentUserStatus;
   if (currentUser) {
     conversationStatus = loading ? APIStatus.loading : APIStatus.success;
@@ -215,6 +252,13 @@ function ChatScreen() {
         topInset={insets.top}
         onBack={handleBack}
         onCall={handleCall}
+        onReportProfile={() =>
+          setReportTarget({
+            targetType: 'profile',
+            targetId: otherUser.id,
+            targetAuthorId: otherUser.id,
+          })
+        }
         onMoreOptions={handleMoreOptions}
       />
       <ChatMessages
@@ -222,6 +266,13 @@ function ChatScreen() {
         messages={messages}
         otherUser={otherUser}
         currentUserId={currentUser?.id}
+        onReportMessage={(messageId, senderId) =>
+          setReportTarget({
+            targetType: 'message',
+            targetId: messageId,
+            targetAuthorId: senderId,
+          })
+        }
       />
       {attachment && (
         <ChatAttachmentPreview
@@ -239,6 +290,11 @@ function ChatScreen() {
         onSend={() => {
           void handleSend();
         }}
+      />
+      <ReportModal
+        visible={reportTarget !== null}
+        onClose={() => setReportTarget(null)}
+        onSubmit={handleSubmitReport}
       />
     </KeyboardAvoidingView>
   );

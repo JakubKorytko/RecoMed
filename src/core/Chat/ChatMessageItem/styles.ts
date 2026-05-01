@@ -54,6 +54,10 @@ const styles = StyleSheet.create({
   statusIcon: {
     marginLeft: 4,
   },
+  reportButton: {
+    marginLeft: Sizes.spacing.xs,
+    padding: 2,
+  },
 });
 
 export default styles;

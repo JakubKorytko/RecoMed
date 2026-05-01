@@ -14,6 +14,7 @@ function ChatHeader({
   topInset,
   onBack,
   onCall,
+  onReportProfile,
   onMoreOptions,
 }: ChatHeaderProps) {
   const router = useRouter();
@@ -68,6 +69,9 @@ function ChatHeader({
       <View style={styles.headerActions}>
         <TouchableOpacity style={styles.headerAction} onPress={onCall}>
           <Ionicons name="call-outline" size={22} color={colors.text.primary} />
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.headerAction} onPress={onReportProfile}>
+          <Ionicons name="flag-outline" size={22} color={colors.error} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.headerAction} onPress={onMoreOptions}>
           <Ionicons

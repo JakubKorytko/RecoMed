@@ -15,6 +15,7 @@ function PhysicianProfileHeader({
   canBanUser,
   isUserBanned,
   onMessage,
+  onReport,
   onBanUser,
   onFollow,
 }: PhysicianProfileHeaderProps) {
@@ -94,6 +95,12 @@ function PhysicianProfileHeader({
             >
               {content('physician.message')}
             </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.reportButton, { borderColor: colors.error }]}
+            onPress={onReport}
+          >
+            <Ionicons name="flag-outline" size={20} color={colors.error} />
           </TouchableOpacity>
           {canBanUser ? (
             <TouchableOpacity

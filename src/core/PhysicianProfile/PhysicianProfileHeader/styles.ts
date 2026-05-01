@@ -73,6 +73,13 @@ const styles = StyleSheet.create({
   messageButtonText: {
     ...Typography.label.md,
   },
+  reportButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 48,
+    borderWidth: 1.5,
+    borderRadius: Sizes.borderRadius.md,
+  },
   followButton: {
     flexDirection: 'row',
     alignItems: 'center',

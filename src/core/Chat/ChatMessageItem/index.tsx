@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -13,6 +13,7 @@ function ChatMessageItem({
   isOwn,
   showDate,
   otherUser,
+  onReport,
 }: ChatMessageItemProps) {
   const { colors } = useTheme();
   const { locale } = useContent();
@@ -76,6 +77,18 @@ function ChatMessageItem({
             >
               {formatDateAndTime(item.createdAt, 'time', locale)}
             </Text>
+            {!isOwn && onReport ? (
+              <TouchableOpacity
+                style={styles.reportButton}
+                onPress={() => onReport(item.id, item.senderId)}
+              >
+                <Ionicons
+                  name="flag-outline"
+                  size={12}
+                  color={colors.text.tertiary}
+                />
+              </TouchableOpacity>
+            ) : null}
             {isOwn &&
               (() => {
                 let iconName: 'checkmark-done' | 'checkmark';

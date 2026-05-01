@@ -5,6 +5,7 @@ type ChatHeaderProps = {
   topInset: number;
   onBack: () => void;
   onCall: () => void;
+  onReportProfile: () => void;
   onMoreOptions: () => void;
 };
 

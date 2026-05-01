@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
+import ReportModal from '@components/ReportModal';
 import PhysicianBio from '#app/PhysicianProfile/PhysicianBio';
 import PhysicianContent from '#app/PhysicianProfile/PhysicianContent';
 import PhysicianMemberSince from '#app/PhysicianProfile/PhysicianMemberSince';
@@ -19,6 +20,7 @@ import { APIStatus, callAPI, useAPI } from '@api';
 import { canBanUsers } from '@src/utils/moderationAccess';
 import styles from '#app/PhysicianProfile/PhysicianScreen/styles';
 import type { PhysicianTab } from '#app/PhysicianProfile/types';
+import type { APITypes } from '@api';
 
 type URLParams = {
   id: string;
@@ -33,6 +35,11 @@ function PhysicianProfileScreen() {
   const { content } = useContent();
   const [activeTab, setActiveTab] = useState<PhysicianTab>('cases');
   const [followOverride, setFollowOverride] = useState<boolean | null>(null);
+  const [reportTarget, setReportTarget] = useState<{
+    targetType: APITypes.Reports.ReportTargetType;
+    targetId: number;
+    targetAuthorId?: number;
+  } | null>(null);
   const {
     value: physician,
     status: physicianStatus,
@@ -121,6 +128,35 @@ function PhysicianProfileScreen() {
     });
   };
 
+  const handleSubmitReport = async (reason: string, details: string) => {
+    if (!reportTarget) return;
+    const createResult = await callAPI('reports$createReport', {
+      body: {
+        targetType: reportTarget.targetType,
+        targetId: reportTarget.targetId,
+        reason,
+        details,
+      },
+    });
+    if (createResult.status === APIStatus.success) {
+      showModal({
+        title: content('common.reportSubmitted'),
+        message: content('common.reportSubmittedMessage'),
+        icon: 'checkmark-circle-outline',
+        iconColor: colors.success,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
+    showModal({
+      title: content('common.reportFailedTitle'),
+      message: content('common.reportFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
   if (physicianStatus === APIStatus.success && !physician) {
     return (
       <View
@@ -190,6 +226,13 @@ function PhysicianProfileScreen() {
                 onMessage={() => {
                   void handleMessage();
                 }}
+                onReport={() =>
+                  setReportTarget({
+                    targetType: 'profile',
+                    targetId: physician.id,
+                    targetAuthorId: physician.id,
+                  })
+                }
                 onBanUser={() => {
                   void handleBanUser();
                 }}
@@ -217,6 +260,11 @@ function PhysicianProfileScreen() {
           ) : null}
         </ApiStatusView>
       </ScrollView>
+      <ReportModal
+        visible={reportTarget !== null}
+        onClose={() => setReportTarget(null)}
+        onSubmit={handleSubmitReport}
+      />
     </View>
   );
 }

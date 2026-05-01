@@ -5,6 +5,7 @@ type ChatMessageItemProps = {
   isOwn: boolean;
   showDate: boolean;
   otherUser: APITypes.User.User;
+  onReport?: (messageId: number, senderId: number) => void;
 };
 
 export type { ChatMessageItemProps };
