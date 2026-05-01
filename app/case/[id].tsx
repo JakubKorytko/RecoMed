@@ -237,6 +237,10 @@ function CaseDetailScreen() {
     });
   };
 
+  const handleOpenRecommendations = () => {
+    router.push(`/case/recommendations/${id}` as never);
+  };
+
   if (caseStatus === APIStatus.success && !caseData) {
     return <CaseNotFound />;
   }
@@ -334,6 +338,7 @@ function CaseDetailScreen() {
                 onApproveRecommendation={handleApproveRecommendation}
                 onStateTransition={handleStateTransition}
                 onExportCase={handleExportCase}
+                onOpenRecommendations={handleOpenRecommendations}
               />
 
               <CaseEngagementBar
