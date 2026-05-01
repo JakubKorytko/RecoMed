@@ -13,8 +13,10 @@ import PhysicianTabs from '#app/PhysicianProfile/PhysicianTabs';
 import usePhysicianProfileActions from '#app/PhysicianProfile/usePhysicianProfileActions';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
+import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI, useAPI } from '@api';
+import { canBanUsers } from '@src/utils/moderationAccess';
 import styles from '#app/PhysicianProfile/PhysicianScreen/styles';
 import type { PhysicianTab } from '#app/PhysicianProfile/types';
 
@@ -26,16 +28,18 @@ function PhysicianProfileScreen() {
   const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
   const { currentUser } = useDataBank();
+  const { showModal } = useModal();
   const { colors } = useTheme();
   const { content } = useContent();
   const [activeTab, setActiveTab] = useState<PhysicianTab>('cases');
   const [followOverride, setFollowOverride] = useState<boolean | null>(null);
-  const { value: physician, status: physicianStatus } = useAPI(
-    'user$getUserById',
-    {
-      userId: id,
-    },
-  );
+  const {
+    value: physician,
+    status: physicianStatus,
+    refresh: refreshPhysician,
+  } = useAPI('user$getUserById', {
+    userId: id,
+  });
   const { value: allCases } = useAPI('cases$getAllCases', {
     placeholder: [],
   });
@@ -48,6 +52,10 @@ function PhysicianProfileScreen() {
   });
 
   const isOwnProfile = id === currentUser?.id?.toString();
+  const canBanViewedUser =
+    !isOwnProfile && canBanUsers(currentUser?.role) && Boolean(physician);
+  const isViewedUserBanned =
+    Boolean(physician?.isBannedPermanently) || Boolean(physician?.bannedUntil);
   const isFollowing =
     followOverride ??
     Boolean(physician?.followers?.includes(currentUser?.id ?? -1));
@@ -66,6 +74,51 @@ function PhysicianProfileScreen() {
         setFollowOverride(result.value.following);
       }
     })();
+  };
+
+  const handleBanUser = async () => {
+    if (!physician) return;
+    if (isViewedUserBanned) {
+      await callAPI('user$unbanUser', {
+        params: { userId: physician.id.toString() },
+        body: undefined,
+      });
+      await refreshPhysician();
+      return;
+    }
+
+    const runBan = async (
+      duration: '1w' | '2w' | '1m' | '3m' | 'permanent',
+    ) => {
+      await callAPI('user$banUser', {
+        params: { userId: physician.id.toString() },
+        body: {
+          duration,
+          reason: 'Moderation action from profile',
+          category: 'moderation',
+        },
+      });
+      await refreshPhysician();
+    };
+
+    showModal({
+      title: 'Select Ban Duration',
+      message: `Choose ban duration for ${physician.name}.`,
+      buttons: [
+        { text: '1 week', onPress: () => void runBan('1w') },
+        { text: '2 weeks', onPress: () => void runBan('2w') },
+        { text: '1 month', onPress: () => void runBan('1m') },
+        { text: '3 months', onPress: () => void runBan('3m') },
+        {
+          text: 'Permanent',
+          onPress: () => void runBan('permanent'),
+          style: 'destructive',
+        },
+        { text: 'Cancel', style: 'cancel' },
+      ],
+      icon: 'ban-outline',
+      iconColor: colors.error,
+    });
   };
 
   if (physicianStatus === APIStatus.success && !physician) {
@@ -132,8 +185,13 @@ function PhysicianProfileScreen() {
                 specColor={specColor}
                 isOwnProfile={isOwnProfile}
                 isFollowing={isFollowing}
+                canBanUser={canBanViewedUser}
+                isUserBanned={isViewedUserBanned}
                 onMessage={() => {
                   void handleMessage();
+                }}
+                onBanUser={() => {
+                  void handleBanUser();
                 }}
                 onFollow={handleFollow}
               />

@@ -85,6 +85,18 @@ const styles = StyleSheet.create({
     ...Typography.label.md,
     color: '#FFFFFF',
   },
+  banButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.sm,
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingVertical: Sizes.spacing.md,
+    borderRadius: Sizes.borderRadius.md,
+  },
+  banButtonText: {
+    ...Typography.label.md,
+    color: '#FFFFFF',
+  },
 });
 
 export default styles;
