@@ -39,6 +39,23 @@ function LoginScreen() {
       const knownPayload = payload as Record<string, unknown>;
       const errorMessage = knownPayload.error;
       if (typeof errorMessage === 'string' && errorMessage.trim()) {
+        if (knownPayload.code === 'account_banned') {
+          const banPayload =
+            knownPayload.ban && typeof knownPayload.ban === 'object'
+              ? (knownPayload.ban as Record<string, unknown>)
+              : null;
+          const reason =
+            typeof banPayload?.reason === 'string' ? banPayload.reason : '';
+          const until =
+            typeof banPayload?.banned_until === 'string'
+              ? banPayload.banned_until
+              : '';
+          const permanent = banPayload?.is_permanent === true;
+          if (permanent) {
+            return `Your account is permanently banned.${reason ? ` Reason: ${reason}` : ''}`;
+          }
+          return `Your account is banned.${until ? ` Until: ${until}.` : ''}${reason ? ` Reason: ${reason}` : ''}`;
+        }
         return errorMessage;
       }
     }

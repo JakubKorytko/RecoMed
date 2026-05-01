@@ -25,6 +25,9 @@ const authRoutes = {
   profileStatus: '/users/profile_status/',
   toggleFollow: '/users/:userId/toggle_follow/',
   changeUserRole: '/users/:userId/change_role/',
+  banUser: '/users/:userId/ban_user/',
+  unbanUser: '/users/:userId/unban_user/',
+  banHistory: '/users/ban_history/',
   roleChangeHistory: '/users/role_change_history/',
   getRecentSearches: '/users/recent_searches/',
   logout: '/users/logout/',
@@ -102,8 +105,18 @@ const authApi = Auth({
     { role: APITypes.User.UserRole | 'moderator' | 'support_staff' },
     APITypes.User.User
   >(),
+  $banUser: routes.banUser.patch<
+    {
+      duration: '1w' | '2w' | '1m' | '3m' | 'permanent';
+      reason: string;
+      category?: string;
+    },
+    APITypes.User.User
+  >(),
+  $unbanUser: routes.unbanUser.patch<undefined, APITypes.User.User>(),
   $getRoleChangeHistory:
     routes.roleChangeHistory.get<APITypes.User.UserRoleChangeEvent[]>(),
+  $getBanHistory: routes.banHistory.get<APITypes.User.UserBanEvent[]>(),
 
   $logout: routes.logout.post<undefined, { message: string }>(),
 }) satisfies API;

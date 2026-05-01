@@ -25,6 +25,10 @@ interface User {
   followers?: number[];
   following?: number[];
   isProfileComplete: boolean;
+  isBannedPermanently?: boolean;
+  bannedUntil?: string | null;
+  bannedReason?: string;
+  bannedCategory?: string;
   name: string;
 }
 

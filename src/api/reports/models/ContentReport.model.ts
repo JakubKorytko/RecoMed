@@ -5,12 +5,16 @@ type ReportTargetType =
   | 'discussion_reply';
 
 type ReportStatus = 'open' | 'resolved';
-type ReportResolutionAction = 'removed' | 'dismissed';
+type ReportResolutionAction = 'removed' | 'rejected';
 
 interface ContentReport {
   id: number;
   targetType: ReportTargetType;
   targetId: number;
+  targetUrl: string;
+  targetAuthorId: number | null;
+  targetAuthorName: string;
+  targetSnapshot: Record<string, unknown>;
   reason: string;
   details: string;
   status: ReportStatus;
