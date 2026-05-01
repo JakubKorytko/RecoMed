@@ -25,6 +25,22 @@ const common = {
   removePhoto: 'Usuń zdjęcie',
   comingSoonTitle: 'Wkrótce',
   comingSoonMessage: 'Ta akcja nie jest jeszcze dostępna.',
+  reportContent: 'Zgłoś treść',
+  selectReason: 'Wybierz powód',
+  submitReport: 'Wyślij zgłoszenie',
+  additionalDetailsOptional: 'Dodatkowe szczegóły (opcjonalnie)',
+  reportSubmitted: 'Zgłoszenie wysłane',
+  reportSubmittedMessage:
+    'Dziękujemy za pomoc w utrzymaniu bezpieczeństwa społeczności. Sprawdzimy to zgłoszenie.',
+  reportFailedTitle: 'Nie udało się wysłać zgłoszenia',
+  reportFailedMessage: 'Nie można wysłać zgłoszenia. Spróbuj ponownie.',
+  reportReasons: {
+    spam: 'Spam',
+    harassment: 'Nękanie',
+    misinformation: 'Dezinformacja medyczna',
+    privacy: 'Naruszenie prywatności',
+    other: 'Inne',
+  },
   reviews: (count: number) => {
     if (count === 1) return 'recenzja';
     if (count < 5) return 'recenzje';

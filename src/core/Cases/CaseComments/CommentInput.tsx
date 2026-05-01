@@ -1,5 +1,5 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
@@ -27,12 +27,6 @@ function CommentInput({
   const insets = useSafeAreaInsets();
   const [newComment, setNewComment] = useState('');
 
-  useEffect(() => {
-    if (!replyingTo) return;
-    const quotedMessage = replyingTo.content.replace(/\s+/g, ' ').trim();
-    setNewComment(`@${replyingTo.name} "${quotedMessage}"\n`);
-  }, [replyingTo]);
-
   const handleComment = async () => {
     if (!newComment.trim()) return;
 
@@ -42,6 +36,9 @@ function CommentInput({
       },
       body: {
         content: newComment,
+        parentCommentId: replyingTo ? Number(replyingTo.id) : undefined,
+        replyToAuthorName: replyingTo?.name,
+        replyToExcerpt: replyingTo?.content,
       },
     });
 

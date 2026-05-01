@@ -30,6 +30,7 @@ import Sizes from '@src/theme/sizes';
 import { APIStatus, callAPI, useAPI } from '@api';
 import CaseNotFound from '#app/Cases/CaseNotFound';
 import CaseComments from '#app/Cases/CaseComments';
+import ReportModal from '@components/ReportModal';
 import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
 import Typography from '@src/theme/typography';
@@ -75,6 +76,10 @@ function CaseDetailScreen() {
   } | null>(null);
   const [selectedImage, setSelectedImage] =
     useState<APITypes.Cases.CaseImage | null>(null);
+  const [reportTarget, setReportTarget] = useState<{
+    targetType: APITypes.Reports.ReportTargetType;
+    targetId: number;
+  } | null>(null);
 
   const handleLike = async () => {
     const result = await callAPI('cases$likeCase', {
@@ -203,6 +208,35 @@ function CaseDetailScreen() {
     });
   };
 
+  const handleSubmitReport = async (reason: string, details: string) => {
+    if (!reportTarget) return;
+    const result = await callAPI('reports$createReport', {
+      body: {
+        targetType: reportTarget.targetType,
+        targetId: reportTarget.targetId,
+        reason,
+        details,
+      },
+    });
+    if (result.status === APIStatus.success) {
+      showModal({
+        title: content('common.reportSubmitted'),
+        message: content('common.reportSubmittedMessage'),
+        icon: 'checkmark-circle-outline',
+        iconColor: colors.success,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
+    showModal({
+      title: content('common.reportFailedTitle'),
+      message: content('common.reportFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
   if (caseStatus === APIStatus.success && !caseData) {
     return <CaseNotFound />;
   }
@@ -227,6 +261,14 @@ function CaseDetailScreen() {
               void handleShare();
             },
           },
+          {
+            icon: 'flag-outline',
+            onPress: () =>
+              setReportTarget({
+                targetType: 'case',
+                targetId: Number(id),
+              }),
+          },
         ]}
       />
 
@@ -237,7 +279,7 @@ function CaseDetailScreen() {
       >
         <ApiStatusView
           status={caseStatus}
-          loadingMessage={content('cases.loadingCase')}
+          placeholderItemStyle={{ minHeight: 420, borderRadius: 18 }}
         >
           {caseData ? (
             <>
@@ -308,6 +350,9 @@ function CaseDetailScreen() {
               <CaseComments
                 caseData={caseData}
                 onReply={handleReply}
+                onReport={(targetType, targetId) =>
+                  setReportTarget({ targetType, targetId })
+                }
                 onCommentsChanged={refreshCase}
               />
             </>
@@ -328,6 +373,11 @@ function CaseDetailScreen() {
         visible={selectedImage !== null}
         image={selectedImage}
         onClose={closeImageViewer}
+      />
+      <ReportModal
+        visible={reportTarget !== null}
+        onClose={() => setReportTarget(null)}
+        onSubmit={handleSubmitReport}
       />
     </KeyboardAvoidingView>
   );

@@ -76,7 +76,11 @@ const authApi = Auth({
   >(),
 
   $addComment: routes.addComment.post<
-    AddCommentResponse,
+    AddCommentResponse & {
+      parentCommentId?: number;
+      replyToAuthorName?: string;
+      replyToExcerpt?: string;
+    },
     APITypes.Cases.CaseComment,
     boolean
   >(transforms.addComment),

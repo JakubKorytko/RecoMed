@@ -6,6 +6,7 @@ import notifications from './notifications';
 import feed from './feed';
 import drugs from './drugs';
 import stats from './stats';
+import reports from './reports';
 import type { APIs } from './internal.types';
 
 const availableAPIs = {
@@ -17,6 +18,7 @@ const availableAPIs = {
   feed,
   drugs,
   stats,
+  reports,
 } as const satisfies APIs;
 
 export default availableAPIs;

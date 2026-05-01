@@ -16,6 +16,7 @@ function ReplyItem({
   likesCount,
   onLike,
   onReply,
+  onReport,
 }: ReplyItemProps) {
   const router = useRouter();
   const { colors } = useTheme();
@@ -51,14 +52,25 @@ function ReplyItem({
             </Text>
           </View>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.moreButton}>
-          <Ionicons
-            name="ellipsis-horizontal"
-            size={18}
-            color={colors.neutral[400]}
-          />
-        </TouchableOpacity>
       </View>
+      {reply.replyToAuthorName && reply.replyToExcerpt ? (
+        <View
+          style={[
+            styles.quoteBox,
+            {
+              backgroundColor: colors.background.tertiary,
+              borderLeftColor: colors.primary[500],
+            },
+          ]}
+        >
+          <Text style={[styles.quoteAuthor, { color: colors.text.tertiary }]}>
+            {reply.replyToAuthorName}
+          </Text>
+          <Text style={[styles.quoteText, { color: colors.text.secondary }]}>
+            {reply.replyToExcerpt}
+          </Text>
+        </View>
+      ) : null}
       <Text style={[styles.content, { color: colors.text.secondary }]}>
         {reply.content}
       </Text>
@@ -89,7 +101,7 @@ function ReplyItem({
             {content('discussions.reply')}
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.action}>
+        <TouchableOpacity style={styles.action} onPress={onReport}>
           <Ionicons name="flag-outline" size={16} color={colors.neutral[400]} />
           <Text style={[styles.actionText, { color: colors.text.tertiary }]}>
             {content('discussions.report')}

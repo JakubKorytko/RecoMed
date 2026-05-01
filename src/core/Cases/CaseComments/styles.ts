@@ -98,6 +98,12 @@ const styles = StyleSheet.create({
     color: Colors.text.secondary,
     marginBottom: Sizes.spacing.sm,
   },
+  quoteInline: {
+    ...Typography.body.sm,
+    borderRadius: Sizes.borderRadius.sm,
+    paddingHorizontal: Sizes.spacing.sm,
+    paddingVertical: Sizes.spacing.xs,
+  },
   commentActions: {
     flexDirection: 'row',
     gap: Sizes.spacing.lg,

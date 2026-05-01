@@ -22,6 +22,7 @@ import CaseEngagementBar from '#app/CaseDetail/CaseEngagementBar';
 import DiscussionParticipants from '#app/DiscussionDetail/DiscussionParticipants';
 import ReplyItem from '#app/DiscussionDetail/ReplyItem';
 import ReplyInput from '#app/DiscussionDetail/ReplyInput';
+import ReportModal from '@components/ReportModal';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
@@ -49,7 +50,15 @@ function DiscussionDetailScreen() {
     discussionId: id,
   });
   const [newReply, setNewReply] = useState('');
-  const [replyingToName, setReplyingToName] = useState<string | null>(null);
+  const [replyingTo, setReplyingTo] = useState<{
+    id: number;
+    name: string;
+    excerpt: string;
+  } | null>(null);
+  const [reportTarget, setReportTarget] = useState<{
+    targetType: APITypes.Reports.ReportTargetType;
+    targetId: number;
+  } | null>(null);
   const [replyLikeState, setReplyLikeState] = useState<
     Record<number, { likes: number; liked: boolean }>
   >({});
@@ -92,6 +101,9 @@ function DiscussionDetailScreen() {
       },
       body: {
         content: newReply,
+        parentReplyId: replyingTo?.id,
+        replyToAuthorName: replyingTo?.name,
+        replyToExcerpt: replyingTo?.excerpt,
       },
     });
     if (result.status !== APIStatus.success || !result.value) {
@@ -105,13 +117,15 @@ function DiscussionDetailScreen() {
       return;
     }
     setNewReply('');
-    setReplyingToName(null);
+    setReplyingTo(null);
     await refreshDiscussion();
   };
   const handleReplyToReply = (reply: APITypes.Discussions.DiscussionReply) => {
-    const quotedMessage = reply.content.replace(/\s+/g, ' ').trim();
-    setNewReply(`@${reply.author.name} "${quotedMessage}"\n`);
-    setReplyingToName(reply.author.name);
+    setReplyingTo({
+      id: reply.id,
+      name: reply.author.name,
+      excerpt: reply.content.replace(/\s+/g, ' ').trim(),
+    });
   };
   const handleReplyLike = async (
     reply: APITypes.Discussions.DiscussionReply,
@@ -160,6 +174,35 @@ function DiscussionDetailScreen() {
     }
   };
 
+  const handleSubmitReport = async (reason: string, details: string) => {
+    if (!reportTarget) return;
+    const result = await callAPI('reports$createReport', {
+      body: {
+        targetType: reportTarget.targetType,
+        targetId: reportTarget.targetId,
+        reason,
+        details,
+      },
+    });
+    if (result.status === APIStatus.success) {
+      showModal({
+        title: content('common.reportSubmitted'),
+        message: content('common.reportSubmittedMessage'),
+        icon: 'checkmark-circle-outline',
+        iconColor: colors.success,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
+    showModal({
+      title: content('common.reportFailedTitle'),
+      message: content('common.reportFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
   if (discussionStatus === APIStatus.success && !discussion) {
     return (
       <View
@@ -204,6 +247,14 @@ function DiscussionDetailScreen() {
               void handleShare();
             },
           },
+          {
+            icon: 'flag-outline',
+            onPress: () =>
+              setReportTarget({
+                targetType: 'discussion',
+                targetId: Number(id),
+              }),
+          },
         ]}
       />
 
@@ -214,13 +265,19 @@ function DiscussionDetailScreen() {
       >
         <ApiStatusView
           status={discussionStatus}
-          loadingMessage={content('discussions.loadingDiscussion')}
+          placeholderItemStyle={{ minHeight: 360, borderRadius: 18 }}
         >
           {discussion ? (
             <>
               <DiscussionHeader
                 category={discussion.category}
                 isPinned={discussion.isPinned}
+                onReport={() =>
+                  setReportTarget({
+                    targetType: 'discussion',
+                    targetId: discussion.id,
+                  })
+                }
               />
 
               <Text style={[styles.title, { color: colors.text.primary }]}>
@@ -280,6 +337,12 @@ function DiscussionDetailScreen() {
                         void handleReplyLike(reply);
                       }}
                       onReply={() => handleReplyToReply(reply)}
+                      onReport={() =>
+                        setReportTarget({
+                          targetType: 'discussion_reply',
+                          targetId: reply.id,
+                        })
+                      }
                     />
                   );
                 })}
@@ -292,16 +355,21 @@ function DiscussionDetailScreen() {
       {discussion ? (
         <ReplyInput
           value={newReply}
-          replyingToName={replyingToName}
+          replyingToName={replyingTo?.name ?? null}
           onChangeText={setNewReply}
           onClearReplyingTo={() => {
-            setReplyingToName(null);
+            setReplyingTo(null);
           }}
           onSend={() => {
             void handleReply();
           }}
         />
       ) : null}
+      <ReportModal
+        visible={reportTarget !== null}
+        onClose={() => setReportTarget(null)}
+        onSubmit={handleSubmitReport}
+      />
     </KeyboardAvoidingView>
   );
 }

@@ -6,6 +6,7 @@ type ReplyItemProps = {
   likesCount: number;
   onLike: () => void;
   onReply: () => void;
+  onReport: () => void;
 };
 
 export type { ReplyItemProps };

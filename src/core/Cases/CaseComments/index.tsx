@@ -16,6 +16,7 @@ import type { APITypes } from '@api';
 function CaseComments({
   caseData,
   onReply,
+  onReport,
   onCommentsChanged: _onCommentsChanged,
 }: {
   caseData: APITypes.Cases.MedicalCase;
@@ -24,6 +25,7 @@ function CaseComments({
     authorName: string,
     commentContent: string,
   ) => void;
+  onReport: (targetType: 'case_comment', targetId: number) => void;
   onCommentsChanged: () => Promise<void>;
 }) {
   const { colors } = useTheme();
@@ -122,6 +124,19 @@ function CaseComments({
                   { color: colors.text.secondary },
                 ]}
               >
+                {comment.replyToAuthorName && comment.replyToExcerpt ? (
+                  <Text
+                    style={[
+                      styles.quoteInline,
+                      {
+                        color: colors.text.tertiary,
+                        backgroundColor: colors.background.tertiary,
+                      },
+                    ]}
+                  >
+                    {`${comment.replyToAuthorName}: "${comment.replyToExcerpt}"\n`}
+                  </Text>
+                ) : null}
                 {comment.content}
               </Text>
               <View style={styles.commentActions}>
@@ -170,6 +185,24 @@ function CaseComments({
                     ]}
                   >
                     {content('cases.reply')}
+                  </Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.commentAction}
+                  onPress={() => onReport('case_comment', comment.id)}
+                >
+                  <Ionicons
+                    name="flag-outline"
+                    size={16}
+                    color={colors.neutral[400]}
+                  />
+                  <Text
+                    style={[
+                      styles.commentActionText,
+                      { color: colors.text.tertiary },
+                    ]}
+                  >
+                    {content('discussions.report')}
                   </Text>
                 </TouchableOpacity>
               </View>

@@ -25,6 +25,22 @@ const common = {
   removePhoto: 'Remove Photo',
   comingSoonTitle: 'Coming Soon',
   comingSoonMessage: 'This action is not yet available.',
+  reportContent: 'Report content',
+  selectReason: 'Select a reason',
+  submitReport: 'Submit report',
+  additionalDetailsOptional: 'Additional details (optional)',
+  reportSubmitted: 'Report submitted',
+  reportSubmittedMessage:
+    'Thanks for helping keep the community safe. We will review this report.',
+  reportFailedTitle: 'Report failed',
+  reportFailedMessage: 'Could not submit report. Please try again.',
+  reportReasons: {
+    spam: 'Spam',
+    harassment: 'Harassment',
+    misinformation: 'Medical misinformation',
+    privacy: 'Privacy violation',
+    other: 'Other',
+  },
   reviews: (count: number) => {
     if (count === 1) return 'review';
     return 'reviews';

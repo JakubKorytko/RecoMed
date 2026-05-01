@@ -52,7 +52,11 @@ const authApi = Auth({
   >(),
 
   $addReply: routes.addReply.post<
-    ContentObject,
+    ContentObject & {
+      parentReplyId?: number;
+      replyToAuthorName?: string;
+      replyToExcerpt?: string;
+    },
     APITypes.Discussions.DiscussionReply,
     boolean
   >(transforms.addReply),

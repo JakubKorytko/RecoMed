@@ -39,6 +39,20 @@ const styles = StyleSheet.create({
   moreButton: {
     padding: Sizes.spacing.xs,
   },
+  quoteBox: {
+    borderLeftWidth: 3,
+    borderRadius: Sizes.borderRadius.sm,
+    paddingHorizontal: Sizes.spacing.sm,
+    paddingVertical: Sizes.spacing.xs,
+    marginBottom: Sizes.spacing.sm,
+  },
+  quoteAuthor: {
+    ...Typography.label.sm,
+    marginBottom: 2,
+  },
+  quoteText: {
+    ...Typography.body.sm,
+  },
   content: {
     ...Typography.body.md,
     marginBottom: Sizes.spacing.sm,
