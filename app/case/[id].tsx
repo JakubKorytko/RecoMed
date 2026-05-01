@@ -375,6 +375,7 @@ function CaseDetailScreen() {
                 recommendations={recommendations}
                 recommendationsStatus={recommendationsStatus}
                 currentUserRole={currentUser?.role}
+                currentUserId={currentUser?.id}
                 colors={colors}
                 content={content}
                 onApproveRecommendation={handleApproveRecommendation}

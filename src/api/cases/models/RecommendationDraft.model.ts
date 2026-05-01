@@ -18,6 +18,8 @@ interface RecommendationDraft {
   approvedBy: APITypes.User.User | null;
   approvedAt: string | null;
   overrideOf: number | null;
+  hasOverrides: boolean;
+  overriddenById: number | null;
   author: APITypes.User.User | null;
   createdAt: string;
   updatedAt: string;

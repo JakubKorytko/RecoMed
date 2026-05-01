@@ -21,7 +21,8 @@ import { APIStatus, callAPI, useAPI } from '@api';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import {
-  canManageRecommendations,
+  isRecommendationApprover,
+  isRecommendationManager,
   isApprovalBlockedByWarning,
 } from '#app/CaseDetail/recommendationAccess';
 import type { APITypes } from '@api';
@@ -35,6 +36,9 @@ function RecommendationsScreen() {
   const { content } = useContent();
   const { showModal } = useModal();
   const { currentUser } = useDataBank();
+  const { value: caseData } = useAPI('cases$getCaseById', {
+    caseId: id,
+  });
   const {
     value: recommendations,
     status: recommendationsStatus,
@@ -50,25 +54,40 @@ function RecommendationsScreen() {
   const [overrideTargetId, setOverrideTargetId] = useState<number | null>(null);
   const [draftCardY, setDraftCardY] = useState(0);
   const [isGenerating, setIsGenerating] = useState(false);
-  const canManage = canManageRecommendations(currentUser?.role);
+  const canManage = isRecommendationManager({
+    role: currentUser?.role,
+    currentUserId: currentUser?.id,
+    caseData: caseData ?? undefined,
+  });
+  const canApprove = isRecommendationApprover({
+    role: currentUser?.role,
+    currentUserId: currentUser?.id,
+    caseData: caseData ?? undefined,
+  });
+  const isAdmin = currentUser?.role === 'admin';
   const scrollRef = React.useRef<ScrollView>(null);
 
   const pendingAIDrafts = useMemo(
     () =>
       (recommendations ?? []).filter(
-        (item) => item.createdBy === 'ai' && !item.isFinal,
+        (item) =>
+          item.createdBy === 'ai' && !item.isFinal && !item.hasOverrides,
       ),
     [recommendations],
   );
   const pendingDoctorDrafts = useMemo(
     () =>
       (recommendations ?? []).filter(
-        (item) => item.createdBy === 'doctor' && !item.isFinal,
+        (item) =>
+          item.createdBy === 'doctor' && !item.isFinal && !item.hasOverrides,
       ),
     [recommendations],
   );
   const finalDrafts = useMemo(
-    () => (recommendations ?? []).filter((item) => item.isFinal),
+    () =>
+      (recommendations ?? []).filter(
+        (item) => item.isFinal && !item.hasOverrides,
+      ),
     [recommendations],
   );
 
@@ -145,6 +164,17 @@ function RecommendationsScreen() {
 
   const submitOverride = async () => {
     if (!overrideTargetId || !newDraftText.trim()) return;
+    const current = (recommendations ?? []).find(
+      (item) => item.id === overrideTargetId,
+    );
+    if (
+      current &&
+      current.text.trim() === newDraftText.trim() &&
+      (current.rationale || '').trim() === newDraftRationale.trim()
+    ) {
+      notifyFailure('Override must include at least one meaningful change.');
+      return;
+    }
     const result = await callAPI('cases$overrideRecommendation', {
       params: { caseId: id },
       body: {
@@ -232,16 +262,18 @@ function RecommendationsScreen() {
         ) : null}
         {!item.isFinal ? (
           <View style={styles.row}>
-            <Button
-              title={content('cases.approveRecommendation')}
-              onPress={() => {
-                void handleApprove(item.id);
-              }}
-              variant="primary"
-              size="md"
-              disabled={!canManage || approvalBlockedByWarning}
-              style={styles.actionButton}
-            />
+            {canApprove ? (
+              <Button
+                title={content('cases.approveRecommendation')}
+                onPress={() => {
+                  void handleApprove(item.id);
+                }}
+                variant="primary"
+                size="md"
+                disabled={!isAdmin && approvalBlockedByWarning}
+                style={styles.actionButton}
+              />
+            ) : null}
             {canManage ? (
               <>
                 <Button
@@ -266,7 +298,7 @@ function RecommendationsScreen() {
             ) : null}
           </View>
         ) : null}
-        {approvalBlockedByWarning ? (
+        {canApprove && approvalBlockedByWarning && !isAdmin ? (
           <Text style={[styles.meta, { color: colors.error }]}>
             Approval is blocked by warning state. Use override or escalation.
           </Text>

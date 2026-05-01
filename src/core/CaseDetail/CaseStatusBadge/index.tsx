@@ -12,6 +12,7 @@ function CaseStatusBadge({ status, isUrgent }: CaseStatusBadgeProps) {
 
   const statusColors: Record<string, { bg: string; text: string }> = {
     draft: { bg: colors.background.tertiary, text: colors.neutral[400] },
+    open: { bg: 'rgba(59, 130, 246, 0.15)', text: colors.info },
     in_review: { bg: 'rgba(245, 158, 11, 0.15)', text: colors.warning },
     awaiting_clarification: {
       bg: 'rgba(245, 158, 11, 0.15)',
@@ -23,13 +24,12 @@ function CaseStatusBadge({ status, isUrgent }: CaseStatusBadgeProps) {
     closed: { bg: colors.background.tertiary, text: colors.neutral[400] },
     reopened: { bg: 'rgba(245, 158, 11, 0.15)', text: colors.warning },
   };
+  const styleForStatus = statusColors[status] ?? statusColors.open;
 
   return (
     <View style={styles.row}>
-      <View
-        style={[styles.badge, { backgroundColor: statusColors[status].bg }]}
-      >
-        <Text style={[styles.text, { color: statusColors[status].text }]}>
+      <View style={[styles.badge, { backgroundColor: styleForStatus.bg }]}>
+        <Text style={[styles.text, { color: styleForStatus.text }]}>
           {status.replace('_', ' ').toUpperCase()}
         </Text>
       </View>

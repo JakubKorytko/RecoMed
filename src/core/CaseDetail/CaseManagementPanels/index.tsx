@@ -12,7 +12,7 @@ import EmptyState from '@components/EmptyState';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import {
-  canManageRecommendations,
+  isRecommendationApprover,
   isApprovalBlockedByWarning,
 } from '#app/CaseDetail/recommendationAccess';
 import type { APITypes, APIStatusValue } from '@api';
@@ -26,6 +26,7 @@ type CaseManagementPanelsProps = {
   recommendations: APITypes.Cases.RecommendationDraft[] | null;
   recommendationsStatus: APIStatusValue;
   currentUserRole?: string;
+  currentUserId?: number;
   colors: ThemeColors;
   content: ContentFunction;
   onApproveRecommendation: (recommendationId: number) => Promise<void>;
@@ -41,6 +42,7 @@ function CaseManagementPanels({
   recommendations,
   recommendationsStatus,
   currentUserRole,
+  currentUserId,
   colors,
   content,
   onApproveRecommendation,
@@ -48,15 +50,21 @@ function CaseManagementPanels({
   onExportCase,
   onOpenRecommendations,
 }: CaseManagementPanelsProps) {
-  const canManage = canManageRecommendations(currentUserRole);
+  const canApprove = isRecommendationApprover({
+    role: currentUserRole,
+    currentUserId,
+    caseData,
+  });
+  const isAdmin = currentUserRole === 'admin';
   const finalRecommendations = (recommendations ?? []).filter(
-    (item) => item.isFinal,
+    (item) => item.isFinal && !item.hasOverrides,
   );
   const aiDraftRecommendations = (recommendations ?? []).filter(
-    (item) => item.createdBy === 'ai' && !item.isFinal,
+    (item) => item.createdBy === 'ai' && !item.isFinal && !item.hasOverrides,
   );
   const doctorDraftRecommendations = (recommendations ?? []).filter(
-    (item) => item.createdBy === 'doctor' && !item.isFinal,
+    (item) =>
+      item.createdBy === 'doctor' && !item.isFinal && !item.hasOverrides,
   );
 
   return (
@@ -187,20 +195,24 @@ function CaseManagementPanels({
                     >
                       {content(`cases.warningStates.${item.warningState}`)}
                     </Text>
-                    <Button
-                      title={content('cases.approveRecommendation')}
-                      onPress={() => {
-                        void onApproveRecommendation(item.id);
-                      }}
-                      variant="primary"
-                      size="md"
-                      disabled={
-                        !canManage ||
-                        isApprovalBlockedByWarning(item.warningState)
-                      }
-                      style={styles.approveButton}
-                    />
-                    {isApprovalBlockedByWarning(item.warningState) ? (
+                    {canApprove ? (
+                      <Button
+                        title={content('cases.approveRecommendation')}
+                        onPress={() => {
+                          void onApproveRecommendation(item.id);
+                        }}
+                        variant="primary"
+                        size="md"
+                        disabled={
+                          !isAdmin &&
+                          isApprovalBlockedByWarning(item.warningState)
+                        }
+                        style={styles.approveButton}
+                      />
+                    ) : null}
+                    {canApprove &&
+                    isApprovalBlockedByWarning(item.warningState) &&
+                    !isAdmin ? (
                       <Text
                         style={[styles.warningText, { color: colors.error }]}
                       >
