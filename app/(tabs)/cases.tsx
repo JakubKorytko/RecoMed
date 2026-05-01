@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { usePathname, useRouter } from 'expo-router';
+import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
   RefreshControl,
@@ -28,6 +28,7 @@ import type { SortFilter } from '@src/types/filters';
 function CasesScreen() {
   const pathname = usePathname();
   const router = useRouter();
+  const { urgent: urgentParam } = useLocalSearchParams<{ urgent?: string }>();
   const { currentUser } = useDataBank();
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
@@ -56,6 +57,24 @@ function CasesScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<SortFilter>('latest');
+
+  useEffect(() => {
+    let urgentValue: string | undefined;
+    const urgentParamValue: unknown = urgentParam;
+
+    if (typeof urgentParamValue === 'string') {
+      urgentValue = urgentParamValue;
+    } else if (Array.isArray(urgentParamValue)) {
+      const [firstParam] = urgentParamValue as unknown[];
+      if (typeof firstParam === 'string') {
+        urgentValue = firstParam;
+      }
+    }
+
+    if (urgentValue === '1' || urgentValue === 'true') {
+      setActiveFilter('urgent');
+    }
+  }, [urgentParam]);
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -153,7 +172,14 @@ function CasesScreen() {
 
         {urgentCasesStatus !== APIStatus.loading ? (
           <UrgentCases
-            onPress={() => setActiveTab('all')}
+            onPress={() => {
+              setActiveTab('all');
+              setActiveFilter('urgent');
+              router.replace({
+                pathname: '/(tabs)/cases',
+                params: { urgent: '1' },
+              });
+            }}
             cases={safeUrgentCases}
           />
         ) : null}
@@ -178,7 +204,12 @@ function CasesScreen() {
         {/* Quick Filters */}
         <QuickFilters
           activeFilter={activeFilter}
-          onFilterChange={setActiveFilter}
+          onFilterChange={(nextFilter) => {
+            setActiveFilter(nextFilter);
+            if (nextFilter !== 'urgent') {
+              router.replace('/(tabs)/cases');
+            }
+          }}
         />
 
         {/* Cases List */}

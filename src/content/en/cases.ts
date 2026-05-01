@@ -224,6 +224,7 @@ const cases = {
       `${count} Urgent Case${count > 1 ? 's' : ''} Require Attention`,
     tapToView: 'Tap to view cases marked as urgent',
   },
+  urgentOnly: 'Urgent',
 } as const;
 
 export default cases;

@@ -46,6 +46,13 @@ const getFilteredCases = ({
 
   // Apply sorting based on an active filter
   switch (activeFilter) {
+    case 'urgent':
+      filtered = filtered.filter((c) => c.isUrgent);
+      filtered.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      );
+      break;
     case 'latest':
       filtered.sort(
         (a, b) =>

@@ -16,6 +16,11 @@ function QuickFilters({ activeFilter, onFilterChange }: QuickFiltersProps) {
     icon: keyof typeof Ionicons.glyphMap;
     label: string;
   }[] = [
+    {
+      key: 'urgent',
+      icon: 'warning-outline',
+      label: content('cases.urgentOnly'),
+    },
     { key: 'latest', icon: 'time-outline', label: content('common.latest') },
     {
       key: 'mostLiked',
@@ -43,6 +48,14 @@ function QuickFilters({ activeFilter, onFilterChange }: QuickFiltersProps) {
       >
         {filters.map((filter) => {
           const isActive = activeFilter === filter.key;
+          const isUrgentFilter = filter.key === 'urgent';
+          const activeColor = isUrgentFilter
+            ? colors.error
+            : colors.primary[500];
+          const inactiveTextColor = isUrgentFilter
+            ? colors.error
+            : colors.text.secondary;
+          const iconColor = isActive ? '#FFFFFF' : inactiveTextColor;
           return (
             <TouchableOpacity
               key={filter.key}
@@ -53,21 +66,17 @@ function QuickFilters({ activeFilter, onFilterChange }: QuickFiltersProps) {
                   borderColor: colors.border.default,
                 },
                 isActive && {
-                  backgroundColor: colors.primary[500],
-                  borderColor: colors.primary[500],
+                  backgroundColor: activeColor,
+                  borderColor: activeColor,
                 },
               ]}
               onPress={() => onFilterChange(filter.key)}
             >
-              <Ionicons
-                name={filter.icon}
-                size={14}
-                color={isActive ? '#FFFFFF' : colors.text.secondary}
-              />
+              <Ionicons name={filter.icon} size={14} color={iconColor} />
               <Text
                 style={[
                   styles.text,
-                  { color: colors.text.secondary },
+                  { color: inactiveTextColor },
                   isActive && { color: '#FFFFFF' },
                 ]}
               >

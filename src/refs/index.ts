@@ -105,7 +105,7 @@ const refs = {
   },
   sort: {
     physician: ref('reputation', 'name', 'online'),
-    case: ref('latest', 'mostLiked', 'mostDiscussed', 'withImages'),
+    case: ref('urgent', 'latest', 'mostLiked', 'mostDiscussed', 'withImages'),
     discussion: ref('latest', 'popular', 'mostReplies'),
   },
   filter: {

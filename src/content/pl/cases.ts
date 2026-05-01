@@ -234,6 +234,7 @@ const cases = {
     },
     tapToView: 'Dotknij, aby zobaczyć przypadki oznaczone jako pilne',
   },
+  urgentOnly: 'Pilne',
 } as const;
 
 export default cases;
