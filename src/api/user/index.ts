@@ -24,6 +24,8 @@ const authRoutes = {
   completeProfile: '/users/complete_profile/',
   profileStatus: '/users/profile_status/',
   toggleFollow: '/users/:userId/toggle_follow/',
+  changeUserRole: '/users/:userId/change_role/',
+  roleChangeHistory: '/users/role_change_history/',
   getRecentSearches: '/users/recent_searches/',
   logout: '/users/logout/',
 } as const;
@@ -95,6 +97,13 @@ const authApi = Auth({
     undefined,
     { following: boolean; targetId: number }
   >(),
+
+  $changeUserRole: routes.changeUserRole.patch<
+    { role: APITypes.User.UserRole | 'moderator' | 'support_staff' },
+    APITypes.User.User
+  >(),
+  $getRoleChangeHistory:
+    routes.roleChangeHistory.get<APITypes.User.UserRoleChangeEvent[]>(),
 
   $logout: routes.logout.post<undefined, { message: string }>(),
 }) satisfies API;

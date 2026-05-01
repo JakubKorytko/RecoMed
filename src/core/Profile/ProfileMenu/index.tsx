@@ -3,6 +3,7 @@ import { Switch, Text, View } from 'react-native';
 import Card from '@components/Card';
 import MenuItem from '#app/Profile/MenuItem';
 import { useContent } from '@src/context/ContentContext';
+import { canAccessModerationPanel } from '@src/utils/moderationAccess';
 import values from '@src/values';
 import styles from './styles';
 import type { ProfileMenuProps } from './types';
@@ -24,10 +25,7 @@ function ProfileMenu({
   const menuLabels = contentGroup('profile.menuItems');
   const sectionLabels = contentGroup('profile.sections');
 
-  const isReviewer =
-    currentUserRole === 'admin' ||
-    currentUserRole === 'moderator' ||
-    currentUserRole === 'support_staff';
+  const isReviewer = canAccessModerationPanel(currentUserRole);
 
   return (
     <>

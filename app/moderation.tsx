@@ -11,10 +11,22 @@ import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import Colors from '@src/theme/colors';
+import {
+  canAccessModerationPanel,
+  canManageRoles,
+} from '@src/utils/moderationAccess';
 import type { APITypes } from '@api';
 
-const isReviewerRole = (role?: APITypes.User.UserRole) =>
-  role === 'admin' || role === 'moderator' || role === 'support_staff';
+const ROLE_OPTIONS = [
+  'physician',
+  'specialist',
+  'resident',
+  'admin',
+  'moderator',
+  'support_staff',
+] as const;
+
+type RoleOption = (typeof ROLE_OPTIONS)[number];
 
 function ModerationScreen() {
   const router = useRouter();
@@ -41,8 +53,28 @@ function ModerationScreen() {
     Record<number, string>
   >({});
   const [busyReportId, setBusyReportId] = useState<number | null>(null);
+  const [userSearchQuery, setUserSearchQuery] = useState('');
+  const [roleBusyUserId, setRoleBusyUserId] = useState<number | null>(null);
+  const [roleFeedback, setRoleFeedback] = useState<string>('');
+  const {
+    value: foundUsers,
+    status: usersStatus,
+    refresh: refreshUsers,
+  } = useAPI('user$searchPhysicians', {
+    weak: true,
+    placeholder: [],
+    query: userSearchQuery.trim() || undefined,
+  });
+  const {
+    value: roleChanges,
+    status: roleChangesStatus,
+    refresh: refreshRoleChanges,
+  } = useAPI('user$getRoleChangeHistory', {
+    placeholder: [],
+  });
 
-  const isReviewer = isReviewerRole(currentUser?.role);
+  const isReviewer = canAccessModerationPanel(currentUser?.role);
+  const isAdmin = canManageRoles(currentUser?.role);
 
   const canRenderQueue =
     queueStatus === APIStatus.success || queueStatus === APIStatus.loading;
@@ -51,6 +83,13 @@ function ModerationScreen() {
 
   const queue = useMemo(() => openReports ?? [], [openReports]);
   const history = useMemo(() => historyReports ?? [], [historyReports]);
+  const users = useMemo(
+    () =>
+      (foundUsers ?? []).filter((user) => user.id !== currentUser?.id) as
+        | APITypes.User.User[]
+        | [],
+    [foundUsers, currentUser?.id],
+  );
 
   const resolveReport = async (reportId: number) => {
     const reason = (reasonByReport[reportId] ?? '').trim();
@@ -72,6 +111,73 @@ function ModerationScreen() {
       await refreshQueue();
       await refreshHistory();
     }
+  };
+
+  const changeUserRole = async (userId: number, role: RoleOption) => {
+    if (roleBusyUserId !== null) return;
+    setRoleBusyUserId(userId);
+    setRoleFeedback('');
+    const result = await callAPI('user$changeUserRole', {
+      params: { userId: userId.toString() },
+      body: { role },
+    });
+    setRoleBusyUserId(null);
+    if (result.status === APIStatus.success) {
+      setRoleFeedback(`Updated user #${userId} role to ${role}.`);
+      await refreshUsers();
+      await refreshRoleChanges();
+      return;
+    }
+    setRoleFeedback(`Failed to update user #${userId} role.`);
+  };
+
+  const renderAdminUserSearch = () => {
+    if (!userSearchQuery.trim()) {
+      return (
+        <Card>
+          <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
+            Type a query to find users.
+          </Text>
+        </Card>
+      );
+    }
+
+    if (users.length === 0) {
+      return (
+        <Card>
+          <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
+            No users found.
+          </Text>
+        </Card>
+      );
+    }
+
+    return users.map((user) => (
+      <Card key={`user-${user.id}`} style={styles.card}>
+        <Text style={[styles.cardTitle, { color: colors.text.primary }]}>
+          {user.name} (#{user.id})
+        </Text>
+        <Text style={[styles.cardMeta, { color: colors.text.secondary }]}>
+          Current role: {user.role}
+        </Text>
+        <View style={styles.roleButtonsRow}>
+          {ROLE_OPTIONS.map((role) => (
+            <Button
+              key={`${user.id}-${role}`}
+              title={role}
+              size="sm"
+              variant={user.role === role ? 'primary' : 'outline'}
+              onPress={() => {
+                void changeUserRole(user.id, role);
+              }}
+              disabled={user.role === role || roleBusyUserId === user.id}
+              loading={roleBusyUserId === user.id}
+              style={styles.roleButton}
+            />
+          ))}
+        </View>
+      </Card>
+    ));
   };
 
   return (
@@ -237,6 +343,111 @@ function ModerationScreen() {
               ))
             )}
           </ApiStatusView>
+
+          {isAdmin ? (
+            <>
+              <Text
+                style={[styles.sectionTitle, { color: colors.text.primary }]}
+              >
+                Admin Role Management
+              </Text>
+              <Card style={styles.card}>
+                <TextInput
+                  value={userSearchQuery}
+                  onChangeText={setUserSearchQuery}
+                  placeholder="Search users by name/specialization/hospital"
+                  placeholderTextColor={colors.text.tertiary}
+                  style={[
+                    styles.input,
+                    {
+                      color: colors.text.primary,
+                      borderColor: colors.border.default,
+                      backgroundColor: colors.background.secondary,
+                    },
+                  ]}
+                />
+                {roleFeedback ? (
+                  <Text
+                    style={[styles.cardMeta, { color: colors.text.secondary }]}
+                  >
+                    {roleFeedback}
+                  </Text>
+                ) : null}
+              </Card>
+
+              <ApiStatusView
+                status={
+                  userSearchQuery.trim() ? usersStatus : APIStatus.success
+                }
+                placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
+              >
+                {renderAdminUserSearch()}
+              </ApiStatusView>
+
+              <Text
+                style={[styles.sectionTitle, { color: colors.text.primary }]}
+              >
+                Role Change History
+              </Text>
+              <ApiStatusView
+                status={roleChangesStatus}
+                placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
+              >
+                {(roleChanges ?? []).length === 0 ? (
+                  <Card>
+                    <Text
+                      style={[
+                        styles.emptyText,
+                        { color: colors.text.secondary },
+                      ]}
+                    >
+                      No role changes recorded.
+                    </Text>
+                  </Card>
+                ) : (
+                  (roleChanges ?? []).map((event) => (
+                    <Card key={`role-event-${event.id}`} style={styles.card}>
+                      <Text
+                        style={[
+                          styles.cardTitle,
+                          { color: colors.text.primary },
+                        ]}
+                      >
+                        {event.targetUser?.name || event.targetUsername} (
+                        {event.targetUser?.id ?? 'n/a'})
+                      </Text>
+                      <Text
+                        style={[
+                          styles.cardMeta,
+                          { color: colors.text.secondary },
+                        ]}
+                      >
+                        {event.fromRole}
+                        {' -> '}
+                        {event.toRole}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.cardMeta,
+                          { color: colors.text.secondary },
+                        ]}
+                      >
+                        Changed by: {event.actor?.name || event.actorUsername}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.cardMeta,
+                          { color: colors.text.secondary },
+                        ]}
+                      >
+                        At: {event.changedAt}
+                      </Text>
+                    </Card>
+                  ))
+                )}
+              </ApiStatusView>
+            </>
+          ) : null}
         </ScrollView>
       )}
     </View>
@@ -291,6 +502,15 @@ const styles = StyleSheet.create({
   unauthorizedText: {
     ...Typography.body.md,
     textAlign: 'center',
+  },
+  roleButtonsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Sizes.spacing.xs,
+  },
+  roleButton: {
+    marginRight: Sizes.spacing.xs,
+    marginBottom: Sizes.spacing.xs,
   },
 });
 
