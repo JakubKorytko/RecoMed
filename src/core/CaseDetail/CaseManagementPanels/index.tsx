@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { APIStatus } from '@api';
 import Button from '@components/Button';
 import EmptyState from '@components/EmptyState';
@@ -113,18 +113,24 @@ function CaseManagementPanels({
               {content('cases.finalRecommendations')}
             </Text>
             {finalRecommendations.length > 0 ? (
-              finalRecommendations.map((item) => (
-                <View key={`final-${item.id}`} style={styles.row}>
-                  <Text style={[styles.action, { color: colors.text.primary }]}>
-                    {item.text}
-                  </Text>
-                  <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                    {content('cases.approvedBy', {
-                      name: item.approvedBy?.name ?? 'Unknown',
-                    })}
-                  </Text>
-                </View>
-              ))
+              <ScrollView
+                style={styles.sectionList}
+                nestedScrollEnabled
+                showsVerticalScrollIndicator
+              >
+                {finalRecommendations.map((item) => (
+                  <View key={`final-${item.id}`} style={styles.row}>
+                    <Text style={[styles.action, { color: colors.text.primary }]}>
+                      {item.text}
+                    </Text>
+                    <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                      {content('cases.approvedBy', {
+                        name: item.approvedBy?.name ?? 'Unknown',
+                      })}
+                    </Text>
+                  </View>
+                ))}
+              </ScrollView>
             ) : (
               <EmptyState
                 icon="checkmark-done-outline"
@@ -147,40 +153,46 @@ function CaseManagementPanels({
               {content('cases.aiDraftRecommendations')}
             </Text>
             {aiDraftRecommendations.length > 0 ? (
-              aiDraftRecommendations.map((item) => (
-                <View key={`ai-${item.id}`} style={styles.recommendationCard}>
-                  <Text style={[styles.action, { color: colors.text.primary }]}>
-                    {item.text}
-                  </Text>
-                  <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                    {content('cases.confidenceLabel', {
-                      confidence: Math.round(item.confidence * 100),
-                    })}
-                  </Text>
-                  <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                    {content(`cases.warningStates.${item.warningState}`)}
-                  </Text>
-                  <Button
-                    title={content('cases.approveRecommendation')}
-                    onPress={() => {
-                      void onApproveRecommendation(item.id);
-                    }}
-                    variant="primary"
-                    size="md"
-                    disabled={
-                      !canManage ||
-                      isApprovalBlockedByWarning(item.warningState)
-                    }
-                    style={styles.approveButton}
-                  />
-                  {isApprovalBlockedByWarning(item.warningState) ? (
-                    <Text style={[styles.warningText, { color: colors.error }]}>
-                      Approval is blocked by warning state. Use override or
-                      escalation.
+              <ScrollView
+                style={styles.sectionList}
+                nestedScrollEnabled
+                showsVerticalScrollIndicator
+              >
+                {aiDraftRecommendations.map((item) => (
+                  <View key={`ai-${item.id}`} style={styles.recommendationCard}>
+                    <Text style={[styles.action, { color: colors.text.primary }]}>
+                      {item.text}
                     </Text>
-                  ) : null}
-                </View>
-              ))
+                    <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                      {content('cases.confidenceLabel', {
+                        confidence: Math.round(item.confidence * 100),
+                      })}
+                    </Text>
+                    <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                      {content(`cases.warningStates.${item.warningState}`)}
+                    </Text>
+                    <Button
+                      title={content('cases.approveRecommendation')}
+                      onPress={() => {
+                        void onApproveRecommendation(item.id);
+                      }}
+                      variant="primary"
+                      size="md"
+                      disabled={
+                        !canManage ||
+                        isApprovalBlockedByWarning(item.warningState)
+                      }
+                      style={styles.approveButton}
+                    />
+                    {isApprovalBlockedByWarning(item.warningState) ? (
+                      <Text style={[styles.warningText, { color: colors.error }]}>
+                        Approval is blocked by warning state. Use override or
+                        escalation.
+                      </Text>
+                    ) : null}
+                  </View>
+                ))}
+              </ScrollView>
             ) : (
               <EmptyState
                 icon="sparkles-outline"
@@ -203,21 +215,27 @@ function CaseManagementPanels({
               {content('cases.doctorDraftRecommendations')}
             </Text>
             {doctorDraftRecommendations.length > 0 ? (
-              doctorDraftRecommendations.map((item) => (
-                <View
-                  key={`doctor-${item.id}`}
-                  style={styles.recommendationCard}
-                >
-                  <Text style={[styles.action, { color: colors.text.primary }]}>
-                    {item.text}
-                  </Text>
-                  <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                    {content('cases.draftBy', {
-                      name: item.author?.name ?? 'Unknown',
-                    })}
-                  </Text>
-                </View>
-              ))
+              <ScrollView
+                style={styles.sectionList}
+                nestedScrollEnabled
+                showsVerticalScrollIndicator
+              >
+                {doctorDraftRecommendations.map((item) => (
+                  <View
+                    key={`doctor-${item.id}`}
+                    style={styles.recommendationCard}
+                  >
+                    <Text style={[styles.action, { color: colors.text.primary }]}>
+                      {item.text}
+                    </Text>
+                    <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                      {content('cases.draftBy', {
+                        name: item.author?.name ?? 'Unknown',
+                      })}
+                    </Text>
+                  </View>
+                ))}
+              </ScrollView>
             ) : (
               <EmptyState
                 icon="create-outline"
@@ -385,6 +403,9 @@ const styles = StyleSheet.create({
   },
   recommendationCard: {
     marginBottom: Sizes.spacing.lg,
+  },
+  sectionList: {
+    maxHeight: 420,
   },
   approveButton: {
     marginTop: Sizes.spacing.sm,

@@ -67,7 +67,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
       <View
         style={[
           styles.patientInfo,
-          { backgroundColor: colors.background.secondary },
+          { backgroundColor: colors.background.secondary, paddingLeft: 0 },
         ]}
       >
         <Ionicons name="person-outline" size={14} color={colors.neutral[400]} />

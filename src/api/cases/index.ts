@@ -26,6 +26,7 @@ const authRoutes = {
   createRecommendation: '/cases/:caseId/recommendations/',
   approveRecommendation: '/cases/:caseId/approve_recommendation/',
   overrideRecommendation: '/cases/:caseId/override_recommendation/',
+  deleteRecommendation: '/cases/:caseId/delete_recommendation/',
   generateRecommendation: '/cases/:caseId/generate_recommendation/',
   getRecommendationEvents: '/cases/:caseId/recommendation_events/',
   getAuditEvents: '/cases/:caseId/audit_events/',
@@ -137,6 +138,11 @@ const authApi = Auth({
       citations?: string[];
     },
     APITypes.Cases.RecommendationDraft
+  >(),
+
+  $deleteRecommendation: routes.deleteRecommendation.post<
+    { recommendationId: number },
+    { deleted: boolean }
   >(),
 
   $generateRecommendation: routes.generateRecommendation.post<

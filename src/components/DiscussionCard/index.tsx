@@ -80,7 +80,7 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
         </View>
       </View>
 
-      <View style={styles.tags}>
+      <View style={[styles.tags, {marginLeft: -8}]}>
         {discussion.tags.slice(0, 3).map((tag, index) => (
           <View
             key={index}

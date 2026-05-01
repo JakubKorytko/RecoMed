@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import {
+  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -43,10 +44,14 @@ function RecommendationsScreen() {
     'cases$getRecommendationEvents',
     { caseId: id },
   );
-  const [overrideText, setOverrideText] = useState('');
   const [newDraftText, setNewDraftText] = useState('');
   const [newDraftRationale, setNewDraftRationale] = useState('');
+  const [editorMode, setEditorMode] = useState<'create' | 'override'>('create');
+  const [overrideTargetId, setOverrideTargetId] = useState<number | null>(null);
+  const [draftCardY, setDraftCardY] = useState(0);
+  const [isGenerating, setIsGenerating] = useState(false);
   const canManage = canManageRecommendations(currentUser?.role);
+  const scrollRef = React.useRef<ScrollView>(null);
 
   const pendingAIDrafts = useMemo(
     () =>
@@ -83,10 +88,13 @@ function RecommendationsScreen() {
   };
 
   const handleGenerateDraft = async () => {
+    if (isGenerating) return;
+    setIsGenerating(true);
     const result = await callAPI('cases$generateRecommendation', {
       params: { caseId: id },
       body: undefined,
     });
+    setIsGenerating(false);
     if (result.status !== APIStatus.success) {
       notifyFailure(content('cases.recommendationApprovalFailedMessage'));
       return;
@@ -117,26 +125,34 @@ function RecommendationsScreen() {
     await refreshAll();
   };
 
-  const handleApprove = async (recommendationId: number) => {
-    const result = await callAPI('cases$approveRecommendation', {
-      params: { caseId: id },
-      body: { recommendationId },
-    });
-    if (result.status !== APIStatus.success) {
-      notifyFailure(content('cases.recommendationApprovalFailedMessage'));
-      return;
-    }
-    await refreshAll();
+  const clearDraftEditor = () => {
+    setEditorMode('create');
+    setOverrideTargetId(null);
+    setNewDraftText('');
+    setNewDraftRationale('');
   };
 
-  const handleOverride = async (recommendationId: number) => {
-    if (!overrideText.trim()) return;
+  const startOverride = (draft: APITypes.Cases.RecommendationDraft) => {
+    setEditorMode('override');
+    setOverrideTargetId(draft.id);
+    setNewDraftText(draft.text ?? '');
+    setNewDraftRationale(draft.rationale ?? '');
+    scrollRef.current?.scrollTo({
+      y: Math.max(draftCardY - Sizes.spacing.lg, 0),
+      animated: true,
+    });
+  };
+
+  const submitOverride = async () => {
+    if (!overrideTargetId || !newDraftText.trim()) return;
     const result = await callAPI('cases$overrideRecommendation', {
       params: { caseId: id },
       body: {
-        recommendationId,
-        text: overrideText.trim(),
-        rationale: 'Doctor override from recommendation review screen',
+        recommendationId: overrideTargetId,
+        text: newDraftText.trim(),
+        rationale:
+          newDraftRationale.trim() ||
+          'Doctor override from recommendation review screen',
         confidence: 1,
         citations: ['doctor-override-note'],
       },
@@ -145,7 +161,42 @@ function RecommendationsScreen() {
       notifyFailure(content('cases.workflowUpdateFailedMessage'));
       return;
     }
-    setOverrideText('');
+    clearDraftEditor();
+    await refreshAll();
+  };
+
+  const handleDeleteRecommendation = async (recommendationId: number) => {
+    const result = await callAPI('cases$deleteRecommendation', {
+      params: { caseId: id },
+      body: { recommendationId },
+    });
+    if (result.status !== APIStatus.success) {
+      notifyFailure(content('cases.workflowUpdateFailedMessage'));
+      return;
+    }
+    if (overrideTargetId === recommendationId) {
+      clearDraftEditor();
+    }
+    await refreshAll();
+  };
+
+  const handleApprove = async (recommendationId: number) => {
+    const alreadyFinal = (recommendations ?? []).some(
+      (item) => item.id === recommendationId && item.isFinal,
+    );
+    if (alreadyFinal) {
+      notifyFailure('This recommendation is already approved as final.');
+      return;
+    }
+
+    const result = await callAPI('cases$approveRecommendation', {
+      params: { caseId: id },
+      body: { recommendationId },
+    });
+    if (result.status !== APIStatus.success) {
+      notifyFailure(content('cases.recommendationApprovalFailedMessage'));
+      return;
+    }
     await refreshAll();
   };
 
@@ -161,6 +212,11 @@ function RecommendationsScreen() {
         <Text style={[styles.body, { color: colors.text.primary }]}>
           {item.text}
         </Text>
+        {item.isFinal ? (
+          <Text style={[styles.finalBadge, { color: colors.success }]}>
+            Final recommendation
+          </Text>
+        ) : null}
         <Text style={[styles.meta, { color: colors.text.secondary }]}>
           {content('cases.confidenceLabel', {
             confidence: Math.round(item.confidence * 100),
@@ -187,15 +243,26 @@ function RecommendationsScreen() {
               style={styles.actionButton}
             />
             {canManage ? (
-              <Button
-                title="Override"
-                onPress={() => {
-                  void handleOverride(item.id);
-                }}
-                variant="outline"
-                size="md"
-                style={styles.actionButton}
-              />
+              <>
+                <Button
+                  title="Override"
+                  onPress={() => {
+                    startOverride(item);
+                  }}
+                  variant="outline"
+                  size="md"
+                  style={styles.actionButton}
+                />
+                <Button
+                  title="Delete"
+                  onPress={() => {
+                    void handleDeleteRecommendation(item.id);
+                  }}
+                  variant="outline"
+                  size="md"
+                  style={styles.actionButton}
+                />
+              </>
             ) : null}
           </View>
         ) : null}
@@ -227,15 +294,29 @@ function RecommendationsScreen() {
       <Header
         title="Recommendations"
         showBack
-        onBack={() => router.back()}
+        onBack={() => router.replace(`/case/${id}?refresh=1` as never)}
         rightActions={headerActions}
       />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
         <View style={styles.contentInner}>
           <ApiStatusView
             status={recommendationsStatus}
             placeholderItemStyle={{ minHeight: 360, borderRadius: 18 }}
           >
+            {isGenerating ? (
+              <View
+                style={[
+                  styles.generatingCard,
+                  { backgroundColor: colors.background.secondary },
+                ]}
+              >
+                <ActivityIndicator color={colors.primary[500]} size="small" />
+                <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                  Generating recommendation draft...
+                </Text>
+              </View>
+            ) : null}
+
             <View style={styles.section}>
               <Text
                 style={[styles.sectionTitle, { color: colors.text.primary }]}
@@ -258,7 +339,13 @@ function RecommendationsScreen() {
                 {content('cases.aiDraftRecommendations')}
               </Text>
               {pendingAIDrafts.length > 0 ? (
-                pendingAIDrafts.map(renderRecommendation)
+                <ScrollView
+                  style={styles.sectionList}
+                  nestedScrollEnabled
+                  showsVerticalScrollIndicator
+                >
+                  {pendingAIDrafts.map(renderRecommendation)}
+                </ScrollView>
               ) : (
                 <Text style={[styles.meta, { color: colors.text.secondary }]}>
                   No AI drafts yet.
@@ -273,7 +360,13 @@ function RecommendationsScreen() {
                 {content('cases.doctorDraftRecommendations')}
               </Text>
               {pendingDoctorDrafts.length > 0 ? (
-                pendingDoctorDrafts.map(renderRecommendation)
+                <ScrollView
+                  style={styles.sectionList}
+                  nestedScrollEnabled
+                  showsVerticalScrollIndicator
+                >
+                  {pendingDoctorDrafts.map(renderRecommendation)}
+                </ScrollView>
               ) : (
                 <Text style={[styles.meta, { color: colors.text.secondary }]}>
                   No doctor drafts yet.
@@ -288,6 +381,7 @@ function RecommendationsScreen() {
                     styles.card,
                     { backgroundColor: colors.background.secondary },
                   ]}
+                  onLayout={(event) => setDraftCardY(event.nativeEvent.layout.y)}
                 >
                   <Text
                     style={[
@@ -295,7 +389,9 @@ function RecommendationsScreen() {
                       { color: colors.text.primary },
                     ]}
                   >
-                    Create Doctor Draft
+                    {editorMode === 'override'
+                      ? 'Override Selected Recommendation'
+                      : 'Create Doctor Draft'}
                   </Text>
                   <TextInput
                     style={[
@@ -326,44 +422,28 @@ function RecommendationsScreen() {
                     multiline
                   />
                   <Button
-                    title="Save Draft"
+                    title={editorMode === 'override' ? 'Override' : 'Save Draft'}
                     onPress={() => {
+                      if (editorMode === 'override') {
+                        void submitOverride();
+                        return;
+                      }
                       void handleCreateDoctorDraft();
                     }}
                     variant="primary"
                     size="md"
                     fullWidth
                   />
-                </View>
-
-                <View
-                  style={[
-                    styles.card,
-                    { backgroundColor: colors.background.secondary },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.sectionTitle,
-                      { color: colors.text.primary },
-                    ]}
-                  >
-                    Override Text
-                  </Text>
-                  <TextInput
-                    style={[
-                      styles.input,
-                      {
-                        borderColor: colors.border.default,
-                        color: colors.text.primary,
-                      },
-                    ]}
-                    placeholder="Type override text and tap Override on any draft"
-                    placeholderTextColor={colors.text.secondary}
-                    value={overrideText}
-                    onChangeText={setOverrideText}
-                    multiline
-                  />
+                  {editorMode === 'override' ? (
+                    <Button
+                      title="Cancel"
+                      onPress={clearDraftEditor}
+                      variant="outline"
+                      size="md"
+                      fullWidth
+                      style={styles.cancelButton}
+                    />
+                  ) : null}
                 </View>
 
                 <View
@@ -380,14 +460,21 @@ function RecommendationsScreen() {
                   >
                     Review Events
                   </Text>
-                  {(reviewEvents ?? []).map((event) => (
-                    <Text
-                      key={event.id}
-                      style={[styles.meta, { color: colors.text.secondary }]}
-                    >
-                      {event.action} - {event.actor?.name ?? 'Unknown'}
-                    </Text>
-                  ))}
+                  <ScrollView
+                    style={styles.sectionList}
+                    nestedScrollEnabled
+                    showsVerticalScrollIndicator
+                  >
+                    {(reviewEvents ?? []).map((event) => (
+                      <Text
+                        key={event.id}
+                        style={[styles.meta, { color: colors.text.secondary }]}
+                      >
+                        {event.action} - {event.actor?.name ?? 'Unknown'} -{' '}
+                        {new Date(event.createdAt).toLocaleString()}
+                      </Text>
+                    ))}
+                  </ScrollView>
                 </View>
               </>
             ) : (
@@ -423,6 +510,17 @@ const styles = StyleSheet.create({
   section: {
     marginBottom: Sizes.spacing.lg,
   },
+  sectionList: {
+    maxHeight: 420,
+  },
+  generatingCard: {
+    borderRadius: Sizes.borderRadius.lg,
+    padding: Sizes.spacing.md,
+    marginBottom: Sizes.spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.sm,
+  },
   sectionTitle: {
     ...Typography.title.lg,
     marginBottom: Sizes.spacing.sm,
@@ -440,12 +538,19 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
     marginBottom: Sizes.spacing.xs,
   },
+  finalBadge: {
+    ...Typography.label.md,
+    marginBottom: Sizes.spacing.xs,
+  },
   row: {
     gap: Sizes.spacing.sm,
     marginTop: Sizes.spacing.md,
   },
   actionButton: {
     width: '100%',
+  },
+  cancelButton: {
+    marginTop: Sizes.spacing.sm,
   },
   input: {
     borderWidth: 1,

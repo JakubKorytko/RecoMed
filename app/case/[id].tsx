@@ -28,6 +28,7 @@ import ImageViewerModal from '#app/CaseDetail/ImageViewerModal';
 import CaseManagementPanels from '#app/CaseDetail/CaseManagementPanels';
 import Sizes from '@src/theme/sizes';
 import { APIStatus, callAPI, useAPI } from '@api';
+import { useFocusEffect } from '@react-navigation/native';
 import CaseNotFound from '#app/Cases/CaseNotFound';
 import CaseComments from '#app/Cases/CaseComments';
 import ReportModal from '@components/ReportModal';
@@ -80,6 +81,14 @@ function CaseDetailScreen() {
     targetType: APITypes.Reports.ReportTargetType;
     targetId: number;
   } | null>(null);
+
+  useFocusEffect(
+    React.useCallback(() => {
+      void refreshCase();
+      void refreshRecommendations();
+      return () => {};
+    }, [refreshCase, refreshRecommendations]),
+  );
 
   const handleLike = async () => {
     const result = await callAPI('cases$likeCase', {
