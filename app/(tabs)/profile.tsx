@@ -184,6 +184,7 @@ function ProfileScreen() {
               isDarkMode={isDarkMode}
               notificationsEnabled={notificationsEnabled}
               selectedLanguage={selectedLanguage}
+              currentUserRole={safeUser.role}
               onNotificationsToggle={handleNotificationsToggle}
               onDarkModeToggle={handleDarkModeToggle}
               onLanguageSelect={handleLanguageSelect}

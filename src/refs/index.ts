@@ -60,7 +60,15 @@ const refs = {
       'orthopedics',
       'gastroenterology',
     ),
-    role: ref('physician', 'specialist', 'resident', 'nurse', 'admin'),
+    role: ref(
+      'physician',
+      'specialist',
+      'resident',
+      'nurse',
+      'admin',
+      'moderator',
+      'support_staff',
+    ),
   },
   patient: {
     gender: ref('male', 'female', 'other'),

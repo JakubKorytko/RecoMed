@@ -5,6 +5,9 @@ import type { APITypes } from '@api';
 
 const authRoutes = {
   createReport: '/reports/',
+  reviewerQueue: '/reports/reviewer_queue/',
+  reviewerHistory: '/reports/history/',
+  resolveReport: '/reports/:reportId/resolve/',
 } as const;
 
 const routes = bindRoutes(authRoutes);
@@ -16,6 +19,18 @@ const reportsApi = Auth({
       targetId: number;
       reason: string;
       details?: string;
+    },
+    APITypes.Reports.ContentReport
+  >(),
+  $getReviewerQueue:
+    routes.reviewerQueue.get<APITypes.Reports.ContentReport[]>(),
+  $getReviewerHistory:
+    routes.reviewerHistory.get<APITypes.Reports.ContentReport[]>(),
+  $resolveReport: routes.resolveReport.patch<
+    {
+      action: APITypes.Reports.ReportResolutionAction;
+      reason: string;
+      category?: string;
     },
     APITypes.Reports.ContentReport
   >(),

@@ -1,6 +1,7 @@
 import type { Language } from '@src/content/types';
 import type { useRouter } from 'expo-router';
 import type { useTheme } from '@src/context/ThemeContext';
+import type { APITypes } from '@api';
 
 type ProfileMenuProps = {
   router: ReturnType<typeof useRouter>;
@@ -8,6 +9,7 @@ type ProfileMenuProps = {
   isDarkMode: boolean;
   notificationsEnabled: boolean;
   selectedLanguage: Language;
+  currentUserRole?: APITypes.User.UserRole;
   onNotificationsToggle: (value: boolean) => void;
   onDarkModeToggle: () => void;
   onLanguageSelect: () => void;

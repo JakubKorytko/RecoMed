@@ -100,6 +100,13 @@ function RootLayoutContent() {
           }}
         />
         <Stack.Screen
+          name="moderation"
+          options={{
+            presentation: 'card',
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
           name="privacy-security"
           options={{
             presentation: 'card',

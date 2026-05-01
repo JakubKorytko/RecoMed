@@ -21,7 +21,11 @@ function ProfileEditLayout({
       style={[styles.container, { backgroundColor: colors.background.primary }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <Header title={labels.title} showBack={showBack} onBack={actions.handleBack} />
+      <Header
+        title={labels.title}
+        showBack={showBack}
+        onBack={actions.handleBack}
+      />
 
       <ScrollView
         style={styles.scrollView}

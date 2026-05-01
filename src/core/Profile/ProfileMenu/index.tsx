@@ -13,6 +13,7 @@ function ProfileMenu({
   isDarkMode,
   notificationsEnabled,
   selectedLanguage,
+  currentUserRole,
   onNotificationsToggle,
   onDarkModeToggle,
   onLanguageSelect,
@@ -22,6 +23,11 @@ function ProfileMenu({
   const { content, contentGroup } = useContent();
   const menuLabels = contentGroup('profile.menuItems');
   const sectionLabels = contentGroup('profile.sections');
+
+  const isReviewer =
+    currentUserRole === 'admin' ||
+    currentUserRole === 'moderator' ||
+    currentUserRole === 'support_staff';
 
   return (
     <>
@@ -114,6 +120,13 @@ function ProfileMenu({
             label={menuLabels.helpCenter}
             onPress={() => router.push('/help-center')}
           />
+          {isReviewer ? (
+            <MenuItem
+              icon="shield-checkmark-outline"
+              label={menuLabels.moderationPanel}
+              onPress={() => router.push('/moderation')}
+            />
+          ) : null}
           <MenuItem
             icon="document-text-outline"
             label={menuLabels.termsOfService}

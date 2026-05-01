@@ -29,6 +29,7 @@ const profile = {
     darkMode: 'Dark Mode',
     language: 'Language',
     helpCenter: 'Help Center',
+    moderationPanel: 'Moderation Panel',
     termsOfService: 'Terms of Service',
     privacyPolicy: 'Privacy Policy',
     aboutRecoMed: `About ${values.appName}`,
