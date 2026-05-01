@@ -14,7 +14,11 @@ function PhysiciansList() {
   const { labels, physicians, physiciansStatus } = usePhysiciansAll();
 
   return (
-    <ApiStatusView status={physiciansStatus} loadingMessage={labels.loading}>
+    <ApiStatusView
+      status={physiciansStatus}
+      placeholderItemStyle={{ minHeight: 170, borderRadius: 18 }}
+      placeholderCount={2}
+    >
       <View style={styles.container}>
         {physicians.length === 0 ? (
           <View style={styles.emptyState}>

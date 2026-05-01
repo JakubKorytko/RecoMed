@@ -107,7 +107,15 @@ function CommunityScreen() {
           </View>
           <ApiStatusView
             status={physiciansStatus}
-            loadingMessage={content('community.loadingCommunity')}
+            placeholderItemStyle={{
+              width: 164,
+              minHeight: 88,
+              borderRadius: 14,
+            }}
+            placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+            placeholderListStyle={{ flexDirection: 'row' }}
+            placeholderGap={Sizes.spacing.sm}
+            placeholderCount={3}
           >
             <ScrollView
               horizontal
@@ -148,7 +156,14 @@ function CommunityScreen() {
         {/* Discussions */}
         <ApiStatusView
           status={discussionsStatus}
-          loadingMessage={content('community.loadingCommunity')}
+          placeholderItemStyle={{
+            minHeight: 220,
+            borderRadius: 18,
+          }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          placeholderListStyle={undefined}
+          placeholderGap={Sizes.spacing.sm}
+          placeholderCount={2}
         >
           <CommunityDiscussions
             discussions={discussionItems}

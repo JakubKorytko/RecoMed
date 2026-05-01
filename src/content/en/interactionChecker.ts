@@ -2,7 +2,6 @@ import { merge } from '@src/content/helpers';
 
 const interactionChecker = {
   title: 'Interaction Checker',
-  loadingDrugs: 'Loading drugs...',
   searching: 'Searching...',
   howToUse: {
     title: 'How to Use',

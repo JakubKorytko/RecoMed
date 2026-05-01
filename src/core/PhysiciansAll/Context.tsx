@@ -14,7 +14,6 @@ type PhysiciansAllLabels = {
   sortReputation: string;
   sortName: string;
   sortOnline: string;
-  loading: string;
   empty: string;
 };
 
@@ -102,7 +101,6 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
     sortReputation: content('physician.all.reputation'),
     sortName: content('physician.all.name'),
     sortOnline: content('physician.all.online'),
-    loading: content('physician.all.loadingPhysicians'),
     empty: content('physician.all.noPhysiciansFound'),
   };
 

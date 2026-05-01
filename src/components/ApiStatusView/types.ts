@@ -1,14 +1,16 @@
 import type { ReactNode } from 'react';
+import type { StyleProp, ViewStyle } from 'react-native';
 import type { APIStatusValue } from '@api';
 
 type ApiStatusViewProps = {
   status: APIStatusValue;
   children?: ReactNode;
-  loadingMessage?: string;
-  offlineMessage?: string;
-  failedMessage?: string;
-  fatalMessage?: string;
-  idleFallback?: ReactNode;
+  placeholderItemStyle?: StyleProp<ViewStyle>;
+  placeholderContainerStyle?: StyleProp<ViewStyle>;
+  placeholderListStyle?: StyleProp<ViewStyle>;
+  placeholderCount?: number;
+  placeholderGap?: number;
+  placeholderBarColor?: string;
 };
 
 export type { ApiStatusViewProps };

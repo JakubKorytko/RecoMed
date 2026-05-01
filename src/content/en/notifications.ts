@@ -1,6 +1,5 @@
 const notifications = {
   title: 'Notifications',
-  loadingNotifications: 'Loading notifications...',
   unreadNotification: (count: number) =>
     `${count} unread notification${count > 1 ? 's' : ''}`,
   markAllAsRead: 'Mark all as read',

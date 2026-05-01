@@ -222,7 +222,7 @@ function DrugLookupScreen() {
               <SectionTitle title={content('drugLookup.allMedications')} />
               <ApiStatusView
                 status={allDrugsStatus}
-                loadingMessage={content('drugLookup.loadingDrugs')}
+                placeholderItemStyle={{ minHeight: 280, borderRadius: 18 }}
               >
                 <DrugList
                   drugs={safeAllDrugs}

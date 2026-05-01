@@ -103,7 +103,10 @@ function SearchSection({
 
       {searching && (
         <View style={styles.searchLoading}>
-          <LoadingSpinner message={content('interactionChecker.searching')} />
+          <LoadingSpinner
+            size="sm"
+            message={content('interactionChecker.searching')}
+          />
         </View>
       )}
 

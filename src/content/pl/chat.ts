@@ -2,7 +2,6 @@ import { merge } from '@src/content/helpers';
 
 const chat = {
   title: 'Czat',
-  loadingConversation: 'Ładowanie konwersacji...',
   conversationNotFound: 'Konwersacja nie znaleziona',
   online: 'Online',
   offline: 'Offline',
@@ -55,7 +54,6 @@ const chat = {
   clearChatNotAvailable: 'Czyszczenie czatu nie jest jeszcze dostępne.',
   messages: {
     title: 'Wiadomości',
-    loadingMessages: 'Ładowanie wiadomości...',
     unreadCount: (count: number) =>
       `${count} nieprzeczytana${count > 1 ? 'e' : ''}`,
     allCaughtUp: 'Wszystkie przeczytane',

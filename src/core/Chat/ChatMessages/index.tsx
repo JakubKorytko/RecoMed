@@ -9,7 +9,6 @@ import type { APITypes } from '@api';
 
 function ChatMessages({
   status,
-  loadingMessage,
   messages,
   otherUser,
   currentUserId,
@@ -31,7 +30,11 @@ function ChatMessages({
   };
 
   return (
-    <ApiStatusView status={status} loadingMessage={loadingMessage}>
+    <ApiStatusView
+      status={status}
+      placeholderItemStyle={{ minHeight: 74, borderRadius: 14 }}
+      placeholderCount={4}
+    >
       <FlatList
         ref={listRef}
         data={messages}

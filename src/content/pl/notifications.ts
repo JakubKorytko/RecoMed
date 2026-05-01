@@ -1,6 +1,5 @@
 const notifications = {
   title: 'Powiadomienia',
-  loadingNotifications: 'Ładowanie powiadomień...',
   unreadNotification: (count: number) =>
     `${count} nieprzeczytane powiadomienie${count > 1 ? 'i' : ''}`,
   markAllAsRead: 'Oznacz wszystkie jako przeczytane',

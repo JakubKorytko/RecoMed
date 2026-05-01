@@ -2,7 +2,6 @@ import { merge } from '@src/content/helpers';
 
 const interactionChecker = {
   title: 'Sprawdź interakcje leków',
-  loadingDrugs: 'Ładowanie leków...',
   searching: 'Szukanie...',
   howToUse: {
     title: 'Jak to działa',

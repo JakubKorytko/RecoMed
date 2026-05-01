@@ -5,7 +5,6 @@ const { _ } = squash;
 
 const physician = {
   title: 'Physician Profile',
-  loadingProfile: 'Loading profile...',
   notFound: {
     title: 'Physician Not Found',
     message: 'Physician not found',
@@ -70,7 +69,6 @@ const physician = {
   all: {
     title: 'All Physicians',
     registered: (count: number) => `${count} registered`,
-    loadingPhysicians: 'Loading physicians...',
     searchPlaceholder: 'Search physicians...',
     physiciansOnline: (count: number) => `${count} physicians online`,
     sortBy: 'Sort by:',

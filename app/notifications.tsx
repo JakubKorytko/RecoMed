@@ -108,7 +108,8 @@ function NotificationsScreen() {
 
       <ApiStatusView
         status={notificationsStatus}
-        loadingMessage={content('notifications.loadingNotifications')}
+        placeholderItemStyle={{ minHeight: 96, borderRadius: 0 }}
+        placeholderCount={5}
       >
         <FlatList
           data={notifications}

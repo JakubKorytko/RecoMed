@@ -1,7 +1,6 @@
 const home = {
   title: 'Strona główna',
   subtitle: 'Platforma współpracy lekarzy',
-  loadingFeed: 'Ładowanie Twojego feedu...',
   welcomeBack: 'Witaj ponownie,',
   physiciansActiveToday: (count: number) => `${count} lekarzy aktywnych dziś`,
   cases: 'Przypadki',

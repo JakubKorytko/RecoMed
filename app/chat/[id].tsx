@@ -13,6 +13,7 @@ import useChatActions from '#app/Chat/useChatActions';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
+import Sizes from '@src/theme/sizes';
 import { APIStatus, callAPI } from '@api';
 import styles from '#app/Chat/ChatScreen/styles';
 import type { APITypes } from '@api';
@@ -196,7 +197,8 @@ function ChatScreen() {
         <Header title={content('chat.title')} showBack onBack={handleBack} />
         <ApiStatusView
           status={APIStatus.loading}
-          loadingMessage={content('chat.loadingConversation')}
+          placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
         />
       </View>
     );
@@ -217,7 +219,6 @@ function ChatScreen() {
       />
       <ChatMessages
         status={conversationStatus}
-        loadingMessage={content('chat.loadingConversation')}
         messages={messages}
         otherUser={otherUser}
         currentUserId={currentUser?.id}

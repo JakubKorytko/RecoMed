@@ -5,7 +5,6 @@ const { _ } = squash;
 
 const physician = {
   title: 'Profil lekarza',
-  loadingProfile: 'Ładowanie profilu...',
   notFound: {
     title: 'Lekarz nie znaleziony',
     message: 'Lekarz nie znaleziony',
@@ -84,7 +83,6 @@ const physician = {
       }
       return `${count} ${word}`;
     },
-    loadingPhysicians: 'Ładowanie lekarzy...',
     searchPlaceholder: 'Szukaj lekarzy...',
     physiciansOnline: (count: number) => {
       let word = 'lekarzy online';

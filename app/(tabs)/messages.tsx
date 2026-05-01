@@ -129,7 +129,15 @@ function MessagesScreen() {
         {/* Online Physicians */}
         <ApiStatusView
           status={physiciansStatus}
-          loadingMessage={content('chat.messages.loadingMessages')}
+          placeholderItemStyle={{
+            width: 136,
+            minHeight: 72,
+            borderRadius: 14,
+          }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          placeholderListStyle={{ flexDirection: 'row' }}
+          placeholderGap={Sizes.spacing.sm}
+          placeholderCount={4}
         >
           <OnlinePhysicians
             physicians={safePhysicians}
@@ -142,7 +150,9 @@ function MessagesScreen() {
         {/* Conversations */}
         <ApiStatusView
           status={currentUser ? conversationsStatus : currentUserStatus}
-          loadingMessage={content('chat.messages.loadingMessages')}
+          placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          placeholderCount={5}
         >
           {currentUser ? (
             <ConversationsView

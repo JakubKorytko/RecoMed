@@ -10,7 +10,6 @@ const discussions = {
     general: 'General',
   },
   title: 'Discussion',
-  loadingDiscussion: 'Loading discussion...',
   notFound: {
     title: 'Discussion Not Found',
     message: 'Discussion not found',

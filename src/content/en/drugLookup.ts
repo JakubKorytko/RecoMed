@@ -7,7 +7,6 @@ const { _ } = squash;
 
 const drugLookup = {
   title: 'Drug Lookup',
-  loadingDrugs: 'Loading drugs...',
   searching: 'Searching...',
   loadingMedications: 'Loading medications...',
   searchPlaceholder: 'Search medications...',

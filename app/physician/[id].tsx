@@ -122,7 +122,8 @@ function PhysicianProfileScreen() {
       >
         <ApiStatusView
           status={physicianStatus}
-          loadingMessage={content('physician.loadingProfile')}
+          placeholderItemStyle={{ minHeight: 420, borderRadius: 18 }}
+          placeholderContainerStyle={{ paddingHorizontal: 0 }}
         >
           {physician ? (
             <>

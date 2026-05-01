@@ -38,7 +38,10 @@ function CategoryResults({
 
       {searching && (
         <View style={{ paddingVertical: 20 }}>
-          <LoadingSpinner message={content('drugLookup.loadingMedications')} />
+          <LoadingSpinner
+            size="sm"
+            message={content('drugLookup.loadingMedications')}
+          />
         </View>
       )}
       {!searching && results.length > 0 && (

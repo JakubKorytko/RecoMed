@@ -143,7 +143,8 @@ function ProfileScreen() {
       >
         <ApiStatusView
           status={safeUser ? APIStatus.success : userStatus}
-          loadingMessage={content('profile.loadingProfile')}
+          placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
         >
           {safeUser ? (
             <ProfileHeader
@@ -155,14 +156,16 @@ function ProfileScreen() {
 
         <ApiStatusView
           status={safeUser ? statsStatus : userStatus}
-          loadingMessage={content('profile.loadingProfile')}
+          placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
         >
           {stats ? <ProfileStats stats={stats} /> : null}
         </ApiStatusView>
 
         <ApiStatusView
           status={safeUser ? APIStatus.success : userStatus}
-          loadingMessage={content('profile.loadingProfile')}
+          placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
         >
           {safeUser ? (
             <ProfileBio bio={safeUser.bio} onEdit={handleEditBio} />
@@ -171,7 +174,8 @@ function ProfileScreen() {
 
         <ApiStatusView
           status={safeUser ? APIStatus.success : userStatus}
-          loadingMessage={content('profile.loadingProfile')}
+          placeholderItemStyle={{ minHeight: 260, borderRadius: 18 }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
         >
           {safeUser ? (
             <ProfileMenu

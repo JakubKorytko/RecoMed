@@ -201,7 +201,7 @@ function InteractionCheckerScreen() {
 
         <ApiStatusView
           status={allDrugsStatus}
-          loadingMessage={content('interactionChecker.loadingDrugs')}
+          placeholderItemStyle={{ minHeight: 380, borderRadius: 18 }}
         >
           <>
             <SearchSection

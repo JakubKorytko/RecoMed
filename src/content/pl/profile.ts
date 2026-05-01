@@ -8,7 +8,6 @@ const { _ } = squash;
 
 const profile = {
   title: 'Profil',
-  loadingProfile: 'Ładowanie profilu...',
   about: 'O mnie',
   years: (count: number) => `${count} lat`,
   stats: {

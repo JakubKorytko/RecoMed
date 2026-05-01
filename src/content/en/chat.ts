@@ -2,7 +2,6 @@ import { merge } from '@src/content/helpers';
 
 const chat = {
   title: 'Chat',
-  loadingConversation: 'Loading conversation...',
   conversationNotFound: 'Conversation not found',
   online: 'Online',
   offline: 'Offline',
@@ -54,7 +53,6 @@ const chat = {
   clearChatNotAvailable: 'Clear chat is not yet available.',
   messages: {
     title: 'Messages',
-    loadingMessages: 'Loading messages...',
     unreadCount: (count: number) => `${count} unread`,
     allCaughtUp: 'All caught up',
     searchConversations: 'Search conversations...',

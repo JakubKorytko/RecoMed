@@ -117,17 +117,44 @@ function HomeScreen() {
         }
       >
         {safeUser ? (
-          <ApiStatusView status={statsStatus}>
+          <ApiStatusView
+            status={statsStatus}
+            placeholderItemStyle={{
+              minHeight: 140,
+              borderRadius: 18,
+              backgroundColor: '#0D9488',
+              borderColor: '#14B8A6',
+            }}
+            placeholderBarColor="#5EEAD4"
+            placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          >
             <WelcomeBanner
               currentUser={safeUser}
               communityStats={communityStats}
             />
           </ApiStatusView>
         ) : (
-          <ApiStatusView status={userStatus} />
+          <ApiStatusView
+            status={userStatus}
+            placeholderItemStyle={{
+              minHeight: 140,
+              borderRadius: 18,
+              backgroundColor: '#0D9488',
+              borderColor: '#14B8A6',
+            }}
+            placeholderBarColor="#5EEAD4"
+            placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          />
         )}
 
-        <ApiStatusView status={statsStatus}>
+        <ApiStatusView
+          status={statsStatus}
+          placeholderItemStyle={{ minHeight: 120, borderRadius: 18, flex: 1 }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          placeholderListStyle={{ flexDirection: 'row' }}
+          placeholderGap={Sizes.spacing.sm}
+          placeholderCount={3}
+        >
           <QuickStats communityStats={communityStats} />
         </ApiStatusView>
 
@@ -139,12 +166,18 @@ function HomeScreen() {
             onDrugLookup={() => router.push('/drug-lookup')}
           />
         ) : (
-          <ApiStatusView status={userStatus} />
+          <ApiStatusView
+            status={userStatus}
+            placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
+            placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          />
         )}
 
         <ApiStatusView
           status={feedStatus}
-          loadingMessage={content('home.loadingFeed')}
+          placeholderItemStyle={{ minHeight: 230, borderRadius: 18 }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          placeholderCount={2}
         >
           <ActivityFeed
             feed={feed.filter(

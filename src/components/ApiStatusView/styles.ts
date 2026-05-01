@@ -3,18 +3,43 @@ import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: '100%',
     paddingVertical: Sizes.spacing.lg,
   },
-  icon: {
-    marginBottom: Sizes.spacing.xs,
+  placeholders: {
+    width: '100%',
+    gap: Sizes.spacing.md,
   },
-  message: {
-    textAlign: 'center',
+  placeholderItem: {
+    width: '100%',
+    minHeight: 120,
+    borderRadius: Sizes.borderRadius.lg,
+    borderWidth: 1,
+    padding: Sizes.spacing.md,
+    overflow: 'hidden',
   },
-  messageSpaced: {
-    marginTop: Sizes.spacing.sm,
+  bars: {
+    gap: Sizes.spacing.sm,
+  },
+  bar: {
+    borderRadius: Sizes.borderRadius.sm,
+  },
+  bar1: {
+    height: 14,
+    width: '70%',
+  },
+  bar2: {
+    height: 12,
+    width: '88%',
+  },
+  bar3: {
+    height: 12,
+    width: '62%',
+  },
+  failedWrap: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
 

@@ -18,7 +18,7 @@ import Sizes from '@src/theme/sizes';
 import CasesList from '#app/Cases/CasesList';
 import UrgentCases from '#app/Cases/UrgentCases';
 import QuickFilters from '#app/Cases/QuickFilters';
-import { useAPI } from '@api';
+import { APIStatus, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
@@ -48,6 +48,11 @@ function CasesScreen() {
     status: doctorQueueStatus,
     refresh: refetchDoctorQueue,
   } = useAPI('cases$getDoctorQueue');
+  const {
+    value: urgentCases,
+    status: urgentCasesStatus,
+    refresh: refetchUrgentCases,
+  } = useAPI('cases$getUrgentCases');
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<SortFilter>('latest');
@@ -57,6 +62,7 @@ function CasesScreen() {
     await refetchCases();
     await refetchMyCases();
     await refetchDoctorQueue();
+    await refetchUrgentCases();
     setRefreshing(false);
   };
 
@@ -68,7 +74,14 @@ function CasesScreen() {
     void refetchCases();
     void refetchMyCases();
     void refetchDoctorQueue();
-  }, [pathname, refetchCases, refetchMyCases, refetchDoctorQueue]);
+    void refetchUrgentCases();
+  }, [
+    pathname,
+    refetchCases,
+    refetchMyCases,
+    refetchDoctorQueue,
+    refetchUrgentCases,
+  ]);
 
   const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
     router.push(`/case/${caseData.id}`);
@@ -82,6 +95,7 @@ function CasesScreen() {
   const safeCases = cases ?? [];
   const safeMyCases = myCases ?? [];
   const safeDoctorQueue = doctorQueueCases ?? [];
+  const safeUrgentCases = urgentCases ?? [];
 
   let casesListStatus = casesStatus;
   if (activeTab === 'myCases') {
@@ -137,12 +151,12 @@ function CasesScreen() {
           />
         </View>
 
-        <ApiStatusView
-          status={casesStatus}
-          loadingMessage={content('cases.loadingCases')}
-        >
-          <UrgentCases onPress={() => setActiveTab('open')} cases={safeCases} />
-        </ApiStatusView>
+        {urgentCasesStatus !== APIStatus.loading ? (
+          <UrgentCases
+            onPress={() => setActiveTab('all')}
+            cases={safeUrgentCases}
+          />
+        ) : null}
 
         {/* Status Tabs */}
         <TabBar
@@ -170,7 +184,9 @@ function CasesScreen() {
         {/* Cases List */}
         <ApiStatusView
           status={casesListStatus}
-          loadingMessage={content('cases.loadingCases')}
+          placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          placeholderCount={3}
         >
           <CasesList
             activeTab={activeTab}

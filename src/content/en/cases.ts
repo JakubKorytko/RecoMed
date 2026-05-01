@@ -10,8 +10,6 @@ const cases = {
   mostLiked: 'Most Liked',
   mostDiscussed: 'Most Discussed',
   withImages: 'With Images',
-  loadingCases: 'Loading cases...',
-  loadingCase: 'Loading case...',
   removedFromSaved: 'Removed from Saved',
   caseSaved: 'Case Saved',
   caseRemovedFromSaved: 'This case has been removed from your saved cases.',

@@ -10,7 +10,6 @@ const discussions = {
     general: 'Generalne',
   },
   title: 'Dyskusje',
-  loadingDiscussion: 'Ładowanie dyskusji...',
   notFound: {
     title: 'Dyskusja nie znaleziona',
     message: 'Dyskusja nie znaleziona',
