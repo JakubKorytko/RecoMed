@@ -5,6 +5,7 @@ import { APIStatus } from '@api';
 import Storage from '@src/Storage';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
+import { getProfileCompletionRedirect } from './profileCompletionGuard';
 
 function AuthGate() {
   const router = useRouter();
@@ -78,10 +79,26 @@ function AuthGate() {
     ) {
       router.replace('/(tabs)' as never);
     }
+
+    if (
+      hasStoredToken &&
+      currentUserStatus === APIStatus.success &&
+      currentUser
+    ) {
+      const nextRoute = getProfileCompletionRedirect({
+        pathname,
+        isAuthRoute,
+        isProfileComplete: currentUser.isProfileComplete,
+      });
+      if (nextRoute) {
+        router.replace(nextRoute as never);
+      }
+    }
   }, [
     currentUser,
     currentUserStatus,
     hasStoredToken,
+    pathname,
     isAuthRoute,
     router,
     authRetryAttempted,

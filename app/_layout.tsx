@@ -86,6 +86,13 @@ function RootLayoutContent() {
           }}
         />
         <Stack.Screen
+          name="complete-profile"
+          options={{
+            presentation: 'card',
+            animation: 'slide_from_right',
+          }}
+        />
+        <Stack.Screen
           name="edit-profile"
           options={{
             presentation: 'card',

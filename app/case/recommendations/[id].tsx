@@ -381,7 +381,9 @@ function RecommendationsScreen() {
                     styles.card,
                     { backgroundColor: colors.background.secondary },
                   ]}
-                  onLayout={(event) => setDraftCardY(event.nativeEvent.layout.y)}
+                  onLayout={(event) =>
+                    setDraftCardY(event.nativeEvent.layout.y)
+                  }
                 >
                   <Text
                     style={[
@@ -422,7 +424,9 @@ function RecommendationsScreen() {
                     multiline
                   />
                   <Button
-                    title={editorMode === 'override' ? 'Override' : 'Save Draft'}
+                    title={
+                      editorMode === 'override' ? 'Override' : 'Save Draft'
+                    }
                     onPress={() => {
                       if (editorMode === 'override') {
                         void submitOverride();

@@ -1,5 +1,11 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { APIStatus } from '@api';
 import Button from '@components/Button';
 import EmptyState from '@components/EmptyState';
@@ -120,10 +126,14 @@ function CaseManagementPanels({
               >
                 {finalRecommendations.map((item) => (
                   <View key={`final-${item.id}`} style={styles.row}>
-                    <Text style={[styles.action, { color: colors.text.primary }]}>
+                    <Text
+                      style={[styles.action, { color: colors.text.primary }]}
+                    >
                       {item.text}
                     </Text>
-                    <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                    <Text
+                      style={[styles.meta, { color: colors.text.secondary }]}
+                    >
                       {content('cases.approvedBy', {
                         name: item.approvedBy?.name ?? 'Unknown',
                       })}
@@ -160,15 +170,21 @@ function CaseManagementPanels({
               >
                 {aiDraftRecommendations.map((item) => (
                   <View key={`ai-${item.id}`} style={styles.recommendationCard}>
-                    <Text style={[styles.action, { color: colors.text.primary }]}>
+                    <Text
+                      style={[styles.action, { color: colors.text.primary }]}
+                    >
                       {item.text}
                     </Text>
-                    <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                    <Text
+                      style={[styles.meta, { color: colors.text.secondary }]}
+                    >
                       {content('cases.confidenceLabel', {
                         confidence: Math.round(item.confidence * 100),
                       })}
                     </Text>
-                    <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                    <Text
+                      style={[styles.meta, { color: colors.text.secondary }]}
+                    >
                       {content(`cases.warningStates.${item.warningState}`)}
                     </Text>
                     <Button
@@ -185,7 +201,9 @@ function CaseManagementPanels({
                       style={styles.approveButton}
                     />
                     {isApprovalBlockedByWarning(item.warningState) ? (
-                      <Text style={[styles.warningText, { color: colors.error }]}>
+                      <Text
+                        style={[styles.warningText, { color: colors.error }]}
+                      >
                         Approval is blocked by warning state. Use override or
                         escalation.
                       </Text>
@@ -225,10 +243,14 @@ function CaseManagementPanels({
                     key={`doctor-${item.id}`}
                     style={styles.recommendationCard}
                   >
-                    <Text style={[styles.action, { color: colors.text.primary }]}>
+                    <Text
+                      style={[styles.action, { color: colors.text.primary }]}
+                    >
                       {item.text}
                     </Text>
-                    <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                    <Text
+                      style={[styles.meta, { color: colors.text.secondary }]}
+                    >
                       {content('cases.draftBy', {
                         name: item.author?.name ?? 'Unknown',
                       })}

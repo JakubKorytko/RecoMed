@@ -89,6 +89,12 @@ const profile = {
   languageSelection: {
     selectLanguage: 'Wybierz język',
   },
+  completionGate: {
+    title: 'Uzupełnij profil, aby kontynuować',
+    description:
+      'Musisz uzupełnić wymagane dane profilu, zanim skorzystasz z głównych funkcji aplikacji.',
+    signOut: 'Wyloguj',
+  },
   edit: {
     title: 'Edytuj profil',
     changeProfilePhoto: 'Zmień zdjęcie profilowe',

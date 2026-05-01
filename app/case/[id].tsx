@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Text,
 } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -28,7 +29,6 @@ import ImageViewerModal from '#app/CaseDetail/ImageViewerModal';
 import CaseManagementPanels from '#app/CaseDetail/CaseManagementPanels';
 import Sizes from '@src/theme/sizes';
 import { APIStatus, callAPI, useAPI } from '@api';
-import { useFocusEffect } from '@react-navigation/native';
 import CaseNotFound from '#app/Cases/CaseNotFound';
 import CaseComments from '#app/Cases/CaseComments';
 import ReportModal from '@components/ReportModal';

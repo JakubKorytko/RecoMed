@@ -87,6 +87,12 @@ const profile = {
   languageSelection: {
     selectLanguage: 'Select Language',
   },
+  completionGate: {
+    title: 'Complete your profile to continue',
+    description:
+      'You need to complete required profile details before using core app features.',
+    signOut: 'Sign Out',
+  },
   edit: {
     title: 'Edit Profile',
     changeProfilePhoto: 'Change Profile Photo',
