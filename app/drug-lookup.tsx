@@ -17,7 +17,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { useModal } from '@src/context/ModalContext';
-import { callAPI, useAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 import type { APITypes } from '@api';
 
 function DrugLookupScreen() {
@@ -42,8 +42,43 @@ function DrugLookupScreen() {
     useState<APITypes.Drugs.DrugInfo | null>(null);
   const [selectedCategory, setSelectedCategory] =
     useState<APITypes.Drugs.DrugCategory | null>(null);
+  const [recentSearchesRefreshKey, setRecentSearchesRefreshKey] = useState(0);
 
-  const handleSearch = async (query: string) => {
+  const refreshRecentSearches = () => {
+    setRecentSearchesRefreshKey((prev) => prev + 1);
+  };
+
+  const persistRecentSearch = async (query: string) => {
+    const normalized = query.trim();
+    if (!normalized) {
+      return;
+    }
+    const response = await callAPI('user$saveRecentSearch', {
+      body: { query: normalized },
+    });
+    if (response.status === APIStatus.success) {
+      refreshRecentSearches();
+    }
+  };
+
+  const removeRecentSearch = async (query: string) => {
+    const normalized = query.trim();
+    if (!normalized) {
+      return;
+    }
+    const response = await callAPI('user$removeRecentSearch', {
+      params: { query: normalized },
+      body: undefined,
+    });
+    if (response.status === APIStatus.success) {
+      refreshRecentSearches();
+    }
+  };
+
+  const handleSearch = async (
+    query: string,
+    options?: { persistRecent?: boolean },
+  ) => {
     setSearchQuery(query);
     setSelectedCategory(null);
 
@@ -56,6 +91,9 @@ function DrugLookupScreen() {
     try {
       const { value: results } = await callAPI('drugs$searchDrugs', { query });
       setSearchResults(results ?? []);
+      if (options?.persistRecent) {
+        await persistRecentSearch(query);
+      }
     } catch (error) {
       console.error('Error searching drugs:', error);
     } finally {
@@ -67,6 +105,7 @@ function DrugLookupScreen() {
     setSelectedDrug(drug);
     setSearchQuery('');
     setSearchResults([]);
+    void persistRecentSearch(drug.name);
   };
 
   const handleCloseDrugDetail = () => {
@@ -161,6 +200,9 @@ function DrugLookupScreen() {
             onChangeText={(text) => {
               void handleSearch(text);
             }}
+            onSubmit={() => {
+              void handleSearch(searchQuery, { persistRecent: true });
+            }}
             placeholder={content('drugLookup.searchPlaceholder')}
             autoFocus
           />
@@ -206,8 +248,12 @@ function DrugLookupScreen() {
               <SectionTitle title={content('drugLookup.recentSearches')} />
               <RecentSearches
                 onSearch={(query) => {
-                  void handleSearch(query);
+                  void handleSearch(query, { persistRecent: true });
                 }}
+                onDeleteSearch={(query) => {
+                  void removeRecentSearch(query);
+                }}
+                refreshTrigger={recentSearchesRefreshKey}
               />
             </View>
             <View style={styles.section}>

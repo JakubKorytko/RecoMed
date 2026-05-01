@@ -11,6 +11,9 @@ const drugLookup = {
   loadingMedications: 'Ładowanie leków...',
   searchPlaceholder: 'Szukaj leków...',
   recentSearches: 'Ostatnie wyszukiwania',
+  noRecentSearches: 'Brak ostatnich wyszukiwań.',
+  recentSearchesLoadFailed: 'Nie udało się wczytać ostatnich wyszukiwań.',
+  retryLoadRecentSearches: 'Spróbuj ponownie',
   browseByCategory: 'Przeglądaj po kategorii',
   allMedications: 'Wszystkie leki',
   interactionChecker: {

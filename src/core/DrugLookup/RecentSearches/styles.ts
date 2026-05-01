@@ -9,11 +9,36 @@ const styles = StyleSheet.create({
   item: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  searchHitArea: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Sizes.spacing.sm,
     paddingVertical: Sizes.spacing.sm,
+    flex: 1,
   },
   text: {
     ...Typography.body.md,
+    flex: 1,
+  },
+  deleteButton: {
+    paddingVertical: Sizes.spacing.xs,
+    paddingHorizontal: Sizes.spacing.xs,
+  },
+  stateText: {
+    ...Typography.body.md,
+  },
+  retryButton: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.md,
+    paddingVertical: Sizes.spacing.xs,
+    paddingHorizontal: Sizes.spacing.md,
+    alignSelf: 'flex-start',
+  },
+  retryButtonText: {
+    ...Typography.body.md,
+    fontWeight: '600',
   },
 });
 

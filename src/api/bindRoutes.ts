@@ -45,7 +45,7 @@ type PostType<
 
 function APIEndpoint<T extends `/${string}`>(route: T) {
   const makeRequest =
-    (method: 'POST' | 'PATCH') =>
+    (method: 'POST' | 'PATCH' | 'DELETE') =>
     <B extends object | undefined, R extends object, RT = R>(
       transform?: TransformType<R, RT>,
     ) => {
@@ -86,6 +86,7 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
     },
     post: makeRequest('POST'),
     patch: makeRequest('PATCH'),
+    delete: makeRequest('DELETE'),
   };
 }
 

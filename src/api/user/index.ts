@@ -30,6 +30,7 @@ const authRoutes = {
   banHistory: '/users/ban_history/',
   roleChangeHistory: '/users/role_change_history/',
   getRecentSearches: '/users/recent_searches/',
+  removeRecentSearch: '/users/recent_searches/?query=:query',
   logout: '/users/logout/',
 } as const;
 
@@ -95,6 +96,12 @@ const authApi = Auth({
     routes.getActiveSessions.get<APITypes.User.ActiveSession[]>(),
 
   $getRecentSearches: routes.getRecentSearches.get<string[]>(),
+  $saveRecentSearch: routes.getRecentSearches.post<
+    { query: string },
+    string[]
+  >(),
+  $removeRecentSearch: routes.removeRecentSearch.delete<undefined, string[]>(),
+  $clearRecentSearches: routes.getRecentSearches.delete<undefined, string[]>(),
 
   $toggleFollow: routes.toggleFollow.post<
     undefined,
