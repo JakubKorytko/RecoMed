@@ -14,15 +14,32 @@ import styles from './styles';
 type ReportModalProps = {
   visible: boolean;
   onClose: () => void;
-  onSubmit: (reason: string, details: string) => Promise<void>;
+  onSubmit: (
+    reason: string,
+    details: string,
+    options?: {
+      removeAndResolve?: boolean;
+      banDuration?: '1w' | '2w' | '1m' | '3m' | 'permanent';
+    },
+  ) => Promise<void>;
+  enableModerationActions?: boolean;
 };
 
-function ReportModal({ visible, onClose, onSubmit }: ReportModalProps) {
+function ReportModal({
+  visible,
+  onClose,
+  onSubmit,
+  enableModerationActions = false,
+}: ReportModalProps) {
   const { colors } = useTheme();
   const { content } = useContent();
   const [selectedReason, setSelectedReason] = useState('');
   const [details, setDetails] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [removeAndResolve, setRemoveAndResolve] = useState(false);
+  const [banDuration, setBanDuration] = useState<
+    '' | '1w' | '2w' | '1m' | '3m' | 'permanent'
+  >('');
 
   const reasons = useMemo(
     () => [
@@ -39,6 +56,8 @@ function ReportModal({ visible, onClose, onSubmit }: ReportModalProps) {
     setSelectedReason('');
     setDetails('');
     setSubmitting(false);
+    setRemoveAndResolve(false);
+    setBanDuration('');
   };
 
   const handleClose = () => {
@@ -49,7 +68,10 @@ function ReportModal({ visible, onClose, onSubmit }: ReportModalProps) {
   const handleSubmit = async () => {
     if (!selectedReason || submitting) return;
     setSubmitting(true);
-    await onSubmit(selectedReason, details.trim());
+    await onSubmit(selectedReason, details.trim(), {
+      removeAndResolve,
+      banDuration: banDuration || undefined,
+    });
     reset();
     onClose();
   };
@@ -125,6 +147,67 @@ function ReportModal({ visible, onClose, onSubmit }: ReportModalProps) {
                 placeholder={content('common.additionalDetailsOptional')}
                 placeholderTextColor={colors.text.tertiary}
               />
+              {enableModerationActions ? (
+                <View style={styles.reasonList}>
+                  <TouchableOpacity
+                    style={[
+                      styles.reasonButton,
+                      {
+                        borderColor: removeAndResolve
+                          ? colors.error
+                          : colors.border.default,
+                        backgroundColor: removeAndResolve
+                          ? colors.error + '15'
+                          : colors.background.tertiary,
+                      },
+                    ]}
+                    onPress={() => setRemoveAndResolve((prev) => !prev)}
+                  >
+                    <Text
+                      style={[
+                        styles.reasonText,
+                        { color: colors.text.primary },
+                      ]}
+                    >
+                      Remove content after report
+                    </Text>
+                  </TouchableOpacity>
+                  {removeAndResolve ? (
+                    <View style={styles.reasonList}>
+                      {(['', '1w', '2w', '1m', '3m', 'permanent'] as const).map(
+                        (duration) => (
+                          <TouchableOpacity
+                            key={`ban-duration-${duration || 'none'}`}
+                            style={[
+                              styles.reasonButton,
+                              {
+                                borderColor:
+                                  banDuration === duration
+                                    ? colors.primary[500]
+                                    : colors.border.default,
+                                backgroundColor:
+                                  banDuration === duration
+                                    ? colors.primary[500] + '15'
+                                    : colors.background.tertiary,
+                              },
+                            ]}
+                            onPress={() => setBanDuration(duration)}
+                          >
+                            <Text
+                              style={[
+                                styles.reasonText,
+                                { color: colors.text.primary },
+                              ]}
+                            >
+                              {duration ? `Ban ${duration}` : 'No ban'}
+                            </Text>
+                          </TouchableOpacity>
+                        ),
+                      )}
+                    </View>
+                  ) : null}
+                </View>
+              ) : null}
 
               <View style={styles.actions}>
                 <TouchableOpacity

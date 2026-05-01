@@ -25,7 +25,11 @@ function CaseComments({
     authorName: string,
     commentContent: string,
   ) => void;
-  onReport: (targetType: 'case_comment', targetId: number) => void;
+  onReport: (
+    targetType: 'case_comment',
+    targetId: number,
+    targetAuthorId?: number,
+  ) => void;
   onCommentsChanged: () => Promise<void>;
 }) {
   const { colors } = useTheme();
@@ -189,7 +193,9 @@ function CaseComments({
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={styles.commentAction}
-                  onPress={() => onReport('case_comment', comment.id)}
+                  onPress={() =>
+                    onReport('case_comment', comment.id, comment.author.id)
+                  }
                 >
                   <Ionicons
                     name="flag-outline"

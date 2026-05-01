@@ -58,6 +58,7 @@ function DiscussionDetailScreen() {
   const [reportTarget, setReportTarget] = useState<{
     targetType: APITypes.Reports.ReportTargetType;
     targetId: number;
+    targetAuthorId?: number;
   } | null>(null);
   const [replyLikeState, setReplyLikeState] = useState<
     Record<number, { likes: number; liked: boolean }>
@@ -174,9 +175,16 @@ function DiscussionDetailScreen() {
     }
   };
 
-  const handleSubmitReport = async (reason: string, details: string) => {
+  const handleSubmitReport = async (
+    reason: string,
+    details: string,
+    options?: {
+      removeAndResolve?: boolean;
+      banDuration?: '1w' | '2w' | '1m' | '3m' | 'permanent';
+    },
+  ) => {
     if (!reportTarget) return;
-    const result = await callAPI('reports$createReport', {
+    const createResult = await callAPI('reports$createReport', {
       body: {
         targetType: reportTarget.targetType,
         targetId: reportTarget.targetId,
@@ -184,7 +192,31 @@ function DiscussionDetailScreen() {
         details,
       },
     });
-    if (result.status === APIStatus.success) {
+    if (
+      createResult.status === APIStatus.success &&
+      createResult.value &&
+      options?.removeAndResolve
+    ) {
+      await callAPI('reports$resolveReport', {
+        params: { reportId: createResult.value.id.toString() },
+        body: {
+          action: 'removed',
+          reason: details || reason,
+          category: 'moderation',
+        },
+      });
+      if (options.banDuration && reportTarget.targetAuthorId) {
+        await callAPI('user$banUser', {
+          params: { userId: reportTarget.targetAuthorId.toString() },
+          body: {
+            duration: options.banDuration,
+            reason: details || reason,
+            category: 'moderation',
+          },
+        });
+      }
+    }
+    if (createResult.status === APIStatus.success) {
       showModal({
         title: content('common.reportSubmitted'),
         message: content('common.reportSubmittedMessage'),
@@ -253,6 +285,7 @@ function DiscussionDetailScreen() {
               setReportTarget({
                 targetType: 'discussion',
                 targetId: Number(id),
+                targetAuthorId: discussion?.author.id,
               }),
           },
         ]}
@@ -276,6 +309,7 @@ function DiscussionDetailScreen() {
                   setReportTarget({
                     targetType: 'discussion',
                     targetId: discussion.id,
+                    targetAuthorId: discussion.author.id,
                   })
                 }
               />
@@ -341,6 +375,7 @@ function DiscussionDetailScreen() {
                         setReportTarget({
                           targetType: 'discussion_reply',
                           targetId: reply.id,
+                          targetAuthorId: reply.author.id,
                         })
                       }
                     />
@@ -369,6 +404,9 @@ function DiscussionDetailScreen() {
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}
         onSubmit={handleSubmitReport}
+        enableModerationActions={
+          currentUser?.role === 'admin' || currentUser?.role === 'moderator'
+        }
       />
     </KeyboardAvoidingView>
   );

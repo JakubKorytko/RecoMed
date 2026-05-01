@@ -80,6 +80,7 @@ function CaseDetailScreen() {
   const [reportTarget, setReportTarget] = useState<{
     targetType: APITypes.Reports.ReportTargetType;
     targetId: number;
+    targetAuthorId?: number;
   } | null>(null);
 
   useFocusEffect(
@@ -217,9 +218,16 @@ function CaseDetailScreen() {
     });
   };
 
-  const handleSubmitReport = async (reason: string, details: string) => {
+  const handleSubmitReport = async (
+    reason: string,
+    details: string,
+    options?: {
+      removeAndResolve?: boolean;
+      banDuration?: '1w' | '2w' | '1m' | '3m' | 'permanent';
+    },
+  ) => {
     if (!reportTarget) return;
-    const result = await callAPI('reports$createReport', {
+    const createResult = await callAPI('reports$createReport', {
       body: {
         targetType: reportTarget.targetType,
         targetId: reportTarget.targetId,
@@ -227,7 +235,31 @@ function CaseDetailScreen() {
         details,
       },
     });
-    if (result.status === APIStatus.success) {
+    if (
+      createResult.status === APIStatus.success &&
+      createResult.value &&
+      options?.removeAndResolve
+    ) {
+      await callAPI('reports$resolveReport', {
+        params: { reportId: createResult.value.id.toString() },
+        body: {
+          action: 'removed',
+          reason: details || reason,
+          category: 'moderation',
+        },
+      });
+      if (options.banDuration && reportTarget.targetAuthorId) {
+        await callAPI('user$banUser', {
+          params: { userId: reportTarget.targetAuthorId.toString() },
+          body: {
+            duration: options.banDuration,
+            reason: details || reason,
+            category: 'moderation',
+          },
+        });
+      }
+    }
+    if (createResult.status === APIStatus.success) {
       showModal({
         title: content('common.reportSubmitted'),
         message: content('common.reportSubmittedMessage'),
@@ -280,6 +312,7 @@ function CaseDetailScreen() {
               setReportTarget({
                 targetType: 'case',
                 targetId: Number(id),
+                targetAuthorId: caseData?.author.id,
               }),
           },
         ]}
@@ -364,8 +397,12 @@ function CaseDetailScreen() {
               <CaseComments
                 caseData={caseData}
                 onReply={handleReply}
-                onReport={(targetType, targetId) =>
-                  setReportTarget({ targetType, targetId })
+                onReport={(targetType, targetId, targetAuthorId) =>
+                  setReportTarget({
+                    targetType,
+                    targetId,
+                    targetAuthorId,
+                  })
                 }
                 onCommentsChanged={refreshCase}
               />
@@ -392,6 +429,9 @@ function CaseDetailScreen() {
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}
         onSubmit={handleSubmitReport}
+        enableModerationActions={
+          currentUser?.role === 'admin' || currentUser?.role === 'moderator'
+        }
       />
     </KeyboardAvoidingView>
   );
