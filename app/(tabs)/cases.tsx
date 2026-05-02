@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
@@ -130,6 +130,48 @@ function CasesScreen() {
     visibleCases = safeDoctorQueue;
   }
 
+  const headerRightAction = userCanCreateCase
+    ? {
+        icon: 'add-circle-outline' as const,
+        onPress: () => router.push('/new-case'),
+      }
+    : undefined;
+
+  const urgentCasesOnPress = useCallback(() => {
+    setActiveTab('all');
+    setActiveFilter('urgent');
+    router.replace({
+      pathname: '/(tabs)/cases',
+      params: { urgent: '1' },
+    });
+  }, [router]);
+
+  const tabBarTabs = useMemo(
+    () =>
+      tabs.map(([key, label]) => {
+        let count: number;
+        if (key === 'all') {
+          count = safeCases.length;
+        } else if (key === 'myCases') {
+          count = safeMyCases.length;
+        } else {
+          count = safeCases.filter((c) => c.status === key).length;
+        }
+        return { key, label, count };
+      }),
+    [safeCases, safeMyCases, tabs],
+  );
+
+  const onFilterChange = useCallback(
+    (nextFilter: SortFilter) => {
+      setActiveFilter(nextFilter);
+      if (nextFilter !== 'urgent') {
+        router.replace('/(tabs)/cases');
+      }
+    },
+    [router],
+  );
+
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -137,14 +179,7 @@ function CasesScreen() {
       <Header
         title={content('cases.medicalCases')}
         subtitle={content('cases.sharedCases', safeCases.length)}
-        rightAction={
-          userCanCreateCase
-            ? {
-                icon: 'add-circle-outline',
-                onPress: () => router.push('/new-case'),
-              }
-            : undefined
-        }
+        rightAction={headerRightAction}
       />
 
       <ScrollView
@@ -171,32 +206,12 @@ function CasesScreen() {
         </View>
 
         {urgentCasesStatus !== APIStatus.loading ? (
-          <UrgentCases
-            onPress={() => {
-              setActiveTab('all');
-              setActiveFilter('urgent');
-              router.replace({
-                pathname: '/(tabs)/cases',
-                params: { urgent: '1' },
-              });
-            }}
-            cases={safeUrgentCases}
-          />
+          <UrgentCases onPress={urgentCasesOnPress} cases={safeUrgentCases} />
         ) : null}
 
         {/* Status Tabs */}
         <TabBar
-          tabs={tabs.map(([key, label]) => {
-            let count: number;
-            if (key === 'all') {
-              count = safeCases.length;
-            } else if (key === 'myCases') {
-              count = safeMyCases.length;
-            } else {
-              count = safeCases.filter((c) => c.status === key).length;
-            }
-            return { key, label, count };
-          })}
+          tabs={tabBarTabs}
           activeTab={activeTab}
           onTabChange={setActiveTab}
         />
@@ -204,12 +219,7 @@ function CasesScreen() {
         {/* Quick Filters */}
         <QuickFilters
           activeFilter={activeFilter}
-          onFilterChange={(nextFilter) => {
-            setActiveFilter(nextFilter);
-            if (nextFilter !== 'urgent') {
-              router.replace('/(tabs)/cases');
-            }
-          }}
+          onFilterChange={onFilterChange}
         />
 
         {/* Cases List */}

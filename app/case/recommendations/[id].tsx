@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -20,11 +20,8 @@ import { useDataBank } from '@src/context/DataBankContext';
 import { APIStatus, callAPI, useAPI } from '@api';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
-import {
-  isRecommendationApprover,
-  isRecommendationManager,
-  isApprovalBlockedByWarning,
-} from '#app/CaseDetail/recommendationAccess';
+import { isRecommendationManager } from '#app/CaseDetail/recommendationAccess';
+import RecommendationsList from '#app/Recommendations/RecommendationsList';
 import type { APITypes } from '@api';
 
 type URLParams = { id: string };
@@ -59,37 +56,8 @@ function RecommendationsScreen() {
     currentUserId: currentUser?.id,
     caseData: caseData ?? undefined,
   });
-  const canApprove = isRecommendationApprover({
-    role: currentUser?.role,
-    currentUserId: currentUser?.id,
-    caseData: caseData ?? undefined,
-  });
-  const isAdmin = currentUser?.role === 'admin';
-  const scrollRef = React.useRef<ScrollView>(null);
 
-  const pendingAIDrafts = useMemo(
-    () =>
-      (recommendations ?? []).filter(
-        (item) =>
-          item.createdBy === 'ai' && !item.isFinal && !item.hasOverrides,
-      ),
-    [recommendations],
-  );
-  const pendingDoctorDrafts = useMemo(
-    () =>
-      (recommendations ?? []).filter(
-        (item) =>
-          item.createdBy === 'doctor' && !item.isFinal && !item.hasOverrides,
-      ),
-    [recommendations],
-  );
-  const finalDrafts = useMemo(
-    () =>
-      (recommendations ?? []).filter(
-        (item) => item.isFinal && !item.hasOverrides,
-      ),
-    [recommendations],
-  );
+  const scrollRef = React.useRef<ScrollView>(null);
 
   const notifyFailure = (message: string) => {
     showModal({
@@ -195,118 +163,6 @@ function RecommendationsScreen() {
     await refreshAll();
   };
 
-  const handleDeleteRecommendation = async (recommendationId: number) => {
-    const result = await callAPI('cases$deleteRecommendation', {
-      params: { caseId: id },
-      body: { recommendationId },
-    });
-    if (result.status !== APIStatus.success) {
-      notifyFailure(content('cases.workflowUpdateFailedMessage'));
-      return;
-    }
-    if (overrideTargetId === recommendationId) {
-      clearDraftEditor();
-    }
-    await refreshAll();
-  };
-
-  const handleApprove = async (recommendationId: number) => {
-    const alreadyFinal = (recommendations ?? []).some(
-      (item) => item.id === recommendationId && item.isFinal,
-    );
-    if (alreadyFinal) {
-      notifyFailure('This recommendation is already approved as final.');
-      return;
-    }
-
-    const result = await callAPI('cases$approveRecommendation', {
-      params: { caseId: id },
-      body: { recommendationId },
-    });
-    if (result.status !== APIStatus.success) {
-      notifyFailure(content('cases.recommendationApprovalFailedMessage'));
-      return;
-    }
-    await refreshAll();
-  };
-
-  const renderRecommendation = (item: APITypes.Cases.RecommendationDraft) => {
-    const approvalBlockedByWarning = isApprovalBlockedByWarning(
-      item.warningState,
-    );
-    return (
-      <View
-        key={item.id}
-        style={[styles.card, { backgroundColor: colors.background.secondary }]}
-      >
-        <Text style={[styles.body, { color: colors.text.primary }]}>
-          {item.text}
-        </Text>
-        {item.isFinal ? (
-          <Text style={[styles.finalBadge, { color: colors.success }]}>
-            Final recommendation
-          </Text>
-        ) : null}
-        <Text style={[styles.meta, { color: colors.text.secondary }]}>
-          {content('cases.confidenceLabel', {
-            confidence: Math.round(item.confidence * 100),
-          })}
-        </Text>
-        <Text style={[styles.meta, { color: colors.text.secondary }]}>
-          {content(`cases.warningStates.${item.warningState}`)}
-        </Text>
-        {item.rationale ? (
-          <Text style={[styles.meta, { color: colors.text.secondary }]}>
-            {item.rationale}
-          </Text>
-        ) : null}
-        {!item.isFinal ? (
-          <View style={styles.row}>
-            {canApprove ? (
-              <Button
-                title={content('cases.approveRecommendation')}
-                onPress={() => {
-                  void handleApprove(item.id);
-                }}
-                variant="primary"
-                size="md"
-                disabled={!isAdmin && approvalBlockedByWarning}
-                style={styles.actionButton}
-              />
-            ) : null}
-            {canManage ? (
-              <>
-                <Button
-                  title="Override"
-                  onPress={() => {
-                    startOverride(item);
-                  }}
-                  variant="outline"
-                  size="md"
-                  style={styles.actionButton}
-                />
-                <Button
-                  title="Delete"
-                  onPress={() => {
-                    void handleDeleteRecommendation(item.id);
-                  }}
-                  variant="outline"
-                  size="md"
-                  style={styles.actionButton}
-                />
-              </>
-            ) : null}
-          </View>
-        ) : null}
-        {canApprove && approvalBlockedByWarning && !isAdmin ? (
-          <Text style={[styles.meta, { color: colors.error }]}>
-            Approval is blocked by warning state. Use override or escalation.
-          </Text>
-        ) : null}
-      </View>
-    );
-  };
-
   const headerActions = canManage
     ? [
         {
@@ -349,62 +205,16 @@ function RecommendationsScreen() {
               </View>
             ) : null}
 
-            <View style={styles.section}>
-              <Text
-                style={[styles.sectionTitle, { color: colors.text.primary }]}
-              >
-                {content('cases.finalRecommendations')}
-              </Text>
-              {finalDrafts.length > 0 ? (
-                finalDrafts.map(renderRecommendation)
-              ) : (
-                <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                  No final recommendations yet.
-                </Text>
-              )}
-            </View>
-
-            <View style={styles.section}>
-              <Text
-                style={[styles.sectionTitle, { color: colors.text.primary }]}
-              >
-                {content('cases.aiDraftRecommendations')}
-              </Text>
-              {pendingAIDrafts.length > 0 ? (
-                <ScrollView
-                  style={styles.sectionList}
-                  nestedScrollEnabled
-                  showsVerticalScrollIndicator
-                >
-                  {pendingAIDrafts.map(renderRecommendation)}
-                </ScrollView>
-              ) : (
-                <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                  No AI drafts yet.
-                </Text>
-              )}
-            </View>
-
-            <View style={styles.section}>
-              <Text
-                style={[styles.sectionTitle, { color: colors.text.primary }]}
-              >
-                {content('cases.doctorDraftRecommendations')}
-              </Text>
-              {pendingDoctorDrafts.length > 0 ? (
-                <ScrollView
-                  style={styles.sectionList}
-                  nestedScrollEnabled
-                  showsVerticalScrollIndicator
-                >
-                  {pendingDoctorDrafts.map(renderRecommendation)}
-                </ScrollView>
-              ) : (
-                <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                  No doctor drafts yet.
-                </Text>
-              )}
-            </View>
+            <RecommendationsList
+              caseData={caseData}
+              startOverride={startOverride}
+              canManage={canManage}
+              recommendations={recommendations}
+              overrideTargetId={overrideTargetId}
+              refreshAll={refreshAll}
+              clearDraftEditor={clearDraftEditor}
+              id={id}
+            />
 
             {canManage ? (
               <>
@@ -543,9 +353,6 @@ const styles = StyleSheet.create({
     maxWidth: 860,
     alignSelf: 'center',
   },
-  section: {
-    marginBottom: Sizes.spacing.lg,
-  },
   sectionList: {
     maxHeight: 420,
   },
@@ -566,24 +373,9 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.md,
     marginBottom: Sizes.spacing.md,
   },
-  body: {
-    ...Typography.body.lg,
-    marginBottom: Sizes.spacing.xs,
-  },
   meta: {
     ...Typography.body.md,
     marginBottom: Sizes.spacing.xs,
-  },
-  finalBadge: {
-    ...Typography.label.md,
-    marginBottom: Sizes.spacing.xs,
-  },
-  row: {
-    gap: Sizes.spacing.sm,
-    marginTop: Sizes.spacing.md,
-  },
-  actionButton: {
-    width: '100%',
   },
   cancelButton: {
     marginTop: Sizes.spacing.sm,

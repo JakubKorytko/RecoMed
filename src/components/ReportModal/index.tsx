@@ -10,20 +10,7 @@ import {
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-
-type ReportModalProps = {
-  visible: boolean;
-  onClose: () => void;
-  onSubmit: (
-    reason: string,
-    details: string,
-    options?: {
-      removeAndResolve?: boolean;
-      banDuration?: '1w' | '2w' | '1m' | '3m' | 'permanent';
-    },
-  ) => Promise<void>;
-  enableModerationActions?: boolean;
-};
+import type { ReportModalProps } from '@components/ReportModal/types';
 
 function ReportModal({
   visible,
@@ -32,7 +19,7 @@ function ReportModal({
   enableModerationActions = false,
 }: ReportModalProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, contentGroup } = useContent();
   const [selectedReason, setSelectedReason] = useState('');
   const [details, setDetails] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -42,14 +29,8 @@ function ReportModal({
   >('');
 
   const reasons = useMemo(
-    () => [
-      content('common.reportReasons.spam'),
-      content('common.reportReasons.harassment'),
-      content('common.reportReasons.misinformation'),
-      content('common.reportReasons.privacy'),
-      content('common.reportReasons.other'),
-    ],
-    [content],
+    () => Object.values(contentGroup('common.reportReasons')),
+    [contentGroup],
   );
 
   const reset = () => {

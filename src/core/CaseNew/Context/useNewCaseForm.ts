@@ -11,8 +11,18 @@ import type { APITypes } from '@api';
 import type { UploadedImage } from '#app/CaseNew/types';
 import type {
   NewCaseActions,
+  NewCaseState,
   UseNewCaseFormReturn,
 } from '#app/CaseNew/Context/useNewCaseForm.types';
+
+const getSubmitErrorMessage = (state: NewCaseState) => {
+  if (!state.title.trim()) return 'cases.new.enterTitle' as const;
+  if (!state.description.trim()) return 'cases.new.enterDescription' as const;
+  if (!state.patientAge.trim()) return 'cases.new.enterAge' as const;
+  if (state.symptoms.length === 0)
+    return 'cases.new.addSymptomRequired' as const;
+  return null;
+};
 
 function useNewCaseForm(): UseNewCaseFormReturn {
   const router = useRouter();
@@ -126,40 +136,12 @@ function useNewCaseForm(): UseNewCaseFormReturn {
   };
 
   const handleSubmit = async () => {
-    if (!state.title.trim()) {
+    const submitErrorMessage = getSubmitErrorMessage(state);
+
+    if (!!submitErrorMessage) {
       showModal({
         title: content('common.missingInformation'),
-        message: content('cases.new.enterTitle'),
-        icon: 'alert-circle',
-        iconColor: colors.warning,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    if (!state.description.trim()) {
-      showModal({
-        title: content('common.missingInformation'),
-        message: content('cases.new.enterDescription'),
-        icon: 'alert-circle',
-        iconColor: colors.warning,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    if (!state.patientAge.trim()) {
-      showModal({
-        title: content('common.missingInformation'),
-        message: content('cases.new.enterAge'),
-        icon: 'alert-circle',
-        iconColor: colors.warning,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    if (state.symptoms.length === 0) {
-      showModal({
-        title: content('common.missingInformation'),
-        message: content('cases.new.addSymptomRequired'),
+        message: content(submitErrorMessage),
         icon: 'alert-circle',
         iconColor: colors.warning,
         buttons: [{ text: content('common.ok'), primary: true }],
