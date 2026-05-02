@@ -66,6 +66,11 @@ function ProfileMenu({
               onPress={() => router.push('/privacy-security')}
             />
           ) : null}
+          <MenuItem
+            icon="ban-outline"
+            label={menuLabels.blockedUsers}
+            onPress={() => router.push('/blocked-users')}
+          />
           {showAccountSecurityCopiedItems ? (
             <>
               <MenuItem

@@ -54,14 +54,55 @@ function PhysicianProfileScreen() {
   const { value: allDiscussions } = useAPI('discussions$getAllDiscussions', {
     placeholder: [],
   });
+  const { value: blockedUsers = [], refresh: refreshBlockedUsers } = useAPI(
+    'user$getBlockedUsers',
+    {
+      placeholder: [],
+    },
+  );
+  const isBlocked = blockedUsers.some((user) => user.id === Number(id));
+
+  const handleToggleBlock = async () => {
+    if (!physician) return;
+    const result = isBlocked
+      ? await callAPI('user$unblockUser', {
+          params: { userId: physician.id.toString() },
+          body: undefined,
+        })
+      : await callAPI('user$blockUser', {
+          params: { userId: physician.id.toString() },
+          body: undefined,
+        });
+    if (result.status === APIStatus.success) {
+      await Promise.all([refreshBlockedUsers(), refreshPhysician()]);
+      if (!isBlocked) {
+        router.replace('/(tabs)');
+      }
+      return;
+    }
+    showModal({
+      title: content('common.comingSoonTitle'),
+      message: content('common.comingSoonMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
 
   const { handleMoreOptions, handleMessage } = usePhysicianProfileActions({
     physician,
+    isBlocked,
+    onToggleBlock: handleToggleBlock,
   });
 
   const isOwnProfile = id === currentUser?.id?.toString();
   const canBanViewedUser =
     !isOwnProfile && canBanUsers(currentUser?.role) && Boolean(physician);
+  const canBlockUser =
+    !isOwnProfile &&
+    Boolean(physician) &&
+    physician?.role !== 'admin' &&
+    physician?.role !== 'moderator';
   const isViewedUserBanned =
     Boolean(physician?.isBannedPermanently) || Boolean(physician?.bannedUntil);
   const isFollowing =
@@ -227,8 +268,13 @@ function PhysicianProfileScreen() {
                 isFollowing={isFollowing}
                 canBanUser={canBanViewedUser}
                 isUserBanned={isViewedUserBanned}
+                canBlockUser={canBlockUser}
+                isBlocked={isBlocked}
                 onMessage={() => {
                   void handleMessage();
+                }}
+                onBlockToggle={() => {
+                  void handleToggleBlock();
                 }}
                 onReport={() =>
                   setReportTarget({

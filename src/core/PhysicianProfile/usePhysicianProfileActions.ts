@@ -8,10 +8,14 @@ import type { APITypes } from '@api';
 
 type UsePhysicianProfileActionsParams = {
   physician: APITypes.User.User | null;
+  isBlocked: boolean;
+  onToggleBlock: () => Promise<void>;
 };
 
 function usePhysicianProfileActions({
   physician,
+  isBlocked,
+  onToggleBlock,
 }: UsePhysicianProfileActionsParams) {
   const router = useRouter();
   const { colors } = useTheme();
@@ -66,16 +70,34 @@ function usePhysicianProfileActions({
             }),
         },
         {
-          text: options.blockUser,
+          text: isBlocked
+            ? content('physician.blockUser.unblock')
+            : options.blockUser,
           style: 'destructive',
-          onPress: () =>
+          onPress: () => {
             showModal({
-              title: blockUser.title,
-              message: content('common.comingSoonMessage'),
+              title: isBlocked
+                ? content('physician.blockUser.unblockTitle')
+                : blockUser.title,
+              message: isBlocked
+                ? content('physician.blockUser.unblockMessage', physician.name)
+                : blockUser.message(physician.name),
               icon: 'ban',
               iconColor: colors.error,
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
+              buttons: [
+                { text: content('common.cancel'), style: 'cancel' },
+                {
+                  text: isBlocked
+                    ? content('physician.blockUser.unblock')
+                    : blockUser.block,
+                  style: 'destructive',
+                  onPress: () => {
+                    void onToggleBlock();
+                  },
+                },
+              ],
+            });
+          },
         },
         { text: content('common.cancel'), style: 'cancel' },
       ],
@@ -90,6 +112,22 @@ function usePhysicianProfileActions({
     });
     if (result.status === APIStatus.success && result.value?.id) {
       router.push(`/chat/${result.value.id}`);
+      return;
+    }
+    const code =
+      typeof result.error === 'object' &&
+      result.error !== null &&
+      'code' in result.error
+        ? String((result.error as { code?: string }).code)
+        : '';
+    if (code === 'conversation_blocked') {
+      showModal({
+        title: content('physician.blockUser.blocked.title'),
+        message: content('physician.blockUser.cannotMessage'),
+        icon: 'ban',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
       return;
     }
     showModal({

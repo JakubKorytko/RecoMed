@@ -7,9 +7,12 @@ type PhysicianProfileHeaderProps = {
   isFollowing: boolean;
   canBanUser?: boolean;
   isUserBanned?: boolean;
+  canBlockUser?: boolean;
+  isBlocked?: boolean;
   onMessage: () => void;
   onReport: () => void;
   onBanUser?: () => void;
+  onBlockToggle?: () => void;
   onFollow: () => void;
 };
 

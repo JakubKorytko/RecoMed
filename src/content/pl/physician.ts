@@ -73,6 +73,12 @@ const physician = {
       title: 'Użytkownik zablokowany',
       message: (name: string) => `${name} został zablokowany.`,
     },
+    unblock: 'Odblokuj',
+    unblockTitle: 'Odblokować użytkownika?',
+    unblockMessage: (name: string) =>
+      `Czy chcesz odblokować użytkownika ${name}?`,
+    cannotMessage:
+      'Wiadomości są niedostępne, ponieważ jeden z użytkowników zablokował drugiego.',
     block: 'Zablokuj',
   },
   all: {

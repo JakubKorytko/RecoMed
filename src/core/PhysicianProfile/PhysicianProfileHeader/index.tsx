@@ -15,9 +15,12 @@ function PhysicianProfileHeader({
   isFollowing,
   canBanUser,
   isUserBanned,
+  canBlockUser,
+  isBlocked,
   onMessage,
   onReport,
   onBanUser,
+  onBlockToggle,
   onFollow,
 }: PhysicianProfileHeaderProps) {
   const { colors } = useTheme();
@@ -98,6 +101,19 @@ function PhysicianProfileHeader({
               {content('physician.message')}
             </Text>
           </TouchableOpacity>
+          {canBlockUser ? (
+            <TouchableOpacity
+              style={[styles.reportButton, { borderColor: colors.error }]}
+              onPress={onBlockToggle}
+            >
+              <Ionicons name="ban-outline" size={20} color={colors.error} />
+              <Text style={[styles.reportButtonText, { color: colors.error }]}>
+                {isBlocked
+                  ? content('physician.blockUser.unblock')
+                  : content('physician.blockUser.block')}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
           <TouchableOpacity
             style={[styles.reportButton, { borderColor: colors.error }]}
             onPress={onReport}

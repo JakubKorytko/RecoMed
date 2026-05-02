@@ -65,6 +65,11 @@ const physician = {
       title: 'User Blocked',
       message: (name: string) => `${name} has been blocked.`,
     },
+    unblock: 'Unblock',
+    unblockTitle: 'Unblock User?',
+    unblockMessage: (name: string) => `Do you want to unblock ${name}?`,
+    cannotMessage:
+      'Messaging is unavailable because one user has blocked the other.',
     block: 'Block',
   },
   all: {

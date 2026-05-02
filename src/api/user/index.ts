@@ -24,6 +24,9 @@ const authRoutes = {
   completeProfile: '/users/complete_profile/',
   profileStatus: '/users/profile_status/',
   toggleFollow: '/users/:userId/toggle_follow/',
+  blockUser: '/users/:userId/block_user/',
+  unblockUser: '/users/:userId/block_user/',
+  blockedUsers: '/users/blocked_users/',
   changeUserRole: '/users/:userId/change_role/',
   banUser: '/users/:userId/ban_user/',
   unbanUser: '/users/:userId/unban_user/',
@@ -107,6 +110,15 @@ const authApi = Auth({
     undefined,
     { following: boolean; targetId: number }
   >(),
+  $blockUser: routes.blockUser.post<
+    undefined,
+    { blocked: boolean; targetId: number; created: boolean }
+  >(),
+  $unblockUser: routes.unblockUser.delete<
+    undefined,
+    { blocked: boolean; targetId: number; removed: boolean }
+  >(),
+  $getBlockedUsers: routes.blockedUsers.get<APITypes.User.User[]>(),
 
   $changeUserRole: routes.changeUserRole.patch<
     { role: APITypes.User.UserRole | 'moderator' | 'support_staff' },

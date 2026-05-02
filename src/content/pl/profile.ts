@@ -25,6 +25,7 @@ const profile = {
     editProfile: 'Edytuj profil',
     verification: 'Weryfikacja',
     privacyAndSecurity: 'Prywatność i bezpieczeństwo',
+    blockedUsers: 'Zablokowani użytkownicy',
     changePassword: 'Zmień hasło',
     deleteAccount: 'Usuń konto',
     dataProtectionInfo: 'Informacje o ochronie danych',
