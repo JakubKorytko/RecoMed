@@ -35,6 +35,9 @@ const shouldShowChatAttachmentAction = () => featureFlags.betaExpandedChats;
 const shouldShowOnlineIndicators = () => featureFlags.betaExtendedProfile;
 const shouldShowReputationSurfaces = () => featureFlags.betaExtendedProfile;
 const shouldShowProfileFollowAction = () => featureFlags.betaExtendedProfile;
+/** Share / stub report+block sheet on other users' physician profiles (requires beta). */
+const shouldShowPhysicianProfileMoreMenu = () =>
+  featureFlags.betaExtendedProfile;
 const shouldShowVerificationSection = () => featureFlags.betaExtendedProfile;
 const shouldShowPrivacySecurityPage = () => featureFlags.betaExtendedProfile;
 const shouldShowAccountSecurityCopiedItems = () =>
@@ -50,6 +53,7 @@ export {
   shouldShowMarketingResources,
   shouldShowOnlineIndicators,
   shouldShowPrivacySecurityPage,
+  shouldShowPhysicianProfileMoreMenu,
   shouldShowProfileFollowAction,
   shouldShowReputationSurfaces,
   shouldShowVerificationSection,

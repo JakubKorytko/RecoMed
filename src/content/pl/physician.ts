@@ -19,6 +19,7 @@ const physician = {
     return `${years} ${word} doświadczenia`;
   },
   message: 'Wiadomość',
+  report: 'Zgłoś',
   follow: 'Obserwuj',
   following: 'Obserwujesz',
   cases: 'Przypadki',

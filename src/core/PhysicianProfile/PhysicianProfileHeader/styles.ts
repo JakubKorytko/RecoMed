@@ -74,11 +74,16 @@ const styles = StyleSheet.create({
     ...Typography.label.md,
   },
   reportButton: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    width: 48,
+    gap: Sizes.spacing.sm,
+    paddingHorizontal: Sizes.spacing.xl,
+    paddingVertical: Sizes.spacing.md,
     borderWidth: 1.5,
     borderRadius: Sizes.borderRadius.md,
+  },
+  reportButtonText: {
+    ...Typography.label.md,
   },
   followButton: {
     flexDirection: 'row',

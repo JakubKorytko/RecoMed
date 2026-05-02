@@ -17,6 +17,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI, useAPI } from '@api';
+import { shouldShowPhysicianProfileMoreMenu } from '@src/utils/featureFlags';
 import { canBanUsers } from '@src/utils/moderationAccess';
 import styles from '#app/PhysicianProfile/PhysicianScreen/styles';
 import type { PhysicianTab } from '#app/PhysicianProfile/types';
@@ -190,6 +191,8 @@ function PhysicianProfileScreen() {
       ] || colors.primary[500]
     : colors.primary[500];
 
+  const showProfileMoreMenu = shouldShowPhysicianProfileMoreMenu();
+
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -198,10 +201,11 @@ function PhysicianProfileScreen() {
         title={content('physician.title')}
         showBack
         onBack={() => router.back()}
-        rightAction={{
-          icon: 'ellipsis-horizontal',
-          onPress: handleMoreOptions,
-        }}
+        rightAction={
+          showProfileMoreMenu
+            ? { icon: 'ellipsis-horizontal', onPress: handleMoreOptions }
+            : undefined
+        }
       />
 
       <ScrollView

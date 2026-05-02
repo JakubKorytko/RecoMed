@@ -103,6 +103,9 @@ function PhysicianProfileHeader({
             onPress={onReport}
           >
             <Ionicons name="flag-outline" size={20} color={colors.error} />
+            <Text style={[styles.reportButtonText, { color: colors.error }]}>
+              {content('physician.report')}
+            </Text>
           </TouchableOpacity>
           {canBanUser ? (
             <TouchableOpacity

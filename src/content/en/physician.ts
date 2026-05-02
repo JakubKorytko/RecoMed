@@ -11,6 +11,7 @@ const physician = {
   },
   yearsOfExperience: (years: number) => `${years} years of experience`,
   message: 'Message',
+  report: 'Report',
   follow: 'Follow',
   following: 'Following',
   cases: 'Cases',
