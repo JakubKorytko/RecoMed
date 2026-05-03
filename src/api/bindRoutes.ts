@@ -123,6 +123,11 @@ async function apiRequest<T extends object>(
     throw new APIRequestError(response.status, response.statusText, errorData);
   }
 
+  // 204 - no content
+  if (response.status === 204) {
+    return {} as T;
+  }
+
   const contentType = response.headers.get('content-type');
 
   if (!contentType?.includes('application/json')) {

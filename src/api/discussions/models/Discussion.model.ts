@@ -16,6 +16,8 @@ interface Discussion {
   updatedAt: string;
   views: number;
   likes: number;
+  isEdited: boolean;
+  editedAt?: string | null;
 }
 
 export default Discussion;

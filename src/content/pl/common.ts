@@ -8,6 +8,8 @@ const common = {
   diagnosis: 'Diagnoza',
   ok: 'OK',
   cancel: 'Anuluj',
+  confirm: 'Potwierdź',
+  error: 'Błąd',
   submit: 'Prześlij',
   submitting: 'Przesyłanie...',
   missingInformation: 'Brakujące informacje',

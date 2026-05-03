@@ -25,6 +25,13 @@ const discussions = {
   reply: 'Odpowiedź',
   report: 'Zgłoś',
   edited: 'edytowane',
+  edit: 'Edytuj',
+  delete: 'Usuń',
+  history: 'Historia',
+  viewHistory: 'Pokaż historię',
+  confirmDelete:
+    'Czy na pewno chcesz usunąć tę odpowiedź? Tej czynności nie można cofnąć.',
+  errorDeleting: 'Nie można usunąć odpowiedzi. Spróbuj ponownie.',
   allDiscussions: 'Wszystkie dyskusje',
   sortBy: {
     latest: 'Najnowsze',

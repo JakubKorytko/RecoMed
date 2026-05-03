@@ -14,9 +14,16 @@ const publicRoutes = {
 const authRoutes = {
   getMyDiscussions: '/discussions/my_discussions/',
   createDiscussion: '/discussions/',
+  updateDiscussion: '/discussions/:discussionId/',
+  deleteDiscussion: '/discussions/:discussionId/',
   addReply: '/discussions/:discussionId/add_reply/',
+  updateReply: '/discussions/:discussionId/update_reply/',
+  deleteReply: '/discussions/:discussionId/delete_reply/',
+  getReplyHistory:
+    '/discussions/:discussionId/reply_history/?reply_id=:replyId',
   likeDiscussion: '/discussions/:discussionId/like/',
   likeReply: '/discussions/:discussionId/like_reply/',
+  getDiscussionContentHistory: '/discussions/:discussionId/content_history/',
 } as const;
 
 const routes = bindRoutes({
@@ -51,6 +58,37 @@ const authApi = Auth({
     APITypes.Discussions.Discussion
   >(),
 
+  $updateDiscussion: routes.updateDiscussion.patch<
+    {
+      title?: string;
+      content?: string;
+      category?: APITypes.Discussions.DiscussionCategory;
+      isPinned?: boolean;
+      isLocked?: boolean;
+    },
+    APITypes.Discussions.Discussion
+  >(),
+
+  $deleteDiscussion: routes.deleteDiscussion.delete<
+    undefined,
+    { deleted: boolean }
+  >(),
+
+  $updateReply: routes.updateReply.patch<
+    { replyId: number; content: string },
+    APITypes.Discussions.DiscussionReply
+  >(),
+
+  $deleteReply: routes.deleteReply.delete<
+    { replyId: number; reasonSource?: string },
+    { deleted: boolean }
+  >(),
+
+  $getReplyHistory: routes.getReplyHistory.get<{
+    revisions: APITypes.Discussions.DiscussionReplyRevision[];
+    deletions: APITypes.Discussions.DiscussionReplyDeletionRecord[];
+  }>(),
+
   $addReply: routes.addReply.post<
     ContentObject & {
       parentReplyId?: number;
@@ -72,6 +110,11 @@ const authApi = Auth({
     LikesObject,
     LikesObject | null
   >((data) => data),
+
+  $getDiscussionContentHistory: routes.getDiscussionContentHistory.get<{
+    revisions: APITypes.Discussions.DiscussionContentRevision[];
+    deletions: APITypes.Discussions.DiscussionDeletionRecord[];
+  }>(),
 }) satisfies API;
 
 // Public endpoints (no auth required)

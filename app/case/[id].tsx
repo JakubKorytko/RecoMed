@@ -4,7 +4,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Share,
   StyleSheet,
   Text,
 } from 'react-native';
@@ -35,6 +34,7 @@ import ReportModal from '@components/ReportModal';
 import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
 import Typography from '@src/theme/typography';
+import useCaseHeaderActions from '#app/CaseNew/useCaseHeaderActions';
 import type { APITypes } from '@api';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 
@@ -109,38 +109,6 @@ function CaseDetailScreen() {
     localLikeState?.liked ??
     Boolean(caseData?.likedBy?.some((user) => user.id === currentUser?.id));
   const likesCount = localLikeState?.likes ?? caseData?.likes ?? 0;
-
-  const handleSave = () => {
-    showModal({
-      title: content('common.comingSoonTitle'),
-      message: content('common.comingSoonMessage'),
-      icon: 'bookmark-outline',
-      iconColor: colors.warning,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
-
-  const handleShare = async () => {
-    if (!caseData) return;
-
-    try {
-      await Share.share({
-        title: caseData.title,
-        message: content('cases.checkOutThisMedicalCase', {
-          title: caseData.title,
-          diagnosis: caseData.diagnosis,
-        }),
-      });
-    } catch (_) {
-      showModal({
-        title: content('cases.shareCase'),
-        message: content('cases.shareCaseMessage'),
-        icon: 'share-outline',
-        iconColor: colors.primary[500],
-        buttons: [{ text: 'OK', primary: true }],
-      });
-    }
-  };
 
   const handleReply = (
     commentId: string,
@@ -302,6 +270,12 @@ function CaseDetailScreen() {
     router.push(`/case/recommendations/${id}` as never);
   };
 
+  const actions = useCaseHeaderActions({
+    id,
+    caseData,
+    setReportTarget,
+  });
+
   if (caseStatus === APIStatus.success && !caseData) {
     return <CaseNotFound />;
   }
@@ -315,27 +289,7 @@ function CaseDetailScreen() {
         title={content('cases.caseDetails')}
         showBack
         onBack={() => router.back()}
-        rightActions={[
-          {
-            icon: 'bookmark-outline',
-            onPress: handleSave,
-          },
-          {
-            icon: 'share-outline',
-            onPress: () => {
-              void handleShare();
-            },
-          },
-          {
-            icon: 'flag-outline',
-            onPress: () =>
-              setReportTarget({
-                targetType: 'case',
-                targetId: Number(id),
-                targetAuthorId: caseData?.author.id,
-              }),
-          },
-        ]}
+        rightActions={actions}
       />
 
       <ScrollView

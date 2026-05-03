@@ -32,6 +32,8 @@ interface MedicalCase {
   isDeidentified?: boolean;
   legalHold?: boolean;
   retentionUntil?: string | null;
+  isEdited: boolean;
+  editedAt?: string | null;
 }
 
 export default MedicalCase;

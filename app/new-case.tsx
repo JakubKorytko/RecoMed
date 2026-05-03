@@ -1,4 +1,6 @@
 import React from 'react';
+import { useLocalSearchParams } from 'expo-router';
+import { useAPI, APIStatus } from '@api';
 import CaseTitleField from '#app/CaseNew/Fields/CaseTitleField';
 import CurrentMedicationsField from '#app/CaseNew/Fields/CurrentMedicationsField';
 import DescriptionField from '#app/CaseNew/Fields/DescriptionField';
@@ -12,10 +14,32 @@ import SymptomsSection from '#app/CaseNew/SymptomsSection';
 import TagsSection from '#app/CaseNew/TagsSection';
 import UrgentBanner from '#app/CaseNew/UrgentBanner';
 import { CaseNewProvider } from '#app/CaseNew/Context';
+import type { APITypes } from '@api';
 
 function NewCaseScreen() {
+  const params = useLocalSearchParams<{ id?: string }>();
+  const editId = params.id ?? null;
+
+  // Use `weak: true` so the request is deferred when `caseId` is undefined.
+  // This avoids making a request to `/api/cases//` when there's no id.
+  const { value: existingCase, status } = useAPI('cases$getCaseById', {
+    weak: true,
+    caseId: editId ?? undefined,
+  });
+
+  // initialCase: null = create mode, undefined = edit mode (case pending load), object = edit mode with data
+  let initialCaseForProvider: APITypes.Cases.MedicalCase | null | undefined =
+    null;
+  if (!editId) {
+    initialCaseForProvider = null;
+  } else if (status === APIStatus.success) {
+    initialCaseForProvider = existingCase;
+  } else {
+    initialCaseForProvider = undefined;
+  }
+
   return (
-    <CaseNewProvider>
+    <CaseNewProvider initialCase={initialCaseForProvider}>
       <CaseNewLayout>
         <UrgentBanner />
         <CaseTitleField />

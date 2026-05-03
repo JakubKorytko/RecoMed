@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 import CategorySelector from '#app/DiscussionNew/CategorySelector';
 import ContentField from '#app/DiscussionNew/ContentField';
 import GuidelinesCard from '#app/DiscussionNew/GuidelinesCard';
@@ -19,6 +19,8 @@ const MAX_TAGS = 5;
 
 function NewDiscussionScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ id?: string }>();
+  const editId = params.id ?? null;
   const insets = useSafeAreaInsets();
   const { content, contentGroup } = useContent();
 
@@ -34,6 +36,26 @@ function NewDiscussionScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   const categories = useDiscussionCategories();
+
+  // fetch existing discussion when editing
+  // use weak:true and pass undefined when no editId so the hook won't fire
+  // a request with an empty string (which resulted in requests to `/discussions//`).
+  const { value: existingDiscussion, status: existingDiscussionStatus } =
+    useAPI('discussions$getDiscussionById', {
+      weak: true,
+      discussionId: editId ?? undefined,
+    });
+
+  useEffect(() => {
+    if (!editId) return;
+    if (existingDiscussionStatus !== APIStatus.success || !existingDiscussion) {
+      return;
+    }
+    setTitle(existingDiscussion.title ?? '');
+    setContentText(existingDiscussion.content ?? '');
+    setCategory(existingDiscussion.category ?? null);
+    setTags(existingDiscussion.tags ?? []);
+  }, [editId, existingDiscussionStatus, existingDiscussion]);
 
   const toggleTag = (tag: string) => {
     setTags((prev) => {
@@ -81,15 +103,27 @@ function NewDiscussionScreen() {
 
     setSubmitting(true);
 
-    const result = await callAPI('discussions$createDiscussion', {
-      params: undefined,
-      body: {
-        title: title.trim(),
-        content: contentText.trim(),
-        category,
-        tags,
-      },
-    });
+    let result;
+    if (editId) {
+      result = await callAPI('discussions$updateDiscussion', {
+        params: { discussionId: editId },
+        body: {
+          title: title.trim(),
+          content: contentText.trim(),
+          category,
+        },
+      });
+    } else {
+      result = await callAPI('discussions$createDiscussion', {
+        params: undefined,
+        body: {
+          title: title.trim(),
+          content: contentText.trim(),
+          category,
+          tags,
+        },
+      });
+    }
 
     setSubmitting(false);
 
@@ -100,12 +134,18 @@ function NewDiscussionScreen() {
       );
       return;
     }
-    router.replace(`/discussion/${result.value.id}` as never);
+
+    const destId = editId ?? result.value.id;
+    router.replace(`/discussion/${destId}` as never);
   };
 
   return (
     <NewDiscussionLayout
-      title={content('discussions.new.title')}
+      title={
+        editId
+          ? content('discussions.new.title') + ' - Edit'
+          : content('discussions.new.title')
+      }
       onBack={() => router.back()}
       bottomInset={insets.bottom}
       footer={

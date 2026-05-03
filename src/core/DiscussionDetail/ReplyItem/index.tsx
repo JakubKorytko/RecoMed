@@ -1,13 +1,18 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import { Text, TouchableOpacity, View, Alert } from 'react-native';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { formatDateAndTime } from '@src/utils/formatters';
+import { APIStatus, callAPI } from '@api';
+import RevisionHistoryModal from '@components/RevisionHistoryModal';
+import { useModal } from '@src/context/ModalContext';
+import CommentOrReplyEditor from '@components/CommentOrReplyEditor';
+import ReplyActions from '#app/DiscussionDetail/ReplyItem/ReplyActions';
 import styles from './styles';
+import type { HistoryEntry } from '@src/types/misc';
 import type { ReplyItemProps } from './types';
 
 function ReplyItem({
@@ -17,10 +22,78 @@ function ReplyItem({
   onLike,
   onReply,
   onReport,
-}: ReplyItemProps) {
+  onReplyChanged,
+  discussionId,
+}: ReplyItemProps & {
+  onReplyChanged?: () => Promise<void>;
+  discussionId: number;
+}) {
   const router = useRouter();
   const { colors } = useTheme();
   const { content, locale } = useContent();
+  const { showModal } = useModal();
+  const [editingReplyId, setEditingReplyId] = useState<number | null>(null);
+  const [editingContent, setEditingContent] = useState('');
+
+  const [historyVisible, setHistoryVisible] = useState(false);
+  const [historyEntries, setHistoryEntries] = useState<HistoryEntry[]>([]);
+  const handleEditReply = (replyId: number, currentContent: string) => {
+    setEditingReplyId(replyId);
+    setEditingContent(currentContent);
+  };
+
+  const handleViewHistory = async () => {
+    const result = await callAPI('discussions$getReplyHistory', {
+      discussionId: discussionId.toString(),
+      replyId: reply.id.toString(),
+    });
+    if (result.status === APIStatus.success && result.value) {
+      const { revisions = [] } = result.value;
+      const entries = revisions.map((rev, idx) => ({
+        id: idx,
+        editor: rev.editor,
+        createdAt: rev.createdAt,
+        beforeLabel: 'Previous',
+        afterLabel: 'Current',
+        beforeValue: rev.previousContent,
+        afterValue: rev.newContent,
+      }));
+      setHistoryEntries(entries);
+      setHistoryVisible(true);
+    }
+  };
+
+  const handleDeleteReply = () => {
+    showModal({
+      title: content('common.confirm'),
+      message: content('discussions.confirmDelete'),
+      icon: 'trash' as const,
+      iconColor: colors.error,
+      buttons: [
+        {
+          text: content('discussions.delete'),
+          style: 'destructive',
+          onPress: () => {
+            void (async () => {
+              const result = await callAPI('discussions$deleteReply', {
+                params: { discussionId: discussionId.toString() },
+                body: { replyId: reply.id, reasonSource: 'self_delete' },
+              });
+              if (result.status === APIStatus.success && onReplyChanged) {
+                await onReplyChanged();
+              } else {
+                Alert.alert(
+                  content('common.error'),
+                  content('discussions.errorDeleting'),
+                );
+              }
+            })();
+          },
+        },
+        { text: content('common.cancel'), style: 'cancel' },
+      ],
+    });
+  };
 
   return (
     <Card style={styles.card}>
@@ -74,40 +147,35 @@ function ReplyItem({
       <Text style={[styles.content, { color: colors.text.secondary }]}>
         {reply.content}
       </Text>
-      <View style={styles.actions}>
-        <TouchableOpacity style={styles.action} onPress={onLike}>
-          <Ionicons
-            name={isLiked ? 'heart' : 'heart-outline'}
-            size={16}
-            color={isLiked ? colors.error : colors.neutral[400]}
-          />
-          <Text
-            style={[
-              styles.actionText,
-              { color: colors.text.tertiary },
-              isLiked && { color: colors.error },
-            ]}
-          >
-            {likesCount}
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.action} onPress={onReply}>
-          <Ionicons
-            name="chatbubble-outline"
-            size={16}
-            color={colors.neutral[400]}
-          />
-          <Text style={[styles.actionText, { color: colors.text.tertiary }]}>
-            {content('discussions.reply')}
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.action} onPress={onReport}>
-          <Ionicons name="flag-outline" size={16} color={colors.neutral[400]} />
-          <Text style={[styles.actionText, { color: colors.text.tertiary }]}>
-            {content('discussions.report')}
-          </Text>
-        </TouchableOpacity>
-      </View>
+
+      <ReplyActions
+        onLike={onLike}
+        isLiked={isLiked}
+        likesCount={likesCount}
+        reply={reply}
+        onReport={onReport}
+        onReply={onReply}
+        handleViewHistory={() => void handleViewHistory()}
+        handleDeleteReply={handleDeleteReply}
+        handleEditReply={handleEditReply}
+      />
+
+      <CommentOrReplyEditor
+        caseOrDiscussionId={discussionId}
+        replyOrCommentId={editingReplyId}
+        setEditingContent={setEditingContent}
+        setReplyOrCommentId={setEditingReplyId}
+        editingContent={editingContent}
+        onChanged={onReplyChanged}
+        type="reply"
+      />
+
+      <RevisionHistoryModal
+        visible={historyVisible}
+        title={content('discussions.history')}
+        entries={historyEntries}
+        onClose={() => setHistoryVisible(false)}
+      />
     </Card>
   );
 }

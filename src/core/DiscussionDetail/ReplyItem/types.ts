@@ -7,6 +7,20 @@ type ReplyItemProps = {
   onLike: () => void;
   onReply: () => void;
   onReport: () => void;
+  onReplyChanged?: () => Promise<void>;
+  discussionId?: number;
 };
 
-export type { ReplyItemProps };
+type ReplyActionsProps = {
+  onLike: () => void;
+  isLiked: boolean;
+  likesCount: number;
+  reply: APITypes.Discussions.DiscussionReply;
+  onReport: () => void;
+  onReply: () => void;
+  handleViewHistory: () => void;
+  handleDeleteReply: () => void;
+  handleEditReply: (replyId: number, currentContent: string) => void;
+};
+
+export type { ReplyItemProps, ReplyActionsProps };

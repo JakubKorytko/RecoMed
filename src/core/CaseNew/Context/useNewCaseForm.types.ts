@@ -72,6 +72,12 @@ type NewCaseActions = {
   removeImage: (id: string) => void;
   handleBack: () => void;
   handleSubmit: () => Promise<void>;
+  fillCase: (
+    payload: Omit<
+      NewCaseState,
+      'uploadedImages' | 'submitting' | 'customSymptom'
+    >,
+  ) => void;
 };
 
 export type {

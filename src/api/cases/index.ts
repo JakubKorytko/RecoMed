@@ -17,10 +17,16 @@ const publicRoutes = {
 const authRoutes = {
   getMyCases: '/cases/my_cases/',
   createCase: '/cases/',
+  updateCase: '/cases/:caseId/',
+  deleteCase: '/cases/:caseId/',
   addComment: '/cases/:caseId/add_comment/',
+  updateComment: '/cases/:caseId/update_comment/',
+  deleteComment: '/cases/:caseId/delete_comment/',
+  getCommentHistory: '/cases/:caseId/comment_history/?comment_id=:commentId',
   likeComment: '/cases/:caseId/like_comment/',
   likeCase: '/cases/:caseId/like/',
   getCaseHistory: '/cases/:caseId/history/',
+  getCaseContentHistory: '/cases/:caseId/content_history/',
   changeCaseState: '/cases/:caseId/change_state/',
   getRecommendations: '/cases/:caseId/recommendations/',
   createRecommendation: '/cases/:caseId/recommendations/',
@@ -77,6 +83,24 @@ const authApi = Auth({
     APITypes.Cases.MedicalCase
   >(),
 
+  $updateCase: routes.updateCase.patch<
+    {
+      title?: string;
+      description?: string;
+      patientAge?: number;
+      patientGender?: APITypes.Cases.PatientGender;
+      diagnosis?: string;
+      proposedTreatment?: string;
+      status?: APITypes.Cases.CaseStatus;
+      consentToShare?: boolean;
+      isDeidentified?: boolean;
+      isUrgent?: boolean;
+    },
+    APITypes.Cases.MedicalCase
+  >(),
+
+  $deleteCase: routes.deleteCase.delete<undefined, { deleted: boolean }>(),
+
   $addComment: routes.addComment.post<
     AddCommentResponse & {
       parentCommentId?: number;
@@ -86,6 +110,21 @@ const authApi = Auth({
     APITypes.Cases.CaseComment,
     boolean
   >(transforms.addComment),
+
+  $updateComment: routes.updateComment.patch<
+    { commentId: number; content: string },
+    APITypes.Cases.CaseComment
+  >(),
+
+  $deleteComment: routes.deleteComment.delete<
+    { commentId: number; reasonSource?: string },
+    { deleted: boolean }
+  >(),
+
+  $getCommentHistory: routes.getCommentHistory.get<{
+    revisions: APITypes.Cases.CaseCommentRevision[];
+    deletions: APITypes.Cases.CaseCommentDeletionRecord[];
+  }>(),
 
   $likeCase: routes.likeCase.post<undefined, LikesObject, LikesObject | null>(
     transforms.likeCase,
@@ -99,6 +138,11 @@ const authApi = Auth({
 
   $getCaseHistory:
     routes.getCaseHistory.get<APITypes.Cases.CaseWorkflowEvent[]>(),
+
+  $getCaseContentHistory: routes.getCaseContentHistory.get<{
+    revisions: APITypes.Cases.CaseContentRevision[];
+    deletions: APITypes.Cases.CaseDeletionRecord[];
+  }>(),
 
   $changeCaseState: routes.changeCaseState.patch<
     {

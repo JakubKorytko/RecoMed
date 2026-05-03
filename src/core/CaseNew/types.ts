@@ -12,4 +12,16 @@ type ImageTypeIconMap = Record<
   keyof typeof Ionicons.glyphMap
 >;
 
-export type { UploadedImage, ImageTypeIconMap };
+type UseCaseHeaderActions = {
+  id: string;
+  caseData: APITypes.Cases.MedicalCase | null;
+  setReportTarget: (
+    report: {
+      targetType: APITypes.Reports.ReportTargetType;
+      targetId: number;
+      targetAuthorId?: number;
+    } | null,
+  ) => void;
+};
+
+export type { UploadedImage, ImageTypeIconMap, UseCaseHeaderActions };

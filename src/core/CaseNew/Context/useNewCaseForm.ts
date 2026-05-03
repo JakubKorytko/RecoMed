@@ -24,7 +24,9 @@ const getSubmitErrorMessage = (state: NewCaseState) => {
   return null;
 };
 
-function useNewCaseForm(): UseNewCaseFormReturn {
+function useNewCaseForm(
+  initialCase?: APITypes.Cases.MedicalCase | null,
+): UseNewCaseFormReturn {
   const router = useRouter();
   const { colors } = useTheme();
   const { showModal } = useModal();
@@ -40,6 +42,11 @@ function useNewCaseForm(): UseNewCaseFormReturn {
   const [state, dispatch] = useReducer(reducer, initialState);
 
   useEffect(() => {
+    // Only load a local draft when we're in "create" mode (initialCase === null).
+    // If `initialCase` is `undefined` (edit requested but data pending) or an object
+    // (edit with data), skip loading local draft to avoid overwriting server data.
+    if (initialCase !== null) return;
+
     const loadDraft = async () => {
       const draft = await Storage.getItem(Storage.keys.caseDraft);
       if (!draft) return;
@@ -83,7 +90,30 @@ function useNewCaseForm(): UseNewCaseFormReturn {
       }
     };
     void loadDraft();
-  }, []);
+  }, [initialCase]);
+
+  // If initialCase is provided (edit mode), populate state with its values
+  useEffect(() => {
+    if (!initialCase) return;
+
+    dispatch({
+      type: 'fillCase',
+      payload: {
+        title: initialCase.title,
+        description: initialCase.description,
+        patientAge: String(initialCase.patientAge),
+        patientGender: initialCase.patientGender,
+        symptoms: initialCase.symptoms,
+        currentMedications: initialCase.currentMedications.join('\n'),
+        diagnosis: initialCase.diagnosis ?? '',
+        proposedTreatment: initialCase.proposedTreatment ?? '',
+        tags: initialCase.tags,
+        isUrgent: initialCase.isUrgent,
+      },
+    });
+
+    // Note: images from API are not mapped into uploadedImages here; upload flow left unchanged
+  }, [initialCase]);
 
   useEffect(() => {
     const persistDraft = async () => {
@@ -150,34 +180,46 @@ function useNewCaseForm(): UseNewCaseFormReturn {
     }
 
     dispatch({ type: 'setField', field: 'submitting', value: true });
-    const result = await callAPI('cases$createCase', {
-      params: undefined,
-      body: {
-        title: state.title.trim(),
-        description: state.description.trim(),
-        patientAge: Number(state.patientAge),
-        patientGender: state.patientGender,
-        symptoms: state.symptoms,
-        currentMedications: state.currentMedications
-          .split('\n')
-          .map((m) => m.trim())
-          .filter(Boolean),
-        diagnosis: state.diagnosis.trim() || undefined,
-        proposedTreatment: state.proposedTreatment.trim() || undefined,
-        tags: state.tags,
-        isUrgent: state.isUrgent,
-        images: state.uploadedImages.map((image) => ({
-          imageUrl: '',
-          type: image.type,
-          description: image.name,
-        })),
-      },
-    });
+    let result;
+    const bodyPayload = {
+      title: state.title.trim(),
+      description: state.description.trim(),
+      patientAge: Number(state.patientAge),
+      patientGender: state.patientGender,
+      symptoms: state.symptoms,
+      currentMedications: state.currentMedications
+        .split('\n')
+        .map((m) => m.trim())
+        .filter(Boolean),
+      diagnosis: state.diagnosis.trim() || undefined,
+      proposedTreatment: state.proposedTreatment.trim() || undefined,
+      tags: state.tags,
+      isUrgent: state.isUrgent,
+      images: state.uploadedImages.map((image) => ({
+        imageUrl: '',
+        type: image.type,
+        description: image.name,
+      })),
+    };
+
+    if (initialCase && initialCase.id) {
+      result = await callAPI('cases$updateCase', {
+        params: { caseId: String(initialCase.id) },
+        body: bodyPayload,
+      });
+    } else {
+      result = await callAPI('cases$createCase', {
+        params: undefined,
+        body: bodyPayload,
+      });
+    }
 
     if (result.status === APIStatus.success && result.value) {
       await Storage.removeItem(Storage.keys.caseDraft);
       dispatch({ type: 'setField', field: 'submitting', value: false });
-      router.replace(`/case/${result.value.id}` as never);
+      const destId =
+        initialCase && initialCase.id ? initialCase.id : result.value.id;
+      router.replace(`/case/${destId}` as never);
       return;
     }
 
@@ -216,6 +258,7 @@ function useNewCaseForm(): UseNewCaseFormReturn {
       dispatch({ type: 'setField', field: 'proposedTreatment', value }),
     setIsUrgent: (value) =>
       dispatch({ type: 'setField', field: 'isUrgent', value }),
+    fillCase: (payload) => dispatch({ type: 'fillCase', payload }),
     handleUploadImage,
     toggleSymptom,
     addCustomSymptom,

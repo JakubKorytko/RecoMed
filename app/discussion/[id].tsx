@@ -6,7 +6,6 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  Share,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -29,6 +28,8 @@ import Typography from '@src/theme/typography';
 import { APIStatus, callAPI, useAPI } from '@api';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
+
+import useDiscussionHeaderActions from '#app/DiscussionNew/useDiscussionHeaderActions';
 import type { APITypes } from '@api';
 
 type URLParams = {
@@ -147,33 +148,6 @@ function DiscussionDetailScreen() {
       },
     }));
   };
-  const handleBookmark = () => {
-    showModal({
-      title: content('common.comingSoonTitle'),
-      message: content('common.comingSoonMessage'),
-      icon: 'bookmark-outline',
-      iconColor: colors.primary[500],
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
-
-  const handleShare = async () => {
-    if (!discussion) return;
-    try {
-      await Share.share({
-        title: discussion.title,
-        message: `${discussion.title}\n\n${discussion.content}`,
-      });
-    } catch (_) {
-      showModal({
-        title: content('discussions.new.discussionFailedTitle'),
-        message: content('discussions.new.discussionFailedMessage'),
-        icon: 'alert-circle-outline',
-        iconColor: colors.error,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-    }
-  };
 
   const handleSubmitReport = async (
     reason: string,
@@ -235,6 +209,12 @@ function DiscussionDetailScreen() {
     });
   };
 
+  const headerActions = useDiscussionHeaderActions({
+    discussion,
+    id,
+    setReportTarget,
+  });
+
   if (discussionStatus === APIStatus.success && !discussion) {
     return (
       <View
@@ -271,24 +251,7 @@ function DiscussionDetailScreen() {
         title={content('discussions.title')}
         showBack
         onBack={() => router.back()}
-        rightActions={[
-          { icon: 'bookmark-outline', onPress: handleBookmark },
-          {
-            icon: 'share-outline',
-            onPress: () => {
-              void handleShare();
-            },
-          },
-          {
-            icon: 'flag-outline',
-            onPress: () =>
-              setReportTarget({
-                targetType: 'discussion',
-                targetId: Number(id),
-                targetAuthorId: discussion?.author.id,
-              }),
-          },
-        ]}
+        rightActions={headerActions}
       />
 
       <ScrollView
@@ -378,6 +341,8 @@ function DiscussionDetailScreen() {
                           targetAuthorId: reply.author.id,
                         })
                       }
+                      onReplyChanged={refreshDiscussion}
+                      discussionId={discussion.id}
                     />
                   );
                 })}

@@ -8,4 +8,16 @@ type DiscussionCategoryItem = {
   color: string;
 };
 
-export type { DiscussionCategoryItem };
+type UseDiscussionHeaderActions = {
+  discussion: APITypes.Discussions.Discussion | null;
+  id: string;
+  setReportTarget: (
+    report: {
+      targetType: APITypes.Reports.ReportTargetType;
+      targetId: number;
+      targetAuthorId?: number;
+    } | null,
+  ) => void;
+};
+
+export type { DiscussionCategoryItem, UseDiscussionHeaderActions };

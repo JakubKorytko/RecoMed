@@ -24,6 +24,13 @@ const discussions = {
   reply: 'Reply',
   report: 'Report',
   edited: 'edited',
+  edit: 'Edit',
+  delete: 'Delete',
+  history: 'History',
+  viewHistory: 'View history',
+  confirmDelete:
+    'Are you sure you want to delete this reply? This action cannot be undone.',
+  errorDeleting: 'Could not delete reply. Please try again.',
   allDiscussions: 'All Discussions',
   sortBy: {
     latest: 'Latest',

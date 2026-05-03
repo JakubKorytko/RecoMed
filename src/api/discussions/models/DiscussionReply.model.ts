@@ -11,6 +11,7 @@ interface DiscussionReply {
   createdAt: string;
   likes: number;
   isEdited: boolean;
+  editedAt?: string | null;
 }
 
 export default DiscussionReply;

@@ -11,6 +11,8 @@ interface CaseComment {
   createdAt: string;
   likes: number;
   isAcceptedAnswer: boolean;
+  isEdited: boolean;
+  editedAt?: string | null;
   replies?: CaseComment[];
 }
 

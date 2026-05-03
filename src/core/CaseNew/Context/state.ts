@@ -8,7 +8,22 @@ type NewCaseAction =
   | { type: 'setSymptoms'; value: string[] }
   | { type: 'setTags'; value: string[] }
   | { type: 'addImage'; value: UploadedImage }
-  | { type: 'removeImage'; id: string };
+  | { type: 'removeImage'; id: string }
+  | {
+      type: 'fillCase';
+      payload: {
+        title: string;
+        description: string;
+        patientAge: string;
+        patientGender: APITypes.Cases.PatientGender;
+        symptoms: string[];
+        currentMedications: string;
+        diagnosis: string;
+        proposedTreatment: string;
+        tags: string[];
+        isUrgent: boolean;
+      };
+    };
 
 const initialState: NewCaseState = {
   title: '',
@@ -28,6 +43,8 @@ const initialState: NewCaseState = {
 
 const reducer = (state: NewCaseState, action: NewCaseAction): NewCaseState => {
   switch (action.type) {
+    case 'fillCase':
+      return { ...state, ...action.payload };
     case 'setField':
       return { ...state, [action.field]: action.value };
     case 'setPatientGender':
