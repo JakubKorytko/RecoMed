@@ -54,7 +54,7 @@ function CategoryResults({
               iconBackground={colors.primary[500] + '20'}
               title={drug.name}
               subtitle={drug.genericName}
-              onPress={() => onDrugSelect(drug)}
+              onPress={() => void onDrugSelect(drug)}
               showBorder={index < results.length - 1}
             />
           ))}

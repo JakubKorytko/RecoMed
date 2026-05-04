@@ -1,6 +1,10 @@
 // ============ Cases API ============
 import bindRoutes from '@api/bindRoutes';
 import { Auth } from '@api/APIWrappers';
+import type {
+  CreateCaseRequest,
+  UpdateCaseRequest,
+} from './models/request.types';
 import type { APITypes } from '@api';
 import type { API, PaginatedResponse } from '@api/internal.types';
 import type { AddCommentResponse, LikesObject } from '@api/request.types';
@@ -63,39 +67,12 @@ const authApi = Auth({
   $getMyCases: routes.getMyCases.get<APITypes.Cases.MedicalCase[]>(),
 
   $createCase: routes.createCase.post<
-    {
-      title: string;
-      description: string;
-      patientAge: number;
-      patientGender: APITypes.Cases.PatientGender;
-      symptoms: string[];
-      currentMedications: string[];
-      diagnosis?: string;
-      proposedTreatment?: string;
-      tags: string[];
-      isUrgent: boolean;
-      images: {
-        imageUrl: string;
-        type: APITypes.Cases.CaseImageType;
-        description: string;
-      }[];
-    },
+    CreateCaseRequest,
     APITypes.Cases.MedicalCase
   >(),
 
   $updateCase: routes.updateCase.patch<
-    {
-      title?: string;
-      description?: string;
-      patientAge?: number;
-      patientGender?: APITypes.Cases.PatientGender;
-      diagnosis?: string;
-      proposedTreatment?: string;
-      status?: APITypes.Cases.CaseStatus;
-      consentToShare?: boolean;
-      isDeidentified?: boolean;
-      isUrgent?: boolean;
-    },
+    UpdateCaseRequest,
     APITypes.Cases.MedicalCase
   >(),
 
@@ -163,6 +140,7 @@ const authApi = Auth({
       citations: string[];
       modelMeta: Record<string, unknown>;
       sourceTimestamps: string[];
+      provenance?: Record<string, unknown>;
       createdBy: 'ai' | 'doctor';
     },
     APITypes.Cases.RecommendationDraft
@@ -180,6 +158,8 @@ const authApi = Auth({
       rationale?: string;
       confidence?: number;
       citations?: string[];
+      modelMeta?: Record<string, unknown>;
+      sourceTimestamps?: string[];
     },
     APITypes.Cases.RecommendationDraft
   >(),

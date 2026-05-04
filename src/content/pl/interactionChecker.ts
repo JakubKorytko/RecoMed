@@ -7,7 +7,7 @@ const interactionChecker = {
     title: 'Jak to działa',
     message: merge(
       'Dodaj do 5 leków do sprawdzenia potencjalnych interakcji leków.',
-      'Wyszukaj i wybierz każdy lek, a następnie kliknij "Sprawdź interakcje".',
+      'To jest szybkie sprawdzenie AI, więc każdą wątpliwość zweryfikuj ręcznie przed działaniem.',
     ),
   },
   addMedications: 'Dodaj leki',
@@ -17,8 +17,11 @@ const interactionChecker = {
   allMedications: 'Wszystkie leki',
   selectedMedications: (count: number, max: number) =>
     `Wybrane leki (${count}/${max})`,
-  checkInteractions: 'Sprawdź interakcje',
+  checkInteractions: 'Szybkie AI sprawdzenie',
   checking: 'Sprawdzanie...',
+  quickCheck: {
+    title: 'Tylko szybka weryfikacja',
+  },
   results: 'Wyniki',
   noInteractionsFound: {
     title: 'Nie znaleziono interakcji',

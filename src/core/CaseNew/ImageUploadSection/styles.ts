@@ -26,7 +26,15 @@ const styles = StyleSheet.create({
     padding: 0,
     overflow: 'hidden',
   },
-  removeButton: {
+  removedItem: {
+    opacity: 0.6,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.xs,
+  },
+  actionButton: {
     padding: Sizes.spacing.xs,
   },
 });

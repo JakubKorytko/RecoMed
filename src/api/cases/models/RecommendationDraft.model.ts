@@ -8,6 +8,18 @@ interface RecommendationDraft {
   citations: string[];
   modelMeta: Record<string, unknown>;
   sourceTimestamps: string[];
+  provenance: Record<string, unknown>;
+  groundingContext?: {
+    sourceType: string;
+    sourceId: number;
+    title: string;
+    snippet: string;
+    sourceTimestamp: string;
+    score: number;
+    specialty: string;
+    evidenceQuality: string;
+    metadata: Record<string, unknown>;
+  }[];
   createdBy: 'ai' | 'doctor';
   warningState:
     | 'none'

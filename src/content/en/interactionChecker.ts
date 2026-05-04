@@ -7,7 +7,7 @@ const interactionChecker = {
     title: 'How to Use',
     message: merge(
       'Add up to 5 medications to check for potential drug-drug interactions.',
-      'Search and select each medication, then tap "Check Interactions".',
+      'This is a quick AI lookup, so verify any concern manually before acting.',
     ),
   },
   addMedications: 'Add Medications',
@@ -17,8 +17,11 @@ const interactionChecker = {
   allMedications: 'All medications',
   selectedMedications: (count: number, max: number) =>
     `Selected Medications (${count}/${max})`,
-  checkInteractions: 'Check Interactions',
+  checkInteractions: 'AI Quick Check',
   checking: 'Checking...',
+  quickCheck: {
+    title: 'Quick Check Only',
+  },
   results: 'Results',
   noInteractionsFound: {
     title: 'No Interactions Found',

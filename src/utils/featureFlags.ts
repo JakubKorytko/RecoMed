@@ -28,6 +28,7 @@ const featureFlags = {
   betaExpandedChats: parseBooleanFlag(values.beta.expandedChats),
   betaExtendedProfile: parseBooleanFlag(values.beta.extendedProfile),
   betaMarketing: parseBooleanFlag(values.beta.marketing),
+  betaDrugCategories: parseBooleanFlag(values.beta.drugCategories),
 } as const;
 
 const shouldShowChatExpandedActions = () => featureFlags.betaExpandedChats;
@@ -44,6 +45,7 @@ const shouldShowPrivacySecurityPage = () => featureFlags.betaExtendedProfile;
 const shouldShowAccountSecurityCopiedItems = () =>
   !featureFlags.betaExtendedProfile;
 const shouldShowMarketingResources = () => featureFlags.betaMarketing;
+const shouldShowDrugCategories = () => featureFlags.betaDrugCategories;
 
 export {
   parseBooleanFlag,
@@ -59,4 +61,5 @@ export {
   shouldShowReputationSurfaces,
   shouldShowVerificationSection,
   shouldShowSavePostAction,
+  shouldShowDrugCategories,
 };

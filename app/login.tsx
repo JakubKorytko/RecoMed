@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { APIStatus, callAPI } from '@api';
+import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
@@ -24,6 +25,7 @@ function LoginScreen() {
   const { username: usernameFromParams } = useLocalSearchParams<LoginParams>();
   const router = useRouter();
   const { colors } = useTheme();
+  const { content } = useContent();
   const [username, setUsername] = useState(usernameFromParams ?? '');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -198,6 +200,13 @@ function LoginScreen() {
               </Text>
             </TouchableOpacity>
           </Link>
+          <Link href={'/reset-password' as never} asChild>
+            <TouchableOpacity style={styles.secondaryLinkButton}>
+              <Text style={[styles.link, { color: colors.primary[500] }]}>
+                {content('common.forgotPassword')}
+              </Text>
+            </TouchableOpacity>
+          </Link>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -268,6 +277,9 @@ const styles = StyleSheet.create({
   link: {
     ...Typography.body.md,
     textAlign: 'center',
+  },
+  secondaryLinkButton: {
+    marginTop: Sizes.spacing.sm,
   },
 });
 

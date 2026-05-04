@@ -128,6 +128,16 @@ const cases = {
   finalRecommendations: 'Final Recommendations',
   aiDraftRecommendations: 'AI Draft Recommendations',
   doctorDraftRecommendations: 'Doctor Draft Recommendations',
+  groundedEvidenceTitle: 'Grounded by past cases/discussions',
+  groundedEvidenceSubtitle:
+    'Retrieved context used to generate this draft. Treat it as supporting evidence, not a final answer.',
+  citationsTitle: 'Citations',
+  provenanceTitle: 'Provenance',
+  modelMetaTitle: 'Model metadata',
+  sourceTypes: {
+    case: 'Case',
+    discussion: 'Discussion',
+  },
   approveRecommendation: 'Approve Recommendation',
   recommendationApprovalFailed: 'Recommendation Approval Failed',
   recommendationApprovalFailedMessage:
@@ -160,6 +170,17 @@ const cases = {
   reply: 'Reply',
   new: {
     title: 'New Case',
+    editTitle: 'Edit Case',
+    complianceTitle: 'Compliance & Sharing',
+    consentToShareLabel: 'Consent to share',
+    consentToShareMessage:
+      'Allow this case to be included in the grounded AI knowledge corpus and shared with clinicians.',
+    isDeidentifiedLabel: 'De-identified',
+    isDeidentifiedMessage:
+      'Remove direct patient identifiers before the case is shared or reused.',
+    legalHoldLabel: 'Legal hold',
+    legalHoldMessage:
+      'Protect this case from export or downstream use while it is under review or retention hold.',
     caseTitle: 'Case Title',
     description: 'Description',
     male: 'Male',
@@ -198,6 +219,8 @@ const cases = {
     tapToUploadImages: 'Tap to upload images',
     imageUploadHint: 'X-rays, MRIs, CT scans, ECGs, or photos',
     submitCase: 'Submit Case',
+    updateCase: 'Update Case',
+    updatingCase: 'Updating Case',
     modals: {
       uploadMedicalImage: 'Upload Medical Image',
       chooseImageSource: 'Choose an image source',

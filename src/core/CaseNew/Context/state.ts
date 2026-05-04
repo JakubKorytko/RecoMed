@@ -3,11 +3,14 @@ import type { UploadedImage } from '#app/CaseNew/types';
 import type { NewCaseState } from '#app/CaseNew/Context/useNewCaseForm.types';
 
 type NewCaseAction =
+  | { type: 'reset' }
   | { type: 'setField'; field: keyof NewCaseState; value: string | boolean }
   | { type: 'setPatientGender'; value: APITypes.Cases.PatientGender }
   | { type: 'setSymptoms'; value: string[] }
   | { type: 'setTags'; value: string[] }
+  | { type: 'setImages'; value: UploadedImage[] }
   | { type: 'addImage'; value: UploadedImage }
+  | { type: 'updateImage'; id: string; patch: Partial<UploadedImage> }
   | { type: 'removeImage'; id: string }
   | {
       type: 'fillCase';
@@ -22,6 +25,10 @@ type NewCaseAction =
         proposedTreatment: string;
         tags: string[];
         isUrgent: boolean;
+        consentToShare: boolean;
+        isDeidentified: boolean;
+        legalHold: boolean;
+        images: UploadedImage[];
       };
     };
 
@@ -37,14 +44,25 @@ const initialState: NewCaseState = {
   proposedTreatment: '',
   tags: [],
   isUrgent: false,
+  consentToShare: false,
+  isDeidentified: false,
+  legalHold: false,
   submitting: false,
   uploadedImages: [],
 };
 
 const reducer = (state: NewCaseState, action: NewCaseAction): NewCaseState => {
   switch (action.type) {
-    case 'fillCase':
-      return { ...state, ...action.payload };
+    case 'reset':
+      return { ...initialState, uploadedImages: [] };
+    case 'fillCase': {
+      const { images, ...rest } = action.payload;
+      return {
+        ...state,
+        ...rest,
+        uploadedImages: images,
+      };
+    }
     case 'setField':
       return { ...state, [action.field]: action.value };
     case 'setPatientGender':
@@ -53,18 +71,47 @@ const reducer = (state: NewCaseState, action: NewCaseAction): NewCaseState => {
       return { ...state, symptoms: action.value };
     case 'setTags':
       return { ...state, tags: action.value };
+    case 'setImages':
+      return {
+        ...state,
+        uploadedImages: action.value,
+      };
     case 'addImage':
       return {
         ...state,
         uploadedImages: [...state.uploadedImages, action.value],
       };
-    case 'removeImage':
+    case 'updateImage':
+      return {
+        ...state,
+        uploadedImages: state.uploadedImages.map((image) =>
+          image.id === action.id ? { ...image, ...action.patch } : image,
+        ),
+      };
+    case 'removeImage': {
+      const targetImage = state.uploadedImages.find(
+        (image) => image.id === action.id,
+      );
+      if (!targetImage) {
+        return state;
+      }
+      if (targetImage.status === 'existing') {
+        return {
+          ...state,
+          uploadedImages: state.uploadedImages.map((image) =>
+            image.id === action.id
+              ? { ...image, markedForRemoval: !image.markedForRemoval }
+              : image,
+          ),
+        };
+      }
       return {
         ...state,
         uploadedImages: state.uploadedImages.filter(
           (image) => image.id !== action.id,
         ),
       };
+    }
     default:
       return state;
   }

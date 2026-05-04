@@ -131,6 +131,16 @@ const cases = {
   finalRecommendations: 'Rekomendacje końcowe',
   aiDraftRecommendations: 'Wersje robocze AI',
   doctorDraftRecommendations: 'Wersje robocze lekarza',
+  groundedEvidenceTitle: 'Oparte na dawnych przypadkach i dyskusjach',
+  groundedEvidenceSubtitle:
+    'Pobrany kontekst użyty do wygenerowania tej wersji roboczej. Traktuj go jako wsparcie, nie ostateczną odpowiedź.',
+  citationsTitle: 'Cytowania',
+  provenanceTitle: 'Pochodzenie',
+  modelMetaTitle: 'Metadane modelu',
+  sourceTypes: {
+    case: 'Przypadek',
+    discussion: 'Dyskusja',
+  },
   approveRecommendation: 'Zatwierdź rekomendację',
   recommendationApprovalFailed: 'Nie udało się zatwierdzić rekomendacji',
   recommendationApprovalFailedMessage:
@@ -164,6 +174,17 @@ const cases = {
   reply: 'Odpowiedz',
   new: {
     title: 'Nowy przypadek',
+    editTitle: 'Edytuj przypadek',
+    complianceTitle: 'Zgodność i udostępnianie',
+    consentToShareLabel: 'Zgoda na udostępnianie',
+    consentToShareMessage:
+      'Pozwól uwzględnić ten przypadek w uporządkowanej bazie wiedzy AI i udostępniać go lekarzom.',
+    isDeidentifiedLabel: 'Zanonimizowany',
+    isDeidentifiedMessage:
+      'Usuń bezpośrednie identyfikatory pacjenta przed udostępnieniem lub ponownym użyciem przypadku.',
+    legalHoldLabel: 'Blokada prawna',
+    legalHoldMessage:
+      'Chroń ten przypadek przed eksportem lub dalszym użyciem podczas przeglądu lub retencji.',
     caseTitle: 'Tytuł przypadku',
     description: 'Opis',
     male: 'Mężczyzna',
@@ -201,6 +222,8 @@ const cases = {
     tapToUploadImages: 'Dotknij, aby przesłać obrazy',
     imageUploadHint: 'RTG, MRI, skany CT, EKG lub zdjęcia',
     submitCase: 'Prześlij przypadek',
+    updateCase: 'Zapisz zmiany',
+    updatingCase: 'Zapisywanie zmian',
     modals: {
       uploadMedicalImage: 'Prześlij obraz medyczny',
       chooseImageSource: 'Wybierz źródło obrazu',

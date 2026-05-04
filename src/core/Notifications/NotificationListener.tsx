@@ -1,0 +1,84 @@
+import { useEffect, useRef } from 'react';
+import { useDataBank } from '@src/context/DataBankContext';
+import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';
+import { SocketUtils } from '@api';
+import { emitNotificationChange } from './events';
+
+function NotificationListener() {
+  const { currentUser } = useDataBank();
+  const socketRef = useRef<WebSocket | null>(null);
+
+  useEffect(() => {
+    let isActive = true;
+
+    if (!currentUser?.id) {
+      socketRef.current?.close();
+      socketRef.current = null;
+      return undefined;
+    }
+
+    const connect = async () => {
+      try {
+        if (!isActive) {
+          return;
+        }
+
+        const socketUrl =
+          await buildAuthenticatedWebSocketUrl('/ws/notifications/');
+        const socket = new WebSocket(socketUrl);
+        socketRef.current = socket;
+
+        socket.onmessage = (event) => {
+          if (!isActive) return;
+
+          try {
+            const payload = SocketUtils.parseEventData(event);
+
+            if (payload.type === 'notification') {
+              console.log('New notification', payload.notification);
+              emitNotificationChange({ source: 'socket' });
+              return;
+            }
+
+            if (payload.type === 'connected') {
+              emitNotificationChange({ source: 'socket' });
+              return;
+            }
+
+            console.log('Notification socket event', payload);
+          } catch (error) {
+            console.error(
+              'Failed to parse notification websocket payload',
+              error,
+            );
+          }
+        };
+
+        socket.onerror = (error) => {
+          if (!isActive) return;
+          console.error('Notification websocket error', error);
+        };
+
+        socket.onclose = () => {
+          if (!isActive) return;
+        };
+      } catch (error) {
+        if (isActive) {
+          console.error('Notification websocket failed to connect', error);
+        }
+      }
+    };
+
+    void connect();
+
+    return () => {
+      isActive = false;
+      socketRef.current?.close();
+      socketRef.current = null;
+    };
+  }, [currentUser?.id]);
+
+  return null;
+}
+
+export default NotificationListener;

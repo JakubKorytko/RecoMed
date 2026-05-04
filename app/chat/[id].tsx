@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ApiStatusView from '@components/ApiStatusView';
@@ -11,6 +11,7 @@ import ChatComposer from '#app/Chat/ChatComposer';
 import ChatHeader from '#app/Chat/ChatHeader';
 import ChatMessages from '#app/Chat/ChatMessages';
 import useChatActions from '#app/Chat/useChatActions';
+import useChatSocket from '#app/Chat/useChatSocket';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
@@ -24,10 +25,46 @@ type URLParams = {
   id: string;
 };
 
+const upsertMessage = (
+  current: APITypes.Messages.Message[],
+  incoming: APITypes.Messages.Message,
+) => {
+  const existingIndex = current.findIndex(
+    (message) => message.id === incoming.id,
+  );
+
+  if (existingIndex === -1) {
+    return [...current, incoming].sort(
+      (left, right) =>
+        new Date(left.createdAt).getTime() -
+        new Date(right.createdAt).getTime(),
+    );
+  }
+
+  const next = [...current];
+  next[existingIndex] = {
+    ...next[existingIndex],
+    ...incoming,
+    isOwn: Boolean(next[existingIndex]?.isOwn || incoming.isOwn),
+  };
+  return next.sort(
+    (left, right) =>
+      new Date(left.createdAt).getTime() - new Date(right.createdAt).getTime(),
+  );
+};
+
+const getOtherParticipant = (
+  participants: APITypes.User.User[],
+  currentUserId?: number | null,
+) =>
+  participants.find((participant) => participant.id !== currentUserId) ??
+  participants[0] ??
+  null;
+
 function ChatScreen() {
   const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
-  const { currentUser, currentUserStatus } = useDataBank();
+  const { currentUser } = useDataBank();
   const { showModal } = useModal();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
@@ -58,6 +95,7 @@ function ChatScreen() {
     targetId: number;
     targetAuthorId?: number;
   } | null>(null);
+  const lastReadConversationIdRef = useRef<number | null>(null);
 
   const { handleAttachment, handleCall, handleMoreOptions } = useChatActions({
     otherUser,
@@ -66,8 +104,18 @@ function ChatScreen() {
     setMessages,
     setConversation,
   });
+  const { isConnected: isChatSocketConnected } = useChatSocket({
+    caseId: conversation?.id?.toString(),
+    setMessages,
+    enabled: Boolean(conversation?.id),
+  });
 
   useEffect(() => {
+    let isActive = true;
+    setLoading(true);
+    setConversation(null);
+    setMessages([]);
+    setOtherUser(null);
     const loadData = async () => {
       try {
         if (id?.startsWith('new-')) {
@@ -75,6 +123,7 @@ function ChatScreen() {
           const { value: user } = await callAPI('user$getUserById', {
             userId,
           });
+          if (!isActive) return;
           setOtherUser(user);
           setMessages([]);
         } else if (id) {
@@ -84,26 +133,67 @@ function ChatScreen() {
               conversationId: id,
             },
           );
+          if (!isActive) return;
           if (conv) {
             setConversation(conv);
-            const other = conv.participants.find(
-              (p) => p.id !== currentUser?.id,
+            setOtherUser(
+              getOtherParticipant(conv.participants, currentUser?.id),
             );
-            setOtherUser(other || null);
             const { value: msgs } = await callAPI('messages$getMessages', {
               conversationId: id,
             });
+            if (!isActive) return;
             setMessages(msgs ?? []);
           }
+        } else {
+          return;
         }
       } catch (error) {
         console.error('Error loading chat:', error);
       } finally {
+        if (!isActive) return;
         setLoading(false);
       }
     };
     void loadData();
-  }, [id, currentUser?.id]);
+    return () => {
+      isActive = false;
+    };
+  }, [id]);
+
+  useEffect(() => {
+    if (!conversation) {
+      return;
+    }
+    setOtherUser(
+      getOtherParticipant(conversation.participants, currentUser?.id),
+    );
+  }, [conversation, currentUser?.id]);
+
+  useEffect(() => {
+    if (!conversation?.id || id?.startsWith('new-')) {
+      return;
+    }
+    if (lastReadConversationIdRef.current === conversation.id) {
+      return;
+    }
+
+    lastReadConversationIdRef.current = conversation.id;
+    void (async () => {
+      try {
+        await callAPI('messages$markAsRead', {
+          params: {
+            conversationId: conversation.id.toString(),
+          },
+          body: undefined,
+        });
+        setConversation((prev) => (prev ? { ...prev, unreadCount: 0 } : prev));
+      } catch (error) {
+        lastReadConversationIdRef.current = null;
+        console.error('Error marking conversation as read:', error);
+      }
+    })();
+  }, [conversation?.id, id]);
 
   const handleSend = async () => {
     if ((!newMessage.trim() && !attachment) || sending || !currentUser) return;
@@ -115,6 +205,7 @@ function ChatScreen() {
     setNewMessage('');
     setAttachment(null);
 
+    const useOptimisticFallback = !isChatSocketConnected;
     const tempId = -Date.now();
     const tempMessage: APITypes.Messages.Message = {
       id: tempId,
@@ -123,7 +214,9 @@ function ChatScreen() {
       status: 'sent',
       createdAt: new Date().toISOString(),
     };
-    setMessages((prev) => [...prev, tempMessage]);
+    if (useOptimisticFallback) {
+      setMessages((prev) => [...prev, tempMessage]);
+    }
 
     try {
       let targetConversation = conversation;
@@ -153,14 +246,18 @@ function ChatScreen() {
       });
       if (sentMessage) {
         setMessages((prev) =>
-          prev.map((m) => (m.id === tempId ? sentMessage : m)),
+          useOptimisticFallback
+            ? prev.map((m) => (m.id === tempId ? sentMessage : m))
+            : upsertMessage(prev, sentMessage),
         );
-      } else {
+      } else if (useOptimisticFallback) {
         setMessages((prev) => prev.filter((m) => m.id !== tempId));
       }
     } catch (error) {
       console.error('Error sending message:', error);
-      setMessages((prev) => prev.filter((m) => m.id !== tempId));
+      if (useOptimisticFallback) {
+        setMessages((prev) => prev.filter((m) => m.id !== tempId));
+      }
     } finally {
       setSending(false);
     }
@@ -195,10 +292,7 @@ function ChatScreen() {
     });
   };
 
-  let conversationStatus = currentUserStatus;
-  if (currentUser) {
-    conversationStatus = loading ? APIStatus.loading : APIStatus.success;
-  }
+  const conversationStatus = loading ? APIStatus.loading : APIStatus.success;
 
   if (!otherUser && !loading) {
     return (
@@ -265,7 +359,6 @@ function ChatScreen() {
         status={conversationStatus}
         messages={messages}
         otherUser={otherUser}
-        currentUserId={currentUser?.id}
         onReportMessage={(messageId, senderId) =>
           setReportTarget({
             targetType: 'message',

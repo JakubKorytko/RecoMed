@@ -46,6 +46,8 @@ type ProfileEditContextValue = {
   ui: {
     saving: boolean;
     showSpecPicker: boolean;
+    photoUploading: boolean;
+    photoUploadProgress: number;
   };
   actions: {
     setName: (value: string) => void;

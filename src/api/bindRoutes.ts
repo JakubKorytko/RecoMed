@@ -39,14 +39,33 @@ type PostParamsType<T extends `/${string}`> =
 
 type PostType<
   T extends `/${string}`,
-  B extends object | undefined,
+  B extends object | FormData | undefined,
 > = PostParamsType<T> &
   (B extends EmptyObject ? { body?: undefined } : { body: B });
 
 function APIEndpoint<T extends `/${string}`>(route: T) {
+  const buildHeaders = (options: RequestInit, isFormData: boolean) => {
+    const headers = new Headers(isFormData ? undefined : defaultHeaders);
+    if (options.headers) {
+      new Headers(options.headers).forEach((value, key) => {
+        headers.set(key, value);
+      });
+    }
+    if (isFormData) {
+      headers.delete('Content-Type');
+    }
+    return headers;
+  };
+
+  const formatRequestBody = (body: FormData | undefined) => {
+    if (!body) return undefined;
+    if (body instanceof FormData) return body;
+    return JSON.stringify(DjangoTransform.to(body));
+  };
+
   const makeRequest =
     (method: 'POST' | 'PATCH' | 'DELETE') =>
-    <B extends object | undefined, R extends object, RT = R>(
+    <B extends object | FormData | undefined, R extends object, RT = R>(
       transform?: TransformType<R, RT>,
     ) => {
       return async (
@@ -58,7 +77,8 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
           const data = await apiRequest<R>(url, {
             ...options,
             method,
-            body: body ? JSON.stringify(DjangoTransform.to(body)) : undefined,
+            headers: buildHeaders(options, body instanceof FormData),
+            body: formatRequestBody(body),
           });
           return transform ? transform(data) : (data as RT);
         } catch (error) {
@@ -102,14 +122,25 @@ async function apiRequest<T extends object>(
     ? { Authorization: `Token ${token}` }
     : {};
 
+  const isFormData = options.body instanceof FormData;
   const response = await fetch(url, {
     ...options,
-    headers: {
-      method: options.method || 'GET',
-      ...defaultHeaders,
-      ...authHeaders,
-      ...options.headers,
-    },
+    credentials: 'include',
+    headers: (() => {
+      const headers = new Headers(isFormData ? undefined : defaultHeaders);
+      if (options.headers) {
+        new Headers(options.headers).forEach((value, key) => {
+          headers.set(key, value);
+        });
+      }
+      new Headers(authHeaders).forEach((value, key) => {
+        headers.set(key, value);
+      });
+      if (isFormData) {
+        headers.delete('Content-Type');
+      }
+      return headers;
+    })(),
   });
 
   if (!response.ok) {

@@ -7,6 +7,7 @@ interface Message {
   status: APITypes.Messages.MessageStatus;
   createdAt: string;
   attachments?: APITypes.Messages.MessageAttachment[];
+  isOwn?: boolean;
 }
 
 export default Message;

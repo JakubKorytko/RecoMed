@@ -39,6 +39,7 @@ const values = {
     expandedChats: process.env.EXPO_PUBLIC_BETA_EXPANDED_CHATS,
     extendedProfile: process.env.EXPO_PUBLIC_BETA_EXTENDED_PROFILE,
     marketing: process.env.EXPO_PUBLIC_BETA_MARKETING,
+    drugCategories: process.env.EXPO_PUBLIC_BETA_DRUG_CATEGORIES,
   },
 } as const;
 

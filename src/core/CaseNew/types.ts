@@ -5,6 +5,14 @@ type UploadedImage = {
   id: string;
   name: string;
   type: APITypes.Cases.CaseImageType;
+  status: 'existing' | 'pending' | 'uploading' | 'uploaded' | 'failed';
+  caseImageId?: number;
+  remoteUrl?: string;
+  localUri?: string;
+  fileSize?: number;
+  mimeType?: string;
+  progress?: number;
+  markedForRemoval?: boolean;
 };
 
 type ImageTypeIconMap = Record<

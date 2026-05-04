@@ -1,4 +1,5 @@
 import type { APITypes } from '@api';
+import type { NotificationRelatedType } from './types';
 
 interface Notification {
   id: number;
@@ -7,7 +8,9 @@ interface Notification {
   body: string;
   isRead: boolean;
   createdAt: string;
+  relatedType: NotificationRelatedType;
   relatedId: string;
+  actor: APITypes.User.User | null;
 }
 
 export default Notification;

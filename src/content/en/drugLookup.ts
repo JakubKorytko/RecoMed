@@ -26,8 +26,11 @@ const drugLookup = {
     contraindications: 'Contraindications',
     commonSideEffects: 'Common Side Effects',
     drugInteractions: 'Drug Interactions',
-    fullPrescribingInfo: 'Full Prescribing Info',
-    share: 'Share',
+    labelSummaryTitle: 'Label Summary',
+    warnings: 'Warnings',
+    openDailyMed: 'Open DailyMed',
+    noLabelInformation:
+      'Detailed label information is not available for this medication yet. Open DailyMed to view the label.',
   },
   categoryResults: {
     empty: 'No medications found in this category',

@@ -26,8 +26,11 @@ const drugLookup = {
     contraindications: 'Przeciwobjawy',
     commonSideEffects: 'Działania niepożądane',
     drugInteractions: 'Interakcje leków',
-    fullPrescribingInfo: 'Pełna informacja o przepisywaniu',
-    share: 'Udostępnij',
+    labelSummaryTitle: 'Podsumowanie ulotki',
+    warnings: 'Ostrzeżenia',
+    openDailyMed: 'Otwórz DailyMed',
+    noLabelInformation:
+      'Szczegółowe informacje z ulotki nie są jeszcze dostępne dla tego leku. Otwórz DailyMed, aby zobaczyć ulotkę.',
   },
   categoryResults: {
     empty: 'Nie znaleziono leków w tej kategorii',

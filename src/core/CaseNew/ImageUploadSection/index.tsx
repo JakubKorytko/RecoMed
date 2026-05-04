@@ -4,13 +4,34 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Card from '@components/Card';
 import ListItem from '@components/ListItem';
 import SectionTitle from '@components/SectionTitle';
+import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useCaseNew } from '#app/CaseNew/Context';
 import styles from './styles';
+import type { UploadedImage } from '#app/CaseNew/types';
 
 function ImageUploadSection() {
   const { colors } = useTheme();
+  const { content } = useContent();
   const { labels, state, imageTypeIcons, actions } = useCaseNew();
+
+  const getIconColor = ({ status, markedForRemoval }: UploadedImage) => {
+    if (status === 'failed' || markedForRemoval) return colors.error;
+    return colors.primary[500];
+  };
+
+  const getImageSubtitle = ({ type, status, progress }: UploadedImage) => {
+    switch (status) {
+      case 'failed':
+        return content('common.uploadFailedTitle');
+      case 'uploading':
+        return `${content('common.uploading')} ${Math.round((progress ?? 0) * 100)}%`;
+      case 'pending':
+        return content('common.queued');
+      default:
+        return type.toUpperCase();
+    }
+  };
 
   return (
     <View style={styles.section}>
@@ -46,23 +67,46 @@ function ImageUploadSection() {
             <ListItem
               key={image.id}
               icon={imageTypeIcons[image.type] || 'image-outline'}
-              iconColor={colors.primary[500]}
-              iconBackground={colors.primary[500] + '20'}
+              iconColor={getIconColor(image)}
+              iconBackground={getIconColor(image) + '20'}
               title={image.name}
-              subtitle={image.type.toUpperCase()}
+              subtitle={getImageSubtitle(image)}
               showChevron={false}
               showBorder={index < state.uploadedImages.length - 1}
+              containerStyle={
+                image.markedForRemoval ? styles.removedItem : undefined
+              }
               rightElement={
-                <TouchableOpacity
-                  onPress={() => actions.removeImage(image.id)}
-                  style={styles.removeButton}
-                >
-                  <Ionicons
-                    name="close-circle"
-                    size={24}
-                    color={colors.error}
-                  />
-                </TouchableOpacity>
+                <View style={styles.actionRow}>
+                  <TouchableOpacity
+                    onPress={() => actions.removeImage(image.id)}
+                    style={styles.actionButton}
+                  >
+                    <Ionicons
+                      name={
+                        image.markedForRemoval
+                          ? 'refresh-outline'
+                          : 'close-circle-outline'
+                      }
+                      size={22}
+                      color={
+                        image.markedForRemoval ? colors.success : colors.error
+                      }
+                    />
+                  </TouchableOpacity>
+                  {image.status === 'existing' && !image.markedForRemoval ? (
+                    <TouchableOpacity
+                      onPress={() => actions.replaceImage(image.id)}
+                      style={styles.actionButton}
+                    >
+                      <Ionicons
+                        name="swap-horizontal-outline"
+                        size={22}
+                        color={colors.primary[500]}
+                      />
+                    </TouchableOpacity>
+                  ) : null}
+                </View>
               }
             />
           ))}

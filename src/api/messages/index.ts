@@ -1,13 +1,13 @@
 // ============ Messages API ============
 import bindRoutes from '@api/bindRoutes';
 import { Auth } from '@api/APIWrappers';
-import type { APITypes } from '@api';
-import type { API, PaginatedResponse } from '@api/internal.types';
 import type {
   SendMessageRequest,
   StartConversationRequest,
-  StatusResponse,
-} from '@api/request.types';
+} from './models/request.types';
+import type { APITypes } from '@api';
+import type { API, PaginatedResponse } from '@api/internal.types';
+import type { StatusResponse } from '@api/request.types';
 
 // All message routes require auth
 const routes = bindRoutes({

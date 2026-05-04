@@ -10,7 +10,6 @@ type SearchSectionProps = {
   onClearCategory: () => void;
   onAddDrug: (drug: APITypes.Drugs.DrugInfo) => void;
   selectedDrugIds: string[];
-  availableDrugs: APITypes.Drugs.DrugInfo[];
 };
 
 export type { SearchSectionProps };

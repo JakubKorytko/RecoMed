@@ -6,6 +6,7 @@ import CurrentMedicationsField from '#app/CaseNew/Fields/CurrentMedicationsField
 import DescriptionField from '#app/CaseNew/Fields/DescriptionField';
 import DiagnosisField from '#app/CaseNew/Fields/DiagnosisField';
 import TreatmentField from '#app/CaseNew/Fields/TreatmentField';
+import ComplianceSection from '#app/CaseNew/ComplianceSection';
 import CaseNewLayout from '#app/CaseNew/Layout';
 import ImageUploadSection from '#app/CaseNew/ImageUploadSection';
 import PatientInfoSection from '#app/CaseNew/PatientInfoSection';
@@ -32,14 +33,21 @@ function NewCaseScreen() {
     null;
   if (!editId) {
     initialCaseForProvider = null;
-  } else if (status === APIStatus.success) {
+  } else if (
+    status === APIStatus.success &&
+    existingCase &&
+    String(existingCase.id) === editId
+  ) {
     initialCaseForProvider = existingCase;
   } else {
     initialCaseForProvider = undefined;
   }
 
   return (
-    <CaseNewProvider initialCase={initialCaseForProvider}>
+    <CaseNewProvider
+      key={editId ? `edit-${editId}` : 'create'}
+      initialCase={initialCaseForProvider}
+    >
       <CaseNewLayout>
         <UrgentBanner />
         <CaseTitleField />
@@ -49,6 +57,7 @@ function NewCaseScreen() {
         <CurrentMedicationsField />
         <DiagnosisField />
         <TreatmentField />
+        <ComplianceSection />
         <ImageUploadSection />
         <TagsSection />
         <SubmitFooter />

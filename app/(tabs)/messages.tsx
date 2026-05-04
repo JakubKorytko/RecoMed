@@ -19,7 +19,7 @@ import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import { useDataBank } from '@src/context/DataBankContext';
-import { callAPI, useAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 import type { APITypes } from '@api';
 
 function MessagesScreen() {
@@ -47,8 +47,17 @@ function MessagesScreen() {
   };
 
   const handleSelectPhysician = (physician: APITypes.User.User) => {
-    setNewMessageModalVisible(false);
-    router.push(`/chat/new-${physician.id}`);
+    void (async () => {
+      setNewMessageModalVisible(false);
+      const startResult = await callAPI('messages$startConversation', {
+        body: {
+          userId: physician.id.toString(),
+        },
+      });
+      if (startResult.status === APIStatus.success && startResult.value) {
+        router.push(`/chat/${startResult.value.id}`);
+      }
+    })();
   };
 
   const onRefresh = async () => {
@@ -69,13 +78,14 @@ function MessagesScreen() {
   }, [pathname, refetchConversations, refetchPhysicians]);
 
   const handleNewConversation = async (physician: APITypes.User.User) => {
-    // In a real app, this would create or find existing conversation
-    await callAPI('messages$startConversation', {
+    const startResult = await callAPI('messages$startConversation', {
       body: {
         userId: physician.id.toString(),
       },
     });
-    router.push(`/chat/new-${physician.id}`);
+    if (startResult.status === APIStatus.success && startResult.value) {
+      router.push(`/chat/${startResult.value.id}`);
+    }
   };
 
   const safeConversations = conversations ?? [];

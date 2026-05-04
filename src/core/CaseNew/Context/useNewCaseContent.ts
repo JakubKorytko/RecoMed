@@ -2,7 +2,7 @@ import { useContent } from '@src/context/ContentContext';
 import type { APITypes } from '@api';
 import type { NewCaseLabels } from '#app/CaseNew/Context/useNewCaseForm.types';
 
-function useNewCaseContent() {
+function useNewCaseContent(isEditMode = false) {
   const { content, contentGroup } = useContent();
 
   const modals = contentGroup('cases.new.modals');
@@ -19,9 +19,18 @@ function useNewCaseContent() {
   };
 
   const labels: NewCaseLabels = {
-    screenTitle: content('cases.new.title'),
+    screenTitle: isEditMode
+      ? content('cases.new.editTitle')
+      : content('cases.new.title'),
     urgentTitle: content('cases.urgentLabel'),
     urgentMessage: content('cases.new.urgentPriorityMessage'),
+    complianceTitle: content('cases.new.complianceTitle'),
+    consentToShareLabel: content('cases.new.consentToShareLabel'),
+    consentToShareMessage: content('cases.new.consentToShareMessage'),
+    isDeidentifiedLabel: content('cases.new.isDeidentifiedLabel'),
+    isDeidentifiedMessage: content('cases.new.isDeidentifiedMessage'),
+    legalHoldLabel: content('cases.new.legalHoldLabel'),
+    legalHoldMessage: content('cases.new.legalHoldMessage'),
     caseTitleLabel: content('cases.new.caseTitle'),
     caseTitlePlaceholder: content('cases.new.caseTitlePlaceholder'),
     patientInfoTitle: `${content('cases.patientInformation')} *`,
@@ -40,8 +49,12 @@ function useNewCaseContent() {
     uploadLabel: content('cases.new.tapToUploadImages'),
     uploadHint: content('cases.new.imageUploadHint'),
     tagsTitle: content('common.tags'),
-    submitLabel: content('cases.new.submitCase'),
-    submittingLabel: content('common.submitting'),
+    submitLabel: isEditMode
+      ? content('cases.new.updateCase')
+      : content('cases.new.submitCase'),
+    submittingLabel: isEditMode
+      ? content('cases.new.updatingCase')
+      : content('common.submitting'),
   };
 
   return {

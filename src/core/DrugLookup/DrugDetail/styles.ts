@@ -35,6 +35,31 @@ const styles = StyleSheet.create({
     ...Typography.title.sm,
     marginBottom: Sizes.spacing.sm,
   },
+  summaryBlock: {
+    marginBottom: Sizes.spacing.md,
+  },
+  summaryTitle: {
+    ...Typography.title.sm,
+    marginBottom: Sizes.spacing.xs,
+  },
+  summaryText: {
+    ...Typography.body.md,
+  },
+  emptyText: {
+    ...Typography.body.md,
+    textAlign: 'center',
+  },
+  linkButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Sizes.spacing.sm,
+    paddingVertical: Sizes.spacing.md,
+    borderRadius: Sizes.borderRadius.md,
+  },
+  linkButtonText: {
+    ...Typography.label.md,
+  },
   bulletItem: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -80,25 +105,6 @@ const styles = StyleSheet.create({
   },
   interactionDescription: {
     ...Typography.body.sm,
-  },
-  actions: {
-    flexDirection: 'row',
-    gap: Sizes.spacing.md,
-    paddingTop: Sizes.spacing.md,
-    borderTopWidth: 1,
-  },
-  actionButton: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: Sizes.spacing.sm,
-    paddingVertical: Sizes.spacing.md,
-    borderRadius: Sizes.borderRadius.md,
-    borderWidth: 1,
-  },
-  actionText: {
-    ...Typography.label.md,
   },
 });
 

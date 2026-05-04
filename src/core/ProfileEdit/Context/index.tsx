@@ -5,7 +5,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, callAPI, ImageUploader } from '@api';
 import useProfileEditLabels from '#app/ProfileEdit/Context/useProfileEditLabels';
 import type { ProfileEditContextValue } from '#app/ProfileEdit/Context/types';
 import type { APITypes } from '@api';
@@ -38,6 +38,8 @@ function ProfileEditProvider({ children }: { children: React.ReactNode }) {
   );
   const [saving, setSaving] = useState(false);
   const [showSpecPicker, setShowSpecPicker] = useState(false);
+  const [photoUploading, setPhotoUploading] = useState(false);
+  const [photoUploadProgress, setPhotoUploadProgress] = useState(0);
 
   const modals = contentGroup('profile.edit.modals');
   const specializations = contentGroup(
@@ -124,9 +126,65 @@ function ProfileEditProvider({ children }: { children: React.ReactNode }) {
   const handleChangePhoto = () => {
     showModal({
       title: modals.changePhoto,
-      message: content('common.comingSoonMessage'),
+      message: modals.changePhotoMessage,
       icon: 'camera',
-      buttons: [{ text: content('common.ok'), primary: true }],
+      buttons: [
+        {
+          text: content('common.chooseFromLibrary'),
+          primary: true,
+          onPress: () => {
+            void (async () => {
+              try {
+                const asset = await ImageUploader.pickImageFromLibrary();
+                if (!asset) return;
+                ImageUploader.validateUploadSize('avatar', asset.size);
+                setPhotoUploading(true);
+                setPhotoUploadProgress(0);
+                const result = await ImageUploader.upload(
+                  'avatar',
+                  { asset },
+                  (progress) => setPhotoUploadProgress(progress),
+                );
+                setPhotoUploading(false);
+                setPhotoUploadProgress(1);
+                if (!result || result.status !== 'ok') {
+                  throw new Error('Avatar upload failed');
+                }
+                showModal({
+                  title: modals.photoUpdated,
+                  message: modals.photoUpdatedMessage,
+                  icon: 'checkmark-circle',
+                  iconColor: colors.success,
+                  buttons: [
+                    {
+                      text: content('common.ok'),
+                      primary: true,
+                      onPress: () => {
+                        void refreshCurrentUser();
+                        router.back();
+                      },
+                    },
+                  ],
+                });
+              } catch (error) {
+                setPhotoUploading(false);
+                setPhotoUploadProgress(0);
+                showModal({
+                  title: content('common.uploadFailedTitle'),
+                  message:
+                    error instanceof Error
+                      ? error.message
+                      : content('common.uploadFailedMessage'),
+                  icon: 'alert-circle-outline',
+                  iconColor: colors.error,
+                  buttons: [{ text: content('common.ok'), primary: true }],
+                });
+              }
+            })();
+          },
+        },
+        { text: content('common.cancel'), style: 'cancel' },
+      ],
     });
   };
 
@@ -162,6 +220,8 @@ function ProfileEditProvider({ children }: { children: React.ReactNode }) {
     ui: {
       saving,
       showSpecPicker,
+      photoUploading,
+      photoUploadProgress,
     },
     actions: {
       setName,

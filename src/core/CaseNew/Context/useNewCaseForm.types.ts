@@ -6,6 +6,13 @@ type NewCaseLabels = {
   screenTitle: string;
   urgentTitle: string;
   urgentMessage: string;
+  complianceTitle: string;
+  consentToShareLabel: string;
+  consentToShareMessage: string;
+  isDeidentifiedLabel: string;
+  isDeidentifiedMessage: string;
+  legalHoldLabel: string;
+  legalHoldMessage: string;
   caseTitleLabel: string;
   caseTitlePlaceholder: string;
   patientInfoTitle: string;
@@ -51,6 +58,9 @@ type NewCaseState = {
   proposedTreatment: string;
   tags: string[];
   isUrgent: boolean;
+  consentToShare: boolean;
+  isDeidentified: boolean;
+  legalHold: boolean;
   submitting: boolean;
   uploadedImages: UploadedImage[];
 };
@@ -65,7 +75,11 @@ type NewCaseActions = {
   setDiagnosis: (value: string) => void;
   setProposedTreatment: (value: string) => void;
   setIsUrgent: (value: boolean) => void;
+  setConsentToShare: (value: boolean) => void;
+  setIsDeidentified: (value: boolean) => void;
+  setLegalHold: (value: boolean) => void;
   handleUploadImage: () => void;
+  replaceImage: (id: string) => void;
   toggleSymptom: (value: string) => void;
   addCustomSymptom: () => void;
   toggleTag: (value: string) => void;
@@ -75,8 +89,10 @@ type NewCaseActions = {
   fillCase: (
     payload: Omit<
       NewCaseState,
-      'uploadedImages' | 'submitting' | 'customSymptom'
-    >,
+      'submitting' | 'customSymptom' | 'uploadedImages'
+    > & {
+      images: UploadedImage[];
+    },
   ) => void;
 };
 

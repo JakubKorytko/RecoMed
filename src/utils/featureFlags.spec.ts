@@ -1,6 +1,7 @@
 import {
   parseBooleanFlag,
   shouldShowAccountSecurityCopiedItems,
+  shouldShowDrugCategories,
   shouldShowPrivacySecurityPage,
   shouldShowVerificationSection,
 } from './featureFlags';
@@ -20,3 +21,4 @@ console.assert(
 console.assert(
   shouldShowPrivacySecurityPage() === shouldShowVerificationSection(),
 );
+console.assert(shouldShowDrugCategories() === false);

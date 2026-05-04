@@ -6,5 +6,12 @@ type WorkflowAction = Refs['case']['workflowAction'];
 type PatientGender = Refs['patient']['gender'];
 
 type CaseImageType = Refs['case']['imageTypeLabel'];
+type CaseImageStatus = 'processing' | 'ready' | 'quarantine';
 
-export type { CaseStatus, WorkflowAction, PatientGender, CaseImageType };
+export type {
+  CaseStatus,
+  WorkflowAction,
+  PatientGender,
+  CaseImageType,
+  CaseImageStatus,
+};

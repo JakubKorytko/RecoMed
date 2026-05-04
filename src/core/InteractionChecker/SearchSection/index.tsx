@@ -9,8 +9,8 @@ import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import Sizes from '@src/theme/sizes';
 import refs from '@src/refs';
+import { shouldShowDrugCategories } from '@src/utils/featureFlags';
 import styles from './styles';
 import type { SearchSectionProps } from './types';
 
@@ -53,12 +53,37 @@ function SearchSection({
   onClearCategory,
   onAddDrug,
   selectedDrugIds,
-  availableDrugs,
 }: SearchSectionProps) {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
+  const showDrugCategories = shouldShowDrugCategories();
   const categoryLabels = contentGroup('interactionChecker.categories');
   const searchResultsContent = contentGroup('interactionChecker.searchResults');
+  const visibleSearchResults = searchResults
+    .filter((drug) => !selectedDrugIds.includes(drug.id.toString()))
+    .filter((drug, index, list) => {
+      const key = [
+        drug.externalId?.trim() || '',
+        String(drug.id),
+        drug.name?.trim() || '',
+      ]
+        .filter(Boolean)
+        .join(':');
+
+      return (
+        index ===
+        list.findIndex((candidate) => {
+          const candidateKey = [
+            candidate.externalId?.trim() || '',
+            String(candidate.id),
+            candidate.name?.trim() || '',
+          ]
+            .filter(Boolean)
+            .join(':');
+          return candidateKey === key;
+        })
+      );
+    });
 
   const categories = CATEGORY_KEYS.map((cat) => ({
     ...cat,
@@ -120,11 +145,11 @@ function SearchSection({
           />
         )}
 
-      {searchResults.length > 0 && (
+      {visibleSearchResults.length > 0 && (
         <Card style={styles.resultsCard}>
-          {searchResults.slice(0, 8).map((drug, index) => (
+          {visibleSearchResults.slice(0, 8).map((drug, index) => (
             <ListItem
-              key={drug.id}
+              key={`${drug.externalId || drug.id}-${drug.name}-${index}`}
               icon="medical"
               iconColor={colors.primary[500]}
               iconBackground={colors.primary[500] + '20'}
@@ -132,7 +157,7 @@ function SearchSection({
               subtitle={drug.genericName}
               onPress={() => onAddDrug(drug)}
               showChevron={false}
-              showBorder={index < Math.min(searchResults.length, 8) - 1}
+              showBorder={index < Math.min(visibleSearchResults.length, 8) - 1}
               rightElement={
                 <Ionicons
                   name="add-circle"
@@ -145,7 +170,8 @@ function SearchSection({
         </Card>
       )}
 
-      {searchQuery.length === 0 &&
+      {showDrugCategories &&
+        searchQuery.length === 0 &&
         !selectedCategory &&
         searchResults.length === 0 && (
           <View style={styles.browseSection}>
@@ -193,43 +219,6 @@ function SearchSection({
                 </TouchableOpacity>
               ))}
             </View>
-
-            <Text
-              style={[
-                styles.browseSectionTitle,
-                {
-                  color: colors.text.secondary,
-                  marginTop: Sizes.spacing.lg,
-                },
-              ]}
-            >
-              {content('interactionChecker.allMedications')}
-            </Text>
-            <Card style={styles.resultsCard}>
-              {availableDrugs
-                .filter((drug) => !selectedDrugIds.includes(drug.id.toString()))
-                .slice(0, 6)
-                .map((drug, index) => (
-                  <ListItem
-                    key={drug.id}
-                    icon="medical"
-                    iconColor={colors.primary[500]}
-                    iconBackground={colors.primary[500] + '20'}
-                    title={drug.name}
-                    subtitle={drug.genericName}
-                    onPress={() => onAddDrug(drug)}
-                    showChevron={false}
-                    showBorder={index < Math.min(availableDrugs.length, 6) - 1}
-                    rightElement={
-                      <Ionicons
-                        name="add-circle"
-                        size={24}
-                        color={colors.primary[500]}
-                      />
-                    }
-                  />
-                ))}
-            </Card>
           </View>
         )}
     </View>

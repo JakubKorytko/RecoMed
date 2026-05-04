@@ -26,7 +26,9 @@ function PatientInfoSection() {
             placeholder={labels.agePlaceholder}
             placeholderTextColor={colors.neutral[500]}
             value={state.patientAge}
-            onChangeText={actions.setPatientAge}
+            onChangeText={(value) =>
+              actions.setPatientAge(value.replace(/\D/g, ''))
+            }
             keyboardType="numeric"
             maxLength={3}
           />

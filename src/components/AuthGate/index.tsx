@@ -15,6 +15,7 @@ function AuthGate() {
   const [hasStoredToken, setHasStoredToken] = useState<boolean | null>(null);
   const [authRetryAttempted, setAuthRetryAttempted] = useState(false);
   const isAuthRoute = pathname === '/login' || pathname === '/register';
+  const isPublicRoute = isAuthRoute || pathname === '/reset-password';
 
   useEffect(() => {
     const loadTokenState = async () => {
@@ -54,7 +55,7 @@ function AuthGate() {
 
   useEffect(() => {
     if (hasStoredToken === null) return;
-    if (!hasStoredToken && !isAuthRoute) {
+    if (!hasStoredToken && !isPublicRoute) {
       router.replace('/login' as never);
       return;
     }
@@ -66,7 +67,7 @@ function AuthGate() {
         currentUserStatus === APIStatus.fatal)
     ) {
       void Storage.removeItem(Storage.keys.authToken);
-      if (!isAuthRoute) {
+      if (!isPublicRoute) {
         router.replace('/login' as never);
       }
       return;
@@ -87,7 +88,7 @@ function AuthGate() {
     ) {
       const nextRoute = getProfileCompletionRedirect({
         pathname,
-        isAuthRoute,
+        isAuthRoute: isAuthRoute || pathname === '/reset-password',
         isProfileComplete: currentUser.isProfileComplete,
       });
       if (nextRoute) {
@@ -100,12 +101,14 @@ function AuthGate() {
     hasStoredToken,
     pathname,
     isAuthRoute,
+    isPublicRoute,
     router,
     authRetryAttempted,
   ]);
 
   const shouldBlockProtectedRoute =
     !isAuthRoute &&
+    !isPublicRoute &&
     (hasStoredToken === null ||
       !hasStoredToken ||
       (hasStoredToken &&

@@ -1,13 +1,11 @@
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
-import { ScrollView, Share, StyleSheet, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import Header from '@components/Header';
-import ApiStatusView from '@components/ApiStatusView';
 import LoadingSpinner from '@components/LoadingSpinner';
 import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
 import EmptyState from '@components/EmptyState';
-import DrugDetail from '#app/DrugLookup/DrugDetail';
 import RecentSearches from '#app/DrugLookup/RecentSearches';
 import CategoriesGrid from '#app/DrugLookup/CategoriesGrid';
 import CategoryResults from '#app/DrugLookup/CategoryResults';
@@ -16,33 +14,27 @@ import DrugList from '#app/DrugLookup/DrugList';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
-import { useModal } from '@src/context/ModalContext';
-import { APIStatus, callAPI, useAPI } from '@api';
+import { shouldShowDrugCategories } from '@src/utils/featureFlags';
+import { APIStatus, callAPI } from '@api';
 import type { APITypes } from '@api';
 
 function DrugLookupScreen() {
   const router = useRouter();
   const { colors } = useTheme();
-  const { showModal } = useModal();
   const { content, contentGroup } = useContent();
-  const share = contentGroup('drugLookup.share');
-  const prescribingInfo = contentGroup('drugLookup.prescribingInfo');
   const searchResultsContent = contentGroup('drugLookup.searchResults');
+  const showDrugCategories = shouldShowDrugCategories();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searching, setSearching] = useState(false);
   const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
     [],
   );
-  const { value: allDrugs, status: allDrugsStatus } = useAPI(
-    'drugs$getAllDrugs',
-    { placeholder: [] },
-  );
-  const [selectedDrug, setSelectedDrug] =
-    useState<APITypes.Drugs.DrugInfo | null>(null);
   const [selectedCategory, setSelectedCategory] =
     useState<APITypes.Drugs.DrugCategory | null>(null);
   const [recentSearchesRefreshKey, setRecentSearchesRefreshKey] = useState(0);
+  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchRequestIdRef = useRef(0);
 
   const refreshRecentSearches = () => {
     setRecentSearchesRefreshKey((prev) => prev + 1);
@@ -79,37 +71,80 @@ function DrugLookupScreen() {
     query: string,
     options?: { persistRecent?: boolean },
   ) => {
-    setSearchQuery(query);
-    setSelectedCategory(null);
+    if (showDrugCategories) {
+      setSelectedCategory(null);
+    }
 
-    if (query.length < 1) {
+    const normalized = query.trim();
+    if (normalized.length < 1) {
       setSearchResults([]);
       return;
     }
 
+    const requestId = ++searchRequestIdRef.current;
     setSearching(true);
     try {
-      const { value: results } = await callAPI('drugs$searchDrugs', { query });
+      const { value: results } = await callAPI('drugs$searchDrugs', {
+        query: normalized,
+      });
+      if (requestId !== searchRequestIdRef.current) {
+        return;
+      }
       setSearchResults(results ?? []);
       if (options?.persistRecent) {
-        await persistRecentSearch(query);
+        await persistRecentSearch(normalized);
       }
     } catch (error) {
       console.error('Error searching drugs:', error);
     } finally {
-      setSearching(false);
+      if (requestId === searchRequestIdRef.current) {
+        setSearching(false);
+      }
     }
   };
 
-  const handleDrugSelect = (drug: APITypes.Drugs.DrugInfo) => {
-    setSelectedDrug(drug);
+  useEffect(() => {
+    if (searchDebounceRef.current) {
+      clearTimeout(searchDebounceRef.current);
+      searchDebounceRef.current = null;
+    }
+
+    const normalized = searchQuery.trim();
+    if (!normalized) {
+      searchRequestIdRef.current += 1;
+      setSearching(false);
+      setSearchResults([]);
+      return;
+    }
+
+    searchDebounceRef.current = setTimeout(() => {
+      void handleSearch(normalized);
+    }, 300);
+
+    return () => {
+      if (searchDebounceRef.current) {
+        clearTimeout(searchDebounceRef.current);
+        searchDebounceRef.current = null;
+      }
+    };
+  }, [searchQuery]);
+
+  const handleDrugSelect = async (drug: APITypes.Drugs.DrugInfo) => {
     setSearchQuery('');
     setSearchResults([]);
-    void persistRecentSearch(drug.name);
-  };
+    await persistRecentSearch(drug.name);
 
-  const handleCloseDrugDetail = () => {
-    setSelectedDrug(null);
+    const externalId = drug.setId || drug.externalId?.trim();
+    if (!externalId) {
+      return;
+    }
+    const targetUrl = `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(externalId)}`;
+
+    try {
+      await Linking.openURL(targetUrl);
+    } catch (error) {
+      console.error('Error opening DailyMed label:', error);
+    }
   };
 
   const handleCategorySelect = async (
@@ -134,49 +169,6 @@ function DrugLookupScreen() {
     setSearchResults([]);
   };
 
-  const handleShareDrug = async (drug: APITypes.Drugs.DrugInfo) => {
-    try {
-      await Share.share({
-        title: drug.name,
-        message: content('drugLookup.share.message', drug),
-      });
-    } catch (_) {
-      showModal({
-        title: share.successTitle,
-        message: share.successMessage,
-        icon: 'share-outline',
-        iconColor: colors.success,
-        buttons: [{ text: share.ok, primary: true }],
-      });
-    }
-  };
-
-  const handlePrescribingInfo = (drug: APITypes.Drugs.DrugInfo) => {
-    const message = content('drugLookup.prescribingInfo.message', drug);
-    showModal({
-      title: `${drug.name} - ${content('drugLookup.prescribingInfo.fullPrescribingInformation')}`,
-      message,
-      icon: 'document-text',
-      iconColor: colors.primary[500],
-      buttons: [
-        {
-          text: prescribingInfo.downloadPDF,
-          onPress: () =>
-            showModal({
-              title: prescribingInfo.downloadSuccessTitle,
-              message: prescribingInfo.downloadSuccessMessage,
-              icon: 'checkmark-circle',
-              iconColor: colors.success,
-              buttons: [{ text: share.ok, primary: true }],
-            }),
-        },
-        { text: prescribingInfo.close, style: 'cancel' },
-      ],
-    });
-  };
-
-  const safeAllDrugs = allDrugs ?? [];
-
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -198,9 +190,13 @@ function DrugLookupScreen() {
           <SearchBar
             value={searchQuery}
             onChangeText={(text) => {
-              void handleSearch(text);
+              setSearchQuery(text);
             }}
             onSubmit={() => {
+              if (searchDebounceRef.current) {
+                clearTimeout(searchDebounceRef.current);
+                searchDebounceRef.current = null;
+              }
               void handleSearch(searchQuery, { persistRecent: true });
             }}
             placeholder={content('drugLookup.searchPlaceholder')}
@@ -218,7 +214,6 @@ function DrugLookupScreen() {
         {!searching &&
           searchQuery.length > 0 &&
           searchResults.length === 0 &&
-          !selectedDrug &&
           !selectedCategory && (
             <EmptyState
               icon="search-outline"
@@ -227,28 +222,17 @@ function DrugLookupScreen() {
             />
           )}
 
-        {searchResults.length > 0 && !selectedDrug && !selectedCategory && (
+        {searchResults.length > 0 && !selectedCategory && (
           <DrugList drugs={searchResults} onDrugSelect={handleDrugSelect} />
         )}
 
-        {selectedDrug && (
-          <DrugDetail
-            drug={selectedDrug}
-            onClose={handleCloseDrugDetail}
-            onPrescribingInfo={handlePrescribingInfo}
-            onShare={(drug) => {
-              void handleShareDrug(drug);
-            }}
-          />
-        )}
-
-        {!selectedDrug && searchQuery.length === 0 && !selectedCategory && (
+        {searchQuery.length === 0 && !selectedCategory && (
           <>
             <View style={styles.section}>
               <SectionTitle title={content('drugLookup.recentSearches')} />
               <RecentSearches
                 onSearch={(query) => {
-                  void handleSearch(query, { persistRecent: true });
+                  setSearchQuery(query);
                 }}
                 onDeleteSearch={(query) => {
                   void removeRecentSearch(query);
@@ -256,32 +240,21 @@ function DrugLookupScreen() {
                 refreshTrigger={recentSearchesRefreshKey}
               />
             </View>
-            <View style={styles.section}>
-              <SectionTitle title={content('drugLookup.browseByCategory')} />
-              <CategoriesGrid
-                onCategorySelect={(category) => {
-                  void handleCategorySelect(category);
-                }}
-              />
-            </View>
-            <View style={styles.section}>
-              <SectionTitle title={content('drugLookup.allMedications')} />
-              <ApiStatusView
-                status={allDrugsStatus}
-                placeholderItemStyle={{ minHeight: 280, borderRadius: 18 }}
-              >
-                <DrugList
-                  drugs={safeAllDrugs}
-                  showLimit={8}
-                  onDrugSelect={handleDrugSelect}
+            {showDrugCategories ? (
+              <View style={styles.section}>
+                <SectionTitle title={content('drugLookup.browseByCategory')} />
+                <CategoriesGrid
+                  onCategorySelect={(category) => {
+                    void handleCategorySelect(category);
+                  }}
                 />
-              </ApiStatusView>
-            </View>
+              </View>
+            ) : null}
             <InteractionCheckerCard />
           </>
         )}
 
-        {selectedCategory && !selectedDrug && (
+        {showDrugCategories && selectedCategory && (
           <CategoryResults
             category={selectedCategory}
             searching={searching}

@@ -8,6 +8,7 @@ import ModalProvider from '@src/context/ModalContext';
 import DataBankProvider from '@src/context/DataBankContext';
 import ContentProvider from '@src/context/ContentContext';
 import AuthGate from '@components/AuthGate';
+import NotificationListener from '#app/Notifications/NotificationListener';
 import refs from '@src/refs';
 
 function RootLayoutContent() {
@@ -29,6 +30,14 @@ function RootLayoutContent() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="login" options={{ presentation: 'card' }} />
         <Stack.Screen name="register" options={{ presentation: 'card' }} />
+        <Stack.Screen
+          name="reset-password"
+          options={{ presentation: 'card', animation: 'slide_from_right' }}
+        />
+        <Stack.Screen
+          name="account-security"
+          options={{ presentation: 'card', animation: 'slide_from_right' }}
+        />
         <Stack.Screen
           name="case/[id]"
           options={{
@@ -168,6 +177,7 @@ function RootLayout() {
           <DataBankProvider>
             <ThemeProvider>
               <ModalProvider>
+                <NotificationListener />
                 <RootLayoutContent />
               </ModalProvider>
             </ThemeProvider>

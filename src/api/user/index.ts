@@ -3,6 +3,12 @@ import bindRoutes from '@api/bindRoutes';
 import { Auth } from '@api/APIWrappers';
 import Storage from '@src/Storage';
 import type { API } from '@api/internal.types';
+import type {
+  ChangePasswordRequest,
+  DeleteAccountRequest,
+  PasswordResetConfirmRequest,
+  PasswordResetRequest,
+} from './models/request.types';
 import type { User } from './models';
 import type { APITypes } from '@api';
 
@@ -23,6 +29,11 @@ const authRoutes = {
   updateProfile: '/users/update_profile/',
   completeProfile: '/users/complete_profile/',
   profileStatus: '/users/profile_status/',
+  changePassword: '/users/account/password/',
+  resetPasswordRequest: '/users/reset-password/',
+  resetPasswordConfirm: '/users/reset-password/confirm/',
+  deleteAccount: '/users/account/',
+  createWebSocketTicket: '/users/ws-ticket/',
   toggleFollow: '/users/:userId/toggle_follow/',
   blockUser: '/users/:userId/block_user/',
   unblockUser: '/users/:userId/block_user/',
@@ -138,6 +149,26 @@ const authApi = Auth({
   $getBanHistory: routes.banHistory.get<APITypes.User.UserBanEvent[]>(),
 
   $logout: routes.logout.post<undefined, { message: string }>(),
+  $changePassword: routes.changePassword.patch<
+    ChangePasswordRequest,
+    { status: string }
+  >(),
+  $resetPasswordRequest: routes.resetPasswordRequest.post<
+    PasswordResetRequest,
+    { status: string }
+  >(),
+  $resetPasswordConfirm: routes.resetPasswordConfirm.post<
+    PasswordResetConfirmRequest,
+    { status: string }
+  >(),
+  $deleteAccount: routes.deleteAccount.delete<
+    DeleteAccountRequest,
+    { status: string }
+  >(),
+  $createWebSocketTicket: routes.createWebSocketTicket.post<
+    undefined,
+    { ticket: string; expiresAt: string }
+  >(),
 }) satisfies API;
 
 // Public endpoints (no auth required)

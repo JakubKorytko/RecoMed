@@ -1,10 +1,9 @@
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Button from '@components/Button';
 import Header from '@components/Header';
 import InfoBanner from '@components/InfoBanner';
-import ApiStatusView from '@components/ApiStatusView';
 import SearchSection from '#app/InteractionChecker/SearchSection';
 import SelectedDrugs from '#app/InteractionChecker/SelectedDrugs';
 import InteractionResults from '#app/InteractionChecker/InteractionResults';
@@ -12,7 +11,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { useModal } from '@src/context/ModalContext';
-import { callAPI, useAPI } from '@api';
+import { callAPI } from '@api';
 import type { APITypes } from '@api';
 
 function InteractionCheckerScreen() {
@@ -28,31 +27,38 @@ function InteractionCheckerScreen() {
   const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
     [],
   );
-  const { value: allDrugs, status: allDrugsStatus } = useAPI(
-    'drugs$getAllDrugs',
-    { placeholder: [] },
-  );
   const [searching, setSearching] = useState(false);
   const [checking, setChecking] = useState(false);
   const [interactions, setInteractions] = useState<
     APITypes.Drugs.InteractionResult[]
   >([]);
   const [hasChecked, setHasChecked] = useState(false);
+  const [interactionCheckNotice, setInteractionCheckNotice] = useState<
+    string | null
+  >(null);
   const [selectedCategory, setSelectedCategory] =
     useState<APITypes.Drugs.DrugCategory | null>(null);
+  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchRequestIdRef = useRef(0);
 
   const handleSearch = async (query: string) => {
-    setSearchQuery(query);
     setSelectedCategory(null);
 
-    if (query.length < 1) {
+    const normalized = query.trim();
+    if (normalized.length < 1) {
       setSearchResults([]);
       return;
     }
 
+    const requestId = ++searchRequestIdRef.current;
     setSearching(true);
     try {
-      const { value: results } = await callAPI('drugs$searchDrugs', { query });
+      const { value: results } = await callAPI('drugs$searchDrugs', {
+        query: normalized,
+      });
+      if (requestId !== searchRequestIdRef.current) {
+        return;
+      }
       const filtered = results?.filter(
         (drug) => !selectedDrugs.some((s) => s.id === drug.id),
       );
@@ -60,15 +66,44 @@ function InteractionCheckerScreen() {
     } catch (error) {
       console.error('Error searching drugs:', error);
     } finally {
-      setSearching(false);
+      if (requestId === searchRequestIdRef.current) {
+        setSearching(false);
+      }
     }
   };
+
+  useEffect(() => {
+    if (searchDebounceRef.current) {
+      clearTimeout(searchDebounceRef.current);
+      searchDebounceRef.current = null;
+    }
+
+    const normalized = searchQuery.trim();
+    if (!normalized) {
+      searchRequestIdRef.current += 1;
+      setSearching(false);
+      setSearchResults([]);
+      return;
+    }
+
+    searchDebounceRef.current = setTimeout(() => {
+      void handleSearch(normalized);
+    }, 300);
+
+    return () => {
+      if (searchDebounceRef.current) {
+        clearTimeout(searchDebounceRef.current);
+        searchDebounceRef.current = null;
+      }
+    };
+  }, [searchQuery, selectedDrugs]);
 
   const handleCategorySelect = async (
     category: APITypes.Drugs.DrugCategory,
   ) => {
     setSelectedCategory(category);
     setSearchQuery('');
+    setInteractionCheckNotice(null);
     setSearching(true);
     try {
       const { value: results } = await callAPI('drugs$getDrugsByCategory', {
@@ -88,6 +123,7 @@ function InteractionCheckerScreen() {
   const handleClearCategory = () => {
     setSelectedCategory(null);
     setSearchResults([]);
+    setInteractionCheckNotice(null);
   };
 
   const handleAddDrug = (drug: APITypes.Drugs.DrugInfo) => {
@@ -106,12 +142,14 @@ function InteractionCheckerScreen() {
     setSearchResults([]);
     setHasChecked(false);
     setInteractions([]);
+    setInteractionCheckNotice(null);
   };
 
   const handleRemoveDrug = (id: number) => {
     setSelectedDrugs((prev) => prev.filter((d) => d.id !== id));
     setHasChecked(false);
     setInteractions([]);
+    setInteractionCheckNotice(null);
   };
 
   const handleCheckInteractions = async () => {
@@ -127,11 +165,37 @@ function InteractionCheckerScreen() {
     }
 
     setChecking(true);
+    setInteractionCheckNotice(null);
 
     try {
+      const selectedDrugPayload = selectedDrugs.map((drug) => ({
+        provider: drug.source || (drug.setId ? 'dailymed' : 'local'),
+        externalId: drug.externalId || String(drug.id),
+        setId: drug.setId,
+        name: drug.name,
+        title: drug.title || drug.name,
+        detailUrl: drug.detailUrl || undefined,
+        leafletUrl: drug.leafletUrl || undefined,
+        genericName: drug.genericName,
+        manufacturer: drug.manufacturer,
+        dosageForm: drug.dosageForm,
+        publishedDate: drug.publishedDate,
+        nameType: drug.nameType,
+        indications: drug.indications,
+        contraindications: drug.contraindications,
+        sideEffects: drug.sideEffects,
+        interactions: drug.interactions,
+        labelSummary:
+          drug.labelSummary && typeof drug.labelSummary === 'object'
+            ? {
+                ...drug.labelSummary,
+              }
+            : undefined,
+      }));
+
       const result = await callAPI('drugs$checkInteractions', {
         body: {
-          drugIds: selectedDrugs.map((d) => d.id.toString()),
+          drugs: selectedDrugPayload,
         },
       });
       const recommendations = contentGroup(
@@ -158,6 +222,11 @@ function InteractionCheckerScreen() {
       });
       setInteractions(interactionResults);
       setHasChecked(true);
+      setInteractionCheckNotice(
+        [result.value?.summary, result.value?.disclaimer]
+          .filter(Boolean)
+          .join('\n\n') || null,
+      );
     } catch (error) {
       console.error('Error checking interactions:', error);
       showModal({
@@ -171,10 +240,6 @@ function InteractionCheckerScreen() {
       setChecking(false);
     }
   };
-
-  const availableDrugs = allDrugs.filter(
-    (drug) => !selectedDrugs.some((s) => s.id === drug.id),
-  );
 
   return (
     <View
@@ -199,51 +264,52 @@ function InteractionCheckerScreen() {
           containerStyle={styles.instructionsCard}
         />
 
-        <ApiStatusView
-          status={allDrugsStatus}
-          placeholderItemStyle={{ minHeight: 380, borderRadius: 18 }}
-        >
-          <>
-            <SearchSection
-              searchQuery={searchQuery}
-              onSearch={(query) => void handleSearch(query)}
-              searching={searching}
-              searchResults={searchResults}
-              selectedCategory={selectedCategory}
-              onCategorySelect={(category) =>
-                void handleCategorySelect(category)
-              }
-              onClearCategory={handleClearCategory}
-              onAddDrug={handleAddDrug}
-              selectedDrugIds={selectedDrugs.map((d) => d.id.toString())}
-              availableDrugs={availableDrugs}
-            />
+        <SearchSection
+          searchQuery={searchQuery}
+          onSearch={(query) => {
+            setSearchQuery(query);
+          }}
+          searching={searching}
+          searchResults={searchResults}
+          selectedCategory={selectedCategory}
+          onCategorySelect={(category) => void handleCategorySelect(category)}
+          onClearCategory={handleClearCategory}
+          onAddDrug={handleAddDrug}
+          selectedDrugIds={selectedDrugs.map((d) => d.id.toString())}
+        />
 
-            <SelectedDrugs
-              drugs={selectedDrugs}
-              onRemove={(id) => handleRemoveDrug(id)}
-            />
+        <SelectedDrugs
+          drugs={selectedDrugs}
+          onRemove={(id) => handleRemoveDrug(id)}
+        />
 
-            {selectedDrugs.length >= 2 && (
-              <Button
-                title={
-                  checking
-                    ? content('interactionChecker.checking')
-                    : content('interactionChecker.checkInteractions')
-                }
-                onPress={() => {
-                  void handleCheckInteractions();
-                }}
-                loading={checking}
-                fullWidth
-                size="lg"
-                style={styles.checkButton}
-              />
-            )}
+        {selectedDrugs.length >= 2 && (
+          <Button
+            title={
+              checking
+                ? content('interactionChecker.checking')
+                : content('interactionChecker.checkInteractions')
+            }
+            onPress={() => {
+              void handleCheckInteractions();
+            }}
+            loading={checking}
+            fullWidth
+            size="lg"
+            style={styles.checkButton}
+          />
+        )}
 
-            {hasChecked && <InteractionResults interactions={interactions} />}
-          </>
-        </ApiStatusView>
+        {interactionCheckNotice ? (
+          <InfoBanner
+            variant="info"
+            title={content('interactionChecker.quickCheck.title')}
+            message={interactionCheckNotice}
+            containerStyle={styles.quickCheckCard}
+          />
+        ) : null}
+
+        {hasChecked && <InteractionResults interactions={interactions} />}
 
         <InfoBanner
           variant="warning"
@@ -272,6 +338,9 @@ const styles = StyleSheet.create({
   },
   checkButton: {
     marginBottom: Sizes.spacing.xl,
+  },
+  quickCheckCard: {
+    marginBottom: Sizes.spacing.lg,
   },
   disclaimerCard: {
     marginTop: Sizes.spacing.lg,

@@ -76,10 +76,13 @@ const refs = {
   notification: {
     type: ref(
       'caseComment',
+      'caseCommentReply',
       'discussionReply',
       'mention',
-      'caseUpdate',
       'newMessage',
+      'recommendationApproved',
+      'reportCreated',
+      'ai.export_ready',
     ),
   },
   feed: {

@@ -16,10 +16,16 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
     { icon: keyof typeof Ionicons.glyphMap; color: string }
   > = {
     caseComment: { icon: 'chatbubble', color: colors.primary[500] },
+    caseCommentReply: {
+      icon: 'chatbubble-ellipses',
+      color: colors.primary[500],
+    },
     discussionReply: { icon: 'chatbubbles', color: colors.secondary[500] },
     mention: { icon: 'at', color: colors.info },
-    caseUpdate: { icon: 'folder', color: colors.success },
     newMessage: { icon: 'mail', color: colors.warning },
+    recommendationApproved: { icon: 'checkmark-circle', color: colors.success },
+    reportCreated: { icon: 'alert-circle', color: colors.error },
+    'ai.export_ready': { icon: 'sparkles', color: colors.info },
   };
 
   const config = notificationConfig[notification.type] || {

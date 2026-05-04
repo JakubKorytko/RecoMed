@@ -4,7 +4,6 @@ type ChatMessagesProps = {
   status: APIStatusValue;
   messages: APITypes.Messages.Message[];
   otherUser: APITypes.User.User;
-  currentUserId?: number;
   onReportMessage: (messageId: number, senderId: number) => void;
 };
 

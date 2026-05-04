@@ -127,57 +127,11 @@ function ProfileScreen() {
   };
 
   const handleChangePassword = () => {
-    showModal({
-      title: content('privacyAndSecurity.changePassword'),
-      message: content('privacyAndSecurity.changePasswordMessage'),
-      icon: 'key-outline',
-      buttons: [
-        { text: content('privacyAndSecurity.cancel'), style: 'cancel' },
-        {
-          text: content('privacyAndSecurity.sendLink'),
-          primary: true,
-          onPress: () =>
-            showModal({
-              title: content('privacyAndSecurity.emailSent'),
-              message: content('privacyAndSecurity.emailSentMessage'),
-              icon: 'mail-outline',
-              iconColor: colors.success,
-              buttons: [
-                { text: content('privacyAndSecurity.ok'), primary: true },
-              ],
-            }),
-        },
-      ],
-    });
+    router.push('/account-security' as never);
   };
 
   const handleDeleteAccount = () => {
-    showModal({
-      title: content('privacyAndSecurity.deleteAccountTitle'),
-      message: content('privacyAndSecurity.deleteAccountConfirmationMessage'),
-      icon: 'warning',
-      iconColor: colors.error,
-      buttons: [
-        { text: content('privacyAndSecurity.cancel'), style: 'cancel' },
-        {
-          text: content('privacyAndSecurity.deleteAccount'),
-          style: 'destructive',
-          onPress: () =>
-            showModal({
-              title: content(
-                'privacyAndSecurity.deleteAccountConfirmationTitle',
-              ),
-              message: content(
-                'privacyAndSecurity.deleteAccountConfirmationContact',
-              ),
-              icon: 'mail-outline',
-              buttons: [
-                { text: content('privacyAndSecurity.ok'), primary: true },
-              ],
-            }),
-        },
-      ],
-    });
+    router.push('/account-security' as never);
   };
 
   const handleDataProtectionInfo = () => {

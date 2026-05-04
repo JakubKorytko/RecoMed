@@ -14,6 +14,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import { APIStatus, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
+import { subscribeToNotificationChanges } from '#app/Notifications/events';
 import type { APITypes } from '@api';
 
 const emptyStats = {
@@ -63,6 +64,12 @@ function HomeScreen() {
     void refetchNotifCount();
     void refetchStats();
   }, [pathname, refetchFeedData, refetchNotifCount, refetchStats]);
+
+  useEffect(() => {
+    return subscribeToNotificationChanges(() => {
+      void refetchNotifCount();
+    });
+  }, [refetchNotifCount]);
 
   const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
     router.push(`/case/${caseData.id}`);

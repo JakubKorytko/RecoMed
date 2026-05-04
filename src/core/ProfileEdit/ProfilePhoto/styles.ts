@@ -25,6 +25,25 @@ const styles = StyleSheet.create({
   changePhotoText: {
     ...Typography.label.md,
   },
+  progressContainer: {
+    width: '100%',
+    alignItems: 'center',
+    gap: Sizes.spacing.xs,
+    marginBottom: Sizes.spacing.sm,
+  },
+  progressTrack: {
+    width: '100%',
+    height: 6,
+    borderRadius: 999,
+    overflow: 'hidden',
+  },
+  progressFill: {
+    height: '100%',
+    borderRadius: 999,
+  },
+  progressText: {
+    ...Typography.label.sm,
+  },
 });
 
 export default styles;

@@ -10,6 +10,14 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
 import { callAPI, useAPI } from '@api';
+import {
+  emitNotificationChange,
+  subscribeToNotificationChanges,
+} from '#app/Notifications/events';
+import {
+  countUnreadNotifications,
+  getNotificationRoute,
+} from '#app/Notifications/route';
 
 import type { APITypes } from '@api';
 
@@ -33,6 +41,12 @@ function NotificationsScreen() {
     }
   }, [APINotifications]);
 
+  useEffect(() => {
+    return subscribeToNotificationChanges(() => {
+      void refetchNotifications();
+    });
+  }, [refetchNotifications]);
+
   const onRefresh = async () => {
     setRefreshing(true);
     await refetchNotifications();
@@ -52,20 +66,11 @@ function NotificationsScreen() {
     setNotifications((prev) =>
       prev.map((n) => (n.id === notification.id ? { ...n, isRead: true } : n)),
     );
+    emitNotificationChange({ source: 'read', notification });
 
-    // Navigate based on type
-    switch (notification.type) {
-      case 'caseComment':
-      case 'caseUpdate':
-        router.push(`/case/${notification.relatedId}`);
-        break;
-      case 'discussionReply':
-      case 'mention':
-        router.push(`/discussion/${notification.relatedId}`);
-        break;
-      case 'newMessage':
-        router.push(`/chat/${notification.relatedId}`);
-        break;
+    const route = getNotificationRoute(notification);
+    if (route) {
+      router.push(route as Parameters<typeof router.push>[0]);
     }
   };
 
@@ -75,9 +80,10 @@ function NotificationsScreen() {
       body: undefined,
     });
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
+    emitNotificationChange({ source: 'read-all' });
   };
 
-  const unreadCount = notifications.filter((n) => !n.isRead).length;
+  const unreadCount = countUnreadNotifications(notifications);
 
   return (
     <View

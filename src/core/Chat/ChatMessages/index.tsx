@@ -11,14 +11,9 @@ function ChatMessages({
   status,
   messages,
   otherUser,
-  currentUserId,
   onReportMessage,
 }: ChatMessagesProps) {
   const listRef = useRef<FlatList<APITypes.Messages.Message>>(null);
-  const currentUserIdNormalized =
-    currentUserId !== undefined && currentUserId !== null
-      ? String(currentUserId)
-      : null;
 
   const shouldShowDate = (
     currentMsg: APITypes.Messages.Message,
@@ -43,10 +38,7 @@ function ChatMessages({
         renderItem={({ item, index }) => (
           <ChatMessageItem
             item={item}
-            isOwn={
-              currentUserIdNormalized !== null &&
-              String(item.senderId) === currentUserIdNormalized
-            }
+            isOwn={Boolean(item.isOwn)}
             showDate={shouldShowDate(item, messages[index - 1])}
             otherUser={otherUser}
             onReport={onReportMessage}
