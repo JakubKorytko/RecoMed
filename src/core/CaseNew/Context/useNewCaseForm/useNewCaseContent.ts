@@ -1,6 +1,6 @@
 import { useContent } from '@src/context/ContentContext';
 import type { APITypes } from '@api';
-import type { NewCaseLabels } from '#app/CaseNew/Context/useNewCaseForm.types';
+import type { NewCaseLabels } from '#app/CaseNew/Context/useNewCaseForm/types';
 
 function useNewCaseContent(isEditMode = false) {
   const { content, contentGroup } = useContent();

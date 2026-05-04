@@ -9,13 +9,15 @@ import {
 } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import useSubmitReport from '@components/ReportModal/useSubmitReport';
 import styles from './styles';
+import type { BanDuration } from '#app/Moderation/shared.types';
 import type { ReportModalProps } from '@components/ReportModal/types';
 
 function ReportModal({
   visible,
   onClose,
-  onSubmit,
+  reportTarget,
   enableModerationActions = false,
 }: ReportModalProps) {
   const { colors } = useTheme();
@@ -24,9 +26,9 @@ function ReportModal({
   const [details, setDetails] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [removeAndResolve, setRemoveAndResolve] = useState(false);
-  const [banDuration, setBanDuration] = useState<
-    '' | '1w' | '2w' | '1m' | '3m' | 'permanent'
-  >('');
+  const [banDuration, setBanDuration] = useState<BanDuration | ''>('');
+
+  const submitReport = useSubmitReport(reportTarget);
 
   const reasons = useMemo(
     () => Object.values(contentGroup('common.reportReasons')),
@@ -49,7 +51,7 @@ function ReportModal({
   const handleSubmit = async () => {
     if (!selectedReason || submitting) return;
     setSubmitting(true);
-    await onSubmit(selectedReason, details.trim(), {
+    await submitReport(selectedReason, details.trim(), {
       removeAndResolve,
       banDuration: banDuration || undefined,
     });

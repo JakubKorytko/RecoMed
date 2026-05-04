@@ -1,15 +1,19 @@
+import type { BanDuration, ReportTarget } from '#app/Moderation/shared.types';
+
+type SubmitReport = (
+  reason: string,
+  details: string,
+  options?: {
+    removeAndResolve?: boolean;
+    banDuration?: BanDuration;
+  },
+) => Promise<void>;
+
 type ReportModalProps = {
   visible: boolean;
   onClose: () => void;
-  onSubmit: (
-    reason: string,
-    details: string,
-    options?: {
-      removeAndResolve?: boolean;
-      banDuration?: '1w' | '2w' | '1m' | '3m' | 'permanent';
-    },
-  ) => Promise<void>;
+  reportTarget: ReportTarget;
   enableModerationActions?: boolean;
 };
 
-export type { ReportModalProps };
+export type { ReportModalProps, SubmitReport };

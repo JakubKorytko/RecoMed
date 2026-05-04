@@ -1,6 +1,6 @@
 import React, { createContext, useContext } from 'react';
-import useNewCaseForm from '#app/CaseNew/Context/useNewCaseForm';
-import type { UseNewCaseFormReturn } from '#app/CaseNew/Context/useNewCaseForm.types';
+import useNewCaseForm from './useNewCaseForm';
+import type { UseNewCaseFormReturn } from './useNewCaseForm/types';
 import type { APITypes } from '@api';
 
 const CaseNewContext = createContext<UseNewCaseFormReturn | null>(null);

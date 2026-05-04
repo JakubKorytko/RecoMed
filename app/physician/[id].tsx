@@ -170,35 +170,6 @@ function PhysicianProfileScreen() {
     });
   };
 
-  const handleSubmitReport = async (reason: string, details: string) => {
-    if (!reportTarget) return;
-    const createResult = await callAPI('reports$createReport', {
-      body: {
-        targetType: reportTarget.targetType,
-        targetId: reportTarget.targetId,
-        reason,
-        details,
-      },
-    });
-    if (createResult.status === APIStatus.success) {
-      showModal({
-        title: content('common.reportSubmitted'),
-        message: content('common.reportSubmittedMessage'),
-        icon: 'checkmark-circle-outline',
-        iconColor: colors.success,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    showModal({
-      title: content('common.reportFailedTitle'),
-      message: content('common.reportFailedMessage'),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
-
   if (physicianStatus === APIStatus.success && !physician) {
     return (
       <View
@@ -313,7 +284,7 @@ function PhysicianProfileScreen() {
       <ReportModal
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}
-        onSubmit={handleSubmitReport}
+        reportTarget={reportTarget}
       />
     </View>
   );

@@ -6,80 +6,20 @@ import Storage from '@src/Storage';
 import { APIStatus, callAPI, ImageUploader } from '@api';
 import IMAGE_TYPE_ICONS from '#app/CaseNew/Context/helpers';
 import { initialState, reducer } from '#app/CaseNew/Context/state';
-import useNewCaseContent from '#app/CaseNew/Context/useNewCaseContent';
+import useNewCaseContent from './useNewCaseContent';
+import {
+  getSubmitErrorMessage,
+  mapCaseImageToDraft,
+  parsePatientAge,
+  createPendingImageDraft,
+} from './helpers';
 import type { APITypes } from '@api';
-import type { UploadedImage } from '#app/CaseNew/types';
 import type {
+  ExistingImageUpdatePayload,
   NewCaseActions,
-  NewCaseState,
+  NewCaseImagePayload,
   UseNewCaseFormReturn,
-} from '#app/CaseNew/Context/useNewCaseForm.types';
-
-type ExistingImageUpdatePayload = {
-  id: number;
-  delete?: boolean;
-  type?: APITypes.Cases.CaseImageType;
-  description?: string;
-  provenance?: Record<string, unknown>;
-};
-
-type NewCaseImagePayload = {
-  imageUrl: string;
-  type: APITypes.Cases.CaseImageType;
-  description: string;
-};
-
-const getSubmitErrorMessage = (state: NewCaseState) => {
-  if (!state.title.trim()) return 'cases.new.enterTitle' as const;
-  if (!state.description.trim()) return 'cases.new.enterDescription' as const;
-  if (!state.patientAge.trim()) return 'cases.new.enterAge' as const;
-  if (!/^\d+$/.test(state.patientAge.trim()))
-    return 'cases.new.enterAge' as const;
-  if (state.symptoms.length === 0)
-    return 'cases.new.addSymptomRequired' as const;
-  return null;
-};
-
-const mapCaseImageToDraft = (
-  image: APITypes.Cases.CaseImage,
-): UploadedImage => ({
-  id: `case-image-${image.id}`,
-  name: image.description || image.type,
-  type: image.type,
-  status: 'existing',
-  caseImageId: image.id,
-  remoteUrl: image.url,
-  mimeType: 'image/*',
-  progress: 1,
-});
-
-const createPendingImageDraft = (
-  asset: Awaited<ReturnType<typeof ImageUploader.pickImageFromLibrary>>,
-  type: APITypes.Cases.CaseImageType = 'photo',
-): UploadedImage | null => {
-  if (!asset) return null;
-
-  ImageUploader.validateUploadSize('caseAttachments', asset.size);
-
-  return {
-    id: `pending-image-${Date.now()}-${Math.random().toString(16).slice(2)}`,
-    name: asset.name,
-    type,
-    status: 'pending',
-    localUri: asset.uri,
-    fileSize: asset.size ?? undefined,
-    mimeType: asset.mimeType,
-    progress: 0,
-  };
-};
-
-const parsePatientAge = (value: string) => {
-  const normalized = value.trim();
-  if (!normalized) return null;
-  if (!/^\d+$/.test(normalized)) return null;
-  const parsed = Number.parseInt(normalized, 10);
-  return Number.isNaN(parsed) ? null : parsed;
-};
+} from './types';
 
 function useNewCaseForm(
   initialCase?: APITypes.Cases.MedicalCase | null,

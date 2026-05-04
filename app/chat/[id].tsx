@@ -14,58 +14,21 @@ import useChatActions from '#app/Chat/useChatActions';
 import useChatSocket from '#app/Chat/useChatSocket';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
-import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import { APIStatus, callAPI } from '@api';
 import styles from '#app/Chat/ChatScreen/styles';
+import { getOtherParticipant, upsertMessage } from '#app/Chat/helpers';
 import type { APITypes } from '@api';
 
 type URLParams = {
   id: string;
 };
 
-const upsertMessage = (
-  current: APITypes.Messages.Message[],
-  incoming: APITypes.Messages.Message,
-) => {
-  const existingIndex = current.findIndex(
-    (message) => message.id === incoming.id,
-  );
-
-  if (existingIndex === -1) {
-    return [...current, incoming].sort(
-      (left, right) =>
-        new Date(left.createdAt).getTime() -
-        new Date(right.createdAt).getTime(),
-    );
-  }
-
-  const next = [...current];
-  next[existingIndex] = {
-    ...next[existingIndex],
-    ...incoming,
-    isOwn: Boolean(next[existingIndex]?.isOwn || incoming.isOwn),
-  };
-  return next.sort(
-    (left, right) =>
-      new Date(left.createdAt).getTime() - new Date(right.createdAt).getTime(),
-  );
-};
-
-const getOtherParticipant = (
-  participants: APITypes.User.User[],
-  currentUserId?: number | null,
-) =>
-  participants.find((participant) => participant.id !== currentUserId) ??
-  participants[0] ??
-  null;
-
 function ChatScreen() {
   const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
   const { currentUser } = useDataBank();
-  const { showModal } = useModal();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -263,35 +226,6 @@ function ChatScreen() {
     }
   };
 
-  const handleSubmitReport = async (reason: string, details: string) => {
-    if (!reportTarget) return;
-    const createResult = await callAPI('reports$createReport', {
-      body: {
-        targetType: reportTarget.targetType,
-        targetId: reportTarget.targetId,
-        reason,
-        details,
-      },
-    });
-    if (createResult.status === APIStatus.success) {
-      showModal({
-        title: content('common.reportSubmitted'),
-        message: content('common.reportSubmittedMessage'),
-        icon: 'checkmark-circle-outline',
-        iconColor: colors.success,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    showModal({
-      title: content('common.reportFailedTitle'),
-      message: content('common.reportFailedMessage'),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
-
   const conversationStatus = loading ? APIStatus.loading : APIStatus.success;
 
   if (!otherUser && !loading) {
@@ -387,7 +321,7 @@ function ChatScreen() {
       <ReportModal
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}
-        onSubmit={handleSubmitReport}
+        reportTarget={reportTarget}
       />
     </KeyboardAvoidingView>
   );

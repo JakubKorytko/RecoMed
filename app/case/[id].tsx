@@ -126,49 +126,6 @@ function CaseDetailScreen() {
     setSelectedImage(null);
   };
 
-  const handleExportCase = async () => {
-    const result = await callAPI('cases$exportCase', { caseId: id });
-    if (result.status === APIStatus.success && result.value) {
-      try {
-        const exportPayload = JSON.stringify(result.value, null, 2);
-        const exportBlob = new Blob([exportPayload], {
-          type: 'application/json;charset=utf-8',
-        });
-        const downloadUrl = URL.createObjectURL(exportBlob);
-        const link = document.createElement('a');
-        link.href = downloadUrl;
-        link.download = `case-${id}-compliance-export.json`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(downloadUrl);
-      } catch (downloadError) {
-        console.error(
-          'Could not download compliance export JSON:',
-          downloadError,
-        );
-      }
-
-      showModal({
-        title: content('cases.exportSuccessTitle'),
-        message: content('cases.exportSuccessMessage', {
-          auditCount: result.value.auditEvents.length,
-        }),
-        icon: 'download-outline',
-        iconColor: colors.primary[500],
-        buttons: [{ text: 'OK', primary: true }],
-      });
-      return;
-    }
-    showModal({
-      title: content('cases.exportFailedTitle'),
-      message: content('cases.exportFailedMessage'),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: 'OK', primary: true }],
-    });
-  };
-
   const handleApproveRecommendation = async (recommendationId: number) => {
     const result = await callAPI('cases$approveRecommendation', {
       params: { caseId: id },
@@ -203,66 +160,6 @@ function CaseDetailScreen() {
       icon: 'alert-circle-outline',
       iconColor: colors.error,
       buttons: [{ text: 'OK', primary: true }],
-    });
-  };
-
-  const handleSubmitReport = async (
-    reason: string,
-    details: string,
-    options?: {
-      removeAndResolve?: boolean;
-      banDuration?: '1w' | '2w' | '1m' | '3m' | 'permanent';
-    },
-  ) => {
-    if (!reportTarget) return;
-    const createResult = await callAPI('reports$createReport', {
-      body: {
-        targetType: reportTarget.targetType,
-        targetId: reportTarget.targetId,
-        reason,
-        details,
-      },
-    });
-    if (
-      createResult.status === APIStatus.success &&
-      createResult.value &&
-      options?.removeAndResolve
-    ) {
-      await callAPI('reports$resolveReport', {
-        params: { reportId: createResult.value.id.toString() },
-        body: {
-          action: 'removed',
-          reason: details || reason,
-          category: 'moderation',
-        },
-      });
-      if (options.banDuration && reportTarget.targetAuthorId) {
-        await callAPI('user$banUser', {
-          params: { userId: reportTarget.targetAuthorId.toString() },
-          body: {
-            duration: options.banDuration,
-            reason: details || reason,
-            category: 'moderation',
-          },
-        });
-      }
-    }
-    if (createResult.status === APIStatus.success) {
-      showModal({
-        title: content('common.reportSubmitted'),
-        message: content('common.reportSubmittedMessage'),
-        icon: 'checkmark-circle-outline',
-        iconColor: colors.success,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    showModal({
-      title: content('common.reportFailedTitle'),
-      message: content('common.reportFailedMessage'),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: content('common.ok'), primary: true }],
     });
   };
 
@@ -348,13 +245,8 @@ function CaseDetailScreen() {
                 historyStatus={historyStatus}
                 recommendations={recommendations}
                 recommendationsStatus={recommendationsStatus}
-                currentUserRole={currentUser?.role}
-                currentUserId={currentUser?.id}
-                colors={colors}
-                content={content}
                 onApproveRecommendation={handleApproveRecommendation}
                 onStateTransition={handleStateTransition}
-                onExportCase={handleExportCase}
                 onOpenRecommendations={handleOpenRecommendations}
               />
 
@@ -403,7 +295,7 @@ function CaseDetailScreen() {
       <ReportModal
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}
-        onSubmit={handleSubmitReport}
+        reportTarget={reportTarget}
         enableModerationActions={
           currentUser?.role === 'admin' || currentUser?.role === 'moderator'
         }

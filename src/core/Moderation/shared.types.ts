@@ -1,3 +1,5 @@
+import type { APITypes } from '@api';
+
 type BanDuration = '1w' | '2w' | '1m' | '3m' | 'permanent';
 
 type BanUser = (
@@ -6,4 +8,10 @@ type BanUser = (
   options?: { reason?: string; category?: string },
 ) => Promise<void>;
 
-export type { BanUser, BanDuration };
+type ReportTarget = {
+  targetType: APITypes.Reports.ReportTargetType;
+  targetId: number;
+  targetAuthorId?: number;
+} | null;
+
+export type { BanUser, BanDuration, ReportTarget };

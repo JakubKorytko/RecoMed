@@ -1,6 +1,6 @@
 import type { APITypes } from '@api';
 import type { UploadedImage } from '#app/CaseNew/types';
-import type { NewCaseState } from '#app/CaseNew/Context/useNewCaseForm.types';
+import type { NewCaseState } from './useNewCaseForm/types';
 
 type NewCaseAction =
   | { type: 'reset' }

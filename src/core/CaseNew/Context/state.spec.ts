@@ -1,5 +1,5 @@
 import { reducer } from './state';
-import type { NewCaseState } from './useNewCaseForm.types';
+import type { NewCaseState } from './useNewCaseForm/types';
 
 const baseState: NewCaseState = {
   title: '',

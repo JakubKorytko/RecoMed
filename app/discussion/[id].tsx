@@ -149,66 +149,6 @@ function DiscussionDetailScreen() {
     }));
   };
 
-  const handleSubmitReport = async (
-    reason: string,
-    details: string,
-    options?: {
-      removeAndResolve?: boolean;
-      banDuration?: '1w' | '2w' | '1m' | '3m' | 'permanent';
-    },
-  ) => {
-    if (!reportTarget) return;
-    const createResult = await callAPI('reports$createReport', {
-      body: {
-        targetType: reportTarget.targetType,
-        targetId: reportTarget.targetId,
-        reason,
-        details,
-      },
-    });
-    if (
-      createResult.status === APIStatus.success &&
-      createResult.value &&
-      options?.removeAndResolve
-    ) {
-      await callAPI('reports$resolveReport', {
-        params: { reportId: createResult.value.id.toString() },
-        body: {
-          action: 'removed',
-          reason: details || reason,
-          category: 'moderation',
-        },
-      });
-      if (options.banDuration && reportTarget.targetAuthorId) {
-        await callAPI('user$banUser', {
-          params: { userId: reportTarget.targetAuthorId.toString() },
-          body: {
-            duration: options.banDuration,
-            reason: details || reason,
-            category: 'moderation',
-          },
-        });
-      }
-    }
-    if (createResult.status === APIStatus.success) {
-      showModal({
-        title: content('common.reportSubmitted'),
-        message: content('common.reportSubmittedMessage'),
-        icon: 'checkmark-circle-outline',
-        iconColor: colors.success,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    showModal({
-      title: content('common.reportFailedTitle'),
-      message: content('common.reportFailedMessage'),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
-
   const headerActions = useDiscussionHeaderActions({
     discussion,
     id,
@@ -368,7 +308,7 @@ function DiscussionDetailScreen() {
       <ReportModal
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}
-        onSubmit={handleSubmitReport}
+        reportTarget={reportTarget}
         enableModerationActions={
           currentUser?.role === 'admin' || currentUser?.role === 'moderator'
         }

@@ -96,9 +96,25 @@ type NewCaseActions = {
   ) => void;
 };
 
+type ExistingImageUpdatePayload = {
+  id: number;
+  delete?: boolean;
+  type?: APITypes.Cases.CaseImageType;
+  description?: string;
+  provenance?: Record<string, unknown>;
+};
+
+type NewCaseImagePayload = {
+  imageUrl: string;
+  type: APITypes.Cases.CaseImageType;
+  description: string;
+};
+
 export type {
   NewCaseLabels,
   NewCaseState,
   NewCaseActions,
   UseNewCaseFormReturn,
+  NewCaseImagePayload,
+  ExistingImageUpdatePayload,
 };

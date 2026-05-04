@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -16,9 +15,11 @@ import {
   isRecommendationApprover,
   isApprovalBlockedByWarning,
 } from '#app/CaseDetail/recommendationAccess';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
+import { useDataBank } from '@src/context/DataBankContext';
+import ExportCaseButton from '#app/Cases/CaseManagementPanels/ExportCaseButton';
 import type { APITypes, APIStatusValue } from '@api';
-import type { ContentFunction } from '@src/content/types';
-import type { ThemeColors } from '@src/theme/colors';
 
 type CaseManagementPanelsProps = {
   caseData: APITypes.Cases.MedicalCase;
@@ -26,13 +27,8 @@ type CaseManagementPanelsProps = {
   historyStatus: APIStatusValue;
   recommendations: APITypes.Cases.RecommendationDraft[] | null;
   recommendationsStatus: APIStatusValue;
-  currentUserRole?: string;
-  currentUserId?: number;
-  colors: ThemeColors;
-  content: ContentFunction;
   onApproveRecommendation: (recommendationId: number) => Promise<void>;
   onStateTransition: (toState: APITypes.Cases.CaseStatus) => Promise<void>;
-  onExportCase: () => Promise<void>;
   onOpenRecommendations: () => void;
 };
 
@@ -42,23 +38,21 @@ function CaseManagementPanels({
   historyStatus,
   recommendations,
   recommendationsStatus,
-  currentUserRole,
-  currentUserId,
-  colors,
-  content,
   onApproveRecommendation,
   onStateTransition,
-  onExportCase,
   onOpenRecommendations,
 }: CaseManagementPanelsProps) {
+  const { colors } = useTheme();
+  const { content } = useContent();
+  const { currentUser } = useDataBank();
+
   const canApprove = isRecommendationApprover({
-    role: currentUserRole,
-    currentUserId,
+    role: currentUser?.role,
+    currentUserId: currentUser?.id,
     caseData,
   });
-  const isAdmin = currentUserRole === 'admin';
-  const canExportCaseReport =
-    Platform.OS === 'web' && currentUserRole === 'admin';
+  const isAdmin = currentUser?.role === 'admin';
+
   const finalRecommendations = (recommendations ?? []).filter(
     (item) => item.isFinal && !item.hasOverrides,
   );
@@ -351,26 +345,10 @@ function CaseManagementPanels({
         </View>
       ) : null}
 
-      {canExportCaseReport ? (
-        <View style={styles.transitionsContainer}>
-          <TouchableOpacity
-            style={[
-              styles.exportButton,
-              {
-                backgroundColor: colors.primary[500],
-                borderColor: colors.primary[500],
-              },
-            ]}
-            onPress={() => {
-              void onExportCase();
-            }}
-          >
-            <Text style={[styles.exportButtonText, { color: '#FFFFFF' }]}>
-              {content('cases.exportCaseReport')}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      ) : null}
+      <ExportCaseButton
+        caseData={caseData}
+        currentUserRole={currentUser?.role}
+      />
     </>
   );
 }
@@ -448,18 +426,6 @@ const styles = StyleSheet.create({
   compactEmptyState: {
     paddingVertical: Sizes.spacing.lg,
     paddingHorizontal: Sizes.spacing.md,
-  },
-  exportButton: {
-    borderWidth: 1,
-    borderRadius: Sizes.borderRadius.md,
-    paddingHorizontal: Sizes.spacing.lg,
-    paddingVertical: Sizes.spacing.sm,
-    alignSelf: 'flex-start',
-    marginTop: Sizes.spacing.xs,
-  },
-  exportButtonText: {
-    ...Typography.label.md,
-    fontWeight: '700',
   },
 });
 
