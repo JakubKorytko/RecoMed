@@ -37,7 +37,7 @@ const termsOfService = {
     '• Podać dokładne informacje dotyczące swoich kwalifikacji.',
     '• Przejść proces weryfikacji.',
     '• Mieć co najmniej 21 lat.',
-    '• Posiadać uprawnienia do wykonywania zawodu lekarza.',
+    '• Mieć uprawnienia do wykonywania zawodu lekarza.',
     _,
     'Zastrzegamy sobie prawo do weryfikacji Twoich kwalifikacji i możemy zawiesić konta, które podają fałszywe informacje.',
   ),
@@ -53,7 +53,7 @@ const termsOfService = {
   professionalConduct: squash(
     `Podczas korzystania z ${values.appName}, zgadzasz się:`,
     _,
-    '• Zachowywać profesjonalne i szlachetne komunikację.',
+    '• Zachowywać profesjonalną i szlachetną komunikację.',
     '• Dostarczać dokładne i oparte na dowodach informacje.',
     '• Respektować poufność danych pacjenta w każdej chwili.',
     '• Nigdy nie dzielić się identyfikowalnymi informacjami pacjenta.',
@@ -90,7 +90,7 @@ const termsOfService = {
     '• Nie gwarantujemy dokładności treści użytkownika.',
     '• Nie jesteśmy odpowiedzialni za decyzje medyczne.',
     '• Nie jesteśmy odpowiedzialni za treści innych użytkowników.',
-    '• Odpowiedzialność ograniczona do największego zakresu, jakie wynika z prawa.',
+    '• Odpowiedzialność ograniczona do największego zakresu, który wynika z prawa.',
     '• Nie udzielamy porad medycznych ani diagnoz.',
   ),
   termination: squash(

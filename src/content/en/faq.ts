@@ -16,7 +16,7 @@ const faq = {
       question: 'How is my data protected?',
       answer: merge(
         `${values.appName} uses end-to-end encryption for all communications,`,
-        'AES-256 encryption for stored data, and maintains HIPAA-compliant infrastructure.',
+        'AES-256 encryption for stored data and maintains HIPAA-compliant infrastructure.',
         'We never sell your data and regularly conduct security audits.',
       ),
     },
@@ -44,7 +44,7 @@ const faq = {
     whatShouldIDoIfISeeInappropriateContent: {
       question: 'What should I do if I see inappropriate content?',
       answer: merge(
-        'Tap the three dots menu on any case, discussion, or message and select "Report".',
+        'Tap the three-dot menu on any case, discussion, or message and select "Report".',
         'Describe the issue and our moderation team will review it within 24 hours.',
       ),
     },

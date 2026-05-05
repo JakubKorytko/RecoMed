@@ -57,7 +57,7 @@ const FormField = ({
           {!error && !hint && <View />}
           {showCharCount && maxLength && (
             <Text style={[styles.charCount, { color: colors.text.tertiary }]}>
-              {(value as string)?.length || 0}/{maxLength}
+              {value?.length || 0}/{maxLength}
             </Text>
           )}
         </View>

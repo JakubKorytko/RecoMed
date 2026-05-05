@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI, useAPI } from '@api';
@@ -16,7 +16,7 @@ function OpenReports({
   busyBanTargetId,
 }: OpenReportsProps) {
   const {
-    value: openReports,
+    value: queue,
     status: queueStatus,
     refresh: refreshQueue,
   } = useAPI('reports$getReviewerQueue', {
@@ -35,7 +35,6 @@ function OpenReports({
   const [busyReportId, setBusyReportId] = useState<number | null>(null);
   const canRenderQueue =
     queueStatus === APIStatus.success || queueStatus === APIStatus.loading;
-  const queue = useMemo(() => openReports ?? [], [openReports]);
   const { colors } = useTheme();
 
   const resolveReport = async (
@@ -128,7 +127,7 @@ function OpenReports({
                       Reference: {report.targetUrl}
                     </Text>
                   ) : null}
-                  {typeof report.targetSnapshot?.content === 'string' ? (
+                  {typeof report.targetSnapshot.content === 'string' ? (
                     <Text
                       style={[
                         styles.cardMeta,

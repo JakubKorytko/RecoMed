@@ -93,12 +93,8 @@ const uploadMultipart = async <T>(
         return;
       }
 
-      if (typeof parsed === 'object' && parsed !== null) {
-        resolve(DjangoTransform.from(parsed) as T);
-        return;
-      }
-
-      resolve(parsed as T);
+      resolve(DjangoTransform.from(parsed) as T);
+      return;
     };
 
     xhr.onerror = () => {

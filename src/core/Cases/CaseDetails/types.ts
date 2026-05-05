@@ -1,0 +1,16 @@
+import type { APIStatusValue, APITypes } from '@api';
+import type { ReportTarget } from '#app/Moderation/shared.types';
+import type { ReplyingTo } from '#app/Cases/CaseComments/types';
+
+type CaseDetailsProps = {
+  caseData: APITypes.Cases.MedicalCase;
+  refreshCase: () => Promise<void>;
+  recommendations: APITypes.Cases.RecommendationDraft[] | null;
+  recommendationsStatus: APIStatusValue;
+  refreshRecommendations: () => Promise<void>;
+  setReportTarget: (target: ReportTarget) => void;
+  setSelectedImage: (image: APITypes.Cases.CaseImage | null) => void;
+  setReplyingTo: (replyingTo: ReplyingTo | null) => void;
+};
+
+export type { CaseDetailsProps };

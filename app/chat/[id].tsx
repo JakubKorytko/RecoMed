@@ -1,10 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import ApiStatusView from '@components/ApiStatusView';
-import Header from '@components/Header';
 import ReportModal from '@components/ReportModal';
 import ChatAttachmentPreview from '#app/Chat/ChatAttachmentPreview';
 import ChatComposer from '#app/Chat/ChatComposer';
@@ -12,13 +9,13 @@ import ChatHeader from '#app/Chat/ChatHeader';
 import ChatMessages from '#app/Chat/ChatMessages';
 import useChatActions from '#app/Chat/useChatActions';
 import useChatSocket from '#app/Chat/useChatSocket';
-import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
-import Sizes from '@src/theme/sizes';
 import { APIStatus, callAPI } from '@api';
 import styles from '#app/Chat/ChatScreen/styles';
-import { getOtherParticipant, upsertMessage } from '#app/Chat/helpers';
+import { getOtherParticipant } from '#app/Chat/helpers';
+import ChatBlockingView from '#app/Chat/ChatBlockingView';
+import type { SendMessageMethod } from '#app/Chat/ChatComposer/types';
 import type { APITypes } from '@api';
 
 type URLParams = {
@@ -31,7 +28,6 @@ function ChatScreen() {
   const { currentUser } = useDataBank();
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
-  const { content } = useContent();
   const handleBack = () => {
     const canGoBack =
       typeof (router as { canGoBack?: () => boolean }).canGoBack === 'function'
@@ -62,13 +58,13 @@ function ChatScreen() {
 
   const { handleAttachment, handleCall, handleMoreOptions } = useChatActions({
     otherUser,
-    conversationId: conversation?.id?.toString(),
+    conversationId: conversation?.id.toString(),
     setAttachment,
     setMessages,
     setConversation,
   });
   const { isConnected: isChatSocketConnected } = useChatSocket({
-    caseId: conversation?.id?.toString(),
+    caseId: conversation?.id.toString(),
     setMessages,
     enabled: Boolean(conversation?.id),
   });
@@ -81,7 +77,7 @@ function ChatScreen() {
     setOtherUser(null);
     const loadData = async () => {
       try {
-        if (id?.startsWith('new-')) {
+        if (id.startsWith('new-')) {
           const userId = id.replace('new-', '');
           const { value: user } = await callAPI('user$getUserById', {
             userId,
@@ -105,7 +101,6 @@ function ChatScreen() {
             const { value: msgs } = await callAPI('messages$getMessages', {
               conversationId: id,
             });
-            if (!isActive) return;
             setMessages(msgs ?? []);
           }
         } else {
@@ -114,8 +109,7 @@ function ChatScreen() {
       } catch (error) {
         console.error('Error loading chat:', error);
       } finally {
-        if (!isActive) return;
-        setLoading(false);
+        if (isActive) setLoading(false);
       }
     };
     void loadData();
@@ -134,7 +128,7 @@ function ChatScreen() {
   }, [conversation, currentUser?.id]);
 
   useEffect(() => {
-    if (!conversation?.id || id?.startsWith('new-')) {
+    if (!conversation?.id || id.startsWith('new-')) {
       return;
     }
     if (lastReadConversationIdRef.current === conversation.id) {
@@ -158,115 +152,44 @@ function ChatScreen() {
     })();
   }, [conversation?.id, id]);
 
-  const handleSend = async () => {
-    if ((!newMessage.trim() && !attachment) || sending || !currentUser) return;
+  const handleSend = (
+    tempMessage: APITypes.Messages.Message,
+    sendMessage: SendMessageMethod,
+  ) => {
+    const useOptimisticFallback = !isChatSocketConnected;
 
     setSending(true);
-    const messageContent = attachment
-      ? `${newMessage.trim()}${newMessage.trim() ? '\n' : ''}[Attachment: ${attachment.name}]`
-      : newMessage.trim();
     setNewMessage('');
     setAttachment(null);
 
-    const useOptimisticFallback = !isChatSocketConnected;
-    const tempId = -Date.now();
-    const tempMessage: APITypes.Messages.Message = {
-      id: tempId,
-      senderId: currentUser.id ?? 0,
-      content: messageContent,
-      status: 'sent',
-      createdAt: new Date().toISOString(),
-    };
     if (useOptimisticFallback) {
       setMessages((prev) => [...prev, tempMessage]);
     }
 
-    try {
-      let targetConversation = conversation;
-      if (!targetConversation && otherUser?.id) {
-        const startResult = await callAPI('messages$startConversation', {
-          params: undefined,
-          body: { userId: otherUser.id.toString() },
-        });
-        if (startResult.status === APIStatus.success && startResult.value) {
-          targetConversation = startResult.value;
-          setConversation(startResult.value);
-          router.replace(`/chat/${startResult.value.id}` as never);
+    sendMessage({
+      useOptimisticFallback,
+      tempMessage,
+      currentMessages: messages,
+      otherUserID: otherUser?.id,
+      conversation: conversation,
+      onNewConversation: setConversation,
+    })
+      .then(setMessages)
+      .catch((error) => {
+        console.error('Error sending a message:', error);
+        if (useOptimisticFallback) {
+          setMessages((prev) => prev.filter((m) => m.id !== tempMessage.id));
         }
-      }
-      if (!targetConversation) {
-        setMessages((prev) => prev.filter((m) => m.id !== tempId));
-        return;
-      }
-
-      const { value: sentMessage } = await callAPI('messages$sendMessage', {
-        params: {
-          conversationId: targetConversation.id.toString(),
-        },
-        body: {
-          content: messageContent,
-        },
+      })
+      .finally(() => {
+        setSending(false);
       });
-      if (sentMessage) {
-        setMessages((prev) =>
-          useOptimisticFallback
-            ? prev.map((m) => (m.id === tempId ? sentMessage : m))
-            : upsertMessage(prev, sentMessage),
-        );
-      } else if (useOptimisticFallback) {
-        setMessages((prev) => prev.filter((m) => m.id !== tempId));
-      }
-    } catch (error) {
-      console.error('Error sending message:', error);
-      if (useOptimisticFallback) {
-        setMessages((prev) => prev.filter((m) => m.id !== tempId));
-      }
-    } finally {
-      setSending(false);
-    }
   };
 
   const conversationStatus = loading ? APIStatus.loading : APIStatus.success;
 
-  if (!otherUser && !loading) {
-    return (
-      <View
-        style={[
-          styles.container,
-          { backgroundColor: colors.background.primary },
-        ]}
-      >
-        <Header title={content('chat.title')} showBack onBack={handleBack} />
-        <View style={styles.errorContainer}>
-          <Ionicons
-            name="alert-circle-outline"
-            size={64}
-            color={colors.neutral[500]}
-          />
-          <Text style={[styles.errorText, { color: colors.text.secondary }]}>
-            {content('chat.conversationNotFound')}
-          </Text>
-        </View>
-      </View>
-    );
-  }
-
   if (!otherUser) {
-    return (
-      <View
-        style={[
-          styles.container,
-          { backgroundColor: colors.background.primary },
-        ]}
-      >
-        <Header title={content('chat.title')} showBack onBack={handleBack} />
-        <ApiStatusView
-          status={APIStatus.loading}
-          placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
-          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
-        />
-      </View>
-    );
+    return <ChatBlockingView loading={loading} handleBack={handleBack} />;
   }
 
   return (
@@ -314,9 +237,7 @@ function ChatScreen() {
         bottomInset={insets.bottom}
         onAttach={handleAttachment}
         onChangeMessage={setNewMessage}
-        onSend={() => {
-          void handleSend();
-        }}
+        onSend={handleSend}
       />
       <ReportModal
         visible={reportTarget !== null}

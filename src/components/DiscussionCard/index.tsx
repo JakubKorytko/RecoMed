@@ -15,8 +15,7 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
   const { contentGroup, locale } = useContent();
 
   const categoryColors = getCategoryColors(colors);
-  const categoryStyle =
-    categoryColors[discussion.category] || categoryColors.general;
+  const categoryStyle = categoryColors[discussion.category];
   const categoryLabel = contentGroup('discussions.categories')[
     discussion.category
   ];

@@ -38,22 +38,30 @@ function CasesScreen() {
     value: cases,
     status: casesStatus,
     refresh: refetchCases,
-  } = useAPI('cases$getAllCases');
+  } = useAPI('cases$getAllCases', {
+    placeholder: [],
+  });
   const {
     value: myCases,
     status: myCasesStatus,
     refresh: refetchMyCases,
-  } = useAPI('cases$getMyCases');
+  } = useAPI('cases$getMyCases', {
+    placeholder: [],
+  });
   const {
     value: doctorQueueCases,
     status: doctorQueueStatus,
     refresh: refetchDoctorQueue,
-  } = useAPI('cases$getDoctorQueue');
+  } = useAPI('cases$getDoctorQueue', {
+    placeholder: [],
+  });
   const {
     value: urgentCases,
     status: urgentCasesStatus,
     refresh: refetchUrgentCases,
-  } = useAPI('cases$getUrgentCases');
+  } = useAPI('cases$getUrgentCases', {
+    placeholder: [],
+  });
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<SortFilter>('latest');
@@ -111,11 +119,6 @@ function CasesScreen() {
     ...contentGroup('cases.additionalFilters'),
   });
 
-  const safeCases = cases ?? [];
-  const safeMyCases = myCases ?? [];
-  const safeDoctorQueue = doctorQueueCases ?? [];
-  const safeUrgentCases = urgentCases ?? [];
-
   let casesListStatus = casesStatus;
   if (activeTab === 'myCases') {
     casesListStatus = myCasesStatus;
@@ -123,11 +126,11 @@ function CasesScreen() {
     casesListStatus = doctorQueueStatus;
   }
 
-  let visibleCases = safeCases;
+  let visibleCases = cases;
   if (activeTab === 'myCases') {
-    visibleCases = safeMyCases;
+    visibleCases = myCases;
   } else if (activeTab === 'doctorQueue') {
-    visibleCases = safeDoctorQueue;
+    visibleCases = doctorQueueCases;
   }
 
   const headerRightAction = userCanCreateCase
@@ -151,15 +154,15 @@ function CasesScreen() {
       tabs.map(([key, label]) => {
         let count: number;
         if (key === 'all') {
-          count = safeCases.length;
+          count = cases.length;
         } else if (key === 'myCases') {
-          count = safeMyCases.length;
+          count = myCases.length;
         } else {
-          count = safeCases.filter((c) => c.status === key).length;
+          count = cases.filter((c) => c.status === key).length;
         }
         return { key, label, count };
       }),
-    [safeCases, safeMyCases, tabs],
+    [cases, myCases, tabs],
   );
 
   const onFilterChange = useCallback(
@@ -178,7 +181,7 @@ function CasesScreen() {
     >
       <Header
         title={content('cases.medicalCases')}
-        subtitle={content('cases.sharedCases', safeCases.length)}
+        subtitle={content('cases.sharedCases', cases.length)}
         rightAction={headerRightAction}
       />
 
@@ -206,7 +209,7 @@ function CasesScreen() {
         </View>
 
         {urgentCasesStatus !== APIStatus.loading ? (
-          <UrgentCases onPress={urgentCasesOnPress} cases={safeUrgentCases} />
+          <UrgentCases onPress={urgentCasesOnPress} cases={urgentCases} />
         ) : null}
 
         {/* Status Tabs */}

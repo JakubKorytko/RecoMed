@@ -31,18 +31,6 @@ const createDarkModeModal = (
   buttons: [{ text: content('common.ok'), primary: true }],
 });
 
-const createSelectedLanguageModal = (
-  lang: string,
-  colors: ThemeColors,
-  content: ContentFunction,
-) => ({
-  title: content('profile.modals.languageUpdated'),
-  message: content('profile.modals.languageUpdatedMessage', lang),
-  icon: 'language' as const,
-  iconColor: colors.success,
-  buttons: [{ text: content('common.ok'), primary: true }],
-});
-
 const createSignedOutModal = (
   colors: ThemeColors,
   content: ContentFunction,
@@ -179,7 +167,6 @@ const createSignOutModal = ({
 export {
   createNotificationModal,
   createDarkModeModal,
-  createSelectedLanguageModal,
   createSignedOutModal,
   createDocumentsSubmittedModal,
   createPhotoUpdatedModal,

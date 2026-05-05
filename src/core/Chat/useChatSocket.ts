@@ -91,11 +91,9 @@ function useChatSocket({
                 }
                 break;
               case 'message':
-                if (payload.message) {
-                  setMessages((current) =>
-                    upsertMessages(current, [payload.message]),
-                  );
-                }
+                setMessages((current) =>
+                  upsertMessages(current, [payload.message]),
+                );
                 break;
               case 'typing':
               case 'ack':

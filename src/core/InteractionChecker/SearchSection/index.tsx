@@ -9,39 +9,10 @@ import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import refs from '@src/refs';
 import { shouldShowDrugCategories } from '@src/utils/featureFlags';
+import { CATEGORY_KEYS, filterDrugs } from '#app/DrugLookup/DrugList/helpers';
 import styles from './styles';
 import type { SearchSectionProps } from './types';
-
-const CATEGORY_KEYS = [
-  {
-    key: refs.drug.category.cardiovascular,
-    icon: 'heart-outline',
-    colorKey: 'cardiology',
-  },
-  {
-    key: refs.drug.category.antibiotics,
-    icon: 'medical-outline',
-    colorKey: 'success',
-  },
-  {
-    key: refs.drug.category.painRelief,
-    icon: 'bandage-outline',
-    colorKey: 'warning',
-  },
-  { key: refs.drug.category.diabetes, icon: 'water-outline', colorKey: 'info' },
-  {
-    key: refs.drug.category.mentalHealth,
-    icon: 'sad-outline',
-    colorKey: 'neurology',
-  },
-  {
-    key: refs.drug.category.respiratory,
-    icon: 'cloud-outline',
-    colorKey: 'internal',
-  },
-] as const;
 
 function SearchSection({
   searchQuery,
@@ -59,31 +30,11 @@ function SearchSection({
   const showDrugCategories = shouldShowDrugCategories();
   const categoryLabels = contentGroup('interactionChecker.categories');
   const searchResultsContent = contentGroup('interactionChecker.searchResults');
-  const visibleSearchResults = searchResults
-    .filter((drug) => !selectedDrugIds.includes(drug.id.toString()))
-    .filter((drug, index, list) => {
-      const key = [
-        drug.externalId?.trim() || '',
-        String(drug.id),
-        drug.name?.trim() || '',
-      ]
-        .filter(Boolean)
-        .join(':');
-
-      return (
-        index ===
-        list.findIndex((candidate) => {
-          const candidateKey = [
-            candidate.externalId?.trim() || '',
-            String(candidate.id),
-            candidate.name?.trim() || '',
-          ]
-            .filter(Boolean)
-            .join(':');
-          return candidateKey === key;
-        })
-      );
-    });
+  const visibleSearchResults = filterDrugs(
+    searchResults.filter(
+      (drug) => !selectedDrugIds.includes(drug.id.toString()),
+    ),
+  );
 
   const categories = CATEGORY_KEYS.map((cat) => ({
     ...cat,

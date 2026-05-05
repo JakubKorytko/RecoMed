@@ -4,7 +4,7 @@ type RecommendationsListProps = {
   caseData: APITypes.Cases.MedicalCase | null;
   startOverride: (draft: APITypes.Cases.RecommendationDraft) => void;
   canManage: boolean;
-  recommendations: APITypes.Cases.RecommendationDraft[] | null;
+  recommendations: APITypes.Cases.RecommendationDraft[];
   overrideTargetId: number | null;
   refreshAll: () => Promise<void>;
   clearDraftEditor: () => void;

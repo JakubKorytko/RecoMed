@@ -20,10 +20,10 @@ const privacyAndSecurity = {
   ),
   changePassword: 'Zmień hasło',
   changePasswordMessage:
-    'Link resetowania hasła zostanie wysłany na Twoją pocztę elektronną.',
+    'Link resetowania hasła zostanie wysłany na Twoją pocztę elektroniczną.',
   emailSent: 'Email wysłany',
   emailSentMessage:
-    'Sprawdź swoją pocztę elektronną na link resetowania hasła.',
+    'Sprawdź swoją pocztę elektroniczną na link resetowania hasła.',
   activeSessionsHeader: 'Jesteś obecnie zalogowany na:',
   activeSessionsItem: ({
     device,
@@ -85,7 +85,7 @@ const privacyAndSecurity = {
     'Usuwanie przypadków korzysta z soft-delete, aby zachować historię audytu, a rekordy z blokadą prawną są pomijane przez retencje.',
   ),
   consentAndDeidentificationMessage: merge(
-    'Rekordy przypadów zawieraja flagi zgody na udostepnianie oraz anonimizacji do celów zgodności i kontrolowanego udostępniania.',
+    'Rekordy przypadków zawierają flagi zgody na udostępnianie oraz anonimizacji do celów zgodności i kontrolowanego udostępniania.',
     'Użytkownicy admin/compliance mogą eksportować raporty zgodności przypadku, jeśli mają uprawnienia.',
   ),
 } as const;

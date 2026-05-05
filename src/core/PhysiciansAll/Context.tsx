@@ -44,7 +44,9 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
     value: physicians,
     status: physiciansStatus,
     refresh: refetchPhysicians,
-  } = useAPI('user$getAllPhysicians');
+  } = useAPI('user$getAllPhysicians', {
+    placeholder: [],
+  });
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<FilterKey>('all');
@@ -53,11 +55,9 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
     showExtendedProfile ? 'reputation' : 'name',
   );
 
-  const safePhysicians = physicians ?? [];
-
   const filteredPhysicians = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase();
-    return safePhysicians
+    return physicians
       .filter((physician) => {
         if (
           selectedFilter !== 'all' &&
@@ -91,7 +91,7 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
             return 0;
         }
       });
-  }, [safePhysicians, searchQuery, selectedFilter, sortBy]);
+  }, [physicians, searchQuery, selectedFilter, sortBy]);
 
   const onlineCount = showExtendedProfile
     ? filteredPhysicians.filter((physician) => physician.isOnline).length
@@ -104,7 +104,7 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
 
   const labels: PhysiciansAllLabels = {
     title: content('physician.all.title'),
-    registered: content('physician.all.registered', safePhysicians.length),
+    registered: content('physician.all.registered', physicians.length),
     searchPlaceholder: content('physician.all.searchPlaceholder'),
     onlineText: showExtendedProfile
       ? content('physician.all.physiciansOnline', onlineCount)

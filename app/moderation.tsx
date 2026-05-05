@@ -60,7 +60,7 @@ function ModerationScreen() {
 
   const users = useMemo(
     () =>
-      (foundUsers ?? []).filter((user) => user.id !== currentUser?.id) as
+      foundUsers.filter((user) => user.id !== currentUser?.id) as
         | APITypes.User.User[]
         | [],
     [foundUsers, currentUser?.id],

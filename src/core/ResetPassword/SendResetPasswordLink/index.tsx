@@ -5,7 +5,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { APIStatus, callAPI } from '@api';
-import styles from './styles';
+import styles from '#app/ResetPassword/styles';
 import type { RequestErrors } from './types';
 
 function SendResetPasswordLink() {

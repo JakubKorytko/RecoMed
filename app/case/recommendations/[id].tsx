@@ -7,12 +7,10 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
-import Button from '@components/Button';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -22,6 +20,8 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import { isRecommendationManager } from '#app/CaseDetail/recommendationAccess';
 import RecommendationsList from '#app/Recommendations/RecommendationsList';
+import RecommendationsManager from '#app/Recommendations/RecommendationsManager';
+import type { DraftCard } from '#app/Recommendations/RecommendationsManager/types';
 import type { APITypes } from '@api';
 
 type URLParams = { id: string };
@@ -40,15 +40,18 @@ function RecommendationsScreen() {
     value: recommendations,
     status: recommendationsStatus,
     refresh: refreshRecommendations,
-  } = useAPI('cases$getRecommendations', { caseId: id });
+  } = useAPI('cases$getRecommendations', { caseId: id, placeholder: [] });
   const { value: reviewEvents, refresh: refreshReviewEvents } = useAPI(
     'cases$getRecommendationEvents',
-    { caseId: id },
+    { caseId: id, placeholder: [] },
   );
-  const [newDraftText, setNewDraftText] = useState('');
-  const [newDraftRationale, setNewDraftRationale] = useState('');
-  const [editorMode, setEditorMode] = useState<'create' | 'override'>('create');
-  const [overrideTargetId, setOverrideTargetId] = useState<number | null>(null);
+  const [draftCard, setDraftCard] = useState<DraftCard>({
+    text: '',
+    rationale: '',
+    overrideTargetId: null,
+    mode: 'create',
+  });
+
   const [draftCardY, setDraftCardY] = useState(0);
   const [isGenerating, setIsGenerating] = useState(false);
   const canManage = isRecommendationManager({
@@ -89,78 +92,27 @@ function RecommendationsScreen() {
     await refreshAll();
   };
 
-  const handleCreateDoctorDraft = async () => {
-    if (!newDraftText.trim()) return;
-    const result = await callAPI('cases$createRecommendation', {
-      params: { caseId: id },
-      body: {
-        text: newDraftText.trim(),
-        rationale: newDraftRationale.trim(),
-        confidence: 0.8,
-        citations: [],
-        modelMeta: { source: 'manual-doctor' },
-        sourceTimestamps: [],
-        createdBy: 'doctor',
-      },
-    });
-    if (result.status !== APIStatus.success) {
-      notifyFailure(content('cases.workflowUpdateFailedMessage'));
-      return;
-    }
-    setNewDraftText('');
-    setNewDraftRationale('');
-    await refreshAll();
-  };
-
   const clearDraftEditor = () => {
-    setEditorMode('create');
-    setOverrideTargetId(null);
-    setNewDraftText('');
-    setNewDraftRationale('');
+    setDraftCard({
+      mode: 'create',
+      overrideTargetId: null,
+      text: '',
+      rationale: '',
+    });
   };
 
   const startOverride = (draft: APITypes.Cases.RecommendationDraft) => {
-    setEditorMode('override');
-    setOverrideTargetId(draft.id);
-    setNewDraftText(draft.text ?? '');
-    setNewDraftRationale(draft.rationale ?? '');
+    setDraftCard({
+      mode: 'override',
+      overrideTargetId: draft.id,
+      text: draft.text,
+      rationale: draft.rationale,
+    });
+
     scrollRef.current?.scrollTo({
       y: Math.max(draftCardY - Sizes.spacing.lg, 0),
       animated: true,
     });
-  };
-
-  const submitOverride = async () => {
-    if (!overrideTargetId || !newDraftText.trim()) return;
-    const current = (recommendations ?? []).find(
-      (item) => item.id === overrideTargetId,
-    );
-    if (
-      current &&
-      current.text.trim() === newDraftText.trim() &&
-      (current.rationale || '').trim() === newDraftRationale.trim()
-    ) {
-      notifyFailure('Override must include at least one meaningful change.');
-      return;
-    }
-    const result = await callAPI('cases$overrideRecommendation', {
-      params: { caseId: id },
-      body: {
-        recommendationId: overrideTargetId,
-        text: newDraftText.trim(),
-        rationale:
-          newDraftRationale.trim() ||
-          'Doctor override from recommendation review screen',
-        confidence: 1,
-        citations: ['doctor-override-note'],
-      },
-    });
-    if (result.status !== APIStatus.success) {
-      notifyFailure(content('cases.workflowUpdateFailedMessage'));
-      return;
-    }
-    clearDraftEditor();
-    await refreshAll();
   };
 
   const headerActions = canManage
@@ -210,119 +162,24 @@ function RecommendationsScreen() {
               startOverride={startOverride}
               canManage={canManage}
               recommendations={recommendations}
-              overrideTargetId={overrideTargetId}
+              overrideTargetId={draftCard.overrideTargetId}
               refreshAll={refreshAll}
               clearDraftEditor={clearDraftEditor}
               id={id}
             />
 
             {canManage ? (
-              <>
-                <View
-                  style={[
-                    styles.card,
-                    { backgroundColor: colors.background.secondary },
-                  ]}
-                  onLayout={(event) =>
-                    setDraftCardY(event.nativeEvent.layout.y)
-                  }
-                >
-                  <Text
-                    style={[
-                      styles.sectionTitle,
-                      { color: colors.text.primary },
-                    ]}
-                  >
-                    {editorMode === 'override'
-                      ? 'Override Selected Recommendation'
-                      : 'Create Doctor Draft'}
-                  </Text>
-                  <TextInput
-                    style={[
-                      styles.input,
-                      {
-                        borderColor: colors.border.default,
-                        color: colors.text.primary,
-                      },
-                    ]}
-                    placeholder="Draft recommendation text"
-                    placeholderTextColor={colors.text.secondary}
-                    value={newDraftText}
-                    onChangeText={setNewDraftText}
-                    multiline
-                  />
-                  <TextInput
-                    style={[
-                      styles.input,
-                      {
-                        borderColor: colors.border.default,
-                        color: colors.text.primary,
-                      },
-                    ]}
-                    placeholder="Rationale (optional)"
-                    placeholderTextColor={colors.text.secondary}
-                    value={newDraftRationale}
-                    onChangeText={setNewDraftRationale}
-                    multiline
-                  />
-                  <Button
-                    title={
-                      editorMode === 'override' ? 'Override' : 'Save Draft'
-                    }
-                    onPress={() => {
-                      if (editorMode === 'override') {
-                        void submitOverride();
-                        return;
-                      }
-                      void handleCreateDoctorDraft();
-                    }}
-                    variant="primary"
-                    size="md"
-                    fullWidth
-                  />
-                  {editorMode === 'override' ? (
-                    <Button
-                      title="Cancel"
-                      onPress={clearDraftEditor}
-                      variant="outline"
-                      size="md"
-                      fullWidth
-                      style={styles.cancelButton}
-                    />
-                  ) : null}
-                </View>
-
-                <View
-                  style={[
-                    styles.card,
-                    { backgroundColor: colors.background.secondary },
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.sectionTitle,
-                      { color: colors.text.primary },
-                    ]}
-                  >
-                    Review Events
-                  </Text>
-                  <ScrollView
-                    style={styles.sectionList}
-                    nestedScrollEnabled
-                    showsVerticalScrollIndicator
-                  >
-                    {(reviewEvents ?? []).map((event) => (
-                      <Text
-                        key={event.id}
-                        style={[styles.meta, { color: colors.text.secondary }]}
-                      >
-                        {event.action} - {event.actor?.name ?? 'Unknown'} -{' '}
-                        {new Date(event.createdAt).toLocaleString()}
-                      </Text>
-                    ))}
-                  </ScrollView>
-                </View>
-              </>
+              <RecommendationsManager
+                recommendations={recommendations}
+                draftCard={draftCard}
+                setDraftCard={setDraftCard}
+                id={id}
+                refreshAll={refreshAll}
+                clearDraftEditor={clearDraftEditor}
+                notifyFailure={notifyFailure}
+                reviewEvents={reviewEvents}
+                setDraftCardY={setDraftCardY}
+              />
             ) : (
               <View
                 style={[
@@ -353,9 +210,6 @@ const styles = StyleSheet.create({
     maxWidth: 860,
     alignSelf: 'center',
   },
-  sectionList: {
-    maxHeight: 420,
-  },
   generatingCard: {
     borderRadius: Sizes.borderRadius.lg,
     padding: Sizes.spacing.md,
@@ -363,10 +217,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Sizes.spacing.sm,
-  },
-  sectionTitle: {
-    ...Typography.title.lg,
-    marginBottom: Sizes.spacing.sm,
   },
   card: {
     borderRadius: Sizes.borderRadius.lg,
@@ -376,18 +226,6 @@ const styles = StyleSheet.create({
   meta: {
     ...Typography.body.md,
     marginBottom: Sizes.spacing.xs,
-  },
-  cancelButton: {
-    marginTop: Sizes.spacing.sm,
-  },
-  input: {
-    borderWidth: 1,
-    borderRadius: Sizes.borderRadius.md,
-    padding: Sizes.spacing.md,
-    minHeight: 72,
-    marginBottom: Sizes.spacing.sm,
-    textAlignVertical: 'top',
-    ...Typography.body.md,
   },
 });
 

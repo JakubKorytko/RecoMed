@@ -6,14 +6,14 @@ import {
   shouldShowVerificationSection,
 } from './featureFlags';
 
-console.assert(parseBooleanFlag(undefined) === false);
-console.assert(parseBooleanFlag('true') === true);
-console.assert(parseBooleanFlag('TRUE') === true);
-console.assert(parseBooleanFlag('1') === true);
-console.assert(parseBooleanFlag('false') === false);
-console.assert(parseBooleanFlag('0') === false);
-console.assert(parseBooleanFlag('invalid', true) === true);
-console.assert(parseBooleanFlag('invalid', false) === false);
+console.assert(!parseBooleanFlag(undefined));
+console.assert(parseBooleanFlag('true'));
+console.assert(parseBooleanFlag('TRUE'));
+console.assert(parseBooleanFlag('1'));
+console.assert(!parseBooleanFlag('false'));
+console.assert(!parseBooleanFlag('0'));
+console.assert(parseBooleanFlag('invalid', true));
+console.assert(!parseBooleanFlag('invalid', false));
 
 console.assert(
   shouldShowAccountSecurityCopiedItems() === !shouldShowVerificationSection(),
@@ -21,4 +21,4 @@ console.assert(
 console.assert(
   shouldShowPrivacySecurityPage() === shouldShowVerificationSection(),
 );
-console.assert(shouldShowDrugCategories() === false);
+console.assert(!shouldShowDrugCategories());

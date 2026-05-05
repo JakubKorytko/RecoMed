@@ -49,7 +49,6 @@ const getOtherParticipant = (
   currentUserId?: number | null,
 ) =>
   participants.find((participant) => participant.id !== currentUserId) ??
-  participants[0] ??
-  null;
+  participants[0];
 
 export { getAttachmentIcon, getOtherParticipant, upsertMessage };

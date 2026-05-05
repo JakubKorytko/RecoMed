@@ -71,7 +71,7 @@ function BanUserSearch({
             variant="outline"
             onPress={() => {
               void banUser(user.id, duration, {
-                reason: 'Moderation action from panel',
+                reason: 'Moderation action from a panel',
                 category: 'moderation',
               });
             }}

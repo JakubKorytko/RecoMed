@@ -49,7 +49,7 @@ const chat = {
   callsNotAvailable: 'Calling is not yet available in this build.',
   actionFailedTitle: 'Action Failed',
   actionFailedMessage: 'We could not complete this action. Please try again.',
-  muteNotAvailable: 'Mute notifications is not yet available.',
+  muteNotAvailable: 'Mute notifications are not yet available.',
   clearChatNotAvailable: 'Clear chat is not yet available.',
   messages: {
     title: 'Messages',

@@ -28,10 +28,7 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
     'ai.export_ready': { icon: 'sparkles', color: colors.info },
   };
 
-  const config = notificationConfig[notification.type] || {
-    icon: 'notifications',
-    color: colors.neutral[400],
-  };
+  const config = notificationConfig[notification.type];
 
   return (
     <TouchableOpacity

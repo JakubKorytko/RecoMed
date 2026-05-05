@@ -35,6 +35,7 @@ module.exports = defineConfig([
             "ignoreRestSiblings": true
         }
       ],
+      "@typescript-eslint/no-unnecessary-condition": "error",
       // Disabled because of the React Compiler
       "react-hooks/exhaustive-deps": "off"
     },

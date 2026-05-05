@@ -30,7 +30,6 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
     color: Colors.text.secondary,
   },
-
   sectionList: {
     maxHeight: 320,
   },

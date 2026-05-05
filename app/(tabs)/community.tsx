@@ -33,12 +33,16 @@ function CommunityScreen() {
     value: discussions,
     status: discussionsStatus,
     refresh: refetchDiscussions,
-  } = useAPI('discussions$getAllDiscussions');
+  } = useAPI('discussions$getAllDiscussions', {
+    placeholder: [],
+  });
   const {
     value: physicians,
     status: physiciansStatus,
     refresh: refetchPhysicians,
-  } = useAPI('user$getAllPhysicians');
+  } = useAPI('user$getAllPhysicians', {
+    placeholder: [],
+  });
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { content, contentGroup } = useContent();
@@ -55,9 +59,6 @@ function CommunityScreen() {
   const handlePhysicianPress = (physician: APITypes.User.User) => {
     router.push(`/physician/${physician.id}`);
   };
-
-  const discussionItems = discussions ?? [];
-  const physicianItems = physicians ?? [];
 
   return (
     <View
@@ -130,7 +131,7 @@ function CommunityScreen() {
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={styles.physiciansScroll}
               >
-                {physicianItems
+                {physicians
                   .filter((p) => p.isOnline)
                   .slice(0, 6)
                   .map((physician) => (
@@ -153,8 +154,8 @@ function CommunityScreen() {
             label: value,
             count:
               key === 'all'
-                ? discussionItems.length
-                : discussionItems.filter((d) => d.category === key).length,
+                ? discussions.length
+                : discussions.filter((d) => d.category === key).length,
           }))}
           activeTab={activeTab}
           onTabChange={(key: string) =>
@@ -175,7 +176,7 @@ function CommunityScreen() {
           placeholderCount={2}
         >
           <CommunityDiscussions
-            discussions={discussionItems}
+            discussions={discussions}
             activeTab={activeTab}
             searchQuery={searchQuery}
           />

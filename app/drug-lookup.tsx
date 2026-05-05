@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import Header from '@components/Header';
 import LoadingSpinner from '@components/LoadingSpinner';
@@ -16,6 +16,7 @@ import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { shouldShowDrugCategories } from '@src/utils/featureFlags';
 import { APIStatus, callAPI } from '@api';
+import useSearchHandler from '#app/Drugs/useSearchHandler';
 import type { APITypes } from '@api';
 
 function DrugLookupScreen() {
@@ -25,16 +26,9 @@ function DrugLookupScreen() {
   const searchResultsContent = contentGroup('drugLookup.searchResults');
   const showDrugCategories = shouldShowDrugCategories();
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searching, setSearching] = useState(false);
-  const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
-    [],
-  );
-  const [selectedCategory, setSelectedCategory] =
-    useState<APITypes.Drugs.DrugCategory | null>(null);
+  const [searchModel, setSearchModel] = useSearchHandler();
+
   const [recentSearchesRefreshKey, setRecentSearchesRefreshKey] = useState(0);
-  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const searchRequestIdRef = useRef(0);
 
   const refreshRecentSearches = () => {
     setRecentSearchesRefreshKey((prev) => prev + 1);
@@ -67,71 +61,12 @@ function DrugLookupScreen() {
     }
   };
 
-  const handleSearch = async (
-    query: string,
-    options?: { persistRecent?: boolean },
-  ) => {
-    if (showDrugCategories) {
-      setSelectedCategory(null);
-    }
-
-    const normalized = query.trim();
-    if (normalized.length < 1) {
-      setSearchResults([]);
-      return;
-    }
-
-    const requestId = ++searchRequestIdRef.current;
-    setSearching(true);
-    try {
-      const { value: results } = await callAPI('drugs$searchDrugs', {
-        query: normalized,
-      });
-      if (requestId !== searchRequestIdRef.current) {
-        return;
-      }
-      setSearchResults(results ?? []);
-      if (options?.persistRecent) {
-        await persistRecentSearch(normalized);
-      }
-    } catch (error) {
-      console.error('Error searching drugs:', error);
-    } finally {
-      if (requestId === searchRequestIdRef.current) {
-        setSearching(false);
-      }
-    }
-  };
-
-  useEffect(() => {
-    if (searchDebounceRef.current) {
-      clearTimeout(searchDebounceRef.current);
-      searchDebounceRef.current = null;
-    }
-
-    const normalized = searchQuery.trim();
-    if (!normalized) {
-      searchRequestIdRef.current += 1;
-      setSearching(false);
-      setSearchResults([]);
-      return;
-    }
-
-    searchDebounceRef.current = setTimeout(() => {
-      void handleSearch(normalized);
-    }, 300);
-
-    return () => {
-      if (searchDebounceRef.current) {
-        clearTimeout(searchDebounceRef.current);
-        searchDebounceRef.current = null;
-      }
-    };
-  }, [searchQuery]);
-
   const handleDrugSelect = async (drug: APITypes.Drugs.DrugInfo) => {
-    setSearchQuery('');
-    setSearchResults([]);
+    setSearchModel((model) => ({
+      ...model,
+      query: '',
+      results: [],
+    }));
     await persistRecentSearch(drug.name);
 
     const externalId = drug.setId || drug.externalId?.trim();
@@ -150,23 +85,25 @@ function DrugLookupScreen() {
   const handleCategorySelect = async (
     category: APITypes.Drugs.DrugCategory,
   ) => {
-    setSelectedCategory(category);
-    setSearching(true);
+    setSearchModel((model) => ({
+      ...model,
+      category,
+      searching: true,
+    }));
     try {
       const { value: results } = await callAPI('drugs$getDrugsByCategory', {
         category,
       });
-      setSearchResults(results ?? []);
+      setSearchModel((model) => ({ ...model, results: results ?? [] }));
     } catch (error) {
       console.error('Error fetching category:', error);
     } finally {
-      setSearching(false);
+      setSearchModel((model) => ({ ...model, searching: false }));
     }
   };
 
   const handleBackFromCategory = () => {
-    setSelectedCategory(null);
-    setSearchResults([]);
+    setSearchModel((model) => ({ ...model, results: [], category: null }));
   };
 
   return (
@@ -188,16 +125,9 @@ function DrugLookupScreen() {
         {/* Search */}
         <View style={styles.searchContainer}>
           <SearchBar
-            value={searchQuery}
-            onChangeText={(text) => {
-              setSearchQuery(text);
-            }}
-            onSubmit={() => {
-              if (searchDebounceRef.current) {
-                clearTimeout(searchDebounceRef.current);
-                searchDebounceRef.current = null;
-              }
-              void handleSearch(searchQuery, { persistRecent: true });
+            value={searchModel.query}
+            onChangeText={(query) => {
+              setSearchModel((model) => ({ ...model, query }));
             }}
             placeholder={content('drugLookup.searchPlaceholder')}
             autoFocus
@@ -205,16 +135,16 @@ function DrugLookupScreen() {
         </View>
 
         {/* Loading */}
-        {searching && (
+        {searchModel.searching && (
           <View style={styles.loadingContainer}>
             <LoadingSpinner message={content('drugLookup.searching')} />
           </View>
         )}
 
-        {!searching &&
-          searchQuery.length > 0 &&
-          searchResults.length === 0 &&
-          !selectedCategory && (
+        {!searchModel.searching &&
+          searchModel.query.length > 0 &&
+          searchModel.results.length === 0 &&
+          !searchModel.category && (
             <EmptyState
               icon="search-outline"
               title={searchResultsContent.noResults}
@@ -222,17 +152,20 @@ function DrugLookupScreen() {
             />
           )}
 
-        {searchResults.length > 0 && !selectedCategory && (
-          <DrugList drugs={searchResults} onDrugSelect={handleDrugSelect} />
+        {searchModel.results.length > 0 && !searchModel.category && (
+          <DrugList
+            drugs={searchModel.results}
+            onDrugSelect={handleDrugSelect}
+          />
         )}
 
-        {searchQuery.length === 0 && !selectedCategory && (
+        {searchModel.query.length === 0 && !searchModel.category && (
           <>
             <View style={styles.section}>
               <SectionTitle title={content('drugLookup.recentSearches')} />
               <RecentSearches
                 onSearch={(query) => {
-                  setSearchQuery(query);
+                  setSearchModel((model) => ({ ...model, query }));
                 }}
                 onDeleteSearch={(query) => {
                   void removeRecentSearch(query);
@@ -254,11 +187,11 @@ function DrugLookupScreen() {
           </>
         )}
 
-        {showDrugCategories && selectedCategory && (
+        {showDrugCategories && searchModel.category && (
           <CategoryResults
-            category={selectedCategory}
-            searching={searching}
-            results={searchResults}
+            category={searchModel.category}
+            searching={searchModel.searching}
+            results={searchModel.results}
             onBack={handleBackFromCategory}
             onDrugSelect={handleDrugSelect}
           />

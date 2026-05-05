@@ -16,7 +16,7 @@ const privacyAndSecurity = {
   yourDataIsProtected: 'Your Data is Protected',
   yourDataIsProtectedMessage: merge(
     `${values.appName} uses industry-standard encryption and security practices to protect your data.`,
-    'We are HIPAA compliant and never sell your personal information.',
+    'We are HIPAA-compliant and never sell your personal information.',
   ),
   changePassword: 'Change Password',
   changePasswordMessage:

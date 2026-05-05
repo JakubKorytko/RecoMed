@@ -59,7 +59,7 @@ type OptionsArg<T extends keyof APIMethods, O> =
  * Hook for API calls with strong inference.
  *
  * Overload rules:
- * - `options` is optional only when the API params are an empty object.
+ * - `options` are optional only when the API params are an empty object.
  * - If `placeholder` is provided, `value` is non-nullable.
  * - If `weak: true`, the request is deferred until params are fully defined.
  *
@@ -75,6 +75,8 @@ type OptionsArg<T extends keyof APIMethods, O> =
  * - `refresh`: retry function
  */
 
+// Overload: NO options at all => value may be null
+function useAPI<const T extends keyof APIMethods>(api: T): APIHookReturn<T>;
 // Overload: weak + placeholder => non-nullable value (when params are not ready yet).
 function useAPI<const T extends keyof APIMethods>(
   api: T,

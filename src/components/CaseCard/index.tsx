@@ -18,8 +18,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
   const statusColors = getStatusColors(colors);
   const currentStatusColors =
     statusColors[caseData.status] ?? statusColors.draft;
-  const statusLabel =
-    contentGroup('cases.status')[caseData.status] ?? caseData.status;
+  const statusLabel = contentGroup('cases.status')[caseData.status];
 
   return (
     <Card onPress={onPress} variant="default">

@@ -1,36 +1,15 @@
 import React from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { APIStatus } from '@api';
-import Button from '@components/Button';
-import EmptyState from '@components/EmptyState';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
-import {
-  isRecommendationApprover,
-  isApprovalBlockedByWarning,
-} from '#app/CaseDetail/recommendationAccess';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import ExportCaseButton from '#app/Cases/CaseManagementPanels/ExportCaseButton';
-import type { APITypes, APIStatusValue } from '@api';
-
-type CaseManagementPanelsProps = {
-  caseData: APITypes.Cases.MedicalCase;
-  historyEvents: APITypes.Cases.CaseWorkflowEvent[] | null;
-  historyStatus: APIStatusValue;
-  recommendations: APITypes.Cases.RecommendationDraft[] | null;
-  recommendationsStatus: APIStatusValue;
-  onApproveRecommendation: (recommendationId: number) => Promise<void>;
-  onStateTransition: (toState: APITypes.Cases.CaseStatus) => Promise<void>;
-  onOpenRecommendations: () => void;
-};
+import styles from '#app/Cases/CaseManagementPanels/CaseManagementRecommendationsList/styles';
+import CaseManagementRecommendationsList from '#app/Cases/CaseManagementPanels/CaseManagementRecommendationsList';
+import type { CaseManagementPanelsProps } from '#app/CaseDetail/CaseManagementPanels/types';
 
 function CaseManagementPanels({
   caseData,
@@ -45,24 +24,6 @@ function CaseManagementPanels({
   const { colors } = useTheme();
   const { content } = useContent();
   const { currentUser } = useDataBank();
-
-  const canApprove = isRecommendationApprover({
-    role: currentUser?.role,
-    currentUserId: currentUser?.id,
-    caseData,
-  });
-  const isAdmin = currentUser?.role === 'admin';
-
-  const finalRecommendations = (recommendations ?? []).filter(
-    (item) => item.isFinal && !item.hasOverrides,
-  );
-  const aiDraftRecommendations = (recommendations ?? []).filter(
-    (item) => item.createdBy === 'ai' && !item.isFinal && !item.hasOverrides,
-  );
-  const doctorDraftRecommendations = (recommendations ?? []).filter(
-    (item) =>
-      item.createdBy === 'doctor' && !item.isFinal && !item.hasOverrides,
-  );
 
   return (
     <>
@@ -95,207 +56,30 @@ function CaseManagementPanels({
         </Text>
       </View>
 
-      {recommendationsStatus === APIStatus.success && recommendations ? (
-        <>
-          <View style={styles.linkRow}>
-            <TouchableOpacity
-              style={[
-                styles.linkButton,
-                {
-                  backgroundColor: colors.primary[500] + '12',
-                  borderColor: colors.primary[500] + '35',
-                },
-              ]}
-              onPress={onOpenRecommendations}
-            >
-              <Text style={[styles.linkText, { color: colors.primary[400] }]}>
-                Open recommendation review
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          <View
-            style={[
-              styles.card,
-              { backgroundColor: colors.background.secondary },
-            ]}
-          >
-            <Text style={[styles.title, { color: colors.text.primary }]}>
-              {content('cases.finalRecommendations')}
-            </Text>
-            {finalRecommendations.length > 0 ? (
-              <ScrollView
-                style={styles.sectionList}
-                nestedScrollEnabled
-                showsVerticalScrollIndicator
-              >
-                {finalRecommendations.map((item) => (
-                  <View key={`final-${item.id}`} style={styles.row}>
-                    <Text
-                      style={[styles.action, { color: colors.text.primary }]}
-                    >
-                      {item.text}
-                    </Text>
-                    <Text
-                      style={[styles.meta, { color: colors.text.secondary }]}
-                    >
-                      {content('cases.approvedBy', {
-                        name: item.approvedBy?.name ?? 'Unknown',
-                      })}
-                    </Text>
-                  </View>
-                ))}
-              </ScrollView>
-            ) : (
-              <EmptyState
-                icon="checkmark-done-outline"
-                title="No final recommendation yet"
-                description="Approve a reviewed draft to publish the final clinical recommendation."
-                actionLabel="Open recommendation review"
-                onAction={onOpenRecommendations}
-                style={styles.compactEmptyState}
-              />
-            )}
-          </View>
-
-          <View
-            style={[
-              styles.card,
-              { backgroundColor: colors.background.secondary },
-            ]}
-          >
-            <Text style={[styles.title, { color: colors.text.primary }]}>
-              {content('cases.aiDraftRecommendations')}
-            </Text>
-            {aiDraftRecommendations.length > 0 ? (
-              <ScrollView
-                style={styles.sectionList}
-                nestedScrollEnabled
-                showsVerticalScrollIndicator
-              >
-                {aiDraftRecommendations.map((item) => (
-                  <View key={`ai-${item.id}`} style={styles.recommendationCard}>
-                    <Text
-                      style={[styles.action, { color: colors.text.primary }]}
-                    >
-                      {item.text}
-                    </Text>
-                    <Text
-                      style={[styles.meta, { color: colors.text.secondary }]}
-                    >
-                      {content('cases.confidenceLabel', {
-                        confidence: Math.round(item.confidence * 100),
-                      })}
-                    </Text>
-                    <Text
-                      style={[styles.meta, { color: colors.text.secondary }]}
-                    >
-                      {content(`cases.warningStates.${item.warningState}`)}
-                    </Text>
-                    {canApprove ? (
-                      <Button
-                        title={content('cases.approveRecommendation')}
-                        onPress={() => {
-                          void onApproveRecommendation(item.id);
-                        }}
-                        variant="primary"
-                        size="md"
-                        disabled={
-                          !isAdmin &&
-                          isApprovalBlockedByWarning(item.warningState)
-                        }
-                        style={styles.approveButton}
-                      />
-                    ) : null}
-                    {canApprove &&
-                    isApprovalBlockedByWarning(item.warningState) &&
-                    !isAdmin ? (
-                      <Text
-                        style={[styles.warningText, { color: colors.error }]}
-                      >
-                        Approval is blocked by warning state. Use override or
-                        escalation.
-                      </Text>
-                    ) : null}
-                  </View>
-                ))}
-              </ScrollView>
-            ) : (
-              <EmptyState
-                icon="sparkles-outline"
-                title="No AI drafts yet"
-                description="Generate or create a draft recommendation to start review."
-                actionLabel="Open recommendation review"
-                onAction={onOpenRecommendations}
-                style={styles.compactEmptyState}
-              />
-            )}
-          </View>
-
-          <View
-            style={[
-              styles.card,
-              { backgroundColor: colors.background.secondary },
-            ]}
-          >
-            <Text style={[styles.title, { color: colors.text.primary }]}>
-              {content('cases.doctorDraftRecommendations')}
-            </Text>
-            {doctorDraftRecommendations.length > 0 ? (
-              <ScrollView
-                style={styles.sectionList}
-                nestedScrollEnabled
-                showsVerticalScrollIndicator
-              >
-                {doctorDraftRecommendations.map((item) => (
-                  <View
-                    key={`doctor-${item.id}`}
-                    style={styles.recommendationCard}
-                  >
-                    <Text
-                      style={[styles.action, { color: colors.text.primary }]}
-                    >
-                      {item.text}
-                    </Text>
-                    <Text
-                      style={[styles.meta, { color: colors.text.secondary }]}
-                    >
-                      {content('cases.draftBy', {
-                        name: item.author?.name ?? 'Unknown',
-                      })}
-                    </Text>
-                  </View>
-                ))}
-              </ScrollView>
-            ) : (
-              <EmptyState
-                icon="create-outline"
-                title="No doctor drafts yet"
-                description="Doctor overrides and manual drafts will appear here."
-                actionLabel="Open recommendation review"
-                onAction={onOpenRecommendations}
-                style={styles.compactEmptyState}
-              />
-            )}
-          </View>
-        </>
-      ) : null}
+      {recommendationsStatus === APIStatus.success && recommendations && (
+        <CaseManagementRecommendationsList
+          recommendations={recommendations}
+          onApproveRecommendation={onApproveRecommendation}
+          onOpenRecommendations={onOpenRecommendations}
+          caseData={caseData}
+        />
+      )}
 
       <View
-        style={[styles.card, { backgroundColor: colors.background.secondary }]}
+        style={[styless.card, { backgroundColor: colors.background.secondary }]}
       >
-        <Text style={[styles.title, { color: colors.text.primary }]}>
+        <Text style={[styless.title, { color: colors.text.primary }]}>
           {content('cases.workflowHistory')}
         </Text>
         {historyStatus === APIStatus.success &&
         historyEvents &&
         historyEvents.length > 0 ? (
           historyEvents.map((event) => (
-            <View key={event.id} style={styles.historyRow}>
-              <Text style={[styles.action, { color: colors.text.primary }]}>
+            <View key={event.id} style={styless.historyRow}>
+              <Text style={[styless.action, { color: colors.text.primary }]}>
                 {content(`cases.workflowActions.${event.action}`)}
               </Text>
-              <Text style={[styles.meta, { color: colors.text.secondary }]}>
+              <Text style={[styless.meta, { color: colors.text.secondary }]}>
                 {event.fromState
                   ? `${event.fromState} -> ${event.toState}`
                   : event.toState}
@@ -303,28 +87,28 @@ function CaseManagementPanels({
             </View>
           ))
         ) : (
-          <Text style={[styles.meta, { color: colors.text.secondary }]}>
+          <Text style={[styless.meta, { color: colors.text.secondary }]}>
             {content('cases.workflowNoEvents')}
           </Text>
         )}
       </View>
 
       {caseData.allowedTransitions && caseData.allowedTransitions.length > 0 ? (
-        <View style={styles.transitionsContainer}>
+        <View style={styless.transitionsContainer}>
           <Text
             style={[
-              styles.title,
+              styless.title,
               { color: colors.text.primary, marginBottom: Sizes.spacing.sm },
             ]}
           >
             {content('cases.availableTransitions')}
           </Text>
-          <View style={styles.transitionButtonsRow}>
+          <View style={styless.transitionButtonsRow}>
             {caseData.allowedTransitions.map((nextState) => (
               <TouchableOpacity
                 key={nextState}
                 style={[
-                  styles.transitionButton,
+                  styless.transitionButton,
                   { borderColor: colors.border.default },
                 ]}
                 onPress={() => {
@@ -333,7 +117,7 @@ function CaseManagementPanels({
               >
                 <Text
                   style={[
-                    styles.transitionButtonText,
+                    styless.transitionButtonText,
                     { color: colors.primary[500] },
                   ]}
                 >
@@ -353,7 +137,7 @@ function CaseManagementPanels({
   );
 }
 
-const styles = StyleSheet.create({
+const styless = StyleSheet.create({
   card: {
     borderRadius: Sizes.borderRadius.lg,
     padding: Sizes.spacing.md,

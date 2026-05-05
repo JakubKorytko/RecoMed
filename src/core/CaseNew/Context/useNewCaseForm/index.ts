@@ -3,23 +3,23 @@ import { useEffect, useReducer } from 'react';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Storage from '@src/Storage';
-import { APIStatus, callAPI, ImageUploader } from '@api';
+import { APIStatus, ImageUploader } from '@api';
 import IMAGE_TYPE_ICONS from '#app/CaseNew/Context/helpers';
 import { initialState, reducer } from '#app/CaseNew/Context/state';
 import useNewCaseContent from './useNewCaseContent';
 import {
-  getSubmitErrorMessage,
   mapCaseImageToDraft,
   parsePatientAge,
   createPendingImageDraft,
+  buildCommonPayload,
+  buildExistingImagesPayload,
+  submitCase,
+  validateSubmission,
+  uploadPendingImages,
 } from './helpers';
 import type { APITypes } from '@api';
-import type {
-  ExistingImageUpdatePayload,
-  NewCaseActions,
-  NewCaseImagePayload,
-  UseNewCaseFormReturn,
-} from './types';
+import type { NewCaseActions, UseNewCaseFormReturn } from './types';
+import type { ContentPath } from '@src/content/types';
 
 function useNewCaseForm(
   initialCase?: APITypes.Cases.MedicalCase | null,
@@ -38,60 +38,55 @@ function useNewCaseForm(
 
   const [state, dispatch] = useReducer(reducer, initialState);
 
-  useEffect(() => {
+  const loadDraft = async () => {
     dispatch({ type: 'reset' });
 
     // Only load a local draft when we're in "create" mode (initialCase === null).
-    // If `initialCase` is `undefined` (edit requested but data pending) or an object
+    // If `initialCase` is `undefined` (edit requested but data is pending) or an object
     // (edit with data), skip loading local draft to avoid overwriting server data.
     if (initialCase !== null) return;
 
-    const loadDraft = async () => {
-      const draft = await Storage.getItem(Storage.keys.caseDraft);
-      if (!draft) return;
-      try {
-        const parsed = JSON.parse(draft) as Partial<typeof initialState>;
-        (Object.keys(parsed) as (keyof typeof initialState)[]).forEach(
-          (key) => {
-            const value = parsed[key];
-            if (value !== undefined) {
-              if (key === 'patientGender') {
-                dispatch({
-                  type: 'setPatientGender',
-                  value: value as APITypes.Cases.PatientGender,
-                });
-                return;
-              }
-              if (key === 'symptoms') {
-                dispatch({ type: 'setSymptoms', value: value as string[] });
-                return;
-              }
-              if (key === 'tags') {
-                dispatch({ type: 'setTags', value: value as string[] });
-                return;
-              }
-              if (key === 'uploadedImages') {
-                // Attachment queues are session-only to avoid stale images
-                // leaking into a future case after reload.
-                return;
-              }
-              dispatch({
-                type: 'setField',
-                field: key,
-                value: value as string | boolean,
-              });
-            }
-          },
-        );
-      } catch {
-        await Storage.removeItem(Storage.keys.caseDraft);
-      }
-    };
-    void loadDraft();
-  }, [initialCase?.id]);
+    const draft = await Storage.getItem(Storage.keys.caseDraft);
+    if (!draft) return;
+    try {
+      const parsed = JSON.parse(draft) as Partial<typeof initialState>;
+      (Object.keys(parsed) as (keyof typeof initialState)[]).forEach((key) => {
+        const value = parsed[key];
+        if (value !== undefined) {
+          if (key === 'patientGender') {
+            dispatch({
+              type: 'setPatientGender',
+              value: value as APITypes.Cases.PatientGender,
+            });
+            return;
+          }
+          if (key === 'symptoms') {
+            dispatch({ type: 'setSymptoms', value: value as string[] });
+            return;
+          }
+          if (key === 'tags') {
+            dispatch({ type: 'setTags', value: value as string[] });
+            return;
+          }
+          if (key === 'uploadedImages') {
+            // Attachment queues are session-only to avoid stale images
+            // leaking into a future case after reload.
+            return;
+          }
+          dispatch({
+            type: 'setField',
+            field: key,
+            value: value as string | boolean,
+          });
+        }
+      });
+    } catch {
+      await Storage.removeItem(Storage.keys.caseDraft);
+    }
+  };
 
-  // If initialCase is provided (edit mode), populate state with its values
-  useEffect(() => {
+  const fillCase = () => {
+    // If initialCase is provided (edit mode), populate state with its values
     if (!initialCase) return;
 
     dispatch({
@@ -110,24 +105,29 @@ function useNewCaseForm(
         consentToShare: Boolean(initialCase.consentToShare),
         isDeidentified: Boolean(initialCase.isDeidentified),
         legalHold: Boolean(initialCase.legalHold),
-        images: (initialCase.images ?? []).map(mapCaseImageToDraft),
+        images: initialCase.images.map(mapCaseImageToDraft),
       },
     });
-  }, [initialCase?.id]);
+  };
 
-  useEffect(() => {
+  const persistDraft = async () => {
     if (initialCase !== null) return;
 
-    const persistDraft = async () => {
-      const { uploadedImages: _uploadedImages, ...persistedState } = state;
-      const payload = {
-        ...persistedState,
-        submitting: false,
-      };
-      await Storage.setItem(Storage.keys.caseDraft, JSON.stringify(payload));
+    const { uploadedImages: _uploadedImages, ...persistedState } = state;
+    const payload = {
+      ...persistedState,
+      submitting: false,
     };
-    void persistDraft();
-  }, [state, initialCase?.id]);
+    await Storage.setItem(Storage.keys.caseDraft, JSON.stringify(payload));
+  };
+
+  useEffect(() => {
+    void loadDraft();
+    void fillCase();
+  }, [initialCase?.id]);
+
+  useEffect(() => void persistDraft(), [state, initialCase?.id]);
+
   const queuePickedImage = async (replaceImageId?: string) => {
     try {
       const asset = await ImageUploader.pickImageFromLibrary();
@@ -171,14 +171,6 @@ function useNewCaseForm(
     });
   };
 
-  const replaceImage = (id: string) => {
-    void queuePickedImage(id);
-  };
-
-  const removeImage = (id: string) => {
-    dispatch({ type: 'removeImage', id });
-  };
-
   const toggleSymptom = (symptom: string) => {
     dispatch({
       type: 'setSymptoms',
@@ -205,170 +197,27 @@ function useNewCaseForm(
     });
   };
 
-  const handleSubmit = async () => {
-    const submitErrorMessage = getSubmitErrorMessage(state);
+  const showValidationError = (messageKey: ContentPath) => {
+    showModal({
+      title: content('common.missingInformation'),
+      message: content(messageKey),
+      icon: 'alert-circle',
+      iconColor: colors.warning,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
 
-    if (!!submitErrorMessage) {
-      showModal({
-        title: content('common.missingInformation'),
-        message: content(submitErrorMessage),
-        icon: 'alert-circle',
-        iconColor: colors.warning,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
+  const showUploadFailedModal = () => {
+    showModal({
+      title: content('common.uploadFailedTitle'),
+      message: content('common.uploadFailedMessage'),
+      icon: 'alert-circle',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
 
-    dispatch({ type: 'setField', field: 'submitting', value: true });
-    const patientAge = parsePatientAge(state.patientAge);
-    if (patientAge === null) {
-      dispatch({ type: 'setField', field: 'submitting', value: false });
-      showModal({
-        title: content('common.missingInformation'),
-        message: content('cases.new.enterAge'),
-        icon: 'alert-circle',
-        iconColor: colors.warning,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    const isEditMode = Boolean(initialCase && initialCase.id);
-    const existingImagesPayload: ExistingImageUpdatePayload[] = isEditMode
-      ? state.uploadedImages.reduce<ExistingImageUpdatePayload[]>(
-          (accumulator, image) => {
-            if (image.status !== 'existing' || !image.caseImageId) {
-              return accumulator;
-            }
-
-            accumulator.push(
-              image.markedForRemoval
-                ? { id: image.caseImageId, delete: true }
-                : {
-                    id: image.caseImageId,
-                    type: image.type,
-                    description: image.name,
-                  },
-            );
-            return accumulator;
-          },
-          [],
-        )
-      : [];
-
-    const commonPayload = {
-      title: state.title.trim(),
-      description: state.description.trim(),
-      patientAge,
-      patientGender: state.patientGender,
-      symptoms: state.symptoms,
-      currentMedications: state.currentMedications
-        .split('\n')
-        .map((m) => m.trim())
-        .filter(Boolean),
-      diagnosis: state.diagnosis.trim() || undefined,
-      proposedTreatment: state.proposedTreatment.trim() || undefined,
-      tags: state.tags,
-      isUrgent: state.isUrgent,
-      consentToShare: state.consentToShare,
-      isDeidentified: state.isDeidentified,
-      legalHold: state.legalHold,
-    };
-
-    const result = isEditMode
-      ? await callAPI('cases$updateCase', {
-          params: { caseId: String(initialCase!.id) },
-          body: {
-            ...commonPayload,
-            images: existingImagesPayload,
-          },
-        })
-      : await callAPI('cases$createCase', {
-          params: undefined,
-          body: {
-            ...commonPayload,
-            images: [] as NewCaseImagePayload[],
-          },
-        });
-
-    if (result.status === APIStatus.success && result.value) {
-      const caseId = isEditMode
-        ? String(initialCase!.id)
-        : String(result.value.id);
-      const pendingUploads = state.uploadedImages.filter(
-        (image) => image.status === 'pending' && image.localUri,
-      );
-      let uploadFailed = false;
-
-      for (const pendingImage of pendingUploads) {
-        try {
-          dispatch({
-            type: 'updateImage',
-            id: pendingImage.id,
-            patch: { status: 'uploading', progress: 0 },
-          });
-
-          const asset = {
-            uri: pendingImage.localUri!,
-            name: pendingImage.name,
-            mimeType: pendingImage.mimeType ?? 'image/jpeg',
-            size: pendingImage.fileSize ?? null,
-          };
-
-          const extraFields = {
-            type: pendingImage.type,
-            description: pendingImage.name,
-          };
-
-          await ImageUploader.upload(
-            'caseAttachments',
-            {
-              asset,
-              extraFields,
-              params: {
-                caseId,
-              },
-            },
-            (progress) => {
-              dispatch({
-                type: 'updateImage',
-                id: pendingImage.id,
-                patch: { status: 'uploading', progress },
-              });
-            },
-          );
-
-          dispatch({
-            type: 'updateImage',
-            id: pendingImage.id,
-            patch: { status: 'uploaded', progress: 1 },
-          });
-        } catch (error) {
-          uploadFailed = true;
-          dispatch({
-            type: 'updateImage',
-            id: pendingImage.id,
-            patch: { status: 'failed', progress: 0 },
-          });
-          console.error('Case attachment upload failed', error);
-        }
-      }
-
-      await Storage.removeItem(Storage.keys.caseDraft);
-      dispatch({ type: 'setField', field: 'submitting', value: false });
-      if (uploadFailed) {
-        showModal({
-          title: content('common.uploadFailedTitle'),
-          message: content('common.uploadFailedMessage'),
-          icon: 'alert-circle',
-          iconColor: colors.error,
-          buttons: [{ text: content('common.ok'), primary: true }],
-        });
-      }
-      router.replace(`/case/${caseId}` as never);
-      return;
-    }
-
-    dispatch({ type: 'setField', field: 'submitting', value: false });
+  const showOfflineModal = () => {
     showModal({
       title: content('cases.new.draftSavedOfflineTitle'),
       message: content('cases.new.draftSavedOfflineMessage'),
@@ -378,8 +227,55 @@ function useNewCaseForm(
     });
   };
 
-  const handleBack = () => {
-    router.back();
+  const handleSubmit = async () => {
+    const error = validateSubmission(state);
+    if (error) {
+      showValidationError(error);
+      return;
+    }
+
+    dispatch({ type: 'setField', field: 'submitting', value: true });
+
+    const patientAge = parsePatientAge(state.patientAge)!;
+    const isEditMode = Boolean(initialCase?.id);
+
+    const commonPayload = buildCommonPayload(state, patientAge);
+    const existingImagesPayload = isEditMode
+      ? buildExistingImagesPayload(state.uploadedImages)
+      : [];
+
+    const result = await submitCase({
+      isEditMode,
+      initialCase,
+      commonPayload,
+      existingImagesPayload,
+    });
+
+    if (result.status !== APIStatus.success || !result.value) {
+      dispatch({ type: 'setField', field: 'submitting', value: false });
+      showOfflineModal();
+      return;
+    }
+
+    const caseId = isEditMode
+      ? String(initialCase!.id)
+      : String(result.value.id);
+
+    const uploadFailed = await uploadPendingImages({
+      images: state.uploadedImages,
+      caseId,
+      dispatch,
+    });
+
+    await Storage.removeItem(Storage.keys.caseDraft);
+
+    dispatch({ type: 'setField', field: 'submitting', value: false });
+
+    if (uploadFailed) {
+      showUploadFailedModal();
+    }
+
+    router.replace(`/case/${caseId}` as never);
   };
 
   const customSymptoms = state.symptoms.filter(
@@ -411,12 +307,16 @@ function useNewCaseForm(
       dispatch({ type: 'setField', field: 'legalHold', value }),
     fillCase: (payload) => dispatch({ type: 'fillCase', payload }),
     handleUploadImage,
-    replaceImage,
+    replaceImage: (id: string) => void queuePickedImage(id),
     toggleSymptom,
     addCustomSymptom,
     toggleTag,
-    removeImage,
-    handleBack,
+    removeImage: (id: string) => {
+      dispatch({ type: 'removeImage', id });
+    },
+    handleBack: () => {
+      router.back();
+    },
     handleSubmit,
   };
 

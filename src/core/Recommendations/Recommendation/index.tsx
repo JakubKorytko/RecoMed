@@ -36,12 +36,7 @@ function Recommendation({
     ? item.groundingContext
     : [];
   const citations = Array.isArray(item.citations) ? item.citations : [];
-  const modelMeta =
-    item.modelMeta && typeof item.modelMeta === 'object' ? item.modelMeta : {};
-  const provenance =
-    item.provenance && typeof item.provenance === 'object'
-      ? item.provenance
-      : {};
+  const { modelMeta, provenance } = item;
   const sourceTypes = contentGroup('cases.sourceTypes') as Record<
     string,
     string

@@ -49,7 +49,7 @@ function RecommendationsList({
   };
 
   const handleApprove = async (recommendationId: number) => {
-    const alreadyFinal = (recommendations ?? []).some(
+    const alreadyFinal = recommendations.some(
       (item) => item.id === recommendationId && item.isFinal,
     );
     if (alreadyFinal) {
@@ -70,7 +70,7 @@ function RecommendationsList({
 
   const pendingAIDrafts = useMemo(
     () =>
-      (recommendations ?? []).filter(
+      recommendations.filter(
         (item) =>
           item.createdBy === 'ai' && !item.isFinal && !item.hasOverrides,
       ),
@@ -78,17 +78,14 @@ function RecommendationsList({
   );
   const pendingDoctorDrafts = useMemo(
     () =>
-      (recommendations ?? []).filter(
+      recommendations.filter(
         (item) =>
           item.createdBy === 'doctor' && !item.isFinal && !item.hasOverrides,
       ),
     [recommendations],
   );
   const finalDrafts = useMemo(
-    () =>
-      (recommendations ?? []).filter(
-        (item) => item.isFinal && !item.hasOverrides,
-      ),
+    () => recommendations.filter((item) => item.isFinal && !item.hasOverrides),
     [recommendations],
   );
 

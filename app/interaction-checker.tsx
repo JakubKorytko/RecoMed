@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import Button from '@components/Button';
 import Header from '@components/Header';
@@ -12,6 +12,7 @@ import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
 import { useModal } from '@src/context/ModalContext';
 import { callAPI } from '@api';
+import useSearchHandler from '#app/Drugs/useSearchHandler';
 import type { APITypes } from '@api';
 
 function InteractionCheckerScreen() {
@@ -23,11 +24,6 @@ function InteractionCheckerScreen() {
   const [selectedDrugs, setSelectedDrugs] = useState<APITypes.Drugs.DrugInfo[]>(
     [],
   );
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState<APITypes.Drugs.DrugInfo[]>(
-    [],
-  );
-  const [searching, setSearching] = useState(false);
   const [checking, setChecking] = useState(false);
   const [interactions, setInteractions] = useState<
     APITypes.Drugs.InteractionResult[]
@@ -36,75 +32,27 @@ function InteractionCheckerScreen() {
   const [interactionCheckNotice, setInteractionCheckNotice] = useState<
     string | null
   >(null);
-  const [selectedCategory, setSelectedCategory] =
-    useState<APITypes.Drugs.DrugCategory | null>(null);
-  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const searchRequestIdRef = useRef(0);
 
-  const handleSearch = async (query: string) => {
-    setSelectedCategory(null);
-
-    const normalized = query.trim();
-    if (normalized.length < 1) {
-      setSearchResults([]);
-      return;
-    }
-
-    const requestId = ++searchRequestIdRef.current;
-    setSearching(true);
-    try {
-      const { value: results } = await callAPI('drugs$searchDrugs', {
-        query: normalized,
-      });
-      if (requestId !== searchRequestIdRef.current) {
-        return;
-      }
-      const filtered = results?.filter(
-        (drug) => !selectedDrugs.some((s) => s.id === drug.id),
-      );
-      setSearchResults(filtered ?? []);
-    } catch (error) {
-      console.error('Error searching drugs:', error);
-    } finally {
-      if (requestId === searchRequestIdRef.current) {
-        setSearching(false);
-      }
-    }
+  const filterSearchResults = (
+    results: APITypes.Drugs.DrugSearchResult[] | null,
+  ) => {
+    return results?.filter(
+      (drug) => !selectedDrugs.some((s) => s.id === drug.id),
+    );
   };
 
-  useEffect(() => {
-    if (searchDebounceRef.current) {
-      clearTimeout(searchDebounceRef.current);
-      searchDebounceRef.current = null;
-    }
-
-    const normalized = searchQuery.trim();
-    if (!normalized) {
-      searchRequestIdRef.current += 1;
-      setSearching(false);
-      setSearchResults([]);
-      return;
-    }
-
-    searchDebounceRef.current = setTimeout(() => {
-      void handleSearch(normalized);
-    }, 300);
-
-    return () => {
-      if (searchDebounceRef.current) {
-        clearTimeout(searchDebounceRef.current);
-        searchDebounceRef.current = null;
-      }
-    };
-  }, [searchQuery, selectedDrugs]);
+  const [searchModel, setSearchModel] = useSearchHandler(filterSearchResults);
 
   const handleCategorySelect = async (
     category: APITypes.Drugs.DrugCategory,
   ) => {
-    setSelectedCategory(category);
-    setSearchQuery('');
+    setSearchModel((model) => ({
+      ...model,
+      category,
+      query: '',
+      searching: true,
+    }));
     setInteractionCheckNotice(null);
-    setSearching(true);
     try {
       const { value: results } = await callAPI('drugs$getDrugsByCategory', {
         category,
@@ -112,17 +60,19 @@ function InteractionCheckerScreen() {
       const filtered = results?.filter(
         (drug) => !selectedDrugs.some((s) => s.id === drug.id),
       );
-      setSearchResults(filtered ?? []);
+      setSearchModel((model) => ({ ...model, results: filtered ?? [] }));
     } catch (error) {
       console.error('Error fetching category:', error);
     } finally {
-      setSearching(false);
+      setSearchModel((model) => ({
+        ...model,
+        searching: false,
+      }));
     }
   };
 
   const handleClearCategory = () => {
-    setSelectedCategory(null);
-    setSearchResults([]);
+    setSearchModel((model) => ({ ...model, results: [], category: null }));
     setInteractionCheckNotice(null);
   };
 
@@ -138,8 +88,11 @@ function InteractionCheckerScreen() {
       return;
     }
     setSelectedDrugs((prev) => [...prev, drug]);
-    setSearchQuery('');
-    setSearchResults([]);
+    setSearchModel((model) => ({
+      ...model,
+      query: '',
+      results: [],
+    }));
     setHasChecked(false);
     setInteractions([]);
     setInteractionCheckNotice(null);
@@ -265,13 +218,13 @@ function InteractionCheckerScreen() {
         />
 
         <SearchSection
-          searchQuery={searchQuery}
+          searchQuery={searchModel.query}
           onSearch={(query) => {
-            setSearchQuery(query);
+            setSearchModel((model) => ({ ...model, query }));
           }}
-          searching={searching}
-          searchResults={searchResults}
-          selectedCategory={selectedCategory}
+          searching={searchModel.searching}
+          searchResults={searchModel.results}
+          selectedCategory={searchModel.category}
           onCategorySelect={(category) => void handleCategorySelect(category)}
           onClearCategory={handleClearCategory}
           onAddDrug={handleAddDrug}

@@ -144,7 +144,7 @@ async function apiRequest<T extends object>(
   });
 
   if (!response.ok) {
-    let errorData: unknown = null;
+    let errorData: unknown;
     const contentType = response.headers.get('content-type');
     if (contentType?.includes('application/json')) {
       errorData = await response.json();

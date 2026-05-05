@@ -47,7 +47,7 @@ function DiscussionHeader({
     },
   };
 
-  const categoryStyle = categoryColors[category] || categoryColors.general;
+  const categoryStyle = categoryColors[category];
 
   return (
     <View style={styles.row}>

@@ -3,38 +3,9 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import refs from '@src/refs';
+import { CATEGORY_KEYS } from '#app/DrugLookup/DrugList/helpers';
 import styles from './styles';
 import type { CategoriesGridProps } from './types';
-
-const CATEGORY_KEYS = [
-  {
-    key: refs.drug.category.cardiovascular,
-    icon: 'heart-outline',
-    colorKey: 'cardiology',
-  },
-  {
-    key: refs.drug.category.antibiotics,
-    icon: 'medical-outline',
-    colorKey: 'success',
-  },
-  {
-    key: refs.drug.category.painRelief,
-    icon: 'bandage-outline',
-    colorKey: 'warning',
-  },
-  { key: refs.drug.category.diabetes, icon: 'water-outline', colorKey: 'info' },
-  {
-    key: refs.drug.category.mentalHealth,
-    icon: 'sad-outline',
-    colorKey: 'neurology',
-  },
-  {
-    key: refs.drug.category.respiratory,
-    icon: 'cloud-outline',
-    colorKey: 'internal',
-  },
-] as const;
 
 function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
   const { colors } = useTheme();

@@ -8,7 +8,7 @@ const privacyAndPolicy = {
   title: 'Polityka prywatności',
   lastUpdated: `Ostatnia aktualizacja: ${lastUpdated}`,
   introduction: merge(
-    `${values.appName} („my", „nasz", „nas") jest zobowiązany do ochrony Twojej prywatności.`,
+    `${values.appName} ("my", "nasz", "nas") jest zobowiązany do ochrony Twojej prywatności.`,
     'Ta Polityka prywatności wyjaśnia, jak zbieramy, używamy, udostępniamy i ochronimy Twoje informacje, gdy korzystasz z naszej platformy do współpracy medycznej.',
   ),
   sectionTitles: {

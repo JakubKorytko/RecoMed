@@ -1,6 +1,3 @@
-import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
-import type { Refs } from '@src/refs';
-
 const FILTER_KEYS = [
   'all',
   'cardiology',
@@ -11,8 +8,5 @@ const FILTER_KEYS = [
   'radiology',
 ] as const;
 
-const SORT_OPTIONS: Refs['sort']['physician'][] = shouldShowReputationSurfaces()
-  ? ['reputation', 'name', 'online']
-  : ['name'];
-
-export { FILTER_KEYS, SORT_OPTIONS };
+// eslint-disable-next-line import/prefer-default-export
+export { FILTER_KEYS };

@@ -17,8 +17,6 @@ const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
     conversation.participants.find((p) => p.id !== currentUser?.id) ||
     conversation.participants[0];
 
-  if (!otherParticipant) return null;
-
   const isOwnMessage = conversation.lastMessage?.senderId === currentUser?.id;
   const hasUnread = conversation.unreadCount > 0;
 

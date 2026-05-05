@@ -147,7 +147,7 @@ function ProfileEditProvider({ children }: { children: React.ReactNode }) {
                 );
                 setPhotoUploading(false);
                 setPhotoUploadProgress(1);
-                if (!result || result.status !== 'ok') {
+                if (result.status !== 'ok') {
                   throw new Error('Avatar upload failed');
                 }
                 showModal({

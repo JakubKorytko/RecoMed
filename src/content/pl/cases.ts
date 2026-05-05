@@ -184,7 +184,7 @@ const cases = {
       'Usuń bezpośrednie identyfikatory pacjenta przed udostępnieniem lub ponownym użyciem przypadku.',
     legalHoldLabel: 'Blokada prawna',
     legalHoldMessage:
-      'Chroń ten przypadek przed eksportem lub dalszym użyciem podczas przeglądu lub retencji.',
+      'Chroń ten przypadek przed eksportem lub dalszym użyciem podczas przeglądu, lub retencji.',
     caseTitle: 'Tytuł przypadku',
     description: 'Opis',
     male: 'Mężczyzna',

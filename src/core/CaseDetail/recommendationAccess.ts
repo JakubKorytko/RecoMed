@@ -24,9 +24,7 @@ function isRecommendationManager(params: {
   ) {
     return true;
   }
-  return (caseData.contributors ?? []).some(
-    (user) => user.id === currentUserId,
-  );
+  return caseData.contributors.some((user) => user.id === currentUserId);
 }
 
 function isRecommendationApprover(params: {

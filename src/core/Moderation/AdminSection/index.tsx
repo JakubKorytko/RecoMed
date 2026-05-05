@@ -105,7 +105,7 @@ function AdminSection({
           showsVerticalScrollIndicator
           nestedScrollEnabled
         >
-          {(roleChanges ?? []).length === 0 ? (
+          {roleChanges.length === 0 ? (
             <Card>
               <Text
                 style={[styles.emptyText, { color: colors.text.secondary }]}
@@ -114,7 +114,7 @@ function AdminSection({
               </Text>
             </Card>
           ) : (
-            (roleChanges ?? []).map((event) => (
+            roleChanges.map((event) => (
               <Card key={`role-event-${event.id}`} style={styles.card}>
                 <Text
                   style={[styles.cardTitle, { color: colors.text.primary }]}

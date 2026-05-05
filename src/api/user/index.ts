@@ -12,9 +12,6 @@ import type {
 import type { User } from './models';
 import type { APITypes } from '@api';
 
-// Cache current user
-let cachedCurrentUser: User | null = null;
-
 const publicRoutes = {
   register: '/users/register/',
   login: '/users/login/',
@@ -55,33 +52,24 @@ const routes = bindRoutes({
 
 const transforms = {
   register: (data: { user: APITypes.User.User; token: string } | null) => {
-    if (data?.user) {
-      cachedCurrentUser = data.user;
-    }
     if (data?.token) {
       void Storage.setItem(Storage.keys.authToken, data.token);
     }
     return data;
   },
   login: (data: { user: APITypes.User.User; token: string } | null) => {
-    if (data?.user) {
-      cachedCurrentUser = data.user;
-    }
     if (data?.token) {
       void Storage.setItem(Storage.keys.authToken, data.token);
     }
     return data;
   },
   getCurrentUser: (data: APITypes.User.User | null) => {
-    if (data) cachedCurrentUser = data;
     return data;
   },
   updateProfile: (data: APITypes.User.User | null) => {
-    if (data) cachedCurrentUser = data;
     return data;
   },
   completeProfile: (data: APITypes.User.User | null) => {
-    if (data) cachedCurrentUser = data;
     return data;
   },
 };
@@ -200,7 +188,6 @@ const logoutAndClearSession = async (
   options?: RequestInit,
 ) => {
   const response = await authApi.$logout(args, options);
-  cachedCurrentUser = null;
   void Storage.removeItem(Storage.keys.authToken);
   return response;
 };
@@ -209,10 +196,6 @@ const userApi = {
   ...authApi,
   $logout: logoutAndClearSession,
   ...publicApi,
-
-  get _currentUser() {
-    return cachedCurrentUser;
-  },
 } as const satisfies API;
 
 export default userApi;

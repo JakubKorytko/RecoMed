@@ -66,7 +66,7 @@ function ImageUploadSection() {
           {state.uploadedImages.map((image, index) => (
             <ListItem
               key={image.id}
-              icon={imageTypeIcons[image.type] || 'image-outline'}
+              icon={imageTypeIcons[image.type]}
               iconColor={getIconColor(image)}
               iconBackground={getIconColor(image) + '20'}
               title={image.name}

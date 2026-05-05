@@ -41,7 +41,7 @@ function ProfileScreen() {
   const showExtendedProfile = shouldShowVerificationSection();
   const { value: stats, status: statsStatus } = useAPI('stats$getUserStats', {
     weak: true,
-    userId: currentUser?.id?.toString(),
+    userId: currentUser?.id.toString(),
   });
 
   const handleNotificationsToggle = (value: boolean) => {

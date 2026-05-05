@@ -51,10 +51,10 @@ function NewDiscussionScreen() {
     if (existingDiscussionStatus !== APIStatus.success || !existingDiscussion) {
       return;
     }
-    setTitle(existingDiscussion.title ?? '');
-    setContentText(existingDiscussion.content ?? '');
-    setCategory(existingDiscussion.category ?? null);
-    setTags(existingDiscussion.tags ?? []);
+    setTitle(existingDiscussion.title);
+    setContentText(existingDiscussion.content);
+    setCategory(existingDiscussion.category);
+    setTags(existingDiscussion.tags);
   }, [editId, existingDiscussionStatus, existingDiscussion]);
 
   const toggleTag = (tag: string) => {

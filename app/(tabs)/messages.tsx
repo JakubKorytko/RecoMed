@@ -31,12 +31,16 @@ function MessagesScreen() {
     value: conversations,
     status: conversationsStatus,
     refresh: refetchConversations,
-  } = useAPI('messages$getConversations');
+  } = useAPI('messages$getConversations', {
+    placeholder: [],
+  });
   const {
     value: physicians,
     status: physiciansStatus,
     refresh: refetchPhysicians,
-  } = useAPI('user$getAllPhysicians');
+  } = useAPI('user$getAllPhysicians', {
+    placeholder: [],
+  });
   const { currentUser, currentUserStatus } = useDataBank();
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -88,13 +92,7 @@ function MessagesScreen() {
     }
   };
 
-  const safeConversations = conversations ?? [];
-  const safePhysicians = physicians ?? [];
-
-  const unreadCount = safeConversations.reduce(
-    (sum, c) => sum + c.unreadCount,
-    0,
-  );
+  const unreadCount = conversations.reduce((sum, c) => sum + c.unreadCount, 0);
 
   return (
     <View
@@ -150,7 +148,7 @@ function MessagesScreen() {
           placeholderCount={4}
         >
           <OnlinePhysicians
-            physicians={safePhysicians}
+            physicians={physicians}
             onPhysicianPress={(physician) => {
               void handleNewConversation(physician);
             }}
@@ -166,7 +164,7 @@ function MessagesScreen() {
         >
           {currentUser ? (
             <ConversationsView
-              conversations={safeConversations}
+              conversations={conversations}
               searchQuery={searchQuery}
               currentUser={currentUser}
             />
@@ -191,7 +189,7 @@ function MessagesScreen() {
       {/* New Message Modal */}
       <NewMessageModal
         visible={newMessageModalVisible}
-        physicians={safePhysicians}
+        physicians={physicians}
         onClose={() => setNewMessageModalVisible(false)}
         onSelectPhysician={handleSelectPhysician}
       />

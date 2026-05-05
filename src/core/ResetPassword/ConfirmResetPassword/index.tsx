@@ -6,7 +6,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { APIStatus, callAPI } from '@api';
 import { toMessage } from '#app/AccountSecurity/helpers';
-import styles from './styles';
+import styles from '#app/ResetPassword/styles';
 import type { ConfirmErrors } from './types';
 
 function ConfirmResetPassword({

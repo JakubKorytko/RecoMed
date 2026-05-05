@@ -256,20 +256,12 @@ function DiscussionDetailScreen() {
                 </Text>
                 {discussion.replies.map((reply) => {
                   const local = replyLikeState[reply.id];
-                  const isReplyLiked =
-                    local?.liked ??
-                    Boolean(
-                      reply.likedBy?.some(
-                        (user) => user.id === currentUser?.id,
-                      ),
-                    );
-                  const likesCount = local?.likes ?? reply.likes;
                   return (
                     <ReplyItem
                       key={reply.id}
                       reply={reply}
-                      isLiked={isReplyLiked}
-                      likesCount={likesCount}
+                      isLiked={local.liked}
+                      likesCount={local.likes}
                       onLike={() => {
                         void handleReplyLike(reply);
                       }}

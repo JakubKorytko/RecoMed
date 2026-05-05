@@ -1,4 +1,3 @@
-import type { Ionicons } from '@expo/vector-icons';
 import type { APITypes } from '@api';
 
 type UploadedImage = {
@@ -15,11 +14,6 @@ type UploadedImage = {
   markedForRemoval?: boolean;
 };
 
-type ImageTypeIconMap = Record<
-  APITypes.Cases.CaseImageType,
-  keyof typeof Ionicons.glyphMap
->;
-
 type UseCaseHeaderActions = {
   id: string;
   caseData: APITypes.Cases.MedicalCase | null;
@@ -32,4 +26,4 @@ type UseCaseHeaderActions = {
   ) => void;
 };
 
-export type { UploadedImage, ImageTypeIconMap, UseCaseHeaderActions };
+export type { UploadedImage, UseCaseHeaderActions };

@@ -2,35 +2,14 @@ import React from 'react';
 import Card from '@components/Card';
 import ListItem from '@components/ListItem';
 import { useTheme } from '@src/context/ThemeContext';
+import { filterDrugs } from '#app/DrugLookup/DrugList/helpers';
 import styles from './styles';
 import type { DrugListProps } from './types';
 
 function DrugList({ drugs, showLimit, onDrugSelect }: DrugListProps) {
   const { colors } = useTheme();
   const displayDrugs = showLimit ? drugs.slice(0, showLimit) : drugs;
-  const uniqueDrugs = displayDrugs.filter((drug, index, list) => {
-    const key = [
-      drug.externalId?.trim() || '',
-      String(drug.id),
-      drug.name?.trim() || '',
-    ]
-      .filter(Boolean)
-      .join(':');
-
-    return (
-      index ===
-      list.findIndex((candidate) => {
-        const candidateKey = [
-          candidate.externalId?.trim() || '',
-          String(candidate.id),
-          candidate.name?.trim() || '',
-        ]
-          .filter(Boolean)
-          .join(':');
-        return candidateKey === key;
-      })
-    );
-  });
+  const uniqueDrugs = filterDrugs(displayDrugs);
 
   return (
     <Card style={styles.card}>

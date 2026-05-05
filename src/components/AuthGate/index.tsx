@@ -35,7 +35,6 @@ function AuthGate() {
       return;
     }
     if (
-      hasStoredToken &&
       !currentUser &&
       !authRetryAttempted &&
       (currentUserStatus === APIStatus.idle ||
@@ -111,8 +110,7 @@ function AuthGate() {
     !isPublicRoute &&
     (hasStoredToken === null ||
       !hasStoredToken ||
-      (hasStoredToken &&
-        !currentUser &&
+      (!currentUser &&
         (currentUserStatus === APIStatus.loading ||
           currentUserStatus === APIStatus.idle)));
 

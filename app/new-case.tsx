@@ -29,8 +29,7 @@ function NewCaseScreen() {
   });
 
   // initialCase: null = create mode, undefined = edit mode (case pending load), object = edit mode with data
-  let initialCaseForProvider: APITypes.Cases.MedicalCase | null | undefined =
-    null;
+  let initialCaseForProvider: APITypes.Cases.MedicalCase | null | undefined;
   if (!editId) {
     initialCaseForProvider = null;
   } else if (

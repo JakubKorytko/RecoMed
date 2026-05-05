@@ -85,12 +85,6 @@ const useTheme = (): ThemeContextType => {
   return context;
 };
 
-// Convenience hook to just get colors
-const useColors = (): ThemeColors => {
-  const { colors } = useTheme();
-  return colors;
-};
-
 export default ThemeProvider;
 
-export { useTheme, useColors };
+export { useTheme };

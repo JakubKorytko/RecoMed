@@ -104,8 +104,7 @@ function RegisterScreen() {
     if (
       !nextFieldErrors.username &&
       !nextFieldErrors.email &&
-      !nextFieldErrors.password &&
-      !nextFormError
+      !nextFieldErrors.password
     ) {
       nextFormError = 'Could not create account. Please try again.';
     }

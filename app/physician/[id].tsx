@@ -95,7 +95,7 @@ function PhysicianProfileScreen() {
     onToggleBlock: handleToggleBlock,
   });
 
-  const isOwnProfile = id === currentUser?.id?.toString();
+  const isOwnProfile = id === currentUser?.id.toString();
   const canBanViewedUser =
     !isOwnProfile && canBanUsers(currentUser?.role) && Boolean(physician);
   const canBlockUser =

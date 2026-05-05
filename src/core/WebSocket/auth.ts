@@ -17,7 +17,7 @@ const createWebSocketTicket = async () => {
   });
 
   if (result.status !== APIStatus.success || !result.value?.ticket) {
-    throw new Error('Could not create websocket ticket');
+    throw new Error('Could not create a websocket ticket');
   }
 
   return result.value.ticket;

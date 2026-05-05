@@ -64,72 +64,7 @@ const useModal = (): ModalContextType => {
   return context;
 };
 
-// Convenience hooks for common modal patterns
-const useAlert = () => {
-  const { showModal } = useModal();
-
-  return ({
-    title,
-    message,
-    onOk,
-    icon,
-    iconColor,
-  }: {
-    title: string;
-    message?: string;
-    onOk?: () => void;
-    icon?: keyof typeof Ionicons.glyphMap;
-    iconColor?: string;
-  }) => {
-    showModal({
-      title,
-      message,
-      icon,
-      iconColor,
-      buttons: [{ text: 'OK', onPress: onOk, primary: true }],
-    });
-  };
-};
-
-const useConfirm = () => {
-  const { showModal } = useModal();
-
-  return ({
-    title,
-    message,
-    confirmText,
-    onConfirm,
-    icon,
-    iconColor,
-    isDestructive,
-  }: {
-    title: string;
-    message: string;
-    confirmText?: string;
-    onConfirm: () => void;
-    isDestructive?: boolean;
-    icon?: keyof typeof Ionicons.glyphMap;
-    iconColor?: string;
-  }) => {
-    showModal({
-      title,
-      message,
-      icon,
-      iconColor,
-      buttons: [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: confirmText ?? 'Confirm',
-          onPress: onConfirm,
-          style: isDestructive ? 'destructive' : 'default',
-          primary: !isDestructive,
-        },
-      ],
-    });
-  };
-};
-
 export default ModalProvider;
 
-export { useModal, useAlert, useConfirm };
+export { useModal };
 export type { ModalConfig };

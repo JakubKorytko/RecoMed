@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { ScrollView, Text } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus } from '@api';
@@ -16,8 +16,6 @@ function RemovalHistory({
   const canRenderHistory =
     historyStatus === APIStatus.success || historyStatus === APIStatus.loading;
 
-  const history = useMemo(() => historyReports ?? [], [historyReports]);
-
   return (
     <>
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
@@ -32,7 +30,7 @@ function RemovalHistory({
           showsVerticalScrollIndicator
           nestedScrollEnabled
         >
-          {history.length === 0 ? (
+          {historyReports.length === 0 ? (
             <Card>
               <Text
                 style={[styles.emptyText, { color: colors.text.secondary }]}
@@ -41,7 +39,7 @@ function RemovalHistory({
               </Text>
             </Card>
           ) : (
-            history.map((report) => (
+            historyReports.map((report) => (
               <Card key={`history-${report.id}`} style={styles.card}>
                 <Text
                   style={[styles.cardTitle, { color: colors.text.primary }]}

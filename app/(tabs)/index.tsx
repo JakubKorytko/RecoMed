@@ -40,7 +40,9 @@ function HomeScreen() {
     value: unreadCount,
     status: notifCountStatus,
     refresh: refetchNotifCount,
-  } = useAPI('notifications$getUnreadCount');
+  } = useAPI('notifications$getUnreadCount', {
+    placeholder: 0,
+  });
   const {
     value: communityStats,
     status: statsStatus,
@@ -97,9 +99,7 @@ function HomeScreen() {
             icon: 'notifications-outline',
             onPress: () => router.push('/notifications'),
             badge:
-              notifCountStatus === APIStatus.success
-                ? (unreadCount ?? undefined)
-                : undefined,
+              notifCountStatus === APIStatus.success ? unreadCount : undefined,
           },
           {
             icon: 'search-outline',

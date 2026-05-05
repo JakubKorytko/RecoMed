@@ -36,9 +36,7 @@ function NotificationsScreen() {
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
-    if (APINotifications) {
-      setNotifications(APINotifications);
-    }
+    setNotifications(APINotifications);
   }, [APINotifications]);
 
   useEffect(() => {

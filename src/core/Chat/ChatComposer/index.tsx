@@ -1,12 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { TextInput, TouchableOpacity, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { shouldShowChatAttachmentAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
+import { APIStatus, callAPI } from '@api';
+import { upsertMessage } from '#app/Chat/helpers';
+import { useDataBank } from '@src/context/DataBankContext';
 import styles from './styles';
-import type { ChatComposerProps } from './types';
+import type { ChatComposerProps, SendMessageObject } from './types';
+import type { APITypes } from '@api';
 
 function ChatComposer({
   attachment,
@@ -21,6 +26,81 @@ function ChatComposer({
   const { content } = useContent();
   const isSendDisabled = (!message.trim() && !attachment) || sending;
   const showAttachmentButton = shouldShowChatAttachmentAction();
+  const router = useRouter();
+  const { currentUser } = useDataBank();
+
+  const buildTempMessage = () => {
+    if ((!message.trim() && !attachment) || sending || !currentUser) return;
+    const messageContent = attachment
+      ? `${message.trim()}${message.trim() ? '\n' : ''}[Attachment: ${attachment.name}]`
+      : message.trim();
+
+    const tempId = -Date.now();
+    const tempMessage: APITypes.Messages.Message = {
+      id: tempId,
+      senderId: currentUser.id,
+      content: messageContent,
+      status: 'sent',
+      createdAt: new Date().toISOString(),
+    };
+
+    return tempMessage;
+  };
+
+  const sendMessage = async ({
+    currentMessages,
+    useOptimisticFallback,
+    tempMessage,
+    conversation,
+    otherUserID,
+    onNewConversation,
+  }: SendMessageObject): Promise<APITypes.Messages.Message[]> => {
+    let targetConversation = conversation;
+    if (!targetConversation && otherUserID) {
+      const startResult = await callAPI('messages$startConversation', {
+        params: undefined,
+        body: { userId: otherUserID.toString() },
+      });
+      if (startResult.status === APIStatus.success && startResult.value) {
+        targetConversation = startResult.value;
+        onNewConversation(startResult.value);
+        router.replace(`/chat/${startResult.value.id}` as never);
+      }
+    }
+    if (!targetConversation) {
+      return currentMessages.filter((m) => m.id !== tempMessage.id);
+    }
+
+    const { value: sentMessage } = await callAPI('messages$sendMessage', {
+      params: {
+        conversationId: targetConversation.id.toString(),
+      },
+      body: {
+        content: tempMessage.content,
+      },
+    });
+    if (sentMessage && useOptimisticFallback) {
+      return currentMessages.map((m) =>
+        m.id === tempMessage.id ? sentMessage : m,
+      );
+    }
+
+    if (sentMessage) {
+      return upsertMessage(currentMessages, sentMessage);
+    }
+
+    if (useOptimisticFallback) {
+      return currentMessages.filter((m) => m.id !== tempMessage.id);
+    }
+
+    return currentMessages;
+  };
+
+  const onPress = () => {
+    const tempMessage = buildTempMessage();
+    if (!tempMessage) return;
+    void onSend(tempMessage, sendMessage);
+  };
 
   return (
     <View
@@ -65,7 +145,7 @@ function ChatComposer({
           { backgroundColor: colors.primary[500] },
           isSendDisabled && { backgroundColor: colors.background.tertiary },
         ]}
-        onPress={onSend}
+        onPress={onPress}
         disabled={isSendDisabled}
       >
         <Ionicons
