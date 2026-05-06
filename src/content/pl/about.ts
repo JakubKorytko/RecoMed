@@ -4,14 +4,14 @@ import { merge } from '@src/content/helpers';
 const about = {
   title: `O ${values.appName}`,
   hero: {
-    subtitle: 'Platforma współpracy lekarzy',
+    subtitle: 'Platforma współpracy klinicznej',
     version: `Wersja ${values.version}`,
   },
   mission: {
     title: 'Nasza misja',
     text: merge(
-      'Zapewniamy profesjonalistom służby zdrowia AI-driven insights i narzędzia współpracy,',
-      'umożliwiające lepsze decyzje medyczne i poprawę wyników pacjentów na całym świecie.',
+      'Wspieramy pracowników ochrony zdrowia dzięki analizom opartym na AI oraz narzędziom do współpracy,',
+      'umożliwiając podejmowanie trafniejszych decyzji klinicznych i poprawę wyników leczenia pacjentów na całym świecie.',
     ),
   },
   features: {
@@ -19,7 +19,7 @@ const about = {
     physicianCommunity: {
       title: 'Społeczność lekarzy',
       description:
-        'Połącz się z profesjonalistami służby zdrowia na całym świecie',
+        'Połącz się ze zweryfikowanymi pracownikami ochrony zdrowia na całym świecie',
     },
     caseSharing: {
       title: 'Udostępnianie przypadków',
@@ -36,20 +36,22 @@ const about = {
         'Uzyskaj dostęp do kompleksowych danych o lekach i interakcjach',
     },
     aiPoweredInsights: {
-      title: 'AI-driven insights',
+      title: 'Analizy oparte na AI',
       description:
-        'Uzyskaj inteligentne rekomendacje za pomocą zaawansowanej sztucznej inteligencji',
+        'Korzystaj z inteligentnych rekomendacji generowanych przez zaawansowaną sztuczną inteligencję',
     },
     hipaaCompliant: {
-      title: 'Zgodność HIPAA',
+      // TODO: Verify
+      title: 'Zgodność z HIPAA',
+      // TODO: Verify
       description:
-        'Zabezpieczenie na poziomie przedsiębiorstwa dla ochrony danych pacjenta',
+        'Bezpieczeństwo klasy enterprise w zakresie ochrony danych pacjentów',
     },
   },
   stats: {
-    physicians: 'Lekarze',
-    casesShared: 'Przypadki udostępnione',
-    countries: 'Kraje',
+    physicians: 'Lekarzy',
+    casesShared: 'Udostępnionych przypadków',
+    countries: 'Krajów',
   },
   team: {
     title: 'Zespół kierowniczy',
@@ -61,13 +63,13 @@ const about = {
     website: 'Strona internetowa',
   },
   legal: {
-    termsOfService: 'Regulamin usługi',
+    termsOfService: 'Regulamin serwisu',
     privacyPolicy: 'Polityka prywatności',
-    openSourceLicenses: 'Otwarte źródła',
+    openSourceLicenses: 'Licencje open source',
   },
   footer: {
-    madeWith: 'Stworzone z ❤️ dla profesjonalistów służby zdrowia',
-    copyright: `© ${values.copyrightYear} ${values.appName} Inc. Wszystkie prawa zastrzeżone.`,
+    madeWith: 'Stworzone z ❤️ dla pracowników ochrony zdrowia',
+    copyright: `© ${values.copyrightYear} ${values.appName} Wszelkie prawa zastrzeżone.`, // Standardowa formuła prawna
   },
 } as const;
 

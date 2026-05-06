@@ -5,10 +5,10 @@ const { _ } = squash;
 
 const cases = {
   medicalCases: 'Przypadki medyczne',
-  sharedCases: (count: number) => `${count} przypadków udostępnionych`,
+  sharedCases: (count: number) => `${count} udostępnionych przypadków`,
   searchPlaceholder: 'Szukaj przypadków, objawów, tagów...',
-  mostLiked: 'Najbardziej lubiany',
-  mostDiscussed: 'Najbardziej dyskutowany',
+  mostLiked: 'Najbardziej lubiane',
+  mostDiscussed: 'Najczęściej dyskutowane',
   withImages: 'Z obrazami',
   removedFromSaved: 'Usunięty z zapisanych',
   caseSaved: 'Zapisany przypadek',
@@ -32,7 +32,7 @@ const cases = {
     ),
   shareCase: 'Udostępnij przypadek',
   shareCaseMessage:
-    'Link do przypadku skopiowany do schowka! Udostępnij go swoim kolegom.',
+    'Link do przypadku skopiowany do schowka! Udostępnij go swoim współpracownikom.',
   caseDetails: 'Szczegóły przypadku',
   proposedTreatment: 'Proponowana terapia',
   medicalImages: (count: number) => `Obrazy medyczne (${count})`,
@@ -83,7 +83,7 @@ const cases = {
   shareNewCase: 'Udostępnij nowy przypadek',
   caseNotFound: 'Przypadek nie znaleziony',
   caseNotFoundMessage: 'Przypadek nie znaleziony',
-  edited: 'edytowane',
+  edited: 'edytowano',
   edit: 'Edytuj',
   delete: 'Usuń',
   history: 'Historia',
@@ -107,10 +107,10 @@ const cases = {
   commentFailedMessage:
     'Nie można opublikować komentarza. Sprawdź połączenie i spróbuj ponownie.',
   replyPosted: (name: string) =>
-    `Twoja odpowiedź do ${name} została opublikowana.`,
+    `Twoja odpowiedź dla ${name} została opublikowana.`,
   commentPostedMessage: 'Twój komentarz został opublikowany.',
-  replyingTo: (name: string) => `Odpowiadanie do ${name}`,
-  replyTo: (name: string) => `Odpowiedz do ${name}...`,
+  replyingTo: (name: string) => `Odpowiedź dla ${name}`,
+  replyTo: (name: string) => `Odpowiedz dla ${name}...`,
   addComment: 'Dodaj komentarz...',
   workflowHistory: 'Historia workflow',
   workflowNoEvents: 'Brak zarejestrowanych zdarzeń workflow.',
@@ -155,6 +155,7 @@ const cases = {
     high_risk_drug: 'Ostrzeżenie: lek wysokiego ryzyka',
     contraindicated: 'Ostrzeżenie: przeciwwskazane',
   },
+  // TODO: Verify
   complianceTitle: 'Zgodność i udostępnianie',
   consentToShare: ({ value }: { value: string }) =>
     `Zgoda na udostępnianie: ${value}`,
@@ -163,6 +164,7 @@ const cases = {
   legalHold: ({ value }: { value: string }) => `Blokada prawna: ${value}`,
   yes: 'Tak',
   no: 'Nie',
+  // TODO: Verify
   exportCaseReport: 'Eksportuj raport zgodności przypadku',
   exportSuccessTitle: 'Wyeksportowano przypadek',
   exportSuccessMessage: ({ auditCount }: { auditCount: number }) =>

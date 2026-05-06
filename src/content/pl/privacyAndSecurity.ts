@@ -15,15 +15,17 @@ const privacyAndSecurity = {
   activeSessions: 'Aktywne sesje',
   yourDataIsProtected: 'Twoje dane są chronione',
   yourDataIsProtectedMessage: merge(
-    `${values.appName} używa standardowych praktyk szyfrowania i bezpieczeństwa, aby chronić Twoje dane.`,
-    'Jesteśmy zgodni z HIPAA i nigdy nie sprzedajemy Twoich danych osobowych.',
+    // TODO: Verify
+    `${values.appName} stosuje standardowe praktyki szyfrowania i bezpieczeństwa w celu ochrony Twoich danych.`,
+    // TODO: Verify
+    'W niektórych jurysdykcjach utrzymujemy zgodność z wymaganiami takimi jak HIPAA; nie sprzedajemy Twoich danych osobowych.',
   ),
   changePassword: 'Zmień hasło',
   changePasswordMessage:
     'Link resetowania hasła zostanie wysłany na Twoją pocztę elektroniczną.',
-  emailSent: 'Email wysłany',
+  emailSent: 'E-mail wysłany',
   emailSentMessage:
-    'Sprawdź swoją pocztę elektroniczną na link resetowania hasła.',
+    'Sprawdź swoją skrzynkę pocztową - wysłaliśmy link do resetowania hasła.',
   activeSessionsHeader: 'Jesteś obecnie zalogowany na:',
   activeSessionsItem: ({
     device,
@@ -37,7 +39,7 @@ const privacyAndSecurity = {
       `• ${location}`,
     ),
   sessionsEnded: 'Sesje zakończone',
-  sessionsEndedMessage: 'Wszystkie inne sesje zostały wylogowane.',
+  sessionsEndedMessage: 'Wszystkie pozostałe sesje zostały wylogowane.',
   biometricLoginMessage: 'Użyj Face ID lub odcisku palca do logowania',
   allowMessages: 'Zezwól na wiadomości',
   allowMessagesMessage: 'Otrzymuj wiadomości od dowolnego lekarza',
@@ -70,23 +72,25 @@ const privacyAndSecurity = {
     _,
     '• Reputacja i wkład',
   ),
-  deleteAccountConfirmationTitle: 'Wymagana potwierdzenie',
-  deleteAccountConfirmationContact: `Prosimy skontaktować się z ${values.email.support}, aby zakończyć usunięcie konta.`,
+  deleteAccountConfirmationTitle: 'Wymagane potwierdzenie',
+  deleteAccountConfirmationContact: `Aby dokończyć usuwanie konta, skontaktuj się z: ${values.email.support}.`,
   settingUpdated: 'Ustawienie zaktualizowane',
   settingUpdatedMessage: (setting: string, enabled: boolean) =>
-    `${setting} została ${enabled ? 'włączona' : 'wyłączona'}.`,
+    `${setting} zostało ${enabled ? 'włączone' : 'wyłączone'}.`,
   cancel: 'Anuluj',
   sendLink: 'Wyślij link',
   ok: 'OK',
   signOutAll: 'Wyloguj wszystkie',
   auditAndRetentionTitle: 'Audyt i retencja',
   auditAndRetentionMessage: merge(
-    'Działania kliniczne na przypadkach są zapisywane jako strukturalne zdarzenia audytowe (kto, co, kiedy i jakie zmiany).',
-    'Usuwanie przypadków korzysta z soft-delete, aby zachować historię audytu, a rekordy z blokadą prawną są pomijane przez retencje.',
+    'Działania kliniczne na przypadkach są zapisywane jako zdarzenia audytowe (kto, co, kiedy i jakie zmiany).',
+    // TODO: Verify
+    'Usuwanie przypadków odbywa się przy użyciu mechanizmu soft-delete (miękkie usuwanie), aby zachować historię audytu, a rekordy objęte blokadą prawną mogą być wyłączone z automatycznej retencji.',
   ),
   consentAndDeidentificationMessage: merge(
-    'Rekordy przypadków zawierają flagi zgody na udostępnianie oraz anonimizacji do celów zgodności i kontrolowanego udostępniania.',
-    'Użytkownicy admin/compliance mogą eksportować raporty zgodności przypadku, jeśli mają uprawnienia.',
+    'Rekordy przypadków zawierają oznaczenia zgody na udostępnianie oraz informacje o anonimizacji, wykorzystywane do celów zgodności i kontrolowanego udostępniania.',
+    // TODO: Verify
+    'Użytkownicy z rolami administracyjnymi lub ds. zgodności mogą eksportować raporty zgodności przypadku wyłącznie jeśli posiadają odpowiednie uprawnienia.',
   ),
 } as const;
 

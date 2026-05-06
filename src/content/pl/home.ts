@@ -1,19 +1,22 @@
+import values from '@src/values';
+
 const home = {
-  title: 'Strona główna',
-  subtitle: 'Platforma współpracy lekarzy',
+  title: values.appName,
+  subtitle: 'Platforma współpracy klinicznej',
   welcomeBack: 'Witaj ponownie,',
-  physiciansActiveToday: (count: number) => `${count} lekarzy aktywnych dziś`,
+  physiciansActiveToday: (count: number) =>
+    `${count} lekarzy aktywnych dzisiaj`,
   cases: 'Przypadki',
   discussions: 'Dyskusje',
   physicians: 'Lekarze',
   newCase: 'Nowy przypadek',
   startDiscussion: 'Rozpocznij dyskusję',
-  drugLookup: 'Wyszukaj lek',
-  activityFeed: 'Aktywność',
+  drugLookup: 'Wyszukiwarka leków',
+  activityFeed: 'Kanał aktywności',
   seeAll: 'Zobacz wszystkie',
   noActivityFound: 'Brak aktywności',
   noActivityDescription:
-    'W Twoim feedzie nie ma ostatnich przypadków ani dyskusji.',
+    'W Twoim kanale aktywności nie ma ostatnich przypadków ani dyskusji.',
   startActivity: 'Rozpocznij aktywność',
 } as const;
 

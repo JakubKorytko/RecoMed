@@ -14,8 +14,10 @@ const privacyAndSecurity = {
   twoFactorAuthentication: 'Two-Factor Authentication',
   activeSessions: 'Active Sessions',
   yourDataIsProtected: 'Your Data is Protected',
+  // TODO: Verify
   yourDataIsProtectedMessage: merge(
     `${values.appName} uses industry-standard encryption and security practices to protect your data.`,
+    // TODO: Verify
     'We are HIPAA-compliant and never sell your personal information.',
   ),
   changePassword: 'Change Password',
@@ -80,10 +82,12 @@ const privacyAndSecurity = {
   auditAndRetentionTitle: 'Audit and Retention',
   auditAndRetentionMessage: merge(
     'Clinical case actions are recorded in structured audit events (who, what, when, and changes).',
+    // TODO: Verify
     'Case deletion uses a soft-delete flow so audit history remains available, and legal-hold records are excluded from retention deletion.',
   ),
   consentAndDeidentificationMessage: merge(
     'Case records include consent-to-share and de-identification flags for compliance review and controlled sharing.',
+    // TODO: Verify
     'Admin/compliance users can export case-level compliance reports when permitted.',
   ),
 } as const;

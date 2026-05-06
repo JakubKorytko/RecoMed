@@ -8,8 +8,8 @@ const privacyAndPolicy = {
   title: 'Polityka prywatności',
   lastUpdated: `Ostatnia aktualizacja: ${lastUpdated}`,
   introduction: merge(
-    `${values.appName} ("my", "nasz", "nas") jest zobowiązany do ochrony Twojej prywatności.`,
-    'Ta Polityka prywatności wyjaśnia, jak zbieramy, używamy, udostępniamy i ochronimy Twoje informacje, gdy korzystasz z naszej platformy do współpracy medycznej.',
+    `${values.appName} ("my", "nas", "nasze") zobowiązuje się chronić Twoją prywatność.`,
+    'Niniejsza Polityka prywatności wyjaśnia, w jaki sposób zbieramy, wykorzystujemy, udostępniamy i chronimy Twoje informacje podczas korzystania z naszej platformy do współpracy medycznej.',
   ),
   sectionTitles: {
     informationWeCollect: 'Informacje, które zbieramy',
@@ -23,89 +23,111 @@ const privacyAndPolicy = {
   informationWeCollect: squash(
     'Zbieramy informacje, które podajesz bezpośrednio:',
     _,
-    '• Informacje o koncie (imię, e-mail, poświadczenia)',
-    '• Szczegóły profesjonalne (szpital, specjalizacja, doświadczenie)',
-    '• Treści, które tworzysz (przypadki, dyskusje, komentarze)',
-    '• Wiadomości z innymi lekarzami',
-    '• Zdjęcia profilowe i preferencje',
+    '• Dane konta (imię i nazwisko, adres e-mail, dane uwierzytelniające)',
+    '• Dane zawodowe (placówka, specjalizacja, doświadczenie)',
+    '• Treści tworzone przez Ciebie (przypadki, dyskusje, komentarze)',
+    '• Wiadomości wysyłane do innych lekarzy',
+    '• Zdjęcie profilowe i ustawienia konta',
     _,
-    'Zbieramy również automatycznie:',
-    '• Informacje o urządzeniu i identyfikatorach',
-    '• Dane logowe i statystyki użytkowania',
-    '• Dane lokalizacji (z Twoją zgodą)',
+    'Zbieramy także dane automatycznie:',
+    // TODO: Verify
+    '• Informacje o urządzeniu i identyfikatory urządzenia',
+    // TODO: Verify
+    '• Logi i statystyki użycia',
+    // TODO: Verify
+    '• Dane lokalizacji (wyłącznie za Twoją zgodą)',
   ),
   howWeUseYourInformation: squash(
-    'Używamy Twoich informacji do:',
+    'Wykorzystujemy Twoje informacje w celach:',
     _,
-    '• Zapewniania i utrzymywania naszych usług',
+    '• Świadczenia i utrzymania usług',
     '• Ułatwiania współpracy między lekarzami',
-    '• Weryfikowania poświadczeń profesjonalnych',
+    // TODO: Verify
+    '• Weryfikacji kwalifikacji zawodowych',
+    // TODO: Verify
     '• Wysyłania powiadomień o aktywności',
-    '• Ulepszania naszej platformy i funkcji',
-    '• Zapewniania bezpieczeństwa i zapobiegania oszustwom',
-    '• Spełniania obowiązków prawnych',
-    '• Komunikowania ważnych aktualizacji',
+    '• Ulepszania platformy i funkcji',
+    '• Zapewnienia bezpieczeństwa oraz przeciwdziałania nadużyciom',
+    '• Wywiązywania się z obowiązków prawnych',
+    // TODO: Verify
+    '• Przekazywania ważnych informacji i aktualizacji',
   ),
   informationSharing: squash(
-    'Możemy udostępniać informacje z:',
+    'Komu możemy udostępniać informacje:',
     _,
-    '• Innymi zweryfikowanymi lekarzami (na podstawie Twoich ustawień prywatności)',
-    '• Dostawców usług, którzy pomagają nas działać',
-    '• Organy ścigania (w przypadku wymogu przez prawo)',
-    '• Instytucjach badawczych (tylko anonimizowane dane)',
+    // TODO: Verify
+    '• Innym zweryfikowanym lekarzom (zgodnie z Twoimi ustawieniami prywatności).',
+    // TODO: Verify
+    '• Dostawcom usług wspierającym działanie platformy (np. hosting, przetwarzanie płatności).',
+    // TODO: Verify
+    '• Organom ścigania lub innym władzom, gdy wymaga tego obowiązujące prawo.',
+    // TODO: Verify
+    '• Instytucjom badawczym (wyłącznie dane zanonimizowane).',
     _,
-    '• Nigdy:',
-    '• Nie sprzedajemy Twoich danych osobowych',
-    '• Nie udostępniamy danych pacjenta z innymi podmiotami',
-    '• Nie używamy Twoich danych do reklamy',
+    // TODO: Verify
+    'Nie sprzedajemy Twoich danych osobowych.',
+    // TODO: Verify
+    'Nie udostępniamy danych pacjenta innym podmiotom.',
+    // TODO: Verify
+    'Nie wykorzystujemy Twoich danych do celów reklamowych.',
   ),
   dataSecurity: squash(
-    'Wdrażamy rygorystyczne środki bezpieczeństwa:',
+    'Wdrażamy środki bezpieczeństwa technicznego i organizacyjnego:',
     _,
-    '• Szyfrowanie end-to-end dla wiadomości',
-    '• Szyfrowanie AES-256 dla danych przechowywanych',
-    '• Infrastrukturę zgodną z HIPAA',
-    '• Regularne audyty bezpieczeństwa i penetracyjne testy',
-    '• Wsparcie dla uwierzytelniania wieloskładnikowego',
-    '• Automatyczne timeout sesji',
-    '• Bezpieczne centra danych z 24/7 monitorowaniem',
+    // TODO: Verify
+    'Szyfrowanie end-to-end dla wiadomości',
+    // TODO: Verify
+    'Szyfrowanie AES-256 dla przechowywanych danych',
+    // TODO: Verify
+    'Infrastrukturę utrzymywaną w standardach zgodności (np. HIPAA tam, gdzie ma zastosowanie)',
+    // TODO: Verify
+    'Regularne audyty bezpieczeństwa i testy penetracyjne',
+    // TODO: Verify
+    'Obsługę uwierzytelniania wieloskładnikowego (MFA)',
+    // TODO: Verify
+    'Automatyczne wylogowanie po okresie bezczynności',
+    // TODO: Verify
+    'Bezpieczne centra danych z całodobowym monitoringiem',
   ),
   yourRights: squash(
-    'Masz prawo do:',
+    'Masz następujące prawa dotyczące swoich danych osobowych:',
     _,
-    '• Dostępu do swoich danych osobowych',
-    '• Poprawki nieprawidłowych informacji',
-    '• Usuwania swojego konta i danych',
-    '• Eksportu swoich danych w formacie portowalnym',
-    '• Opcji odmowy nieistotnych komunikacji',
-    '• Ograniczenia przetwarzania danych',
-    '• Przeciwstawiania się automatycznym decyzjom',
+    '• Prawo dostępu do swoich danych',
+    '• Prawo do sprostowania nieprawidłowych danych',
+    '• Prawo do usunięcia konta i danych',
+    '• Prawo do eksportu danych w formacie przenośnym',
+    '• Prawo do sprzeciwu wobec nieistotnych komunikacji',
+    '• Prawo do ograniczenia przetwarzania danych',
+    '• Prawo do sprzeciwu wobec zautomatyzowanych decyzji',
     _,
-    '• Aby zrealizować te prawa, odwiedź Ustawienia > Prywatność i Bezpieczeństwo lub skontaktuj się z naszym zespołem pomocy technicznej.',
+    'Aby zrealizować powyższe prawa, odwiedź Ustawienia > Prywatność i Bezpieczeństwo lub skontaktuj się z naszym zespołem pomocy technicznej.',
   ),
   dataRetention: squash(
-    'Przechowujemy Twoje dane przez:',
+    'Okres przechowywania danych:',
     _,
-    '• Aktywne konta: Tak długo, jak Twoje konto istnieje',
-    '• Usunięte konta: Do 30 dni na przywrócenie',
-    '• Wymagania prawnicze: W zależności od obowiązujących praw',
-    '• Anonimizowane dane: Może być przechowywane na zawsze do badań',
-    '• Możesz żądać natychmiastowego usunięcia przez skontaktowanie się z pomocą techniczną.',
+    '• Aktywne konta: dane przechowywane tak długo, jak konto jest aktywne',
+    // TODO: Verify
+    '• Usunięte konta: dane przechowywane przez okres do 30 dni w celu ewentualnego przywrócenia',
+    '• Wymogi prawne: okresy przechowywania zgodne z obowiązującymi przepisami',
+    // TODO: Verify
+    '• Dane zanonimizowane: mogą być przechowywane długoterminowo w celach badawczych',
+    _,
+    '• Możesz żądać usunięcia danych, kontaktując się z pomocą techniczną.',
   ),
   updatesToThisPolicy: squash(
-    'Możemy aktualizować tę Politykę prywatności w dowolnym momencie:',
+    'Aktualizacje Polityki prywatności:',
     _,
     '• Powiadomimy Cię o istotnych zmianach.',
-    '• Kontynuowanie korzystania z naszych usług oznacza akceptację zmienionej polityki.',
-    '• Możesz porzucić naszą Politykę prywatności, jeśli nie zgadzasz się na zmiany.',
+    '• Kontynuowanie korzystania z usług po wprowadzeniu zmian oznacza akceptację zaktualizowanej polityki.',
+    '• Jeśli nie zgadzasz się ze zmianami, możesz zaprzestać korzystania z usług.',
     _,
-    '• Poprzednie wersje dostępne są na żądanie.',
+    '• Poprzednie wersje polityki są dostępne na życzenie.',
   ),
   contactTitle: 'Pytania?',
   contactText:
     'Jeśli masz pytania dotyczące tej Polityki prywatności, skontaktuj się z nami:',
   contactAddress: merge(
-    `${values.appName} Inc.`,
+    `${values.appName}`,
     values.address.street,
     `${values.address.city}, ${values.address.state} ${values.address.zip}`,
   ),

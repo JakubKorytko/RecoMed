@@ -6,15 +6,15 @@ import type { APITypes } from '@api';
 const { _ } = squash;
 
 const drugLookup = {
-  title: 'Wyszukaj lek',
-  searching: 'Szukanie...',
+  title: 'Wyszukiwarka leków',
+  searching: 'Wyszukiwanie...',
   loadingMedications: 'Ładowanie leków...',
   searchPlaceholder: 'Szukaj leków...',
   recentSearches: 'Ostatnie wyszukiwania',
   noRecentSearches: 'Brak ostatnich wyszukiwań.',
   recentSearchesLoadFailed: 'Nie udało się wczytać ostatnich wyszukiwań.',
   retryLoadRecentSearches: 'Spróbuj ponownie',
-  browseByCategory: 'Przeglądaj po kategorii',
+  browseByCategory: 'Przeglądaj według kategorii',
   allMedications: 'Wszystkie leki',
   interactionChecker: {
     title: 'Sprawdź interakcje leków',
@@ -22,8 +22,8 @@ const drugLookup = {
     button: 'Sprawdź interakcje',
   },
   drugDetail: {
-    indications: 'Objawy',
-    contraindications: 'Przeciwobjawy',
+    indications: 'Wskazania',
+    contraindications: 'Przeciwwskazania',
     commonSideEffects: 'Działania niepożądane',
     drugInteractions: 'Interakcje leków',
     labelSummaryTitle: 'Podsumowanie ulotki',
@@ -41,12 +41,12 @@ const drugLookup = {
       'Spróbuj zmienić wyszukiwane hasło lub przeglądaj po kategorii.',
   },
   categories: {
-    cardiovascular: 'Kardiologiczne',
+    cardiovascular: 'Kardiologia',
     antibiotics: 'Antybiotyki',
-    painRelief: 'Przeciwbólowe',
+    painRelief: 'Leki przeciwbólowe',
     diabetes: 'Cukrzyca',
     mentalHealth: 'Zdrowie psychiczne',
-    respiratory: 'Oddechowe',
+    respiratory: 'Choroby układu oddechowego',
   },
   share: {
     successTitle: 'Informacja o leku udostępniona',
@@ -71,7 +71,7 @@ const drugLookup = {
       'Pełna informacja o przepisywaniu PDF została zapisana na Twoim urządzeniu.',
     close: 'Zamknij',
     downloadPDF: 'Pobierz PDF',
-    fullPrescribingInformation: 'Pełna informacja o przepisywaniu',
+    fullPrescribingInformation: 'Pełne informacje o przepisywaniu',
     message: (drug: APITypes.Drugs.DrugInfo) => {
       const interactionsList =
         drug.interactions.length > 0
@@ -80,7 +80,7 @@ const drugLookup = {
               .join('\n')
           : '• Zobacz sekcję interakcji leków';
       return squash(
-        `NAZWA GENERYCZNA: ${drug.genericName}`,
+        `NAZWA OGÓLNA: ${drug.genericName}`,
         _,
         `POSTAĆ LEKU: ${drug.dosageForm}`,
         _,

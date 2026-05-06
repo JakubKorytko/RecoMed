@@ -1,26 +1,26 @@
 import { merge } from '@src/content/helpers';
 
 const interactionChecker = {
-  title: 'Sprawdź interakcje leków',
-  searching: 'Szukanie...',
+  title: 'Sprawdzanie interakcji leków',
+  searching: 'Wyszukiwanie...',
   howToUse: {
     title: 'Jak to działa',
     message: merge(
-      'Dodaj do 5 leków do sprawdzenia potencjalnych interakcji leków.',
-      'To jest szybkie sprawdzenie AI, więc każdą wątpliwość zweryfikuj ręcznie przed działaniem.',
+      'Dodaj maksymalnie 5 leków, aby sprawdzić potencjalne interakcje między nimi.',
+      'To szybkie sprawdzenie AI - każdą wątpliwość zweryfikuj ręcznie przed podjęciem działania.',
     ),
   },
   addMedications: 'Dodaj leki',
   searchPlaceholder: 'Szukaj leków...',
   category: 'Kategoria',
-  orBrowseByCategory: 'Lub przeglądaj po kategorii',
+  orBrowseByCategory: 'Lub przeglądaj według kategorii',
   allMedications: 'Wszystkie leki',
   selectedMedications: (count: number, max: number) =>
     `Wybrane leki (${count}/${max})`,
-  checkInteractions: 'Szybkie AI sprawdzenie',
+  checkInteractions: 'Szybkie sprawdzenie AI',
   checking: 'Sprawdzanie...',
   quickCheck: {
-    title: 'Tylko szybka weryfikacja',
+    title: 'Tylko szybkie sprawdzenie',
   },
   results: 'Wyniki',
   noInteractionsFound: {
@@ -29,15 +29,15 @@ const interactionChecker = {
       'Nie znaleziono istotnych interakcji leków między wybranymi lekami.',
   },
   severity: {
-    severe: 'Silna',
-    moderate: 'Średnia',
-    mild: 'Łagodna',
+    severe: 'Poważne',
+    moderate: 'Umiarkowane',
+    mild: 'Łagodne',
   },
   disclaimer: {
     title: 'Ważne informacje',
     message: merge(
-      'Ta funkcja jest tylko informacyjna i nie powinna zastępować porady lekarskiej.',
-      'Zawsze skonsultuj się z kwalifikowanym lekarzem przed wprowadzeniem zmian w leczeniu.',
+      'To narzędzie ma charakter wyłącznie informacyjny i nie zastępuje porady medycznej.',
+      'Zawsze skonsultuj się z kwalifikowanym specjalistą przed wprowadzeniem zmian w leczeniu.',
     ),
   },
   limitReached: {
@@ -53,23 +53,23 @@ const interactionChecker = {
     message: 'Nie udało się sprawdzić interakcji leków. Spróbuj ponownie.',
   },
   recommendations: {
-    severe: 'Zalecane alternatywne leki lub konieczne jest śledzenie pacjenta.',
+    severe: 'Rozważ alternatywne leki lub intensywne monitorowanie pacjenta.',
     moderate:
-      'Może być konieczne dostosowanie dawki. Należy śledzić pacjenta ostrożnie.',
+      'Może być konieczne dostosowanie dawki - monitoruj pacjenta uważnie.',
     mild: 'Brak natychmiastowych działań. Kontynuuj standardowe monitorowanie.',
   },
   categories: {
-    cardiovascular: 'Kardiologiczne',
+    cardiovascular: 'Kardiologia',
     antibiotics: 'Antybiotyki',
-    painRelief: 'Przeciwbólowe',
+    painRelief: 'Leki przeciwbólowe',
     diabetes: 'Cukrzyca',
     mentalHealth: 'Zdrowie psychiczne',
-    respiratory: 'Oddechowe',
+    respiratory: 'Choroby układu oddechowego',
   },
   searchResults: {
     noResults: 'Nie znaleziono leków',
     noResultsDescription:
-      'Spróbuj zmienić wyszukiwane hasło lub przeglądaj po kategorii.',
+      'Spróbuj zmienić wyszukiwane hasło lub przeglądaj według kategorii.',
   },
 } as const;
 

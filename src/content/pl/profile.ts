@@ -9,11 +9,18 @@ const { _ } = squash;
 const profile = {
   title: 'Profil',
   about: 'O mnie',
-  years: (count: number) => `${count} lat`,
+  years: (count: number) => {
+    const mod10 = count % 10;
+    const mod100 = count % 100;
+    if (mod10 === 1 && mod100 !== 11) return `${count} rok`;
+    if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14))
+      return `${count} lata`;
+    return `${count} lat`;
+  },
   stats: {
     cases: 'Przypadki',
     discussions: 'Dyskusje',
-    likes: 'Lubie',
+    likes: 'Polubienia',
     reputation: 'Reputacja',
   },
   sections: {
@@ -41,7 +48,7 @@ const profile = {
   },
   verified: 'Zweryfikowany ✓',
   version: `v${values.version}`,
-  footer: `${values.appName} © ${values.copyrightYear} • Platforma współpracy lekarzy`,
+  footer: `${values.appName} © ${values.copyrightYear} • Platforma współpracy klinicznej`,
   modals: {
     notificationsEnabled: 'Powiadomienia włączone',
     notificationsEnabledMessage:
@@ -59,7 +66,7 @@ const profile = {
     signedOutMessage: 'Zostałeś pomyślnie wylogowany.',
     documentsSubmitted: 'Dokumenty przesłane',
     documentsSubmittedMessage: merge(
-      'Twoje dokumenty zostały przesłane do weryfikacji. Zostaniesz powiadomiony po weryfikacji.',
+      'Twoje dokumenty zostały przesłane do weryfikacji. Zostaniesz powiadomiony po zakończeniu procesu weryfikacji.',
     ),
     photoUpdated: 'Zdjęcie zaktualizowane',
     photoUpdatedMessage:

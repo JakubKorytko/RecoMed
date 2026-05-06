@@ -7,7 +7,7 @@ const physician = {
   title: 'Profil lekarza',
   notFound: {
     title: 'Lekarz nie znaleziony',
-    message: 'Lekarz nie znaleziony',
+    message: 'Nie znaleziono lekarza',
   },
   yearsOfExperience: (years: number) => {
     let word = 'lat';
@@ -25,7 +25,7 @@ const physician = {
   cases: 'Przypadki',
   discussions: 'Dyskusje',
   reputation: 'Reputacja',
-  about: 'O',
+  about: 'O lekarzu',
   memberSince: 'Członek od',
   noCases: 'Brak udostępnionych przypadków',
   noDiscussions: 'Brak rozpoczętych dyskusji',
@@ -50,7 +50,7 @@ const physician = {
   },
   reportUser: {
     title: 'Zgłoś użytkownika',
-    message: 'Proszę wybrać powód zgłoszenia tego użytkownika.',
+    message: 'Wybierz powód zgłoszenia tego użytkownika.',
     reasons: {
       inappropriateContent: 'Nieodpowiednia treść',
       spam: 'Spam',
@@ -59,7 +59,8 @@ const physician = {
     },
     submitted: {
       title: 'Zgłoszenie przesłane',
-      message: 'Dziękujemy za zgłoszenie. Nasz zespół przejrzy je wkrótce.',
+      message:
+        'Dziękujemy za zgłoszenie. Nasz zespół przeanalizuje je wkrótce.',
     },
   },
   blockUser: {
@@ -100,7 +101,7 @@ const physician = {
     },
     sortBy: 'Sortuj według:',
     reputation: 'Reputacja',
-    name: 'Nazwa',
+    name: 'Imię i nazwisko',
     online: 'Online',
     noPhysiciansFound: 'Nie znaleziono lekarzy',
     filters: {

@@ -15,15 +15,19 @@ const faq = {
     howIsMyDataProtected: {
       question: 'How is my data protected?',
       answer: merge(
+        // TODO: Verify
         `${values.appName} uses end-to-end encryption for all communications,`,
         'AES-256 encryption for stored data and maintains HIPAA-compliant infrastructure.',
+        // TODO: Verify
         'We never sell your data and regularly conduct security audits.',
       ),
     },
     howToGetVerifiedAsAPhysician: {
       question: 'How to get verified as a physician?',
       answer: merge(
+        // TODO: Verify
         'During signup, provide your medical license number, NPI, and institution details.',
+        // TODO: Verify
         "Our team verifies credentials within 24-48 hours. You'll receive an email once verified.",
       ),
     },
@@ -44,13 +48,16 @@ const faq = {
     whatShouldIDoIfISeeInappropriateContent: {
       question: 'What should I do if I see inappropriate content?',
       answer: merge(
+        // TODO: Verify
         'Tap the three-dot menu on any case, discussion, or message and select "Report".',
+        // TODO: Verify
         'Describe the issue and our moderation team will review it within 24 hours.',
       ),
     },
     howToDeleteMyAccount: {
       question: 'How do I delete my account?',
       answer: merge(
+        // TODO: Verify
         'Go to Profile > Privacy & Security > Delete Account.',
         'Note that this action is permanent and will remove all your cases, discussions, and messages.',
       ),
