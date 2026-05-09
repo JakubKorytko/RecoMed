@@ -136,7 +136,7 @@ function NewDiscussionScreen() {
     }
 
     const destId = editId ?? result.value.id;
-    router.replace(`/discussion/${destId}` as never);
+    router.replace(`/discussion/${destId}`);
   };
 
   return (

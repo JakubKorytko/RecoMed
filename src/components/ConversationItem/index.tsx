@@ -11,7 +11,7 @@ import type { ConversationItemProps } from './types';
 const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
   const { colors } = useTheme();
   const { currentUser } = useDataBank();
-  const { locale } = useContent();
+  const { locale, content } = useContent();
 
   const otherParticipant =
     conversation.participants.find((p) => p.id !== currentUser?.id) ||
@@ -71,9 +71,11 @@ const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
             numberOfLines={2}
           >
             {isOwnMessage && (
-              <Text style={{ color: colors.text.tertiary }}>You: </Text>
+              <Text style={{ color: colors.text.tertiary }}>
+                ${content('common.you')}:{' '}
+              </Text>
             )}
-            {conversation.lastMessage?.content || 'No messages yet'}
+            {conversation.lastMessage?.content || content('chat.noMessagesYet')}
           </Text>
           {hasUnread && (
             <View

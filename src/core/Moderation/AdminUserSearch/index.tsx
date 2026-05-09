@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import Card from '@components/Card';
 import Button from '@components/Button';
+import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { AdminUserSearchProps } from '#app/Moderation/AdminUserSearch/types';
 
@@ -22,12 +23,13 @@ function AdminUserSearch({
   roleBusyUserId,
 }: AdminUserSearchProps) {
   const { colors } = useTheme();
+  const { content } = useContent();
 
   if (!userSearchQuery.trim()) {
     return (
       <Card>
         <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
-          Type a query to find users.
+          {content('moderation.typeAQuery')}
         </Text>
       </Card>
     );
@@ -37,7 +39,7 @@ function AdminUserSearch({
     return (
       <Card>
         <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
-          No users found.
+          {content('moderation.noUsersFound')}
         </Text>
       </Card>
     );
@@ -49,7 +51,7 @@ function AdminUserSearch({
         {user.name} (#{user.id})
       </Text>
       <Text style={[styles.cardMeta, { color: colors.text.secondary }]}>
-        Current role: {user.role}
+        {content('moderation.currentRole')}: {user.role}
       </Text>
       <View style={styles.roleButtonsRow}>
         {ROLE_OPTIONS.map((role) => (

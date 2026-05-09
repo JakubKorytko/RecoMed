@@ -119,7 +119,7 @@ function CaseDetails({
   };
 
   const handleOpenRecommendations = () => {
-    router.push(`/case/recommendations/${caseData.id}` as never);
+    router.push(`/case/recommendations/${caseData.id}`);
   };
 
   return (

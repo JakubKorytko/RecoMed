@@ -54,7 +54,7 @@ function CaseManagementRecommendationsList({
           onPress={onOpenRecommendations}
         >
           <Text style={[styles.linkText, { color: colors.primary[400] }]}>
-            Open recommendation review
+            {content('recommendations.openRecommendationReview')}
           </Text>
         </TouchableOpacity>
       </View>
@@ -78,7 +78,7 @@ function CaseManagementRecommendationsList({
                 </Text>
                 <Text style={[styles.meta, { color: colors.text.secondary }]}>
                   {content('cases.approvedBy', {
-                    name: item.approvedBy?.name ?? 'Unknown',
+                    name: item.approvedBy?.name ?? content('common.unknown'),
                   })}
                 </Text>
               </View>
@@ -87,9 +87,9 @@ function CaseManagementRecommendationsList({
         ) : (
           <EmptyState
             icon="checkmark-done-outline"
-            title="No final recommendation yet"
-            description="Approve a reviewed draft to publish the final clinical recommendation."
-            actionLabel="Open recommendation review"
+            title={content('recommendations.noFinalRecommendationYet')}
+            description={content('recommendations.approveReviewToPublish')}
+            actionLabel={content('recommendations.openRecommendationReview')}
             onAction={onOpenRecommendations}
             style={styles.compactEmptyState}
           />
@@ -139,8 +139,7 @@ function CaseManagementRecommendationsList({
                 isApprovalBlockedByWarning(item.warningState) &&
                 !isAdmin ? (
                   <Text style={[styles.warningText, { color: colors.error }]}>
-                    Approval is blocked by warning state. Use override or
-                    escalation.
+                    {content('recommendations.approvalIsBlocked')}
                   </Text>
                 ) : null}
               </View>
@@ -149,9 +148,9 @@ function CaseManagementRecommendationsList({
         ) : (
           <EmptyState
             icon="sparkles-outline"
-            title="No AI drafts yet"
-            description="Generate or create a draft recommendation to start review."
-            actionLabel="Open recommendation review"
+            title={content('recommendations.noAiDraftsYet')}
+            description={content('recommendations.generateOrCreateADraft')}
+            actionLabel={content('recommendations.openRecommendationReview')}
             onAction={onOpenRecommendations}
             style={styles.compactEmptyState}
           />
@@ -177,7 +176,7 @@ function CaseManagementRecommendationsList({
                 </Text>
                 <Text style={[styles.meta, { color: colors.text.secondary }]}>
                   {content('cases.draftBy', {
-                    name: item.author?.name ?? 'Unknown',
+                    name: item.author?.name ?? content('common.unknown'),
                   })}
                 </Text>
               </View>
@@ -186,9 +185,9 @@ function CaseManagementRecommendationsList({
         ) : (
           <EmptyState
             icon="create-outline"
-            title="No doctor drafts yet"
-            description="Doctor overrides and manual drafts will appear here."
-            actionLabel="Open recommendation review"
+            title={content('recommendations.noDoctorDraftsYet')}
+            description={content('recommendations.doctorOverridesAppearHere')}
+            actionLabel={content('recommendations.openRecommendationReview')}
             onAction={onOpenRecommendations}
             style={styles.compactEmptyState}
           />

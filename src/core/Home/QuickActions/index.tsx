@@ -19,7 +19,7 @@ function QuickActions({
     ...(showNewCase
       ? [
           {
-            icon: 'add' as keyof typeof Ionicons.glyphMap,
+            icon: 'add' as const,
             label: content('home.newCase'),
             onPress: onNewCase,
             backgroundColor: colors.primary[500] + '20',
@@ -28,14 +28,14 @@ function QuickActions({
         ]
       : []),
     {
-      icon: 'create-outline' as keyof typeof Ionicons.glyphMap,
+      icon: 'create-outline' as const,
       label: content('home.startDiscussion'),
       onPress: onNewDiscussion,
       backgroundColor: colors.secondary[500] + '20',
       iconColor: colors.secondary[500],
     },
     {
-      icon: 'medkit-outline' as keyof typeof Ionicons.glyphMap,
+      icon: 'medkit-outline' as const,
       label: content('home.drugLookup'),
       onPress: onDrugLookup,
       backgroundColor: colors.info + '20',

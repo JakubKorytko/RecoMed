@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useContent } from '@src/context/ContentContext';
+import values from '@src/values';
 import styles from './styles';
 
 function HeroSection() {
@@ -20,7 +21,7 @@ function HeroSection() {
         <View style={styles.logoContainer}>
           <Ionicons name="medical" size={48} color="#FFFFFF" />
         </View>
-        <Text style={styles.title}>RecoMed</Text>
+        <Text style={styles.title}>{values.appName}</Text>
         <Text style={styles.subtitle}>{hero.subtitle}</Text>
         <View style={styles.versionBadge}>
           <Text style={styles.versionText}>{hero.version}</Text>

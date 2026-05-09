@@ -75,7 +75,7 @@ function ConfirmResetPassword({
             text: content('common.ok'),
             primary: true,
             onPress: () => {
-              router.replace('/login' as never);
+              router.replace('/login');
             },
           },
         ],

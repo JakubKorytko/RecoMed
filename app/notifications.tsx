@@ -68,7 +68,7 @@ function NotificationsScreen() {
 
     const route = getNotificationRoute(notification);
     if (route) {
-      router.push(route as Parameters<typeof router.push>[0]);
+      router.push(route);
     }
   };
 

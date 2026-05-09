@@ -4,6 +4,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
 import Card from '@components/Card';
+import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { RemovalHistoryProps } from '#app/Moderation/RemovalHistory/types';
 
@@ -12,6 +13,7 @@ function RemovalHistory({
   historyStatus,
 }: RemovalHistoryProps) {
   const { colors } = useTheme();
+  const { content } = useContent();
 
   const canRenderHistory =
     historyStatus === APIStatus.success || historyStatus === APIStatus.loading;
@@ -19,7 +21,7 @@ function RemovalHistory({
   return (
     <>
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-        Removal History
+        {content('moderation.removalHistoryTitle')}
       </Text>
       <ApiStatusView
         status={canRenderHistory ? historyStatus : APIStatus.failed}
@@ -35,7 +37,7 @@ function RemovalHistory({
               <Text
                 style={[styles.emptyText, { color: colors.text.secondary }]}
               >
-                No resolved reports yet.
+                {content('moderation.noResolvedReportsYet')}
               </Text>
             </Card>
           ) : (
@@ -49,22 +51,31 @@ function RemovalHistory({
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  Action: {report.resolutionAction || 'n/a'}
+                  {content(
+                    'moderation.resolutionAction',
+                    report.resolutionAction || 'n/a',
+                  )}
                 </Text>
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  Reason: {report.resolutionReason || 'n/a'}
+                  {content(
+                    'moderation.resolutionReason',
+                    report.resolutionReason || 'n/a',
+                  )}
                 </Text>
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  Category: {report.resolutionCategory || 'n/a'}
+                  {content(
+                    'moderation.resolutionCategory',
+                    report.resolutionCategory || 'n/a',
+                  )}
                 </Text>
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  Reviewed at: {report.reviewedAt || 'n/a'}
+                  {content('moderation.reviewedAt', report.reviewedAt || 'n/a')}
                 </Text>
               </Card>
             ))

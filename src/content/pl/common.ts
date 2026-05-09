@@ -1,3 +1,6 @@
+import { plural } from '@src/content/pl/helpers';
+import type { APITypes } from '@api';
+
 const common = {
   home: 'Strona główna',
   community: 'Społeczność',
@@ -5,6 +8,7 @@ const common = {
   messages: 'Wiadomości',
   profile: 'Profil',
   latest: 'Najnowsze',
+  you: 'Ty',
   diagnosis: 'Diagnoza',
   ok: 'OK',
   cancel: 'Anuluj',
@@ -73,6 +77,35 @@ const common = {
     if (count < 5) return 'recenzje';
     return 'recenzji';
   },
+  username: 'Nazwa użytkownika',
+  email: 'Email',
+  password: 'Hasło',
+  close: 'Zamknij',
+  override: 'Nadpisz',
+  unknown: 'Nieznany',
+  patientAge: (age: number) => {
+    const word = plural(age, { one: 'rok', few: 'lata', many: 'lat' });
+    return `${age} ${word}`;
+  },
+  gender: (g: APITypes.Cases.PatientGender) => {
+    switch (g) {
+      case 'male':
+        return 'mężczyzna';
+      case 'female':
+        return 'kobieta';
+      default:
+        return 'inna';
+    }
+  },
+  medicalImages: (count: number) => {
+    const word = plural(count, {
+      one: 'zdjęcie medyczne',
+      few: 'zdjęcia medyczne',
+      many: 'zdjęć medycznych',
+    });
+    return `${count} ${word}`;
+  },
+  delete: 'Usuń',
 } as const;
 
 export default common;

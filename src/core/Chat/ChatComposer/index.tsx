@@ -64,7 +64,7 @@ function ChatComposer({
       if (startResult.status === APIStatus.success && startResult.value) {
         targetConversation = startResult.value;
         onNewConversation(startResult.value);
-        router.replace(`/chat/${startResult.value.id}` as never);
+        router.replace(`/chat/${startResult.value.id}`);
       }
     }
     if (!targetConversation) {

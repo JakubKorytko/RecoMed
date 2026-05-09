@@ -4,6 +4,7 @@ import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useCaseNew } from '#app/CaseNew/Context';
 import styles from './styles';
+import type { KeyAsString } from 'type-fest';
 
 function PatientInfoSection() {
   const { colors } = useTheme();
@@ -34,35 +35,35 @@ function PatientInfoSection() {
           />
         </View>
         <View style={styles.genderButtons}>
-          {(Object.keys(genderLabels) as (keyof typeof genderLabels)[]).map(
-            (gender) => (
-              <TouchableOpacity
-                key={gender}
+          {(
+            Object.keys(genderLabels) as KeyAsString<typeof genderLabels>[]
+          ).map((gender) => (
+            <TouchableOpacity
+              key={gender}
+              style={[
+                styles.genderButton,
+                {
+                  backgroundColor: colors.background.secondary,
+                  borderColor: colors.border.default,
+                },
+                state.patientGender === gender && {
+                  backgroundColor: colors.primary[500],
+                  borderColor: colors.primary[500],
+                },
+              ]}
+              onPress={() => actions.setPatientGender(gender)}
+            >
+              <Text
                 style={[
-                  styles.genderButton,
-                  {
-                    backgroundColor: colors.background.secondary,
-                    borderColor: colors.border.default,
-                  },
-                  state.patientGender === gender && {
-                    backgroundColor: colors.primary[500],
-                    borderColor: colors.primary[500],
-                  },
+                  styles.genderButtonText,
+                  { color: colors.text.secondary },
+                  state.patientGender === gender && { color: '#FFFFFF' },
                 ]}
-                onPress={() => actions.setPatientGender(gender)}
               >
-                <Text
-                  style={[
-                    styles.genderButtonText,
-                    { color: colors.text.secondary },
-                    state.patientGender === gender && { color: '#FFFFFF' },
-                  ]}
-                >
-                  {genderLabels[gender]}
-                </Text>
-              </TouchableOpacity>
-            ),
-          )}
+                {genderLabels[gender]}
+              </Text>
+            </TouchableOpacity>
+          ))}
         </View>
       </View>
     </View>

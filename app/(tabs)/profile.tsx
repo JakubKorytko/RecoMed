@@ -93,7 +93,7 @@ function ProfileScreen() {
             });
             await Storage.removeItem(Storage.keys.authToken);
             await refreshCurrentUser();
-            router.replace('/login' as never);
+            router.replace('/login');
           })();
         },
       }),
@@ -127,11 +127,11 @@ function ProfileScreen() {
   };
 
   const handleChangePassword = () => {
-    router.push('/account-security' as never);
+    router.push('/account-security');
   };
 
   const handleDeleteAccount = () => {
-    router.push('/account-security' as never);
+    router.push('/account-security');
   };
 
   const handleDataProtectionInfo = () => {

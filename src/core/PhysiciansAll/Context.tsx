@@ -97,10 +97,7 @@ function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
     ? filteredPhysicians.filter((physician) => physician.isOnline).length
     : 0;
 
-  const filters = contentGroup('physician.all.filters') as Record<
-    FilterKey,
-    string
-  >;
+  const filters = contentGroup('physician.all.filters');
 
   const labels: PhysiciansAllLabels = {
     title: content('physician.all.title'),

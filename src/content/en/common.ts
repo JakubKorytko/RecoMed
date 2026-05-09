@@ -1,3 +1,5 @@
+import type { APITypes } from '@api';
+
 const common = {
   home: 'Home',
   community: 'Community',
@@ -5,6 +7,7 @@ const common = {
   messages: 'Messages',
   profile: 'Profile',
   latest: 'Latest',
+  you: 'You',
   diagnosis: 'Diagnosis',
   ok: 'OK',
   cancel: 'Cancel',
@@ -72,6 +75,17 @@ const common = {
     if (count === 1) return 'review';
     return 'reviews';
   },
+  username: 'Username',
+  email: 'Email',
+  password: 'Password',
+  close: 'Close',
+  override: 'Override',
+  unknown: 'Unknown',
+  patientAge: (age: number) => `${age} yo`,
+  gender: (g: APITypes.Cases.PatientGender) => g,
+  medicalImages: (count: number) =>
+    `${count} medical image${count > 1 ? 's' : ''}`,
+  delete: 'Delete',
 } as const;
 
 export default common;

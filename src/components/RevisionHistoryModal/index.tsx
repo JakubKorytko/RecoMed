@@ -20,7 +20,7 @@ function RevisionHistoryModal({
   onClose,
 }: RevisionHistoryModalProps) {
   const { colors } = useTheme();
-  const { locale } = useContent();
+  const { locale, content } = useContent();
 
   return (
     <Modal
@@ -60,7 +60,7 @@ function RevisionHistoryModal({
                       <Text
                         style={[styles.meta, { color: colors.text.secondary }]}
                       >
-                        {entry.editor?.name ?? 'Unknown'} •{' '}
+                        {entry.editor?.name ?? content('common.unknown')} •{' '}
                         {formatDateAndTime(entry.createdAt, 'date', locale)}
                       </Text>
                       <Text
@@ -87,7 +87,7 @@ function RevisionHistoryModal({
                   ))
                 ) : (
                   <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                    No history yet.
+                    {content('moderation.noHistoryYet')}
                   </Text>
                 )}
               </ScrollView>
@@ -100,7 +100,7 @@ function RevisionHistoryModal({
                   onPress={onClose}
                 >
                   <Text style={[styles.actionText, { color: '#fff' }]}>
-                    Close
+                    {content('common.close')}
                   </Text>
                 </TouchableOpacity>
               </View>

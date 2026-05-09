@@ -1,0 +1,64 @@
+import type { BanDuration } from '#app/Moderation/shared.types';
+
+const moderation = {
+  adminRoleManagementTitle: 'Admin Role Management',
+  searchUsersByNameSpecHospital: 'Search users by name/specialization/hospital',
+  roleChangeHistoryTitle: 'Role Change History',
+  noRoleChanges: 'No role changes recorded.',
+  changedBy: (name: string) => `Changed by: ${name}`,
+  at: (date: string) => `At: ${date}`,
+  failedToUpdateUserRole: (userId: number) =>
+    `Failed to update user #${userId} role.`,
+  updatedUserRole: (userId: number, role: string) =>
+    `Updated user #${userId} role to ${role}.`,
+  userBanManagementTitle: 'User Ban Management',
+  searchUsersToBanUnban: 'Search users to ban/unban',
+  banHistoryTitle: 'Ban History',
+  noBanActionsRecorded: 'No ban actions recorded.',
+  bannedBy: (name: string) => `By: ${name}`,
+  bannedUntil: (date: string) => `Until: ${date}`,
+  banDuration: (code: string) => `Duration: ${code}`,
+  banReason: (reason: string) => `Reason: ${reason}`,
+  bannedAt: (date: string) => `At: ${date}`,
+  openReportsTitle: 'Open Reports',
+  noOpenReports: 'No open reports.',
+  reportReason: (reason: string) => `Report reason: ${reason}`,
+  author: (name: string) => `Author: ${name}`,
+  reference: (url: string) => `Reference: ${url}`,
+  snapshot: (content: string) => `Snapshot: ${content}`,
+  details: (details: string) => `Details: ${details}`,
+  removalReason: 'Removal reason (required)',
+  category: 'Category (optional)',
+  removeContent: 'Remove Content',
+  rejectReport: 'Reject Report',
+  banAuthorAfterRemove: 'Ban author after remove:',
+  unBan: 'Unban',
+  banUser: 'Ban User',
+  unBanUser: 'Unban User',
+  noUsersFound: 'No users found.',
+  typeAQuery: 'Type a query to find users',
+  banFor: (duration: string) => `Ban for: ${duration}`,
+  isBanned: (
+    isBannedPermanently: boolean,
+    bannedUntil: string | undefined | null,
+  ) =>
+    isBannedPermanently || bannedUntil
+      ? `Banned (${isBannedPermanently ? 'permanent' : bannedUntil})`
+      : 'Not banned',
+  moderationActionFromAPanel: 'Moderation action from a panel',
+  moderationTitle: 'Moderation',
+  moderationAction: 'Moderation action',
+  youDoNotHaveReviewerAccess: 'You do not have reviewer access.',
+  noHistoryYet: 'No history yet.',
+  removalHistoryTitle: 'Removal History',
+  noResolvedReportsYet: 'No resolved reports yet.',
+  resolutionAction: (action: string) => `Action: ${action}`,
+  resolutionReason: (reason: string) => `Reason: ${reason}`,
+  resolutionCategory: (category: string) => `Category: ${category}`,
+  reviewedAt: (date: string) => `Reviewed at: ${date}`,
+  banOrNot: (duration: BanDuration | '') =>
+    duration ? `Ban ${duration}` : 'No ban',
+  currentRole: 'Current role',
+};
+
+export default moderation;

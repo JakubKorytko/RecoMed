@@ -5,6 +5,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import Card from '@components/Card';
 import ApiStatusView from '@components/ApiStatusView';
 import AdminUserSearch from '#app/Moderation/AdminUserSearch';
+import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { APITypes } from '@api';
 import type { AdminSectionProps } from './types';
@@ -26,6 +27,7 @@ function AdminSection({
     placeholder: [],
   });
   const { colors } = useTheme();
+  const { content } = useContent();
 
   const changeUserRole = async (
     userId: number,
@@ -40,24 +42,24 @@ function AdminSection({
     });
     setRoleBusyUserId(null);
     if (result.status === APIStatus.success) {
-      setRoleFeedback(`Updated user #${userId} role to ${role}.`);
+      setRoleFeedback(content('moderation.updatedUserRole', userId, role));
       await refreshUsers();
       await refreshRoleChanges();
       return;
     }
-    setRoleFeedback(`Failed to update user #${userId} role.`);
+    setRoleFeedback(content('moderation.failedToUpdateUserRole', userId));
   };
 
   return (
     <>
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-        Admin Role Management
+        {content('moderation.adminRoleManagementTitle')}
       </Text>
       <Card style={styles.card}>
         <TextInput
           value={userSearchQuery}
           onChangeText={setUserSearchQuery}
-          placeholder="Search users by name/specialization/hospital"
+          placeholder={content('moderation.searchUsersByNameSpecHospital')}
           placeholderTextColor={colors.text.tertiary}
           style={[
             styles.input,
@@ -94,7 +96,7 @@ function AdminSection({
       </ApiStatusView>
 
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-        Role Change History
+        {content('moderation.roleChangeHistoryTitle')}
       </Text>
       <ApiStatusView
         status={roleChangesStatus}
@@ -110,7 +112,7 @@ function AdminSection({
               <Text
                 style={[styles.emptyText, { color: colors.text.secondary }]}
               >
-                No role changes recorded.
+                {content('moderation.noRoleChanges')}
               </Text>
             </Card>
           ) : (
@@ -132,12 +134,15 @@ function AdminSection({
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  Changed by: {event.actor?.name || event.actorUsername}
+                  {content(
+                    'moderation.changedBy',
+                    event.actor?.name || event.actorUsername,
+                  )}
                 </Text>
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  At: {event.changedAt}
+                  {content('moderation.at', event.changedAt)}
                 </Text>
               </Card>
             ))

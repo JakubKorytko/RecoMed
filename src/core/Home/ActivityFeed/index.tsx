@@ -7,7 +7,6 @@ import EmptyState from '@components/EmptyState';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { APITypes } from '@api';
 import type { ActivityFeedProps } from './types';
 
 function ActivityFeed({
@@ -50,22 +49,16 @@ function ActivityFeed({
             return (
               <CaseCard
                 key={`case-${item.id}`}
-                caseData={item.data as APITypes.Cases.MedicalCase}
-                onPress={() =>
-                  onCasePress(item.data as APITypes.Cases.MedicalCase)
-                }
+                caseData={item.data}
+                onPress={() => onCasePress(item.data)}
               />
             );
           } else if (item.type === 'discussion') {
             return (
               <DiscussionCard
                 key={`discussion-${item.id}`}
-                discussion={item.data as APITypes.Discussions.Discussion}
-                onPress={() =>
-                  onDiscussionPress(
-                    item.data as APITypes.Discussions.Discussion,
-                  )
-                }
+                discussion={item.data}
+                onPress={() => onDiscussionPress(item.data)}
               />
             );
           }

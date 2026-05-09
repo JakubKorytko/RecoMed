@@ -12,35 +12,35 @@ const getNotificationRoute = (
   notification: APITypes.Notifications.Notification,
 ) => {
   if (notification.type === 'newMessage') {
-    return `/chat/${notification.relatedId}`;
+    return `/chat/${notification.relatedId}` as const;
   }
 
   const relatedType = notification.relatedType;
 
   if (relatedType === 'report') {
-    return '/moderation';
+    return '/moderation' as const;
   }
 
   if (relatedType === 'case') {
-    return `/case/${notification.relatedId}`;
+    return `/case/${notification.relatedId}` as const;
   }
 
   if (relatedType === 'discussion') {
-    return `/discussion/${notification.relatedId}`;
+    return `/discussion/${notification.relatedId}` as const;
   }
 
   if (relatedType === 'conversation') {
-    return `/chat/${notification.relatedId}`;
+    return `/chat/${notification.relatedId}` as const;
   }
 
   switch (notification.type) {
     case 'caseComment':
     case 'caseCommentReply':
     case 'recommendationApproved':
-      return `/case/${notification.relatedId}`;
+      return `/case/${notification.relatedId}` as const;
     case 'discussionReply':
     case 'mention':
-      return `/discussion/${notification.relatedId}`;
+      return `/discussion/${notification.relatedId}` as const;
     case 'reportCreated':
       return '/moderation';
     default:

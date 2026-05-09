@@ -28,7 +28,7 @@ function DeleteAccountCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
     }
 
     if (payload && typeof payload === 'object') {
-      const entries = Object.entries(payload as Record<string, unknown>);
+      const entries = Object.entries(payload);
       for (const [field, value] of entries) {
         const message = toMessage(value);
         if (!message) continue;

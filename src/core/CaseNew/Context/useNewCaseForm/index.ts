@@ -6,6 +6,7 @@ import Storage from '@src/Storage';
 import { APIStatus, ImageUploader } from '@api';
 import IMAGE_TYPE_ICONS from '#app/CaseNew/Context/helpers';
 import { initialState, reducer } from '#app/CaseNew/Context/state';
+import { JSONParse } from '@src/utils/parsers';
 import useNewCaseContent from './useNewCaseContent';
 import {
   mapCaseImageToDraft,
@@ -49,7 +50,7 @@ function useNewCaseForm(
     const draft = await Storage.getItem(Storage.keys.caseDraft);
     if (!draft) return;
     try {
-      const parsed = JSON.parse(draft) as Partial<typeof initialState>;
+      const parsed = JSONParse<Partial<typeof initialState>>(draft);
       (Object.keys(parsed) as (keyof typeof initialState)[]).forEach((key) => {
         const value = parsed[key];
         if (value !== undefined) {
@@ -275,7 +276,7 @@ function useNewCaseForm(
       showUploadFailedModal();
     }
 
-    router.replace(`/case/${caseId}` as never);
+    router.replace(`/case/${caseId}`);
   };
 
   const customSymptoms = state.symptoms.filter(

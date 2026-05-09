@@ -3,7 +3,6 @@ import type { NewCaseAction } from '#app/CaseNew/Context/state';
 import type { APITypes } from '@api';
 import type {
   ExistingImageUpdatePayload,
-  NewCaseImagePayload,
   NewCaseState,
 } from '#app/CaseNew/Context/useNewCaseForm/types';
 import type { UploadedImage } from '#app/CaseNew/types';
@@ -131,7 +130,7 @@ const submitCase = async ({
     return callAPI('cases$createCase', {
       body: {
         ...commonPayload,
-        images: [] as NewCaseImagePayload[],
+        images: [],
       },
     });
   }

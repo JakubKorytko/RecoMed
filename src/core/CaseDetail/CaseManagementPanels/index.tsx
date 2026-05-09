@@ -22,8 +22,9 @@ function CaseManagementPanels({
   onOpenRecommendations,
 }: CaseManagementPanelsProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, contentGroup } = useContent();
   const { currentUser } = useDataBank();
+  const transitions = contentGroup('cases.status');
 
   return (
     <>
@@ -121,7 +122,7 @@ function CaseManagementPanels({
                     { color: colors.primary[500] },
                   ]}
                 >
-                  {nextState.replaceAll('_', ' ')}
+                  {transitions[nextState]}
                 </Text>
               </TouchableOpacity>
             ))}

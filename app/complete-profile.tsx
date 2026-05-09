@@ -26,7 +26,7 @@ function CompleteProfileScreen() {
       await callAPI('user$logout', { params: undefined, body: undefined });
       await Storage.removeItem(Storage.keys.authToken);
       await refreshCurrentUser();
-      router.replace('/login' as never);
+      router.replace('/login');
     })();
   };
 

@@ -53,7 +53,7 @@ function RecommendationsList({
       (item) => item.id === recommendationId && item.isFinal,
     );
     if (alreadyFinal) {
-      notifyFailure('This recommendation is already approved as final.');
+      notifyFailure(content('recommendations.alreadyApproved'));
       return;
     }
 
@@ -110,7 +110,7 @@ function RecommendationsList({
           finalDrafts.map(renderRecommendation)
         ) : (
           <Text style={[styles.meta, { color: colors.text.secondary }]}>
-            No final recommendations yet.
+            {content('recommendations.noFinalRecommendationYet')}
           </Text>
         )}
       </View>
@@ -129,7 +129,7 @@ function RecommendationsList({
           </ScrollView>
         ) : (
           <Text style={[styles.meta, { color: colors.text.secondary }]}>
-            No AI drafts yet.
+            {content('recommendations.noAiDraftsYet')}
           </Text>
         )}
       </View>
@@ -148,7 +148,7 @@ function RecommendationsList({
           </ScrollView>
         ) : (
           <Text style={[styles.meta, { color: colors.text.secondary }]}>
-            No doctor drafts yet.
+            {content('recommendations.noDoctorDraftsYet')}
           </Text>
         )}
       </View>

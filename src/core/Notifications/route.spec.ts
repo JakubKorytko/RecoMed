@@ -13,19 +13,18 @@ const assertEqual = <T>(actual: T, expected: T) => {
 
 const makeNotification = (
   overrides: Partial<APITypes.Notifications.Notification>,
-): APITypes.Notifications.Notification =>
-  ({
-    id: 1,
-    type: 'newMessage',
-    title: 'New message',
-    body: 'Hello',
-    isRead: false,
-    createdAt: '2026-05-03T16:00:00.000Z',
-    relatedType: 'conversation',
-    relatedId: '42',
-    actor: null,
-    ...overrides,
-  }) as APITypes.Notifications.Notification;
+): APITypes.Notifications.Notification => ({
+  id: 1,
+  type: 'newMessage',
+  title: 'New message',
+  body: 'Hello',
+  isRead: false,
+  createdAt: '2026-05-03T16:00:00.000Z',
+  relatedType: 'conversation',
+  relatedId: '42',
+  actor: null,
+  ...overrides,
+});
 
 assertEqual(countUnreadNotifications([]), 0);
 assertEqual(

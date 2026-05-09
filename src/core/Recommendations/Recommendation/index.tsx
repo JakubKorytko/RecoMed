@@ -37,10 +37,7 @@ function Recommendation({
     : [];
   const citations = Array.isArray(item.citations) ? item.citations : [];
   const { modelMeta, provenance } = item;
-  const sourceTypes = contentGroup('cases.sourceTypes') as Record<
-    string,
-    string
-  >;
+  const sourceTypes = contentGroup('cases.sourceTypes');
 
   const formatMetaValue = (value: unknown) => {
     if (typeof value === 'string' || typeof value === 'number') {
@@ -78,7 +75,10 @@ function Recommendation({
     index: number,
   ) => {
     const sourceType = String(source.sourceType || '').toLowerCase();
-    const typeLabel = sourceTypes[sourceType] || sourceType || 'Source';
+    const typeLabel =
+      sourceType in sourceTypes
+        ? sourceTypes[sourceType as keyof typeof sourceTypes]
+        : sourceType || 'Source';
     const sourceQuality = source.evidenceQuality
       ? ` • ${String(source.evidenceQuality)}`
       : '';
@@ -124,7 +124,7 @@ function Recommendation({
       </Text>
       {item.isFinal ? (
         <Text style={[styles.finalBadge, { color: colors.success }]}>
-          Final recommendation
+          {content('recommendations.finalRecommendation')}
         </Text>
       ) : null}
       <Text style={[styles.meta, { color: colors.text.secondary }]}>
@@ -256,7 +256,7 @@ function Recommendation({
           {canManage ? (
             <>
               <Button
-                title="Override"
+                title={content('common.override')}
                 onPress={() => {
                   startOverride(item);
                 }}
@@ -265,7 +265,7 @@ function Recommendation({
                 style={styles.actionButton}
               />
               <Button
-                title="Delete"
+                title={content('common.delete')}
                 onPress={() => {
                   void handleDeleteRecommendation(item.id);
                 }}
@@ -279,7 +279,7 @@ function Recommendation({
       ) : null}
       {canApprove && approvalBlockedByWarning && !isAdmin ? (
         <Text style={[styles.meta, { color: colors.error }]}>
-          Approval is blocked by warning state. Use override or escalation.
+          {content('recommendations.approvalIsBlocked')}
         </Text>
       ) : null}
     </View>

@@ -3,7 +3,7 @@ import type { ViewStyle } from 'react-native';
 interface SearchBarProps {
   value: string;
   onChangeText: (text: string) => void;
-  placeholder?: string;
+  placeholder: string;
   onSubmit?: () => void;
   onClear?: () => void;
   style?: ViewStyle;

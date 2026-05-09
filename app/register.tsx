@@ -16,6 +16,8 @@ import Storage from '@src/Storage';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import { useContent } from '@src/context/ContentContext';
+import values from '@src/values';
 
 function RegisterScreen() {
   const router = useRouter();
@@ -30,11 +32,12 @@ function RegisterScreen() {
     password?: string;
   }>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const { content } = useContent();
 
   const toUserFieldLabel = (field: string) => {
-    if (field === 'username') return 'Username';
-    if (field === 'email') return 'Email';
-    if (field === 'password') return 'Password';
+    if (field === 'username') return content('common.username');
+    if (field === 'email') return content('common.email');
+    if (field === 'password') return content('common.password');
     return '';
   };
 
@@ -106,7 +109,7 @@ function RegisterScreen() {
       !nextFieldErrors.email &&
       !nextFieldErrors.password
     ) {
-      nextFormError = 'Could not create account. Please try again.';
+      nextFormError = content('login.couldNotCreateAccount');
     }
 
     return { fieldErrors: nextFieldErrors, formError: nextFormError };
@@ -119,13 +122,13 @@ function RegisterScreen() {
       password?: string;
     } = {};
     if (!username.trim()) {
-      nextErrors.username = 'Username is required.';
+      nextErrors.username = content('login.usernameRequired');
     }
     if (!email.trim()) {
-      nextErrors.email = 'Email is required.';
+      nextErrors.email = content('login.emailRequired');
     }
     if (!password.trim()) {
-      nextErrors.password = 'Password is required.';
+      nextErrors.password = content('login.passwordRequired');
     }
     setFieldErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -179,10 +182,10 @@ function RegisterScreen() {
             <Ionicons name="medical" size={26} color="#FFFFFF" />
           </View>
           <Text style={[styles.brand, { color: colors.text.primary }]}>
-            RecoMed
+            {values.appName}
           </Text>
           <Text style={[styles.subtitle, { color: colors.text.secondary }]}>
-            Create your account
+            {content('login.createYourAccount')}
           </Text>
           <TextInput
             style={[
@@ -192,7 +195,7 @@ function RegisterScreen() {
                 borderColor: colors.border.default,
               },
             ]}
-            placeholder="Username"
+            placeholder={content('common.username')}
             placeholderTextColor={colors.text.tertiary}
             value={username}
             onChangeText={(value) => {
@@ -219,7 +222,7 @@ function RegisterScreen() {
                 borderColor: colors.border.default,
               },
             ]}
-            placeholder="Email"
+            placeholder={content('common.email')}
             placeholderTextColor={colors.text.tertiary}
             value={email}
             onChangeText={(value) => {
@@ -247,7 +250,7 @@ function RegisterScreen() {
                 borderColor: colors.border.default,
               },
             ]}
-            placeholder="Password"
+            placeholder={content('common.password')}
             placeholderTextColor={colors.text.tertiary}
             value={password}
             onChangeText={(value) => {
@@ -282,13 +285,15 @@ function RegisterScreen() {
             disabled={submitting}
           >
             <Text style={styles.buttonText}>
-              {submitting ? 'Creating account...' : 'Create account'}
+              {submitting
+                ? content('login.creatingAccount')
+                : content('login.createAccount')}
             </Text>
           </TouchableOpacity>
-          <Link href={'/login' as never} asChild>
+          <Link href={'/login'} asChild>
             <TouchableOpacity>
               <Text style={[styles.link, { color: colors.primary[500] }]}>
-                Back to login
+                {content('login.backToLogin')}
               </Text>
             </TouchableOpacity>
           </Link>

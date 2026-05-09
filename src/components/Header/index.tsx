@@ -22,13 +22,10 @@ const Header = ({
   const { colors } = useTheme();
   const allRightActions = rightAction ? [rightAction] : rightActions;
   const handleBackPress = () => {
-    const canGoBack =
-      typeof (router as { canGoBack?: () => boolean }).canGoBack === 'function'
-        ? (router as { canGoBack: () => boolean }).canGoBack()
-        : false;
+    const canGoBack = router.canGoBack();
 
     if (!canGoBack) {
-      router.replace('/(tabs)' as never);
+      router.replace('/(tabs)');
       return;
     }
 
@@ -38,7 +35,7 @@ const Header = ({
       typeof window !== 'undefined' &&
       window.history.length <= 1
     ) {
-      router.replace('/(tabs)' as never);
+      router.replace('/(tabs)');
       return;
     }
     if (onBack) {

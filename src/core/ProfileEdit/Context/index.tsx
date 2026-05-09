@@ -42,9 +42,7 @@ function ProfileEditProvider({ children }: { children: React.ReactNode }) {
   const [photoUploadProgress, setPhotoUploadProgress] = useState(0);
 
   const modals = contentGroup('profile.edit.modals');
-  const specializations = contentGroup(
-    'profile.edit.specializations',
-  ) as Record<APITypes.User.Specialization, string>;
+  const specializations = contentGroup('profile.edit.specializations');
 
   const labels = useProfileEditLabels();
   const handleSave = async () => {

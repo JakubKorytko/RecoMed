@@ -8,7 +8,7 @@ import type { SearchBarProps } from './types';
 const SearchBar = ({
   value,
   onChangeText,
-  placeholder = 'Search...',
+  placeholder,
   onSubmit,
   onClear,
   style,

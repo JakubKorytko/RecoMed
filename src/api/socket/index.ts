@@ -1,4 +1,5 @@
 import DjangoTransform from '@api/transformer';
+import { JSONParse } from '@src/utils/parsers';
 import type { SocketPayload, SocketPayloadTransformed } from './types';
 
 function parseEventData({ data }: MessageEvent): SocketPayloadTransformed {
@@ -7,8 +8,7 @@ function parseEventData({ data }: MessageEvent): SocketPayloadTransformed {
   }
 
   try {
-    const socketData = JSON.parse(data) as SocketPayload;
-
+    const socketData = JSONParse<SocketPayload>(data);
     return DjangoTransform.from(socketData);
   } catch (error) {
     console.error('Failed to parse socket event data', error);

@@ -64,6 +64,7 @@ const interactionChecker = {
     diabetes: 'Diabetes',
     mentalHealth: 'Mental Health',
     respiratory: 'Respiratory',
+    gastrointestinal: 'Gastrointestinal',
   },
   searchResults: {
     noResults: 'No Medications Found',

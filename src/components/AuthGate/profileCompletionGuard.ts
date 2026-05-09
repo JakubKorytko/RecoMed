@@ -4,13 +4,13 @@ type GuardArgs = {
   isProfileComplete: boolean | undefined;
 };
 
-const PROFILE_COMPLETION_ROUTE = '/complete-profile';
+const PROFILE_COMPLETION_ROUTE = '/complete-profile' as const;
 
 const getProfileCompletionRedirect = ({
   pathname,
   isAuthRoute,
   isProfileComplete,
-}: GuardArgs): string | null => {
+}: GuardArgs) => {
   if (isProfileComplete === undefined) return null;
 
   if (
@@ -22,7 +22,7 @@ const getProfileCompletionRedirect = ({
   }
 
   if (isProfileComplete && pathname === PROFILE_COMPLETION_ROUTE) {
-    return '/(tabs)';
+    return '/(tabs)' as const;
   }
 
   return null;

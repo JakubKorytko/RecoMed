@@ -146,7 +146,7 @@ function HelpCenterScreen() {
 
         {/* Resources */}
         <View style={styles.section}>
-          <SectionTitle title="Resources" />
+          <SectionTitle title={content('helpCenter.resources.title')} />
           <Resources router={router} />
         </View>
 

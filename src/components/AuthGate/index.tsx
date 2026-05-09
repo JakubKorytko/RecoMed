@@ -55,7 +55,7 @@ function AuthGate() {
   useEffect(() => {
     if (hasStoredToken === null) return;
     if (!hasStoredToken && !isPublicRoute) {
-      router.replace('/login' as never);
+      router.replace('/login');
       return;
     }
     if (
@@ -67,7 +67,7 @@ function AuthGate() {
     ) {
       void Storage.removeItem(Storage.keys.authToken);
       if (!isPublicRoute) {
-        router.replace('/login' as never);
+        router.replace('/login');
       }
       return;
     }
@@ -77,7 +77,7 @@ function AuthGate() {
       currentUser &&
       isAuthRoute
     ) {
-      router.replace('/(tabs)' as never);
+      router.replace('/(tabs)');
     }
 
     if (
@@ -91,7 +91,7 @@ function AuthGate() {
         isProfileComplete: currentUser.isProfileComplete,
       });
       if (nextRoute) {
-        router.replace(nextRoute as never);
+        router.replace(nextRoute);
       }
     }
   }, [

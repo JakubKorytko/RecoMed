@@ -68,8 +68,7 @@ function SearchSection({
             style={[styles.categoryFilterText, { color: colors.primary[500] }]}
           >
             {content('interactionChecker.category')}:{' '}
-            {categoryLabels[selectedCategory as keyof typeof categoryLabels] ||
-              selectedCategory}
+            {categoryLabels[selectedCategory] || selectedCategory}
           </Text>
           <TouchableOpacity onPress={onClearCategory}>
             <Ionicons name="close" size={16} color={colors.primary[500]} />

@@ -4,13 +4,21 @@ import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI } from '@api';
-import type { APITypes } from '@api';
+import type { APITypes, APIResult } from '@api';
 
 type UsePhysicianProfileActionsParams = {
   physician: APITypes.User.User | null;
   isBlocked: boolean;
   onToggleBlock: () => Promise<void>;
 };
+
+function readErrorCode<T extends APIResult<never>>(result: T) {
+  const { error } = result;
+  if (typeof error !== 'object' || error === null || !('code' in error)) {
+    return '';
+  }
+  return String(error.code);
+}
 
 function usePhysicianProfileActions({
   physician,
@@ -114,12 +122,7 @@ function usePhysicianProfileActions({
       router.push(`/chat/${result.value.id}`);
       return;
     }
-    const code =
-      typeof result.error === 'object' &&
-      result.error !== null &&
-      'code' in result.error
-        ? String((result.error as { code?: string }).code)
-        : '';
+    const code = readErrorCode(result);
     if (code === 'conversation_blocked') {
       showModal({
         title: content('physician.blockUser.blocked.title'),

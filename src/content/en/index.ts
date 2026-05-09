@@ -15,6 +15,9 @@ import interactionChecker from './interactionChecker';
 import chat from './chat';
 import physician from './physician';
 import community from './community';
+import login from './login';
+import moderation from './moderation';
+import recommendations from './recommendations';
 import type { EnglishType } from '@src/content/types';
 
 const en = {
@@ -35,6 +38,9 @@ const en = {
   chat,
   physician,
   community,
+  login,
+  moderation,
+  recommendations,
 } as const satisfies EnglishType;
 
 export default en;

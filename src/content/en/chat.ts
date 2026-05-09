@@ -7,6 +7,7 @@ const chat = {
   offline: 'Offline',
   startConversation: 'Start the conversation by sending a message',
   addMessage: 'Add a message...',
+  noMessagesYet: 'No messages yet',
   typeMessage: 'Type a message...',
   sendAttachment: {
     title: 'Send Attachment',

@@ -39,7 +39,9 @@ function RecommendationsManager({
       current.text.trim() === draftCard.text.trim() &&
       (current.rationale || '').trim() === draftCard.rationale.trim()
     ) {
-      notifyFailure('Override must include at least one meaningful change.');
+      notifyFailure(
+        content('recommendations.overrideMustIncludeAtLeastOneChange'),
+      );
       return;
     }
     const result = await callAPI('cases$overrideRecommendation', {
@@ -49,7 +51,7 @@ function RecommendationsManager({
         text: draftCard.text.trim(),
         rationale:
           draftCard.rationale.trim() ||
-          'Doctor override from recommendation review screen',
+          content('recommendations.doctorOverride'),
         confidence: 1,
         citations: ['doctor-override-note'],
       },
@@ -93,8 +95,8 @@ function RecommendationsManager({
       >
         <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
           {draftCard.mode === 'override'
-            ? 'Override Selected Recommendation'
-            : 'Create Doctor Draft'}
+            ? content('recommendations.overrideSelectedRecommendation')
+            : content('recommendations.createDoctorDraft')}
         </Text>
         <TextInput
           style={[
@@ -104,7 +106,7 @@ function RecommendationsManager({
               color: colors.text.primary,
             },
           ]}
-          placeholder="Draft recommendation text"
+          placeholder={content('recommendations.draftRecommendationText')}
           placeholderTextColor={colors.text.secondary}
           value={draftCard.text}
           onChangeText={setNewDraftText}
@@ -118,14 +120,18 @@ function RecommendationsManager({
               color: colors.text.primary,
             },
           ]}
-          placeholder="Rationale (optional)"
+          placeholder={content('recommendations.rationale')}
           placeholderTextColor={colors.text.secondary}
           value={draftCard.rationale}
           onChangeText={setNewDraftRationale}
           multiline
         />
         <Button
-          title={draftCard.mode === 'override' ? 'Override' : 'Save Draft'}
+          title={
+            draftCard.mode === 'override'
+              ? content('common.override')
+              : content('recommendations.saveDraft')
+          }
           onPress={() => {
             if (draftCard.mode === 'override') {
               void submitOverride();
@@ -139,7 +145,7 @@ function RecommendationsManager({
         />
         {draftCard.mode === 'override' ? (
           <Button
-            title="Cancel"
+            title={content('common.cancel')}
             onPress={clearDraftEditor}
             variant="outline"
             size="md"
@@ -153,7 +159,7 @@ function RecommendationsManager({
         style={[styles.card, { backgroundColor: colors.background.secondary }]}
       >
         <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-          Review Events
+          {content('recommendations.reviewEvents')}
         </Text>
         <ScrollView
           style={styles.sectionList}
@@ -165,8 +171,8 @@ function RecommendationsManager({
               key={event.id}
               style={[styles.meta, { color: colors.text.secondary }]}
             >
-              {event.action} - {event.actor?.name ?? 'Unknown'} -{' '}
-              {new Date(event.createdAt).toLocaleString()}
+              {event.action} - {event.actor?.name ?? content('common.unknown')}{' '}
+              - {new Date(event.createdAt).toLocaleString()}
             </Text>
           ))}
         </ScrollView>

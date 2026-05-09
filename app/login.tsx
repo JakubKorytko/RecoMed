@@ -16,6 +16,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import values from '@src/values';
 
 type LoginParams = {
   username?: string;
@@ -54,24 +55,24 @@ function LoginScreen() {
               : '';
           const permanent = banPayload?.is_permanent === true;
           if (permanent) {
-            return `Your account is permanently banned.${reason ? ` Reason: ${reason}` : ''}`;
+            return content('login.yourAccountIsPermanentlyBanned', reason);
           }
-          return `Your account is banned.${until ? ` Until: ${until}.` : ''}${reason ? ` Reason: ${reason}` : ''}`;
+          return content('login.yourAccountIsBanned', reason, until);
         }
         return errorMessage;
       }
     }
 
-    return 'Could not sign in. Check credentials and try again.';
+    return content('login.couldNotSignIn');
   };
 
   const handleLogin = async () => {
     const nextErrors: { username?: string; password?: string } = {};
     if (!username.trim()) {
-      nextErrors.username = 'Username is required.';
+      nextErrors.username = content('login.usernameRequired');
     }
     if (!password.trim()) {
-      nextErrors.password = 'Password is required.';
+      nextErrors.password = content('login.passwordRequired');
     }
     setFieldErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -115,10 +116,10 @@ function LoginScreen() {
             <Ionicons name="medical" size={26} color="#FFFFFF" />
           </View>
           <Text style={[styles.brand, { color: colors.text.primary }]}>
-            RecoMed
+            {values.appName}
           </Text>
           <Text style={[styles.subtitle, { color: colors.text.secondary }]}>
-            Sign in to continue
+            {content('login.signInToContinue')}
           </Text>
           <TextInput
             style={[
@@ -128,7 +129,7 @@ function LoginScreen() {
                 borderColor: colors.border.default,
               },
             ]}
-            placeholder="Username"
+            placeholder={content('common.username')}
             placeholderTextColor={colors.text.tertiary}
             value={username}
             onChangeText={(value) => {
@@ -155,7 +156,7 @@ function LoginScreen() {
                 borderColor: colors.border.default,
               },
             ]}
-            placeholder="Password"
+            placeholder={content('common.password')}
             placeholderTextColor={colors.text.tertiary}
             value={password}
             onChangeText={(value) => {
@@ -190,17 +191,19 @@ function LoginScreen() {
             disabled={submitting}
           >
             <Text style={styles.buttonText}>
-              {submitting ? 'Signing in...' : 'Sign in'}
+              {submitting
+                ? content('login.signingIn')
+                : content('login.signIn')}
             </Text>
           </TouchableOpacity>
-          <Link href={'/register' as never} asChild>
+          <Link href={'/register'} asChild>
             <TouchableOpacity>
               <Text style={[styles.link, { color: colors.primary[500] }]}>
-                Create account
+                {content('login.createAccount')}
               </Text>
             </TouchableOpacity>
           </Link>
-          <Link href={'/reset-password' as never} asChild>
+          <Link href={'/reset-password'} asChild>
             <TouchableOpacity style={styles.secondaryLinkButton}>
               <Text style={[styles.link, { color: colors.primary[500] }]}>
                 {content('common.forgotPassword')}

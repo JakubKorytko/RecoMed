@@ -13,7 +13,7 @@ import type { CaseCardProps } from './types';
 
 const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
   const { colors } = useTheme();
-  const { contentGroup, locale } = useContent();
+  const { contentGroup, locale, content } = useContent();
 
   const statusColors = getStatusColors(colors);
   const currentStatusColors =
@@ -71,7 +71,8 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
       >
         <Ionicons name="person-outline" size={14} color={colors.neutral[400]} />
         <Text style={[styles.patientText, { color: colors.text.secondary }]}>
-          {caseData.patientAge}yo {caseData.patientGender}
+          {content('common.patientAge', caseData.patientAge)}
+          {content('common.gender', caseData.patientGender)}
         </Text>
         <View
           style={[styles.separator, { backgroundColor: colors.neutral[500] }]}
@@ -90,8 +91,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
             color={colors.primary[400]}
           />
           <Text style={[styles.imagesText, { color: colors.primary[400] }]}>
-            {caseData.images.length} medical image
-            {caseData.images.length > 1 ? 's' : ''}
+            {content('common.medicalImages', caseData.images.length)}
           </Text>
         </View>
       )}

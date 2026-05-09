@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import DjangoTransform from '@api/transformer';
 import Storage from '@src/Storage';
 import values from '@src/values';
+import { JSONParse } from '@src/utils/parsers';
 import { routes, maxBytes } from './values';
 import type {
   PickedImage,
@@ -80,7 +81,7 @@ const uploadMultipart = async <T>(
       let parsed: Record<string, unknown> | undefined;
 
       try {
-        parsed = JSON.parse(responseText) as Record<string, unknown>;
+        parsed = JSONParse(responseText);
       } catch {
         parsed = { responseText };
       }

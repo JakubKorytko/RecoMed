@@ -5,7 +5,9 @@ import { APIStatus, callAPI, useAPI } from '@api';
 import Card from '@components/Card';
 import ApiStatusView from '@components/ApiStatusView';
 import Button from '@components/Button';
+import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
+import type { BanDuration } from '#app/Moderation/shared.types';
 import type { APITypes } from '@api';
 import type { OpenReportsProps } from './types';
 
@@ -22,6 +24,7 @@ function OpenReports({
   } = useAPI('reports$getReviewerQueue', {
     placeholder: [],
   });
+  const { content } = useContent();
 
   const [reasonByReport, setReasonByReport] = useState<Record<number, string>>(
     {},
@@ -30,7 +33,7 @@ function OpenReports({
     Record<number, string>
   >({});
   const [banDurationByReport, setBanDurationByReport] = useState<
-    Record<number, '' | '1w' | '2w' | '1m' | '3m' | 'permanent'>
+    Record<number, '' | BanDuration>
   >({});
   const [busyReportId, setBusyReportId] = useState<number | null>(null);
   const canRenderQueue =
@@ -76,7 +79,7 @@ function OpenReports({
   return (
     <>
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-        Open Reports
+        {content('moderation.openReportsTitle')}
       </Text>
       <ApiStatusView
         status={canRenderQueue ? queueStatus : APIStatus.failed}
@@ -92,7 +95,7 @@ function OpenReports({
               <Text
                 style={[styles.emptyText, { color: colors.text.secondary }]}
               >
-                No open reports.
+                {content('moderation.noOpenReports')}
               </Text>
             </Card>
           ) : (
@@ -110,12 +113,15 @@ function OpenReports({
                   <Text
                     style={[styles.cardMeta, { color: colors.text.secondary }]}
                   >
-                    Report reason: {report.reason}
+                    {content('moderation.reportReason', report.reason)}
                   </Text>
                   <Text
                     style={[styles.cardMeta, { color: colors.text.secondary }]}
                   >
-                    Author: {report.targetAuthorName || 'unknown'}
+                    {content(
+                      'moderation.author',
+                      report.targetAuthorName || content('common.unknown'),
+                    )}
                   </Text>
                   {report.targetUrl ? (
                     <Text
@@ -124,7 +130,7 @@ function OpenReports({
                         { color: colors.text.secondary },
                       ]}
                     >
-                      Reference: {report.targetUrl}
+                      {content('moderation.reference', report.targetUrl)}
                     </Text>
                   ) : null}
                   {typeof report.targetSnapshot.content === 'string' ? (
@@ -134,7 +140,10 @@ function OpenReports({
                         { color: colors.text.secondary },
                       ]}
                     >
-                      Snapshot: {report.targetSnapshot.content}
+                      {content(
+                        'moderation.snapshot',
+                        report.targetSnapshot.content,
+                      )}
                     </Text>
                   ) : null}
                   {report.details ? (
@@ -144,7 +153,7 @@ function OpenReports({
                         { color: colors.text.secondary },
                       ]}
                     >
-                      Details: {report.details}
+                      {content('moderation.details', report.details)}
                     </Text>
                   ) : null}
                   <TextInput
@@ -155,7 +164,7 @@ function OpenReports({
                         [report.id]: text,
                       }))
                     }
-                    placeholder="Removal reason (required)"
+                    placeholder={content('moderation.removalReason')}
                     placeholderTextColor={colors.text.tertiary}
                     style={[
                       styles.input,
@@ -174,7 +183,7 @@ function OpenReports({
                         [report.id]: text,
                       }))
                     }
-                    placeholder="Category (optional)"
+                    placeholder={content('moderation.category')}
                     placeholderTextColor={colors.text.tertiary}
                     style={[
                       styles.input,
@@ -186,7 +195,7 @@ function OpenReports({
                     ]}
                   />
                   <Button
-                    title="Remove Content"
+                    title={content('moderation.removeContent')}
                     onPress={() => {
                       void resolveReport(report.id, 'removed');
                     }}
@@ -194,7 +203,7 @@ function OpenReports({
                     loading={isBusy}
                   />
                   <Button
-                    title="Reject Report"
+                    title={content('moderation.rejectReport')}
                     variant="outline"
                     onPress={() => {
                       void resolveReport(report.id, 'rejected');
@@ -209,7 +218,7 @@ function OpenReports({
                           { color: colors.text.secondary },
                         ]}
                       >
-                        Ban author after remove:
+                        {content('moderation.banAuthorAfterRemove')}
                       </Text>
                       {(['', '1w', '2w', '1m', '3m', 'permanent'] as const).map(
                         (duration) => (

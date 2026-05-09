@@ -1,13 +1,14 @@
+import { plural } from '@src/content/pl/helpers';
+
 const notifications = {
   title: 'Powiadomienia',
   unreadNotification: (count: number) => {
-    const mod10 = count % 10;
-    const mod100 = count % 100;
-    if (mod10 === 1 && mod100 !== 11)
-      return `${count} nieprzeczytane powiadomienie`;
-    if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14))
-      return `${count} nieprzeczytane powiadomienia`;
-    return `${count} nieprzeczytanych powiadomień`;
+    const word = plural(count, {
+      one: 'nieprzeczytane powiadomienie',
+      few: 'nieprzeczytane powiadomienia',
+      many: 'nieprzeczytanych powiadomień',
+    });
+    return `${count} ${word}`;
   },
   markAllAsRead: 'Oznacz wszystkie jako przeczytane',
   emptyTitle: 'Brak powiadomień',

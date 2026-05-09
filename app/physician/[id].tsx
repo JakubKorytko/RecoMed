@@ -198,9 +198,7 @@ function PhysicianProfileScreen() {
   }
 
   const specColor = physician
-    ? colors.specializations[
-        physician.specialization as keyof typeof colors.specializations
-      ] || colors.primary[500]
+    ? colors.specializations[physician.specialization] || colors.primary[500]
     : colors.primary[500];
 
   const showProfileMoreMenu = shouldShowPhysicianProfileMoreMenu();

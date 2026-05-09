@@ -17,6 +17,7 @@ import RemovalHistory from '#app/Moderation/RemovalHistory';
 import BanSection from '#app/Moderation/BanSection';
 import AdminSection from '#app/Moderation/AdminSection';
 import OpenReports from '#app/Moderation/OpenReports';
+import { useContent } from '@src/context/ContentContext';
 import type { BanDuration } from '#app/Moderation/shared.types';
 import type { APITypes } from '@api';
 
@@ -24,6 +25,7 @@ function ModerationScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { currentUser } = useDataBank();
+  const { content } = useContent();
 
   const {
     value: historyReports,
@@ -77,7 +79,7 @@ function ModerationScreen() {
       params: { userId: userId.toString() },
       body: {
         duration,
-        reason: options?.reason ?? 'Moderation action',
+        reason: options?.reason ?? content('moderation.moderationAction'),
         category: options?.category ?? 'moderation',
       },
     });
@@ -92,13 +94,17 @@ function ModerationScreen() {
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
-      <Header title="Moderation" showBack onBack={() => router.back()} />
+      <Header
+        title={content('moderation.moderationTitle')}
+        showBack
+        onBack={() => router.back()}
+      />
       {!isReviewer ? (
         <View style={styles.unauthorizedContainer}>
           <Text
             style={[styles.unauthorizedText, { color: colors.text.secondary }]}
           >
-            You do not have reviewer access.
+            {content('moderation.youDoNotHaveReviewerAccess')}
           </Text>
         </View>
       ) : (

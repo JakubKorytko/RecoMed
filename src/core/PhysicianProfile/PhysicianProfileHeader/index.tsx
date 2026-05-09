@@ -139,7 +139,9 @@ function PhysicianProfileHeader({
                 color="#FFFFFF"
               />
               <Text style={styles.banButtonText}>
-                {isUserBanned ? 'Unban User' : 'Ban User'}
+                {isUserBanned
+                  ? content('moderation.unBanUser')
+                  : content('moderation.banUser')}
               </Text>
             </TouchableOpacity>
           ) : null}

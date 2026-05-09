@@ -15,6 +15,9 @@ import home from './home';
 import chat from './chat';
 import physician from './physician';
 import community from './community';
+import login from './login';
+import moderation from './moderation';
+import recommendations from './recommendations';
 import type { ContentPrimitiveType } from '@src/content/types';
 
 const pl = {
@@ -35,6 +38,9 @@ const pl = {
   chat,
   physician,
   community,
+  login,
+  moderation,
+  recommendations,
 } as const satisfies ContentPrimitiveType;
 
 export default pl;

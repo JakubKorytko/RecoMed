@@ -74,7 +74,7 @@ function useCaseHeaderActions({
   if (canManage) {
     actions.push({
       icon: 'create-outline',
-      onPress: () => router.push(`/new-case?id=${id}` as never),
+      onPress: () => router.push(`/new-case?id=${id}`),
     });
     actions.push({
       icon: 'trash-outline',
@@ -105,8 +105,7 @@ function useCaseHeaderActions({
                         {
                           text: content('common.ok'),
                           primary: true,
-                          onPress: () =>
-                            router.replace('/(tabs)/cases' as never),
+                          onPress: () => router.replace('/(tabs)/cases'),
                         },
                       ],
                     });

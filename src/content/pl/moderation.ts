@@ -1,0 +1,65 @@
+import type { BanDuration } from '#app/Moderation/shared.types';
+
+const moderation = {
+  adminRoleManagementTitle: 'Zarządzanie rolami administracyjnymi',
+  searchUsersByNameSpecHospital:
+    'Szukaj użytkowników po imieniu/specjalizacji/szpitalu',
+  roleChangeHistoryTitle: 'Historia zmian roli',
+  noRoleChanges: 'Nie znaleziono żadnych zmian roli.',
+  changedBy: (name: string) => `Zmieniono przez: ${name}`,
+  at: (date: string) => `W dniu: ${date}`,
+  failedToUpdateUserRole: (userId: number) =>
+    `Nie udało się zaktualizować roli użytkownika #${userId}.`,
+  updatedUserRole: (userId: number, role: string) =>
+    `Zmieniono rolę użytkownika #${userId} na ${role}.`,
+  userBanManagementTitle: 'Zarządzanie banami użytkowników',
+  searchUsersToBanUnban: 'Szukaj użytkowników do zbanowania/odbanowania',
+  banHistoryTitle: 'Historia banów',
+  noBanActionsRecorded: 'Nie znaleziono żadnych akcji związanych z banami.',
+  bannedBy: (name: string) => `Zbanowany przez: ${name}`,
+  bannedUntil: (date: string) => `Do: ${date}`,
+  banDuration: (code: string) => `Czas trwania: ${code}`,
+  banReason: (reason: string) => `Powód: ${reason}`,
+  bannedAt: (date: string) => `Zbanowano dnia: ${date}`,
+  openReportsTitle: 'Otwarte zgłoszenia',
+  noOpenReports: 'Brak otwartych zgłoszeń.',
+  reportReason: (reason: string) => `Powód zgłoszenia: ${reason}`,
+  author: (name: string) => `Autor: ${name}`,
+  reference: (url: string) => `Odnośnik: ${url}`,
+  snapshot: (content: string) => `Zrzut: ${content}`,
+  details: (details: string) => `Szczegóły: ${details}`,
+  removalReason: 'Powód usunięcia (wymagany)',
+  category: 'Kategoria (opcjonalnie)',
+  removeContent: 'Usuń zawartość',
+  rejectReport: 'Odrzuć zgłoszenie',
+  banAuthorAfterRemove: 'Zablokuj autora po usunięciu:',
+  unBan: 'Odbanuj',
+  banUser: 'Zbanuj użytkownika',
+  unBanUser: 'Odbanuj użytkownika',
+  noUsersFound: 'Nie znaleziono żadnych użytkowników.',
+  typeAQuery: 'Wpisz zapytanie, żeby wyszukać użytkowników',
+  banFor: (duration: string) => `Zbanuj na: ${duration}`,
+  isBanned: (
+    isBannedPermanently: boolean,
+    bannedUntil: string | undefined | null,
+  ) =>
+    isBannedPermanently || bannedUntil
+      ? `Zbanowano (${isBannedPermanently ? 'na stałe' : bannedUntil})`
+      : 'Nie zbanowano',
+  moderationActionFromAPanel: 'Akcja moderacji z panelu',
+  moderationTitle: 'Moderacja',
+  moderationAction: 'Akcja moderacji',
+  youDoNotHaveReviewerAccess: 'Nie masz uprawnień do odczytu zgłoszeń',
+  noHistoryYet: 'Historia jest pusta.',
+  removalHistoryTitle: 'Historia usunięć',
+  noResolvedReportsYet: 'Nie znaleziono żadnych rozwiązanych zgłoszeń.',
+  resolutionAction: (action: string) => `Akcja: ${action}`,
+  resolutionReason: (reason: string) => `Powód: ${reason}`,
+  resolutionCategory: (category: string) => `Kategoria: ${category}`,
+  reviewedAt: (date: string) => `Sprawdzono dnia: ${date}`,
+  banOrNot: (duration: BanDuration | '') =>
+    duration ? `Ban na ${duration}` : 'Brak bana',
+  currentRole: 'Aktualna rola',
+};
+
+export default moderation;

@@ -12,19 +12,19 @@ function QuickStats({ communityStats }: QuickStatsProps) {
 
   const stats = [
     {
-      icon: 'folder-open' as keyof typeof Ionicons.glyphMap,
+      icon: 'folder-open' as const,
       value: communityStats.totalCases,
       label: content('home.cases'),
       color: colors.primary[400],
     },
     {
-      icon: 'chatbubbles' as keyof typeof Ionicons.glyphMap,
+      icon: 'chatbubbles' as const,
       value: communityStats.totalDiscussions,
       label: content('home.discussions'),
       color: colors.secondary[400],
     },
     {
-      icon: 'people' as keyof typeof Ionicons.glyphMap,
+      icon: 'people' as const,
       value: communityStats.totalPhysicians,
       label: content('home.physicians'),
       color: colors.success,

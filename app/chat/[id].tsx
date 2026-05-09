@@ -29,12 +29,9 @@ function ChatScreen() {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const handleBack = () => {
-    const canGoBack =
-      typeof (router as { canGoBack?: () => boolean }).canGoBack === 'function'
-        ? (router as { canGoBack: () => boolean }).canGoBack()
-        : false;
+    const canGoBack = router.canGoBack();
     if (!canGoBack) {
-      router.replace('/(tabs)/messages' as never);
+      router.replace('/(tabs)/messages');
       return;
     }
     router.back();

@@ -182,7 +182,7 @@ function ReportModal({
                                 { color: colors.text.primary },
                               ]}
                             >
-                              {duration ? `Ban ${duration}` : 'No ban'}
+                              {content('moderation.banOrNot', duration)}
                             </Text>
                           </TouchableOpacity>
                         ),

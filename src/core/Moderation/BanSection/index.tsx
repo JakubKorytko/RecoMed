@@ -5,6 +5,7 @@ import Card from '@components/Card';
 import ApiStatusView from '@components/ApiStatusView';
 import { APIStatus } from '@api';
 import BanUserSearch from '#app/Moderation/BanUserSearch';
+import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { BanSectionProps } from './types';
 
@@ -17,17 +18,18 @@ function BanSection({
   ...rest
 }: BanSectionProps) {
   const { colors } = useTheme();
+  const { content } = useContent();
 
   return (
     <>
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-        User Ban Management
+        {content('moderation.userBanManagementTitle')}
       </Text>
       <Card style={styles.card}>
         <TextInput
           value={userSearchQuery}
           onChangeText={setUserSearchQuery}
-          placeholder="Search users to ban/unban"
+          placeholder={content('moderation.searchUsersToBanUnban')}
           placeholderTextColor={colors.text.tertiary}
           style={[
             styles.input,
@@ -53,7 +55,7 @@ function BanSection({
       </ApiStatusView>
 
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-        Ban History
+        {content('moderation.banHistoryTitle')}
       </Text>
       <ApiStatusView
         status={banEventsStatus}
@@ -69,7 +71,7 @@ function BanSection({
               <Text
                 style={[styles.emptyText, { color: colors.text.secondary }]}
               >
-                No ban actions recorded.
+                {content('moderation.noBanActionsRecorded')}
               </Text>
             </Card>
           ) : (
@@ -84,27 +86,36 @@ function BanSection({
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  By: {event.actor?.name || event.actorUsername}
+                  {content(
+                    'moderation.bannedBy',
+                    event.actor?.name || event.actorUsername,
+                  )}
                 </Text>
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  Duration: {event.durationCode || 'n/a'}
+                  {content(
+                    'moderation.banDuration',
+                    event.durationCode || 'n/a',
+                  )}
                 </Text>
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  Until: {event.bannedUntil || 'n/a'}
+                  {content(
+                    'moderation.bannedUntil',
+                    event.bannedUntil || 'n/a',
+                  )}
                 </Text>
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  Reason: {event.reason || 'n/a'}
+                  {content('moderation.banReason', event.reason || 'n/a')}
                 </Text>
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  At: {event.createdAt}
+                  {content('moderation.bannedAt', event.createdAt)}
                 </Text>
               </Card>
             ))

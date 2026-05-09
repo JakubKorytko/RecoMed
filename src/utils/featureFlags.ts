@@ -32,6 +32,7 @@ const featureFlags = {
   betaBoldStatements: parseBooleanFlag(values.beta.boldStatements),
 } as const;
 
+const shouldShowActivePhysicians = () => featureFlags.betaDrugCategories;
 const shouldShowChatExpandedActions = () => featureFlags.betaExpandedChats;
 const shouldShowChatAttachmentAction = () => featureFlags.betaExpandedChats;
 const shouldShowOnlineIndicators = () => featureFlags.betaExtendedProfile;
@@ -50,6 +51,7 @@ const shouldShowDrugCategories = () => featureFlags.betaDrugCategories;
 // _type should be passed for gradual rollout
 const shouldShowBoldStatements = (_type: string) =>
   featureFlags.betaBoldStatements;
+const shouldShowPushNotifications = () => featureFlags.betaExtendedProfile;
 
 export {
   parseBooleanFlag,
@@ -59,9 +61,11 @@ export {
   shouldShowChatExpandedActions,
   shouldShowMarketingResources,
   shouldShowOnlineIndicators,
+  shouldShowPushNotifications,
   shouldShowPrivacySecurityPage,
   shouldShowPhysicianProfileMoreMenu,
   shouldShowProfileFollowAction,
+  shouldShowActivePhysicians,
   shouldShowReputationSurfaces,
   shouldShowVerificationSection,
   shouldShowSavePostAction,

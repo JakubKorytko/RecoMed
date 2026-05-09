@@ -132,9 +132,9 @@ function RecommendationsScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <Header
-        title="Recommendations"
+        title={content('recommendations.title')}
         showBack
-        onBack={() => router.replace(`/case/${id}?refresh=1` as never)}
+        onBack={() => router.replace(`/case/${id}?refresh=1`)}
         rightActions={headerActions}
       />
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
@@ -152,7 +152,7 @@ function RecommendationsScreen() {
               >
                 <ActivityIndicator color={colors.primary[500]} size="small" />
                 <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                  Generating recommendation draft...
+                  {content('recommendations.generatingDraft')}
                 </Text>
               </View>
             ) : null}
@@ -188,7 +188,7 @@ function RecommendationsScreen() {
                 ]}
               >
                 <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                  Read-only mode for your current role.
+                  {content('recommendations.readonlyMode')}
                 </Text>
               </View>
             )}

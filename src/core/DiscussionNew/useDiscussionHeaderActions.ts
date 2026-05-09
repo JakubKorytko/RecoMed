@@ -71,7 +71,7 @@ function useDiscussionHeaderActions({
   if (canModify) {
     headerActions.push({
       icon: 'create-outline',
-      onPress: () => router.push(`/new-discussion?id=${id}` as never),
+      onPress: () => router.push(`/new-discussion?id=${id}`),
     });
 
     headerActions.push({
@@ -95,7 +95,7 @@ function useDiscussionHeaderActions({
                     body: undefined,
                   });
                   if (res.status === APIStatus.success) {
-                    router.replace('/community' as never);
+                    router.replace('/community');
                     return;
                   }
                   showModal({

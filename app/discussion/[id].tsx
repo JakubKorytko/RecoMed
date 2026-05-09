@@ -255,7 +255,10 @@ function DiscussionDetailScreen() {
                   {content('discussions.replies', discussion.replies.length)}
                 </Text>
                 {discussion.replies.map((reply) => {
-                  const local = replyLikeState[reply.id];
+                  const local = replyLikeState[reply.id] ?? {
+                    ...reply,
+                    liked: false,
+                  };
                   return (
                     <ReplyItem
                       key={reply.id}

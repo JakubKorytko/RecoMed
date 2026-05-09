@@ -5,6 +5,7 @@ import MenuItem from '#app/Profile/MenuItem';
 import {
   shouldShowAccountSecurityCopiedItems,
   shouldShowPrivacySecurityPage,
+  shouldShowPushNotifications,
   shouldShowVerificationSection,
 } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
@@ -99,25 +100,27 @@ function ProfileMenu({
           {sectionLabels.preferences}
         </Text>
         <Card style={styles.card}>
-          <MenuItem
-            icon="notifications-outline"
-            label={menuLabels.notifications}
-            onPress={() => {}}
-            showArrow={false}
-            rightElement={
-              <Switch
-                value={notificationsEnabled}
-                onValueChange={onNotificationsToggle}
-                trackColor={{
-                  false: colors.neutral[400],
-                  true: colors.primary[500],
-                }}
-                thumbColor={
-                  isDarkMode ? colors.text.primary : colors.neutral[50]
-                }
-              />
-            }
-          />
+          {shouldShowPushNotifications() && (
+            <MenuItem
+              icon="notifications-outline"
+              label={menuLabels.notifications}
+              onPress={() => {}}
+              showArrow={false}
+              rightElement={
+                <Switch
+                  value={notificationsEnabled}
+                  onValueChange={onNotificationsToggle}
+                  trackColor={{
+                    false: colors.neutral[400],
+                    true: colors.primary[500],
+                  }}
+                  thumbColor={
+                    isDarkMode ? colors.text.primary : colors.neutral[50]
+                  }
+                />
+              }
+            />
+          )}
           <MenuItem
             icon="moon-outline"
             label={menuLabels.darkMode}

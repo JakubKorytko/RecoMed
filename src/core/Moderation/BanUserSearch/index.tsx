@@ -4,6 +4,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import Card from '@components/Card';
 import { APIStatus, callAPI } from '@api';
 import Button from '@components/Button';
+import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { BanUserSearchProps } from '#app/Moderation/BanUserSearch/types';
 
@@ -18,11 +19,13 @@ function BanUserSearch({
 }: BanUserSearchProps) {
   const { colors } = useTheme();
 
+  const { content } = useContent();
+
   if (!userSearchQuery.trim()) {
     return (
       <Card>
         <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
-          Type a query to find users.
+          {content('moderation.typeAQuery')}
         </Text>
       </Card>
     );
@@ -32,7 +35,7 @@ function BanUserSearch({
     return (
       <Card>
         <Text style={[styles.emptyText, { color: colors.text.secondary }]}>
-          No users found.
+          {content('moderation.noUsersFound')}
         </Text>
       </Card>
     );
@@ -58,20 +61,22 @@ function BanUserSearch({
         {user.name} (#{user.id})
       </Text>
       <Text style={[styles.cardMeta, { color: colors.text.secondary }]}>
-        {user.isBannedPermanently || user.bannedUntil
-          ? `Banned (${user.isBannedPermanently ? 'permanent' : user.bannedUntil})`
-          : 'Not banned'}
+        {content(
+          'moderation.isBanned',
+          !!user.isBannedPermanently,
+          user.bannedUntil,
+        )}
       </Text>
       <View style={styles.roleButtonsRow}>
         {(['1w', '2w', '1m', '3m', 'permanent'] as const).map((duration) => (
           <Button
             key={`direct-ban-${user.id}-${duration}`}
-            title={`Ban ${duration}`}
+            title={content('moderation.banFor', duration)}
             size="sm"
             variant="outline"
             onPress={() => {
               void banUser(user.id, duration, {
-                reason: 'Moderation action from a panel',
+                reason: content('moderation.moderationActionFromAPanel'),
                 category: 'moderation',
               });
             }}
@@ -80,7 +85,7 @@ function BanUserSearch({
           />
         ))}
         <Button
-          title="Unban"
+          title={content('moderation.unBan')}
           size="sm"
           variant="outline"
           onPress={() => {

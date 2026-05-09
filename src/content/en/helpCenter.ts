@@ -20,6 +20,7 @@ const helpCenter = {
     communityGuidelinesSubtitle: `Rules for using ${values.appName}`,
   },
   resources: {
+    title: 'Resources',
     videoTutorials: 'Video Tutorials',
     videoTutorialsSubtitle: `Learn how to use ${values.appName}`,
     blog: 'Blog',

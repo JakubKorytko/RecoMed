@@ -65,6 +65,7 @@ const interactionChecker = {
     diabetes: 'Cukrzyca',
     mentalHealth: 'Zdrowie psychiczne',
     respiratory: 'Choroby układu oddechowego',
+    gastrointestinal: 'Żołądkowo-jelitowe',
   },
   searchResults: {
     noResults: 'Nie znaleziono leków',

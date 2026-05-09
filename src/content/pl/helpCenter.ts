@@ -21,6 +21,7 @@ const helpCenter = {
     communityGuidelinesSubtitle: `Zasady używania ${values.appName}`,
   },
   resources: {
+    title: 'Materiały',
     videoTutorials: 'Tutoriale wideo',
     videoTutorialsSubtitle: `Dowiedz się, jak korzystać z ${values.appName}`,
     blog: 'Blog',
