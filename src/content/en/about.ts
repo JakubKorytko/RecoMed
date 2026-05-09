@@ -37,9 +37,7 @@ const about = {
       description: 'Get intelligent recommendations using advanced AI',
     },
     hipaaCompliant: {
-      // TODO: Verify
       title: 'HIPAA Compliant',
-      // TODO: Verify
       description: 'Enterprise-grade security for patient data protection',
     },
   },

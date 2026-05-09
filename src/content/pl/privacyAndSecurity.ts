@@ -1,10 +1,11 @@
 import { merge, squash } from '@src/content/helpers';
 import formatDateAndTime from '@src/utils/formatDateAndTime';
 import values from '@src/values';
+import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 import meta from './meta';
 import type { APITypes } from '@api';
 
-const { _ } = squash;
+const { _, ifElse } = squash;
 
 const privacyAndSecurity = {
   privacy: 'Prywatność',
@@ -15,10 +16,13 @@ const privacyAndSecurity = {
   activeSessions: 'Aktywne sesje',
   yourDataIsProtected: 'Twoje dane są chronione',
   yourDataIsProtectedMessage: merge(
-    // TODO: Verify
     `${values.appName} stosuje standardowe praktyki szyfrowania i bezpieczeństwa w celu ochrony Twoich danych.`,
-    // TODO: Verify
-    'W niektórych jurysdykcjach utrzymujemy zgodność z wymaganiami takimi jak HIPAA; nie sprzedajemy Twoich danych osobowych.',
+    ifElse(
+      'W niektórych jurysdykcjach utrzymujemy zgodność z wymaganiami takimi jak HIPAA;',
+      'Nigdy',
+      shouldShowBoldStatements('hipaa'),
+    ),
+    'nie sprzedajemy Twoich danych osobowych.',
   ),
   changePassword: 'Zmień hasło',
   changePasswordMessage:

@@ -41,9 +41,7 @@ const about = {
         'Korzystaj z inteligentnych rekomendacji generowanych przez zaawansowaną sztuczną inteligencję',
     },
     hipaaCompliant: {
-      // TODO: Verify
       title: 'Zgodność z HIPAA',
-      // TODO: Verify
       description:
         'Bezpieczeństwo klasy enterprise w zakresie ochrony danych pacjentów',
     },

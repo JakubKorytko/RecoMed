@@ -152,7 +152,6 @@ const cases = {
     high_risk_drug: 'Warning: High risk drug',
     contraindicated: 'Warning: Contraindicated',
   },
-  // TODO: Verify
   complianceTitle: 'Compliance & Sharing',
   consentToShare: ({ value }: { value: string }) =>
     `Consent to share: ${value}`,
@@ -160,7 +159,6 @@ const cases = {
   legalHold: ({ value }: { value: string }) => `Legal hold: ${value}`,
   yes: 'Yes',
   no: 'No',
-  // TODO: Verify
   exportCaseReport: 'Export Case Compliance Report',
   exportSuccessTitle: 'Case Exported',
   exportSuccessMessage: ({ auditCount }: { auditCount: number }) =>

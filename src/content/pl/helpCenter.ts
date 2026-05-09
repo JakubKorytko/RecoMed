@@ -51,18 +51,17 @@ const helpCenter = {
     message: 'Opisz problem, który napotkałeś:',
     report: 'Zgłoś',
     thankYou: 'Dziękujemy',
-    // TODO: Verify
+
     thankYouMessage:
-      'Twoje zgłoszenie błędu zostało przesłane. Nasz zespół przeanalizuje je w ciągu 24 godzin.',
+      'Twoje zgłoszenie błędu zostało przesłane. Nasz zespół przeanalizuje je tak szybko, jak to możliwe.',
   },
   featureRequest: {
     title: 'Prośba o funkcję',
     message: 'Miło Cię słuchać! Zgłoś swoją prośbę o nową funkcję:',
     submit: 'Zgłoś',
     thankYou: 'Dziękujemy',
-    // TODO: Verify
     thankYouMessage:
-      'Twoja prośba o nową funkcję została przesłana. Nasz zespół przeanalizuje ją w ciągu 24 godzin.',
+      'Twoja prośba o nową funkcję została przesłana. Nasz zespół przeanalizuje ją tak szybko, jak to możliwe.',
   },
   communityGuidelines: {
     title: 'Zasady społeczności',

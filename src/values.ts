@@ -40,6 +40,7 @@ const values = {
     extendedProfile: process.env.EXPO_PUBLIC_BETA_EXTENDED_PROFILE,
     marketing: process.env.EXPO_PUBLIC_BETA_MARKETING,
     drugCategories: process.env.EXPO_PUBLIC_BETA_DRUG_CATEGORIES,
+    boldStatements: process.env.EXPO_PUBLIC_BETA_BOLD_STATEMENTS,
   },
 } as const;
 

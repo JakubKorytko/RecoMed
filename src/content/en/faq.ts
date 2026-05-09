@@ -1,5 +1,12 @@
 import { merge } from '@src/content/helpers';
 import values from '@src/values';
+import {
+  shouldShowBoldStatements,
+  shouldShowPrivacySecurityPage,
+  shouldShowVerificationSection,
+} from '@src/utils/featureFlags';
+
+const { guard, ifElse } = merge;
 
 const faq = {
   title: 'Frequently Asked Questions',
@@ -15,20 +22,28 @@ const faq = {
     howIsMyDataProtected: {
       question: 'How is my data protected?',
       answer: merge(
-        // TODO: Verify
-        `${values.appName} uses end-to-end encryption for all communications,`,
-        'AES-256 encryption for stored data and maintains HIPAA-compliant infrastructure.',
-        // TODO: Verify
+        guard(
+          merge(
+            `${values.appName} uses end-to-end encryption for all communications,`,
+            'AES-256 encryption for stored data and maintains HIPAA-compliant infrastructure.',
+          ),
+          shouldShowBoldStatements('hipaa'),
+        ),
         'We never sell your data and regularly conduct security audits.',
       ),
     },
     howToGetVerifiedAsAPhysician: {
       question: 'How to get verified as a physician?',
-      answer: merge(
-        // TODO: Verify
-        'During signup, provide your medical license number, NPI, and institution details.',
-        // TODO: Verify
-        "Our team verifies credentials within 24-48 hours. You'll receive an email once verified.",
+      answer: ifElse(
+        merge(
+          'During signup, provide your medical license number, NPI, and institution details.',
+          "Our team verifies credentials within 24-48 hours. You'll receive an email once verified.",
+        ),
+        merge(
+          'Currently, the verification process is not fully implemented.',
+          'While there may be some cases where particular people are verified due to direct contact, it is planned to make it widely available.',
+        ),
+        shouldShowVerificationSection(),
       ),
     },
     canIUseRecoMedForOfficialMedicalAdvice: {
@@ -48,17 +63,18 @@ const faq = {
     whatShouldIDoIfISeeInappropriateContent: {
       question: 'What should I do if I see inappropriate content?',
       answer: merge(
-        // TODO: Verify
-        'Tap the three-dot menu on any case, discussion, or message and select "Report".',
-        // TODO: Verify
-        'Describe the issue and our moderation team will review it within 24 hours.',
+        'Tap the flag icon on any case, discussion, or message.',
+        'Describe the issue and our moderation team will review it as fast as possible.',
       ),
     },
     howToDeleteMyAccount: {
       question: 'How do I delete my account?',
       answer: merge(
-        // TODO: Verify
-        'Go to Profile > Privacy & Security > Delete Account.',
+        ifElse(
+          'Go to Profile > Privacy & Security > Delete Account.',
+          'Go to Profile > Delete Account and fill out the form.',
+          shouldShowPrivacySecurityPage(),
+        ),
         'Note that this action is permanent and will remove all your cases, discussions, and messages.',
       ),
     },

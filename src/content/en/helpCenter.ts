@@ -51,7 +51,6 @@ const helpCenter = {
     message: 'Please describe the issue you encountered:',
     report: 'Report',
     thankYou: 'Thank You',
-    // TODO: Verify
     thankYouMessage:
       'Your bug report has been submitted. Our team will investigate.',
   },
@@ -60,7 +59,6 @@ const helpCenter = {
     message: 'We love hearing your ideas! Submit a feature request:',
     submit: 'Submit',
     thankYou: 'Thank You',
-    // TODO: Verify
     thankYouMessage:
       'Your feature request has been submitted. We review all suggestions.',
   },

@@ -29,6 +29,7 @@ const featureFlags = {
   betaExtendedProfile: parseBooleanFlag(values.beta.extendedProfile),
   betaMarketing: parseBooleanFlag(values.beta.marketing),
   betaDrugCategories: parseBooleanFlag(values.beta.drugCategories),
+  betaBoldStatements: parseBooleanFlag(values.beta.boldStatements),
 } as const;
 
 const shouldShowChatExpandedActions = () => featureFlags.betaExpandedChats;
@@ -46,6 +47,9 @@ const shouldShowAccountSecurityCopiedItems = () =>
   !featureFlags.betaExtendedProfile;
 const shouldShowMarketingResources = () => featureFlags.betaMarketing;
 const shouldShowDrugCategories = () => featureFlags.betaDrugCategories;
+// _type should be passed for gradual rollout
+const shouldShowBoldStatements = (_type: string) =>
+  featureFlags.betaBoldStatements;
 
 export {
   parseBooleanFlag,
@@ -62,4 +66,5 @@ export {
   shouldShowVerificationSection,
   shouldShowSavePostAction,
   shouldShowDrugCategories,
+  shouldShowBoldStatements,
 };

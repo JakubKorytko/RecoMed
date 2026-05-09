@@ -1,9 +1,11 @@
 import { merge, squash } from '@src/content/helpers';
 import values from '@src/values';
+import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 
 const lastUpdated = '1 stycznia 2026' as const;
 
-const { _ } = squash;
+const { _, guard } = squash;
+
 const privacyAndPolicy = {
   title: 'Polityka prywatności',
   lastUpdated: `Ostatnia aktualizacja: ${lastUpdated}`,
@@ -28,14 +30,16 @@ const privacyAndPolicy = {
     '• Treści tworzone przez Ciebie (przypadki, dyskusje, komentarze)',
     '• Wiadomości wysyłane do innych lekarzy',
     '• Zdjęcie profilowe i ustawienia konta',
-    _,
-    'Zbieramy także dane automatycznie:',
-    // TODO: Verify
-    '• Informacje o urządzeniu i identyfikatory urządzenia',
-    // TODO: Verify
-    '• Logi i statystyki użycia',
-    // TODO: Verify
-    '• Dane lokalizacji (wyłącznie za Twoją zgodą)',
+    guard(
+      squash(
+        _,
+        'Zbieramy także dane automatycznie:',
+        '• Informacje o urządzeniu i identyfikatory urządzenia',
+        '• Logi i statystyki użycia',
+        '• Dane lokalizacji (wyłącznie za Twoją zgodą)',
+      ),
+      shouldShowBoldStatements('collect'),
+    ),
   ),
   howWeUseYourInformation: squash(
     'Wykorzystujemy Twoje informacje w celach:',
@@ -55,39 +59,25 @@ const privacyAndPolicy = {
   informationSharing: squash(
     'Komu możemy udostępniać informacje:',
     _,
-    // TODO: Verify
     '• Innym zweryfikowanym lekarzom (zgodnie z Twoimi ustawieniami prywatności).',
-    // TODO: Verify
     '• Dostawcom usług wspierającym działanie platformy (np. hosting, przetwarzanie płatności).',
-    // TODO: Verify
     '• Organom ścigania lub innym władzom, gdy wymaga tego obowiązujące prawo.',
-    // TODO: Verify
     '• Instytucjom badawczym (wyłącznie dane zanonimizowane).',
     _,
-    // TODO: Verify
     'Nie sprzedajemy Twoich danych osobowych.',
-    // TODO: Verify
     'Nie udostępniamy danych pacjenta innym podmiotom.',
-    // TODO: Verify
     'Nie wykorzystujemy Twoich danych do celów reklamowych.',
   ),
   dataSecurity: squash(
     'Wdrażamy środki bezpieczeństwa technicznego i organizacyjnego:',
     _,
-    // TODO: Verify
-    'Szyfrowanie end-to-end dla wiadomości',
-    // TODO: Verify
-    'Szyfrowanie AES-256 dla przechowywanych danych',
-    // TODO: Verify
-    'Infrastrukturę utrzymywaną w standardach zgodności (np. HIPAA tam, gdzie ma zastosowanie)',
-    // TODO: Verify
-    'Regularne audyty bezpieczeństwa i testy penetracyjne',
-    // TODO: Verify
-    'Obsługę uwierzytelniania wieloskładnikowego (MFA)',
-    // TODO: Verify
-    'Automatyczne wylogowanie po okresie bezczynności',
-    // TODO: Verify
-    'Bezpieczne centra danych z całodobowym monitoringiem',
+    '• Szyfrowanie end-to-end dla wiadomości',
+    '• Szyfrowanie AES-256 dla przechowywanych danych',
+    '• Infrastrukturę utrzymywaną w standardach zgodności (np. HIPAA tam, gdzie ma zastosowanie)',
+    '• Regularne audyty bezpieczeństwa i testy penetracyjne',
+    '• Obsługę uwierzytelniania wieloskładnikowego (MFA)',
+    '• Automatyczne wylogowanie po okresie bezczynności',
+    '• Bezpieczne centra danych z całodobowym monitoringiem',
   ),
   yourRights: squash(
     'Masz następujące prawa dotyczące swoich danych osobowych:',
@@ -107,7 +97,7 @@ const privacyAndPolicy = {
     _,
     '• Aktywne konta: dane przechowywane tak długo, jak konto jest aktywne',
     // TODO: Verify
-    '• Usunięte konta: dane przechowywane przez okres do 30 dni w celu ewentualnego przywrócenia',
+    '• Usunięte konta: dane przechowywane przez okres do 30 dni w celu ewentualnego przywrócenia.',
     '• Wymogi prawne: okresy przechowywania zgodne z obowiązującymi przepisami',
     // TODO: Verify
     '• Dane zanonimizowane: mogą być przechowywane długoterminowo w celach badawczych',

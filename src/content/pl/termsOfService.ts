@@ -33,14 +33,10 @@ const termsOfService = {
   toUseRecoMed: squash(
     `Aby korzystać z ${values.appName}, musisz:`,
     _,
-    // TODO: Verify
     '• Być licencjonowanym pracownikiem ochrony zdrowia.',
-    // TODO: Verify
     '• Podawać prawdziwe i dokładne informacje o swoich kwalifikacjach.',
     '• Ukończyć proces weryfikacji konta.',
-    // TODO: Verify
-    '• Mieć co najmniej 21 lat.',
-    // TODO: Verify
+    '• Mieć co najmniej 18 lat.',
     '• Posiadać uprawnienia do wykonywania zawodu lekarza w swojej jurysdykcji.',
     _,
     'Zastrzegamy sobie prawo do weryfikacji poświadczeń i do zawieszania kont, które podają fałszywe informacje.',
@@ -68,7 +64,6 @@ const termsOfService = {
   patientPrivacyAndHIPAA: squash(
     'Prywatność pacjenta i zgodność:',
     _,
-    // TODO: Verify
     '• Przestrzegaj obowiązujących przepisów o ochronie prywatności pacjenta (np. HIPAA tam, gdzie mają zastosowanie).',
     '• Nie udostępniaj danych pacjenta bez odpowiednich uprawnień.',
     '• Anonimizuj wszystkie dane pacjenta zawarte w przypadkach.',

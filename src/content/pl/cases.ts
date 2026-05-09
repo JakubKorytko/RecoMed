@@ -155,7 +155,6 @@ const cases = {
     high_risk_drug: 'Ostrzeżenie: lek wysokiego ryzyka',
     contraindicated: 'Ostrzeżenie: przeciwwskazane',
   },
-  // TODO: Verify
   complianceTitle: 'Zgodność i udostępnianie',
   consentToShare: ({ value }: { value: string }) =>
     `Zgoda na udostępnianie: ${value}`,
@@ -164,7 +163,6 @@ const cases = {
   legalHold: ({ value }: { value: string }) => `Blokada prawna: ${value}`,
   yes: 'Tak',
   no: 'Nie',
-  // TODO: Verify
   exportCaseReport: 'Eksportuj raport zgodności przypadku',
   exportSuccessTitle: 'Wyeksportowano przypadek',
   exportSuccessMessage: ({ auditCount }: { auditCount: number }) =>

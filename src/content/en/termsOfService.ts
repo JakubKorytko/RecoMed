@@ -33,14 +33,10 @@ const termsOfService = {
   toUseRecoMed: squash(
     `To use ${values.appName}, you must:`,
     _,
-    // TODO: Verify
     '• Be a licensed healthcare professional',
-    // TODO: Verify
     '• Provide accurate credential information',
     '• Complete our verification process',
-    // TODO: Verify
-    '• Be at least 21 years of age',
-    // TODO: Verify
+    '• Be at least 18 years of age',
     '• Have legal authority to practice medicine',
     _,
     'We reserve the right to verify your credentials and may suspend accounts that provide false information.',
@@ -68,7 +64,6 @@ const termsOfService = {
   patientPrivacyAndHIPAA: squash(
     'You must comply with HIPAA and all applicable privacy laws:',
     _,
-    // TODO: Verify
     '• Never share Protected Health Information (PHI)',
     '• De-identify all patient information in cases',
     '• Use case studies for educational purposes only',

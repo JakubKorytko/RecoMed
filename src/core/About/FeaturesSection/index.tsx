@@ -4,14 +4,22 @@ import { Text, View } from 'react-native';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 import styles from './styles';
+
+type FeatureItem = {
+  icon: keyof typeof Ionicons.glyphMap;
+  color: string;
+  title: string;
+  description: string;
+};
 
 function FeaturesSection() {
   const { colors } = useTheme();
   const { contentGroup } = useContent();
   const features = contentGroup('about.features');
 
-  const featureItems = [
+  const featureItems: FeatureItem[] = [
     {
       icon: 'people' as const,
       color: colors.primary[500],
@@ -37,12 +45,15 @@ function FeaturesSection() {
       color: colors.specializations.neurology,
       ...features.aiPoweredInsights,
     },
-    {
+  ];
+
+  if (shouldShowBoldStatements('hipaa')) {
+    featureItems.push({
       icon: 'shield-checkmark' as const,
       color: colors.success,
       ...features.hipaaCompliant,
-    },
-  ];
+    });
+  }
 
   return (
     <View style={styles.section}>

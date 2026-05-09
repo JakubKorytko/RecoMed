@@ -1,5 +1,12 @@
 import { merge } from '@src/content/helpers';
 import values from '@src/values';
+import {
+  shouldShowBoldStatements,
+  shouldShowPrivacySecurityPage,
+  shouldShowVerificationSection,
+} from '@src/utils/featureFlags';
+
+const { guard, ifElse } = merge;
 
 const faq = {
   title: 'Często zadawane pytania',
@@ -15,19 +22,28 @@ const faq = {
     howIsMyDataProtected: {
       question: 'Jak moje dane są chronione?',
       answer: merge(
-        // TODO: Verify
-        `${values.appName} stosuje szyfrowanie end-to-end dla komunikacji, szyfrowanie AES-256 dla danych przechowywanych oraz utrzymuje infrastrukturę zgodną z HIPAA.`,
-        // TODO: Verify
+        guard(
+          merge(
+            `${values.appName} stosuje szyfrowanie end-to-end dla komunikacji,`,
+            'szyfrowanie AES-256 dla danych przechowywanych oraz utrzymuje infrastrukturę zgodną z HIPAA.',
+          ),
+          shouldShowBoldStatements('hipaa'),
+        ),
         'Nie sprzedajemy Twoich danych i regularnie przeprowadzamy audyty bezpieczeństwa.',
       ),
     },
     howToGetVerifiedAsAPhysician: {
       question: 'Jak mogę zostać zweryfikowanym lekarzem?',
-      answer: merge(
-        // TODO: Verify
-        'Podczas rejestracji podaj numer swojej licencji medycznej, NPI oraz dane instytucji.',
-        // TODO: Verify
-        'Nasz zespół zwykle weryfikuje poświadczenia w ciągu 24–48 godzin; otrzymasz e-mail po zakończeniu weryfikacji.',
+      answer: ifElse(
+        merge(
+          'Podczas rejestracji podaj numer swojej licencji medycznej, NPI oraz dane instytucji.',
+          'Nasz zespół zwykle weryfikuje poświadczenia w ciągu 24–48 godzin; otrzymasz e-mail po zakończeniu weryfikacji.',
+        ),
+        merge(
+          'W tej chwili proces weryfikacji nie jest jeszcze w pełni wdrożony.',
+          'Chociaż istnieją przypadki, w których niektóre osoby są weryfikowane w wyniku bezpośredniego kontaktu, planuje się udostępnienie tej funkcji szerszemu gronu użytkowników.',
+        ),
+        shouldShowVerificationSection(),
       ),
     },
     canIUseRecoMedForOfficialMedicalAdvice: {
@@ -47,17 +63,18 @@ const faq = {
     whatShouldIDoIfISeeInappropriateContent: {
       question: 'Co powinienem zrobić, jeśli widzę nieodpowiednie treści?',
       answer: merge(
-        // TODO: Verify
-        'Na dowolnym przypadku, dyskusji lub wiadomości kliknij menu (trzy kropki) i wybierz "Zgłoś".',
-        // TODO: Verify
-        'Opisz problem - nasz zespół moderacji rozpatrzy zgłoszenie w ciągu 24 godzin.',
+        'Na dowolnym przypadku, dyskusji lub wiadomości kliknij ikonkę flagi.',
+        'Opisz problem - nasz zespół moderacji rozpatrzy zgłoszenie tak szybko, jak to możliwe.',
       ),
     },
     howToDeleteMyAccount: {
       question: 'Jak mogę usunąć moje konto?',
       answer: merge(
-        // TODO: Verify
-        'Przejdź do Profil > Prywatność i Bezpieczeństwo > Usuń Konto.',
+        ifElse(
+          'Przejdź do Profil > Prywatność i Bezpieczeństwo > Usuń Konto.',
+          'Przejdź do Profil > Usuń Konto i wypełnij formularz.',
+          shouldShowPrivacySecurityPage(),
+        ),
         'Zauważ, że ta akcja jest stała i usunie wszystkie Twoje przypadki, dyskusje i wiadomości.',
       ),
     },

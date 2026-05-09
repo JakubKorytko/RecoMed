@@ -1,10 +1,11 @@
 import { merge, squash } from '@src/content/helpers';
 import formatDateAndTime from '@src/utils/formatDateAndTime';
 import values from '@src/values';
+import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 import meta from './meta';
 import type { APITypes } from '@api';
 
-const { _ } = squash;
+const { _, guard } = squash;
 
 const privacyAndSecurity = {
   privacy: 'Privacy',
@@ -14,11 +15,10 @@ const privacyAndSecurity = {
   twoFactorAuthentication: 'Two-Factor Authentication',
   activeSessions: 'Active Sessions',
   yourDataIsProtected: 'Your Data is Protected',
-  // TODO: Verify
   yourDataIsProtectedMessage: merge(
-    `${values.appName} uses industry-standard encryption and security practices to protect your data.`,
-    // TODO: Verify
-    'We are HIPAA-compliant and never sell your personal information.',
+    `${values.appName} uses industry-standard encryption and security practices to protect your data. We`,
+    guard('are HIPAA-compliant and', shouldShowBoldStatements('hipaa')),
+    'never sell your personal information.',
   ),
   changePassword: 'Change Password',
   changePasswordMessage:

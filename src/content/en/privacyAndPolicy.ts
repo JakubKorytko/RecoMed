@@ -1,9 +1,10 @@
 import { squash, merge } from '@src/content/helpers';
 import values from '@src/values';
+import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 
 const lastUpdated = 'January 10, 2026' as const;
 
-const { _ } = squash;
+const { _, guard } = squash;
 
 const privacyAndPolicy = {
   title: 'Privacy Policy',
@@ -29,14 +30,16 @@ const privacyAndPolicy = {
     '• Content you create (cases, discussions, comments)',
     '• Messages with other physicians',
     '• Profile photos and preferences',
-    _,
-    'We automatically collect:',
-    // TODO: Verify
-    '• Device information and identifiers',
-    // TODO: Verify
-    '• Log data and usage statistics',
-    // TODO: Verify
-    '• Location data (with your permission)',
+    guard(
+      squash(
+        _,
+        'We automatically collect:',
+        '• Device information and identifiers',
+        '• Log data and usage statistics',
+        '• Location data (with your permission)',
+      ),
+      shouldShowBoldStatements('collect'),
+    ),
   ),
   howWeUseYourInformation: squash(
     'We use your information to:',
@@ -56,38 +59,25 @@ const privacyAndPolicy = {
   informationSharing: squash(
     'We may share information with:',
     _,
-    // TODO: Verify
     '• Other verified physicians (based on your privacy settings)',
-    // TODO: Verify
     '• Service providers who assist our operations',
-    // TODO: Verify
     '• Legal authorities when required by law',
-    // TODO: Verify
     '• Research institutions (anonymized data only)',
     _,
     'We NEVER:',
-    // TODO: Verify
     '• Sell your personal information',
-    // TODO: Verify
     '• Share patient data with third parties',
-    // TODO: Verify
     '• Use your data for advertising',
   ),
   dataSecurity: squash(
     'We implement robust security measures:',
     _,
-    // TODO: Verify
     '• End-to-end encryption for messages',
-    // TODO: Verify
     '• AES-256 encryption for data at rest',
-    // TODO: Verify
     '• HIPAA-compliant infrastructure',
-    // TODO: Verify
     '• Regular security audits and penetration testing',
-    // TODO: Verify
     '• Multi-factor authentication support',
     '• Automatic session timeouts',
-    // TODO: Verify
     '• Secure data centers with 24/7 monitoring',
   ),
   yourRights: squash(

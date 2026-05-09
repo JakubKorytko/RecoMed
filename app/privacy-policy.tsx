@@ -10,6 +10,7 @@ import { useContent } from '@src/context/ContentContext';
 import Header from '@components/Header';
 import Card from '@components/Card';
 import values from '@src/values';
+import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 
 interface PolicySectionProps {
   icon: keyof typeof Ionicons.glyphMap;
@@ -117,12 +118,14 @@ function PrivacyPolicyScreen() {
           content={content('privacyAndPolicy.informationSharing')}
         />
 
-        <PolicySection
-          icon="shield-checkmark-outline"
-          title={sectionTitles.dataSecurity}
-          color={colors.success}
-          content={content('privacyAndPolicy.dataSecurity')}
-        />
+        {shouldShowBoldStatements('dataSecurity') && (
+          <PolicySection
+            icon="shield-checkmark-outline"
+            title={sectionTitles.dataSecurity}
+            color={colors.success}
+            content={content('privacyAndPolicy.dataSecurity')}
+          />
+        )}
 
         <PolicySection
           icon="person-outline"
