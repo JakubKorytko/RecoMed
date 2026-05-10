@@ -1,19 +1,18 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
+import type { APITypes } from '@api';
 
-function StatsSection() {
+type StatsSectionProps = {
+  communityStats: APITypes.Stats.CommunityStats;
+};
+
+function StatsSection({ communityStats }: StatsSectionProps) {
   const { colors } = useTheme();
   const { contentGroup } = useContent();
   const stats = contentGroup('about.stats');
-
-  const statItems = [
-    { value: '2,847+', label: stats.physicians },
-    { value: '12,453', label: stats.casesShared },
-    { value: '50+', label: stats.countries },
-  ];
 
   return (
     <View
@@ -25,26 +24,38 @@ function StatsSection() {
         },
       ]}
     >
-      {statItems.map((item, index) => (
-        <React.Fragment key={index}>
-          {index > 0 && (
-            <View
-              style={[
-                styles.divider,
-                { backgroundColor: colors.border.default },
-              ]}
-            />
-          )}
-          <View style={styles.item}>
-            <Text style={[styles.value, { color: colors.primary[500] }]}>
-              {item.value}
-            </Text>
-            <Text style={[styles.label, { color: colors.text.tertiary }]}>
-              {item.label}
-            </Text>
-          </View>
-        </React.Fragment>
-      ))}
+      <>
+        <View style={styles.item}>
+          <Text style={[styles.value, { color: colors.primary[500] }]}>
+            {communityStats.totalPhysicians.toLocaleString()}
+          </Text>
+          <Text style={[styles.label, { color: colors.text.tertiary }]}>
+            {stats.physicians}
+          </Text>
+        </View>
+        <View
+          style={[styles.divider, { backgroundColor: colors.border.default }]}
+        />
+        <View style={styles.item}>
+          <Text style={[styles.value, { color: colors.primary[500] }]}>
+            {communityStats.totalCases.toLocaleString()}
+          </Text>
+          <Text style={[styles.label, { color: colors.text.tertiary }]}>
+            {stats.casesShared}
+          </Text>
+        </View>
+        <View
+          style={[styles.divider, { backgroundColor: colors.border.default }]}
+        />
+        <View style={styles.item}>
+          <Text style={[styles.value, { color: colors.primary[500] }]}>
+            {communityStats.totalDiscussions.toLocaleString()}
+          </Text>
+          <Text style={[styles.label, { color: colors.text.tertiary }]}>
+            {stats.discussionsCreated}
+          </Text>
+        </View>
+      </>
     </View>
   );
 }

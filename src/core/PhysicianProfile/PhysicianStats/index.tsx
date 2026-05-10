@@ -7,7 +7,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 import type { PhysicianStatsProps } from './types';
 
-function PhysicianStats({ physician }: PhysicianStatsProps) {
+function PhysicianStats({ stats }: PhysicianStatsProps) {
   const { colors } = useTheme();
   const { content } = useContent();
   const showExtendedProfile = shouldShowReputationSurfaces();
@@ -24,7 +24,7 @@ function PhysicianStats({ physician }: PhysicianStatsProps) {
     >
       <View style={styles.statItem}>
         <Text style={[styles.statValue, { color: colors.text.primary }]}>
-          {physician.casesContributed}
+          {stats.casesContributed}
         </Text>
         <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
           {content('physician.cases')}
@@ -35,7 +35,7 @@ function PhysicianStats({ physician }: PhysicianStatsProps) {
       />
       <View style={styles.statItem}>
         <Text style={[styles.statValue, { color: colors.text.primary }]}>
-          {physician.discussionsStarted}
+          {stats.discussionsStarted}
         </Text>
         <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
           {content('physician.discussions')}
@@ -53,7 +53,7 @@ function PhysicianStats({ physician }: PhysicianStatsProps) {
             <View style={styles.reputationRow}>
               <Ionicons name="star" size={14} color={colors.warning} />
               <Text style={[styles.statValue, { color: colors.text.primary }]}>
-                {physician.reputation.toLocaleString()}
+                {stats.reputation.toLocaleString()}
               </Text>
             </View>
             <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>

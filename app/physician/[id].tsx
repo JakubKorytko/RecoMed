@@ -48,6 +48,12 @@ function PhysicianProfileScreen() {
   } = useAPI('user$getUserById', {
     userId: id,
   });
+  const { value: physicianStats, status: physicianStatsStatus } = useAPI(
+    'stats$getUserStats',
+    {
+      userId: id,
+    },
+  );
   const { value: allCases } = useAPI('cases$getAllCases', {
     placeholder: [],
   });
@@ -263,7 +269,16 @@ function PhysicianProfileScreen() {
                 }}
                 onFollow={handleFollow}
               />
-              <PhysicianStats physician={physician} />
+              <ApiStatusView
+                status={physicianStatsStatus}
+                placeholderCount={1}
+                placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
+                placeholderContainerStyle={{ paddingHorizontal: 0 }}
+              >
+                {physicianStats ? (
+                  <PhysicianStats stats={physicianStats} />
+                ) : null}
+              </ApiStatusView>
               <PhysicianBio bio={physician.bio} />
               <PhysicianMemberSince joinedAt={physician.joinedAt} />
               <PhysicianTabs

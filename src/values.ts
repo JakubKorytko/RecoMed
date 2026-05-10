@@ -9,8 +9,8 @@ const defaultApiUrl = Platform.select({
 
 const values = {
   appName: 'RecoMed',
-  version: '1.0.0',
-  copyrightYear: 2024,
+  version: '0.1.0',
+  copyrightYear: 2026,
   languages: {
     [refs.language.en]: 'English',
     [refs.language.pl]: 'Polski',
@@ -43,6 +43,7 @@ const values = {
     boldStatements: process.env.EXPO_PUBLIC_BETA_BOLD_STATEMENTS,
   },
   env: process.env.ENV || 'development',
+  teamMembers: [{ name: 'Jakub Korytko', role: 'Application developer' }],
 } as const;
 
 export default values;

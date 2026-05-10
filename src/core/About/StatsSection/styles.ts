@@ -22,6 +22,11 @@ const styles = StyleSheet.create({
     ...Typography.headline.md,
     color: Colors.primary[500],
   },
+  skeletonValue: {
+    width: '58%',
+    height: 26,
+    borderRadius: 8,
+  },
   label: {
     ...Typography.body.sm,
     color: Colors.text.tertiary,

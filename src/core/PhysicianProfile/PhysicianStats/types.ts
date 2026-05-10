@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 type PhysicianStatsProps = {
-  physician: APITypes.User.User;
+  stats: APITypes.User.UserStats;
 };
 
 export type { PhysicianStatsProps };

@@ -15,9 +15,15 @@ const styles = StyleSheet.create({
   },
   statItem: {
     alignItems: 'center',
+    minWidth: 72,
   },
   statValue: {
     ...Typography.headline.sm,
+  },
+  statValueSkeleton: {
+    width: 44,
+    height: 22,
+    borderRadius: 6,
   },
   statLabel: {
     ...Typography.body.sm,
@@ -31,6 +37,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
+  },
+  reputationSkeletonRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  reputationSkeletonIcon: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
   },
 });
 

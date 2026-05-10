@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView, Linking } from 'react-native';
 import { useRouter } from 'expo-router';
+import { APIStatus, useAPI } from '@api';
+import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import HeroSection from '#app/About/HeroSection';
 import MissionCard from '#app/About/MissionCard';
@@ -20,6 +22,9 @@ function AboutScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
+  const { value: communityStats, status: communityStatsStatus } = useAPI(
+    'stats$getCommunityStats',
+  );
 
   const handleSocialLink = (platform: string) => {
     const urls: Record<string, string> = {
@@ -51,7 +56,17 @@ function AboutScreen() {
 
         <FeaturesSection />
 
-        <StatsSection />
+        <ApiStatusView
+          status={communityStatsStatus}
+          placeholderCount={1}
+          placeholderItemStyle={{ minHeight: 124, borderRadius: 18 }}
+          placeholderContainerStyle={{ paddingHorizontal: 0 }}
+          viewStyle={styles.statsSection}
+        >
+          {communityStats && communityStatsStatus === APIStatus.success ? (
+            <StatsSection communityStats={communityStats} />
+          ) : null}
+        </ApiStatusView>
 
         <TeamSection />
 
@@ -75,6 +90,9 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingBottom: Sizes.spacing.xxxl,
+  },
+  statsSection: {
+    marginBottom: Sizes.spacing.xl,
   },
 });
 

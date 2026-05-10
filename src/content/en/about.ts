@@ -44,7 +44,7 @@ const about = {
   stats: {
     physicians: 'Physicians',
     casesShared: 'Cases Shared',
-    countries: 'Countries',
+    discussionsCreated: 'Discussions Created',
   },
   team: {
     title: 'Leadership Team',

@@ -2,14 +2,8 @@ import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import values from '@src/values';
 import styles from './styles';
-
-const teamMembers = [
-  { name: 'Dr. Sarah Chen', role: 'CEO & Co-founder' },
-  { name: 'Dr. Michael Roberts', role: 'Chief Medical Officer' },
-  { name: 'Emily Watson', role: 'CTO' },
-  { name: 'James Park', role: 'Head of Product' },
-];
 
 function TeamSection() {
   const { colors } = useTheme();
@@ -25,7 +19,7 @@ function TeamSection() {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.scroll}
       >
-        {teamMembers.map((member, index) => (
+        {values.teamMembers.map((member, index) => (
           <View
             key={index}
             style={[

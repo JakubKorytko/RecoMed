@@ -49,7 +49,7 @@ const about = {
   stats: {
     physicians: 'Lekarzy',
     casesShared: 'Udostępnionych przypadków',
-    countries: 'Krajów',
+    discussionsCreated: 'Utworzonych dyskusji',
   },
   team: {
     title: 'Zespół kierowniczy',
