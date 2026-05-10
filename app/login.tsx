@@ -14,6 +14,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { APIStatus, callAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import AuthPreferencesBar from '@components/AuthPreferencesBar';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import values from '@src/values';
@@ -103,6 +104,7 @@ function LoginScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
+        <AuthPreferencesBar />
         <View
           style={[
             styles.card,

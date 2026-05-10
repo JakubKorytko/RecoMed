@@ -13,6 +13,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { APIStatus, callAPI } from '@api';
 import Storage from '@src/Storage';
+import AuthPreferencesBar from '@components/AuthPreferencesBar';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
@@ -169,6 +170,7 @@ function RegisterScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
+        <AuthPreferencesBar />
         <View
           style={[
             styles.card,
