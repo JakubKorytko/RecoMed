@@ -42,6 +42,7 @@ const values = {
     drugCategories: process.env.EXPO_PUBLIC_BETA_DRUG_CATEGORIES,
     boldStatements: process.env.EXPO_PUBLIC_BETA_BOLD_STATEMENTS,
   },
+  env: process.env.ENV || 'development',
 } as const;
 
 export default values;

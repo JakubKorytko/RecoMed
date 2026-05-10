@@ -58,6 +58,26 @@ const styles = StyleSheet.create({
     ...Typography.label.lg,
     fontWeight: '600',
   },
+
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Sizes.spacing.md,
+    paddingBottom: Sizes.spacing.md,
+    marginBottom: Sizes.spacing.md,
+    borderBottomWidth: 1,
+  },
+  textBlock: {
+    flex: 1,
+  },
+  label: {
+    ...Typography.label.md,
+    marginBottom: Sizes.spacing.xs,
+  },
+  description: {
+    ...Typography.body.sm,
+  },
 });
 
 export default styles;

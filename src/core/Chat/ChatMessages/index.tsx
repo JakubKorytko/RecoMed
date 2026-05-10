@@ -28,8 +28,19 @@ function ChatMessages({
   return (
     <ApiStatusView
       status={status}
-      placeholderItemStyle={{ minHeight: 74, borderRadius: 14 }}
+      placeholderItemStyle={{ minHeight: 54, borderRadius: 14, width: 110 }}
       placeholderCount={4}
+      viewStyle={{ flex: 1 }}
+      placeholderContainerStyle={{ flex: 1, padding: 10 }}
+      placeholderSpecificStyles={{
+        1: {
+          width: 160,
+        },
+        2: {
+          width: 130,
+          alignSelf: 'flex-end',
+        },
+      }}
     >
       <FlatList
         ref={listRef}

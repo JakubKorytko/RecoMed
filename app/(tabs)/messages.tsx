@@ -20,6 +20,7 @@ import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import { useDataBank } from '@src/context/DataBankContext';
 import { APIStatus, callAPI, useAPI } from '@api';
+import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import type { APITypes } from '@api';
 
 function MessagesScreen() {
@@ -94,6 +95,8 @@ function MessagesScreen() {
 
   const unreadCount = conversations.reduce((sum, c) => sum + c.unreadCount, 0);
 
+  const showExtendedProfile = shouldShowOnlineIndicators();
+
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -135,25 +138,27 @@ function MessagesScreen() {
         </View>
 
         {/* Online Physicians */}
-        <ApiStatusView
-          status={physiciansStatus}
-          placeholderItemStyle={{
-            width: 136,
-            minHeight: 72,
-            borderRadius: 14,
-          }}
-          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
-          placeholderListStyle={{ flexDirection: 'row' }}
-          placeholderGap={Sizes.spacing.sm}
-          placeholderCount={4}
-        >
-          <OnlinePhysicians
-            physicians={physicians}
-            onPhysicianPress={(physician) => {
-              void handleNewConversation(physician);
+        {showExtendedProfile && (
+          <ApiStatusView
+            status={physiciansStatus}
+            placeholderItemStyle={{
+              width: 136,
+              minHeight: 72,
+              borderRadius: 14,
             }}
-          />
-        </ApiStatusView>
+            placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+            placeholderListStyle={{ flexDirection: 'row' }}
+            placeholderGap={Sizes.spacing.sm}
+            placeholderCount={4}
+          >
+            <OnlinePhysicians
+              physicians={physicians}
+              onPhysicianPress={(physician) => {
+                void handleNewConversation(physician);
+              }}
+            />
+          </ApiStatusView>
+        )}
 
         {/* Conversations */}
         <ApiStatusView

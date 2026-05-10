@@ -10,9 +10,13 @@ import ContentProvider from '@src/context/ContentContext';
 import AuthGate from '@components/AuthGate';
 import NotificationListener from '#app/Notifications/NotificationListener';
 import refs from '@src/refs';
+import useShortcut from '@src/utils/useShortcut/index.web';
+import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 
 function RootLayoutContent() {
   const { isDarkMode, colors } = useTheme();
+  const invokeModal = useDevSettingsModal();
+  useShortcut(['ctrl', 'd'], invokeModal);
 
   return (
     <SafeAreaView

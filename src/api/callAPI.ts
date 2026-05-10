@@ -1,3 +1,4 @@
+import { devSettings } from '@src/context/DevSettings';
 import availableAPIs from './availableAPIs';
 import { APIRequestError } from './bindRoutes';
 import APIStatus from './status';
@@ -11,6 +12,11 @@ const getNavigator = () => {
 };
 
 const isOffline = () => {
+  console.log(
+    'devSettings.store.forcedOffline',
+    devSettings.store.forcedOffline,
+  );
+  if (devSettings.store.forcedOffline) return true;
   const navigatorRef = getNavigator();
   if (!navigatorRef) return false;
   if (!('onLine' in navigatorRef)) return false;

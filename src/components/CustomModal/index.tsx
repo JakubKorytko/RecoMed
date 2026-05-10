@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Modal,
   ScrollView,
+  Switch,
   Text,
   TouchableOpacity,
   TouchableWithoutFeedback,
@@ -21,6 +22,7 @@ const CustomModal = ({
   onClose,
   icon,
   iconColor,
+  switches,
 }: CustomModalProps) => {
   const { colors } = useTheme();
 
@@ -31,6 +33,18 @@ const CustomModal = ({
       button.onPress?.();
     }, 100);
   };
+
+  const [switchesState, setSwitchesState] = useState<{
+    [key: string]: boolean;
+  }>(
+    switches?.reduce(
+      (acc, switchItem, index) => {
+        acc[`switch-${index}`] = switchItem.initialValue;
+        return acc;
+      },
+      {} as { [key: string]: boolean },
+    ) || {},
+  );
 
   return (
     <Modal
@@ -90,6 +104,51 @@ const CustomModal = ({
                   </Text>
                 </ScrollView>
               )}
+
+              {/* Switches */}
+              {switches &&
+                switches.map((switchItem, index) => (
+                  <View
+                    key={`switch-${index}`}
+                    style={[
+                      styles.row,
+                      { borderBottomColor: colors.border.default },
+                    ]}
+                  >
+                    <View style={styles.textBlock}>
+                      <Text
+                        style={[styles.label, { color: colors.text.primary }]}
+                      >
+                        {switchItem.label}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.description,
+                          { color: colors.text.secondary },
+                        ]}
+                      >
+                        {switchItem.label}
+                      </Text>
+                    </View>
+                    <Switch
+                      value={switchesState[`switch-${index}`]}
+                      onValueChange={() => {
+                        switchItem.onSwitch?.(
+                          !switchesState[`switch-${index}`],
+                        );
+                        setSwitchesState((prevState) => ({
+                          ...prevState,
+                          [`switch-${index}`]: !prevState[`switch-${index}`],
+                        }));
+                      }}
+                      trackColor={{
+                        false: colors.neutral[400],
+                        true: colors.primary[500],
+                      }}
+                      thumbColor={switchItem.thumbColor}
+                    />
+                  </View>
+                ))}
 
               {/* Buttons */}
               <View style={styles.buttonContainer}>

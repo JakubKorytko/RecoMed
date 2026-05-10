@@ -225,7 +225,13 @@ function PhysicianProfileScreen() {
       >
         <ApiStatusView
           status={physicianStatus}
-          placeholderItemStyle={{ minHeight: 420, borderRadius: 18 }}
+          placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
+          placeholderSpecificStyles={{
+            0: {
+              minHeight: 420,
+            },
+          }}
+          placeholderCount={8}
           placeholderContainerStyle={{ paddingHorizontal: 0 }}
         >
           {physician ? (

@@ -11,6 +11,8 @@ type ApiStatusViewProps = {
   placeholderCount?: number;
   placeholderGap?: number;
   placeholderBarColor?: string;
+  placeholderSpecificStyles?: Record<number, StyleProp<ViewStyle>>;
+  viewStyle?: StyleProp<ViewStyle>;
 };
 
 export type { ApiStatusViewProps };

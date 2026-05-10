@@ -199,9 +199,6 @@ function ProfileScreen() {
         >
           {safeUser ? (
             <ProfileMenu
-              router={router}
-              colors={colors}
-              isDarkMode={isDarkMode}
               notificationsEnabled={notificationsEnabled}
               selectedLanguage={selectedLanguage}
               currentUserRole={safeUser.role}

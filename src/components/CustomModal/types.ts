@@ -1,3 +1,4 @@
+import type { ColorValue } from 'react-native';
 import type { Ionicons } from '@expo/vector-icons';
 
 type ButtonType = 'default' | 'cancel' | 'destructive';
@@ -9,6 +10,14 @@ interface ModalButton {
   primary?: boolean;
 }
 
+interface ModalSwitch {
+  label: string;
+  initialValue: boolean;
+  onSwitch?: (value: boolean) => void;
+  style?: ButtonType;
+  thumbColor?: ColorValue;
+}
+
 interface CustomModalProps {
   visible: boolean;
   title: string;
@@ -17,6 +26,7 @@ interface CustomModalProps {
   onClose: () => void;
   icon?: keyof typeof Ionicons.glyphMap;
   iconColor?: string;
+  switches?: ModalSwitch[];
 }
 
-export type { CustomModalProps, ModalButton, ButtonType };
+export type { CustomModalProps, ModalButton, ModalSwitch, ButtonType };

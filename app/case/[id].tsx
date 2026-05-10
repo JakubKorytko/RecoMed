@@ -101,7 +101,8 @@ function CaseDetailScreen() {
       >
         <ApiStatusView
           status={caseStatus}
-          placeholderItemStyle={{ minHeight: 420, borderRadius: 18 }}
+          placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
+          placeholderCount={12}
         >
           {caseData && (
             <CaseDetails

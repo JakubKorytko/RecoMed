@@ -201,7 +201,8 @@ function DiscussionDetailScreen() {
       >
         <ApiStatusView
           status={discussionStatus}
-          placeholderItemStyle={{ minHeight: 360, borderRadius: 18 }}
+          placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
+          placeholderCount={6}
         >
           {discussion ? (
             <>

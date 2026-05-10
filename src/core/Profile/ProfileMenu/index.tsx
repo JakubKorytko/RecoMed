@@ -1,5 +1,6 @@
 import React from 'react';
 import { Switch, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import Card from '@components/Card';
 import MenuItem from '#app/Profile/MenuItem';
 import {
@@ -11,13 +12,12 @@ import {
 import { useContent } from '@src/context/ContentContext';
 import { canAccessModerationPanel } from '@src/utils/moderationAccess';
 import values from '@src/values';
+import DevSettings from '#app/Development/DevSettings';
+import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 import type { ProfileMenuProps } from './types';
 
 function ProfileMenu({
-  router,
-  colors,
-  isDarkMode,
   notificationsEnabled,
   selectedLanguage,
   currentUserRole,
@@ -30,6 +30,8 @@ function ProfileMenu({
   onDataProtectionInfo,
   onSignOut,
 }: ProfileMenuProps) {
+  const router = useRouter();
+  const { isDarkMode, colors } = useTheme();
   const { content, contentGroup } = useContent();
   const menuLabels = contentGroup('profile.menuItems');
   const sectionLabels = contentGroup('profile.sections');
@@ -185,6 +187,9 @@ function ProfileMenu({
           />
         </Card>
       </View>
+
+      {/* Development Section */}
+      {values.env === 'development' && <DevSettings />}
 
       {/* Sign Out Section */}
       <View style={styles.section}>

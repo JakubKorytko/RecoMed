@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState } from 'react';
 import CustomModal from '@components/CustomModal';
 import type { ReactNode } from 'react';
 import type { Ionicons } from '@expo/vector-icons';
-import type { ModalButton } from '@components/CustomModal/types';
+import type { ModalButton, ModalSwitch } from '@components/CustomModal/types';
 
 interface ModalConfig {
   title: string;
@@ -10,6 +10,7 @@ interface ModalConfig {
   buttons?: ModalButton[];
   icon?: keyof typeof Ionicons.glyphMap;
   iconColor?: string;
+  switches?: ModalSwitch[];
 }
 
 interface ModalContextType {
@@ -51,6 +52,7 @@ const ModalProvider = ({ children }: ModalProviderProps) => {
         onClose={hideModal}
         icon={config.icon}
         iconColor={config.iconColor}
+        switches={config.switches}
       />
     </ModalContext.Provider>
   );
