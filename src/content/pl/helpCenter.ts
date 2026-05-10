@@ -43,26 +43,134 @@ const helpCenter = {
     title: 'Skontaktuj się z pomocą',
     message: 'Jak chcesz się skontaktować?',
     email: 'E-mail',
-    liveChat: 'Czat na żywo',
-    liveChatMessage: 'Łączenie z agentem wsparcia...',
     cancel: 'Anuluj',
   },
   reportBug: {
     title: 'Zgłoś błąd',
-    message: 'Opisz problem, który napotkałeś:',
     report: 'Zgłoś',
-    thankYou: 'Dziękujemy',
-
-    thankYouMessage:
-      'Twoje zgłoszenie błędu zostało przesłane. Nasz zespół przeanalizuje je tak szybko, jak to możliwe.',
   },
   featureRequest: {
     title: 'Prośba o funkcję',
-    message: 'Miło Cię słuchać! Zgłoś swoją prośbę o nową funkcję:',
     submit: 'Zgłoś',
-    thankYou: 'Dziękujemy',
-    thankYouMessage:
-      'Twoja prośba o nową funkcję została przesłana. Nasz zespół przeanalizuje ją tak szybko, jak to możliwe.',
+  },
+  mailDrafts: {
+    supportSubject: (name: string) => `[Wsparcie] (${name})`,
+    bugSubject: (name: string) => `[Zgłoszenie błędu] (${name})`,
+    featureSubject: (name: string) => `[Prośba o funkcję] (${name})`,
+    supportBody: ({
+      appName,
+      appVersion,
+      platform,
+      environment,
+      userName,
+      userId = '?',
+    }: {
+      appName: string;
+      appVersion: string;
+      platform: string;
+      environment: string;
+      userName: string;
+      userId: number | string | undefined;
+    }) =>
+      squash(
+        'Witaj zespole wsparcia,',
+        _,
+        'Potrzebuję pomocy w sprawie:',
+        _,
+        'Szczegóły:',
+        _,
+        `Użytkownik: ${userName} (#${userId})`,
+        `Aplikacja: ${appName}`,
+        `Wersja: ${appVersion}`,
+        `Platforma: ${platform}`,
+        `Środowisko: ${environment}`,
+        _,
+        'Co już próbowałem/am:',
+        _,
+        'Oczekiwany rezultat:',
+        _,
+        'Dziękuję,',
+        userName,
+      ),
+    bugBody: ({
+      appName,
+      appVersion,
+      platform,
+      environment,
+      userName,
+      userId = '?',
+    }: {
+      appName: string;
+      appVersion: string;
+      platform: string;
+      environment: string;
+      userName: string;
+      userId: number | string | undefined;
+    }) =>
+      squash(
+        'Witaj zespole wsparcia,',
+        _,
+        'Używając aplikacji, wystąpił następujący problem:',
+        _,
+        'Podsumowanie:',
+        _,
+        `Użytkownik: ${userName} (#${userId})`,
+        `Aplikacja: ${appName}`,
+        `Wersja: ${appVersion}`,
+        `Platforma: ${platform}`,
+        `Środowisko: ${environment}`,
+        _,
+        'Kroki do odtworzenia:',
+        '1.',
+        '2.',
+        '3.',
+        _,
+        'Oczekiwany rezultat:',
+        _,
+        'Rzeczywisty rezultat:',
+        _,
+        'Zrzuty ekranu / nagrania / uwagi:',
+        _,
+        'Dziękuję,',
+        userName,
+      ),
+    featureBody: ({
+      appName,
+      appVersion,
+      platform,
+      environment,
+      userName,
+      userId = '?',
+    }: {
+      appName: string;
+      appVersion: string;
+      platform: string;
+      environment: string;
+      userName: string;
+      userId: number | string | undefined;
+    }) =>
+      squash(
+        'Witaj zespole wsparcia,',
+        _,
+        'Proponuję dodać następującą funkcję:',
+        _,
+        `Użytkownik: ${userName} (#${userId})`,
+        `Aplikacja: ${appName}`,
+        `Wersja: ${appVersion}`,
+        `Platforma: ${platform}`,
+        `Środowisko: ${environment}`,
+        _,
+        'Problem / potrzeba:',
+        _,
+        'Proponowane rozwiązanie:',
+        _,
+        'Kto na tym skorzysta:',
+        _,
+        'Dodatkowe informacje:',
+        _,
+        'Dziękuję,',
+        userName,
+      ),
   },
   communityGuidelines: {
     title: 'Zasady społeczności',

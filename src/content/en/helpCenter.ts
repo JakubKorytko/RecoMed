@@ -43,25 +43,134 @@ const helpCenter = {
     title: 'Contact Support',
     message: 'How would you like to reach us?',
     email: 'Email',
-    liveChat: 'Live Chat',
-    liveChatMessage: 'Connecting you with a support agent...',
     cancel: 'Cancel',
   },
   reportBug: {
     title: 'Report a Bug',
-    message: 'Please describe the issue you encountered:',
     report: 'Report',
-    thankYou: 'Thank You',
-    thankYouMessage:
-      'Your bug report has been submitted. Our team will investigate.',
   },
   featureRequest: {
     title: 'Feature Request',
-    message: 'We love hearing your ideas! Submit a feature request:',
     submit: 'Submit',
-    thankYou: 'Thank You',
-    thankYouMessage:
-      'Your feature request has been submitted. We review all suggestions.',
+  },
+  mailDrafts: {
+    supportSubject: (name: string) => `[Support] (${name})`,
+    bugSubject: (name: string) => `[Bug report] (${name})`,
+    featureSubject: (name: string) => `[Feature request] (${name})`,
+    supportBody: ({
+      appName,
+      appVersion,
+      platform,
+      environment,
+      userName,
+      userId = '?',
+    }: {
+      appName: string;
+      appVersion: string;
+      platform: string;
+      environment: string;
+      userName: string;
+      userId: number | string | undefined;
+    }) =>
+      squash(
+        'Hello support team,',
+        _,
+        'I need help with:',
+        _,
+        'Details:',
+        _,
+        `User: ${userName} (#${userId})`,
+        `App: ${appName}`,
+        `Version: ${appVersion}`,
+        `Platform: ${platform}`,
+        `Environment: ${environment}`,
+        _,
+        'What I already tried:',
+        _,
+        'Expected result:',
+        _,
+        'Thanks,',
+        userName,
+      ),
+    bugBody: ({
+      appName,
+      appVersion,
+      platform,
+      environment,
+      userName,
+      userId = '?',
+    }: {
+      appName: string;
+      appVersion: string;
+      platform: string;
+      environment: string;
+      userName: string;
+      userId: number | string | undefined;
+    }) =>
+      squash(
+        'Hello support team,',
+        _,
+        'Using the app, I encountered the following issue:',
+        _,
+        'Summary:',
+        _,
+        `User: ${userName} (#${userId})`,
+        `App: ${appName}`,
+        `Version: ${appVersion}`,
+        `Platform: ${platform}`,
+        `Environment: ${environment}`,
+        _,
+        'Steps to reproduce:',
+        '1.',
+        '2.',
+        '3.',
+        _,
+        'Expected result:',
+        _,
+        'Actual result:',
+        _,
+        'Screenshots / recordings / notes:',
+        _,
+        'Thanks,',
+        userName,
+      ),
+    featureBody: ({
+      appName,
+      appVersion,
+      platform,
+      environment,
+      userName,
+      userId = '?',
+    }: {
+      appName: string;
+      appVersion: string;
+      platform: string;
+      environment: string;
+      userName: string;
+      userId: number | string | undefined;
+    }) =>
+      squash(
+        'Hello support team,',
+        _,
+        'I would like to request the following feature:',
+        _,
+        `User: ${userName} (#${userId})`,
+        `App: ${appName}`,
+        `Version: ${appVersion}`,
+        `Platform: ${platform}`,
+        `Environment: ${environment}`,
+        _,
+        'Problem / motivation:',
+        _,
+        'Proposed solution:',
+        _,
+        'Who would benefit:',
+        _,
+        'Anything else we should know:',
+        _,
+        'Thanks,',
+        userName,
+      ),
   },
   communityGuidelines: {
     title: 'Community Guidelines',

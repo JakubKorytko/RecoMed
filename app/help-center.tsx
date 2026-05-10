@@ -1,6 +1,13 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Linking,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import InfoBanner from '@components/InfoBanner';
 import Card from '@components/Card';
 import Header from '@components/Header';
@@ -9,6 +16,7 @@ import SectionTitle from '@components/SectionTitle';
 import FAQItem from '#app/HelpCenter/FAQItem';
 import QuickActions from '#app/HelpCenter/QuickActions';
 import Resources from '#app/HelpCenter/Resources';
+import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -20,14 +28,13 @@ function HelpCenterScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
+  const { currentUser } = useDataBank();
   const { showModal } = useModal();
   const [searchQuery, setSearchQuery] = useState('');
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
   const faqData = Object.values(contentGroup('faq.questions'));
-  const contactSupport = contentGroup('helpCenter.contactSupport');
-  const reportBug = contentGroup('helpCenter.reportBug');
-  const featureRequest = contentGroup('helpCenter.featureRequest');
+  const mailDrafts = contentGroup('helpCenter.mailDrafts');
   const communityGuidelines = contentGroup('helpCenter.communityGuidelines');
   const emergency = contentGroup('helpCenter.emergency');
 
@@ -37,79 +44,57 @@ function HelpCenterScreen() {
       faq.answer.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
+  const userName =
+    currentUser?.name ?? currentUser?.username ?? content('common.unknown');
+  const userId = currentUser?.id;
+
+  const openSupportEmail = async (subject: string, body: string) => {
+    const url = `mailto:${values.email.support}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`;
+    await Linking.openURL(url);
+  };
+
   const handleContactSupport = () => {
-    showModal({
-      title: contactSupport.title,
-      message: contactSupport.message,
-      icon: 'mail-outline',
-      iconColor: colors.primary[500],
-      buttons: [
-        {
-          text: contactSupport.email,
-          onPress: () => {
-            void Linking.openURL(`mailto:${values.email.support}`);
-          },
-        },
-        {
-          text: contactSupport.liveChat,
-          onPress: () =>
-            showModal({
-              title: contactSupport.liveChat,
-              message: contactSupport.liveChatMessage,
-              icon: 'chatbubble-ellipses-outline',
-              iconColor: colors.primary[500],
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
-        },
-        { text: contactSupport.cancel, style: 'cancel' },
-      ],
-    });
+    void openSupportEmail(
+      mailDrafts.supportSubject(userName),
+      mailDrafts.supportBody({
+        appName: values.appName,
+        appVersion: values.version,
+        platform: Platform.OS,
+        environment: values.env,
+        userName,
+        userId,
+      }),
+    );
   };
 
   const handleReportBug = () => {
-    showModal({
-      title: reportBug.title,
-      message: reportBug.message,
-      icon: 'bug-outline',
-      iconColor: colors.warning,
-      buttons: [
-        { text: contactSupport.cancel, style: 'cancel' },
-        {
-          text: reportBug.report,
-          onPress: () =>
-            showModal({
-              title: reportBug.thankYou,
-              message: reportBug.thankYouMessage,
-              icon: 'checkmark-circle-outline',
-              iconColor: colors.success,
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
-        },
-      ],
-    });
+    void openSupportEmail(
+      mailDrafts.bugSubject(userName),
+      mailDrafts.bugBody({
+        appName: values.appName,
+        appVersion: values.version,
+        platform: Platform.OS,
+        environment: values.env,
+        userName,
+        userId,
+      }),
+    );
   };
 
   const handleFeatureRequest = () => {
-    showModal({
-      title: featureRequest.title,
-      message: featureRequest.message,
-      icon: 'bulb-outline',
-      iconColor: colors.primary[500],
-      buttons: [
-        { text: contactSupport.cancel, style: 'cancel' },
-        {
-          text: featureRequest.submit,
-          onPress: () =>
-            showModal({
-              title: featureRequest.thankYou,
-              message: featureRequest.thankYouMessage,
-              icon: 'checkmark-circle-outline',
-              iconColor: colors.success,
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
-        },
-      ],
-    });
+    void openSupportEmail(
+      mailDrafts.featureSubject(userName),
+      mailDrafts.featureBody({
+        appName: values.appName,
+        appVersion: values.version,
+        platform: Platform.OS,
+        environment: values.env,
+        userName,
+        userId,
+      }),
+    );
   };
 
   const handleCommunityGuidelines = () => {
