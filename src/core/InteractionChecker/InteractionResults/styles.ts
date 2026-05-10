@@ -32,6 +32,36 @@ const styles = StyleSheet.create({
   interactionCard: {
     marginBottom: Sizes.spacing.sm,
   },
+  warningNotice: {
+    marginBottom: Sizes.spacing.md,
+  },
+  warningCard: {
+    marginBottom: Sizes.spacing.sm,
+  },
+  warningHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: Sizes.spacing.sm,
+  },
+  warningDrug: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.sm,
+    flex: 1,
+  },
+  warningDrugName: {
+    ...Typography.label.md,
+  },
+  warningTitle: {
+    ...Typography.label.md,
+    marginBottom: Sizes.spacing.xs,
+  },
+  warningDescription: {
+    ...Typography.body.md,
+    marginBottom: Sizes.spacing.md,
+    lineHeight: 22,
+  },
   interactionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',

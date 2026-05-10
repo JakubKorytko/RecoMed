@@ -30,7 +30,7 @@ function RecommendationsScreen() {
   const { id } = useLocalSearchParams<URLParams>();
   const router = useRouter();
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, language } = useContent();
   const { showModal } = useModal();
   const { currentUser } = useDataBank();
   const { value: caseData } = useAPI('cases$getCaseById', {
@@ -82,7 +82,7 @@ function RecommendationsScreen() {
     setIsGenerating(true);
     const result = await callAPI('cases$generateRecommendation', {
       params: { caseId: id },
-      body: undefined,
+      body: { language },
     });
     setIsGenerating(false);
     if (result.status !== APIStatus.success) {

@@ -1,5 +1,7 @@
 import type { CaseImageType, CaseStatus, PatientGender } from './types';
 
+type SupportedLanguage = 'en' | 'pl';
+
 type CreateCaseRequest = {
   title: string;
   description: string;
@@ -45,4 +47,12 @@ type UpdateCaseRequest = {
   }[];
 };
 
-export type { CreateCaseRequest, UpdateCaseRequest };
+type GenerateRecommendationRequest = {
+  language?: SupportedLanguage;
+};
+
+export type {
+  CreateCaseRequest,
+  UpdateCaseRequest,
+  GenerateRecommendationRequest,
+};

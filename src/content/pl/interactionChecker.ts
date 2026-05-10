@@ -7,7 +7,7 @@ const interactionChecker = {
     title: 'Jak to działa',
     message: merge(
       'Dodaj maksymalnie 5 leków, aby sprawdzić potencjalne interakcje między nimi.',
-      'To szybkie sprawdzenie AI - każdą wątpliwość zweryfikuj ręcznie przed podjęciem działania.',
+      'To szybkie sprawdzenie AI - każdą wątpliwość zweryfikuj ręcznie przed podjęciem działania. Narzędzie pokaże też ważne ostrzeżenia z etykiety, np. przeciwwskazania w ciąży.',
     ),
   },
   addMedications: 'Dodaj leki',
@@ -23,6 +23,11 @@ const interactionChecker = {
     title: 'Tylko szybkie sprawdzenie',
   },
   results: 'Wyniki',
+  warnings: {
+    title: 'Potencjalne ostrzeżenia',
+    message:
+      'To pojedyncze ostrzeżenia z etykiety leku i wiedzy modelu. Sprawdź je nawet wtedy, gdy nie ma interakcji między lekami.',
+  },
   noInteractionsFound: {
     title: 'Nie znaleziono interakcji',
     message:

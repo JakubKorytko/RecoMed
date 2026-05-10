@@ -7,7 +7,7 @@ const interactionChecker = {
     title: 'How to Use',
     message: merge(
       'Add up to 5 medications to check for potential drug-drug interactions.',
-      'This is a quick AI lookup, so verify any concern manually before acting.',
+      'This is a quick AI lookup, so verify any concern manually before acting. It also flags important label warnings like pregnancy contraindications.',
     ),
   },
   addMedications: 'Add Medications',
@@ -23,6 +23,11 @@ const interactionChecker = {
     title: 'Quick Check Only',
   },
   results: 'Results',
+  warnings: {
+    title: 'Potential Warnings',
+    message:
+      'These are single-drug label cautions and model-derived warnings. Review them even if there are no drug-drug interactions.',
+  },
   noInteractionsFound: {
     title: 'No Interactions Found',
     message:

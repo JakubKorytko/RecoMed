@@ -1,8 +1,10 @@
 import type InteractionResult from './InteractionResult.model';
+import type NonInteractionWarning from './NonInteractionWarning.model';
 
 interface CheckInteractionsResponse {
   hasInteractions: boolean;
   interactions: InteractionResult[];
+  nonInteractionWarnings?: NonInteractionWarning[];
   provider?: string;
   quickCheck?: boolean;
   summary?: string;

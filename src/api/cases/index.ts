@@ -3,6 +3,7 @@ import bindRoutes from '@api/bindRoutes';
 import { Auth } from '@api/APIWrappers';
 import type {
   CreateCaseRequest,
+  GenerateRecommendationRequest,
   UpdateCaseRequest,
 } from './models/request.types';
 import type { APITypes } from '@api';
@@ -170,7 +171,7 @@ const authApi = Auth({
   >(),
 
   $generateRecommendation: routes.generateRecommendation.post<
-    undefined,
+    GenerateRecommendationRequest,
     APITypes.Cases.RecommendationDraft
   >(),
 

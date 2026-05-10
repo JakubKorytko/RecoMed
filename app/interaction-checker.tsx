@@ -19,7 +19,7 @@ function InteractionCheckerScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { showModal } = useModal();
-  const { content, contentGroup } = useContent();
+  const { content, contentGroup, language } = useContent();
 
   const [selectedDrugs, setSelectedDrugs] = useState<APITypes.Drugs.DrugInfo[]>(
     [],
@@ -27,6 +27,9 @@ function InteractionCheckerScreen() {
   const [checking, setChecking] = useState(false);
   const [interactions, setInteractions] = useState<
     APITypes.Drugs.InteractionResult[]
+  >([]);
+  const [nonInteractionWarnings, setNonInteractionWarnings] = useState<
+    APITypes.Drugs.NonInteractionWarning[]
   >([]);
   const [hasChecked, setHasChecked] = useState(false);
   const [interactionCheckNotice, setInteractionCheckNotice] = useState<
@@ -95,6 +98,7 @@ function InteractionCheckerScreen() {
     }));
     setHasChecked(false);
     setInteractions([]);
+    setNonInteractionWarnings([]);
     setInteractionCheckNotice(null);
   };
 
@@ -102,6 +106,7 @@ function InteractionCheckerScreen() {
     setSelectedDrugs((prev) => prev.filter((d) => d.id !== id));
     setHasChecked(false);
     setInteractions([]);
+    setNonInteractionWarnings([]);
     setInteractionCheckNotice(null);
   };
 
@@ -123,8 +128,8 @@ function InteractionCheckerScreen() {
     try {
       const selectedDrugPayload = selectedDrugs.map((drug) => ({
         provider: drug.source || (drug.setId ? 'dailymed' : 'local'),
-        externalId: drug.externalId || String(drug.id),
-        setId: drug.setId,
+        externalId: drug.externalId || drug.setId || String(drug.id),
+        setId: drug.setId || drug.externalId || String(drug.id),
         name: drug.name,
         title: drug.title || drug.name,
         detailUrl: drug.detailUrl || undefined,
@@ -148,6 +153,7 @@ function InteractionCheckerScreen() {
 
       const result = await callAPI('drugs$checkInteractions', {
         body: {
+          language,
           drugs: selectedDrugPayload,
         },
       });
@@ -174,6 +180,7 @@ function InteractionCheckerScreen() {
         };
       });
       setInteractions(interactionResults);
+      setNonInteractionWarnings(result.value?.nonInteractionWarnings ?? []);
       setHasChecked(true);
       setInteractionCheckNotice(
         [result.value?.summary, result.value?.disclaimer]
@@ -262,7 +269,12 @@ function InteractionCheckerScreen() {
           />
         ) : null}
 
-        {hasChecked && <InteractionResults interactions={interactions} />}
+        {hasChecked && (
+          <InteractionResults
+            interactions={interactions}
+            nonInteractionWarnings={nonInteractionWarnings}
+          />
+        )}
 
         <InfoBanner
           variant="warning"
