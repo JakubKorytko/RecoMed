@@ -34,6 +34,55 @@ const hasUndefinedParams = (params: object) =>
 const getParamsKey = (params: object) =>
   JSON.stringify(params, Object.keys(params).sort());
 
+const getErrorCode = (error: unknown) => {
+  if (!error || typeof error !== 'object') return undefined;
+  const code = (error as { code?: unknown }).code;
+  return typeof code === 'string' ? code : undefined;
+};
+
+const mapStatusForError = <const T extends keyof APIMethods>(
+  api: T,
+  result: APIResult<T>,
+) => {
+  if (result.status !== APIStatus.failed) {
+    return result.status;
+  }
+
+  const code = getErrorCode(result.error);
+
+  if (code === 'account_banned' && api === 'user$getUserById') {
+    return APIStatus.accountBanned;
+  }
+
+  if (code === 'profile_blocked' && api === 'user$getUserById') {
+    return APIStatus.blocked;
+  }
+
+  if (code === 'case_deleted' && api === 'cases$getCaseById') {
+    return APIStatus.caseDeleted;
+  }
+
+  if (code === 'case_blocked' && api === 'cases$getCaseById') {
+    return APIStatus.blocked;
+  }
+
+  if (
+    code === 'discussion_deleted' &&
+    api === 'discussions$getDiscussionById'
+  ) {
+    return APIStatus.discussionDeleted;
+  }
+
+  if (
+    code === 'discussion_blocked' &&
+    api === 'discussions$getDiscussionById'
+  ) {
+    return APIStatus.blocked;
+  }
+
+  return result.status;
+};
+
 type APIHookReturn<T extends keyof APIMethods> = {
   value: APIValue<T>;
   status: APIStatusValue;
@@ -147,12 +196,13 @@ function useAPI<const T extends keyof APIMethods>(
       requestParams as Parameters<APIMethods[T]>[0],
     );
     // If the request failed, keep the previous placeholder/value fallback.
+    const status = mapStatusForError(api, result);
     setData({
       value:
-        result.status === APIStatus.success
+        status === APIStatus.success
           ? result.value
           : ((placeholder ?? result.value ?? null) as APIValue<T>),
-      status: result.status,
+      status,
     });
   };
 

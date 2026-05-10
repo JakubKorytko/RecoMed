@@ -5,6 +5,11 @@ const API_STATUS_OFFLINE: unique symbol = Symbol('offline');
 const API_STATUS_FATAL: unique symbol = Symbol('fatal');
 const API_STATUS_FAILED: unique symbol = Symbol('failed');
 const API_STATUS_SUCCESS: unique symbol = Symbol('success');
+const API_STATUS_BLOCKED: unique symbol = Symbol('blocked');
+const API_STATUS_ACCOUNT_BANNED: unique symbol = Symbol('accountBanned');
+const API_STATUS_CASE_DELETED: unique symbol = Symbol('caseDeleted');
+const API_STATUS_DISCUSSION_DELETED: unique symbol =
+  Symbol('discussionDeleted');
 
 const APIStatus = {
   idle: API_STATUS_IDLE,
@@ -13,6 +18,10 @@ const APIStatus = {
   fatal: API_STATUS_FATAL,
   failed: API_STATUS_FAILED,
   success: API_STATUS_SUCCESS,
+  blocked: API_STATUS_BLOCKED,
+  accountBanned: API_STATUS_ACCOUNT_BANNED,
+  caseDeleted: API_STATUS_CASE_DELETED,
+  discussionDeleted: API_STATUS_DISCUSSION_DELETED,
 } as const;
 
 type APIStatusValue =
@@ -21,7 +30,11 @@ type APIStatusValue =
   | typeof API_STATUS_OFFLINE
   | typeof API_STATUS_FATAL
   | typeof API_STATUS_FAILED
-  | typeof API_STATUS_SUCCESS;
+  | typeof API_STATUS_SUCCESS
+  | typeof API_STATUS_BLOCKED
+  | typeof API_STATUS_ACCOUNT_BANNED
+  | typeof API_STATUS_CASE_DELETED
+  | typeof API_STATUS_DISCUSSION_DELETED;
 
 export default APIStatus;
 export type { APIStatusValue };

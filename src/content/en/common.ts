@@ -53,6 +53,23 @@ const common = {
   queued: 'Queued for upload',
   uploadFailedTitle: 'Upload failed',
   uploadFailedMessage: 'Could not upload the file. Please try again.',
+  offlineTitle: 'No Connection',
+  offlineMessage:
+    'You are offline right now. Please check your connection and try again.',
+  requestFailedTitle: 'Could Not Load',
+  requestFailedMessage:
+    'Something went wrong while loading this content. Please try again.',
+  blockedContentTitle: 'Content Blocked',
+  blockedContentMessage:
+    'This content is unavailable because you blocked this user, or they blocked you.',
+  bannedProfileTitle: 'Profile Unavailable',
+  bannedProfileMessage:
+    'This profile is unavailable because the account was banned.',
+  deletedCaseTitle: 'Case Deleted',
+  deletedCaseMessage: 'This case was deleted or is no longer available.',
+  deletedDiscussionTitle: 'Discussion Deleted',
+  deletedDiscussionMessage:
+    'This discussion was deleted or is no longer available.',
   comingSoonTitle: 'Coming Soon',
   comingSoonMessage: 'This action is not yet available.',
   reportContent: 'Report content',

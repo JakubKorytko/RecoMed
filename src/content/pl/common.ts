@@ -54,6 +54,24 @@ const common = {
   queued: 'W kolejce do przesłania',
   uploadFailedTitle: 'Nie udało się przesłać',
   uploadFailedMessage: 'Nie można przesłać pliku. Spróbuj ponownie.',
+  offlineTitle: 'Brak połączenia',
+  offlineMessage:
+    'Jesteś teraz offline. Sprawdź połączenie i spróbuj ponownie.',
+  requestFailedTitle: 'Nie udało się wczytać',
+  requestFailedMessage:
+    'Coś poszło nie tak podczas wczytywania tej treści. Spróbuj ponownie.',
+  blockedContentTitle: 'Treść zablokowana',
+  blockedContentMessage:
+    'Ta treść jest niedostępna, ponieważ zablokowałeś tego użytkownika albo on zablokował Ciebie.',
+  bannedProfileTitle: 'Profil niedostępny',
+  bannedProfileMessage:
+    'Ten profil jest niedostępny, ponieważ konto zostało zablokowane.',
+  deletedCaseTitle: 'Przypadek usunięty',
+  deletedCaseMessage:
+    'Ten przypadek został usunięty lub nie jest już dostępny.',
+  deletedDiscussionTitle: 'Dyskusja usunięta',
+  deletedDiscussionMessage:
+    'Ta dyskusja została usunięta lub nie jest już dostępna.',
   comingSoonTitle: 'Wkrótce',
   comingSoonMessage: 'Ta akcja nie jest jeszcze dostępna.',
   reportContent: 'Zgłoś treść',

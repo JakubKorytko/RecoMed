@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { APIStatus } from '@api';
 import { useTheme } from '@src/context/ThemeContext';
 import { useDevSettings } from '@src/context/DevSettings';
+import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { ApiStatusViewProps } from './types';
 
@@ -21,6 +22,7 @@ const ApiStatusView = ({
   viewStyle,
 }: ApiStatusViewProps) => {
   const { colors } = useTheme();
+  const { content } = useContent();
   const { forcedLoadingState, forcedOffline } = useDevSettings();
   let status = originalStatus;
 
@@ -30,9 +32,61 @@ const ApiStatusView = ({
     status = APIStatus.loading;
   }
 
+  const getOverlayState = () => {
+    if (status === APIStatus.offline) {
+      return {
+        icon: 'cloud-offline-outline' as const,
+        title: content('common.offlineTitle'),
+        message: content('common.offlineMessage'),
+      };
+    }
+
+    if (status === APIStatus.blocked) {
+      return {
+        icon: 'eye-off-outline' as const,
+        title: content('common.blockedContentTitle'),
+        message: content('common.blockedContentMessage'),
+      };
+    }
+
+    if (status === APIStatus.accountBanned) {
+      return {
+        icon: 'ban-outline' as const,
+        title: content('common.bannedProfileTitle'),
+        message: content('common.bannedProfileMessage'),
+      };
+    }
+
+    if (status === APIStatus.caseDeleted) {
+      return {
+        icon: 'trash-outline' as const,
+        title: content('common.deletedCaseTitle'),
+        message: content('common.deletedCaseMessage'),
+      };
+    }
+
+    if (status === APIStatus.discussionDeleted) {
+      return {
+        icon: 'trash-outline' as const,
+        title: content('common.deletedDiscussionTitle'),
+        message: content('common.deletedDiscussionMessage'),
+      };
+    }
+
+    if (status === APIStatus.failed || status === APIStatus.fatal) {
+      return {
+        icon: 'alert-circle-outline' as const,
+        title: content('common.requestFailedTitle'),
+        message: content('common.requestFailedMessage'),
+      };
+    }
+
+    return null;
+  };
+
   const isLoading = status === APIStatus.loading;
   const count = Math.max(1, placeholderCount);
-
+  const overlayState = getOverlayState();
   const showChildren = status === APIStatus.success;
   const showNull = status === APIStatus.idle;
   const showPlaceholder = !showChildren && !showNull;
@@ -47,30 +101,32 @@ const ApiStatusView = ({
       {showNull && null}
       {showPlaceholder && (
         <View style={[styles.container, placeholderContainerStyle]}>
-          <View
-            style={[
-              styles.placeholders,
-              placeholderGap ? { gap: placeholderGap } : null,
-              placeholderListStyle,
-            ]}
-          >
-            {Array.from({ length: count }).map((_, index) => (
-              <Animated.View
-                key={index}
-                style={[
-                  styles.placeholderItem,
-                  {
-                    backgroundColor: colors.background.secondary,
-                    borderColor: colors.border.default,
-                  },
-                  placeholderItemStyle,
-                  placeholderSpecificStyles?.[index],
-                ]}
-                entering={FadeIn.duration(1000)}
-                exiting={FadeOut.duration(500)}
-              >
-                {isLoading ? (
-                  <View style={styles.bars}>
+          <View style={styles.placeholderStack}>
+            <View
+              style={[
+                styles.placeholders,
+                placeholderGap ? { gap: placeholderGap } : null,
+                placeholderListStyle,
+              ]}
+            >
+              {Array.from({ length: count }).map((_, index) => (
+                <Animated.View
+                  key={index}
+                  style={[
+                    styles.placeholderItem,
+                    {
+                      backgroundColor: colors.background.secondary,
+                      borderColor: colors.border.default,
+                    },
+                    placeholderItemStyle,
+                    placeholderSpecificStyles?.[index],
+                  ]}
+                  entering={FadeIn.duration(1000)}
+                  exiting={FadeOut.duration(500)}
+                >
+                  <View
+                    style={[styles.bars, !isLoading ? styles.barsMuted : null]}
+                  >
                     <View
                       style={[
                         styles.bar,
@@ -102,17 +158,33 @@ const ApiStatusView = ({
                       ]}
                     />
                   </View>
-                ) : (
-                  <View style={styles.failedWrap}>
-                    <Ionicons
-                      name="cloud-offline-outline"
-                      size={30}
-                      color={colors.text.tertiary}
-                    />
-                  </View>
-                )}
-              </Animated.View>
-            ))}
+                </Animated.View>
+              ))}
+            </View>
+            {overlayState ? (
+              <View style={styles.statusOverlay} pointerEvents="none">
+                <View style={styles.statusContent}>
+                  <Ionicons
+                    name={overlayState.icon}
+                    size={34}
+                    color={colors.text.tertiary}
+                  />
+                  <Text
+                    style={[styles.statusTitle, { color: colors.text.primary }]}
+                  >
+                    {overlayState.title}
+                  </Text>
+                  <Text
+                    style={[
+                      styles.statusMessage,
+                      { color: colors.text.secondary },
+                    ]}
+                  >
+                    {overlayState.message}
+                  </Text>
+                </View>
+              </View>
+            ) : null}
           </View>
         </View>
       )}

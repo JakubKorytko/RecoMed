@@ -10,6 +10,10 @@ const styles = StyleSheet.create({
     width: '100%',
     gap: Sizes.spacing.md,
   },
+  placeholderStack: {
+    position: 'relative',
+    width: '100%',
+  },
   placeholderItem: {
     width: '100%',
     minHeight: 120,
@@ -20,6 +24,9 @@ const styles = StyleSheet.create({
   },
   bars: {
     gap: Sizes.spacing.sm,
+  },
+  barsMuted: {
+    opacity: 0.35,
   },
   bar: {
     borderRadius: Sizes.borderRadius.sm,
@@ -40,6 +47,27 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  statusOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: Sizes.spacing.md,
+  },
+  statusContent: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Sizes.spacing.xs,
+  },
+  statusTitle: {
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: '700',
+  },
+  statusMessage: {
+    textAlign: 'center',
+    fontSize: 13,
+    lineHeight: 18,
   },
 });
 
