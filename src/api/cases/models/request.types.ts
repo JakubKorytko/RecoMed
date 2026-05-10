@@ -26,8 +26,11 @@ type UpdateCaseRequest = {
   description?: string;
   patientAge?: number;
   patientGender?: PatientGender;
+  symptoms?: string[];
+  currentMedications?: string[];
   diagnosis?: string;
   proposedTreatment?: string;
+  tags?: string[];
   status?: CaseStatus;
   consentToShare?: boolean;
   isDeidentified?: boolean;
