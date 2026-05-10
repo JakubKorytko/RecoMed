@@ -229,7 +229,8 @@ function useNewCaseForm(
   };
 
   const handleSubmit = async () => {
-    const error = validateSubmission(state);
+    const isEditMode = Boolean(initialCase?.id);
+    const error = validateSubmission(state, isEditMode);
     if (error) {
       showValidationError(error);
       return;
@@ -238,7 +239,6 @@ function useNewCaseForm(
     dispatch({ type: 'setField', field: 'submitting', value: true });
 
     const patientAge = parsePatientAge(state.patientAge)!;
-    const isEditMode = Boolean(initialCase?.id);
 
     const commonPayload = buildCommonPayload(state, patientAge);
     const existingImagesPayload = isEditMode

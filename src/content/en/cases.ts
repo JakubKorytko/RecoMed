@@ -174,13 +174,15 @@ const cases = {
     complianceTitle: 'Compliance & Sharing',
     consentToShareLabel: 'Consent to share',
     consentToShareMessage:
-      'Allow this case to be included in the grounded AI knowledge corpus and shared with clinicians.',
+      'Allow this case to be included in the grounded AI knowledge corpus.',
     isDeidentifiedLabel: 'De-identified',
     isDeidentifiedMessage:
-      'Remove direct patient identifiers before the case is shared or reused.',
+      'Confirm direct patient identifiers were removed so the patient cannot be traced back.',
+    isDeidentifiedRequiredMessage:
+      'Please confirm the case is de-identified before creating it.',
     legalHoldLabel: 'Legal hold',
     legalHoldMessage:
-      'Protect this case from export or downstream use while it is under review or retention hold.',
+      'Prevent this case from being soft deleted while it is under legal hold or retention review.',
     caseTitle: 'Case Title',
     description: 'Description',
     male: 'Male',

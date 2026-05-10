@@ -46,15 +46,12 @@ const privacyAndPolicy = {
     _,
     '• Provide and maintain our services',
     '• Facilitate collaboration between physicians',
-    // TODO: Verify
     '• Verify professional credentials',
-    // TODO: Verify
     '• Send notifications about activity',
     '• Improve our platform and features',
     '• Ensure platform security and prevent fraud',
     '• Comply with legal obligations',
-    // TODO: Verify
-    '• Communicate important updates',
+    '• Communicate important account and service updates',
   ),
   informationSharing: squash(
     'We may share information with:',
@@ -97,11 +94,9 @@ const privacyAndPolicy = {
     'We retain your data for:',
     _,
     '• Active accounts: As long as your account exists',
-    // TODO: Verify
-    '• Deleted accounts: Up to 30 days for recovery',
+    '• Deleted accounts: Deleted immediately through anonymization and account deactivation',
     '• Legal requirements: As required by applicable laws',
-    // TODO: Verify
-    '• Anonymized data: May be retained indefinitely for research',
+    '• Anonymized data: May be retained for audit, compliance, and platform operations where permitted',
     _,
     'You can request immediate deletion by contacting support.',
   ),

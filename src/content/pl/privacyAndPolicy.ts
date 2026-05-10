@@ -46,15 +46,12 @@ const privacyAndPolicy = {
     _,
     '• Świadczenia i utrzymania usług',
     '• Ułatwiania współpracy między lekarzami',
-    // TODO: Verify
     '• Weryfikacji kwalifikacji zawodowych',
-    // TODO: Verify
     '• Wysyłania powiadomień o aktywności',
     '• Ulepszania platformy i funkcji',
     '• Zapewnienia bezpieczeństwa oraz przeciwdziałania nadużyciom',
     '• Wywiązywania się z obowiązków prawnych',
-    // TODO: Verify
-    '• Przekazywania ważnych informacji i aktualizacji',
+    '• Przekazywania ważnych informacji o koncie i usługach',
   ),
   informationSharing: squash(
     'Komu możemy udostępniać informacje:',
@@ -96,11 +93,9 @@ const privacyAndPolicy = {
     'Okres przechowywania danych:',
     _,
     '• Aktywne konta: dane przechowywane tak długo, jak konto jest aktywne',
-    // TODO: Verify
-    '• Usunięte konta: dane przechowywane przez okres do 30 dni w celu ewentualnego przywrócenia.',
+    '• Usunięte konta: usuwane natychmiast poprzez anonimizację i dezaktywację konta.',
     '• Wymogi prawne: okresy przechowywania zgodne z obowiązującymi przepisami',
-    // TODO: Verify
-    '• Dane zanonimizowane: mogą być przechowywane długoterminowo w celach badawczych',
+    '• Dane zanonimizowane: mogą być przechowywane na potrzeby audytu, zgodności i działania platformy, gdy jest to dozwolone',
     _,
     '• Możesz żądać usunięcia danych, kontaktując się z pomocą techniczną.',
   ),

@@ -178,13 +178,15 @@ const cases = {
     complianceTitle: 'Zgodność i udostępnianie',
     consentToShareLabel: 'Zgoda na udostępnianie',
     consentToShareMessage:
-      'Pozwól uwzględnić ten przypadek w uporządkowanej bazie wiedzy AI i udostępniać go lekarzom.',
+      'Pozwól uwzględnić ten przypadek w uporządkowanej bazie wiedzy AI.',
     isDeidentifiedLabel: 'Zanonimizowany',
     isDeidentifiedMessage:
-      'Usuń bezpośrednie identyfikatory pacjenta przed udostępnieniem lub ponownym użyciem przypadku.',
+      'Potwierdź usunięcie bezpośrednich identyfikatorów pacjenta, aby nie dało się go ponownie zidentyfikować.',
+    isDeidentifiedRequiredMessage:
+      'Potwierdź anonimizację przypadku przed jego utworzeniem.',
     legalHoldLabel: 'Blokada prawna',
     legalHoldMessage:
-      'Chroń ten przypadek przed eksportem lub dalszym użyciem podczas przeglądu, lub retencji.',
+      'Zapobiegaj miękkiemu usunięciu tego przypadku podczas blokady prawnej lub przeglądu retencji.',
     caseTitle: 'Tytuł przypadku',
     description: 'Opis',
     male: 'Mężczyzna',

@@ -85,12 +85,14 @@ const buildCommonPayload = (
   legalHold: state.legalHold,
 });
 
-const validateSubmission = (state: NewCaseState) => {
+const validateSubmission = (state: NewCaseState, isEditMode: boolean) => {
   const submitErrorMessage = getSubmitErrorMessage(state);
   if (submitErrorMessage) return submitErrorMessage;
 
   const patientAge = parsePatientAge(state.patientAge);
   if (patientAge === null) return 'cases.new.enterAge';
+  if (!isEditMode && !state.isDeidentified)
+    return 'cases.new.isDeidentifiedRequiredMessage';
 
   return null;
 };

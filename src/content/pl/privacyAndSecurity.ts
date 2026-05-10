@@ -88,12 +88,10 @@ const privacyAndSecurity = {
   auditAndRetentionTitle: 'Audyt i retencja',
   auditAndRetentionMessage: merge(
     'Działania kliniczne na przypadkach są zapisywane jako zdarzenia audytowe (kto, co, kiedy i jakie zmiany).',
-    // TODO: Verify
     'Usuwanie przypadków odbywa się przy użyciu mechanizmu soft-delete (miękkie usuwanie), aby zachować historię audytu, a rekordy objęte blokadą prawną mogą być wyłączone z automatycznej retencji.',
   ),
   consentAndDeidentificationMessage: merge(
     'Rekordy przypadków zawierają oznaczenia zgody na udostępnianie oraz informacje o anonimizacji, wykorzystywane do celów zgodności i kontrolowanego udostępniania.',
-    // TODO: Verify
     'Użytkownicy z rolami administracyjnymi lub ds. zgodności mogą eksportować raporty zgodności przypadku wyłącznie jeśli posiadają odpowiednie uprawnienia.',
   ),
 } as const;
