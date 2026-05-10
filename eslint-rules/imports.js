@@ -51,7 +51,16 @@ const importEslintRules = {
     rules: {
       "no-restricted-imports": [
         "error",
-        { patterns: [...basicImports, ...apiImports ] },
+        {
+          patterns: [...basicImports, ...apiImports ],
+          paths: [
+            {
+              name: 'react-native',
+              importNames: ['Alert'],
+              message: 'Please use `showModal` from `useModal` hook instead'
+            }
+            ]
+        },
       ],
     },
   },

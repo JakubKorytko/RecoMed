@@ -3,6 +3,7 @@ import CustomModal from '@components/CustomModal';
 import type { ReactNode } from 'react';
 import type { Ionicons } from '@expo/vector-icons';
 import type { ModalButton, ModalSwitch } from '@components/CustomModal/types';
+import type { StyleProp, ViewStyle } from 'react-native';
 
 interface ModalConfig {
   title: string;
@@ -11,6 +12,8 @@ interface ModalConfig {
   icon?: keyof typeof Ionicons.glyphMap;
   iconColor?: string;
   switches?: ModalSwitch[];
+  showVerticalScroll?: boolean;
+  scrollViewStyles?: StyleProp<ViewStyle>;
 }
 
 interface ModalContextType {
@@ -53,6 +56,8 @@ const ModalProvider = ({ children }: ModalProviderProps) => {
         icon={config.icon}
         iconColor={config.iconColor}
         switches={config.switches}
+        showVerticalScroll={config.showVerticalScroll}
+        scrollViewStyles={config.scrollViewStyles}
       />
     </ModalContext.Provider>
   );

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { Alert } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { APIStatus, callAPI, useAPI } from '@api';
@@ -13,6 +12,7 @@ import TipsCard from '#app/DiscussionNew/TipsCard';
 import TitleField from '#app/DiscussionNew/TitleField';
 import useDiscussionCategories from '#app/DiscussionNew/useDiscussionCategories';
 import { useContent } from '@src/context/ContentContext';
+import { useModal } from '@src/context/ModalContext';
 import type { APITypes } from '@api';
 
 const MAX_TAGS = 5;
@@ -23,6 +23,7 @@ function NewDiscussionScreen() {
   const editId = params.id ?? null;
   const insets = useSafeAreaInsets();
   const { content, contentGroup } = useContent();
+  const { showModal } = useModal();
 
   const tagSuggestions = contentGroup('discussions.new.tagSuggestions');
   const tagSuggestionList = Object.values(tagSuggestions);
@@ -80,24 +81,33 @@ function NewDiscussionScreen() {
   const handleSubmit = async () => {
     if (submitting) return;
     if (!title.trim()) {
-      Alert.alert(
-        content('common.missingInformation'),
-        content('discussions.new.enterTitle'),
-      );
+      showModal({
+        title: content('common.missingInformation'),
+        message: content('discussions.new.enterTitle'),
+        icon: 'alert-circle-outline',
+        iconColor: '#EF4444',
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
       return;
     }
     if (!contentText.trim()) {
-      Alert.alert(
-        content('common.missingInformation'),
-        content('discussions.new.enterContent'),
-      );
+      showModal({
+        title: content('common.missingInformation'),
+        message: content('discussions.new.enterContent'),
+        icon: 'alert-circle-outline',
+        iconColor: '#EF4444',
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
       return;
     }
     if (!category) {
-      Alert.alert(
-        content('common.missingInformation'),
-        content('discussions.new.selectCategoryRequired'),
-      );
+      showModal({
+        title: content('common.missingInformation'),
+        message: content('discussions.new.selectCategoryRequired'),
+        icon: 'alert-circle-outline',
+        iconColor: '#EF4444',
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
       return;
     }
 
@@ -128,10 +138,13 @@ function NewDiscussionScreen() {
     setSubmitting(false);
 
     if (result.status !== APIStatus.success || !result.value) {
-      Alert.alert(
-        content('discussions.new.discussionFailedTitle'),
-        content('discussions.new.discussionFailedMessage'),
-      );
+      showModal({
+        title: content('discussions.new.discussionFailedTitle'),
+        message: content('discussions.new.discussionFailedMessage'),
+        icon: 'alert-circle-outline',
+        iconColor: '#EF4444',
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
       return;
     }
 

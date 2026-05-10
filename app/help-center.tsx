@@ -1,13 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import {
-  Alert,
-  Linking,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import InfoBanner from '@components/InfoBanner';
 import Card from '@components/Card';
 import Header from '@components/Header';
@@ -16,6 +9,7 @@ import SectionTitle from '@components/SectionTitle';
 import FAQItem from '#app/HelpCenter/FAQItem';
 import QuickActions from '#app/HelpCenter/QuickActions';
 import Resources from '#app/HelpCenter/Resources';
+import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Sizes from '@src/theme/sizes';
@@ -26,6 +20,7 @@ function HelpCenterScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
+  const { showModal } = useModal();
   const [searchQuery, setSearchQuery] = useState('');
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
@@ -43,48 +38,92 @@ function HelpCenterScreen() {
   );
 
   const handleContactSupport = () => {
-    Alert.alert(contactSupport.title, contactSupport.message, [
-      {
-        text: contactSupport.email,
-        onPress: () => {
-          void Linking.openURL(`mailto:${values.email.support}`);
+    showModal({
+      title: contactSupport.title,
+      message: contactSupport.message,
+      icon: 'mail-outline',
+      iconColor: colors.primary[500],
+      buttons: [
+        {
+          text: contactSupport.email,
+          onPress: () => {
+            void Linking.openURL(`mailto:${values.email.support}`);
+          },
         },
-      },
-      {
-        text: contactSupport.liveChat,
-        onPress: () =>
-          Alert.alert(contactSupport.liveChat, contactSupport.liveChatMessage),
-      },
-      { text: contactSupport.cancel, style: 'cancel' },
-    ]);
+        {
+          text: contactSupport.liveChat,
+          onPress: () =>
+            showModal({
+              title: contactSupport.liveChat,
+              message: contactSupport.liveChatMessage,
+              icon: 'chatbubble-ellipses-outline',
+              iconColor: colors.primary[500],
+              buttons: [{ text: content('common.ok'), primary: true }],
+            }),
+        },
+        { text: contactSupport.cancel, style: 'cancel' },
+      ],
+    });
   };
 
   const handleReportBug = () => {
-    Alert.alert(reportBug.title, reportBug.message, [
-      { text: contactSupport.cancel, style: 'cancel' },
-      {
-        text: reportBug.report,
-        onPress: () =>
-          Alert.alert(reportBug.thankYou, reportBug.thankYouMessage),
-      },
-    ]);
+    showModal({
+      title: reportBug.title,
+      message: reportBug.message,
+      icon: 'bug-outline',
+      iconColor: colors.warning,
+      buttons: [
+        { text: contactSupport.cancel, style: 'cancel' },
+        {
+          text: reportBug.report,
+          onPress: () =>
+            showModal({
+              title: reportBug.thankYou,
+              message: reportBug.thankYouMessage,
+              icon: 'checkmark-circle-outline',
+              iconColor: colors.success,
+              buttons: [{ text: content('common.ok'), primary: true }],
+            }),
+        },
+      ],
+    });
   };
 
   const handleFeatureRequest = () => {
-    Alert.alert(featureRequest.title, featureRequest.message, [
-      { text: contactSupport.cancel, style: 'cancel' },
-      {
-        text: featureRequest.submit,
-        onPress: () =>
-          Alert.alert(featureRequest.thankYou, featureRequest.thankYouMessage),
-      },
-    ]);
+    showModal({
+      title: featureRequest.title,
+      message: featureRequest.message,
+      icon: 'bulb-outline',
+      iconColor: colors.primary[500],
+      buttons: [
+        { text: contactSupport.cancel, style: 'cancel' },
+        {
+          text: featureRequest.submit,
+          onPress: () =>
+            showModal({
+              title: featureRequest.thankYou,
+              message: featureRequest.thankYouMessage,
+              icon: 'checkmark-circle-outline',
+              iconColor: colors.success,
+              buttons: [{ text: content('common.ok'), primary: true }],
+            }),
+        },
+      ],
+    });
   };
 
   const handleCommunityGuidelines = () => {
-    Alert.alert(communityGuidelines.title, communityGuidelines.message, [
-      { text: communityGuidelines.gotIt },
-    ]);
+    showModal({
+      title: communityGuidelines.title,
+      message: communityGuidelines.message,
+      icon: 'shield-checkmark-outline',
+      iconColor: colors.primary[500],
+      scrollViewStyles: {
+        maxHeight: 400,
+        padding: 10,
+      },
+      buttons: [{ text: communityGuidelines.gotIt, primary: true }],
+    });
   };
 
   return (

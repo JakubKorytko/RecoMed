@@ -1,4 +1,4 @@
-import type { ColorValue } from 'react-native';
+import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
 import type { Ionicons } from '@expo/vector-icons';
 
 type ButtonType = 'default' | 'cancel' | 'destructive';
@@ -27,6 +27,8 @@ interface CustomModalProps {
   icon?: keyof typeof Ionicons.glyphMap;
   iconColor?: string;
   switches?: ModalSwitch[];
+  showVerticalScroll?: boolean;
+  scrollViewStyles?: StyleProp<ViewStyle>;
 }
 
 export type { CustomModalProps, ModalButton, ModalSwitch, ButtonType };

@@ -23,6 +23,8 @@ const CustomModal = ({
   icon,
   iconColor,
   switches,
+  showVerticalScroll = false,
+  scrollViewStyles,
 }: CustomModalProps) => {
   const { colors } = useTheme();
 
@@ -94,8 +96,8 @@ const CustomModal = ({
               {/* Message */}
               {message && (
                 <ScrollView
-                  style={styles.messageScroll}
-                  showsVerticalScrollIndicator={false}
+                  style={[styles.messageScroll, scrollViewStyles]}
+                  showsVerticalScrollIndicator={showVerticalScroll}
                 >
                   <Text
                     style={[styles.message, { color: colors.text.secondary }]}

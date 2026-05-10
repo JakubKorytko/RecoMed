@@ -71,6 +71,7 @@ const helpCenter = {
       '2. Protect patient privacy always',
       _,
       '3. Share evidence-based information',
+      _,
       '4. Report inappropriate content',
       _,
       '5. No spam or self-promotion',

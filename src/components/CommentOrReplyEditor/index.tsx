@@ -1,9 +1,10 @@
-import { Alert, Modal, Text, TextInput, View } from 'react-native';
+import { Modal, Text, TextInput, View } from 'react-native';
 import React from 'react';
 import Button from '@components/Button';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { APIStatus, callAPI } from '@api';
+import { useModal } from '@src/context/ModalContext';
 import styles from './styles';
 import type { CommentOrReplyEditorProps } from '@components/CommentOrReplyEditor/types';
 
@@ -18,6 +19,7 @@ function CommentOrReplyEditor({
 }: CommentOrReplyEditorProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { showModal } = useModal();
 
   const handleAPI = (id: number, content: string) => {
     if (type === 'reply') {
@@ -45,7 +47,13 @@ function CommentOrReplyEditor({
       setEditingContent('');
       await onChanged?.();
     } else {
-      Alert.alert(content('common.error'), content('cases.errorUpdating'));
+      showModal({
+        title: content('common.error'),
+        message: content('cases.errorUpdating'),
+        icon: 'alert-circle-outline',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
     }
   };
 

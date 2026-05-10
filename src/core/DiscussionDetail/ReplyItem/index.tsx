@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, TouchableOpacity, View, Alert } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
@@ -82,10 +82,13 @@ function ReplyItem({
               if (result.status === APIStatus.success && onReplyChanged) {
                 await onReplyChanged();
               } else {
-                Alert.alert(
-                  content('common.error'),
-                  content('discussions.errorDeleting'),
-                );
+                showModal({
+                  title: content('common.error'),
+                  message: content('discussions.errorDeleting'),
+                  icon: 'alert-circle-outline',
+                  iconColor: colors.error,
+                  buttons: [{ text: content('common.ok'), primary: true }],
+                });
               }
             })();
           },

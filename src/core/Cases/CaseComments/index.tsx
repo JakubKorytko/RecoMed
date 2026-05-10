@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View, Alert } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { useRouter } from 'expo-router';
@@ -81,10 +81,13 @@ function CaseComments({
               if (result.status === APIStatus.success) {
                 await onCommentsChanged();
               } else {
-                Alert.alert(
-                  content('common.error'),
-                  content('cases.errorDeleting'),
-                );
+                showModal({
+                  title: content('common.error'),
+                  message: content('cases.errorDeleting'),
+                  icon: 'alert-circle-outline',
+                  iconColor: colors.error,
+                  buttons: [{ text: content('common.ok'), primary: true }],
+                });
               }
             })();
           },
