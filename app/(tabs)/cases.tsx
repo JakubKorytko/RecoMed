@@ -138,7 +138,7 @@ function CasesScreen() {
   const headerRightAction = userCanCreateCase
     ? {
         icon: 'add-circle-outline' as const,
-        onPress: () => router.push('/new-case'),
+        onPress: () => router.push('/case/new'),
       }
     : undefined;
 
@@ -232,7 +232,9 @@ function CasesScreen() {
             <ApiStatusView
               status={casesListStatus}
               placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
-              placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
               placeholderCount={3}
               viewStyle={{ width: '100%', flex: 1 }}
             >
@@ -320,7 +322,7 @@ function CasesScreen() {
               shadowColor: colors.primary[500],
             },
           ]}
-          onPress={() => router.push('/new-case')}
+          onPress={() => router.push('/case/new')}
         >
           <Ionicons name="add" size={28} color="#FFFFFF" />
         </TouchableOpacity>

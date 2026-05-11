@@ -52,7 +52,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
     setConversation,
   });
   const { isConnected: isChatSocketConnected } = useChatSocket({
-    caseId: conversation?.id.toString(),
+    conversationId: conversation?.id.toString(),
     setMessages,
     enabled: Boolean(conversation?.id),
   });

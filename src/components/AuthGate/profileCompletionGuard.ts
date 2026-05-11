@@ -4,7 +4,7 @@ type GuardArgs = {
   isProfileComplete: boolean | undefined;
 };
 
-const PROFILE_COMPLETION_ROUTE = '/complete-profile' as const;
+const PROFILE_COMPLETION_ROUTE = '/auth/complete-profile' as const;
 
 const getProfileCompletionRedirect = ({
   pathname,

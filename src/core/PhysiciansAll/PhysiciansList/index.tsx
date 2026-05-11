@@ -36,7 +36,7 @@ function PhysiciansList() {
             <PhysicianCard
               key={physician.id}
               physician={physician}
-              onPress={() => router.push(`/physician/${physician.id}`)}
+              onPress={() => router.push(`/physicians/${physician.id}`)}
             />
           ))
         )}

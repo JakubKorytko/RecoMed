@@ -16,17 +16,17 @@ function LegalLinks({ router }: LegalLinksProps) {
     {
       icon: 'document-text-outline' as const,
       label: legal.termsOfService,
-      onPress: () => router.push('/terms-of-service'),
+      onPress: () => router.push('/settings/terms-of-service'),
     },
     {
       icon: 'shield-outline' as const,
       label: legal.privacyPolicy,
-      onPress: () => router.push('/privacy-policy'),
+      onPress: () => router.push('/settings/privacy-policy'),
     },
     {
       icon: 'document-outline' as const,
       label: legal.openSourceLicenses,
-      onPress: () => router.push('/about'),
+      onPress: () => router.push('/support/about'),
     },
   ];
 

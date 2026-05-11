@@ -96,7 +96,7 @@ function ProfileScreen() {
             });
             await Storage.removeItem(Storage.keys.authToken);
             await refreshCurrentUser();
-            router.replace('/login');
+            router.replace('/auth/login');
           })();
         },
       }),
@@ -104,7 +104,7 @@ function ProfileScreen() {
   };
 
   const handleEditBio = () => {
-    router.push('/edit-profile');
+    router.push('/settings/edit-profile');
   };
 
   const handleEditAvatar = () => {
@@ -130,11 +130,11 @@ function ProfileScreen() {
   };
 
   const handleChangePassword = () => {
-    router.push('/account-security');
+    router.push('/settings/account-security');
   };
 
   const handleDeleteAccount = () => {
-    router.push('/account-security');
+    router.push('/settings/account-security');
   };
 
   const handleDataProtectionInfo = () => {
@@ -155,7 +155,7 @@ function ProfileScreen() {
         title={content('profile.title')}
         rightAction={{
           icon: 'notifications-outline',
-          onPress: () => router.push('/notifications'),
+          onPress: () => router.push('/settings/notifications'),
         }}
       />
 

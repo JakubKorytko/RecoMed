@@ -71,7 +71,7 @@ function useDiscussionHeaderActions({
   if (canModify) {
     headerActions.push({
       icon: 'create-outline',
-      onPress: () => router.push(`/new-discussion?id=${id}`),
+      onPress: () => router.push(`/discussion/new?id=${id}`),
     });
 
     headerActions.push({

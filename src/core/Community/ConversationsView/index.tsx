@@ -40,7 +40,7 @@ const ConversationsView = ({
       onConversationPress(conversation);
       return;
     }
-    router.push(`/chat/${conversation.id}`);
+    router.push(`/messages/${conversation.id}`);
   };
 
   return (

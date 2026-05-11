@@ -59,7 +59,7 @@ function CommunityScreen() {
   };
 
   const handlePhysicianPress = (physician: APITypes.User.User) => {
-    router.push(`/physician/${physician.id}`);
+    router.push(`/physicians/${physician.id}`);
   };
 
   return (
@@ -71,7 +71,7 @@ function CommunityScreen() {
         subtitle={content('community.subtitle')}
         rightAction={{
           icon: 'add-circle-outline',
-          onPress: () => router.push('/new-discussion'),
+          onPress: () => router.push('/discussion/new'),
         }}
       />
 
@@ -106,13 +106,21 @@ function CommunityScreen() {
               <View style={styles.sectionWide}>
                 <View style={styles.sectionHeader}>
                   <Text
-                    style={[styles.sectionTitle, { color: colors.text.primary }]}
+                    style={[
+                      styles.sectionTitle,
+                      { color: colors.text.primary },
+                    ]}
                   >
                     {content('community.activePhysicians')}
                   </Text>
-                  <TouchableOpacity onPress={() => router.push('/all-physicians')}>
+                  <TouchableOpacity
+                    onPress={() => router.push('/physicians/all')}
+                  >
                     <Text
-                      style={[styles.seeAllText, { color: colors.primary[500] }]}
+                      style={[
+                        styles.seeAllText,
+                        { color: colors.primary[500] },
+                      ]}
                     >
                       {content('community.seeAll')}
                     </Text>
@@ -174,7 +182,9 @@ function CommunityScreen() {
                 minHeight: 220,
                 borderRadius: 18,
               }}
-              placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
               placeholderListStyle={undefined}
               placeholderGap={Sizes.spacing.sm}
               placeholderCount={2}
@@ -220,7 +230,9 @@ function CommunityScreen() {
                 >
                   {content('community.activePhysicians')}
                 </Text>
-                <TouchableOpacity onPress={() => router.push('/all-physicians')}>
+                <TouchableOpacity
+                  onPress={() => router.push('/physicians/all')}
+                >
                   <Text
                     style={[styles.seeAllText, { color: colors.primary[500] }]}
                   >
@@ -307,7 +319,7 @@ function CommunityScreen() {
             shadowColor: colors.primary[500],
           },
         ]}
-        onPress={() => router.push('/new-discussion')}
+        onPress={() => router.push('/discussion/new')}
       >
         <Ionicons name="add" size={28} color={colors.text.primary} />
       </TouchableOpacity>

@@ -60,7 +60,7 @@ function useChatActions({
       buttons: [
         {
           text: options.viewProfile,
-          onPress: () => router.push(`/physician/${otherUser?.id}`),
+          onPress: () => router.push(`/physicians/${otherUser?.id}`),
         },
         {
           text: options.muteNotifications,

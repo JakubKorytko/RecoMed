@@ -21,14 +21,14 @@ function Resources({ router }: ResourcesProps) {
             iconColor: colors.primary[500],
             title: resources.videoTutorials,
             subtitle: resources.videoTutorialsSubtitle,
-            onPress: () => router.push('/about'),
+            onPress: () => router.push('/support/about'),
           },
           {
             icon: 'newspaper-outline' as const,
             iconColor: colors.secondary[500],
             title: resources.blog,
             subtitle: resources.blogSubtitle,
-            onPress: () => router.push('/help-center'),
+            onPress: () => router.push('/support/help-center'),
           },
         ]
       : []),
@@ -37,14 +37,14 @@ function Resources({ router }: ResourcesProps) {
       iconColor: colors.success,
       title: resources.privacyPolicy,
       subtitle: resources.privacyPolicySubtitle,
-      onPress: () => router.push('/privacy-policy'),
+      onPress: () => router.push('/settings/privacy-policy'),
     },
     {
       icon: 'document-text-outline' as const,
       iconColor: colors.warning,
       title: resources.termsOfService,
       subtitle: resources.termsOfServiceSubtitle,
-      onPress: () => router.push('/terms-of-service'),
+      onPress: () => router.push('/settings/terms-of-service'),
     },
   ];
 

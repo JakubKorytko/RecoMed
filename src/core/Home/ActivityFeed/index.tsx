@@ -41,7 +41,7 @@ function ActivityFeed({
           actionLabel={
             canCreateCase ? content('home.startActivity') : undefined
           }
-          onAction={canCreateCase ? () => router.push('/new-case') : undefined}
+          onAction={canCreateCase ? () => router.push('/case/new') : undefined}
         />
       ) : (
         feed.map((item) => {

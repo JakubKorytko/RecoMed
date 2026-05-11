@@ -29,7 +29,7 @@ assertEqual(
 
 assertEqual(
   getProfileCompletionRedirect({
-    pathname: '/login',
+    pathname: '/auth/login',
     isAuthRoute: true,
     isProfileComplete: false,
   }),

@@ -119,7 +119,7 @@ function usePhysicianProfileActions({
       body: { userId: physician.id.toString() },
     });
     if (result.status === APIStatus.success && result.value?.id) {
-      router.push(`/chat/${result.value.id}`);
+      router.push(`/messages/${result.value.id}`);
       return;
     }
     const code = readErrorCode(result);

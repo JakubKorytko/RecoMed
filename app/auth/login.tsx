@@ -198,14 +198,14 @@ function LoginScreen() {
                 : content('login.signIn')}
             </Text>
           </TouchableOpacity>
-          <Link href={'/register'} asChild>
+          <Link href={'/auth/register'} asChild>
             <TouchableOpacity>
               <Text style={[styles.link, { color: colors.primary[500] }]}>
                 {content('login.createAccount')}
               </Text>
             </TouchableOpacity>
           </Link>
-          <Link href={'/reset-password'} asChild>
+          <Link href={'/auth/reset-password'} asChild>
             <TouchableOpacity style={styles.secondaryLinkButton}>
               <Text style={[styles.link, { color: colors.primary[500] }]}>
                 {content('common.forgotPassword')}

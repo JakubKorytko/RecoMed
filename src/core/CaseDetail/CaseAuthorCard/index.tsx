@@ -17,7 +17,7 @@ function CaseAuthorCard({ author, createdAt }: CaseAuthorCardProps) {
   return (
     <TouchableOpacity
       style={[styles.card, { backgroundColor: colors.background.secondary }]}
-      onPress={() => router.push(`/physician/${author.id}`)}
+      onPress={() => router.push(`/physicians/${author.id}`)}
     >
       <Avatar
         name={author.name}

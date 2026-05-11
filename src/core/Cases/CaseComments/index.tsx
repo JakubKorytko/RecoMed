@@ -139,7 +139,7 @@ function CaseComments({
                   <TouchableOpacity
                     style={styles.commentAuthor}
                     onPress={() =>
-                      router.push(`/physician/${comment.author.id}`)
+                      router.push(`/physicians/${comment.author.id}`)
                     }
                   >
                     <Avatar

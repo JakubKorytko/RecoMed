@@ -103,7 +103,7 @@ function ReplyItem({
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.author}
-          onPress={() => router.push(`/physician/${reply.author.id}`)}
+          onPress={() => router.push(`/physicians/${reply.author.id}`)}
         >
           <Avatar
             name={reply.author.name}

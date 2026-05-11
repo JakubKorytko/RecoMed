@@ -24,7 +24,7 @@ function AccountSecurityScreen() {
   const clearAuthAndGoLogin = async () => {
     await Storage.removeItem(Storage.keys.authToken);
     await refreshCurrentUser();
-    router.replace('/login');
+    router.replace('/auth/login');
   };
 
   return (

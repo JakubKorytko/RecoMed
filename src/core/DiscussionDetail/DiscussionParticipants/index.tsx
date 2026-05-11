@@ -30,7 +30,7 @@ function DiscussionParticipants({ participants }: DiscussionParticipantsProps) {
           <TouchableOpacity
             key={participant.id}
             style={styles.item}
-            onPress={() => router.push(`/physician/${participant.id}`)}
+            onPress={() => router.push(`/physicians/${participant.id}`)}
           >
             <Avatar
               name={participant.name}

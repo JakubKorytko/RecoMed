@@ -14,8 +14,9 @@ function AuthGate() {
   const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();
   const [hasStoredToken, setHasStoredToken] = useState<boolean | null>(null);
   const [authRetryAttempted, setAuthRetryAttempted] = useState(false);
-  const isAuthRoute = pathname === '/login' || pathname === '/register';
-  const isPublicRoute = isAuthRoute || pathname === '/reset-password';
+  const isAuthRoute =
+    pathname === '/auth/login' || pathname === '/auth/register';
+  const isPublicRoute = isAuthRoute || pathname === '/auth/reset-password';
 
   useEffect(() => {
     const loadTokenState = async () => {
@@ -55,7 +56,7 @@ function AuthGate() {
   useEffect(() => {
     if (hasStoredToken === null) return;
     if (!hasStoredToken && !isPublicRoute) {
-      router.replace('/login');
+      router.replace('/auth/login');
       return;
     }
     if (
@@ -67,7 +68,7 @@ function AuthGate() {
     ) {
       void Storage.removeItem(Storage.keys.authToken);
       if (!isPublicRoute) {
-        router.replace('/login');
+        router.replace('/auth/login');
       }
       return;
     }
@@ -87,7 +88,7 @@ function AuthGate() {
     ) {
       const nextRoute = getProfileCompletionRedirect({
         pathname,
-        isAuthRoute: isAuthRoute || pathname === '/reset-password',
+        isAuthRoute: isAuthRoute || pathname === '/auth/reset-password',
         isProfileComplete: currentUser.isProfileComplete,
       });
       if (nextRoute) {

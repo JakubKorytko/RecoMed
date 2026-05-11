@@ -99,13 +99,13 @@ function HomeScreen() {
         rightActions={[
           {
             icon: 'notifications-outline',
-            onPress: () => router.push('/notifications'),
+            onPress: () => router.push('/settings/notifications'),
             badge:
               notifCountStatus === APIStatus.success ? unreadCount : undefined,
           },
           {
             icon: 'search-outline',
-            onPress: () => router.push('/drug-lookup'),
+            onPress: () => router.push('/tools/drug-lookup'),
           },
         ]}
       />
@@ -157,7 +157,9 @@ function HomeScreen() {
                     borderRadius: 18,
                     flex: 1,
                   }}
-                  placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+                  placeholderContainerStyle={{
+                    paddingHorizontal: Sizes.spacing.lg,
+                  }}
                   placeholderListStyle={{ flexDirection: 'row' }}
                   placeholderGap={Sizes.spacing.sm}
                   placeholderCount={3}
@@ -168,15 +170,17 @@ function HomeScreen() {
                 {safeUser ? (
                   <QuickActions
                     showNewCase={userCanCreateCase}
-                    onNewCase={() => router.push('/new-case')}
-                    onNewDiscussion={() => router.push('/new-discussion')}
-                    onDrugLookup={() => router.push('/drug-lookup')}
+                    onNewCase={() => router.push('/case/new')}
+                    onNewDiscussion={() => router.push('/discussion/new')}
+                    onDrugLookup={() => router.push('/tools/drug-lookup')}
                   />
                 ) : (
                   <ApiStatusView
                     status={userStatus}
                     placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
-                    placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+                    placeholderContainerStyle={{
+                      paddingHorizontal: Sizes.spacing.lg,
+                    }}
                   />
                 )}
               </View>
@@ -200,13 +204,16 @@ function HomeScreen() {
                   <ApiStatusView
                     status={feedStatus}
                     placeholderItemStyle={{ minHeight: 230, borderRadius: 18 }}
-                    placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+                    placeholderContainerStyle={{
+                      paddingHorizontal: Sizes.spacing.lg,
+                    }}
                     viewStyle={{ flex: 1, width: '100%' }}
                     placeholderCount={2}
                   >
                     <ActivityFeed
                       feed={feed.filter(
-                        (item) => item.type === 'case' || item.type === 'discussion',
+                        (item) =>
+                          item.type === 'case' || item.type === 'discussion',
                       )}
                       onCasePress={handleCasePress}
                       onDiscussionPress={handleDiscussionPress}
@@ -245,7 +252,9 @@ function HomeScreen() {
                 borderColor: '#14B8A6',
               }}
               placeholderBarColor="#5EEAD4"
-              placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
             >
               <WelcomeBanner
                 currentUser={safeUser}
@@ -262,7 +271,9 @@ function HomeScreen() {
                 borderColor: '#14B8A6',
               }}
               placeholderBarColor="#5EEAD4"
-              placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
             />
           )}
 
@@ -280,15 +291,17 @@ function HomeScreen() {
           {safeUser ? (
             <QuickActions
               showNewCase={userCanCreateCase}
-              onNewCase={() => router.push('/new-case')}
-              onNewDiscussion={() => router.push('/new-discussion')}
-              onDrugLookup={() => router.push('/drug-lookup')}
+              onNewCase={() => router.push('/case/new')}
+              onNewDiscussion={() => router.push('/discussion/new')}
+              onDrugLookup={() => router.push('/tools/drug-lookup')}
             />
           ) : (
             <ApiStatusView
               status={userStatus}
               placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
-              placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
             />
           )}
 

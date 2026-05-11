@@ -55,7 +55,7 @@ function ProfileMenu({
             <MenuItem
               icon="person-outline"
               label={menuLabels.editProfile}
-              onPress={() => router.push('/edit-profile')}
+              onPress={() => router.push('/settings/edit-profile')}
               wideLayout
             />
             {showVerificationSection ? (
@@ -71,14 +71,14 @@ function ProfileMenu({
               <MenuItem
                 icon="lock-closed-outline"
                 label={menuLabels.privacyAndSecurity}
-                onPress={() => router.push('/privacy-security')}
+                onPress={() => router.push('/settings/privacy-security')}
                 wideLayout
               />
             ) : null}
             <MenuItem
               icon="ban-outline"
               label={menuLabels.blockedUsers}
-              onPress={() => router.push('/blocked-users')}
+              onPress={() => router.push('/settings/blocked-users')}
               wideLayout
             />
             {showAccountSecurityCopiedItems ? (
@@ -109,7 +109,7 @@ function ProfileMenu({
             <MenuItem
               icon="person-outline"
               label={menuLabels.editProfile}
-              onPress={() => router.push('/edit-profile')}
+              onPress={() => router.push('/settings/edit-profile')}
             />
             {showVerificationSection ? (
               <MenuItem
@@ -123,13 +123,13 @@ function ProfileMenu({
               <MenuItem
                 icon="lock-closed-outline"
                 label={menuLabels.privacyAndSecurity}
-                onPress={() => router.push('/privacy-security')}
+                onPress={() => router.push('/settings/privacy-security')}
               />
             ) : null}
             <MenuItem
               icon="ban-outline"
               label={menuLabels.blockedUsers}
-              onPress={() => router.push('/blocked-users')}
+              onPress={() => router.push('/settings/blocked-users')}
             />
             {showAccountSecurityCopiedItems ? (
               <>
@@ -273,34 +273,34 @@ function ProfileMenu({
             <MenuItem
               icon="help-circle-outline"
               label={menuLabels.helpCenter}
-              onPress={() => router.push('/help-center')}
+              onPress={() => router.push('/support/help-center')}
               wideLayout
             />
             {isReviewer ? (
               <MenuItem
                 icon="shield-checkmark-outline"
                 label={menuLabels.moderationPanel}
-                onPress={() => router.push('/moderation')}
+                onPress={() => router.push('/admin/moderation')}
                 wideLayout
               />
             ) : null}
             <MenuItem
               icon="document-text-outline"
               label={menuLabels.termsOfService}
-              onPress={() => router.push('/terms-of-service')}
+              onPress={() => router.push('/settings/terms-of-service')}
               wideLayout
             />
             <MenuItem
               icon="shield-outline"
               label={menuLabels.privacyPolicy}
-              onPress={() => router.push('/privacy-policy')}
+              onPress={() => router.push('/settings/privacy-policy')}
               wideLayout
             />
             <MenuItem
               icon="information-circle-outline"
               label={menuLabels.aboutRecoMed}
               value={content('profile.version')}
-              onPress={() => router.push('/about')}
+              onPress={() => router.push('/support/about')}
               wideLayout
             />
           </View>
@@ -309,30 +309,30 @@ function ProfileMenu({
             <MenuItem
               icon="help-circle-outline"
               label={menuLabels.helpCenter}
-              onPress={() => router.push('/help-center')}
+              onPress={() => router.push('/support/help-center')}
             />
             {isReviewer ? (
               <MenuItem
                 icon="shield-checkmark-outline"
                 label={menuLabels.moderationPanel}
-                onPress={() => router.push('/moderation')}
+                onPress={() => router.push('/admin/moderation')}
               />
             ) : null}
             <MenuItem
               icon="document-text-outline"
               label={menuLabels.termsOfService}
-              onPress={() => router.push('/terms-of-service')}
+              onPress={() => router.push('/settings/terms-of-service')}
             />
             <MenuItem
               icon="shield-outline"
               label={menuLabels.privacyPolicy}
-              onPress={() => router.push('/privacy-policy')}
+              onPress={() => router.push('/settings/privacy-policy')}
             />
             <MenuItem
               icon="information-circle-outline"
               label={menuLabels.aboutRecoMed}
               value={content('profile.version')}
-              onPress={() => router.push('/about')}
+              onPress={() => router.push('/support/about')}
             />
           </Card>
         )}

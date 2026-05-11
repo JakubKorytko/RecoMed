@@ -43,7 +43,7 @@ function ChatHeader({
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.headerProfile}
-        onPress={() => router.push(`/physician/${otherUser.id}`)}
+        onPress={() => router.push(`/physicians/${otherUser.id}`)}
       >
         <Avatar
           name={otherUser.name}

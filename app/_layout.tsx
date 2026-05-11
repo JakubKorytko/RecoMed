@@ -32,14 +32,14 @@ function RootLayoutContent() {
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="login" options={{ presentation: 'card' }} />
-        <Stack.Screen name="register" options={{ presentation: 'card' }} />
+        <Stack.Screen name="auth/login" options={{ presentation: 'card' }} />
+        <Stack.Screen name="auth/register" options={{ presentation: 'card' }} />
         <Stack.Screen
-          name="reset-password"
+          name="auth/reset-password"
           options={{ presentation: 'card', animation: 'slide_from_right' }}
         />
         <Stack.Screen
-          name="account-security"
+          name="settings/account-security"
           options={{ presentation: 'card', animation: 'slide_from_right' }}
         />
         <Stack.Screen
@@ -57,112 +57,112 @@ function RootLayoutContent() {
           }}
         />
         <Stack.Screen
-          name="physician/[id]"
+          name="physicians/[id]"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="chat/[id]"
+          name="messages/[id]"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="new-case"
+          name="case/new"
           options={{
             presentation: 'modal',
             animation: 'slide_from_bottom',
           }}
         />
         <Stack.Screen
-          name="new-discussion"
+          name="discussion/new"
           options={{
             presentation: 'modal',
             animation: 'slide_from_bottom',
           }}
         />
         <Stack.Screen
-          name="notifications"
+          name="settings/notifications"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="drug-lookup"
+          name="tools/drug-lookup"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="complete-profile"
+          name="auth/complete-profile"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="edit-profile"
+          name="settings/edit-profile"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="moderation"
+          name="admin/moderation"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="privacy-security"
+          name="settings/privacy-security"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="privacy-policy"
+          name="settings/privacy-policy"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="terms-of-service"
+          name="settings/terms-of-service"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="help-center"
+          name="support/help-center"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="about"
+          name="support/about"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="interaction-checker"
+          name="tools/interaction-checker"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',
           }}
         />
         <Stack.Screen
-          name="all-physicians"
+          name="physicians/all"
           options={{
             presentation: 'card',
             animation: 'slide_from_right',

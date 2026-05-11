@@ -151,7 +151,7 @@ function RegisterScreen() {
     if (result.status === APIStatus.success && result.value?.token) {
       await Storage.removeItem(Storage.keys.authToken);
       router.replace({
-        pathname: '/login',
+        pathname: '/auth/login',
         params: { username: username.trim() },
       });
       setSubmitting(false);
@@ -292,7 +292,7 @@ function RegisterScreen() {
                 : content('login.createAccount')}
             </Text>
           </TouchableOpacity>
-          <Link href={'/login'} asChild>
+          <Link href={'/auth/login'} asChild>
             <TouchableOpacity>
               <Text style={[styles.link, { color: colors.primary[500] }]}>
                 {content('login.backToLogin')}

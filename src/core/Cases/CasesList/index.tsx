@@ -42,7 +42,7 @@ function CasesList({
           actionLabel={
             canCreateCase ? content('cases.shareNewCase') : undefined
           }
-          onAction={canCreateCase ? () => router.push('/new-case') : undefined}
+          onAction={canCreateCase ? () => router.push('/case/new') : undefined}
         />
       ) : (
         filteredCases.map((caseData) => (

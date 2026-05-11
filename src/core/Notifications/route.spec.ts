@@ -50,7 +50,7 @@ assertEqual(
       relatedId: '13',
     }),
   ),
-  '/chat/13',
+  '/messages/13',
 );
 assertEqual(
   getNotificationRoute(
@@ -62,13 +62,13 @@ assertEqual(
   getNotificationRoute(
     makeNotification({ relatedType: 'conversation', relatedId: '11' }),
   ),
-  '/chat/11',
+  '/messages/11',
 );
 assertEqual(
   getNotificationRoute(
     makeNotification({ relatedType: 'report', relatedId: '5' }),
   ),
-  '/moderation',
+  '/admin/moderation',
 );
 
 let callCount = 0;

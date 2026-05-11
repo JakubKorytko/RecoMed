@@ -77,7 +77,7 @@ function CommunityDiscussions({
           title={content('discussions.noDiscussionsFound')}
           description={content('discussions.noDiscussionsDescription')}
           actionLabel={content('discussions.startDiscussion')}
-          onAction={() => router.push('/new-discussion')}
+          onAction={() => router.push('/discussion/new')}
         />
       ) : (
         filteredDiscussions.map(

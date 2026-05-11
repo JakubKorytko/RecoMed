@@ -71,7 +71,7 @@ function MessagesScreen() {
       return;
     }
 
-    router.push(`/chat/${conversationId}`);
+    router.push(`/messages/${conversationId}`);
   };
 
   const handleSelectPhysician = (physician: APITypes.User.User) => {

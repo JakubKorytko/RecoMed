@@ -40,7 +40,7 @@ function InteractionCheckerCard() {
       </View>
       <TouchableOpacity
         style={[styles.button, { backgroundColor: colors.primary[500] }]}
-        onPress={() => router.push('/interaction-checker')}
+        onPress={() => router.push('/tools/interaction-checker')}
       >
         <Text style={styles.buttonText}>{checker.button}</Text>
         <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />

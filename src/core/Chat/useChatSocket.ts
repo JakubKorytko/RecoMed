@@ -5,7 +5,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import type { APITypes } from '@api';
 
 type UseChatSocketParams = {
-  caseId?: string;
+  conversationId?: string;
   setMessages: Dispatch<SetStateAction<APITypes.Messages.Message[]>>;
   enabled?: boolean;
 };
@@ -40,7 +40,7 @@ const upsertMessages = (
 };
 
 function useChatSocket({
-  caseId,
+  conversationId,
   setMessages,
   enabled = true,
 }: UseChatSocketParams): UseChatSocketResult {
@@ -49,9 +49,9 @@ function useChatSocket({
 
   useEffect(() => {
     let isActive = true;
-    const socketCaseId = caseId?.trim();
+    const socketConversationId = conversationId?.trim();
 
-    if (!enabled || !socketCaseId) {
+    if (!enabled || !socketConversationId) {
       setIsConnected(false);
       return undefined;
     }
@@ -63,7 +63,7 @@ function useChatSocket({
         }
 
         const socketUrl = await buildAuthenticatedWebSocketUrl(
-          `/ws/cases/${socketCaseId}/chat/`,
+          `/ws/${socketConversationId}/messages/`,
         );
         const socket = new WebSocket(socketUrl);
         socketRef.current = socket;
@@ -130,7 +130,7 @@ function useChatSocket({
       socketRef.current?.close();
       socketRef.current = null;
     };
-  }, [caseId, enabled, setMessages]);
+  }, [conversationId, enabled, setMessages]);
 
   return { isConnected };
 }
