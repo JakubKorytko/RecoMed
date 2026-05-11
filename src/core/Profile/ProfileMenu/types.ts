@@ -13,6 +13,8 @@ type ProfileMenuProps = {
   onDeleteAccount: () => void;
   onDataProtectionInfo: () => void;
   onSignOut: () => void;
+  isWideLayout?: boolean;
+  showFooter?: boolean;
 };
 
 export type { ProfileMenuProps };

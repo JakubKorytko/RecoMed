@@ -83,8 +83,11 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     padding: Sizes.spacing.lg,
     justifyContent: 'center',
+    alignItems: 'center',
   },
   card: {
+    width: '100%',
+    maxWidth: 440,
     borderWidth: 1,
     borderRadius: Sizes.borderRadius.lg,
     padding: Sizes.spacing.xl,

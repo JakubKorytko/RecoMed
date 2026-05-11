@@ -18,6 +18,12 @@ const styles = StyleSheet.create({
     padding: 0,
     overflow: 'hidden',
   },
+  sectionGridWide: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Sizes.spacing.sm,
+    alignItems: 'stretch',
+  },
   footer: {
     ...Typography.body.sm,
     color: Colors.text.tertiary,

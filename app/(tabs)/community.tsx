@@ -18,6 +18,7 @@ import ApiStatusView from '@components/ApiStatusView';
 import PhysicianCard from '@components/PhysicianCard';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useAPI } from '@api';
 import CommunityDiscussions from '#app/Community/CommunityDiscussions';
 import { useContent } from '@src/context/ContentContext';
@@ -27,6 +28,7 @@ import type { APITypes } from '@api';
 
 function CommunityScreen() {
   const router = useRouter();
+  const { isWide } = useResponsiveLayout();
   const { colors } = useTheme();
   const [activeTab, setActiveTab] = useState<DiscussionCategoryFilter>('all');
   const {
@@ -73,115 +75,228 @@ function CommunityScreen() {
         }}
       />
 
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => {
-              void onRefresh();
-            }}
-            tintColor={colors.primary[500]}
-          />
-        }
-      >
-        {/* Search */}
-        <View style={styles.searchContainer}>
-          <SearchBar
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder={content('community.searchPlaceholder')}
-          />
-        </View>
-
-        {showActivePhysicians ? (
-          <View style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <Text
-                style={[styles.sectionTitle, { color: colors.text.primary }]}
-              >
-                {content('community.activePhysicians')}
-              </Text>
-              <TouchableOpacity onPress={() => router.push('/all-physicians')}>
-                <Text
-                  style={[styles.seeAllText, { color: colors.primary[500] }]}
-                >
-                  {content('community.seeAll')}
-                </Text>
-              </TouchableOpacity>
+      {isWide ? (
+        <View style={styles.wideShell}>
+          <View style={styles.wideSidebar}>
+            <View style={styles.searchContainerWide}>
+              <SearchBar
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                placeholder={content('community.searchPlaceholder')}
+              />
             </View>
-            <ApiStatusView
-              status={physiciansStatus}
-              placeholderItemStyle={{
-                width: 164,
-                minHeight: 88,
-                borderRadius: 14,
-              }}
-              placeholderContainerStyle={{
-                paddingHorizontal: Sizes.spacing.lg,
-              }}
-              placeholderListStyle={{ flexDirection: 'row' }}
-              placeholderGap={Sizes.spacing.sm}
-              placeholderCount={3}
-            >
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.physiciansScroll}
-              >
-                {physicians
-                  .filter((p) => p.isOnline)
-                  .slice(0, 6)
-                  .map((physician) => (
-                    <PhysicianCard
-                      key={physician.id}
-                      physician={physician}
-                      variant="compact"
-                      onPress={() => handlePhysicianPress(physician)}
-                    />
-                  ))}
-              </ScrollView>
-            </ApiStatusView>
+
+            <TabBar
+              tabs={Object.entries(categories).map(([key, value]) => ({
+                key,
+                label: value,
+                count:
+                  key === 'all'
+                    ? discussions.length
+                    : discussions.filter((d) => d.category === key).length,
+              }))}
+              activeTab={activeTab}
+              onTabChange={(key: string) =>
+                setActiveTab(key as DiscussionCategoryFilter)
+              }
+              wrapOnWide
+            />
+
+            {showActivePhysicians ? (
+              <View style={styles.sectionWide}>
+                <View style={styles.sectionHeader}>
+                  <Text
+                    style={[styles.sectionTitle, { color: colors.text.primary }]}
+                  >
+                    {content('community.activePhysicians')}
+                  </Text>
+                  <TouchableOpacity onPress={() => router.push('/all-physicians')}>
+                    <Text
+                      style={[styles.seeAllText, { color: colors.primary[500] }]}
+                    >
+                      {content('community.seeAll')}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+                <ApiStatusView
+                  status={physiciansStatus}
+                  placeholderItemStyle={{
+                    width: 164,
+                    minHeight: 88,
+                    borderRadius: 14,
+                  }}
+                  placeholderContainerStyle={{
+                    paddingHorizontal: Sizes.spacing.lg,
+                  }}
+                  placeholderListStyle={{ flexDirection: 'row' }}
+                  placeholderGap={Sizes.spacing.sm}
+                  placeholderCount={3}
+                >
+                  <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    contentContainerStyle={styles.physiciansScroll}
+                  >
+                    {physicians
+                      .filter((p) => p.isOnline)
+                      .slice(0, 6)
+                      .map((physician) => (
+                        <PhysicianCard
+                          key={physician.id}
+                          physician={physician}
+                          variant="compact"
+                          onPress={() => handlePhysicianPress(physician)}
+                        />
+                      ))}
+                  </ScrollView>
+                </ApiStatusView>
+              </View>
+            ) : null}
           </View>
-        ) : null}
 
-        {/* Category Tabs */}
-        <TabBar
-          tabs={Object.entries(categories).map(([key, value]) => ({
-            key,
-            label: value,
-            count:
-              key === 'all'
-                ? discussions.length
-                : discussions.filter((d) => d.category === key).length,
-          }))}
-          activeTab={activeTab}
-          onTabChange={(key: string) =>
-            setActiveTab(key as DiscussionCategoryFilter)
+          <ScrollView
+            style={styles.wideScrollView}
+            contentContainerStyle={styles.wideScrollContent}
+            showsVerticalScrollIndicator={false}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={() => {
+                  void onRefresh();
+                }}
+                tintColor={colors.primary[500]}
+              />
+            }
+          >
+            <ApiStatusView
+              status={discussionsStatus}
+              placeholderItemStyle={{
+                minHeight: 220,
+                borderRadius: 18,
+              }}
+              placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+              placeholderListStyle={undefined}
+              placeholderGap={Sizes.spacing.sm}
+              placeholderCount={2}
+              viewStyle={{ width: '100%', flex: 1 }}
+            >
+              <CommunityDiscussions
+                discussions={discussions}
+                activeTab={activeTab}
+                searchQuery={searchQuery}
+              />
+            </ApiStatusView>
+          </ScrollView>
+        </View>
+      ) : (
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={() => {
+                void onRefresh();
+              }}
+              tintColor={colors.primary[500]}
+            />
           }
-        />
-
-        {/* Discussions */}
-        <ApiStatusView
-          status={discussionsStatus}
-          placeholderItemStyle={{
-            minHeight: 220,
-            borderRadius: 18,
-          }}
-          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
-          placeholderListStyle={undefined}
-          placeholderGap={Sizes.spacing.sm}
-          placeholderCount={2}
         >
-          <CommunityDiscussions
-            discussions={discussions}
+          {/* Search */}
+          <View style={styles.searchContainer}>
+            <SearchBar
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              placeholder={content('community.searchPlaceholder')}
+            />
+          </View>
+
+          {showActivePhysicians ? (
+            <View style={styles.section}>
+              <View style={styles.sectionHeader}>
+                <Text
+                  style={[styles.sectionTitle, { color: colors.text.primary }]}
+                >
+                  {content('community.activePhysicians')}
+                </Text>
+                <TouchableOpacity onPress={() => router.push('/all-physicians')}>
+                  <Text
+                    style={[styles.seeAllText, { color: colors.primary[500] }]}
+                  >
+                    {content('community.seeAll')}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              <ApiStatusView
+                status={physiciansStatus}
+                placeholderItemStyle={{
+                  width: 164,
+                  minHeight: 88,
+                  borderRadius: 14,
+                }}
+                placeholderContainerStyle={{
+                  paddingHorizontal: Sizes.spacing.lg,
+                }}
+                placeholderListStyle={{ flexDirection: 'row' }}
+                placeholderGap={Sizes.spacing.sm}
+                placeholderCount={3}
+              >
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={styles.physiciansScroll}
+                >
+                  {physicians
+                    .filter((p) => p.isOnline)
+                    .slice(0, 6)
+                    .map((physician) => (
+                      <PhysicianCard
+                        key={physician.id}
+                        physician={physician}
+                        variant="compact"
+                        onPress={() => handlePhysicianPress(physician)}
+                      />
+                    ))}
+                </ScrollView>
+              </ApiStatusView>
+            </View>
+          ) : null}
+
+          <TabBar
+            tabs={Object.entries(categories).map(([key, value]) => ({
+              key,
+              label: value,
+              count:
+                key === 'all'
+                  ? discussions.length
+                  : discussions.filter((d) => d.category === key).length,
+            }))}
             activeTab={activeTab}
-            searchQuery={searchQuery}
+            onTabChange={(key: string) =>
+              setActiveTab(key as DiscussionCategoryFilter)
+            }
           />
-        </ApiStatusView>
-      </ScrollView>
+
+          <ApiStatusView
+            status={discussionsStatus}
+            placeholderItemStyle={{
+              minHeight: 220,
+              borderRadius: 18,
+            }}
+            placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+            placeholderListStyle={undefined}
+            placeholderGap={Sizes.spacing.sm}
+            placeholderCount={2}
+          >
+            <CommunityDiscussions
+              discussions={discussions}
+              activeTab={activeTab}
+              searchQuery={searchQuery}
+            />
+          </ApiStatusView>
+        </ScrollView>
+      )}
 
       {/* Floating Action Button */}
       <TouchableOpacity
@@ -236,6 +351,34 @@ const styles = StyleSheet.create({
   },
   physiciansScroll: {
     paddingHorizontal: Sizes.spacing.lg,
+  },
+  wideShell: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    minHeight: 0,
+    paddingHorizontal: Sizes.spacing.xxxl,
+    paddingTop: Sizes.spacing.xl,
+    gap: Sizes.spacing.xxxl,
+  },
+  wideSidebar: {
+    width: 360,
+    flexShrink: 0,
+    gap: Sizes.spacing.md,
+    alignSelf: 'flex-start',
+  },
+  searchContainerWide: {
+    paddingVertical: Sizes.spacing.sm,
+  },
+  sectionWide: {
+    marginBottom: Sizes.spacing.lg,
+  },
+  wideScrollView: {
+    flex: 1,
+    minHeight: 0,
+  },
+  wideScrollContent: {
+    paddingBottom: Sizes.spacing.xxxl,
   },
   sortText: {
     ...Typography.label.md,

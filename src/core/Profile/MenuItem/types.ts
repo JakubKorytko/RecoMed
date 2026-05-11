@@ -9,6 +9,7 @@ interface MenuItemProps {
   showArrow?: boolean;
   color?: string;
   rightElement?: React.ReactNode;
+  wideLayout?: boolean;
 }
 
 export type { MenuItemProps };

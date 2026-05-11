@@ -13,13 +13,24 @@ const MenuItem = ({
   showArrow = true,
   color,
   rightElement,
+  wideLayout = false,
 }: MenuItemProps) => {
   const { colors } = useTheme();
   const itemColor = color || colors.text.primary;
 
   return (
     <TouchableOpacity
-      style={[styles.menuItem, { borderBottomColor: colors.border.default }]}
+      style={[
+        styles.menuItem,
+        { borderBottomColor: colors.border.default },
+        wideLayout ? styles.menuItemWide : null,
+        wideLayout
+          ? {
+              backgroundColor: colors.background.secondary,
+              borderColor: colors.border.default,
+            }
+          : null,
+      ]}
       onPress={onPress}
       activeOpacity={0.7}
     >

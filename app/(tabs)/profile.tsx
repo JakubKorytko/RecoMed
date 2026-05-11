@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
 import ProfileHeader from '#app/Profile/ProfileHeader';
@@ -10,7 +10,9 @@ import ProfileMenu from '#app/Profile/ProfileMenu';
 import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
 import { useModal } from '@src/context/ModalContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import {
   createDarkModeModal,
   createHandlePhotoUploadModal,
@@ -30,6 +32,7 @@ import type { Language } from '@src/content/types';
 
 function ProfileScreen() {
   const router = useRouter();
+  const { isWide } = useResponsiveLayout();
   const { isDarkMode, toggleDarkMode, colors } = useTheme();
   const { changeLanguage, content, language } = useContent();
 
@@ -156,68 +159,169 @@ function ProfileScreen() {
         }}
       />
 
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        <ApiStatusView
-          status={safeUser ? APIStatus.success : userStatus}
-          placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
-          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
-        >
-          {safeUser ? (
-            <ProfileHeader
-              currentUser={safeUser}
-              onEditAvatar={handleEditAvatar}
-            />
-          ) : null}
-        </ApiStatusView>
+      {isWide ? (
+        <View style={styles.widePage}>
+          <View style={[styles.contentInner, styles.contentInnerWide]}>
+            <View style={styles.wideShell}>
+              <View style={styles.leftColumn}>
+                <ApiStatusView
+                  status={safeUser ? APIStatus.success : userStatus}
+                  placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
+                  placeholderContainerStyle={{
+                    paddingHorizontal: Sizes.spacing.lg,
+                  }}
+                >
+                  {safeUser ? (
+                    <ProfileHeader
+                      currentUser={safeUser}
+                      onEditAvatar={handleEditAvatar}
+                      alignLeft
+                    />
+                  ) : null}
+                </ApiStatusView>
 
-        <ApiStatusView
-          status={safeUser ? statsStatus : userStatus}
-          placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
-          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
-        >
-          {stats ? <ProfileStats stats={stats} /> : null}
-        </ApiStatusView>
+                <ApiStatusView
+                  status={safeUser ? APIStatus.success : userStatus}
+                  placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
+                  placeholderContainerStyle={{
+                    paddingHorizontal: Sizes.spacing.lg,
+                  }}
+                >
+                  {safeUser ? (
+                    <ProfileBio bio={safeUser.bio} onEdit={handleEditBio} />
+                  ) : null}
+                </ApiStatusView>
 
-        <ApiStatusView
-          status={safeUser ? APIStatus.success : userStatus}
-          placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
-          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
-        >
-          {safeUser ? (
-            <ProfileBio bio={safeUser.bio} onEdit={handleEditBio} />
-          ) : null}
-        </ApiStatusView>
+                <ApiStatusView
+                  status={safeUser ? statsStatus : userStatus}
+                  placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
+                  placeholderContainerStyle={{
+                    paddingHorizontal: Sizes.spacing.lg,
+                  }}
+                >
+                  {stats ? <ProfileStats stats={stats} /> : null}
+                </ApiStatusView>
 
-        <ApiStatusView
-          status={safeUser ? APIStatus.success : userStatus}
-          placeholderItemStyle={{ minHeight: 260, borderRadius: 18 }}
-          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+                <Text
+                  style={[styles.footerWide, { color: colors.text.tertiary }]}
+                >
+                  {content('profile.footer')}
+                </Text>
+              </View>
+
+              <View style={styles.rightColumn}>
+                <ScrollView
+                  style={styles.rightScrollView}
+                  contentContainerStyle={styles.rightScrollContent}
+                  showsVerticalScrollIndicator={false}
+                >
+                  <ApiStatusView
+                    status={safeUser ? APIStatus.success : userStatus}
+                    placeholderItemStyle={{ minHeight: 260, borderRadius: 18 }}
+                    placeholderContainerStyle={{
+                      paddingHorizontal: Sizes.spacing.lg,
+                    }}
+                  >
+                    {safeUser ? (
+                      <ProfileMenu
+                        notificationsEnabled={notificationsEnabled}
+                        selectedLanguage={selectedLanguage}
+                        currentUserRole={safeUser.role}
+                        onNotificationsToggle={handleNotificationsToggle}
+                        onDarkModeToggle={handleDarkModeToggle}
+                        onLanguageSelect={handleLanguageSelect}
+                        onVerification={
+                          showExtendedProfile
+                            ? handleVerification
+                            : handleDataProtectionInfo
+                        }
+                        onChangePassword={handleChangePassword}
+                        onDeleteAccount={handleDeleteAccount}
+                        onDataProtectionInfo={handleDataProtectionInfo}
+                        onSignOut={handleSignOut}
+                        isWideLayout
+                        showFooter={false}
+                      />
+                    ) : null}
+                  </ApiStatusView>
+                </ScrollView>
+              </View>
+            </View>
+          </View>
+        </View>
+      ) : (
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
         >
-          {safeUser ? (
-            <ProfileMenu
-              notificationsEnabled={notificationsEnabled}
-              selectedLanguage={selectedLanguage}
-              currentUserRole={safeUser.role}
-              onNotificationsToggle={handleNotificationsToggle}
-              onDarkModeToggle={handleDarkModeToggle}
-              onLanguageSelect={handleLanguageSelect}
-              onVerification={
-                showExtendedProfile
-                  ? handleVerification
-                  : handleDataProtectionInfo
-              }
-              onChangePassword={handleChangePassword}
-              onDeleteAccount={handleDeleteAccount}
-              onDataProtectionInfo={handleDataProtectionInfo}
-              onSignOut={handleSignOut}
-            />
-          ) : null}
-        </ApiStatusView>
-      </ScrollView>
+          <View style={styles.contentInner}>
+            <ApiStatusView
+              status={safeUser ? APIStatus.success : userStatus}
+              placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
+            >
+              {safeUser ? (
+                <ProfileHeader
+                  currentUser={safeUser}
+                  onEditAvatar={handleEditAvatar}
+                />
+              ) : null}
+            </ApiStatusView>
+            <ApiStatusView
+              status={safeUser ? statsStatus : userStatus}
+              placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
+            >
+              {stats ? <ProfileStats stats={stats} /> : null}
+            </ApiStatusView>
+
+            <ApiStatusView
+              status={safeUser ? APIStatus.success : userStatus}
+              placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
+            >
+              {safeUser ? (
+                <ProfileBio bio={safeUser.bio} onEdit={handleEditBio} />
+              ) : null}
+            </ApiStatusView>
+
+            <ApiStatusView
+              status={safeUser ? APIStatus.success : userStatus}
+              placeholderItemStyle={{ minHeight: 260, borderRadius: 18 }}
+              placeholderContainerStyle={{
+                paddingHorizontal: Sizes.spacing.lg,
+              }}
+            >
+              {safeUser ? (
+                <ProfileMenu
+                  notificationsEnabled={notificationsEnabled}
+                  selectedLanguage={selectedLanguage}
+                  currentUserRole={safeUser.role}
+                  onNotificationsToggle={handleNotificationsToggle}
+                  onDarkModeToggle={handleDarkModeToggle}
+                  onLanguageSelect={handleLanguageSelect}
+                  onVerification={
+                    showExtendedProfile
+                      ? handleVerification
+                      : handleDataProtectionInfo
+                  }
+                  onChangePassword={handleChangePassword}
+                  onDeleteAccount={handleDeleteAccount}
+                  onDataProtectionInfo={handleDataProtectionInfo}
+                  onSignOut={handleSignOut}
+                />
+              ) : null}
+            </ApiStatusView>
+          </View>
+        </ScrollView>
+      )}
 
       {/* Language Selection Modal */}
       <LanguageSelectionModal
@@ -240,6 +344,52 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingBottom: Sizes.spacing.xxxl,
+  },
+  contentInner: {
+    width: '100%',
+  },
+  contentInnerWide: {
+    width: '100%',
+    flex: 1,
+    minHeight: 0,
+    paddingHorizontal: Sizes.spacing.xxxl,
+    paddingTop: Sizes.spacing.xl,
+  },
+  widePage: {
+    flex: 1,
+    minHeight: 0,
+  },
+  wideShell: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: Sizes.spacing.xxxl,
+  },
+  leftColumn: {
+    width: 420,
+    flexShrink: 0,
+    minWidth: 0,
+    alignSelf: 'flex-start',
+  },
+  rightColumn: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 0,
+    alignSelf: 'stretch',
+  },
+  rightScrollView: {
+    flex: 1,
+    minHeight: 0,
+  },
+  rightScrollContent: {
+    flexGrow: 1,
+    paddingBottom: Sizes.spacing.xxxl,
+  },
+  footerWide: {
+    ...Typography.body.sm,
+    textAlign: 'center',
+    marginTop: Sizes.spacing.lg,
+    marginBottom: Sizes.spacing.lg,
   },
 });
 

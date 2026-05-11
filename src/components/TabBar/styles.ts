@@ -9,6 +9,16 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.sm,
     gap: Sizes.spacing.sm,
   },
+  wrapContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingVertical: Sizes.spacing.sm,
+    gap: Sizes.spacing.sm,
+  },
+  wrapContainerCenter: {
+    justifyContent: 'center',
+  },
   tab: {
     flexDirection: 'row',
     alignItems: 'center',

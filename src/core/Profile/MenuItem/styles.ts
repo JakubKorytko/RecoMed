@@ -11,6 +11,16 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: Colors.border.default,
   },
+  menuItemWide: {
+    width: 240,
+    flexGrow: 0,
+    flexShrink: 0,
+    alignSelf: 'stretch',
+    borderBottomWidth: 0,
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    alignItems: 'flex-start',
+  },
   menuIconContainer: {
     width: 36,
     height: 36,

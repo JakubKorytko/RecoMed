@@ -8,6 +8,15 @@ const styles = StyleSheet.create({
     marginTop: Sizes.spacing.sm,
     marginBottom: Sizes.spacing.md,
   },
+  scrollHost: {
+    width: '100%',
+  },
+  wrapContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Sizes.spacing.sm,
+    paddingHorizontal: Sizes.spacing.lg,
+  },
   scroll: {
     paddingHorizontal: Sizes.spacing.lg,
     gap: Sizes.spacing.sm,

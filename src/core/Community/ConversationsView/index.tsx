@@ -17,6 +17,8 @@ const ConversationsView = ({
   conversations,
   searchQuery,
   currentUser,
+  activeConversationId,
+  onConversationPress,
 }: ConversationsViewProps) => {
   const router = useRouter();
   const { colors } = useTheme();
@@ -34,6 +36,10 @@ const ConversationsView = ({
   const handleConversationPress = (
     conversation: APITypes.Messages.Conversation,
   ) => {
+    if (onConversationPress) {
+      onConversationPress(conversation);
+      return;
+    }
     router.push(`/chat/${conversation.id}`);
   };
 
@@ -109,6 +115,7 @@ const ConversationsView = ({
                 key={conversation.id}
                 conversation={conversation}
                 onPress={() => handleConversationPress(conversation)}
+                isActive={activeConversationId === conversation.id.toString()}
               />
             ),
           )}

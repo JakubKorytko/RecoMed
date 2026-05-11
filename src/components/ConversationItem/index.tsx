@@ -8,7 +8,11 @@ import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { ConversationItemProps } from './types';
 
-const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
+const ConversationItem = ({
+  conversation,
+  onPress,
+  isActive,
+}: ConversationItemProps) => {
   const { colors } = useTheme();
   const { currentUser } = useDataBank();
   const { locale, content } = useContent();
@@ -29,6 +33,11 @@ const ConversationItem = ({ conversation, onPress }: ConversationItemProps) => {
           backgroundColor: colors.background.card,
         },
         hasUnread && { backgroundColor: colors.primary[500] + '08' },
+        isActive && styles.activeContainer,
+        isActive && {
+          borderLeftColor: colors.primary[500],
+          backgroundColor: colors.primary[500] + '10',
+        },
       ]}
       onPress={onPress}
       activeOpacity={0.7}

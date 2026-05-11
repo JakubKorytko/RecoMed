@@ -9,6 +9,9 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.lg,
     borderBottomWidth: 1,
   },
+  activeContainer: {
+    borderLeftWidth: 3,
+  },
   content: {
     flex: 1,
     marginLeft: Sizes.spacing.md,

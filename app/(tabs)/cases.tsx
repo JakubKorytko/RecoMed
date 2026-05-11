@@ -13,6 +13,7 @@ import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import CasesList from '#app/Cases/CasesList';
@@ -28,6 +29,7 @@ import type { SortFilter } from '@src/types/filters';
 function CasesScreen() {
   const pathname = usePathname();
   const router = useRouter();
+  const { isWide } = useResponsiveLayout();
   const { urgent: urgentParam } = useLocalSearchParams<{ urgent?: string }>();
   const { currentUser } = useDataBank();
   const { colors } = useTheme();
@@ -185,64 +187,128 @@ function CasesScreen() {
         rightAction={headerRightAction}
       />
 
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => {
-              void onRefresh();
-            }}
-            tintColor={colors.primary[500]}
-          />
-        }
-      >
-        {/* Search */}
-        <View style={styles.searchContainer}>
-          <SearchBar
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder={content('cases.searchPlaceholder')}
-          />
+      {isWide ? (
+        <View style={styles.wideShell}>
+          <View style={styles.wideSidebar}>
+            <View style={styles.searchContainerWide}>
+              <SearchBar
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                placeholder={content('cases.searchPlaceholder')}
+              />
+            </View>
+
+            {urgentCasesStatus !== APIStatus.loading ? (
+              <UrgentCases onPress={urgentCasesOnPress} cases={urgentCases} />
+            ) : null}
+
+            <TabBar
+              tabs={tabBarTabs}
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
+              wrapOnWide={isWide}
+            />
+
+            <QuickFilters
+              activeFilter={activeFilter}
+              onFilterChange={onFilterChange}
+            />
+          </View>
+
+          <ScrollView
+            style={styles.wideScrollView}
+            contentContainerStyle={styles.wideScrollContent}
+            showsVerticalScrollIndicator={false}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={() => {
+                  void onRefresh();
+                }}
+                tintColor={colors.primary[500]}
+              />
+            }
+          >
+            <ApiStatusView
+              status={casesListStatus}
+              placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
+              placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+              placeholderCount={3}
+              viewStyle={{ width: '100%', flex: 1 }}
+            >
+              <CasesList
+                activeTab={activeTab}
+                searchQuery={searchQuery}
+                activeFilter={activeFilter}
+                onSelect={handleCasePress}
+                cases={visibleCases}
+                canCreateCase={userCanCreateCase}
+                currentUserId={currentUser?.id}
+              />
+            </ApiStatusView>
+          </ScrollView>
         </View>
-
-        {urgentCasesStatus !== APIStatus.loading ? (
-          <UrgentCases onPress={urgentCasesOnPress} cases={urgentCases} />
-        ) : null}
-
-        {/* Status Tabs */}
-        <TabBar
-          tabs={tabBarTabs}
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-        />
-
-        {/* Quick Filters */}
-        <QuickFilters
-          activeFilter={activeFilter}
-          onFilterChange={onFilterChange}
-        />
-
-        {/* Cases List */}
-        <ApiStatusView
-          status={casesListStatus}
-          placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
-          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
-          placeholderCount={3}
+      ) : (
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={() => {
+                void onRefresh();
+              }}
+              tintColor={colors.primary[500]}
+            />
+          }
         >
-          <CasesList
+          {/* Search */}
+          <View style={styles.searchContainer}>
+            <SearchBar
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              placeholder={content('cases.searchPlaceholder')}
+            />
+          </View>
+
+          {urgentCasesStatus !== APIStatus.loading ? (
+            <UrgentCases onPress={urgentCasesOnPress} cases={urgentCases} />
+          ) : null}
+
+          {/* Status Tabs */}
+          <TabBar
+            tabs={tabBarTabs}
             activeTab={activeTab}
-            searchQuery={searchQuery}
-            activeFilter={activeFilter}
-            onSelect={handleCasePress}
-            cases={visibleCases}
-            canCreateCase={userCanCreateCase}
-            currentUserId={currentUser?.id}
+            onTabChange={setActiveTab}
+            wrapOnWide={isWide}
           />
-        </ApiStatusView>
-      </ScrollView>
+
+          {/* Quick Filters */}
+          <QuickFilters
+            activeFilter={activeFilter}
+            onFilterChange={onFilterChange}
+          />
+
+          {/* Cases List */}
+          <ApiStatusView
+            status={casesListStatus}
+            placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
+            placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+            placeholderCount={3}
+          >
+            <CasesList
+              activeTab={activeTab}
+              searchQuery={searchQuery}
+              activeFilter={activeFilter}
+              onSelect={handleCasePress}
+              cases={visibleCases}
+              canCreateCase={userCanCreateCase}
+              currentUserId={currentUser?.id}
+            />
+          </ApiStatusView>
+        </ScrollView>
+      )}
 
       {/* Floating Action Button */}
       {userCanCreateCase ? (
@@ -278,6 +344,31 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.lg,
     paddingTop: Sizes.spacing.md,
     paddingBottom: Sizes.spacing.sm,
+  },
+  wideShell: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    minHeight: 0,
+    paddingHorizontal: Sizes.spacing.xxxl,
+    paddingTop: Sizes.spacing.xl,
+    gap: Sizes.spacing.xxxl,
+  },
+  wideSidebar: {
+    width: 360,
+    flexShrink: 0,
+    gap: Sizes.spacing.md,
+    alignSelf: 'flex-start',
+  },
+  searchContainerWide: {
+    paddingVertical: Sizes.spacing.sm,
+  },
+  wideScrollView: {
+    flex: 1,
+    minHeight: 0,
+  },
+  wideScrollContent: {
+    paddingBottom: Sizes.spacing.xxxl,
   },
   fab: {
     position: 'absolute',

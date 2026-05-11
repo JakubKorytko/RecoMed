@@ -7,7 +7,11 @@ import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { ProfileHeaderProps } from './types';
 
-function ProfileHeader({ currentUser, onEditAvatar }: ProfileHeaderProps) {
+function ProfileHeader({
+  currentUser,
+  onEditAvatar,
+  alignLeft = false,
+}: ProfileHeaderProps) {
   const { colors } = useTheme();
   const { content } = useContent();
 
@@ -15,7 +19,7 @@ function ProfileHeader({ currentUser, onEditAvatar }: ProfileHeaderProps) {
     colors.specializations[currentUser.specialization] || colors.primary[500];
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, alignLeft ? styles.containerWide : null]}>
       <View style={styles.avatarContainer}>
         <Avatar
           name={currentUser.name}

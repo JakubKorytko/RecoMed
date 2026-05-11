@@ -9,6 +9,9 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.xl,
     paddingHorizontal: Sizes.spacing.lg,
   },
+  containerWide: {
+    alignItems: 'flex-start',
+  },
   avatarContainer: {
     position: 'relative',
     marginBottom: Sizes.spacing.lg,
