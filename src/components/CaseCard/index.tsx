@@ -71,7 +71,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
       >
         <Ionicons name="person-outline" size={14} color={colors.neutral[400]} />
         <Text style={[styles.patientText, { color: colors.text.secondary }]}>
-          {content('common.patientAge', caseData.patientAge)}
+          {content('common.patientAge', caseData.patientAge)}&nbsp;
           {content('common.gender', caseData.patientGender)}
         </Text>
         <View
