@@ -9,10 +9,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: Sizes.spacing.lg,
   },
+  overlayWide: {
+    alignItems: 'center',
+  },
   container: {
     borderRadius: Sizes.borderRadius.lg,
     borderWidth: 1,
     padding: Sizes.spacing.lg,
+  },
+  containerWide: {
+    width: '100%',
+    maxWidth: 640,
+    maxHeight: '90%',
+    alignSelf: 'center',
   },
   title: {
     ...Typography.title.md,

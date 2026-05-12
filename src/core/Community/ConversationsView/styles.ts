@@ -14,6 +14,9 @@ const styles = StyleSheet.create({
     paddingRight: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.md,
   },
+  headerWide: {
+    paddingRight: 0,
+  },
   filterButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -31,11 +34,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border.default,
   },
+  listWide: {
+    marginHorizontal: 0,
+  },
   sectionTitle: {
     ...Typography.title.lg,
     color: Colors.text.primary,
     paddingHorizontal: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.md,
+  },
+  sectionTitleWide: {
+    paddingHorizontal: 0,
   },
 });
 

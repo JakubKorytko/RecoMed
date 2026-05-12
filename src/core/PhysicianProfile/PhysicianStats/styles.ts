@@ -13,6 +13,9 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.lg,
     borderWidth: 1,
   },
+  statsContainerWide: {
+    marginHorizontal: 0,
+  },
   statItem: {
     alignItems: 'center',
     minWidth: 72,

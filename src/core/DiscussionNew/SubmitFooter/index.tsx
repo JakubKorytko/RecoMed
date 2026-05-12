@@ -4,6 +4,7 @@ import Button from '@components/Button';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { SubmitFooterProps } from './types';
 
@@ -13,16 +14,18 @@ function SubmitFooter({
   onSubmit,
 }: SubmitFooterProps) {
   const { colors } = useTheme();
+  const { isWide } = useResponsiveLayout();
   const { content } = useContent();
 
   return (
     <View
       style={[
         styles.footer,
+        isWide ? styles.footerWide : null,
         {
           paddingBottom: bottomInset + Sizes.spacing.md,
-          backgroundColor: colors.background.secondary,
-          borderTopColor: colors.border.default,
+          backgroundColor: isWide ? 'transparent' : colors.background.secondary,
+          borderTopColor: isWide ? 'transparent' : colors.border.default,
         },
       ]}
     >
@@ -32,8 +35,9 @@ function SubmitFooter({
         }
         onPress={onSubmit}
         loading={submitting}
-        fullWidth
+        fullWidth={!isWide}
         size="lg"
+        style={isWide ? styles.submitButtonWide : undefined}
       />
     </View>
   );

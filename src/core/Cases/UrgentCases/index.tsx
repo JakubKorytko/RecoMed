@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { APITypes } from '@api';
 
@@ -15,6 +16,7 @@ function UrgentCases({
 }) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
 
   const urgentCases = cases.filter((c) => c.isUrgent);
 
@@ -24,6 +26,7 @@ function UrgentCases({
     <TouchableOpacity
       style={[
         styles.urgentBanner,
+        isWide ? styles.urgentBannerWide : null,
         {
           backgroundColor: colors.error + '15',
           borderColor: colors.error + '30',

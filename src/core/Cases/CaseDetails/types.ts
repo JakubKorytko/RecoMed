@@ -11,6 +11,8 @@ type CaseDetailsProps = {
   setReportTarget: (target: ReportTarget) => void;
   setSelectedImage: (image: APITypes.Cases.CaseImage | null) => void;
   setReplyingTo: (replyingTo: ReplyingTo | null) => void;
+  showManagementPanels?: boolean;
+  showCommentsSection?: boolean;
 };
 
 export type { CaseDetailsProps };

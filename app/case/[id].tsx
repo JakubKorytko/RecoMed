@@ -5,6 +5,7 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  View,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -12,8 +13,9 @@ import { useTheme } from '@src/context/ThemeContext';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import ImageViewerModal from '#app/CaseDetail/ImageViewerModal';
+import CaseManagementPanels from '#app/CaseDetail/CaseManagementPanels';
 import Sizes from '@src/theme/sizes';
-import { APIStatus, useAPI } from '@api';
+import { APIStatus, callAPI, useAPI } from '@api';
 import CaseNotFound from '#app/Cases/CaseNotFound';
 import CaseComments from '#app/Cases/CaseComments';
 import ReportModal from '@components/ReportModal';
@@ -21,6 +23,8 @@ import { useContent } from '@src/context/ContentContext';
 import Colors from '@src/theme/colors';
 import useCaseHeaderActions from '#app/CaseNew/useCaseHeaderActions';
 import CaseDetails from '#app/Cases/CaseDetails';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import { useModal } from '@src/context/ModalContext';
 import type { APITypes } from '@api';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 
@@ -33,6 +37,8 @@ function CaseDetailScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
+  const { showModal } = useModal();
 
   const { currentUser } = useDataBank();
   const {
@@ -50,6 +56,13 @@ function CaseDetailScreen() {
   } = useAPI('cases$getRecommendations', {
     caseId: id,
   });
+  const {
+    value: historyEvents,
+    status: historyStatus,
+    refresh: refreshHistory,
+  } = useAPI('cases$getCaseHistory', {
+    caseId: id,
+  });
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
 
   const [selectedImage, setSelectedImage] =
@@ -64,8 +77,9 @@ function CaseDetailScreen() {
     React.useCallback(() => {
       void refreshCase();
       void refreshRecommendations();
+      void refreshHistory();
       return () => {};
-    }, [refreshCase, refreshRecommendations]),
+    }, [refreshCase, refreshHistory, refreshRecommendations]),
   );
 
   const closeImageViewer = () => {
@@ -77,6 +91,145 @@ function CaseDetailScreen() {
     caseData,
     setReportTarget,
   });
+
+  const onApproveRecommendation = async (recommendationId: number) => {
+    const result = await callAPI('cases$approveRecommendation', {
+      params: { caseId: id },
+      body: { recommendationId },
+    });
+    if (result.status === APIStatus.success) {
+      await refreshRecommendations();
+      return;
+    }
+    showModal({
+      title: content('cases.recommendationApprovalFailed'),
+      message: content('cases.recommendationApprovalFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
+  const onStateTransition = async (toState: APITypes.Cases.CaseStatus) => {
+    const result = await callAPI('cases$changeCaseState', {
+      params: { caseId: id },
+      body: { toState },
+    });
+    if (result.status === APIStatus.success) {
+      await refreshCase();
+      await refreshHistory();
+      return;
+    }
+    showModal({
+      title: content('cases.workflowUpdateFailed'),
+      message: content('cases.workflowUpdateFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
+  const openRecommendations = () => {
+    router.push(`/case/recommendations/${id}`);
+  };
+
+  let caseContent: React.ReactNode = null;
+  if (caseData) {
+    if (isWide) {
+      caseContent = (
+        <View style={styles.wideLayout}>
+          <View style={styles.primaryColumn}>
+            <CaseDetails
+              caseData={caseData}
+              refreshCase={refreshCase}
+              recommendations={recommendations}
+              recommendationsStatus={recommendationsStatus}
+              refreshRecommendations={refreshRecommendations}
+              setReportTarget={setReportTarget}
+              setSelectedImage={setSelectedImage}
+              setReplyingTo={setReplyingTo}
+              showManagementPanels={false}
+              showCommentsSection={false}
+            />
+
+            <View
+              style={[
+                styles.panelSurface,
+                {
+                  backgroundColor: colors.background.secondary,
+                  borderColor: colors.border.default,
+                },
+              ]}
+            >
+              <CaseComments
+                caseData={caseData}
+                onReply={(
+                  commentId: string,
+                  authorName: string,
+                  commentContent: string,
+                ) => {
+                  setReplyingTo({
+                    id: commentId,
+                    name: authorName,
+                    content: commentContent,
+                  });
+                }}
+                onReport={(targetType, targetId, targetAuthorId) =>
+                  setReportTarget({
+                    targetType,
+                    targetId,
+                    targetAuthorId,
+                  })
+                }
+                onCommentsChanged={refreshCase}
+              />
+
+              <CaseComments.Input
+                replyingTo={replyingTo}
+                clearReplyingTo={() => setReplyingTo(null)}
+                onCommentPosted={refreshCase}
+              />
+            </View>
+          </View>
+
+          <View
+            style={[
+              styles.secondaryColumn,
+              {
+                backgroundColor: colors.background.secondary,
+                borderColor: colors.border.default,
+              },
+            ]}
+          >
+            <CaseManagementPanels
+              caseData={caseData}
+              historyEvents={historyEvents}
+              historyStatus={historyStatus}
+              recommendations={recommendations}
+              recommendationsStatus={recommendationsStatus}
+              onApproveRecommendation={onApproveRecommendation}
+              onStateTransition={onStateTransition}
+              onOpenRecommendations={openRecommendations}
+            />
+          </View>
+        </View>
+      );
+    } else {
+      caseContent = (
+        <CaseDetails
+          caseData={caseData}
+          refreshCase={refreshCase}
+          recommendations={recommendations}
+          recommendationsStatus={recommendationsStatus}
+          refreshRecommendations={refreshRecommendations}
+          setReportTarget={setReportTarget}
+          setSelectedImage={setSelectedImage}
+          setReplyingTo={setReplyingTo}
+          showManagementPanels
+        />
+      );
+    }
+  }
 
   if (caseStatus === APIStatus.success && !caseData) {
     return <CaseNotFound />;
@@ -96,7 +249,10 @@ function CaseDetailScreen() {
 
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[
+          styles.scrollContent,
+          isWide ? styles.scrollContentWide : null,
+        ]}
         showsVerticalScrollIndicator={false}
       >
         <ApiStatusView
@@ -104,23 +260,12 @@ function CaseDetailScreen() {
           placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
           placeholderCount={12}
         >
-          {caseData && (
-            <CaseDetails
-              caseData={caseData}
-              refreshCase={refreshCase}
-              recommendations={recommendations}
-              recommendationsStatus={recommendationsStatus}
-              refreshRecommendations={refreshRecommendations}
-              setReportTarget={setReportTarget}
-              setSelectedImage={setSelectedImage}
-              setReplyingTo={setReplyingTo}
-            />
-          )}
+          {caseContent}
         </ApiStatusView>
       </ScrollView>
 
       {/* Comment Input */}
-      {caseData ? (
+      {caseData && !isWide ? (
         <CaseComments.Input
           replyingTo={replyingTo}
           clearReplyingTo={() => setReplyingTo(null)}
@@ -156,6 +301,43 @@ const styles = StyleSheet.create({
   scrollContent: {
     padding: Sizes.spacing.lg,
     paddingBottom: 100,
+  },
+  scrollContentWide: {
+    padding: Sizes.spacing.xl,
+    paddingBottom: Sizes.spacing.xxl,
+  },
+  wideLayout: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-start',
+    gap: Sizes.spacing.xl,
+    width: '100%',
+    maxWidth: 1440,
+    alignSelf: 'center',
+  },
+  primaryColumn: {
+    flexGrow: 1.6,
+    flexShrink: 1,
+    flexBasis: 560,
+    minWidth: 520,
+  },
+  secondaryColumn: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 360,
+    minWidth: 360,
+    alignSelf: 'flex-start',
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    padding: Sizes.spacing.md,
+    gap: Sizes.spacing.md,
+  },
+  panelSurface: {
+    width: '100%',
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    padding: Sizes.spacing.md,
+    gap: Sizes.spacing.md,
   },
 });
 

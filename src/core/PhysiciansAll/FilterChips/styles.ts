@@ -8,6 +8,11 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.sm,
     marginBottom: Sizes.spacing.md,
   },
+  wrapWide: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Sizes.spacing.sm,
+  },
   chip: {
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,

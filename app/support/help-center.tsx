@@ -20,6 +20,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import values from '@src/values';
@@ -30,6 +31,7 @@ function HelpCenterScreen() {
   const { content, contentGroup } = useContent();
   const { currentUser } = useDataBank();
   const { showModal } = useModal();
+  const { isWide } = useResponsiveLayout();
   const [searchQuery, setSearchQuery] = useState('');
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
@@ -126,64 +128,136 @@ function HelpCenterScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Search */}
-        <View style={styles.searchContainer}>
-          <SearchBar
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder={content('helpCenter.searchPlaceholder')}
-          />
-        </View>
+        {isWide ? (
+          <View style={styles.wideBody}>
+            <View style={styles.wideLayout}>
+              <View style={styles.wideSidebar}>
+                <View style={styles.searchContainer}>
+                  <SearchBar
+                    value={searchQuery}
+                    onChangeText={setSearchQuery}
+                    placeholder={content('helpCenter.searchPlaceholder')}
+                  />
+                </View>
 
-        {/* Quick Actions */}
-        <View style={styles.section}>
-          <SectionTitle title={content('helpCenter.getHelp')} />
-          <QuickActions
-            onContactSupport={handleContactSupport}
-            onReportBug={handleReportBug}
-            onFeatureRequest={handleFeatureRequest}
-            onCommunityGuidelines={handleCommunityGuidelines}
-          />
-        </View>
+                <View style={styles.section}>
+                  <SectionTitle title={content('helpCenter.getHelp')} />
+                  <QuickActions
+                    onContactSupport={handleContactSupport}
+                    onReportBug={handleReportBug}
+                    onFeatureRequest={handleFeatureRequest}
+                    onCommunityGuidelines={handleCommunityGuidelines}
+                  />
+                </View>
 
-        {/* FAQ */}
-        <View style={styles.section}>
-          <SectionTitle title={content('helpCenter.faq')} />
-          <Card style={styles.faqCard}>
-            {filteredFAQ.length === 0 ? (
-              <Text style={[styles.noResults, { color: colors.text.tertiary }]}>
-                {content('helpCenter.noResults', searchQuery)}
-              </Text>
-            ) : (
-              filteredFAQ.map((faq, index) => (
-                <FAQItem
-                  key={index}
-                  question={faq.question}
-                  answer={faq.answer}
-                  isOpen={openFAQ === index}
-                  onToggle={() => setOpenFAQ(openFAQ === index ? null : index)}
+                <View style={styles.section}>
+                  <SectionTitle title={content('helpCenter.resources.title')} />
+                  <Resources router={router} />
+                </View>
+              </View>
+
+              <View style={styles.wideMain}>
+                <View style={styles.section}>
+                  <SectionTitle title={content('helpCenter.faq')} />
+                  <Card style={styles.faqCard}>
+                    {filteredFAQ.length === 0 ? (
+                      <Text
+                        style={[
+                          styles.noResults,
+                          { color: colors.text.tertiary },
+                        ]}
+                      >
+                        {content('helpCenter.noResults', searchQuery)}
+                      </Text>
+                    ) : (
+                      filteredFAQ.map((faq, index) => (
+                        <FAQItem
+                          key={index}
+                          question={faq.question}
+                          answer={faq.answer}
+                          isOpen={openFAQ === index}
+                          onToggle={() =>
+                            setOpenFAQ(openFAQ === index ? null : index)
+                          }
+                        />
+                      ))
+                    )}
+                  </Card>
+                </View>
+
+                <InfoBanner
+                  variant="error"
+                  title={emergency.title}
+                  message={emergency.message}
+                  actionLabel={emergency.call911}
+                  onAction={() => {
+                    void Linking.openURL(`tel:${values.emergency.phone}`);
+                  }}
                 />
-              ))
-            )}
-          </Card>
-        </View>
+              </View>
+            </View>
+          </View>
+        ) : (
+          <>
+            <View style={styles.searchContainer}>
+              <SearchBar
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+                placeholder={content('helpCenter.searchPlaceholder')}
+              />
+            </View>
 
-        {/* Resources */}
-        <View style={styles.section}>
-          <SectionTitle title={content('helpCenter.resources.title')} />
-          <Resources router={router} />
-        </View>
+            <View style={styles.section}>
+              <SectionTitle title={content('helpCenter.getHelp')} />
+              <QuickActions
+                onContactSupport={handleContactSupport}
+                onReportBug={handleReportBug}
+                onFeatureRequest={handleFeatureRequest}
+                onCommunityGuidelines={handleCommunityGuidelines}
+              />
+            </View>
 
-        {/* Emergency Notice */}
-        <InfoBanner
-          variant="error"
-          title={emergency.title}
-          message={emergency.message}
-          actionLabel={emergency.call911}
-          onAction={() => {
-            void Linking.openURL(`tel:${values.emergency.phone}`);
-          }}
-        />
+            <View style={styles.section}>
+              <SectionTitle title={content('helpCenter.faq')} />
+              <Card style={styles.faqCard}>
+                {filteredFAQ.length === 0 ? (
+                  <Text
+                    style={[styles.noResults, { color: colors.text.tertiary }]}
+                  >
+                    {content('helpCenter.noResults', searchQuery)}
+                  </Text>
+                ) : (
+                  filteredFAQ.map((faq, index) => (
+                    <FAQItem
+                      key={index}
+                      question={faq.question}
+                      answer={faq.answer}
+                      isOpen={openFAQ === index}
+                      onToggle={() =>
+                        setOpenFAQ(openFAQ === index ? null : index)
+                      }
+                    />
+                  ))
+                )}
+              </Card>
+            </View>
+
+            <View style={styles.section}>
+              <SectionTitle title={content('helpCenter.resources.title')} />
+              <Resources router={router} />
+            </View>
+
+            <InfoBanner
+              variant="error"
+              title={emergency.title}
+              message={emergency.message}
+              actionLabel={emergency.call911}
+              onAction={() => {
+                void Linking.openURL(`tel:${values.emergency.phone}`);
+              }}
+            />
+          </>
+        )}
       </ScrollView>
     </View>
   );
@@ -205,6 +279,30 @@ const styles = StyleSheet.create({
   },
   section: {
     marginBottom: Sizes.spacing.xl,
+  },
+  wideLayout: {
+    flexDirection: 'row',
+    gap: Sizes.spacing.xl,
+    alignItems: 'flex-start',
+  },
+  wideBody: {
+    marginTop: Sizes.spacing.lg,
+    paddingLeft: Sizes.spacing.lg,
+    paddingRight: Sizes.spacing.lg,
+  },
+  wideSidebar: {
+    flexBasis: 380,
+    flexGrow: 0,
+    flexShrink: 0,
+    gap: Sizes.spacing.lg,
+  },
+  wideMain: {
+    flex: 1,
+    minWidth: 0,
+    maxWidth: 820,
+    flexBasis: 820,
+    alignSelf: 'flex-start',
+    gap: Sizes.spacing.xl,
   },
   faqCard: {
     padding: 0,

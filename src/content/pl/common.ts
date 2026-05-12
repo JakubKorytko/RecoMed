@@ -74,6 +74,11 @@ const common = {
     'Ta dyskusja została usunięta lub nie jest już dostępna.',
   comingSoonTitle: 'Wkrótce',
   comingSoonMessage: 'Ta akcja nie jest jeszcze dostępna.',
+  pageNotFoundTitle: 'Strona nie znaleziona',
+  pageNotFoundMessage:
+    'Strona, której szukasz, nie istnieje albo została przeniesiona.',
+  goHome: 'Przejdź na stronę główną',
+  goBack: 'Wróć',
   reportContent: 'Zgłoś treść',
   selectReason: 'Wybierz powód',
   submitReport: 'Wyślij zgłoszenie',

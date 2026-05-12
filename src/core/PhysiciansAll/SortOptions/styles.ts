@@ -10,12 +10,21 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.lg,
     gap: Sizes.spacing.md,
   },
+  containerWide: {
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    paddingHorizontal: 0,
+    gap: Sizes.spacing.sm,
+  },
   label: {
     ...Typography.label.md,
   },
   options: {
     flexDirection: 'row',
     gap: Sizes.spacing.sm,
+  },
+  optionsWide: {
+    flexWrap: 'wrap',
   },
   button: {
     flexDirection: 'row',

@@ -7,6 +7,9 @@ const styles = StyleSheet.create({
     marginHorizontal: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.md,
   },
+  bioCardWide: {
+    marginHorizontal: 0,
+  },
   sectionTitle: {
     ...Typography.title.md,
     marginBottom: Sizes.spacing.sm,

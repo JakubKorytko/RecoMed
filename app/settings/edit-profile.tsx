@@ -1,4 +1,5 @@
 import React from 'react';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import AboutSection from '#app/ProfileEdit/AboutSection';
 import BasicInfoSection from '#app/ProfileEdit/BasicInfoSection';
 import ProfileEditLayout from '#app/ProfileEdit/Layout';
@@ -10,10 +11,11 @@ import { ProfileEditProvider } from '#app/ProfileEdit/Context';
 
 function EditProfileScreen() {
   const showExtendedProfile = shouldShowVerificationSection();
+  const { isWide } = useResponsiveLayout();
 
   return (
     <ProfileEditProvider>
-      <ProfileEditLayout>
+      <ProfileEditLayout showWideSaveAction={isWide}>
         <ProfilePhoto />
         <BasicInfoSection />
         <ProfessionalInfoSection />

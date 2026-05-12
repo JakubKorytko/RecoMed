@@ -10,11 +10,16 @@ import { PhysiciansAllProvider } from '#app/PhysiciansAll/Context';
 function AllPhysiciansScreen() {
   return (
     <PhysiciansAllProvider>
-      <PhysiciansAllLayout>
-        <SearchSection />
-        <OnlineStatus />
-        <FilterChips />
-        <SortOptions />
+      <PhysiciansAllLayout
+        sidebar={
+          <>
+            <SearchSection />
+            <OnlineStatus />
+            <FilterChips />
+            <SortOptions />
+          </>
+        }
+      >
         <PhysiciansList />
       </PhysiciansAllLayout>
     </PhysiciansAllProvider>

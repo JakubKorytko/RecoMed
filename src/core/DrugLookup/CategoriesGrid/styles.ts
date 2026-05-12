@@ -14,6 +14,9 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.lg,
   },
+  cardWide: {
+    width: '22%',
+  },
   icon: {
     width: 48,
     height: 48,

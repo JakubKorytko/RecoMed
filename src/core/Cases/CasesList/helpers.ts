@@ -1,6 +1,12 @@
 import type { APITypes } from '@api';
 import type { SortFilter } from '@src/types/filters';
 
+const countCaseComments = (comments: APITypes.Cases.CaseComment[]): number =>
+  comments.reduce(
+    (total, comment) => total + 1 + countCaseComments(comment.replies ?? []),
+    0,
+  );
+
 const getFilteredCases = ({
   cases,
   activeTab,
@@ -63,7 +69,9 @@ const getFilteredCases = ({
       filtered.sort((a, b) => b.likes - a.likes);
       break;
     case 'mostDiscussed':
-      filtered.sort((a, b) => b.comments.length - a.comments.length);
+      filtered.sort(
+        (a, b) => countCaseComments(b.comments) - countCaseComments(a.comments),
+      );
       break;
     case 'withImages':
       filtered = filtered.filter((c) => c.images.length > 0);
@@ -77,4 +85,4 @@ const getFilteredCases = ({
   return filtered;
 };
 
-export { getFilteredCases };
+export { countCaseComments, getFilteredCases };

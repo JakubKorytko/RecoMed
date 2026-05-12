@@ -16,6 +16,7 @@ function OpenReports({
   canBan,
   banUser,
   busyBanTargetId,
+  isWideLayout = false,
 }: OpenReportsProps) {
   const {
     value: queue,
@@ -78,7 +79,13 @@ function OpenReports({
 
   return (
     <>
-      <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+      <Text
+        style={[
+          styles.sectionTitle,
+          isWideLayout ? styles.sectionTitleWide : null,
+          { color: colors.text.primary },
+        ]}
+      >
         {content('moderation.openReportsTitle')}
       </Text>
       <ApiStatusView
@@ -86,7 +93,10 @@ function OpenReports({
         placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
       >
         <ScrollView
-          style={styles.sectionList}
+          style={[
+            styles.sectionList,
+            isWideLayout ? styles.sectionListWide : null,
+          ]}
           showsVerticalScrollIndicator
           nestedScrollEnabled
         >

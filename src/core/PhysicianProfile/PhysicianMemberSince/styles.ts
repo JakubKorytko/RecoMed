@@ -10,6 +10,9 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.xs,
     marginBottom: Sizes.spacing.lg,
   },
+  memberSinceWide: {
+    justifyContent: 'flex-start',
+  },
   memberSinceText: {
     ...Typography.body.sm,
   },

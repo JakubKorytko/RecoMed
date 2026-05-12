@@ -6,6 +6,11 @@ const styles = StyleSheet.create({
   card: {
     borderWidth: 1,
   },
+  cardWide: {
+    alignSelf: 'flex-start',
+    width: 'auto',
+    maxWidth: 420,
+  },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -29,6 +34,10 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.sm,
     paddingVertical: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.md,
+  },
+  buttonWide: {
+    width: '100%',
+    paddingHorizontal: Sizes.spacing.lg,
   },
   buttonText: {
     ...Typography.label.lg,

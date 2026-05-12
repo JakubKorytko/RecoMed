@@ -3,20 +3,22 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { usePhysiciansAll } from '#app/PhysiciansAll/Context';
 import styles from './styles';
 
 function SortOptions() {
   const { colors } = useTheme();
+  const { isWide } = useResponsiveLayout();
   const { labels, sortBy, setSortBy } = usePhysiciansAll();
   const showExtendedProfile = shouldShowReputationSurfaces();
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, isWide ? styles.containerWide : null]}>
       <Text style={[styles.label, { color: colors.text.tertiary }]}>
         {labels.sortBy}
       </Text>
-      <View style={styles.options}>
+      <View style={[styles.options, isWide ? styles.optionsWide : null]}>
         {showExtendedProfile ? (
           <TouchableOpacity
             style={[

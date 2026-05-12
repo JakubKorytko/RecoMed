@@ -6,6 +6,13 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.lg,
     borderTopWidth: 1,
   },
+  footerWide: {
+    alignItems: 'flex-start',
+    paddingHorizontal: 0,
+  },
+  submitButtonWide: {
+    minWidth: 220,
+  },
 });
 
 export default styles;

@@ -72,6 +72,11 @@ const common = {
     'This discussion was deleted or is no longer available.',
   comingSoonTitle: 'Coming Soon',
   comingSoonMessage: 'This action is not yet available.',
+  pageNotFoundTitle: 'Page not found',
+  pageNotFoundMessage:
+    'The page you are looking for does not exist, or it was moved.',
+  goHome: 'Go home',
+  goBack: 'Go back',
   reportContent: 'Report content',
   selectReason: 'Select a reason',
   submitReport: 'Submit report',

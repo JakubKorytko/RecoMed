@@ -13,8 +13,8 @@ import type { User } from './models';
 import type { APITypes } from '@api';
 
 const publicRoutes = {
-  register: '/users/auth/register/',
-  login: '/users/auth/login/',
+  register: '/users/register/',
+  login: '/users/login/',
   getUserById: '/users/:userId/',
   getAllPhysicians: '/users/physicians/',
   searchPhysicians: '/users/search/?q=:query',
@@ -27,8 +27,8 @@ const authRoutes = {
   completeProfile: '/users/complete_profile/',
   profileStatus: '/users/profile_status/',
   changePassword: '/users/account/password/',
-  resetPasswordRequest: '/users/auth/reset-password/',
-  resetPasswordConfirm: '/users/auth/reset-password/confirm/',
+  resetPasswordRequest: '/users/reset-password/',
+  resetPasswordConfirm: '/users/reset-password/confirm/',
   deleteAccount: '/users/account/',
   createWebSocketTicket: '/users/ws-ticket/',
   toggleFollow: '/users/:userId/toggle_follow/',

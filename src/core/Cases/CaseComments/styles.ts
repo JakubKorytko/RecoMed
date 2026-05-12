@@ -59,6 +59,18 @@ const styles = StyleSheet.create({
   commentCard: {
     marginBottom: Sizes.spacing.sm,
   },
+  commentThread: {
+    marginBottom: 0,
+  },
+  replyThread: {
+    marginLeft: Sizes.spacing.lg,
+    paddingLeft: Sizes.spacing.md,
+    borderLeftWidth: 1,
+    borderLeftColor: Colors.primary[500],
+  },
+  replyChildren: {
+    marginTop: Sizes.spacing.sm,
+  },
   commentHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -98,11 +110,19 @@ const styles = StyleSheet.create({
     color: Colors.text.secondary,
     marginBottom: Sizes.spacing.sm,
   },
-  quoteInline: {
-    ...Typography.body.sm,
+  quoteBox: {
+    borderLeftWidth: 3,
     borderRadius: Sizes.borderRadius.sm,
     paddingHorizontal: Sizes.spacing.sm,
     paddingVertical: Sizes.spacing.xs,
+    marginBottom: Sizes.spacing.sm,
+  },
+  quoteAuthor: {
+    ...Typography.label.sm,
+    marginBottom: 2,
+  },
+  quoteText: {
+    ...Typography.body.sm,
   },
   commentActions: {
     flexDirection: 'row',

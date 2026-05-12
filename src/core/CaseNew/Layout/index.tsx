@@ -3,12 +3,15 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useCaseNew } from '#app/CaseNew/Context';
+import SubmitFooter from '#app/CaseNew/SubmitFooter';
 import styles from './styles';
 
 function CaseNewLayout({ children }: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
+  const { isWide } = useResponsiveLayout();
   const { labels, actions } = useCaseNew();
 
   return (
@@ -22,15 +25,19 @@ function CaseNewLayout({ children }: { children: React.ReactNode }) {
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
+          isWide ? styles.scrollContentWide : null,
           { paddingBottom: insets.bottom + 100 },
         ]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {children}
+        <View style={[styles.content, isWide ? styles.contentWide : null]}>
+          {children}
+          {isWide ? <SubmitFooter /> : null}
+        </View>
       </ScrollView>
 
-      <View />
+      {!isWide ? <SubmitFooter /> : null}
     </KeyboardAvoidingView>
   );
 }

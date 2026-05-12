@@ -19,6 +19,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import CaseComments from '#app/Cases/CaseComments';
+import { countCaseComments } from '#app/Cases/CasesList/helpers';
 import styles from './styles';
 import type { CaseDetailsProps } from '#app/Cases/CaseDetails/types';
 import type { APITypes } from '@api';
@@ -32,6 +33,8 @@ function CaseDetails({
   setReportTarget,
   setSelectedImage,
   setReplyingTo,
+  showManagementPanels = true,
+  showCommentsSection = true,
 }: CaseDetailsProps) {
   const { showModal } = useModal();
   const router = useRouter();
@@ -68,6 +71,7 @@ function CaseDetails({
     localLikeState?.liked ??
     Boolean(caseData.likedBy?.some((user) => user.id === currentUser?.id));
   const likesCount = localLikeState?.likes ?? caseData.likes;
+  const commentCount = countCaseComments(caseData.comments);
 
   const handleReply = (
     commentId: string,
@@ -152,40 +156,46 @@ function CaseDetails({
       <CaseImages images={caseData.images} onImagePress={handleImagePress} />
 
       <CaseTags tags={caseData.tags} />
-      <CaseManagementPanels
-        caseData={caseData}
-        historyEvents={historyEvents}
-        historyStatus={historyStatus}
-        recommendations={recommendations}
-        recommendationsStatus={recommendationsStatus}
-        onApproveRecommendation={handleApproveRecommendation}
-        onStateTransition={handleStateTransition}
-        onOpenRecommendations={handleOpenRecommendations}
-      />
+      {showManagementPanels ? (
+        <CaseManagementPanels
+          caseData={caseData}
+          historyEvents={historyEvents}
+          historyStatus={historyStatus}
+          recommendations={recommendations}
+          recommendationsStatus={recommendationsStatus}
+          onApproveRecommendation={handleApproveRecommendation}
+          onStateTransition={handleStateTransition}
+          onOpenRecommendations={handleOpenRecommendations}
+        />
+      ) : null}
 
       <CaseEngagementBar
         likes={likesCount}
         views={caseData.views}
-        commentsCount={caseData.comments.length}
+        commentsCount={commentCount}
         isLiked={isLiked}
         onLike={() => {
           void handleLike();
         }}
       />
 
-      {/* Comments Section */}
-      <CaseComments
-        caseData={caseData}
-        onReply={handleReply}
-        onReport={(targetType, targetId, targetAuthorId) =>
-          setReportTarget({
-            targetType,
-            targetId,
-            targetAuthorId,
-          })
-        }
-        onCommentsChanged={refreshCase}
-      />
+      {showCommentsSection ? (
+        <>
+          {/* Comments Section */}
+          <CaseComments
+            caseData={caseData}
+            onReply={handleReply}
+            onReport={(targetType, targetId, targetAuthorId) =>
+              setReportTarget({
+                targetType,
+                targetId,
+                targetAuthorId,
+              })
+            }
+            onCommentsChanged={refreshCase}
+          />
+        </>
+      ) : null}
     </>
   );
 }

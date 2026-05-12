@@ -19,6 +19,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI, useAPI } from '@api';
 import { shouldShowPhysicianProfileMoreMenu } from '@src/utils/featureFlags';
 import { canBanUsers } from '@src/utils/moderationAccess';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from '#app/PhysicianProfile/PhysicianScreen/styles';
 import type { PhysicianTab } from '#app/PhysicianProfile/types';
 import type { APITypes } from '@api';
@@ -34,6 +35,7 @@ function PhysicianProfileScreen() {
   const { showModal } = useModal();
   const { colors } = useTheme();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
   const [activeTab, setActiveTab] = useState<PhysicianTab>('cases');
   const [followOverride, setFollowOverride] = useState<boolean | null>(null);
   const [reportTarget, setReportTarget] = useState<{
@@ -224,11 +226,7 @@ function PhysicianProfileScreen() {
         }
       />
 
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
+      {isWide ? (
         <ApiStatusView
           status={physicianStatus}
           placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
@@ -239,67 +237,169 @@ function PhysicianProfileScreen() {
           }}
           placeholderCount={8}
           placeholderContainerStyle={{ paddingHorizontal: 0 }}
+          viewStyle={styles.wideView}
         >
           {physician ? (
-            <>
-              <PhysicianProfileHeader
-                physician={physician}
-                specColor={specColor}
-                isOwnProfile={isOwnProfile}
-                isFollowing={isFollowing}
-                canBanUser={canBanViewedUser}
-                isUserBanned={isViewedUserBanned}
-                canBlockUser={canBlockUser}
-                isBlocked={isBlocked}
-                onMessage={() => {
-                  void handleMessage();
-                }}
-                onBlockToggle={() => {
-                  void handleToggleBlock();
-                }}
-                onReport={() =>
-                  setReportTarget({
-                    targetType: 'profile',
-                    targetId: physician.id,
-                    targetAuthorId: physician.id,
-                  })
-                }
-                onBanUser={() => {
-                  void handleBanUser();
-                }}
-                onFollow={handleFollow}
-              />
-              <ApiStatusView
-                status={physicianStatsStatus}
-                placeholderCount={1}
-                placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
-                placeholderContainerStyle={{ paddingHorizontal: 0 }}
-              >
-                {physicianStats ? (
-                  <PhysicianStats stats={physicianStats} />
-                ) : null}
-              </ApiStatusView>
-              <PhysicianBio bio={physician.bio} />
-              <PhysicianMemberSince joinedAt={physician.joinedAt} />
-              <PhysicianTabs
-                activeTab={activeTab}
-                casesCount={cases.length}
-                discussionsCount={discussions.length}
-                onChange={setActiveTab}
-              />
-              <PhysicianContent
-                activeTab={activeTab}
-                cases={cases}
-                discussions={discussions}
-                onCasePress={(caseId) => router.push(`/case/${caseId}`)}
-                onDiscussionPress={(discussionId) =>
-                  router.push(`/discussion/${discussionId}`)
-                }
-              />
-            </>
+            <View style={styles.wideShell}>
+              <View style={styles.wideLeftColumn}>
+                <View
+                  style={[
+                    styles.wideSummaryCard,
+                    {
+                      backgroundColor: colors.background.secondary,
+                      borderColor: colors.border.default,
+                    },
+                  ]}
+                >
+                  <PhysicianProfileHeader
+                    physician={physician}
+                    specColor={specColor}
+                    isOwnProfile={isOwnProfile}
+                    isFollowing={isFollowing}
+                    canBanUser={canBanViewedUser}
+                    isUserBanned={isViewedUserBanned}
+                    canBlockUser={canBlockUser}
+                    isBlocked={isBlocked}
+                    onMessage={() => {
+                      void handleMessage();
+                    }}
+                    onBlockToggle={() => {
+                      void handleToggleBlock();
+                    }}
+                    onReport={() =>
+                      setReportTarget({
+                        targetType: 'profile',
+                        targetId: physician.id,
+                        targetAuthorId: physician.id,
+                      })
+                    }
+                    onBanUser={() => {
+                      void handleBanUser();
+                    }}
+                    onFollow={handleFollow}
+                  />
+                </View>
+              </View>
+
+              <View style={styles.wideRightColumn}>
+                <View style={styles.wideRightFixed}>
+                  <ApiStatusView
+                    status={physicianStatsStatus}
+                    placeholderCount={1}
+                    placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
+                    placeholderContainerStyle={{ paddingHorizontal: 0 }}
+                  >
+                    {physicianStats ? (
+                      <PhysicianStats stats={physicianStats} />
+                    ) : null}
+                  </ApiStatusView>
+                  <PhysicianBio bio={physician.bio} />
+                  <PhysicianMemberSince joinedAt={physician.joinedAt} />
+                  <PhysicianTabs
+                    activeTab={activeTab}
+                    casesCount={cases.length}
+                    discussionsCount={discussions.length}
+                    onChange={setActiveTab}
+                  />
+                </View>
+
+                <ScrollView
+                  style={styles.wideRightListScroll}
+                  contentContainerStyle={styles.wideRightListScrollContent}
+                  showsVerticalScrollIndicator={false}
+                >
+                  <PhysicianContent
+                    activeTab={activeTab}
+                    cases={cases}
+                    discussions={discussions}
+                    onCasePress={(caseId) => router.push(`/case/${caseId}`)}
+                    onDiscussionPress={(discussionId) =>
+                      router.push(`/discussion/${discussionId}`)
+                    }
+                  />
+                </ScrollView>
+              </View>
+            </View>
           ) : null}
         </ApiStatusView>
-      </ScrollView>
+      ) : (
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <ApiStatusView
+            status={physicianStatus}
+            placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
+            placeholderSpecificStyles={{
+              0: {
+                minHeight: 420,
+              },
+            }}
+            placeholderCount={8}
+            placeholderContainerStyle={undefined}
+          >
+            {physician ? (
+              <>
+                <PhysicianProfileHeader
+                  physician={physician}
+                  specColor={specColor}
+                  isOwnProfile={isOwnProfile}
+                  isFollowing={isFollowing}
+                  canBanUser={canBanViewedUser}
+                  isUserBanned={isViewedUserBanned}
+                  canBlockUser={canBlockUser}
+                  isBlocked={isBlocked}
+                  onMessage={() => {
+                    void handleMessage();
+                  }}
+                  onBlockToggle={() => {
+                    void handleToggleBlock();
+                  }}
+                  onReport={() =>
+                    setReportTarget({
+                      targetType: 'profile',
+                      targetId: physician.id,
+                      targetAuthorId: physician.id,
+                    })
+                  }
+                  onBanUser={() => {
+                    void handleBanUser();
+                  }}
+                  onFollow={handleFollow}
+                />
+                <ApiStatusView
+                  status={physicianStatsStatus}
+                  placeholderCount={1}
+                  placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
+                  placeholderContainerStyle={{ paddingHorizontal: 0 }}
+                >
+                  {physicianStats ? (
+                    <PhysicianStats stats={physicianStats} />
+                  ) : null}
+                </ApiStatusView>
+                <PhysicianBio bio={physician.bio} />
+                <PhysicianMemberSince joinedAt={physician.joinedAt} />
+                <PhysicianTabs
+                  activeTab={activeTab}
+                  casesCount={cases.length}
+                  discussionsCount={discussions.length}
+                  onChange={setActiveTab}
+                />
+                <PhysicianContent
+                  activeTab={activeTab}
+                  cases={cases}
+                  discussions={discussions}
+                  onCasePress={(caseId) => router.push(`/case/${caseId}`)}
+                  onDiscussionPress={(discussionId) =>
+                    router.push(`/discussion/${discussionId}`)
+                  }
+                />
+              </>
+            ) : null}
+          </ApiStatusView>
+        </ScrollView>
+      )}
       <ReportModal
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}

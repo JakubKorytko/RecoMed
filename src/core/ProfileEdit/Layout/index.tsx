@@ -1,7 +1,9 @@
 import React from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import Button from '@components/Button';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useProfileEdit } from '#app/ProfileEdit/Context';
 import SaveFooter from '#app/ProfileEdit/SaveFooter';
 import styles from './styles';
@@ -9,12 +11,15 @@ import styles from './styles';
 function ProfileEditLayout({
   children,
   showBack = true,
+  showWideSaveAction = false,
 }: {
   children: React.ReactNode;
   showBack?: boolean;
+  showWideSaveAction?: boolean;
 }) {
   const { colors } = useTheme();
-  const { labels, actions, insetsBottom } = useProfileEdit();
+  const { isWide } = useResponsiveLayout();
+  const { labels, ui, actions, insetsBottom } = useProfileEdit();
 
   return (
     <KeyboardAvoidingView
@@ -31,15 +36,31 @@ function ProfileEditLayout({
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
+          isWide ? styles.scrollContentWide : null,
           { paddingBottom: insetsBottom + 100 },
         ]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {children}
+        <View style={[styles.content, isWide ? styles.contentWide : null]}>
+          {children}
+          {isWide && showWideSaveAction ? (
+            <View style={styles.saveActionRowWide}>
+              <Button
+                title={ui.saving ? labels.saving : labels.save}
+                onPress={() => {
+                  void actions.handleSave();
+                }}
+                loading={ui.saving}
+                size="lg"
+                style={styles.saveActionWideButton}
+              />
+            </View>
+          ) : null}
+        </View>
       </ScrollView>
 
-      <SaveFooter />
+      {isWide && showWideSaveAction ? null : <SaveFooter />}
     </KeyboardAvoidingView>
   );
 }

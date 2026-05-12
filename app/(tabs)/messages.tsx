@@ -30,13 +30,21 @@ function MessagesScreen() {
   const pathname = usePathname();
   const router = useRouter();
   const { isWide } = useResponsiveLayout();
-  const searchParams = useLocalSearchParams<{ chatId?: string | string[] }>();
+  const searchParams = useLocalSearchParams<{
+    chatId?: string | string[];
+    compose?: string | string[];
+  }>();
   const { colors } = useTheme();
   const { content } = useContent();
   const selectedConversationId =
     typeof searchParams.chatId === 'string'
       ? searchParams.chatId
       : (searchParams.chatId?.[0] ?? null);
+  const composeParam =
+    typeof searchParams.compose === 'string'
+      ? searchParams.compose
+      : (searchParams.compose?.[0] ?? null);
+  const shouldOpenComposer = composeParam === '1' || composeParam === 'true';
   const {
     value: conversations,
     status: conversationsStatus,
@@ -58,6 +66,13 @@ function MessagesScreen() {
 
   const handleNewMessage = () => {
     setNewMessageModalVisible(true);
+  };
+
+  const handleCloseNewMessage = () => {
+    setNewMessageModalVisible(false);
+    if (shouldOpenComposer) {
+      router.replace('/(tabs)/messages');
+    }
   };
 
   const openConversation = (conversationId: string) => {
@@ -105,6 +120,12 @@ function MessagesScreen() {
     void refetchPhysicians();
   }, [pathname, refetchConversations, refetchPhysicians]);
 
+  useEffect(() => {
+    if (shouldOpenComposer) {
+      setNewMessageModalVisible(true);
+    }
+  }, [shouldOpenComposer]);
+
   const handleNewConversation = async (physician: APITypes.User.User) => {
     const startResult = await callAPI('messages$startConversation', {
       body: {
@@ -131,10 +152,6 @@ function MessagesScreen() {
             ? content('chat.messages.unreadCount', unreadCount)
             : content('chat.messages.allCaughtUp')
         }
-        rightAction={{
-          icon: 'create-outline',
-          onPress: handleNewMessage,
-        }}
       />
 
       {isWide ? (
@@ -190,7 +207,7 @@ function MessagesScreen() {
                 status={currentUser ? conversationsStatus : currentUserStatus}
                 placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
                 placeholderContainerStyle={{
-                  paddingHorizontal: Sizes.spacing.lg,
+                  paddingHorizontal: 0,
                 }}
                 placeholderCount={5}
               >
@@ -268,7 +285,7 @@ function MessagesScreen() {
                 borderRadius: 14,
               }}
               placeholderContainerStyle={{
-                paddingHorizontal: Sizes.spacing.lg,
+                paddingHorizontal: 0,
               }}
               placeholderListStyle={{ flexDirection: 'row' }}
               placeholderGap={Sizes.spacing.sm}
@@ -304,25 +321,26 @@ function MessagesScreen() {
       )}
 
       {/* Floating Action Button */}
-      <TouchableOpacity
-        style={[
-          styles.fab,
-          isWide ? styles.fabWide : null,
-          {
-            backgroundColor: colors.primary[500],
-            shadowColor: colors.primary[500],
-          },
-        ]}
-        onPress={handleNewMessage}
-      >
-        <Ionicons name="chatbubble-ellipses" size={24} color="#FFFFFF" />
-      </TouchableOpacity>
+      {!isWide ? (
+        <TouchableOpacity
+          style={[
+            styles.fab,
+            {
+              backgroundColor: colors.primary[500],
+              shadowColor: colors.primary[500],
+            },
+          ]}
+          onPress={handleNewMessage}
+        >
+          <Ionicons name="chatbubble-ellipses" size={24} color="#FFFFFF" />
+        </TouchableOpacity>
+      ) : null}
 
       {/* New Message Modal */}
       <NewMessageModal
         visible={newMessageModalVisible}
         physicians={physicians}
-        onClose={() => setNewMessageModalVisible(false)}
+        onClose={handleCloseNewMessage}
         onSelectPhysician={handleSelectPhysician}
       />
     </View>

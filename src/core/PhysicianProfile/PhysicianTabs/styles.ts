@@ -10,6 +10,9 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.xs,
     marginBottom: Sizes.spacing.lg,
   },
+  tabsContainerWide: {
+    marginHorizontal: 0,
+  },
   tab: {
     flex: 1,
     flexDirection: 'row',

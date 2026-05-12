@@ -5,6 +5,7 @@ import CaseCard from '@components/CaseCard';
 import DiscussionCard from '@components/DiscussionCard';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { APITypes } from '@api';
 import type { PhysicianContentProps } from './types';
@@ -18,9 +19,12 @@ function PhysicianContent({
 }: PhysicianContentProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
 
   return (
-    <View style={styles.contentSection}>
+    <View
+      style={[styles.contentSection, isWide ? styles.contentSectionWide : null]}
+    >
       {activeTab === 'cases' && (
         <>
           {cases.length === 0 ? (

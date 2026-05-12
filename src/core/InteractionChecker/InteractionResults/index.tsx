@@ -161,7 +161,12 @@ function InteractionResults({
 
       {nonInteractionWarnings.length > 0 && (
         <>
-          <SectionTitle title={warningContent.title} />
+          <SectionTitle
+            title={warningContent.title}
+            containerStyle={{
+              marginTop: 10,
+            }}
+          />
           <InfoBanner
             variant="warning"
             title={warningContent.title}

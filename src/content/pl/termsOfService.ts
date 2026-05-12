@@ -1,7 +1,8 @@
 import { merge, squash } from '@src/content/helpers';
 import values from '@src/values';
+import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 
-const { _ } = squash;
+const { _, guard } = squash;
 
 const lastUpdated = '1 stycznia 2026' as const;
 
@@ -12,7 +13,10 @@ const termsOfService = {
     eligibility: 'Kwalifikowalność',
     accountResponsibilities: 'Odpowiedzialność konta',
     professionalConduct: 'Zachowanie profesjonalne',
-    patientPrivacyAndHIPAA: 'Prywatność pacjenta & HIPAA',
+    patientPrivacyAndHIPAA: merge(
+      'Prywatność pacjenta',
+      guard('& HIPAA', shouldShowBoldStatements('hipaa')),
+    ),
     contentGuidelines: 'Wytyczne dotyczące treści',
     intellectualProperty: 'Własność intelektualna',
     limitationOfLiability: 'Ograniczenie odpowiedzialności',

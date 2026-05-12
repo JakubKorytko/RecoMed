@@ -6,6 +6,9 @@ const styles = StyleSheet.create({
   contentSection: {
     paddingHorizontal: Sizes.spacing.lg,
   },
+  contentSectionWide: {
+    paddingHorizontal: 0,
+  },
   emptyState: {
     alignItems: 'center',
     paddingVertical: Sizes.spacing.xxxl,

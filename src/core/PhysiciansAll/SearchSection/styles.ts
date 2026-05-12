@@ -7,6 +7,10 @@ const styles = StyleSheet.create({
     paddingTop: Sizes.spacing.md,
     paddingBottom: Sizes.spacing.sm,
   },
+  containerWide: {
+    paddingHorizontal: 0,
+    paddingTop: 0,
+  },
 });
 
 export default styles;

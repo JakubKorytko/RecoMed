@@ -151,13 +151,7 @@ function ProfileScreen() {
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
-      <Header
-        title={content('profile.title')}
-        rightAction={{
-          icon: 'notifications-outline',
-          onPress: () => router.push('/settings/notifications'),
-        }}
-      />
+      <Header title={content('profile.title')} />
 
       {isWide ? (
         <View style={styles.widePage}>

@@ -10,6 +10,7 @@ import {
 import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import { useContent } from '@src/context/ContentContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { RevisionHistoryModalProps } from '@components/RevisionHistoryModal/types';
 
@@ -21,6 +22,7 @@ function RevisionHistoryModal({
 }: RevisionHistoryModalProps) {
   const { colors } = useTheme();
   const { locale, content } = useContent();
+  const { isWide } = useResponsiveLayout();
 
   return (
     <Modal
@@ -30,11 +32,12 @@ function RevisionHistoryModal({
       onRequestClose={onClose}
     >
       <TouchableWithoutFeedback onPress={onClose}>
-        <View style={styles.overlay}>
+        <View style={[styles.overlay, isWide ? styles.overlayWide : null]}>
           <TouchableWithoutFeedback>
             <View
               style={[
                 styles.container,
+                isWide ? styles.containerWide : null,
                 {
                   backgroundColor: colors.background.secondary,
                   borderColor: colors.border.default,

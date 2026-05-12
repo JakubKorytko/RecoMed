@@ -1,8 +1,12 @@
 import React from 'react';
 import { Platform, View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { usePathname, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { APIStatus, useAPI } from '@api';
+import { useDataBank } from '@src/context/DataBankContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import { useNotificationsDrawer } from '@src/context/NotificationsDrawerContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import styles from './styles';
@@ -18,9 +22,55 @@ const Header = ({
   transparent = false,
 }: HeaderProps) => {
   const router = useRouter();
+  const pathname = usePathname();
   const insets = useSafeAreaInsets();
+  const { isWide } = useResponsiveLayout();
   const { colors } = useTheme();
-  const allRightActions = rightAction ? [rightAction] : rightActions;
+  const { currentUser, currentUserStatus } = useDataBank();
+  const { toggle: toggleNotificationsDrawer } = useNotificationsDrawer();
+  const { value: unreadCount, status: unreadCountStatus } = useAPI(
+    'notifications$getUnreadCount',
+    {
+      placeholder: 0,
+      weak: true,
+    },
+  );
+  const isAuthScreen =
+    pathname === '/auth/login' ||
+    pathname === '/auth/register' ||
+    pathname === '/auth/reset-password';
+  const isNotificationsScreen = pathname === '/settings/notifications';
+  const showNotifications =
+    currentUserStatus === APIStatus.success &&
+    currentUser != null &&
+    !isAuthScreen &&
+    !isNotificationsScreen;
+  const allRightActions = (rightAction ? [rightAction] : rightActions)
+    .filter((action) => action.icon !== 'notifications-outline')
+    .slice();
+  if (showNotifications) {
+    allRightActions.push({
+      icon: 'notifications-outline',
+      onPress: () => {
+        if (isWide) {
+          toggleNotificationsDrawer();
+          return;
+        }
+        router.push('/settings/notifications');
+      },
+      badge: unreadCountStatus === APIStatus.success ? unreadCount : undefined,
+    });
+  }
+  allRightActions.sort((a, b) => {
+    const aIsNotifications = a.icon === 'notifications-outline';
+    const bIsNotifications = b.icon === 'notifications-outline';
+
+    if (aIsNotifications === bIsNotifications) {
+      return 0;
+    }
+
+    return aIsNotifications ? 1 : -1;
+  });
   const handleBackPress = () => {
     const canGoBack = router.canGoBack();
 

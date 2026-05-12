@@ -1,4 +1,4 @@
-import { usePathname, useRouter } from 'expo-router';
+import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
@@ -10,12 +10,14 @@ import WelcomeBanner from '#app/Home/WelcomeBanner';
 import QuickStats from '#app/Home/QuickStats';
 import QuickActions from '#app/Home/QuickActions';
 import ActivityFeed from '#app/Home/ActivityFeed';
+import DrugLookupPanel from '#app/DrugLookup/DrugLookupPanel';
+import InteractionCheckerCard from '#app/DrugLookup/InteractionCheckerCard';
+import InteractionCheckerPanel from '#app/InteractionChecker/InteractionCheckerPanel';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useDataBank } from '@src/context/DataBankContext';
-import { APIStatus, useAPI } from '@api';
+import { useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
-import { subscribeToNotificationChanges } from '#app/Notifications/events';
 import type { APITypes } from '@api';
 
 const emptyStats = {
@@ -28,23 +30,27 @@ const emptyStats = {
 function HomeScreen() {
   const pathname = usePathname();
   const router = useRouter();
+  const { tool } = useLocalSearchParams<{ tool?: string | string[] }>();
   const { isWide } = useResponsiveLayout();
   const { currentUser, currentUserStatus } = useDataBank();
   const { colors } = useTheme();
   const { content } = useContent();
   const [refreshing, setRefreshing] = useState(false);
+  const getWidePanelFromTool = () => {
+    const toolValue = typeof tool === 'string' ? tool : tool?.[0];
+    if (toolValue === 'drug-lookup') return 'drugLookup' as const;
+    if (toolValue === 'interaction-checker')
+      return 'interactionChecker' as const;
+    return 'feed' as const;
+  };
+  const [widePanel, setWidePanel] = useState<
+    'feed' | 'drugLookup' | 'interactionChecker'
+  >(getWidePanelFromTool);
   const {
     value: feed,
     status: feedStatus,
     refresh: refetchFeedData,
   } = useAPI('feed$getFeed', { placeholder: [] });
-  const {
-    value: unreadCount,
-    status: notifCountStatus,
-    refresh: refetchNotifCount,
-  } = useAPI('notifications$getUnreadCount', {
-    placeholder: 0,
-  });
   const {
     value: communityStats,
     status: statsStatus,
@@ -54,7 +60,6 @@ function HomeScreen() {
   const onRefresh = async () => {
     setRefreshing(true);
     await refetchFeedData();
-    await refetchNotifCount();
     await refetchStats();
     setRefreshing(false);
   };
@@ -65,15 +70,42 @@ function HomeScreen() {
       return;
     }
     void refetchFeedData();
-    void refetchNotifCount();
     void refetchStats();
-  }, [pathname, refetchFeedData, refetchNotifCount, refetchStats]);
+  }, [pathname, refetchFeedData, refetchStats]);
 
   useEffect(() => {
-    return subscribeToNotificationChanges(() => {
-      void refetchNotifCount();
+    if (!isWide) {
+      setWidePanel('feed');
+    }
+  }, [isWide]);
+
+  useEffect(() => {
+    const nextPanel = getWidePanelFromTool();
+    if (isWide) {
+      setWidePanel(nextPanel);
+    } else if (nextPanel !== 'feed') {
+      setWidePanel('feed');
+    }
+  }, [isWide, tool]);
+
+  const setWideTool = (
+    nextPanel: 'feed' | 'drugLookup' | 'interactionChecker',
+  ) => {
+    setWidePanel(nextPanel);
+
+    if (nextPanel === 'feed') {
+      router.replace('/(tabs)');
+      return;
+    }
+
+    router.replace({
+      pathname: '/(tabs)',
+      params: {
+        tool:
+          nextPanel === 'drugLookup' ? 'drug-lookup' : 'interaction-checker',
+      },
     });
-  }, [refetchNotifCount]);
+  };
 
   const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
     router.push(`/case/${caseData.id}`);
@@ -88,6 +120,84 @@ function HomeScreen() {
   const safeUser = currentUser;
   const userStatus = currentUserStatus;
   const userCanCreateCase = canCreateMedicalCase(safeUser?.role);
+  let wideRightContent: React.ReactNode = null;
+  if (widePanel === 'drugLookup') {
+    wideRightContent = (
+      <View
+        style={[
+          styles.toolPanel,
+          {
+            backgroundColor: colors.background.secondary,
+            borderColor: colors.border.default,
+          },
+        ]}
+      >
+        <DrugLookupPanel
+          embedded
+          onBack={() => setWideTool('feed')}
+          onOpenInteractionChecker={() => setWideTool('interactionChecker')}
+        />
+      </View>
+    );
+  } else if (widePanel === 'interactionChecker') {
+    wideRightContent = (
+      <View
+        style={[
+          styles.toolPanel,
+          {
+            backgroundColor: colors.background.secondary,
+            borderColor: colors.border.default,
+          },
+        ]}
+      >
+        <InteractionCheckerPanel
+          embedded
+          onBack={() => setWideTool('drugLookup')}
+        />
+      </View>
+    );
+  } else {
+    wideRightContent = (
+      <ScrollView
+        style={styles.feedScroll}
+        contentContainerStyle={styles.feedScrollContent}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => {
+              void onRefresh();
+            }}
+            tintColor={colors.primary[500]}
+            colors={[colors.primary[500]]}
+          />
+        }
+      >
+        <ApiStatusView
+          status={feedStatus}
+          placeholderItemStyle={{
+            minHeight: 230,
+            borderRadius: 18,
+          }}
+          placeholderContainerStyle={{
+            paddingHorizontal: Sizes.spacing.lg,
+          }}
+          viewStyle={{ flex: 1, width: '100%' }}
+          placeholderCount={2}
+        >
+          <ActivityFeed
+            feed={feed.filter(
+              (item) => item.type === 'case' || item.type === 'discussion',
+            )}
+            onCasePress={handleCasePress}
+            onDiscussionPress={handleDiscussionPress}
+            onSeeAll={() => router.push('/(tabs)/community')}
+            canCreateCase={userCanCreateCase}
+          />
+        </ApiStatusView>
+      </ScrollView>
+    );
+  }
 
   return (
     <View
@@ -96,18 +206,6 @@ function HomeScreen() {
       <Header
         title={content('home.title')}
         subtitle={content('home.subtitle')}
-        rightActions={[
-          {
-            icon: 'notifications-outline',
-            onPress: () => router.push('/settings/notifications'),
-            badge:
-              notifCountStatus === APIStatus.success ? unreadCount : undefined,
-          },
-          {
-            icon: 'search-outline',
-            onPress: () => router.push('/tools/drug-lookup'),
-          },
-        ]}
       />
 
       {isWide ? (
@@ -172,7 +270,9 @@ function HomeScreen() {
                     showNewCase={userCanCreateCase}
                     onNewCase={() => router.push('/case/new')}
                     onNewDiscussion={() => router.push('/discussion/new')}
-                    onDrugLookup={() => router.push('/tools/drug-lookup')}
+                    onDrugLookup={() => {
+                      setWideTool('drugLookup');
+                    }}
                   />
                 ) : (
                   <ApiStatusView
@@ -183,46 +283,20 @@ function HomeScreen() {
                     }}
                   />
                 )}
+
+                {safeUser ? (
+                  <View style={styles.interactionPromoWrap}>
+                    <InteractionCheckerCard
+                      onPress={() => {
+                        setWideTool('interactionChecker');
+                      }}
+                      style={styles.interactionPromoCard}
+                    />
+                  </View>
+                ) : null}
               </View>
 
-              <View style={styles.secondaryColumn}>
-                <ScrollView
-                  style={styles.feedScroll}
-                  contentContainerStyle={styles.feedScrollContent}
-                  showsVerticalScrollIndicator={false}
-                  refreshControl={
-                    <RefreshControl
-                      refreshing={refreshing}
-                      onRefresh={() => {
-                        void onRefresh();
-                      }}
-                      tintColor={colors.primary[500]}
-                      colors={[colors.primary[500]]}
-                    />
-                  }
-                >
-                  <ApiStatusView
-                    status={feedStatus}
-                    placeholderItemStyle={{ minHeight: 230, borderRadius: 18 }}
-                    placeholderContainerStyle={{
-                      paddingHorizontal: Sizes.spacing.lg,
-                    }}
-                    viewStyle={{ flex: 1, width: '100%' }}
-                    placeholderCount={2}
-                  >
-                    <ActivityFeed
-                      feed={feed.filter(
-                        (item) =>
-                          item.type === 'case' || item.type === 'discussion',
-                      )}
-                      onCasePress={handleCasePress}
-                      onDiscussionPress={handleDiscussionPress}
-                      onSeeAll={() => router.push('/(tabs)/community')}
-                      canCreateCase={userCanCreateCase}
-                    />
-                  </ApiStatusView>
-                </ScrollView>
-              </View>
+              <View style={styles.secondaryColumn}>{wideRightContent}</View>
             </View>
           </View>
         </View>
@@ -368,11 +442,31 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.lg,
     alignSelf: 'flex-start',
   },
+  interactionPromoWrap: {
+    marginTop: Sizes.spacing.sm,
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: 520,
+  },
+  interactionPromoCard: {
+    marginBottom: 0,
+    width: '100%',
+    maxWidth: 520,
+    padding: Sizes.spacing.lg,
+  },
   secondaryColumn: {
     flex: 1,
     minWidth: 0,
     minHeight: 0,
     alignSelf: 'stretch',
+  },
+  toolPanel: {
+    flex: 1,
+    minHeight: 0,
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    overflow: 'hidden',
+    marginBottom: Sizes.spacing.xxxl,
   },
   feedScroll: {
     flex: 1,

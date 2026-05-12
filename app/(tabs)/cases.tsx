@@ -135,13 +135,6 @@ function CasesScreen() {
     visibleCases = doctorQueueCases;
   }
 
-  const headerRightAction = userCanCreateCase
-    ? {
-        icon: 'add-circle-outline' as const,
-        onPress: () => router.push('/case/new'),
-      }
-    : undefined;
-
   const urgentCasesOnPress = useCallback(() => {
     setActiveTab('all');
     setActiveFilter('urgent');
@@ -184,7 +177,6 @@ function CasesScreen() {
       <Header
         title={content('cases.medicalCases')}
         subtitle={content('cases.sharedCases', cases.length)}
-        rightAction={headerRightAction}
       />
 
       {isWide ? (
@@ -233,7 +225,7 @@ function CasesScreen() {
               status={casesListStatus}
               placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
               placeholderContainerStyle={{
-                paddingHorizontal: Sizes.spacing.lg,
+                paddingHorizontal: 0,
               }}
               placeholderCount={3}
               viewStyle={{ width: '100%', flex: 1 }}
@@ -313,7 +305,7 @@ function CasesScreen() {
       )}
 
       {/* Floating Action Button */}
-      {userCanCreateCase ? (
+      {userCanCreateCase && !isWide ? (
         <TouchableOpacity
           style={[
             styles.fab,
@@ -384,6 +376,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     elevation: 8,
     boxShadow: `0px 4px 8px 0px ${Colors.primary[500]}4D`,
+  },
+  fabWide: {
+    left: Sizes.spacing.xxxl,
+    right: 'auto',
   },
 });
 

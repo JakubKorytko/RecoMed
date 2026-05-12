@@ -17,6 +17,9 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.sm,
     paddingHorizontal: Sizes.spacing.lg,
   },
+  wrapContainerWide: {
+    paddingHorizontal: 0,
+  },
   scroll: {
     paddingHorizontal: Sizes.spacing.lg,
     gap: Sizes.spacing.sm,

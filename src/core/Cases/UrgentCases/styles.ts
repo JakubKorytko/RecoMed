@@ -15,6 +15,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.error + '30',
   },
+  urgentBannerWide: {
+    marginHorizontal: 0,
+  },
   urgentIconContainer: {
     width: 40,
     height: 40,

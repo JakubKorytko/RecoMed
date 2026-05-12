@@ -2,6 +2,7 @@ import type { BanDuration } from '#app/Moderation/shared.types';
 
 const moderation = {
   adminRoleManagementTitle: 'Admin Role Management',
+  userManagementTitle: 'User Management',
   searchUsersByNameSpecHospital: 'Search users by name/specialization/hospital',
   roleChangeHistoryTitle: 'Role Change History',
   noRoleChanges: 'No role changes recorded.',
@@ -12,7 +13,6 @@ const moderation = {
   updatedUserRole: (userId: number, role: string) =>
     `Updated user #${userId} role to ${role}.`,
   userBanManagementTitle: 'User Ban Management',
-  searchUsersToBanUnban: 'Search users to ban/unban',
   banHistoryTitle: 'Ban History',
   noBanActionsRecorded: 'No ban actions recorded.',
   bannedBy: (name: string) => `By: ${name}`,

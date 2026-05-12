@@ -15,6 +15,7 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
+import Button from '@components/Button';
 import PhysicianCard from '@components/PhysicianCard';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
@@ -69,10 +70,6 @@ function CommunityScreen() {
       <Header
         title={content('community.title')}
         subtitle={content('community.subtitle')}
-        rightAction={{
-          icon: 'add-circle-outline',
-          onPress: () => router.push('/discussion/new'),
-        }}
       />
 
       {isWide ? (
@@ -85,6 +82,24 @@ function CommunityScreen() {
                 placeholder={content('community.searchPlaceholder')}
               />
             </View>
+
+            {showActivePhysicians ? null : (
+              <View style={styles.physiciansCtaContainerWide}>
+                <Button
+                  title={content('community.searchPhysicians')}
+                  onPress={() => router.push('/physicians/all')}
+                  icon={
+                    <Ionicons
+                      name="medical-outline"
+                      size={16}
+                      color="#FFFFFF"
+                    />
+                  }
+                  iconPosition="left"
+                  fullWidth
+                />
+              </View>
+            )}
 
             <TabBar
               tabs={Object.entries(categories).map(([key, value]) => ({
@@ -104,7 +119,7 @@ function CommunityScreen() {
 
             {showActivePhysicians ? (
               <View style={styles.sectionWide}>
-                <View style={styles.sectionHeader}>
+                <View style={[styles.sectionHeader, styles.sectionHeaderWide]}>
                   <Text
                     style={[
                       styles.sectionTitle,
@@ -134,7 +149,7 @@ function CommunityScreen() {
                     borderRadius: 14,
                   }}
                   placeholderContainerStyle={{
-                    paddingHorizontal: Sizes.spacing.lg,
+                    paddingHorizontal: 0,
                   }}
                   placeholderListStyle={{ flexDirection: 'row' }}
                   placeholderGap={Sizes.spacing.sm}
@@ -143,7 +158,10 @@ function CommunityScreen() {
                   <ScrollView
                     horizontal
                     showsHorizontalScrollIndicator={false}
-                    contentContainerStyle={styles.physiciansScroll}
+                    contentContainerStyle={[
+                      styles.physiciansScroll,
+                      styles.physiciansScrollWide,
+                    ]}
                   >
                     {physicians
                       .filter((p) => p.isOnline)
@@ -183,7 +201,7 @@ function CommunityScreen() {
                 borderRadius: 18,
               }}
               placeholderContainerStyle={{
-                paddingHorizontal: Sizes.spacing.lg,
+                paddingHorizontal: 0,
               }}
               placeholderListStyle={undefined}
               placeholderGap={Sizes.spacing.sm}
@@ -273,7 +291,19 @@ function CommunityScreen() {
                 </ScrollView>
               </ApiStatusView>
             </View>
-          ) : null}
+          ) : (
+            <View style={styles.physiciansCtaContainer}>
+              <Button
+                title={content('community.searchPhysicians')}
+                onPress={() => router.push('/physicians/all')}
+                icon={
+                  <Ionicons name="medical-outline" size={16} color="#FFFFFF" />
+                }
+                iconPosition="left"
+                fullWidth
+              />
+            </View>
+          )}
 
           <TabBar
             tabs={Object.entries(categories).map(([key, value]) => ({
@@ -311,18 +341,20 @@ function CommunityScreen() {
       )}
 
       {/* Floating Action Button */}
-      <TouchableOpacity
-        style={[
-          styles.fab,
-          {
-            backgroundColor: colors.primary[500],
-            shadowColor: colors.primary[500],
-          },
-        ]}
-        onPress={() => router.push('/discussion/new')}
-      >
-        <Ionicons name="add" size={28} color={colors.text.primary} />
-      </TouchableOpacity>
+      {!isWide ? (
+        <TouchableOpacity
+          style={[
+            styles.fab,
+            {
+              backgroundColor: colors.primary[500],
+              shadowColor: colors.primary[500],
+            },
+          ]}
+          onPress={() => router.push('/discussion/new')}
+        >
+          <Ionicons name="add" size={28} color={colors.text.primary} />
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 }
@@ -353,6 +385,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.md,
   },
+  sectionHeaderWide: {
+    paddingHorizontal: 0,
+  },
   sectionTitle: {
     ...Typography.title.lg,
     color: Colors.text.primary,
@@ -363,6 +398,9 @@ const styles = StyleSheet.create({
   },
   physiciansScroll: {
     paddingHorizontal: Sizes.spacing.lg,
+  },
+  physiciansScrollWide: {
+    paddingHorizontal: 0,
   },
   wideShell: {
     flex: 1,
@@ -384,6 +422,17 @@ const styles = StyleSheet.create({
   },
   sectionWide: {
     marginBottom: Sizes.spacing.lg,
+  },
+  physiciansCtaContainer: {
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingTop: Sizes.spacing.md,
+    paddingBottom: Sizes.spacing.sm,
+  },
+  physiciansCtaContainerWide: {
+    paddingHorizontal: 0,
+    width: '100%',
+    marginTop: Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.sm,
   },
   wideScrollView: {
     flex: 1,
@@ -408,6 +457,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     elevation: 8,
     boxShadow: `0px 4px 8px 0px ${Colors.primary[500]}4D`,
+  },
+  fabWide: {
+    left: Sizes.spacing.xxxl,
+    right: 'auto',
   },
 });
 

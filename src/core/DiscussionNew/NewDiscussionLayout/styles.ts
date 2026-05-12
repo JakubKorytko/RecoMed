@@ -11,6 +11,17 @@ const styles = StyleSheet.create({
   scrollContent: {
     padding: Sizes.spacing.lg,
   },
+  scrollContentWide: {
+    alignItems: 'center',
+    paddingHorizontal: Sizes.spacing.xxxl,
+    paddingTop: Sizes.spacing.xl,
+  },
+  content: {
+    width: '100%',
+  },
+  contentWide: {
+    maxWidth: 760,
+  },
 });
 
 export default styles;

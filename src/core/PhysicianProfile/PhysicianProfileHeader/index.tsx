@@ -5,6 +5,7 @@ import Avatar from '@components/Avatar';
 import { shouldShowProfileFollowAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { PhysicianProfileHeaderProps } from './types';
 
@@ -25,10 +26,13 @@ function PhysicianProfileHeader({
 }: PhysicianProfileHeaderProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
   const showExtendedProfile = shouldShowProfileFollowAction();
 
   return (
-    <View style={styles.profileHeader}>
+    <View
+      style={[styles.profileHeader, isWide ? styles.profileHeaderWide : null]}
+    >
       <Avatar
         name={physician.name}
         uri={physician.avatar}
@@ -85,9 +89,15 @@ function PhysicianProfileHeader({
       </Text>
 
       {!isOwnProfile && (
-        <View style={styles.actionsRow}>
+        <View
+          style={[styles.actionsRow, isWide ? styles.actionsRowWide : null]}
+        >
           <TouchableOpacity
-            style={[styles.messageButton, { borderColor: colors.primary[500] }]}
+            style={[
+              styles.messageButton,
+              isWide ? styles.actionButtonWide : null,
+              { borderColor: colors.primary[500] },
+            ]}
             onPress={onMessage}
           >
             <Ionicons
@@ -103,7 +113,11 @@ function PhysicianProfileHeader({
           </TouchableOpacity>
           {canBlockUser ? (
             <TouchableOpacity
-              style={[styles.reportButton, { borderColor: colors.error }]}
+              style={[
+                styles.reportButton,
+                isWide ? styles.actionButtonWide : null,
+                { borderColor: colors.error },
+              ]}
               onPress={onBlockToggle}
             >
               <Ionicons name="ban-outline" size={20} color={colors.error} />
@@ -115,7 +129,11 @@ function PhysicianProfileHeader({
             </TouchableOpacity>
           ) : null}
           <TouchableOpacity
-            style={[styles.reportButton, { borderColor: colors.error }]}
+            style={[
+              styles.reportButton,
+              isWide ? styles.actionButtonWide : null,
+              { borderColor: colors.error },
+            ]}
             onPress={onReport}
           >
             <Ionicons name="flag-outline" size={20} color={colors.error} />
@@ -127,6 +145,7 @@ function PhysicianProfileHeader({
             <TouchableOpacity
               style={[
                 styles.banButton,
+                isWide ? styles.actionButtonWide : null,
                 {
                   backgroundColor: isUserBanned ? colors.success : colors.error,
                 },
@@ -149,6 +168,7 @@ function PhysicianProfileHeader({
             <TouchableOpacity
               style={[
                 styles.followButton,
+                isWide ? styles.actionButtonWide : null,
                 { backgroundColor: colors.primary[500] },
                 isFollowing && { backgroundColor: colors.success },
               ]}

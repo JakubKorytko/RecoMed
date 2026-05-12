@@ -8,6 +8,9 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.xl,
     paddingHorizontal: Sizes.spacing.lg,
   },
+  profileHeaderWide: {
+    alignItems: 'flex-start',
+  },
   name: {
     ...Typography.headline.lg,
     marginTop: Sizes.spacing.lg,
@@ -61,6 +64,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Sizes.spacing.md,
   },
+  actionsRowWide: {
+    flexWrap: 'wrap',
+  },
   messageButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -104,6 +110,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.lg,
     paddingVertical: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.md,
+  },
+  actionButtonWide: {
+    flexBasis: '48%',
   },
   banButtonText: {
     ...Typography.label.md,

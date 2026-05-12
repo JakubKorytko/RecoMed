@@ -1,7 +1,8 @@
 import { squash, merge } from '@src/content/helpers';
 import values from '@src/values';
+import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 
-const { _ } = squash;
+const { _, guard } = squash;
 
 const lastUpdated = 'January 1, 2026' as const;
 
@@ -12,7 +13,10 @@ const termsOfService = {
     eligibility: 'Eligibility',
     accountResponsibilities: 'Account Responsibilities',
     professionalConduct: 'Professional Conduct',
-    patientPrivacyAndHIPAA: 'Patient Privacy & HIPAA',
+    patientPrivacyAndHIPAA: merge(
+      'Patient Privacy',
+      guard('& HIPAA', shouldShowBoldStatements('hipaa')),
+    ),
     contentGuidelines: 'Content Guidelines',
     intellectualProperty: 'Intellectual Property',
     limitationOfLiability: 'Limitation of Liability',

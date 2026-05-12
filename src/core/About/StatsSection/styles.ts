@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: Colors.background.secondary,
     marginHorizontal: Sizes.spacing.lg,
-    marginBottom: Sizes.spacing.xl,
+    marginBottom: Sizes.spacing.sm,
     paddingVertical: Sizes.spacing.xl,
     borderRadius: Sizes.borderRadius.lg,
     borderWidth: 1,

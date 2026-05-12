@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { PhysicianTabsProps } from './types';
 
@@ -14,11 +15,13 @@ function PhysicianTabs({
 }: PhysicianTabsProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
 
   return (
     <View
       style={[
         styles.tabsContainer,
+        isWide ? styles.tabsContainerWide : null,
         { backgroundColor: colors.background.secondary },
       ]}
     >

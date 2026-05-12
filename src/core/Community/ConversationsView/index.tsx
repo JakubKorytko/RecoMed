@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import EmptyState from '@components/EmptyState';
 import ConversationItem from '@components/ConversationItem';
 import styles from './styles';
@@ -24,6 +25,7 @@ const ConversationsView = ({
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
   const [activeFilter, setActiveFilter] = useState<ConversationFilter>('all');
 
   const filteredConversations = getFilteredConversations({
@@ -45,8 +47,14 @@ const ConversationsView = ({
 
   return (
     <View style={styles.section}>
-      <View style={styles.header}>
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+      <View style={[styles.header, isWide ? styles.headerWide : null]}>
+        <Text
+          style={[
+            styles.sectionTitle,
+            isWide ? styles.sectionTitleWide : null,
+            { color: colors.text.primary },
+          ]}
+        >
           {content('chat.messages.conversations')}
         </Text>
         <TouchableOpacity
@@ -103,6 +111,7 @@ const ConversationsView = ({
         <View
           style={[
             styles.list,
+            isWide ? styles.listWide : null,
             {
               backgroundColor: colors.background.secondary,
               borderColor: colors.border.default,

@@ -22,8 +22,15 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
     marginTop: Sizes.spacing.sm,
   },
+  sectionTitleWide: {
+    marginTop: 0,
+  },
   sectionList: {
     maxHeight: 320,
+  },
+  sectionListWide: {
+    height: 420,
+    maxHeight: 420,
   },
   cardTitle: {
     ...Typography.title.sm,

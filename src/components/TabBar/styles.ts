@@ -12,7 +12,6 @@ const styles = StyleSheet.create({
   wrapContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    paddingHorizontal: Sizes.spacing.lg,
     paddingVertical: Sizes.spacing.sm,
     gap: Sizes.spacing.sm,
   },

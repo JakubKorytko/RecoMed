@@ -2,6 +2,7 @@ import type { BanDuration } from '#app/Moderation/shared.types';
 
 const moderation = {
   adminRoleManagementTitle: 'Zarządzanie rolami administracyjnymi',
+  userManagementTitle: 'Zarządzanie użytkownikami',
   searchUsersByNameSpecHospital:
     'Szukaj użytkowników po imieniu/specjalizacji/szpitalu',
   roleChangeHistoryTitle: 'Historia zmian roli',
@@ -13,7 +14,6 @@ const moderation = {
   updatedUserRole: (userId: number, role: string) =>
     `Zmieniono rolę użytkownika #${userId} na ${role}.`,
   userBanManagementTitle: 'Zarządzanie banami użytkowników',
-  searchUsersToBanUnban: 'Szukaj użytkowników do zbanowania/odbanowania',
   banHistoryTitle: 'Historia banów',
   noBanActionsRecorded: 'Nie znaleziono żadnych akcji związanych z banami.',
   bannedBy: (name: string) => `Zbanowany przez: ${name}`,

@@ -10,7 +10,6 @@ import ComplianceSection from '#app/CaseNew/ComplianceSection';
 import CaseNewLayout from '#app/CaseNew/Layout';
 import ImageUploadSection from '#app/CaseNew/ImageUploadSection';
 import PatientInfoSection from '#app/CaseNew/PatientInfoSection';
-import SubmitFooter from '#app/CaseNew/SubmitFooter';
 import SymptomsSection from '#app/CaseNew/SymptomsSection';
 import TagsSection from '#app/CaseNew/TagsSection';
 import UrgentBanner from '#app/CaseNew/UrgentBanner';
@@ -59,7 +58,6 @@ function NewCaseScreen() {
         <ComplianceSection />
         <ImageUploadSection />
         <TagsSection />
-        <SubmitFooter />
       </CaseNewLayout>
     </CaseNewProvider>
   );

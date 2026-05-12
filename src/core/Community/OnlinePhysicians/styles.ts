@@ -13,9 +13,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.md,
   },
+  titleWide: {
+    paddingHorizontal: 0,
+  },
   scroll: {
     paddingHorizontal: Sizes.spacing.lg,
     gap: Sizes.spacing.lg,
+  },
+  scrollWide: {
+    paddingHorizontal: 0,
   },
   item: {
     alignItems: 'center',

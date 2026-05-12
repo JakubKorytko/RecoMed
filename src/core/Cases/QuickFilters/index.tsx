@@ -45,7 +45,7 @@ function QuickFilters({ activeFilter, onFilterChange }: QuickFiltersProps) {
     <View style={styles.row}>
       {isWide ? (
         <View style={styles.scrollHost}>
-          <View style={styles.wrapContainer}>
+          <View style={[styles.wrapContainer, styles.wrapContainerWide]}>
             {filters.map((filter) => {
               const isActive = activeFilter === filter.key;
               const isUrgentFilter = filter.key === 'urgent';

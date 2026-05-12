@@ -8,15 +8,15 @@ import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 import Colors from '@src/theme/colors';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import {
   canAccessModerationPanel,
   canBanUsers,
   canManageRoles,
 } from '@src/utils/moderationAccess';
-import RemovalHistory from '#app/Moderation/RemovalHistory';
-import BanSection from '#app/Moderation/BanSection';
-import AdminSection from '#app/Moderation/AdminSection';
 import OpenReports from '#app/Moderation/OpenReports';
+import UserManagementPanel from '#app/Moderation/UserManagementPanel';
+import ModerationHistories from '#app/Moderation/ModerationHistories';
 import { useContent } from '@src/context/ContentContext';
 import type { BanDuration } from '#app/Moderation/shared.types';
 import type { APITypes } from '@api';
@@ -26,6 +26,7 @@ function ModerationScreen() {
   const { colors } = useTheme();
   const { currentUser } = useDataBank();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
 
   const {
     value: historyReports,
@@ -59,6 +60,7 @@ function ModerationScreen() {
   const isReviewer = canAccessModerationPanel(currentUser?.role);
   const isAdmin = canManageRoles(currentUser?.role);
   const canBan = canBanUsers(currentUser?.role);
+  const showRightColumn = canBan || isAdmin;
 
   const users = useMemo(
     () =>
@@ -110,45 +112,119 @@ function ModerationScreen() {
       ) : (
         <ScrollView
           style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[
+            styles.scrollContent,
+            isWide ? styles.scrollContentWide : null,
+          ]}
           showsVerticalScrollIndicator={false}
         >
-          <OpenReports
-            refreshHistory={refreshHistory}
-            canBan={canBan}
-            banUser={banUser}
-            busyBanTargetId={busyBanTargetId}
-          />
+          {isWide ? (
+            <View style={styles.widePage}>
+              <View style={styles.wideShell}>
+                <View
+                  style={[
+                    styles.column,
+                    styles.columnPanel,
+                    {
+                      backgroundColor: colors.background.secondary,
+                      borderColor: colors.border.default,
+                    },
+                  ]}
+                >
+                  <OpenReports
+                    refreshHistory={refreshHistory}
+                    canBan={canBan}
+                    banUser={banUser}
+                    busyBanTargetId={busyBanTargetId}
+                    isWideLayout={isWide}
+                  />
+                </View>
 
-          <RemovalHistory
-            historyReports={historyReports}
-            historyStatus={historyStatus}
-          />
+                {showRightColumn ? (
+                  <View
+                    style={[
+                      styles.column,
+                      styles.columnPanel,
+                      {
+                        backgroundColor: colors.background.secondary,
+                        borderColor: colors.border.default,
+                      },
+                    ]}
+                  >
+                    <UserManagementPanel
+                      canBan={canBan}
+                      canManageRoles={isAdmin}
+                      busyBanTargetId={busyBanTargetId}
+                      banUser={banUser}
+                      isWideLayout={isWide}
+                      refreshBanEvents={refreshBanEvents}
+                      refreshUsers={refreshUsers}
+                      setBusyBanTargetId={setBusyBanTargetId}
+                      setUserSearchQuery={setUserSearchQuery}
+                      userSearchQuery={userSearchQuery}
+                      users={users}
+                      usersStatus={usersStatus}
+                    />
+                  </View>
+                ) : null}
+              </View>
 
-          {canBan && (
-            <BanSection
-              busyBanTargetId={busyBanTargetId}
-              setBusyBanTargetId={setBusyBanTargetId}
-              setUserSearchQuery={setUserSearchQuery}
-              userSearchQuery={userSearchQuery}
-              refreshUsers={refreshUsers}
-              refreshBanEvents={refreshBanEvents}
-              users={users}
-              banEvents={banEvents}
-              banEventsStatus={banEventsStatus}
-              usersStatus={usersStatus}
-              banUser={banUser}
-            />
-          )}
+              <View
+                style={[
+                  styles.historiesSection,
+                  styles.columnPanel,
+                  {
+                    backgroundColor: colors.background.secondary,
+                    borderColor: colors.border.default,
+                  },
+                ]}
+              >
+                <ModerationHistories
+                  canBan={canBan}
+                  canManageRoles={isAdmin}
+                  banEvents={banEvents}
+                  banEventsStatus={banEventsStatus}
+                  historyReports={historyReports}
+                  historyStatus={historyStatus}
+                  isWideLayout={isWide}
+                />
+              </View>
+            </View>
+          ) : (
+            <>
+              <OpenReports
+                refreshHistory={refreshHistory}
+                canBan={canBan}
+                banUser={banUser}
+                busyBanTargetId={busyBanTargetId}
+              />
 
-          {isAdmin && (
-            <AdminSection
-              users={users}
-              refreshUsers={refreshUsers}
-              setUserSearchQuery={setUserSearchQuery}
-              userSearchQuery={userSearchQuery}
-              usersStatus={usersStatus}
-            />
+              {showRightColumn && (
+                <UserManagementPanel
+                  canBan={canBan}
+                  canManageRoles={isAdmin}
+                  busyBanTargetId={busyBanTargetId}
+                  banUser={banUser}
+                  refreshBanEvents={refreshBanEvents}
+                  refreshUsers={refreshUsers}
+                  setBusyBanTargetId={setBusyBanTargetId}
+                  setUserSearchQuery={setUserSearchQuery}
+                  userSearchQuery={userSearchQuery}
+                  users={users}
+                  usersStatus={usersStatus}
+                />
+              )}
+
+              <ModerationHistories
+                canBan={canBan}
+                canManageRoles={isAdmin}
+                banEvents={banEvents}
+                banEventsStatus={banEventsStatus}
+                historyReports={historyReports}
+                historyStatus={historyStatus}
+                isWideLayout={isWide}
+              />
+            </>
           )}
         </ScrollView>
       )}
@@ -168,6 +244,35 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.lg,
     paddingBottom: Sizes.spacing.xxxl,
     gap: Sizes.spacing.md,
+  },
+  scrollContentWide: {
+    paddingHorizontal: Sizes.spacing.xxxl,
+    paddingTop: Sizes.spacing.xl,
+  },
+  widePage: {
+    flex: 1,
+    minHeight: 0,
+  },
+  wideShell: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: Sizes.spacing.xl,
+  },
+  column: {
+    flex: 1,
+    minWidth: 0,
+    gap: Sizes.spacing.xl,
+  },
+  columnFull: {
+    flexGrow: 1,
+  },
+  columnPanel: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.xl,
+    padding: Sizes.spacing.lg,
+  },
+  historiesSection: {
+    marginTop: Sizes.spacing.xl,
   },
   unauthorizedContainer: {
     flex: 1,

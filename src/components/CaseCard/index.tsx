@@ -7,6 +7,7 @@ import Avatar from '@components/Avatar';
 import Badge from '@components/Badge';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
+import { countCaseComments } from '#app/Cases/CasesList/helpers';
 import styles from './styles';
 import { getStatusColors } from './helpers';
 import type { CaseCardProps } from './types';
@@ -141,7 +142,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
               color={colors.neutral[400]}
             />
             <Text style={[styles.statText, { color: colors.text.secondary }]}>
-              {caseData.comments.length}
+              {countCaseComments(caseData.comments)}
             </Text>
           </View>
         </View>

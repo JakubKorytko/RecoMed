@@ -99,7 +99,7 @@ function ReplyItem({
   };
 
   return (
-    <Card style={styles.card}>
+    <Card style={[styles.card]}>
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.author}
@@ -134,7 +134,7 @@ function ReplyItem({
           style={[
             styles.quoteBox,
             {
-              backgroundColor: colors.background.tertiary,
+              backgroundColor: colors.primary[500] + '10',
               borderLeftColor: colors.primary[500],
             },
           ]}
@@ -163,15 +163,17 @@ function ReplyItem({
         handleEditReply={handleEditReply}
       />
 
-      <CommentOrReplyEditor
-        caseOrDiscussionId={discussionId}
-        replyOrCommentId={editingReplyId}
-        setEditingContent={setEditingContent}
-        setReplyOrCommentId={setEditingReplyId}
-        editingContent={editingContent}
-        onChanged={onReplyChanged}
-        type="reply"
-      />
+      {editingReplyId === reply.id ? (
+        <CommentOrReplyEditor
+          caseOrDiscussionId={discussionId}
+          replyOrCommentId={editingReplyId}
+          setEditingContent={setEditingContent}
+          setReplyOrCommentId={setEditingReplyId}
+          editingContent={editingContent}
+          onChanged={onReplyChanged}
+          type="reply"
+        />
+      ) : null}
 
       <RevisionHistoryModal
         visible={historyVisible}

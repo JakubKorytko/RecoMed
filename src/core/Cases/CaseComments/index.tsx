@@ -38,6 +38,11 @@ function CaseComments({
   const [historyVisible, setHistoryVisible] = useState(false);
   const [historyEntries, setHistoryEntries] = useState<HistoryEntry[]>([]);
   const router = useRouter();
+  const countComments = (comments: APITypes.Cases.CaseComment[]): number =>
+    comments.reduce(
+      (total, comment) => total + 1 + countComments(comment.replies ?? []),
+      0,
+    );
 
   const handleCommentLike = async (commentId: string) => {
     const result = await callAPI('cases$likeComment', {
@@ -118,121 +123,137 @@ function CaseComments({
     }
   };
 
+  const renderComment = (
+    comment: APITypes.Cases.CaseComment,
+    depth = 0,
+  ): React.ReactNode => {
+    const commentId = comment.id.toString();
+    const isLiked =
+      likedComments[commentId] ??
+      Boolean(comment.likedBy?.some((user) => user.id === currentUser?.id));
+    const likesCount = likeCounts[commentId] ?? comment.likes;
+
+    return (
+      <View
+        key={comment.id}
+        style={[styles.commentThread, depth > 0 ? styles.replyThread : null]}
+      >
+        <Card style={styles.commentCard}>
+          <View style={styles.commentHeader}>
+            <TouchableOpacity
+              style={styles.commentAuthor}
+              onPress={() => router.push(`/physicians/${comment.author.id}`)}
+            >
+              <Avatar
+                name={comment.author.name}
+                uri={comment.author.avatar}
+                size="sm"
+              />
+              <View style={styles.commentAuthorInfo}>
+                <Text
+                  style={[
+                    styles.commentAuthorName,
+                    { color: colors.text.primary },
+                  ]}
+                >
+                  {comment.author.name}
+                </Text>
+                <Text
+                  style={[styles.commentTime, { color: colors.text.tertiary }]}
+                >
+                  {formatDateAndTime(comment.createdAt, 'date', locale)}
+                </Text>
+              </View>
+            </TouchableOpacity>
+            {comment.isAcceptedAnswer && (
+              <View
+                style={[
+                  styles.acceptedBadge,
+                  { backgroundColor: colors.success + '15' },
+                ]}
+              >
+                <Ionicons
+                  name="checkmark-circle"
+                  size={14}
+                  color={colors.success}
+                />
+                <Text style={[styles.acceptedText, { color: colors.success }]}>
+                  {content('cases.accepted')}
+                </Text>
+              </View>
+            )}
+          </View>
+          {comment.replyToAuthorName && comment.replyToExcerpt ? (
+            <View
+              style={[
+                styles.quoteBox,
+                {
+                  backgroundColor: colors.primary[500] + '10',
+                  borderLeftColor: colors.primary[500],
+                },
+              ]}
+            >
+              <Text
+                style={[styles.quoteAuthor, { color: colors.text.tertiary }]}
+              >
+                {comment.replyToAuthorName}
+              </Text>
+              <Text
+                style={[styles.quoteText, { color: colors.text.secondary }]}
+              >
+                {comment.replyToExcerpt}
+              </Text>
+            </View>
+          ) : null}
+          <Text
+            style={[styles.commentContent, { color: colors.text.secondary }]}
+          >
+            {comment.content}
+          </Text>
+          <CommentActions
+            comment={comment}
+            handleCommentLike={handleCommentLike}
+            handleEditComment={handleEditComment}
+            handleDeleteComment={handleDeleteComment}
+            likesCount={likesCount}
+            onReply={onReply}
+            onReport={onReport}
+            isLiked={isLiked}
+            handleViewHistory={handleViewHistory}
+          />
+
+          {editingCommentId === comment.id ? (
+            <CommentOrReplyEditor
+              caseOrDiscussionId={caseData.id}
+              replyOrCommentId={editingCommentId}
+              setReplyOrCommentId={setEditingCommentId}
+              setEditingContent={setEditingContent}
+              editingContent={editingContent}
+              onChanged={onCommentsChanged}
+              type="comment"
+            />
+          ) : null}
+        </Card>
+
+        {comment.replies?.length ? (
+          <View style={styles.replyChildren}>
+            {comment.replies.map((reply) => renderComment(reply, depth + 1))}
+          </View>
+        ) : null}
+      </View>
+    );
+  };
+
   return (
     <>
       <View style={styles.commentsSection}>
         <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-          {content('cases.comments', caseData.comments.length)}
+          {content('cases.comments', countComments(caseData.comments))}
         </Text>
         {caseData.comments.map((comment: APITypes.Cases.CaseComment) =>
-          (() => {
-            const commentId = comment.id.toString();
-            const isLiked =
-              likedComments[commentId] ??
-              Boolean(
-                comment.likedBy?.some((user) => user.id === currentUser?.id),
-              );
-            const likesCount = likeCounts[commentId] ?? comment.likes;
-            return (
-              <Card key={comment.id} style={styles.commentCard}>
-                <View style={styles.commentHeader}>
-                  <TouchableOpacity
-                    style={styles.commentAuthor}
-                    onPress={() =>
-                      router.push(`/physicians/${comment.author.id}`)
-                    }
-                  >
-                    <Avatar
-                      name={comment.author.name}
-                      uri={comment.author.avatar}
-                      size="sm"
-                    />
-                    <View style={styles.commentAuthorInfo}>
-                      <Text
-                        style={[
-                          styles.commentAuthorName,
-                          { color: colors.text.primary },
-                        ]}
-                      >
-                        {comment.author.name}
-                      </Text>
-                      <Text
-                        style={[
-                          styles.commentTime,
-                          { color: colors.text.tertiary },
-                        ]}
-                      >
-                        {formatDateAndTime(comment.createdAt, 'date', locale)}
-                      </Text>
-                    </View>
-                  </TouchableOpacity>
-                  {comment.isAcceptedAnswer && (
-                    <View
-                      style={[
-                        styles.acceptedBadge,
-                        { backgroundColor: colors.success + '15' },
-                      ]}
-                    >
-                      <Ionicons
-                        name="checkmark-circle"
-                        size={14}
-                        color={colors.success}
-                      />
-                      <Text
-                        style={[styles.acceptedText, { color: colors.success }]}
-                      >
-                        {content('cases.accepted')}
-                      </Text>
-                    </View>
-                  )}
-                </View>
-                <Text
-                  style={[
-                    styles.commentContent,
-                    { color: colors.text.secondary },
-                  ]}
-                >
-                  {comment.replyToAuthorName && comment.replyToExcerpt ? (
-                    <Text
-                      style={[
-                        styles.quoteInline,
-                        {
-                          color: colors.text.tertiary,
-                          backgroundColor: colors.background.tertiary,
-                        },
-                      ]}
-                    >
-                      {`${comment.replyToAuthorName}: "${comment.replyToExcerpt}"\n`}
-                    </Text>
-                  ) : null}
-                  {comment.content}
-                </Text>
-                <CommentActions
-                  comment={comment}
-                  handleCommentLike={handleCommentLike}
-                  handleEditComment={handleEditComment}
-                  handleDeleteComment={handleDeleteComment}
-                  likesCount={likesCount}
-                  onReply={onReply}
-                  onReport={onReport}
-                  isLiked={isLiked}
-                  handleViewHistory={handleViewHistory}
-                />
-              </Card>
-            );
-          })(),
+          renderComment(comment),
         )}
       </View>
-
-      <CommentOrReplyEditor
-        caseOrDiscussionId={caseData.id}
-        replyOrCommentId={editingCommentId}
-        setReplyOrCommentId={setEditingCommentId}
-        setEditingContent={setEditingContent}
-        editingContent={editingContent}
-        onChanged={onCommentsChanged}
-        type="comment"
-      />
 
       {/* History modal */}
       <RevisionHistoryModal

@@ -2,6 +2,7 @@ import React from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { NewDiscussionLayoutProps } from './types';
 
@@ -13,6 +14,7 @@ function NewDiscussionLayout({
   footer,
 }: NewDiscussionLayoutProps) {
   const { colors } = useTheme();
+  const { isWide } = useResponsiveLayout();
 
   return (
     <KeyboardAvoidingView
@@ -25,15 +27,19 @@ function NewDiscussionLayout({
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
+          isWide ? styles.scrollContentWide : null,
           { paddingBottom: bottomInset + 100 },
         ]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {children}
+        <View style={[styles.content, isWide ? styles.contentWide : null]}>
+          {children}
+          {isWide ? footer : null}
+        </View>
       </ScrollView>
 
-      <View>{footer}</View>
+      {isWide ? null : <View>{footer}</View>}
     </KeyboardAvoidingView>
   );
 }

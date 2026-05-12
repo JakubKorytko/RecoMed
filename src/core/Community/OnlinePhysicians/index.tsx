@@ -3,6 +3,7 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { OnlinePhysiciansProps } from './types';
 
@@ -12,6 +13,7 @@ function OnlinePhysicians({
 }: OnlinePhysiciansProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
 
   const onlinePhysicians = physicians.filter((p) => p.isOnline);
 
@@ -21,13 +23,22 @@ function OnlinePhysicians({
 
   return (
     <View style={styles.section}>
-      <Text style={[styles.title, { color: colors.text.primary }]}>
+      <Text
+        style={[
+          styles.title,
+          isWide ? styles.titleWide : null,
+          { color: colors.text.primary },
+        ]}
+      >
         {content('chat.messages.onlineNow')}
       </Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.scroll}
+        contentContainerStyle={[
+          styles.scroll,
+          isWide ? styles.scrollWide : null,
+        ]}
       >
         {onlinePhysicians.map((physician) => (
           <TouchableOpacity

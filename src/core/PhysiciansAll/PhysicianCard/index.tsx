@@ -7,7 +7,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 import type { PhysicianCardProps } from './types';
 
-function PhysicianCard({ physician, onPress }: PhysicianCardProps) {
+function PhysicianCard({ physician, onPress, style }: PhysicianCardProps) {
   const { colors } = useTheme();
   const showExtendedProfile = shouldShowReputationSurfaces();
 
@@ -15,6 +15,7 @@ function PhysicianCard({ physician, onPress }: PhysicianCardProps) {
     <TouchableOpacity
       style={[
         styles.card,
+        style,
         {
           backgroundColor: colors.background.secondary,
           borderColor: colors.border.default,

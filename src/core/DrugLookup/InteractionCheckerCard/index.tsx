@@ -4,19 +4,35 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
+import type { ViewStyle } from 'react-native';
 
-function InteractionCheckerCard() {
+type InteractionCheckerCardProps = {
+  onPress?: () => void;
+  style?: ViewStyle;
+};
+
+function InteractionCheckerCard({
+  onPress,
+  style,
+}: InteractionCheckerCardProps) {
   const router = useRouter();
   const { colors } = useTheme();
+  const { isWide } = useResponsiveLayout();
   const { contentGroup } = useContent();
   const checker = contentGroup('drugLookup.interactionChecker');
+
+  const handlePress =
+    onPress ?? (() => router.push('/tools/interaction-checker'));
 
   return (
     <Card
       style={[
         styles.card,
+        isWide ? styles.cardWide : null,
+        style,
         {
           backgroundColor: colors.primary[500] + '10',
           borderColor: colors.primary[500] + '30',
@@ -39,8 +55,12 @@ function InteractionCheckerCard() {
         </View>
       </View>
       <TouchableOpacity
-        style={[styles.button, { backgroundColor: colors.primary[500] }]}
-        onPress={() => router.push('/tools/interaction-checker')}
+        style={[
+          styles.button,
+          isWide ? styles.buttonWide : null,
+          { backgroundColor: colors.primary[500] },
+        ]}
+        onPress={handlePress}
       >
         <Text style={styles.buttonText}>{checker.button}</Text>
         <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />

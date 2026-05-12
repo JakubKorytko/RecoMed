@@ -4,18 +4,21 @@ import { Text, View } from 'react-native';
 import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { PhysicianStatsProps } from './types';
 
 function PhysicianStats({ stats }: PhysicianStatsProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { isWide } = useResponsiveLayout();
   const showExtendedProfile = shouldShowReputationSurfaces();
 
   return (
     <View
       style={[
         styles.statsContainer,
+        isWide ? styles.statsContainerWide : null,
         {
           backgroundColor: colors.background.secondary,
           borderColor: colors.border.default,

@@ -4,6 +4,7 @@ const community = {
   searchPlaceholder: 'Szukaj dyskusji...',
   activePhysicians: 'Aktywni lekarze',
   seeAll: 'Zobacz wszystkich',
+  searchPhysicians: 'Baza lekarzy',
 } as const;
 
 export default community;

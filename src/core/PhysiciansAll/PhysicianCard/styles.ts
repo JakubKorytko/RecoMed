@@ -8,7 +8,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.lg,
-    marginBottom: Sizes.spacing.sm,
     borderWidth: 1,
   },
   info: {

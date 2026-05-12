@@ -3,12 +3,14 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { CATEGORY_KEYS } from '#app/DrugLookup/DrugList/helpers';
 import styles from './styles';
 import type { CategoriesGridProps } from './types';
 
 function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
   const { colors } = useTheme();
+  const { isWide } = useResponsiveLayout();
   const { contentGroup } = useContent();
   const categoryLabels = contentGroup('drugLookup.categories');
 
@@ -29,6 +31,7 @@ function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
           key={index}
           style={[
             styles.card,
+            isWide ? styles.cardWide : null,
             { backgroundColor: colors.background.secondary },
           ]}
           onPress={() => onCategorySelect(category.key)}

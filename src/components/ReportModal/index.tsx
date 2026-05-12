@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useContent } from '@src/context/ContentContext';
 import useSubmitReport from '@components/ReportModal/useSubmitReport';
 import styles from './styles';
@@ -21,6 +22,7 @@ function ReportModal({
   enableModerationActions = false,
 }: ReportModalProps) {
   const { colors } = useTheme();
+  const { isWide } = useResponsiveLayout();
   const { content, contentGroup } = useContent();
   const [selectedReason, setSelectedReason] = useState('');
   const [details, setDetails] = useState('');
@@ -67,11 +69,12 @@ function ReportModal({
       onRequestClose={handleClose}
     >
       <TouchableWithoutFeedback onPress={handleClose}>
-        <View style={styles.overlay}>
+        <View style={[styles.overlay, isWide ? styles.overlayWide : null]}>
           <TouchableWithoutFeedback>
             <View
               style={[
                 styles.container,
+                isWide ? styles.containerWide : null,
                 {
                   backgroundColor: colors.background.secondary,
                   borderColor: colors.border.default,

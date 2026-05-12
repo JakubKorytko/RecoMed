@@ -5,6 +5,7 @@ type OpenReportsProps = {
   canBan: boolean;
   banUser: BanUser;
   busyBanTargetId: number | null;
+  isWideLayout?: boolean;
 };
 
 export type { OpenReportsProps };
