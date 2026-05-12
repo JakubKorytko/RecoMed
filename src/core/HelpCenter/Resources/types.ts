@@ -1,7 +1,7 @@
-import type { useRouter } from 'expo-router';
+import type { Router } from 'expo-router';
 
 type ResourcesProps = {
-  router: ReturnType<typeof useRouter>;
+  router: Pick<Router, 'push'>;
 };
 
 export type { ResourcesProps };

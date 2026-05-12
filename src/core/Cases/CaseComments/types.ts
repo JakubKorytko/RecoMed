@@ -1,3 +1,4 @@
+import type { Dispatch, SetStateAction } from 'react';
 import type { APITypes } from '@api';
 
 type ReplyingTo = {
@@ -41,4 +42,36 @@ type CommentActionsProps = {
   handleViewHistory: (commentId: number) => Promise<void>;
 };
 
-export type { ReplyingTo, CaseCommentsProps, CommentActionsProps };
+type CommentThreadProps = {
+  comment: APITypes.Cases.CaseComment;
+  caseId: number;
+  depth?: number;
+  likedComments: Record<string, boolean>;
+  likeCounts: Record<string, number>;
+  editingCommentId: number | null;
+  editingContent: string;
+  setEditingCommentId: Dispatch<SetStateAction<number | null>>;
+  setEditingContent: Dispatch<SetStateAction<string>>;
+  onReply: (
+    commentId: string,
+    authorName: string,
+    commentContent: string,
+  ) => void;
+  onReport: (
+    targetType: 'case_comment',
+    targetId: number,
+    targetAuthorId?: number,
+  ) => void;
+  onCommentsChanged: () => Promise<void>;
+  handleCommentLike: (commentId: string) => Promise<void>;
+  handleEditComment: (commentId: number, currentContent: string) => void;
+  handleDeleteComment: (commentId: number) => void;
+  handleViewHistory: (commentId: number) => Promise<void>;
+};
+
+export type {
+  ReplyingTo,
+  CaseCommentsProps,
+  CommentActionsProps,
+  CommentThreadProps,
+};

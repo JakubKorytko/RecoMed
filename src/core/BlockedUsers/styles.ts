@@ -1,0 +1,76 @@
+import { StyleSheet } from 'react-native';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+
+const styles = StyleSheet.create({
+  widePage: { flex: 1 },
+  wideBody: {
+    flex: 1,
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingTop: Sizes.spacing.lg,
+  },
+  wideLayout: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: Sizes.spacing.xl,
+    minHeight: 0,
+    alignItems: 'stretch',
+  },
+  wideSidebar: {
+    flexBasis: 320,
+    flexGrow: 0,
+    flexShrink: 0,
+    alignSelf: 'flex-start',
+  },
+  summaryCard: { gap: Sizes.spacing.md },
+  summaryHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.sm,
+  },
+  summaryTitle: { fontSize: 18, fontWeight: '700' },
+  summaryText: { lineHeight: 20 },
+  summaryMetric: { ...Typography.headline.md },
+  wideMainScroll: { flex: 1, minHeight: 0, alignSelf: 'stretch' },
+  wideMainScrollContent: {
+    paddingBottom: Sizes.spacing.xl,
+    alignItems: 'flex-start',
+  },
+  listContent: {
+    paddingBottom: Sizes.spacing.lg,
+    gap: Sizes.spacing.sm,
+    width: '100%',
+  },
+  blockedRow: {
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    gap: Sizes.spacing.lg,
+    width: '100%',
+    maxWidth: 560,
+  },
+  blockedName: { flex: 1, minWidth: 0 },
+  unblockButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    flexShrink: 0,
+  },
+  compactListContent: { padding: 16, gap: 12 },
+  compactRow: {
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  compactName: { color: '#000', flex: 1 },
+  compactUnblockButton: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  emptyText: { ...Typography.body.md, color: '#666' },
+});
+
+export default styles;

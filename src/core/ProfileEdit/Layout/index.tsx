@@ -7,16 +7,13 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useProfileEdit } from '#app/ProfileEdit/Context';
 import SaveFooter from '#app/ProfileEdit/SaveFooter';
 import styles from './styles';
+import type { ProfileEditLayoutProps } from '#app/ProfileEdit/Layout/types';
 
 function ProfileEditLayout({
   children,
   showBack = true,
   showWideSaveAction = false,
-}: {
-  children: React.ReactNode;
-  showBack?: boolean;
-  showWideSaveAction?: boolean;
-}) {
+}: ProfileEditLayoutProps) {
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { labels, ui, actions, insetsBottom } = useProfileEdit();

@@ -9,7 +9,6 @@ function useResponsiveLayout() {
     width,
     layout,
     isWide: layout === 'wide',
-    isCompact: layout === 'compact',
     breakpoints: Breakpoints,
   };
 }

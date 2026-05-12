@@ -1,6 +1,6 @@
 import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { StrictMode } from 'react';
 import { APIStatus } from '@api';
@@ -10,19 +10,15 @@ import DataBankProvider, { useDataBank } from '@src/context/DataBankContext';
 import ContentProvider from '@src/context/ContentContext';
 import { NotificationsDrawerProvider } from '@src/context/NotificationsDrawerContext';
 import AuthGate from '@components/AuthGate';
-import PersistentNavBar from '@components/PersistentNavBar';
-import NotificationsDrawer from '#app/Notifications/NotificationsDrawer';
-import NotificationListener from '#app/Notifications/NotificationListener';
 import refs from '@src/refs';
 import useShortcut from '@src/utils/useShortcut/index.web';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
-import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import AuthenticatedShell from '#app/RootLayout/AuthenticatedShell';
 
 function RootLayoutContent() {
   const pathname = usePathname();
   const { isDarkMode, colors } = useTheme();
   const { currentUser, currentUserStatus } = useDataBank();
-  const { isWide } = useResponsiveLayout();
   const invokeModal = useDevSettingsModal();
   useShortcut(['ctrl', 'd'], invokeModal);
   const isAuthenticated =
@@ -187,31 +183,9 @@ function RootLayoutContent() {
     >
       <AuthGate />
       <StatusBar style={isDarkMode ? refs.theme.light : refs.theme.dark} />
-      {showPersistentNav ? (
-        <View
-          style={[
-            styles.authenticatedShell,
-            isWide
-              ? styles.authenticatedShellWide
-              : styles.authenticatedShellNarrow,
-          ]}
-        >
-          {isWide ? (
-            <>
-              <PersistentNavBar />
-              <View style={styles.authenticatedContent}>{rootStack}</View>
-            </>
-          ) : (
-            <>
-              <View style={styles.authenticatedContent}>{rootStack}</View>
-              <PersistentNavBar />
-            </>
-          )}
-          <NotificationsDrawer />
-        </View>
-      ) : (
-        rootStack
-      )}
+      <AuthenticatedShell showPersistentNav={showPersistentNav}>
+        {rootStack}
+      </AuthenticatedShell>
     </SafeAreaView>
   );
 }
@@ -225,7 +199,6 @@ function RootLayout() {
             <ThemeProvider>
               <NotificationsDrawerProvider>
                 <ModalProvider>
-                  <NotificationListener />
                   <RootLayoutContent />
                 </ModalProvider>
               </NotificationsDrawerProvider>
@@ -240,20 +213,6 @@ function RootLayout() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  authenticatedShell: {
-    flex: 1,
-  },
-  authenticatedShellWide: {
-    flexDirection: 'row',
-  },
-  authenticatedShellNarrow: {
-    flexDirection: 'column',
-  },
-  authenticatedContent: {
-    flex: 1,
-    minWidth: 0,
-    minHeight: 0,
   },
 });
 

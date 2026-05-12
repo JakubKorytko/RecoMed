@@ -1,0 +1,40 @@
+import { StyleSheet } from 'react-native';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+
+const styles = StyleSheet.create({
+  scrollView: { flex: 1 },
+  scrollContent: { paddingBottom: Sizes.spacing.xxxl },
+  contentInner: { width: '100%' },
+  contentInnerWide: {
+    width: '100%',
+    flex: 1,
+    minHeight: 0,
+    paddingHorizontal: Sizes.spacing.xxxl,
+    paddingTop: Sizes.spacing.xl,
+  },
+  widePage: { flex: 1, minHeight: 0 },
+  wideShell: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: Sizes.spacing.xxxl,
+  },
+  leftColumn: {
+    width: 420,
+    flexShrink: 0,
+    minWidth: 0,
+    alignSelf: 'flex-start',
+  },
+  rightColumn: { flex: 1, minWidth: 0, minHeight: 0, alignSelf: 'stretch' },
+  rightScrollView: { flex: 1, minHeight: 0 },
+  rightScrollContent: { flexGrow: 1, paddingBottom: Sizes.spacing.xxxl },
+  footerWide: {
+    ...Typography.body.sm,
+    textAlign: 'center',
+    marginTop: Sizes.spacing.lg,
+    marginBottom: Sizes.spacing.lg,
+  },
+});
+
+export default styles;

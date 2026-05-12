@@ -1,25 +1,14 @@
-import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import Button from '@components/Button';
-import InfoBanner from '@components/InfoBanner';
 import { useModal } from '@src/context/ModalContext';
-import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import Sizes from '@src/theme/sizes';
 import { callAPI } from '@api';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useSearchHandler from '#app/Drugs/useSearchHandler';
-import SearchSection from '#app/InteractionChecker/SearchSection';
-import SelectedDrugs from '#app/InteractionChecker/SelectedDrugs';
-import InteractionResults from '#app/InteractionChecker/InteractionResults';
+import InteractionCheckerWide from './Wide';
+import InteractionCheckerCompact from './Compact';
 import type { APITypes } from '@api';
+import type { InteractionCheckerPanelViewProps } from './types';
 
 type InteractionCheckerPanelProps = {
   embedded?: boolean;
@@ -31,9 +20,9 @@ function InteractionCheckerPanel({
   onBack,
 }: InteractionCheckerPanelProps) {
   const { colors } = useTheme();
-  const { isWide } = useResponsiveLayout();
   const { showModal } = useModal();
   const { content, contentGroup, language } = useContent();
+  const { isWide } = useResponsiveLayout();
 
   const [selectedDrugs, setSelectedDrugs] = useState<APITypes.Drugs.DrugInfo[]>(
     [],
@@ -215,203 +204,40 @@ function InteractionCheckerPanel({
     }
   };
 
-  return (
-    <View style={styles.container}>
-      {embedded ? (
-        <View
-          style={[
-            styles.embeddedHeader,
-            { borderBottomColor: colors.border.default },
-          ]}
-        >
-          <Text style={[styles.embeddedTitle, { color: colors.text.primary }]}>
-            {content('interactionChecker.title')}
-          </Text>
-          {onBack ? (
-            <TouchableOpacity onPress={onBack} hitSlop={10}>
-              <Ionicons name="close" size={24} color={colors.text.secondary} />
-            </TouchableOpacity>
-          ) : null}
-        </View>
-      ) : null}
+  const viewProps: InteractionCheckerPanelViewProps = {
+    embedded,
+    onBack,
+    colors,
+    content,
+    searchQuery: searchModel.query,
+    searching: searchModel.searching,
+    searchResults: searchModel.results,
+    selectedCategory: searchModel.category,
+    selectedDrugs,
+    checking,
+    interactions,
+    nonInteractionWarnings,
+    hasChecked,
+    interactionCheckNotice,
+    onSearch: (query) => {
+      setSearchModel((model) => ({ ...model, query }));
+    },
+    onCategorySelect: (category) => {
+      void handleCategorySelect(category);
+    },
+    onClearCategory: handleClearCategory,
+    onAddDrug: handleAddDrug,
+    onRemoveDrug: handleRemoveDrug,
+    onCheckInteractions: () => {
+      void handleCheckInteractions();
+    },
+  };
 
-      {isWide ? (
-        <View style={styles.wideTopSection}>
-          <View style={styles.wideBannerRow}>
-            <View style={styles.wideBannerItem}>
-              <InfoBanner
-                variant="info"
-                title={content('interactionChecker.howToUse.title')}
-                message={content('interactionChecker.howToUse.message')}
-                containerStyle={styles.instructionsCardWide}
-              />
-            </View>
-            <View style={styles.wideBannerItem}>
-              <InfoBanner
-                variant="warning"
-                title={content('interactionChecker.disclaimer.title')}
-                message={content('interactionChecker.disclaimer.message')}
-                containerStyle={styles.disclaimerCardWide}
-              />
-            </View>
-          </View>
-        </View>
-      ) : null}
+  if (isWide) {
+    return <InteractionCheckerWide {...viewProps} />;
+  }
 
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={[
-          styles.scrollContent,
-          embedded ? styles.scrollContentEmbedded : null,
-        ]}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-      >
-        {!isWide ? (
-          <InfoBanner
-            variant="info"
-            title={content('interactionChecker.howToUse.title')}
-            message={content('interactionChecker.howToUse.message')}
-            containerStyle={styles.instructionsCard}
-          />
-        ) : null}
-
-        <SearchSection
-          searchQuery={searchModel.query}
-          onSearch={(query) => {
-            setSearchModel((model) => ({ ...model, query }));
-          }}
-          searching={searchModel.searching}
-          searchResults={searchModel.results}
-          selectedCategory={searchModel.category}
-          onCategorySelect={(category) => void handleCategorySelect(category)}
-          onClearCategory={handleClearCategory}
-          onAddDrug={handleAddDrug}
-          selectedDrugIds={selectedDrugs.map((d) => d.id.toString())}
-        />
-
-        <SelectedDrugs
-          drugs={selectedDrugs}
-          onRemove={(id) => handleRemoveDrug(id)}
-        />
-
-        {selectedDrugs.length >= 2 && (
-          <Button
-            title={
-              checking
-                ? content('interactionChecker.checking')
-                : content('interactionChecker.checkInteractions')
-            }
-            onPress={() => {
-              void handleCheckInteractions();
-            }}
-            loading={checking}
-            fullWidth={!embedded || !isWide}
-            size="lg"
-            style={
-              embedded && isWide
-                ? { ...styles.checkButton, ...styles.checkButtonWide }
-                : styles.checkButton
-            }
-          />
-        )}
-
-        {interactionCheckNotice ? (
-          <InfoBanner
-            variant="info"
-            title={content('interactionChecker.quickCheck.title')}
-            message={interactionCheckNotice}
-            containerStyle={styles.quickCheckCard}
-          />
-        ) : null}
-
-        {hasChecked && (
-          <InteractionResults
-            interactions={interactions}
-            nonInteractionWarnings={nonInteractionWarnings}
-          />
-        )}
-
-        {!isWide ? (
-          <InfoBanner
-            variant="warning"
-            title={content('interactionChecker.disclaimer.title')}
-            message={content('interactionChecker.disclaimer.message')}
-            containerStyle={styles.disclaimerCard}
-          />
-        ) : null}
-      </ScrollView>
-    </View>
-  );
+  return <InteractionCheckerCompact {...viewProps} />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  embeddedHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: Sizes.spacing.lg,
-    paddingTop: Sizes.spacing.md,
-    paddingBottom: Sizes.spacing.sm,
-    borderBottomWidth: 1,
-  },
-  embeddedTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-  },
-  wideTopSection: {
-    paddingHorizontal: Sizes.spacing.lg,
-    paddingTop: Sizes.spacing.lg,
-    paddingBottom: Sizes.spacing.md,
-  },
-  wideBannerRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Sizes.spacing.md,
-    alignItems: 'flex-start',
-  },
-  wideBannerItem: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 320,
-    minWidth: 280,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    padding: Sizes.spacing.lg,
-    paddingBottom: Sizes.spacing.xxxl,
-  },
-  scrollContentEmbedded: {
-    paddingTop: Sizes.spacing.md,
-  },
-  instructionsCard: {
-    marginBottom: Sizes.spacing.lg,
-  },
-  instructionsCardWide: {
-    marginBottom: 0,
-    width: '100%',
-  },
-  checkButton: {
-    marginBottom: Sizes.spacing.xl,
-  },
-  checkButtonWide: {
-    alignSelf: 'flex-start',
-  },
-  quickCheckCard: {
-    marginBottom: Sizes.spacing.lg,
-  },
-  disclaimerCard: {
-    marginTop: Sizes.spacing.lg,
-  },
-  disclaimerCardWide: {
-    marginTop: 0,
-    width: '100%',
-  },
-});
 
 export default InteractionCheckerPanel;

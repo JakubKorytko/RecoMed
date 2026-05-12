@@ -1,0 +1,61 @@
+import { StyleSheet } from 'react-native';
+import Colors from '@src/theme/colors';
+import Sizes from '@src/theme/sizes';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background.primary,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: Sizes.spacing.xxxl,
+  },
+  searchContainer: {
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingTop: Sizes.spacing.md,
+    paddingBottom: Sizes.spacing.sm,
+  },
+  wideShell: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    minHeight: 0,
+    paddingHorizontal: Sizes.spacing.xxxl,
+    paddingTop: Sizes.spacing.xl,
+    gap: Sizes.spacing.xxxl,
+  },
+  wideSidebar: {
+    width: 360,
+    flexShrink: 0,
+    gap: Sizes.spacing.md,
+    alignSelf: 'flex-start',
+  },
+  searchContainerWide: {
+    paddingVertical: Sizes.spacing.sm,
+  },
+  wideScrollView: {
+    flex: 1,
+    minHeight: 0,
+  },
+  wideScrollContent: {
+    paddingBottom: Sizes.spacing.xxxl,
+  },
+  fab: {
+    position: 'absolute',
+    bottom: Sizes.spacing.xl,
+    right: Sizes.spacing.lg,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: Colors.primary[500],
+    justifyContent: 'center',
+    alignItems: 'center',
+    elevation: 8,
+    boxShadow: `0px 4px 8px 0px ${Colors.primary[500]}4D`,
+  },
+});
+
+export default styles;

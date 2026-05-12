@@ -1,18 +1,21 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Header from '@components/Header';
-import ApiStatusView from '@components/ApiStatusView';
-import ProfileHeader from '#app/Profile/ProfileHeader';
-import ProfileStats from '#app/Profile/ProfileStats';
-import ProfileBio from '#app/Profile/ProfileBio';
-import ProfileMenu from '#app/Profile/ProfileMenu';
 import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
-import Sizes from '@src/theme/sizes';
-import Typography from '@src/theme/typography';
 import { useModal } from '@src/context/ModalContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import { shouldShowVerificationSection } from '@src/utils/featureFlags';
+import { useDataBank } from '@src/context/DataBankContext';
+import { useAPI, callAPI } from '@api';
+import { getContent } from '@src/content';
+import Storage from '@src/Storage';
+import { useContent } from '@src/context/ContentContext';
+import values from '@src/values';
+import ProfileWide from '#app/Profile/Wide';
+import ProfileCompact from '#app/Profile/Compact';
+import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
 import {
   createDarkModeModal,
   createHandlePhotoUploadModal,
@@ -20,22 +23,14 @@ import {
   createNotificationModal,
   createSignOutModal,
 } from '#app/Profile/Modals/helpers';
-import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
-import { shouldShowVerificationSection } from '@src/utils/featureFlags';
-import { useDataBank } from '@src/context/DataBankContext';
-import { APIStatus, useAPI, callAPI } from '@api';
-import { getContent } from '@src/content';
-import Storage from '@src/Storage';
-import { useContent } from '@src/context/ContentContext';
-import values from '@src/values';
 import type { Language } from '@src/content/types';
+import type { ProfileScreenData } from '#app/Profile/types';
 
 function ProfileScreen() {
   const router = useRouter();
   const { isWide } = useResponsiveLayout();
   const { isDarkMode, toggleDarkMode, colors } = useTheme();
   const { changeLanguage, content, language } = useContent();
-
   const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();
   const { showModal } = useModal();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
@@ -147,177 +142,40 @@ function ProfileScreen() {
     });
   };
 
+  const profileData: ProfileScreenData = {
+    safeUser,
+    userStatus,
+    stats: stats ?? null,
+    statsStatus,
+    notificationsEnabled,
+    selectedLanguage,
+    isDarkMode,
+    showExtendedProfile,
+    onEditAvatar: handleEditAvatar,
+    onEditBio: handleEditBio,
+    onNotificationsToggle: handleNotificationsToggle,
+    onDarkModeToggle: handleDarkModeToggle,
+    onLanguageSelect: handleLanguageSelect,
+    onVerification: handleVerification,
+    onChangePassword: handleChangePassword,
+    onDeleteAccount: handleDeleteAccount,
+    onDataProtectionInfo: handleDataProtectionInfo,
+    onSignOut: handleSignOut,
+    footer: content('profile.footer'),
+    isWideLayout: isWide,
+  };
+
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
       <Header title={content('profile.title')} />
-
       {isWide ? (
-        <View style={styles.widePage}>
-          <View style={[styles.contentInner, styles.contentInnerWide]}>
-            <View style={styles.wideShell}>
-              <View style={styles.leftColumn}>
-                <ApiStatusView
-                  status={safeUser ? APIStatus.success : userStatus}
-                  placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
-                  placeholderContainerStyle={{
-                    paddingHorizontal: Sizes.spacing.lg,
-                  }}
-                >
-                  {safeUser ? (
-                    <ProfileHeader
-                      currentUser={safeUser}
-                      onEditAvatar={handleEditAvatar}
-                      alignLeft
-                    />
-                  ) : null}
-                </ApiStatusView>
-
-                <ApiStatusView
-                  status={safeUser ? APIStatus.success : userStatus}
-                  placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
-                  placeholderContainerStyle={{
-                    paddingHorizontal: Sizes.spacing.lg,
-                  }}
-                >
-                  {safeUser ? (
-                    <ProfileBio bio={safeUser.bio} onEdit={handleEditBio} />
-                  ) : null}
-                </ApiStatusView>
-
-                <ApiStatusView
-                  status={safeUser ? statsStatus : userStatus}
-                  placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
-                  placeholderContainerStyle={{
-                    paddingHorizontal: Sizes.spacing.lg,
-                  }}
-                >
-                  {stats ? <ProfileStats stats={stats} /> : null}
-                </ApiStatusView>
-
-                <Text
-                  style={[styles.footerWide, { color: colors.text.tertiary }]}
-                >
-                  {content('profile.footer')}
-                </Text>
-              </View>
-
-              <View style={styles.rightColumn}>
-                <ScrollView
-                  style={styles.rightScrollView}
-                  contentContainerStyle={styles.rightScrollContent}
-                  showsVerticalScrollIndicator={false}
-                >
-                  <ApiStatusView
-                    status={safeUser ? APIStatus.success : userStatus}
-                    placeholderItemStyle={{ minHeight: 260, borderRadius: 18 }}
-                    placeholderContainerStyle={{
-                      paddingHorizontal: Sizes.spacing.lg,
-                    }}
-                  >
-                    {safeUser ? (
-                      <ProfileMenu
-                        notificationsEnabled={notificationsEnabled}
-                        selectedLanguage={selectedLanguage}
-                        currentUserRole={safeUser.role}
-                        onNotificationsToggle={handleNotificationsToggle}
-                        onDarkModeToggle={handleDarkModeToggle}
-                        onLanguageSelect={handleLanguageSelect}
-                        onVerification={
-                          showExtendedProfile
-                            ? handleVerification
-                            : handleDataProtectionInfo
-                        }
-                        onChangePassword={handleChangePassword}
-                        onDeleteAccount={handleDeleteAccount}
-                        onDataProtectionInfo={handleDataProtectionInfo}
-                        onSignOut={handleSignOut}
-                        isWideLayout
-                        showFooter={false}
-                      />
-                    ) : null}
-                  </ApiStatusView>
-                </ScrollView>
-              </View>
-            </View>
-          </View>
-        </View>
+        <ProfileWide {...profileData} />
       ) : (
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-        >
-          <View style={styles.contentInner}>
-            <ApiStatusView
-              status={safeUser ? APIStatus.success : userStatus}
-              placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
-              placeholderContainerStyle={{
-                paddingHorizontal: Sizes.spacing.lg,
-              }}
-            >
-              {safeUser ? (
-                <ProfileHeader
-                  currentUser={safeUser}
-                  onEditAvatar={handleEditAvatar}
-                />
-              ) : null}
-            </ApiStatusView>
-            <ApiStatusView
-              status={safeUser ? statsStatus : userStatus}
-              placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
-              placeholderContainerStyle={{
-                paddingHorizontal: Sizes.spacing.lg,
-              }}
-            >
-              {stats ? <ProfileStats stats={stats} /> : null}
-            </ApiStatusView>
-
-            <ApiStatusView
-              status={safeUser ? APIStatus.success : userStatus}
-              placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
-              placeholderContainerStyle={{
-                paddingHorizontal: Sizes.spacing.lg,
-              }}
-            >
-              {safeUser ? (
-                <ProfileBio bio={safeUser.bio} onEdit={handleEditBio} />
-              ) : null}
-            </ApiStatusView>
-
-            <ApiStatusView
-              status={safeUser ? APIStatus.success : userStatus}
-              placeholderItemStyle={{ minHeight: 260, borderRadius: 18 }}
-              placeholderContainerStyle={{
-                paddingHorizontal: Sizes.spacing.lg,
-              }}
-            >
-              {safeUser ? (
-                <ProfileMenu
-                  notificationsEnabled={notificationsEnabled}
-                  selectedLanguage={selectedLanguage}
-                  currentUserRole={safeUser.role}
-                  onNotificationsToggle={handleNotificationsToggle}
-                  onDarkModeToggle={handleDarkModeToggle}
-                  onLanguageSelect={handleLanguageSelect}
-                  onVerification={
-                    showExtendedProfile
-                      ? handleVerification
-                      : handleDataProtectionInfo
-                  }
-                  onChangePassword={handleChangePassword}
-                  onDeleteAccount={handleDeleteAccount}
-                  onDataProtectionInfo={handleDataProtectionInfo}
-                  onSignOut={handleSignOut}
-                />
-              ) : null}
-            </ApiStatusView>
-          </View>
-        </ScrollView>
+        <ProfileCompact {...profileData} />
       )}
 
-      {/* Language Selection Modal */}
       <LanguageSelectionModal
         onClose={() => setLanguageModalVisible(false)}
         selectedLanguage={selectedLanguage}
@@ -332,58 +190,6 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background.primary,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: Sizes.spacing.xxxl,
-  },
-  contentInner: {
-    width: '100%',
-  },
-  contentInnerWide: {
-    width: '100%',
-    flex: 1,
-    minHeight: 0,
-    paddingHorizontal: Sizes.spacing.xxxl,
-    paddingTop: Sizes.spacing.xl,
-  },
-  widePage: {
-    flex: 1,
-    minHeight: 0,
-  },
-  wideShell: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    gap: Sizes.spacing.xxxl,
-  },
-  leftColumn: {
-    width: 420,
-    flexShrink: 0,
-    minWidth: 0,
-    alignSelf: 'flex-start',
-  },
-  rightColumn: {
-    flex: 1,
-    minWidth: 0,
-    minHeight: 0,
-    alignSelf: 'stretch',
-  },
-  rightScrollView: {
-    flex: 1,
-    minHeight: 0,
-  },
-  rightScrollContent: {
-    flexGrow: 1,
-    paddingBottom: Sizes.spacing.xxxl,
-  },
-  footerWide: {
-    ...Typography.body.sm,
-    textAlign: 'center',
-    marginTop: Sizes.spacing.lg,
-    marginBottom: Sizes.spacing.lg,
   },
 });
 

@@ -1,29 +1,17 @@
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import {
-  Linking,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-import InfoBanner from '@components/InfoBanner';
-import Card from '@components/Card';
+import { Linking, Platform, StyleSheet, View } from 'react-native';
 import Header from '@components/Header';
-import SearchBar from '@components/SearchBar';
-import SectionTitle from '@components/SectionTitle';
-import FAQItem from '#app/HelpCenter/FAQItem';
-import QuickActions from '#app/HelpCenter/QuickActions';
-import Resources from '#app/HelpCenter/Resources';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
-import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import Sizes from '@src/theme/sizes';
-import Typography from '@src/theme/typography';
+import Colors from '@src/theme/colors';
 import values from '@src/values';
+import HelpCenterWide from '#app/HelpCenter/Wide';
+import HelpCenterCompact from '#app/HelpCenter/Compact';
+import type { HelpCenterFAQ } from '#app/HelpCenter/types';
 
 function HelpCenterScreen() {
   const router = useRouter();
@@ -35,7 +23,9 @@ function HelpCenterScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
 
-  const faqData = Object.values(contentGroup('faq.questions'));
+  const faqData = Object.values(
+    contentGroup('faq.questions'),
+  ) as HelpCenterFAQ[];
   const mailDrafts = contentGroup('helpCenter.mailDrafts');
   const communityGuidelines = contentGroup('helpCenter.communityGuidelines');
   const emergency = contentGroup('helpCenter.emergency');
@@ -51,13 +41,11 @@ function HelpCenterScreen() {
   const userId = currentUser?.id;
 
   const openSupportEmail = async (subject: string, body: string) => {
-    const url = `mailto:${values.email.support}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
+    const url = `mailto:${values.email.support}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     await Linking.openURL(url);
   };
 
-  const handleContactSupport = () => {
+  const contactSupport = () => {
     void openSupportEmail(
       mailDrafts.supportSubject(userName),
       mailDrafts.supportBody({
@@ -71,7 +59,7 @@ function HelpCenterScreen() {
     );
   };
 
-  const handleReportBug = () => {
+  const reportBug = () => {
     void openSupportEmail(
       mailDrafts.bugSubject(userName),
       mailDrafts.bugBody({
@@ -85,7 +73,7 @@ function HelpCenterScreen() {
     );
   };
 
-  const handleFeatureRequest = () => {
+  const featureRequest = () => {
     void openSupportEmail(
       mailDrafts.featureSubject(userName),
       mailDrafts.featureBody({
@@ -99,7 +87,11 @@ function HelpCenterScreen() {
     );
   };
 
-  const handleCommunityGuidelines = () => {
+  const callEmergency = () => {
+    void Linking.openURL(`tel:${values.emergency.phone}`);
+  };
+
+  const communityGuidelinesHandler = () => {
     showModal({
       title: communityGuidelines.title,
       message: communityGuidelines.message,
@@ -122,197 +114,47 @@ function HelpCenterScreen() {
         showBack
         onBack={() => router.back()}
       />
-
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        {isWide ? (
-          <View style={styles.wideBody}>
-            <View style={styles.wideLayout}>
-              <View style={styles.wideSidebar}>
-                <View style={styles.searchContainer}>
-                  <SearchBar
-                    value={searchQuery}
-                    onChangeText={setSearchQuery}
-                    placeholder={content('helpCenter.searchPlaceholder')}
-                  />
-                </View>
-
-                <View style={styles.section}>
-                  <SectionTitle title={content('helpCenter.getHelp')} />
-                  <QuickActions
-                    onContactSupport={handleContactSupport}
-                    onReportBug={handleReportBug}
-                    onFeatureRequest={handleFeatureRequest}
-                    onCommunityGuidelines={handleCommunityGuidelines}
-                  />
-                </View>
-
-                <View style={styles.section}>
-                  <SectionTitle title={content('helpCenter.resources.title')} />
-                  <Resources router={router} />
-                </View>
-              </View>
-
-              <View style={styles.wideMain}>
-                <View style={styles.section}>
-                  <SectionTitle title={content('helpCenter.faq')} />
-                  <Card style={styles.faqCard}>
-                    {filteredFAQ.length === 0 ? (
-                      <Text
-                        style={[
-                          styles.noResults,
-                          { color: colors.text.tertiary },
-                        ]}
-                      >
-                        {content('helpCenter.noResults', searchQuery)}
-                      </Text>
-                    ) : (
-                      filteredFAQ.map((faq, index) => (
-                        <FAQItem
-                          key={index}
-                          question={faq.question}
-                          answer={faq.answer}
-                          isOpen={openFAQ === index}
-                          onToggle={() =>
-                            setOpenFAQ(openFAQ === index ? null : index)
-                          }
-                        />
-                      ))
-                    )}
-                  </Card>
-                </View>
-
-                <InfoBanner
-                  variant="error"
-                  title={emergency.title}
-                  message={emergency.message}
-                  actionLabel={emergency.call911}
-                  onAction={() => {
-                    void Linking.openURL(`tel:${values.emergency.phone}`);
-                  }}
-                />
-              </View>
-            </View>
-          </View>
-        ) : (
-          <>
-            <View style={styles.searchContainer}>
-              <SearchBar
-                value={searchQuery}
-                onChangeText={setSearchQuery}
-                placeholder={content('helpCenter.searchPlaceholder')}
-              />
-            </View>
-
-            <View style={styles.section}>
-              <SectionTitle title={content('helpCenter.getHelp')} />
-              <QuickActions
-                onContactSupport={handleContactSupport}
-                onReportBug={handleReportBug}
-                onFeatureRequest={handleFeatureRequest}
-                onCommunityGuidelines={handleCommunityGuidelines}
-              />
-            </View>
-
-            <View style={styles.section}>
-              <SectionTitle title={content('helpCenter.faq')} />
-              <Card style={styles.faqCard}>
-                {filteredFAQ.length === 0 ? (
-                  <Text
-                    style={[styles.noResults, { color: colors.text.tertiary }]}
-                  >
-                    {content('helpCenter.noResults', searchQuery)}
-                  </Text>
-                ) : (
-                  filteredFAQ.map((faq, index) => (
-                    <FAQItem
-                      key={index}
-                      question={faq.question}
-                      answer={faq.answer}
-                      isOpen={openFAQ === index}
-                      onToggle={() =>
-                        setOpenFAQ(openFAQ === index ? null : index)
-                      }
-                    />
-                  ))
-                )}
-              </Card>
-            </View>
-
-            <View style={styles.section}>
-              <SectionTitle title={content('helpCenter.resources.title')} />
-              <Resources router={router} />
-            </View>
-
-            <InfoBanner
-              variant="error"
-              title={emergency.title}
-              message={emergency.message}
-              actionLabel={emergency.call911}
-              onAction={() => {
-                void Linking.openURL(`tel:${values.emergency.phone}`);
-              }}
-            />
-          </>
-        )}
-      </ScrollView>
+      {isWide ? (
+        <HelpCenterWide
+          router={router}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          filteredFAQ={filteredFAQ}
+          openFAQ={openFAQ}
+          setOpenFAQ={setOpenFAQ}
+          contactSupport={contactSupport}
+          reportBug={reportBug}
+          featureRequest={featureRequest}
+          communityGuidelines={communityGuidelinesHandler}
+          emergencyTitle={emergency.title}
+          emergencyMessage={emergency.message}
+          emergencyCallLabel={emergency.call911}
+          callEmergency={callEmergency}
+        />
+      ) : (
+        <HelpCenterCompact
+          router={router}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          filteredFAQ={filteredFAQ}
+          openFAQ={openFAQ}
+          setOpenFAQ={setOpenFAQ}
+          contactSupport={contactSupport}
+          reportBug={reportBug}
+          featureRequest={featureRequest}
+          communityGuidelines={communityGuidelinesHandler}
+          emergencyTitle={emergency.title}
+          emergencyMessage={emergency.message}
+          emergencyCallLabel={emergency.call911}
+          callEmergency={callEmergency}
+        />
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    padding: Sizes.spacing.lg,
-    paddingBottom: Sizes.spacing.xxxl,
-  },
-  searchContainer: {
-    marginBottom: Sizes.spacing.lg,
-  },
-  section: {
-    marginBottom: Sizes.spacing.xl,
-  },
-  wideLayout: {
-    flexDirection: 'row',
-    gap: Sizes.spacing.xl,
-    alignItems: 'flex-start',
-  },
-  wideBody: {
-    marginTop: Sizes.spacing.lg,
-    paddingLeft: Sizes.spacing.lg,
-    paddingRight: Sizes.spacing.lg,
-  },
-  wideSidebar: {
-    flexBasis: 380,
-    flexGrow: 0,
-    flexShrink: 0,
-    gap: Sizes.spacing.lg,
-  },
-  wideMain: {
-    flex: 1,
-    minWidth: 0,
-    maxWidth: 820,
-    flexBasis: 820,
-    alignSelf: 'flex-start',
-    gap: Sizes.spacing.xl,
-  },
-  faqCard: {
-    padding: 0,
-    overflow: 'hidden',
-  },
-  noResults: {
-    ...Typography.body.md,
-    textAlign: 'center',
-    padding: Sizes.spacing.xl,
-  },
+  container: { flex: 1, backgroundColor: Colors.background.primary },
 });
 
 export default HelpCenterScreen;

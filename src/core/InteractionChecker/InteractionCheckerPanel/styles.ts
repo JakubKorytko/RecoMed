@@ -1,0 +1,73 @@
+import { StyleSheet } from 'react-native';
+import Sizes from '@src/theme/sizes';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  embeddedHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingTop: Sizes.spacing.md,
+    paddingBottom: Sizes.spacing.sm,
+    borderBottomWidth: 1,
+  },
+  embeddedTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  wideTopSection: {
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingTop: Sizes.spacing.lg,
+    paddingBottom: Sizes.spacing.md,
+  },
+  wideBannerRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Sizes.spacing.md,
+    alignItems: 'flex-start',
+  },
+  wideBannerItem: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 320,
+    minWidth: 280,
+  },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    padding: Sizes.spacing.lg,
+    paddingBottom: Sizes.spacing.xxxl,
+  },
+  scrollContentEmbedded: {
+    paddingTop: Sizes.spacing.md,
+  },
+  instructionsCard: {
+    marginBottom: Sizes.spacing.lg,
+  },
+  instructionsCardWide: {
+    marginBottom: 0,
+    width: '100%',
+  },
+  checkButton: {
+    marginBottom: Sizes.spacing.xl,
+  },
+  checkButtonWide: {
+    alignSelf: 'flex-start',
+  },
+  quickCheckCard: {
+    marginBottom: Sizes.spacing.lg,
+  },
+  disclaimerCard: {
+    marginTop: Sizes.spacing.lg,
+  },
+  disclaimerCardWide: {
+    marginTop: 0,
+    width: '100%',
+  },
+});
+
+export default styles;

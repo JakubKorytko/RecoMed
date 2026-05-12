@@ -1,0 +1,128 @@
+import { StyleSheet } from 'react-native';
+import Colors from '@src/theme/colors';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+
+const styles = StyleSheet.create({
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    padding: Sizes.spacing.lg,
+    paddingBottom: Sizes.spacing.xxxl,
+  },
+  widePage: {
+    flex: 1,
+  },
+  wideBody: {
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingTop: Sizes.spacing.lg,
+    flex: 1,
+  },
+  wideLayout: {
+    flexDirection: 'row',
+    alignItems: 'stretch',
+    gap: Sizes.spacing.xl,
+    flex: 1,
+    minHeight: 0,
+  },
+  wideSidebar: {
+    flexBasis: 360,
+    flexGrow: 0,
+    flexShrink: 0,
+    gap: Sizes.spacing.lg,
+    alignSelf: 'flex-start',
+  },
+  wideMainScroll: {
+    flex: 1,
+    minHeight: 0,
+    alignSelf: 'stretch',
+  },
+  wideMainScrollContent: {
+    paddingBottom: Sizes.spacing.xxxl,
+  },
+  wideMain: {
+    flex: 1,
+    minWidth: 0,
+    maxWidth: 900,
+  },
+  lastUpdated: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.xs,
+    marginBottom: Sizes.spacing.lg,
+  },
+  lastUpdatedText: {
+    ...Typography.body.sm,
+    color: Colors.text.tertiary,
+  },
+  introCard: {
+    marginBottom: Sizes.spacing.lg,
+    backgroundColor: Colors.primary[500] + '10',
+    borderColor: Colors.primary[500] + '30',
+    borderWidth: 1,
+  },
+  introText: {
+    ...Typography.body.md,
+    color: Colors.text.secondary,
+    lineHeight: 22,
+  },
+  policyCard: {
+    marginBottom: Sizes.spacing.md,
+  },
+  policyHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: Sizes.spacing.md,
+  },
+  policyIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: Sizes.borderRadius.md,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: Sizes.spacing.md,
+  },
+  policyTitle: {
+    ...Typography.title.md,
+    color: Colors.text.primary,
+  },
+  policyContent: {
+    ...Typography.body.md,
+    color: Colors.text.secondary,
+    lineHeight: 22,
+  },
+  contactCard: {
+    marginTop: Sizes.spacing.md,
+    backgroundColor: Colors.background.secondary,
+  },
+  contactHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.sm,
+  },
+  contactTitle: {
+    ...Typography.title.md,
+    color: Colors.text.primary,
+  },
+  contactText: {
+    ...Typography.body.md,
+    color: Colors.text.secondary,
+    marginBottom: Sizes.spacing.md,
+  },
+  contactInfo: {
+    gap: Sizes.spacing.sm,
+  },
+  contactLink: {
+    ...Typography.body.md,
+    color: Colors.primary[500],
+  },
+  contactAddress: {
+    ...Typography.body.sm,
+    color: Colors.text.tertiary,
+    lineHeight: 20,
+  },
+});
+
+export default styles;

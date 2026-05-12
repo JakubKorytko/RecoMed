@@ -1,32 +1,26 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import ImageViewerModal from '#app/CaseDetail/ImageViewerModal';
-import CaseManagementPanels from '#app/CaseDetail/CaseManagementPanels';
-import Sizes from '@src/theme/sizes';
-import { APIStatus, callAPI, useAPI } from '@api';
-import CaseNotFound from '#app/Cases/CaseNotFound';
-import CaseComments from '#app/Cases/CaseComments';
 import ReportModal from '@components/ReportModal';
+import CaseNotFound from '#app/Cases/CaseNotFound';
+import { APIStatus, callAPI, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
-import Colors from '@src/theme/colors';
 import useCaseHeaderActions from '#app/CaseNew/useCaseHeaderActions';
-import CaseDetails from '#app/Cases/CaseDetails';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useModal } from '@src/context/ModalContext';
+import CommentInput from '#app/Cases/CaseComments/CommentInput';
+import CaseDetails from '#app/Cases/CaseDetails';
+import CaseDetailWide from '#app/CaseDetail/Wide';
+import styles from '#app/CaseDetail/styles';
 import type { APITypes } from '@api';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
+import type { CaseDetailViewProps } from '#app/CaseDetail/types';
 
 type URLParams = {
   id: string;
@@ -64,7 +58,6 @@ function CaseDetailScreen() {
     caseId: id,
   });
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
-
   const [selectedImage, setSelectedImage] =
     useState<APITypes.Cases.CaseImage | null>(null);
   const [reportTarget, setReportTarget] = useState<{
@@ -133,95 +126,41 @@ function CaseDetailScreen() {
     router.push(`/case/recommendations/${id}`);
   };
 
+  if (caseStatus === APIStatus.success && !caseData) {
+    return <CaseNotFound />;
+  }
+
+  const viewProps: CaseDetailViewProps | null = caseData
+    ? {
+        caseData,
+        recommendations,
+        recommendationsStatus,
+        historyEvents,
+        historyStatus,
+        replyingTo,
+        setReplyingTo,
+        setSelectedImage,
+        setReportTarget,
+        refreshCase,
+        refreshRecommendations,
+        onApproveRecommendation,
+        onStateTransition,
+        onOpenRecommendations: openRecommendations,
+      }
+    : null;
+
   let caseContent: React.ReactNode = null;
-  if (caseData) {
+  if (caseData && viewProps) {
     if (isWide) {
-      caseContent = (
-        <View style={styles.wideLayout}>
-          <View style={styles.primaryColumn}>
-            <CaseDetails
-              caseData={caseData}
-              refreshCase={refreshCase}
-              recommendations={recommendations}
-              recommendationsStatus={recommendationsStatus}
-              refreshRecommendations={refreshRecommendations}
-              setReportTarget={setReportTarget}
-              setSelectedImage={setSelectedImage}
-              setReplyingTo={setReplyingTo}
-              showManagementPanels={false}
-              showCommentsSection={false}
-            />
-
-            <View
-              style={[
-                styles.panelSurface,
-                {
-                  backgroundColor: colors.background.secondary,
-                  borderColor: colors.border.default,
-                },
-              ]}
-            >
-              <CaseComments
-                caseData={caseData}
-                onReply={(
-                  commentId: string,
-                  authorName: string,
-                  commentContent: string,
-                ) => {
-                  setReplyingTo({
-                    id: commentId,
-                    name: authorName,
-                    content: commentContent,
-                  });
-                }}
-                onReport={(targetType, targetId, targetAuthorId) =>
-                  setReportTarget({
-                    targetType,
-                    targetId,
-                    targetAuthorId,
-                  })
-                }
-                onCommentsChanged={refreshCase}
-              />
-
-              <CaseComments.Input
-                replyingTo={replyingTo}
-                clearReplyingTo={() => setReplyingTo(null)}
-                onCommentPosted={refreshCase}
-              />
-            </View>
-          </View>
-
-          <View
-            style={[
-              styles.secondaryColumn,
-              {
-                backgroundColor: colors.background.secondary,
-                borderColor: colors.border.default,
-              },
-            ]}
-          >
-            <CaseManagementPanels
-              caseData={caseData}
-              historyEvents={historyEvents}
-              historyStatus={historyStatus}
-              recommendations={recommendations}
-              recommendationsStatus={recommendationsStatus}
-              onApproveRecommendation={onApproveRecommendation}
-              onStateTransition={onStateTransition}
-              onOpenRecommendations={openRecommendations}
-            />
-          </View>
-        </View>
-      );
+      caseContent = <CaseDetailWide {...viewProps} />;
     } else {
       caseContent = (
         <CaseDetails
           caseData={caseData}
           refreshCase={refreshCase}
+          refreshRecommendations={refreshRecommendations}
           recommendations={recommendations}
           recommendationsStatus={recommendationsStatus}
-          refreshRecommendations={refreshRecommendations}
           setReportTarget={setReportTarget}
           setSelectedImage={setSelectedImage}
           setReplyingTo={setReplyingTo}
@@ -229,10 +168,6 @@ function CaseDetailScreen() {
         />
       );
     }
-  }
-
-  if (caseStatus === APIStatus.success && !caseData) {
-    return <CaseNotFound />;
   }
 
   return (
@@ -264,9 +199,8 @@ function CaseDetailScreen() {
         </ApiStatusView>
       </ScrollView>
 
-      {/* Comment Input */}
       {caseData && !isWide ? (
-        <CaseComments.Input
+        <CommentInput
           replyingTo={replyingTo}
           clearReplyingTo={() => setReplyingTo(null)}
           onCommentPosted={refreshCase}
@@ -289,56 +223,5 @@ function CaseDetailScreen() {
     </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.background.primary,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    padding: Sizes.spacing.lg,
-    paddingBottom: 100,
-  },
-  scrollContentWide: {
-    padding: Sizes.spacing.xl,
-    paddingBottom: Sizes.spacing.xxl,
-  },
-  wideLayout: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-start',
-    gap: Sizes.spacing.xl,
-    width: '100%',
-    maxWidth: 1440,
-    alignSelf: 'center',
-  },
-  primaryColumn: {
-    flexGrow: 1.6,
-    flexShrink: 1,
-    flexBasis: 560,
-    minWidth: 520,
-  },
-  secondaryColumn: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 360,
-    minWidth: 360,
-    alignSelf: 'flex-start',
-    borderWidth: 1,
-    borderRadius: Sizes.borderRadius.lg,
-    padding: Sizes.spacing.md,
-    gap: Sizes.spacing.md,
-  },
-  panelSurface: {
-    width: '100%',
-    borderWidth: 1,
-    borderRadius: Sizes.borderRadius.lg,
-    padding: Sizes.spacing.md,
-    gap: Sizes.spacing.md,
-  },
-});
 
 export default CaseDetailScreen;

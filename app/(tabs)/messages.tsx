@@ -1,29 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import {
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import Header from '@components/Header';
-import ApiStatusView from '@components/ApiStatusView';
-import SearchBar from '@components/SearchBar';
-import OnlinePhysicians from '#app/Community/OnlinePhysicians';
 import NewMessageModal from '#app/Community/NewMessageModal';
-import ConversationsView from '#app/Community/ConversationsView';
-import ChatThread from '#app/Chat/ChatThread';
-import EmptyState from '@components/EmptyState';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import Colors from '@src/theme/colors';
-import Sizes from '@src/theme/sizes';
 import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { APIStatus, callAPI, useAPI } from '@api';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
+import MessagesWide from '#app/Messages/Wide';
+import MessagesCompact from '#app/Messages/Compact';
+import styles from '#app/Messages/styles';
 import type { APITypes } from '@api';
 
 function MessagesScreen() {
@@ -155,172 +144,47 @@ function MessagesScreen() {
       />
 
       {isWide ? (
-        <View style={styles.wideShell}>
-          <View style={styles.wideSidebar}>
-            <ScrollView
-              style={styles.wideSidebarScroll}
-              contentContainerStyle={styles.wideSidebarScrollContent}
-              showsVerticalScrollIndicator={false}
-              refreshControl={
-                <RefreshControl
-                  refreshing={refreshing}
-                  onRefresh={() => {
-                    void onRefresh();
-                  }}
-                  tintColor={colors.primary[500]}
-                />
-              }
-            >
-              <View style={styles.searchContainerWide}>
-                <SearchBar
-                  value={searchQuery}
-                  onChangeText={setSearchQuery}
-                  placeholder={content('chat.messages.searchConversations')}
-                />
-              </View>
-
-              {showExtendedProfile && (
-                <ApiStatusView
-                  status={physiciansStatus}
-                  placeholderItemStyle={{
-                    width: 136,
-                    minHeight: 72,
-                    borderRadius: 14,
-                  }}
-                  placeholderContainerStyle={{
-                    paddingHorizontal: Sizes.spacing.lg,
-                  }}
-                  placeholderListStyle={{ flexDirection: 'row' }}
-                  placeholderGap={Sizes.spacing.sm}
-                  placeholderCount={4}
-                >
-                  <OnlinePhysicians
-                    physicians={physicians}
-                    onPhysicianPress={(physician) => {
-                      void handleNewConversation(physician);
-                    }}
-                  />
-                </ApiStatusView>
-              )}
-
-              <ApiStatusView
-                status={currentUser ? conversationsStatus : currentUserStatus}
-                placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
-                placeholderContainerStyle={{
-                  paddingHorizontal: 0,
-                }}
-                placeholderCount={5}
-              >
-                {currentUser ? (
-                  <ConversationsView
-                    conversations={conversations}
-                    searchQuery={searchQuery}
-                    currentUser={currentUser}
-                    activeConversationId={selectedConversationId ?? undefined}
-                    onConversationPress={(conversation) => {
-                      openConversation(conversation.id.toString());
-                    }}
-                  />
-                ) : null}
-              </ApiStatusView>
-            </ScrollView>
-          </View>
-
-          <View style={styles.wideChatPane}>
-            <View
-              style={[
-                styles.wideChatCard,
-                { backgroundColor: colors.background.secondary },
-              ]}
-            >
-              {selectedConversationId ? (
-                <ChatThread
-                  conversationId={selectedConversationId}
-                  embedded
-                  onBack={() => {
-                    router.replace('/(tabs)/messages');
-                  }}
-                />
-              ) : (
-                <EmptyState
-                  icon="chatbubbles-outline"
-                  title={content('chat.messages.conversations')}
-                  description={content('chat.startConversation')}
-                />
-              )}
-            </View>
-          </View>
-        </View>
+        <MessagesWide
+          conversations={conversations}
+          conversationsStatus={conversationsStatus}
+          currentUser={currentUser}
+          currentUserStatus={currentUserStatus}
+          physicians={physicians}
+          physiciansStatus={physiciansStatus}
+          refreshing={refreshing}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          selectedConversationId={selectedConversationId}
+          showExtendedProfile={showExtendedProfile}
+          onRefresh={onRefresh}
+          openConversation={openConversation}
+          handleNewConversation={handleNewConversation}
+          onWideBack={() => {
+            router.replace('/(tabs)/messages');
+          }}
+        />
       ) : (
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={() => {
-                void onRefresh();
-              }}
-              tintColor={colors.primary[500]}
-            />
-          }
-        >
-          {/* Search */}
-          <View style={styles.searchContainer}>
-            <SearchBar
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              placeholder={content('chat.messages.searchConversations')}
-            />
-          </View>
-
-          {/* Online Physicians */}
-          {showExtendedProfile && (
-            <ApiStatusView
-              status={physiciansStatus}
-              placeholderItemStyle={{
-                width: 136,
-                minHeight: 72,
-                borderRadius: 14,
-              }}
-              placeholderContainerStyle={{
-                paddingHorizontal: 0,
-              }}
-              placeholderListStyle={{ flexDirection: 'row' }}
-              placeholderGap={Sizes.spacing.sm}
-              placeholderCount={4}
-            >
-              <OnlinePhysicians
-                physicians={physicians}
-                onPhysicianPress={(physician) => {
-                  void handleNewConversation(physician);
-                }}
-              />
-            </ApiStatusView>
-          )}
-
-          {/* Conversations */}
-          <ApiStatusView
-            status={currentUser ? conversationsStatus : currentUserStatus}
-            placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
-            placeholderContainerStyle={{
-              paddingHorizontal: Sizes.spacing.lg,
-            }}
-            placeholderCount={5}
-          >
-            {currentUser ? (
-              <ConversationsView
-                conversations={conversations}
-                searchQuery={searchQuery}
-                currentUser={currentUser}
-              />
-            ) : null}
-          </ApiStatusView>
-        </ScrollView>
+        <MessagesCompact
+          conversations={conversations}
+          conversationsStatus={conversationsStatus}
+          currentUser={currentUser}
+          currentUserStatus={currentUserStatus}
+          physicians={physicians}
+          physiciansStatus={physiciansStatus}
+          refreshing={refreshing}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          selectedConversationId={selectedConversationId}
+          showExtendedProfile={showExtendedProfile}
+          onRefresh={onRefresh}
+          openConversation={openConversation}
+          handleNewConversation={handleNewConversation}
+          onWideBack={() => {
+            router.replace('/(tabs)/messages');
+          }}
+        />
       )}
 
-      {/* Floating Action Button */}
       {!isWide ? (
         <TouchableOpacity
           style={[
@@ -346,76 +210,5 @@ function MessagesScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.background.primary,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingBottom: Sizes.spacing.xxxl,
-  },
-  wideShell: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    minHeight: 0,
-    gap: Sizes.spacing.xxxl,
-    paddingHorizontal: Sizes.spacing.xxxl,
-    paddingTop: Sizes.spacing.xl,
-  },
-  wideSidebar: {
-    width: 420,
-    flexShrink: 0,
-    minHeight: 0,
-  },
-  wideSidebarScroll: {
-    flex: 1,
-    minHeight: 0,
-  },
-  wideSidebarScrollContent: {
-    paddingBottom: Sizes.spacing.xxxl,
-  },
-  searchContainerWide: {
-    paddingBottom: Sizes.spacing.sm,
-  },
-  wideChatPane: {
-    flex: 1,
-    minWidth: 0,
-    minHeight: 0,
-    paddingBottom: Sizes.spacing.lg,
-  },
-  wideChatCard: {
-    flex: 1,
-    borderRadius: Sizes.borderRadius.lg,
-    overflow: 'hidden',
-    minHeight: 0,
-  },
-  fabWide: {
-    left: Sizes.spacing.xxxl,
-    right: 'auto',
-  },
-  searchContainer: {
-    paddingHorizontal: Sizes.spacing.lg,
-    paddingTop: Sizes.spacing.md,
-    paddingBottom: Sizes.spacing.sm,
-  },
-  fab: {
-    position: 'absolute',
-    bottom: Sizes.spacing.xl,
-    right: Sizes.spacing.lg,
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: Colors.primary[500],
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 8,
-    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.3)',
-  },
-});
 
 export default MessagesScreen;

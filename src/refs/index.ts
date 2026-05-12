@@ -127,6 +127,7 @@ const refs = {
     'FACR',
     'FAAP',
   ),
+  layout: ref('wide', 'compact'),
 } as const satisfies RefType;
 
 export default refs;
