@@ -106,9 +106,8 @@ function DrugLookupPanel({
       setSearchModel((model) => ({ ...model, results: results ?? [] }));
     } catch (error) {
       console.error('Error fetching category:', error);
-    } finally {
-      setSearchModel((model) => ({ ...model, searching: false }));
     }
+    setSearchModel((model) => ({ ...model, searching: false }));
   };
 
   const handleBackFromCategory = () => {

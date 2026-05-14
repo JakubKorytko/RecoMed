@@ -1,5 +1,5 @@
 import { useRouter, usePathname } from 'expo-router';
-import React, { useMemo } from 'react';
+import React from 'react';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import PersistentNavBarWide from './Wide';
@@ -18,46 +18,43 @@ function PersistentNavBar() {
   const { isWide } = useResponsiveLayout();
   const normalizedPathname = normalizePathname(pathname);
 
-  const items = useMemo<NavItem[]>(
-    () => [
-      {
-        key: 'home',
-        label: content('common.home'),
-        icon: 'home-outline',
-        activeIcon: 'home',
-        target: '/(tabs)',
-      },
-      {
-        key: 'community',
-        label: content('common.community'),
-        icon: 'people-outline',
-        activeIcon: 'people',
-        target: '/(tabs)/community',
-      },
-      {
-        key: 'cases',
-        label: content('common.cases'),
-        icon: 'folder-outline',
-        activeIcon: 'folder',
-        target: '/(tabs)/cases',
-      },
-      {
-        key: 'messages',
-        label: content('common.messages'),
-        icon: 'chatbubbles-outline',
-        activeIcon: 'chatbubbles',
-        target: '/(tabs)/messages',
-      },
-      {
-        key: 'profile',
-        label: content('common.profile'),
-        icon: 'person-outline',
-        activeIcon: 'person',
-        target: '/(tabs)/profile',
-      },
-    ],
-    [content],
-  );
+  const items: NavItem[] = [
+    {
+      key: 'home',
+      label: content('common.home'),
+      icon: 'home-outline',
+      activeIcon: 'home',
+      target: '/(tabs)',
+    },
+    {
+      key: 'community',
+      label: content('common.community'),
+      icon: 'people-outline',
+      activeIcon: 'people',
+      target: '/(tabs)/community',
+    },
+    {
+      key: 'cases',
+      label: content('common.cases'),
+      icon: 'folder-outline',
+      activeIcon: 'folder',
+      target: '/(tabs)/cases',
+    },
+    {
+      key: 'messages',
+      label: content('common.messages'),
+      icon: 'chatbubbles-outline',
+      activeIcon: 'chatbubbles',
+      target: '/(tabs)/messages',
+    },
+    {
+      key: 'profile',
+      label: content('common.profile'),
+      icon: 'person-outline',
+      activeIcon: 'person',
+      target: '/(tabs)/profile',
+    },
+  ];
 
   const activeItem = items.find((item) => {
     switch (item.key) {
@@ -95,44 +92,43 @@ function PersistentNavBar() {
     }
   });
 
-  const footerAction = useMemo<FooterAction | null>(() => {
-    const actions: FooterAction[] = [
-      {
-        icon: 'add',
-        target: '/case/new',
-        accessibilityLabel: content('home.newCase'),
-      },
-      {
-        icon: 'chatbubble-ellipses',
-        target: '/messages?compose=1',
-        accessibilityLabel: content('chat.messages.newMessage'),
-      },
-      {
-        icon: 'add',
-        target: '/discussion/new',
-        accessibilityLabel: content('discussions.new.title'),
-      },
-    ];
+  const actions: FooterAction[] = [
+    {
+      icon: 'add',
+      target: '/case/new',
+      accessibilityLabel: content('home.newCase'),
+    },
+    {
+      icon: 'chatbubble-ellipses',
+      target: '/messages?compose=1',
+      accessibilityLabel: content('chat.messages.newMessage'),
+    },
+    {
+      icon: 'add',
+      target: '/discussion/new',
+      accessibilityLabel: content('discussions.new.title'),
+    },
+  ];
 
-    const activeAction = actions.find((action) => {
-      if (action.target === '/case/new')
-        return (
-          normalizedPathname === '/cases' ||
-          normalizedPathname.startsWith('/case/')
-        );
-      if (action.target === '/messages?compose=1')
-        return (
-          normalizedPathname === '/messages' ||
-          normalizedPathname.startsWith('/messages/')
-        );
+  const activeAction = actions.find((action) => {
+    if (action.target === '/case/new')
       return (
-        normalizedPathname === '/community' ||
-        normalizedPathname.startsWith('/discussion/') ||
-        normalizedPathname.startsWith('/physicians/')
+        normalizedPathname === '/cases' ||
+        normalizedPathname.startsWith('/case/')
       );
-    });
-    return activeAction ?? null;
-  }, [content, normalizedPathname]);
+    if (action.target === '/messages?compose=1')
+      return (
+        normalizedPathname === '/messages' ||
+        normalizedPathname.startsWith('/messages/')
+      );
+    return (
+      normalizedPathname === '/community' ||
+      normalizedPathname.startsWith('/discussion/') ||
+      normalizedPathname.startsWith('/physicians/')
+    );
+  });
+
+  const footerAction = activeAction ?? null;
 
   const onItemPress = (target: string) => {
     if (normalizedPathname !== target) {

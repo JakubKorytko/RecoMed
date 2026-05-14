@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import APIStatus from './status';
 import callAPI from './callAPI';
 import type { EmptyObject } from 'type-fest';
@@ -12,6 +12,7 @@ type APIHookBaseOptions<T extends keyof APIMethods> = APIParams<T> & {
 
 type APIHookBaseOptionsWithPlaceholder<T extends keyof APIMethods> =
   APIHookBaseOptions<T> & {
+    // eslint-disable-next-line no-restricted-syntax -- Placeholder must match API success payload for arbitrary `T`.
     placeholder: NonNullable<Awaited<ReturnType<APIMethods[T]>>>;
   };
 
@@ -23,6 +24,7 @@ type WeakAPIHookOptions<T extends keyof APIMethods> = WithUndefined<
 
 type WeakAPIHookOptionsWithPlaceholder<T extends keyof APIMethods> =
   WeakAPIHookOptions<T> & {
+    // eslint-disable-next-line no-restricted-syntax -- Placeholder must match API success payload for arbitrary `T`.
     placeholder: NonNullable<Awaited<ReturnType<APIMethods[T]>>>;
   };
 
@@ -109,7 +111,7 @@ type OptionsArg<T extends keyof APIMethods, O> =
  *
  * Overload rules:
  * - `options` are optional only when the API params are an empty object.
- * - If `placeholder` is provided, `value` is non-nullable.
+ * - If `placeholder` is provided, `value` is non-nullable at the type level.
  * - If `weak: true`, the request is deferred until params are fully defined.
  *
  * Usage examples:
@@ -176,42 +178,53 @@ function useAPI<const T extends keyof APIMethods>(
     };
   });
 
-  const fetchData = async () => {
-    // In weak mode, do nothing until all params are defined.
-    if (weak && hasUndefinedParams(requestParams)) {
-      setData({
-        value: (placeholder ?? null) as APIValue<T>,
-        status: APIStatus.idle,
-      });
-      return;
-    }
+  const runLatestRef = useRef<(() => Promise<void>) | undefined>(undefined);
 
-    // Mark as loading, then perform the request.
-    setData((prev) => ({
-      value: prev.value,
-      status: APIStatus.loading,
-    }));
-    const result = await callAPI(
-      api,
-      requestParams as Parameters<APIMethods[T]>[0],
-    );
-    // If the request failed, keep the previous placeholder/value fallback.
-    const status = mapStatusForError(api, result);
-    setData({
-      value:
-        status === APIStatus.success
-          ? result.value
-          : ((placeholder ?? result.value ?? null) as APIValue<T>),
-      status,
-    });
-  };
-
-  // Auto-fire on mount (and keep manual refresh available).
   useEffect(() => {
-    void fetchData();
-  }, [api, weak, paramsKey]);
+    const run = async () => {
+      // In weak mode, do nothing until all params are defined.
+      if (weak && hasUndefinedParams(requestParams)) {
+        setData({
+          value: (placeholder ?? null) as APIValue<T>,
+          status: APIStatus.idle,
+        });
+        return;
+      }
 
-  return { value: data.value, status: data.status, refresh: fetchData };
+      // Mark as loading, then perform the request.
+      setData((prev) => ({
+        value: prev.value,
+        status: APIStatus.loading,
+      }));
+      const result = await callAPI(
+        api,
+        requestParams as Parameters<APIMethods[T]>[0],
+      );
+      // If the request failed, keep the previous placeholder/value fallback.
+      const status = mapStatusForError(api, result);
+      setData({
+        value:
+          status === APIStatus.success
+            ? result.value
+            : ((placeholder ?? result.value ?? null) as APIValue<T>),
+        status,
+      });
+    };
+
+    runLatestRef.current = run;
+    void run();
+  }, [api, placeholder, requestParams, weak, paramsKey]);
+
+  return {
+    value: data.value,
+    status: data.status,
+    refresh: () => {
+      const run = runLatestRef.current;
+      if (run) {
+        void run();
+      }
+    },
+  };
 }
 
 export default useAPI;

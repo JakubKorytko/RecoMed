@@ -122,7 +122,14 @@ function useProfileEditActions({
                 setPhotoUploading(false);
                 setPhotoUploadProgress(1);
                 if (result.status !== 'ok') {
-                  throw new Error('Avatar upload failed');
+                  showModal({
+                    title: content('common.uploadFailedTitle'),
+                    message: content('common.uploadFailedMessage'),
+                    icon: 'alert-circle-outline',
+                    iconColor: colors.error,
+                    buttons: [{ text: content('common.ok'), primary: true }],
+                  });
+                  return;
                 }
                 showModal({
                   title: modals.photoUpdated,

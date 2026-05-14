@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-restricted-imports -- FlatList needs an imperative ref to scroll to the latest message.
 import React, { useRef } from 'react';
 import { FlatList } from 'react-native';
 import ApiStatusView from '@components/ApiStatusView';

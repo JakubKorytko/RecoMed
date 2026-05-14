@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import { APIStatus, callAPI } from '@api';
 import ReplyItem from '#app/DiscussionDetail/ReplyItem';
@@ -16,6 +16,30 @@ import type {
   LocalLikeState,
 } from './types';
 
+const getThreadedReplies = (
+  discussion: APITypes.Discussions.Discussion | null | undefined,
+) => {
+  if (!discussion) {
+    return [];
+  }
+  const nodes = new Map<number, ThreadedReply>();
+  const roots: ThreadedReply[] = [];
+  discussion.replies.forEach((reply) =>
+    nodes.set(reply.id, { ...reply, children: [] }),
+  );
+  discussion.replies.forEach((reply) => {
+    const node = nodes.get(reply.id);
+    if (!node) return;
+    const parentId = reply.parent ?? null;
+    if (parentId !== null && nodes.has(parentId)) {
+      nodes.get(parentId)?.children.push(node);
+      return;
+    }
+    roots.push(node);
+  });
+  return roots;
+};
+
 function useDiscussionDetailData({
   discussion,
   currentUserId,
@@ -31,27 +55,7 @@ function useDiscussionDetailData({
   const { content } = useContent();
   const { showModal } = useModal();
 
-  const threadedReplies = useMemo<ThreadedReply[]>(() => {
-    if (!discussion) {
-      return [];
-    }
-    const nodes = new Map<number, ThreadedReply>();
-    const roots: ThreadedReply[] = [];
-    discussion.replies.forEach((reply) =>
-      nodes.set(reply.id, { ...reply, children: [] }),
-    );
-    discussion.replies.forEach((reply) => {
-      const node = nodes.get(reply.id);
-      if (!node) return;
-      const parentId = reply.parent ?? null;
-      if (parentId !== null && nodes.has(parentId)) {
-        nodes.get(parentId)?.children.push(node);
-        return;
-      }
-      roots.push(node);
-    });
-    return roots;
-  }, [discussion]);
+  const threadedReplies = getThreadedReplies(discussion);
 
   if (!discussion) {
     return { bodyProps: null };

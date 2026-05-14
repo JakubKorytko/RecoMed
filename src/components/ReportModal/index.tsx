@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Modal,
   Text,
@@ -33,10 +33,7 @@ function ReportModal({
 
   const submitReport = useSubmitReport(reportTarget);
 
-  const reasons = useMemo(
-    () => Object.values(contentGroup('common.reportReasons')),
-    [contentGroup],
-  );
+  const reasons = Object.values(contentGroup('common.reportReasons'));
 
   const reset = () => {
     setSelectedReason('');

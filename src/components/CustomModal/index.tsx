@@ -32,6 +32,7 @@ const CustomModal = ({
   const resolvedButtons = buttons ?? [
     { text: content('common.ok'), style: 'default' },
   ];
+  const createSwitchKey = (index: number) => `switch-${index}`;
 
   const handleButtonPress = (button: ModalButton) => {
     onClose();
@@ -43,7 +44,8 @@ const CustomModal = ({
 
   const [switchesState, setSwitchesState] = useState<SwitchesState>(
     switches?.reduce((acc, switchItem, index) => {
-      acc[`switch-${index}`] = switchItem.initialValue;
+      const key = createSwitchKey(index);
+      acc[key] = switchItem.initialValue;
       return acc;
     }, {} as SwitchesState) || {},
   );
@@ -133,14 +135,13 @@ const CustomModal = ({
                       </Text>
                     </View>
                     <Switch
-                      value={switchesState[`switch-${index}`]}
+                      value={switchesState[createSwitchKey(index)]}
                       onValueChange={() => {
-                        switchItem.onSwitch?.(
-                          !switchesState[`switch-${index}`],
-                        );
+                        const key = createSwitchKey(index);
+                        switchItem.onSwitch?.(!switchesState[key]);
                         setSwitchesState((prevState) => ({
                           ...prevState,
-                          [`switch-${index}`]: !prevState[`switch-${index}`],
+                          [key]: !prevState[key],
                         }));
                       }}
                       trackColor={{

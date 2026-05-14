@@ -1,5 +1,4 @@
 import { View, Text, ScrollView } from 'react-native';
-import { useMemo } from 'react';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI } from '@api';
@@ -68,25 +67,17 @@ function RecommendationsList({
     await refreshAll();
   };
 
-  const pendingAIDrafts = useMemo(
-    () =>
-      recommendations.filter(
-        (item) =>
-          item.createdBy === 'ai' && !item.isFinal && !item.hasOverrides,
-      ),
-    [recommendations],
+  const pendingAIDrafts = recommendations.filter(
+    (item) => item.createdBy === 'ai' && !item.isFinal && !item.hasOverrides,
   );
-  const pendingDoctorDrafts = useMemo(
-    () =>
-      recommendations.filter(
-        (item) =>
-          item.createdBy === 'doctor' && !item.isFinal && !item.hasOverrides,
-      ),
-    [recommendations],
+
+  const pendingDoctorDrafts = recommendations.filter(
+    (item) =>
+      item.createdBy === 'doctor' && !item.isFinal && !item.hasOverrides,
   );
-  const finalDrafts = useMemo(
-    () => recommendations.filter((item) => item.isFinal && !item.hasOverrides),
-    [recommendations],
+
+  const finalDrafts = recommendations.filter(
+    (item) => item.isFinal && !item.hasOverrides,
   );
 
   const renderRecommendation = (item: APITypes.Cases.RecommendationDraft) => (

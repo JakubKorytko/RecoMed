@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-restricted-imports -- WebSocket connection must persist so cleanup can close it.
 import { useEffect, useRef } from 'react';
 import { useDataBank } from '@src/context/DataBankContext';
 import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';

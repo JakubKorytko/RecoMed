@@ -1,6 +1,8 @@
+// eslint-disable-next-line no-restricted-imports -- Debounce timer and request id need stable refs between renders.
 import { useEffect, useRef, useState } from 'react';
 import { callAPI } from '@api';
 import { shouldShowDrugCategories } from '@src/utils/featureFlags';
+import type { APITypes } from '@api';
 import type {
   FilterResultsCallback,
   SearchModel,
@@ -22,42 +24,6 @@ function useSearchHandler(
   const searchRequestIdRef = useRef(0);
   const searchDebounceRef = useRef<number | null>(null);
 
-  const handleSearch = async (
-    query: string,
-    options?: {
-      filterResults?: FilterResultsCallback;
-    },
-  ) => {
-    if (showDrugCategories) {
-      setSearchModel((model) => ({ ...model, category: null }));
-    }
-
-    const normalized = query.trim();
-    if (normalized.length < 1) {
-      setSearchModel((model) => ({ ...model, results: [] }));
-      return;
-    }
-
-    const requestId = ++searchRequestIdRef.current;
-    setSearchModel((model) => ({ ...model, searching: true }));
-    try {
-      const { value: results } = await callAPI('drugs$searchDrugs', {
-        query: normalized,
-      });
-      if (requestId !== searchRequestIdRef.current) {
-        return;
-      }
-      const filtered = options?.filterResults?.(results) ?? results;
-      setSearchModel((model) => ({ ...model, results: filtered ?? [] }));
-    } catch (error) {
-      console.error('Error searching drugs:', error);
-    } finally {
-      if (requestId === searchRequestIdRef.current) {
-        setSearchModel((model) => ({ ...model, searching: false }));
-      }
-    }
-  };
-
   useEffect(() => {
     if (searchDebounceRef.current) {
       clearTimeout(searchDebounceRef.current);
@@ -75,8 +41,46 @@ function useSearchHandler(
       return;
     }
 
+    const filterAtScheduleTime = filterSearchResults;
+
+    const handleSearch = async () => {
+      if (showDrugCategories) {
+        setSearchModel((model) => ({ ...model, category: null }));
+      }
+
+      const requestId = ++searchRequestIdRef.current;
+      setSearchModel((model) => ({ ...model, searching: true }));
+
+      let raw: APITypes.Drugs.DrugSearchResult[] | null | undefined;
+      try {
+        const response = await callAPI('drugs$searchDrugs', {
+          query: normalized,
+        });
+        raw = response.value;
+      } catch (error) {
+        console.error('Error searching drugs:', error);
+      }
+
+      if (requestId !== searchRequestIdRef.current) {
+        setSearchModel((model) => ({ ...model, searching: false }));
+        return;
+      }
+
+      let filtered = raw;
+      if (filterAtScheduleTime) {
+        filtered = filterAtScheduleTime(raw ?? null);
+      }
+
+      const nextRows = filtered ?? [];
+      setSearchModel((model) => ({
+        ...model,
+        results: nextRows,
+        searching: false,
+      }));
+    };
+
     searchDebounceRef.current = setTimeout(() => {
-      void handleSearch(normalized, { filterResults: filterSearchResults });
+      void handleSearch();
     }, 300);
 
     return () => {
@@ -85,7 +89,7 @@ function useSearchHandler(
         searchDebounceRef.current = null;
       }
     };
-  }, [searchModel.query]);
+  }, [filterSearchResults, searchModel.query, showDrugCategories]);
 
   return [searchModel, setSearchModel];
 }

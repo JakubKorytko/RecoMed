@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo } from 'react';
+import React, { createContext, useContext } from 'react';
 import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
 import type {
   NotificationsDrawerContextValue,
@@ -36,21 +36,18 @@ function NotificationsDrawerProvider({
     replaceParams(rest);
   };
 
-  const value = useMemo<NotificationsDrawerContextValue>(
-    () => ({
-      isOpen,
-      open,
-      close,
-      toggle: () => {
-        if (isOpen) {
-          close();
-          return;
-        }
-        open();
-      },
-    }),
-    [close, isOpen, open],
-  );
+  const value: NotificationsDrawerContextValue = {
+    isOpen,
+    open,
+    close,
+    toggle: () => {
+      if (isOpen) {
+        close();
+        return;
+      }
+      open();
+    },
+  };
 
   return (
     <NotificationsDrawerContext.Provider value={value}>

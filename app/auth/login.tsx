@@ -9,6 +9,7 @@ import { buildRequiredFieldErrors } from '#app/Auth/validation';
 import LoginForm from '#app/Auth/LoginForm';
 import type { LoginFieldErrors } from '#app/Auth/LoginForm/types';
 import type { LoginParams } from '#app/Auth/types';
+import type { APIResult } from '@api';
 
 function LoginScreen() {
   const { username: usernameFromParams } = useLocalSearchParams<LoginParams>();
@@ -23,32 +24,32 @@ function LoginScreen() {
 
   const getErrorMessage = (payload: unknown) => {
     if (typeof payload === 'string' && payload.trim()) return payload;
-    if (payload && typeof payload === 'object') {
-      const knownPayload = payload as Record<string, unknown>;
-      const errorMessage = knownPayload.error;
-      if (typeof errorMessage === 'string' && errorMessage.trim()) {
-        if (knownPayload.code === 'account_banned') {
-          const banPayload =
-            knownPayload.ban && typeof knownPayload.ban === 'object'
-              ? (knownPayload.ban as Record<string, unknown>)
-              : null;
-          const reason =
-            typeof banPayload?.reason === 'string' ? banPayload.reason : '';
-          const until =
-            typeof banPayload?.banned_until === 'string'
-              ? banPayload.banned_until
-              : '';
-          const permanent = banPayload?.is_permanent === true;
-          if (permanent) {
-            return content('login.yourAccountIsPermanentlyBanned', reason);
-          }
-          return content('login.yourAccountIsBanned', reason, until);
-        }
-        return errorMessage;
-      }
+    if (!payload || typeof payload !== 'object') {
+      return content('login.couldNotSignIn');
     }
-
-    return content('login.couldNotSignIn');
+    const knownPayload = payload as Record<string, unknown>;
+    const errorMessage = knownPayload.error;
+    if (typeof errorMessage !== 'string' || !errorMessage.trim()) {
+      return content('login.couldNotSignIn');
+    }
+    if (knownPayload.code !== 'account_banned') {
+      return errorMessage;
+    }
+    const banPayload =
+      knownPayload.ban && typeof knownPayload.ban === 'object'
+        ? (knownPayload.ban as Record<string, unknown>)
+        : null;
+    const reason =
+      typeof banPayload?.reason === 'string' ? banPayload.reason : '';
+    const until =
+      typeof banPayload?.banned_until === 'string'
+        ? banPayload.banned_until
+        : '';
+    const permanent = banPayload?.is_permanent === true;
+    if (permanent) {
+      return content('login.yourAccountIsPermanentlyBanned', reason);
+    }
+    return content('login.yourAccountIsBanned', reason, until);
   };
 
   const handleLogin = async () => {
@@ -72,18 +73,27 @@ function LoginScreen() {
 
     setFormError(null);
     setSubmitting(true);
+    let result: APIResult<'user$login'> | undefined;
     try {
-      const result = await callAPI('user$login', {
+      result = await callAPI('user$login', {
         params: undefined,
         body: { username: username.trim(), password },
       });
-      if (result.status === APIStatus.success && result.value?.token) {
-        router.replace('/(tabs)');
-        return;
-      }
+    } catch (error) {
+      setFormError(getErrorMessage(error));
+    }
+    setSubmitting(false);
+    if (result === undefined) {
+      return;
+    }
+    const loginSucceeded =
+      result.status === APIStatus.success &&
+      result.value !== null &&
+      Boolean(result.value.token);
+    if (loginSucceeded) {
+      router.replace('/(tabs)');
+    } else {
       setFormError(getErrorMessage(result.error));
-    } finally {
-      setSubmitting(false);
     }
   };
 

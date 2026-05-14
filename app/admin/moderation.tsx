@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Header from '@components/Header';
@@ -50,10 +50,7 @@ function ModerationScreen() {
   const canBan = canBanUsers(currentUser?.role);
   const showRightColumn = canBan || isAdmin;
 
-  const users = useMemo(
-    () => foundUsers.filter((user) => user.id !== currentUser?.id),
-    [foundUsers, currentUser?.id],
-  );
+  const users = foundUsers.filter((user) => user.id !== currentUser?.id);
 
   const banUser = async (
     userId: number,

@@ -10,94 +10,88 @@ function useNewCasePersistence({
   state,
   dispatch,
 }: UseNewCasePersistenceArgs) {
-  const loadDraft = async () => {
-    dispatch({ type: 'reset' });
+  useEffect(() => {
+    void (async () => {
+      dispatch({ type: 'reset' });
 
-    // Only load a local draft when we're in create mode.
-    if (initialCase !== null) return;
+      if (initialCase !== null) return;
 
-    const draft = await Storage.getItem(Storage.keys.caseDraft);
-    if (!draft) return;
+      const draft = await Storage.getItem(Storage.keys.caseDraft);
+      if (!draft) return;
 
-    try {
-      const parsed = JSONParse<Partial<NewCaseState>>(draft);
-      (Object.keys(parsed) as (keyof NewCaseState)[]).forEach((key) => {
-        const value = parsed[key];
-        if (value === undefined) return;
-        if (key === 'patientGender') {
+      try {
+        const parsed = JSONParse<Partial<NewCaseState>>(draft);
+        (Object.keys(parsed) as (keyof NewCaseState)[]).forEach((key) => {
+          const value = parsed[key];
+          if (value === undefined) return;
+          if (key === 'patientGender') {
+            dispatch({
+              type: 'setPatientGender',
+              value: value as APITypes.Cases.PatientGender,
+            });
+            return;
+          }
+          if (key === 'symptoms') {
+            dispatch({ type: 'setSymptoms', value: value as string[] });
+            return;
+          }
+          if (key === 'tags') {
+            dispatch({ type: 'setTags', value: value as string[] });
+            return;
+          }
+          if (key === 'uploadedImages') {
+            return;
+          }
           dispatch({
-            type: 'setPatientGender',
-            value: value as APITypes.Cases.PatientGender,
+            type: 'setField',
+            field: key,
+            value: value as string | boolean,
           });
-          return;
-        }
-        if (key === 'symptoms') {
-          dispatch({ type: 'setSymptoms', value: value as string[] });
-          return;
-        }
-        if (key === 'tags') {
-          dispatch({ type: 'setTags', value: value as string[] });
-          return;
-        }
-        if (key === 'uploadedImages') {
-          // Attachment queues are session-only to avoid stale images
-          // leaking into a future case after reload.
-          return;
-        }
-        dispatch({
-          type: 'setField',
-          field: key,
-          value: value as string | boolean,
         });
+      } catch {
+        await Storage.removeItem(Storage.keys.caseDraft);
+      }
+    })();
+
+    if (initialCase) {
+      dispatch({
+        type: 'fillCase',
+        payload: {
+          title: initialCase.title,
+          description: initialCase.description,
+          patientAge: String(initialCase.patientAge),
+          patientGender: initialCase.patientGender,
+          symptoms: initialCase.symptoms,
+          currentMedications: initialCase.currentMedications.join('\n'),
+          diagnosis: initialCase.diagnosis ?? '',
+          proposedTreatment: initialCase.proposedTreatment ?? '',
+          tags: initialCase.tags,
+          isUrgent: initialCase.isUrgent,
+          consentToShare: Boolean(initialCase.consentToShare),
+          isDeidentified: Boolean(initialCase.isDeidentified),
+          legalHold: Boolean(initialCase.legalHold),
+          images: initialCase.images.map(mapCaseImageToDraft),
+        },
       });
-    } catch {
-      await Storage.removeItem(Storage.keys.caseDraft);
     }
-  };
+  }, [dispatch, initialCase]);
 
-  const fillCase = () => {
-    if (!initialCase) return;
-
-    dispatch({
-      type: 'fillCase',
-      payload: {
-        title: initialCase.title,
-        description: initialCase.description,
-        patientAge: String(initialCase.patientAge),
-        patientGender: initialCase.patientGender,
-        symptoms: initialCase.symptoms,
-        currentMedications: initialCase.currentMedications.join('\n'),
-        diagnosis: initialCase.diagnosis ?? '',
-        proposedTreatment: initialCase.proposedTreatment ?? '',
-        tags: initialCase.tags,
-        isUrgent: initialCase.isUrgent,
-        consentToShare: Boolean(initialCase.consentToShare),
-        isDeidentified: Boolean(initialCase.isDeidentified),
-        legalHold: Boolean(initialCase.legalHold),
-        images: initialCase.images.map(mapCaseImageToDraft),
-      },
-    });
-  };
-
-  const persistDraft = async () => {
-    if (initialCase !== null) return;
-
-    const { uploadedImages: _uploadedImages, ...persistedState } = state;
-    await Storage.setItem(
-      Storage.keys.caseDraft,
-      JSON.stringify({
-        ...persistedState,
-        submitting: false,
-      }),
-    );
-  };
+  const persistKey = initialCase?.id ?? 'draft';
 
   useEffect(() => {
-    void loadDraft();
-    void fillCase();
-  }, [initialCase?.id]);
+    void (async () => {
+      if (persistKey !== 'draft') return;
 
-  useEffect(() => void persistDraft(), [state, initialCase?.id]);
+      const { uploadedImages: _uploadedImages, ...persistedState } = state;
+      await Storage.setItem(
+        Storage.keys.caseDraft,
+        JSON.stringify({
+          ...persistedState,
+          submitting: false,
+        }),
+      );
+    })();
+  }, [state, persistKey]);
 }
 
 export default useNewCasePersistence;

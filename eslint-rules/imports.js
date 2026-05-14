@@ -58,6 +58,21 @@ const importEslintRules = {
               name: 'react-native',
               importNames: ['Alert'],
               message: 'Please use `showModal` from `useModal` hook instead'
+            },
+            {
+              name: 'react',
+              importNames: ['memo', 'useMemo'],
+              message: 'Do not use manual memoization'
+            },
+            {
+              name: 'react',
+              importNames: ['useCallback'],
+              message: 'Do not use manual memoization. If the reason for import is useFocusEffect, you can silence this rule'
+            },
+            {
+              name: 'react',
+              importNames: ['useRef'],
+              message: 'Refs are essentially anti-patern and a hack. Is it really necessary to use ref here? Can\'t you extract pure logic? Silence only if necessary'
             }
             ]
         },

@@ -26,4 +26,17 @@ type InteractionCheckerPanelProps = {
   onBack?: () => void;
 };
 
-export type { InteractionCheckerPanelViewProps, InteractionCheckerPanelProps };
+type InteractionCheckResponse = {
+  value?: {
+    interactions?: APITypes.Drugs.InteractionResult[];
+    nonInteractionWarnings?: APITypes.Drugs.NonInteractionWarning[];
+    summary?: string;
+    disclaimer?: string;
+  };
+};
+
+export type {
+  InteractionCheckerPanelViewProps,
+  InteractionCheckerPanelProps,
+  InteractionCheckResponse,
+};

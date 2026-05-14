@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-restricted-imports -- Socket instances must survive rerenders for cleanup.
 import { useEffect, useRef, useState } from 'react';
 import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';
 import { SocketUtils } from '@api';
@@ -28,6 +29,66 @@ const upsertMessages = (
       new Date(left.createdAt).getTime() - new Date(right.createdAt).getTime(),
   );
 };
+
+const parseChatEvent = (event: MessageEvent) => {
+  try {
+    return SocketUtils.parseEventData(event);
+  } catch (error) {
+    console.error('Failed to parse chat websocket payload', error);
+    return null;
+  }
+};
+
+type ChatSocketPayload =
+  | {
+      type: 'connected';
+      recentMessages: APITypes.Messages.Message[];
+    }
+  | {
+      type: 'message';
+      message: APITypes.Messages.Message;
+    }
+  | {
+      type: 'typing' | 'ack';
+    };
+
+function isChatSocketPayload(payload: unknown): payload is ChatSocketPayload {
+  return typeof payload === 'object' && payload !== null && 'type' in payload;
+}
+
+function normalizeChatSocketPayload(
+  payload: unknown,
+): ChatSocketPayload | null {
+  if (!isChatSocketPayload(payload)) {
+    return null;
+  }
+
+  const event = payload as Record<string, unknown>;
+  if (event.type === 'connected') {
+    const recentMessages = Array.isArray(event.recentMessages)
+      ? (event.recentMessages as APITypes.Messages.Message[])
+      : [];
+    return {
+      type: 'connected',
+      recentMessages,
+    };
+  }
+
+  if (event.type === 'message' && event.message) {
+    return {
+      type: 'message',
+      message: event.message as APITypes.Messages.Message,
+    };
+  }
+
+  if (event.type === 'typing' || event.type === 'ack') {
+    return {
+      type: event.type,
+    };
+  }
+
+  return null;
+}
 
 function useChatSocket({
   conversationId,
@@ -66,33 +127,32 @@ function useChatSocket({
         socket.onmessage = (event) => {
           if (!isActive) return;
 
-          try {
-            const payload = SocketUtils.parseEventData(event);
+          const payload = normalizeChatSocketPayload(parseChatEvent(event));
+          if (!payload) {
+            return;
+          }
 
-            switch (payload.type) {
-              case 'connected':
-                if (
-                  Array.isArray(payload.recentMessages) &&
-                  payload.recentMessages.length > 0
-                ) {
-                  setMessages((current) =>
-                    upsertMessages(current, payload.recentMessages),
-                  );
-                }
-                break;
-              case 'message':
+          switch (payload.type) {
+            case 'connected':
+              if (
+                Array.isArray(payload.recentMessages) &&
+                payload.recentMessages.length > 0
+              ) {
                 setMessages((current) =>
-                  upsertMessages(current, [payload.message]),
+                  upsertMessages(current, payload.recentMessages),
                 );
-                break;
-              case 'typing':
-              case 'ack':
-                break;
-              default:
-                console.log('Chat socket event', payload);
-            }
-          } catch (error) {
-            console.error('Failed to parse chat websocket payload', error);
+              }
+              break;
+            case 'message':
+              setMessages((current) =>
+                upsertMessages(current, [payload.message]),
+              );
+              break;
+            case 'typing':
+            case 'ack':
+              break;
+            default:
+              console.log('Chat socket event', payload);
           }
         };
 

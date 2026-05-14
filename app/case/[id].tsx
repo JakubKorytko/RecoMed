@@ -1,5 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useState } from 'react';
+// eslint-disable-next-line no-restricted-imports -- useFocusEffect requires useCallback
+import React, { useState, useCallback } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -61,7 +62,7 @@ function CaseDetailScreen() {
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
 
   useFocusEffect(
-    React.useCallback(() => {
+    useCallback(() => {
       void refreshCase();
       void refreshRecommendations();
       void refreshHistory();

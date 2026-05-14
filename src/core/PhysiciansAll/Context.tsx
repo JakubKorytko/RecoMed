@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useAPI } from '@api';
@@ -32,43 +32,42 @@ function PhysiciansAllProvider({ children }: PhysiciansAllProviderProps) {
     showExtendedProfile ? 'reputation' : 'name',
   );
 
-  const filteredPhysicians = useMemo(() => {
-    const normalizedQuery = searchQuery.trim().toLowerCase();
-    return physicians
-      .filter((physician) => {
-        if (
-          selectedFilter !== 'all' &&
-          physician.specialization !== selectedFilter
-        ) {
-          return false;
-        }
-        if (!normalizedQuery) return true;
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
-        return (
-          physician.name.toLowerCase().includes(normalizedQuery) ||
-          physician.hospital.toLowerCase().includes(normalizedQuery) ||
-          physician.specialization.toLowerCase().includes(normalizedQuery)
-        );
-      })
-      .sort((a, b) => {
-        switch (sortBy) {
-          case 'reputation':
-            if (!showExtendedProfile) {
-              return a.name.localeCompare(b.name);
-            }
-            return b.reputation - a.reputation;
-          case 'name':
+  const filteredPhysicians = physicians
+    .filter((physician) => {
+      if (
+        selectedFilter !== 'all' &&
+        physician.specialization !== selectedFilter
+      ) {
+        return false;
+      }
+      if (!normalizedQuery) return true;
+
+      return (
+        physician.name.toLowerCase().includes(normalizedQuery) ||
+        physician.hospital.toLowerCase().includes(normalizedQuery) ||
+        physician.specialization.toLowerCase().includes(normalizedQuery)
+      );
+    })
+    .sort((a, b) => {
+      switch (sortBy) {
+        case 'reputation':
+          if (!showExtendedProfile) {
             return a.name.localeCompare(b.name);
-          case 'online':
-            if (!showExtendedProfile) {
-              return a.name.localeCompare(b.name);
-            }
-            return (b.isOnline ? 1 : 0) - (a.isOnline ? 1 : 0);
-          default:
-            return 0;
-        }
-      });
-  }, [physicians, searchQuery, selectedFilter, sortBy]);
+          }
+          return b.reputation - a.reputation;
+        case 'name':
+          return a.name.localeCompare(b.name);
+        case 'online':
+          if (!showExtendedProfile) {
+            return a.name.localeCompare(b.name);
+          }
+          return (b.isOnline ? 1 : 0) - (a.isOnline ? 1 : 0);
+        default:
+          return 0;
+      }
+    });
 
   const onlineCount = showExtendedProfile
     ? filteredPhysicians.filter((physician) => physician.isOnline).length

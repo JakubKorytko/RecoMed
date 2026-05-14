@@ -1,3 +1,4 @@
+// eslint-disable-next-line no-restricted-imports -- This ref stores the last-read conversation id across renders.
 import React, { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -57,42 +58,40 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
     setOtherUser(null);
 
     const loadData = async () => {
-      try {
-        if (conversationId.startsWith('new-')) {
-          const userId = conversationId.replace('new-', '');
-          const { value: user } = await callAPI('user$getUserById', {
-            userId,
+      if (conversationId.startsWith('new-')) {
+        const userId = conversationId.replace('new-', '');
+        const { value: user } = await callAPI('user$getUserById', {
+          userId,
+        });
+        if (!isActive) return;
+        setOtherUser(user);
+        setMessages([]);
+      } else {
+        const { value: conv } = await callAPI('messages$getConversationById', {
+          conversationId,
+        });
+        if (!isActive) return;
+        if (conv) {
+          setConversation(conv);
+          setOtherUser(getOtherParticipant(conv.participants, currentUser?.id));
+          const { value: msgs } = await callAPI('messages$getMessages', {
+            conversationId,
           });
-          if (!isActive) return;
-          setOtherUser(user);
-          setMessages([]);
-        } else {
-          const { value: conv } = await callAPI(
-            'messages$getConversationById',
-            {
-              conversationId,
-            },
-          );
-          if (!isActive) return;
-          if (conv) {
-            setConversation(conv);
-            setOtherUser(
-              getOtherParticipant(conv.participants, currentUser?.id),
-            );
-            const { value: msgs } = await callAPI('messages$getMessages', {
-              conversationId,
-            });
-            setMessages(msgs ?? []);
-          }
+          setMessages(msgs ?? []);
         }
-      } catch (error) {
-        console.error('Error loading chat:', error);
-      } finally {
-        if (isActive) setLoading(false);
+      }
+
+      setLoading(false);
+    };
+
+    const handleLoadError = (error: unknown) => {
+      console.error('Error loading chat:', error);
+      if (isActive) {
+        setLoading(false);
       }
     };
 
-    void loadData();
+    void loadData().catch(handleLoadError);
 
     return () => {
       isActive = false;
@@ -147,6 +146,10 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
       setMessages((prev) => [...prev, tempMessage]);
     }
 
+    const finishSending = () => {
+      setSending(false);
+    };
+
     sendMessage({
       useOptimisticFallback,
       tempMessage,
@@ -162,9 +165,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
           setMessages((prev) => prev.filter((m) => m.id !== tempMessage.id));
         }
       })
-      .finally(() => {
-        setSending(false);
-      });
+      .then(finishSending, finishSending);
   };
 
   const conversationStatus = loading ? APIStatus.loading : APIStatus.success;

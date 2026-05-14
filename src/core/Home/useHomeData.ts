@@ -22,16 +22,13 @@ function useHomeData(): HomeData {
   const { currentUser, currentUserStatus } = useDataBank();
   const [refreshing, setRefreshing] = useState(false);
 
-  const getWidePanelFromTool = () => {
+  const [widePanel, setWidePanel] = useState<HomeWidePanel>(() => {
     const toolValue = typeof tool === 'string' ? tool : tool?.[0];
     if (toolValue === 'drug-lookup') return 'drugLookup' as const;
     if (toolValue === 'interaction-checker')
       return 'interactionChecker' as const;
     return 'feed' as const;
-  };
-
-  const [widePanel, setWidePanel] =
-    useState<HomeWidePanel>(getWidePanelFromTool);
+  });
 
   const {
     value: feed,
@@ -67,7 +64,13 @@ function useHomeData(): HomeData {
   }, [isWide]);
 
   useEffect(() => {
-    const nextPanel = getWidePanelFromTool();
+    const toolValue = typeof tool === 'string' ? tool : tool?.[0];
+    let nextPanel: HomeWidePanel = 'feed';
+    if (toolValue === 'drug-lookup') {
+      nextPanel = 'drugLookup';
+    } else if (toolValue === 'interaction-checker') {
+      nextPanel = 'interactionChecker';
+    }
     if (isWide) {
       setWidePanel(nextPanel);
     } else if (nextPanel !== 'feed') {

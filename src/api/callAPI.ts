@@ -44,10 +44,12 @@ const getMethod = <const T extends keyof APIMethods>(apiMethod: T) => {
 
   const typedName = name as keyof typeof api;
 
+  /* eslint-disable no-restricted-syntax -- Mirrors generated APIMethods[T] return; cannot name one concrete type. */
   return api[typedName] as (
     params: Parameters<APIMethods[T]>[0],
     options?: RequestInit,
   ) => ReturnType<APIMethods[T]>;
+  /* eslint-enable no-restricted-syntax */
 };
 
 const getOptions = <const T extends keyof APIMethods>(

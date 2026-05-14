@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import React, { useMemo } from 'react';
+import React from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -27,8 +27,8 @@ function ResetPasswordScreen() {
   const { content } = useContent();
   const { uid, token } = useLocalSearchParams<ResetPasswordParams>();
 
-  const normalizedUid = useMemo(() => getFirstParam(uid), [uid]);
-  const normalizedToken = useMemo(() => getFirstParam(token), [token]);
+  const normalizedUid = getFirstParam(uid);
+  const normalizedToken = getFirstParam(token);
   const isConfirmMode = Boolean(normalizedUid && normalizedToken);
 
   return (

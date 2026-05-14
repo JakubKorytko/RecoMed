@@ -7,8 +7,10 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useSearchHandler from '#app/Drugs/useSearchHandler';
 import InteractionCheckerWide from './Wide';
 import InteractionCheckerCompact from './Compact';
+import buildSelectedDrugsForInteractionCheck from './buildSelectedDrugsForInteractionCheck';
 import type { APITypes } from '@api';
 import type {
+  InteractionCheckResponse,
   InteractionCheckerPanelProps,
   InteractionCheckerPanelViewProps,
 } from './types';
@@ -36,7 +38,6 @@ function InteractionCheckerPanel({
   const [interactionCheckNotice, setInteractionCheckNotice] = useState<
     string | null
   >(null);
-
   const filterSearchResults = (
     results: APITypes.Drugs.DrugSearchResult[] | null,
   ) => {
@@ -57,22 +58,26 @@ function InteractionCheckerPanel({
       searching: true,
     }));
     setInteractionCheckNotice(null);
+    let list: APITypes.Drugs.DrugInfo[] = [];
     try {
-      const { value: results } = await callAPI('drugs$getDrugsByCategory', {
+      const response = await callAPI('drugs$getDrugsByCategory', {
         category,
       });
-      const filtered = results?.filter(
+      const value = response.value;
+      if (value !== null) {
+        list = value;
+      }
+      const filtered = list.filter(
         (drug) => !selectedDrugs.some((s) => s.id === drug.id),
       );
-      setSearchModel((model) => ({ ...model, results: filtered ?? [] }));
+      setSearchModel((model) => ({ ...model, results: filtered }));
     } catch (error) {
       console.error('Error fetching category:', error);
-    } finally {
-      setSearchModel((model) => ({
-        ...model,
-        searching: false,
-      }));
     }
+    setSearchModel((model) => ({
+      ...model,
+      searching: false,
+    }));
   };
 
   const handleClearCategory = () => {
@@ -125,45 +130,38 @@ function InteractionCheckerPanel({
 
     setChecking(true);
     setInteractionCheckNotice(null);
+    const selectedDrugPayload =
+      buildSelectedDrugsForInteractionCheck(selectedDrugs);
 
+    let result: InteractionCheckResponse | null = null;
     try {
-      const selectedDrugPayload = selectedDrugs.map((drug) => ({
-        provider: drug.source || (drug.setId ? 'dailymed' : 'local'),
-        externalId: drug.externalId || drug.setId || String(drug.id),
-        setId: drug.setId || drug.externalId || String(drug.id),
-        name: drug.name,
-        title: drug.title || drug.name,
-        detailUrl: drug.detailUrl || undefined,
-        leafletUrl: drug.leafletUrl || undefined,
-        genericName: drug.genericName,
-        manufacturer: drug.manufacturer,
-        dosageForm: drug.dosageForm,
-        publishedDate: drug.publishedDate,
-        nameType: drug.nameType,
-        indications: drug.indications,
-        contraindications: drug.contraindications,
-        sideEffects: drug.sideEffects,
-        interactions: drug.interactions,
-        labelSummary:
-          drug.labelSummary && typeof drug.labelSummary === 'object'
-            ? {
-                ...drug.labelSummary,
-              }
-            : undefined,
-      }));
-
-      const result = await callAPI('drugs$checkInteractions', {
+      result = (await callAPI('drugs$checkInteractions', {
         body: {
           language,
           drugs: selectedDrugPayload,
         },
+      })) as InteractionCheckResponse;
+    } catch (error) {
+      console.error('Error checking interactions:', error);
+      showModal({
+        title: content('interactionChecker.error.title'),
+        message: content('interactionChecker.error.message'),
+        icon: 'alert-circle',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
-      const recommendations = contentGroup(
-        'interactionChecker.recommendations',
-      );
-      const interactionResults: APITypes.Drugs.InteractionResult[] = (
-        result.value?.interactions ?? []
-      ).map((int) => {
+    }
+
+    if (!result) {
+      setChecking(false);
+      return;
+    }
+
+    const recommendations = contentGroup('interactionChecker.recommendations');
+    const resultValue = result.value;
+    const interactions = resultValue?.interactions ?? [];
+    const interactionResults: APITypes.Drugs.InteractionResult[] =
+      interactions.map((int) => {
         let recommendation: string;
         if (int.severity === 'severe') {
           recommendation = recommendations.severe;
@@ -180,26 +178,20 @@ function InteractionCheckerPanel({
           recommendation,
         };
       });
-      setInteractions(interactionResults);
-      setNonInteractionWarnings(result.value?.nonInteractionWarnings ?? []);
-      setHasChecked(true);
-      setInteractionCheckNotice(
-        [result.value?.summary, result.value?.disclaimer]
-          .filter(Boolean)
-          .join('\n\n') || null,
-      );
-    } catch (error) {
-      console.error('Error checking interactions:', error);
-      showModal({
-        title: content('interactionChecker.error.title'),
-        message: content('interactionChecker.error.message'),
-        icon: 'alert-circle',
-        iconColor: colors.error,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-    } finally {
-      setChecking(false);
+    setInteractions(interactionResults);
+    setNonInteractionWarnings(resultValue?.nonInteractionWarnings ?? []);
+    setHasChecked(true);
+    const noticeParts: string[] = [];
+    if (resultValue?.summary) {
+      noticeParts.push(resultValue.summary);
     }
+    if (resultValue?.disclaimer) {
+      noticeParts.push(resultValue.disclaimer);
+    }
+    setInteractionCheckNotice(
+      noticeParts.length > 0 ? noticeParts.join('\n\n') : null,
+    );
+    setChecking(false);
   };
 
   const viewProps: InteractionCheckerPanelViewProps = {

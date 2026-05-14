@@ -1,5 +1,5 @@
 import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
@@ -96,14 +96,14 @@ function CasesScreen() {
     router.push(`/case/${caseData.id}`);
   };
 
-  const onUrgentCasesPress = useCallback(() => {
+  const onUrgentCasesPress = () => {
     setActiveTab('all');
     setActiveFilter('urgent');
     router.replace({
       pathname: '/(tabs)/cases',
       params: { urgent: '1' },
     });
-  }, [router]);
+  };
 
   const tabs = Object.entries({
     ...contentGroup('cases.status'),
@@ -124,31 +124,24 @@ function CasesScreen() {
     visibleCases = doctorQueueCases;
   }
 
-  const tabBarTabs = useMemo(
-    () =>
-      tabs.map(([key, label]) => {
-        let count: number;
-        if (key === 'all') {
-          count = cases.length;
-        } else if (key === 'myCases') {
-          count = myCases.length;
-        } else {
-          count = cases.filter((c) => c.status === key).length;
-        }
-        return { key, label, count };
-      }),
-    [cases, myCases, tabs],
-  );
+  const tabBarTabs = tabs.map(([key, label]) => {
+    let count: number;
+    if (key === 'all') {
+      count = cases.length;
+    } else if (key === 'myCases') {
+      count = myCases.length;
+    } else {
+      count = cases.filter((c) => c.status === key).length;
+    }
+    return { key, label, count };
+  });
 
-  const onFilterChange = useCallback(
-    (nextFilter: SortFilter) => {
-      setActiveFilter(nextFilter);
-      if (nextFilter !== 'urgent') {
-        router.replace('/(tabs)/cases');
-      }
-    },
-    [router],
-  );
+  const onFilterChange = (nextFilter: SortFilter) => {
+    setActiveFilter(nextFilter);
+    if (nextFilter !== 'urgent') {
+      router.replace('/(tabs)/cases');
+    }
+  };
 
   const headerTitle = content('cases.medicalCases');
   const headerSubtitle = content('cases.sharedCases', cases.length);

@@ -182,6 +182,7 @@ function bindRoutes<T extends Record<string, `/${string}`>>(routes: T) {
   }
 
   return api as {
+    // eslint-disable-next-line no-restricted-syntax -- One entry per route key; return type is APIEndpoint's inferred union.
     [K in keyof T]: ReturnType<typeof APIEndpoint<T[K]>>;
   };
 }
