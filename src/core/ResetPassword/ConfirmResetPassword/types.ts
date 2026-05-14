@@ -4,4 +4,9 @@ type ConfirmErrors = {
   formError?: string | null;
 };
 
-export type { ConfirmErrors };
+type ConfirmResetPasswordProps = {
+  normalizedUid: string | undefined;
+  normalizedToken: string | undefined;
+};
+
+export type { ConfirmErrors, ConfirmResetPasswordProps };

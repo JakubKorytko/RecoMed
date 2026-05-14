@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
+import { fabBaseStyle } from '#app/shared/fabStyles';
 
 const styles = StyleSheet.create({
   container: {
@@ -55,16 +56,7 @@ const styles = StyleSheet.create({
     paddingBottom: Sizes.spacing.sm,
   },
   fab: {
-    position: 'absolute',
-    bottom: Sizes.spacing.xl,
-    right: Sizes.spacing.lg,
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: Colors.primary[500],
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 8,
+    ...fabBaseStyle,
     boxShadow: '0 4px 8px rgba(0, 0, 0, 0.3)',
   },
 });

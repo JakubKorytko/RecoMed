@@ -1,4 +1,6 @@
-const normalizeSize = (size: 'sm' | 'lg') => {
+import type { LoadingSpinnerSize } from './types';
+
+const normalizeSize = (size: LoadingSpinnerSize) => {
   switch (size) {
     case 'sm':
       return 'small';

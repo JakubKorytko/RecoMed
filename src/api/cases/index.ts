@@ -9,6 +9,7 @@ import type {
 import type { APITypes } from '@api';
 import type { API, PaginatedResponse } from '@api/internal.types';
 import type { AddCommentResponse, LikesObject } from '@api/request.types';
+import type { RecommendationCreatedBy } from './models/types';
 
 const publicRoutes = {
   getAllCases: '/cases/',
@@ -142,7 +143,7 @@ const authApi = Auth({
       modelMeta: Record<string, unknown>;
       sourceTimestamps: string[];
       provenance?: Record<string, unknown>;
-      createdBy: 'ai' | 'doctor';
+      createdBy: RecommendationCreatedBy;
     },
     APITypes.Cases.RecommendationDraft
   >(),

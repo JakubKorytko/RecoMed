@@ -5,15 +5,12 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { APIStatus, callAPI } from '@api';
 import styles from './styles';
-import type { APITypes } from '@api';
+import type { ExportCaseButtonProps } from '#app/Cases/CaseManagementPanels/types';
 
 function ExportCaseButton({
   caseData,
   currentUserRole,
-}: {
-  caseData: APITypes.Cases.MedicalCase;
-  currentUserRole?: string;
-}) {
+}: ExportCaseButtonProps) {
   const { showModal } = useModal();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -57,7 +54,7 @@ function ExportCaseButton({
         }),
         icon: 'download-outline',
         iconColor: colors.primary[500],
-        buttons: [{ text: 'OK', primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
@@ -66,7 +63,7 @@ function ExportCaseButton({
       message: content('cases.exportFailedMessage'),
       icon: 'alert-circle-outline',
       iconColor: colors.error,
-      buttons: [{ text: 'OK', primary: true }],
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
   };
 

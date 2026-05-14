@@ -47,6 +47,12 @@ const common = {
   sendResetLink: 'Wyślij link resetujący',
   emailAddress: 'Adres e-mail',
   resetPasswordConfirmTitle: 'Utwórz nowe hasło',
+  resetPasswordNewPasswordRequired: 'Nowe hasło jest wymagane.',
+  resetPasswordConfirmPasswordRequired: 'Potwierdź swoje nowe hasło.',
+  resetPasswordPasswordsDoNotMatch: 'Hasła nie są zgodne.',
+  resetPasswordFailed: 'Nie udało się zresetować hasła. Spróbuj ponownie.',
+  resetPasswordInvalidLink:
+    'Ten link do resetowania hasła jest nieprawidłowy lub wygasł.',
   takePhoto: 'Zrób zdjęcie',
   chooseFromLibrary: 'Wybierz z biblioteki',
   removePhoto: 'Usuń zdjęcie',

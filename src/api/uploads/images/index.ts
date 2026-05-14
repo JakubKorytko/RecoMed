@@ -11,9 +11,9 @@ import type {
   UploadFieldValue,
   UploadPickedImageParams,
   ImageUploadType,
+  UploadProgressHandler,
+  XHRResponseError,
 } from './types';
-
-type UploadProgressHandler = (progress: number) => void;
 
 const toUploadUrl = (endpoint: string) => `${values.apiUrl}${endpoint}`;
 
@@ -48,11 +48,6 @@ const validateUploadSize = (type: ImageUploadType, size: number | null) => {
   if (size > maxBytes[type]) {
     throw new Error(`File exceeds the limit of ${maxBytes[type]} bytes.`);
   }
-};
-
-type XHRResponseError = {
-  error: string | undefined;
-  detail: string | undefined;
 };
 
 const uploadMultipart = async <T>(
@@ -156,3 +151,4 @@ const ImageUploader = {
 };
 
 export default ImageUploader;
+export type * from './types';

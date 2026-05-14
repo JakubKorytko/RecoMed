@@ -1,0 +1,46 @@
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, TouchableOpacity } from 'react-native';
+import { useTheme } from '@src/context/ThemeContext';
+import styles from './styles';
+import type { QuickFilterChipProps } from './types';
+
+function QuickFilterChip({ filter, isActive, onPress }: QuickFilterChipProps) {
+  const { colors } = useTheme();
+  const isUrgentFilter = filter.key === 'urgent';
+  const activeColor = isUrgentFilter ? colors.error : colors.primary[500];
+  const inactiveTextColor = isUrgentFilter
+    ? colors.error
+    : colors.text.secondary;
+  const iconColor = isActive ? '#FFFFFF' : inactiveTextColor;
+
+  return (
+    <TouchableOpacity
+      style={[
+        styles.chip,
+        {
+          backgroundColor: colors.background.secondary,
+          borderColor: colors.border.default,
+        },
+        isActive && {
+          backgroundColor: activeColor,
+          borderColor: activeColor,
+        },
+      ]}
+      onPress={onPress}
+    >
+      <Ionicons name={filter.icon} size={14} color={iconColor} />
+      <Text
+        style={[
+          styles.text,
+          { color: inactiveTextColor },
+          isActive && { color: '#FFFFFF' },
+        ]}
+      >
+        {filter.label}
+      </Text>
+    </TouchableOpacity>
+  );
+}
+
+export default QuickFilterChip;

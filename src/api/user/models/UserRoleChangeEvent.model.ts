@@ -6,8 +6,8 @@ interface UserRoleChangeEvent {
   targetUser: APITypes.User.User | null;
   actorUsername: string;
   targetUsername: string;
-  fromRole: APITypes.User.UserRole | 'moderator' | 'support_staff';
-  toRole: APITypes.User.UserRole | 'moderator' | 'support_staff';
+  fromRole: APITypes.User.UserRole;
+  toRole: APITypes.User.UserRole;
   changedAt: string;
 }
 

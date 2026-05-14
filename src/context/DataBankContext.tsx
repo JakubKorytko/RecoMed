@@ -1,21 +1,10 @@
 import React, { createContext, useContext } from 'react';
 import { useAPI } from '@api';
-import type { APITypes, APIStatusValue } from '@api';
-import type { ReactNode } from 'react';
-
-interface DataBankContextType {
-  currentUser: APITypes.User.User | null;
-  currentUserStatus: APIStatusValue;
-  refreshCurrentUser: () => Promise<void>;
-}
+import type { DataBankContextType, DataBankProviderProps } from './types';
 
 const DataBankContext = createContext<DataBankContextType | undefined>(
   undefined,
 );
-
-interface DataBankProviderProps {
-  children: ReactNode;
-}
 
 const DataBankProvider = ({ children }: DataBankProviderProps) => {
   const {

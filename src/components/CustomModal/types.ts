@@ -18,6 +18,8 @@ interface ModalSwitch {
   thumbColor?: ColorValue;
 }
 
+type SwitchesState = Record<string, boolean>;
+
 interface CustomModalProps {
   visible: boolean;
   title: string;
@@ -31,4 +33,10 @@ interface CustomModalProps {
   scrollViewStyles?: StyleProp<ViewStyle>;
 }
 
-export type { CustomModalProps, ModalButton, ModalSwitch, ButtonType };
+export type {
+  CustomModalProps,
+  ModalButton,
+  ModalSwitch,
+  ButtonType,
+  SwitchesState,
+};

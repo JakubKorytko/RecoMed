@@ -9,18 +9,15 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { APIStatus, callAPI } from '@api';
 import { useModal } from '@src/context/ModalContext';
-import type { ReplyingTo } from '#app/Cases/CaseComments/types';
+import type { CommentInputProps } from '#app/Cases/CaseComments/types';
+import type { URLParamsWithID } from '@src/types/misc';
 
 function CommentInput({
   replyingTo,
   clearReplyingTo,
   onCommentPosted,
-}: {
-  replyingTo: ReplyingTo | null;
-  clearReplyingTo: () => void;
-  onCommentPosted: () => Promise<void>;
-}) {
-  const { id } = useLocalSearchParams<{ id: string }>();
+}: CommentInputProps) {
+  const { id } = useLocalSearchParams<URLParamsWithID>();
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content } = useContent();

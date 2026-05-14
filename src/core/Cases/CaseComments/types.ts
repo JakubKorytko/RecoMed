@@ -69,9 +69,16 @@ type CommentThreadProps = {
   handleViewHistory: (commentId: number) => Promise<void>;
 };
 
+type CommentInputProps = {
+  replyingTo: ReplyingTo | null;
+  clearReplyingTo: () => void;
+  onCommentPosted: () => Promise<void>;
+};
+
 export type {
   ReplyingTo,
   CaseCommentsProps,
   CommentActionsProps,
   CommentThreadProps,
+  CommentInputProps,
 };

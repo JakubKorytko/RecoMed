@@ -8,14 +8,9 @@ import ApiStatusView from '@components/ApiStatusView';
 import { APIStatus } from '@api';
 import Sizes from '@src/theme/sizes';
 import styles from './styles';
+import type { ChatBlockingViewProps } from './types';
 
-function ChatBlockingView({
-  loading,
-  handleBack,
-}: {
-  loading: boolean;
-  handleBack: () => void;
-}) {
+function ChatBlockingView({ loading, handleBack }: ChatBlockingViewProps) {
   const { colors } = useTheme();
   const { content } = useContent();
 

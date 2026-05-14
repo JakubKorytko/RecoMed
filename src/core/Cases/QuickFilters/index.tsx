@@ -1,23 +1,16 @@
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { useTheme } from '@src/context/ThemeContext';
+import { ScrollView, View } from 'react-native';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import QuickFilterChip from './QuickFilterChip';
 import styles from './styles';
-import type { SortFilter } from '@src/types/filters';
-import type { QuickFiltersProps } from './types';
+import type { QuickFiltersList, QuickFiltersProps } from './types';
 
 function QuickFilters({ activeFilter, onFilterChange }: QuickFiltersProps) {
-  const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
 
-  const filters: {
-    key: SortFilter;
-    icon: keyof typeof Ionicons.glyphMap;
-    label: string;
-  }[] = [
+  const filters: QuickFiltersList = [
     {
       key: 'urgent',
       icon: 'warning-outline',
@@ -46,45 +39,14 @@ function QuickFilters({ activeFilter, onFilterChange }: QuickFiltersProps) {
       {isWide ? (
         <View style={styles.scrollHost}>
           <View style={[styles.wrapContainer, styles.wrapContainerWide]}>
-            {filters.map((filter) => {
-              const isActive = activeFilter === filter.key;
-              const isUrgentFilter = filter.key === 'urgent';
-              const activeColor = isUrgentFilter
-                ? colors.error
-                : colors.primary[500];
-              const inactiveTextColor = isUrgentFilter
-                ? colors.error
-                : colors.text.secondary;
-              const iconColor = isActive ? '#FFFFFF' : inactiveTextColor;
-              return (
-                <TouchableOpacity
-                  key={filter.key}
-                  style={[
-                    styles.chip,
-                    {
-                      backgroundColor: colors.background.secondary,
-                      borderColor: colors.border.default,
-                    },
-                    isActive && {
-                      backgroundColor: activeColor,
-                      borderColor: activeColor,
-                    },
-                  ]}
-                  onPress={() => onFilterChange(filter.key)}
-                >
-                  <Ionicons name={filter.icon} size={14} color={iconColor} />
-                  <Text
-                    style={[
-                      styles.text,
-                      { color: inactiveTextColor },
-                      isActive && { color: '#FFFFFF' },
-                    ]}
-                  >
-                    {filter.label}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })}
+            {filters.map((filter) => (
+              <QuickFilterChip
+                key={filter.key}
+                filter={filter}
+                isActive={activeFilter === filter.key}
+                onPress={() => onFilterChange(filter.key)}
+              />
+            ))}
           </View>
         </View>
       ) : (
@@ -94,45 +56,14 @@ function QuickFilters({ activeFilter, onFilterChange }: QuickFiltersProps) {
           contentContainerStyle={styles.scroll}
           style={styles.scrollHost}
         >
-          {filters.map((filter) => {
-            const isActive = activeFilter === filter.key;
-            const isUrgentFilter = filter.key === 'urgent';
-            const activeColor = isUrgentFilter
-              ? colors.error
-              : colors.primary[500];
-            const inactiveTextColor = isUrgentFilter
-              ? colors.error
-              : colors.text.secondary;
-            const iconColor = isActive ? '#FFFFFF' : inactiveTextColor;
-            return (
-              <TouchableOpacity
-                key={filter.key}
-                style={[
-                  styles.chip,
-                  {
-                    backgroundColor: colors.background.secondary,
-                    borderColor: colors.border.default,
-                  },
-                  isActive && {
-                    backgroundColor: activeColor,
-                    borderColor: activeColor,
-                  },
-                ]}
-                onPress={() => onFilterChange(filter.key)}
-              >
-                <Ionicons name={filter.icon} size={14} color={iconColor} />
-                <Text
-                  style={[
-                    styles.text,
-                    { color: inactiveTextColor },
-                    isActive && { color: '#FFFFFF' },
-                  ]}
-                >
-                  {filter.label}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
+          {filters.map((filter) => (
+            <QuickFilterChip
+              key={filter.key}
+              filter={filter}
+              isActive={activeFilter === filter.key}
+              onPress={() => onFilterChange(filter.key)}
+            />
+          ))}
         </ScrollView>
       )}
     </View>

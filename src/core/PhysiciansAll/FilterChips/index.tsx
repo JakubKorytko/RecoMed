@@ -1,12 +1,11 @@
 import React from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { useTheme } from '@src/context/ThemeContext';
+import { ScrollView, View } from 'react-native';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { usePhysiciansAll } from '#app/PhysiciansAll/Context';
+import FilterChip from './FilterChip';
 import styles from './styles';
 
 function FilterChips() {
-  const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { filterKeys, filters, selectedFilter, setSelectedFilter } =
     usePhysiciansAll();
@@ -15,31 +14,12 @@ function FilterChips() {
     return (
       <View style={styles.wrapWide}>
         {filterKeys.map((key) => (
-          <TouchableOpacity
+          <FilterChip
             key={key}
-            style={[
-              styles.chip,
-              {
-                backgroundColor: colors.background.secondary,
-                borderColor: colors.border.default,
-              },
-              selectedFilter === key && {
-                backgroundColor: colors.primary[500],
-                borderColor: colors.primary[500],
-              },
-            ]}
+            label={filters[key]}
+            isActive={selectedFilter === key}
             onPress={() => setSelectedFilter(key)}
-          >
-            <Text
-              style={[
-                styles.chipText,
-                { color: colors.text.secondary },
-                selectedFilter === key && { color: '#FFFFFF' },
-              ]}
-            >
-              {filters[key]}
-            </Text>
-          </TouchableOpacity>
+          />
         ))}
       </View>
     );
@@ -52,31 +32,12 @@ function FilterChips() {
       contentContainerStyle={styles.scroll}
     >
       {filterKeys.map((key) => (
-        <TouchableOpacity
+        <FilterChip
           key={key}
-          style={[
-            styles.chip,
-            {
-              backgroundColor: colors.background.secondary,
-              borderColor: colors.border.default,
-            },
-            selectedFilter === key && {
-              backgroundColor: colors.primary[500],
-              borderColor: colors.primary[500],
-            },
-          ]}
+          label={filters[key]}
+          isActive={selectedFilter === key}
           onPress={() => setSelectedFilter(key)}
-        >
-          <Text
-            style={[
-              styles.chipText,
-              { color: colors.text.secondary },
-              selectedFilter === key && { color: '#FFFFFF' },
-            ]}
-          >
-            {filters[key]}
-          </Text>
-        </TouchableOpacity>
+        />
       ))}
     </ScrollView>
   );

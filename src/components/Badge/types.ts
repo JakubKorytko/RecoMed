@@ -19,4 +19,11 @@ interface BadgeProps {
   icon?: React.ReactNode;
 }
 
-export type { BadgeProps, BadgeVariant };
+type BadgeVariantColor = {
+  bg: string;
+  text: string;
+};
+
+type BadgeVariantColors = Record<BadgeVariant, BadgeVariantColor>;
+
+export type { BadgeProps, BadgeVariant, BadgeVariantColor, BadgeVariantColors };

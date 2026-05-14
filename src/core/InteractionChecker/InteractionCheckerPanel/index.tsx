@@ -8,12 +8,10 @@ import useSearchHandler from '#app/Drugs/useSearchHandler';
 import InteractionCheckerWide from './Wide';
 import InteractionCheckerCompact from './Compact';
 import type { APITypes } from '@api';
-import type { InteractionCheckerPanelViewProps } from './types';
-
-type InteractionCheckerPanelProps = {
-  embedded?: boolean;
-  onBack?: () => void;
-};
+import type {
+  InteractionCheckerPanelProps,
+  InteractionCheckerPanelViewProps,
+} from './types';
 
 function InteractionCheckerPanel({
   embedded = false,
@@ -89,7 +87,7 @@ function InteractionCheckerPanel({
         message: content('interactionChecker.limitReached.message'),
         icon: 'alert-circle',
         iconColor: colors.warning,
-        buttons: [{ text: 'OK', primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
@@ -120,7 +118,7 @@ function InteractionCheckerPanel({
         message: content('interactionChecker.selectMoreDrugs.message'),
         icon: 'medical',
         iconColor: colors.primary[500],
-        buttons: [{ text: 'OK', primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
       return;
     }
@@ -197,7 +195,7 @@ function InteractionCheckerPanel({
         message: content('interactionChecker.error.message'),
         icon: 'alert-circle',
         iconColor: colors.error,
-        buttons: [{ text: 'OK', primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
     } finally {
       setChecking(false);
@@ -207,8 +205,6 @@ function InteractionCheckerPanel({
   const viewProps: InteractionCheckerPanelViewProps = {
     embedded,
     onBack,
-    colors,
-    content,
     searchQuery: searchModel.query,
     searching: searchModel.searching,
     searchResults: searchModel.results,

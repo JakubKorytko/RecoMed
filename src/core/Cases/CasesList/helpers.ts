@@ -1,5 +1,6 @@
+import values from '@src/values';
 import type { APITypes } from '@api';
-import type { SortFilter } from '@src/types/filters';
+import type { GetFilteredCasesArgs } from './types';
 
 const countCaseComments = (comments: APITypes.Cases.CaseComment[]): number =>
   comments.reduce(
@@ -13,24 +14,12 @@ const getFilteredCases = ({
   searchQuery,
   activeFilter,
   currentUserId,
-}: {
-  cases: APITypes.Cases.MedicalCase[];
-  activeTab: string;
-  searchQuery: string;
-  activeFilter: SortFilter;
-  currentUserId?: number;
-}) => {
+}: GetFilteredCasesArgs) => {
   let filtered = cases;
 
   if (activeTab === 'doctorQueue') {
     filtered = filtered.filter((c) => {
-      const reviewStates = [
-        'in_review',
-        'awaiting_clarification',
-        'escalated',
-        'reopened',
-      ];
-      const stateMatch = reviewStates.includes(c.status);
+      const stateMatch = !!values.reviewStates.find((s) => s === c.status);
       const assignedToMe = c.currentAssignee?.id === currentUserId;
       const unassigned = !c.currentAssignee;
       return stateMatch && (assignedToMe || unassigned);

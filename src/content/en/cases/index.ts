@@ -1,5 +1,6 @@
-import { merge, squash } from '@src/content/helpers';
+import { squash } from '@src/content/helpers';
 import values from '@src/values';
+import newCases from './new';
 
 const { _ } = squash;
 
@@ -168,100 +169,7 @@ const cases = {
     'Could not export this case report. Check your permissions and try again.',
   accepted: 'Accepted',
   reply: 'Reply',
-  new: {
-    title: 'New Case',
-    editTitle: 'Edit Case',
-    complianceTitle: 'Compliance & Sharing',
-    consentToShareLabel: 'Consent to share',
-    consentToShareMessage:
-      'Allow this case to be included in the grounded AI knowledge corpus.',
-    isDeidentifiedLabel: 'De-identified',
-    isDeidentifiedMessage:
-      'Confirm direct patient identifiers were removed so the patient cannot be traced back.',
-    isDeidentifiedRequiredMessage:
-      'Please confirm the case is de-identified before creating it.',
-    legalHoldLabel: 'Legal hold',
-    legalHoldMessage:
-      'Prevent this case from being soft deleted while it is under legal hold or retention review.',
-    caseTitle: 'Case Title',
-    description: 'Description',
-    male: 'Male',
-    female: 'Female',
-    other: 'Other',
-    symptoms: 'Symptoms',
-    addSymptom: 'Add Symptom',
-    addImage: 'Add Image',
-    removeImage: 'Remove Image',
-    enterTitle: 'Please enter a case title.',
-    enterDescription: 'Please enter a case description.',
-    enterAge: 'Please enter patient age.',
-    addSymptomRequired: 'Please add at least one symptom.',
-    caseSubmitted: 'Case Submitted',
-    caseSubmittedMessage: merge(
-      'Your case has been submitted successfully and is now visible to the community.',
-    ),
-    imageUploaded: 'Image Uploaded',
-    imageUploadedMessage: 'Medical image has been uploaded successfully.',
-    imageUploadNotAvailable:
-      'Medical image upload is not available yet. You can still submit the case without images.',
-    draftSavedOfflineTitle: 'Draft Saved Locally',
-    draftSavedOfflineMessage:
-      'Network request failed. Your draft is saved locally and will remain available.',
-    urgentPriorityMessage: 'Urgent cases get priority visibility',
-    caseTitlePlaceholder: 'Brief, descriptive title for the case',
-    addCustomSymptom: 'Add custom symptom',
-    descriptionPlaceholder:
-      'Provide detailed case history, presentation, and relevant clinical findings...',
-    medicationsPlaceholder:
-      'List current medications with dosages (one per line)',
-    workingDiagnosis: 'Working Diagnosis',
-    diagnosisPlaceholder: 'Your suspected diagnosis (optional)',
-    treatmentPlaceholder:
-      'Your treatment considerations or questions for the community',
-    tapToUploadImages: 'Tap to upload images',
-    imageUploadHint: 'X-rays, MRIs, CT scans, ECGs, or photos',
-    submitCase: 'Submit Case',
-    updateCase: 'Update Case',
-    updatingCase: 'Updating Case',
-    modals: {
-      uploadMedicalImage: 'Upload Medical Image',
-      chooseImageSource: 'Choose an image source',
-      selectImageType: 'Select Image Type',
-      selectImageTypeMessage: 'What type of medical image is this?',
-      xray: 'X-Ray',
-      mri: 'MRI',
-      ctScan: 'CT Scan',
-      ultrasound: 'Ultrasound',
-      ecg: 'ECG',
-      photo: 'Photo',
-      pathology: 'Pathology',
-    },
-    symptomSuggestions: {
-      fever: 'fever',
-      headache: 'headache',
-      fatigue: 'fatigue',
-      nausea: 'nausea',
-      chestPain: 'chest pain',
-      shortnessOfBreath: 'shortness of breath',
-      cough: 'cough',
-      dizziness: 'dizziness',
-      abdominalPain: 'abdominal pain',
-      jointPain: 'joint pain',
-      rash: 'rash',
-      swelling: 'swelling',
-    },
-    tagSuggestions: {
-      cardiology: 'cardiology',
-      neurology: 'neurology',
-      oncology: 'oncology',
-      pediatrics: 'pediatrics',
-      emergency: 'emergency',
-      internalMedicine: 'internal-medicine',
-      radiology: 'radiology',
-      surgery: 'surgery',
-      infectiousDisease: 'infectious-disease',
-    },
-  },
+  new: newCases,
   urgent: {
     urgentCase: (count: number) =>
       `${count} Urgent Case${count > 1 ? 's' : ''} Require Attention`,

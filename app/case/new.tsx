@@ -15,9 +15,10 @@ import TagsSection from '#app/CaseNew/TagsSection';
 import UrgentBanner from '#app/CaseNew/UrgentBanner';
 import { CaseNewProvider } from '#app/CaseNew/Context';
 import type { APITypes } from '@api';
+import type { URLParamsWithOptionalID } from '@src/types/misc';
 
 function NewCaseScreen() {
-  const params = useLocalSearchParams<{ id?: string }>();
+  const params = useLocalSearchParams<URLParamsWithOptionalID>();
   const editId = params.id ?? null;
 
   // Use `weak: true` so the request is deferred when `caseId` is undefined.

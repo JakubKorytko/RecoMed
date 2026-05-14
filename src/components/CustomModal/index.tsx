@@ -10,15 +10,16 @@ import {
   View,
 } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
 import { getButtonStyle } from '@components/CustomModal/helpers';
 import styles from './styles';
-import type { CustomModalProps, ModalButton } from './types';
+import type { CustomModalProps, ModalButton, SwitchesState } from './types';
 
 const CustomModal = ({
   visible,
   title,
   message,
-  buttons = [{ text: 'OK', style: 'default' }],
+  buttons,
   onClose,
   icon,
   iconColor,
@@ -27,6 +28,10 @@ const CustomModal = ({
   scrollViewStyles,
 }: CustomModalProps) => {
   const { colors } = useTheme();
+  const { content } = useContent();
+  const resolvedButtons = buttons ?? [
+    { text: content('common.ok'), style: 'default' },
+  ];
 
   const handleButtonPress = (button: ModalButton) => {
     onClose();
@@ -36,16 +41,11 @@ const CustomModal = ({
     }, 100);
   };
 
-  const [switchesState, setSwitchesState] = useState<{
-    [key: string]: boolean;
-  }>(
-    switches?.reduce(
-      (acc, switchItem, index) => {
-        acc[`switch-${index}`] = switchItem.initialValue;
-        return acc;
-      },
-      {} as { [key: string]: boolean },
-    ) || {},
+  const [switchesState, setSwitchesState] = useState<SwitchesState>(
+    switches?.reduce((acc, switchItem, index) => {
+      acc[`switch-${index}`] = switchItem.initialValue;
+      return acc;
+    }, {} as SwitchesState) || {},
   );
 
   return (
@@ -154,8 +154,12 @@ const CustomModal = ({
 
               {/* Buttons */}
               <View style={styles.buttonContainer}>
-                {buttons.map((button, index) => {
-                  const buttonStyles = getButtonStyle(buttons, button, colors);
+                {resolvedButtons.map((button, index) => {
+                  const buttonStyles = getButtonStyle(
+                    resolvedButtons,
+                    button,
+                    colors,
+                  );
                   return (
                     <TouchableOpacity
                       key={index}

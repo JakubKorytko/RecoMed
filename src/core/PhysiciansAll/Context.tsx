@@ -3,42 +3,19 @@ import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useAPI } from '@api';
 import { FILTER_KEYS } from '#app/PhysiciansAll/options';
-import type { FilterKey, SortOption } from '#app/PhysiciansAll/types';
-import type { APIStatusValue, APITypes } from '@api';
-
-type PhysiciansAllLabels = {
-  title: string;
-  registered: string;
-  searchPlaceholder: string;
-  onlineText: string;
-  sortBy: string;
-  sortReputation: string;
-  sortName: string;
-  sortOnline: string;
-  empty: string;
-};
-
-type PhysiciansAllContextValue = {
-  labels: PhysiciansAllLabels;
-  filters: Record<FilterKey, string>;
-  filterKeys: readonly FilterKey[];
-  physicians: APITypes.User.User[];
-  physiciansStatus: APIStatusValue;
-  refreshing: boolean;
-  searchQuery: string;
-  selectedFilter: FilterKey;
-  sortBy: SortOption;
-  setSearchQuery: (value: string) => void;
-  setSelectedFilter: (value: FilterKey) => void;
-  setSortBy: (value: SortOption) => void;
-  onRefresh: () => Promise<void>;
-};
+import type {
+  FilterKey,
+  SortOption,
+  PhysiciansAllLabels,
+  PhysiciansAllProviderProps,
+  PhysiciansAllContextValue,
+} from '#app/PhysiciansAll/types';
 
 const PhysiciansAllContext = createContext<PhysiciansAllContextValue | null>(
   null,
 );
 
-function PhysiciansAllProvider({ children }: { children: React.ReactNode }) {
+function PhysiciansAllProvider({ children }: PhysiciansAllProviderProps) {
   const { content, contentGroup } = useContent();
   const {
     value: physicians,

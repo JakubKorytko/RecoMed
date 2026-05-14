@@ -1,3 +1,5 @@
+import type { NewCaseAction } from '#app/CaseNew/Context/state';
+import type { ActionDispatch, Dispatch } from 'react';
 import type { APITypes } from '@api';
 import type IMAGE_TYPE_ICONS from '#app/CaseNew/Context/helpers';
 import type { UploadedImage } from '#app/CaseNew/types';
@@ -39,12 +41,14 @@ type UseNewCaseFormReturn = {
   labels: NewCaseLabels;
   symptomSuggestionList: string[];
   tagSuggestionList: string[];
-  genderLabels: Record<APITypes.Cases.PatientGender, string>;
+  genderLabels: GenderLabels;
   imageTypeIcons: typeof IMAGE_TYPE_ICONS;
   state: NewCaseState;
   customSymptoms: string[];
   actions: NewCaseActions;
 };
+
+type GenderLabels = Record<APITypes.Cases.PatientGender, string>;
 
 type NewCaseState = {
   title: string;
@@ -63,6 +67,19 @@ type NewCaseState = {
   legalHold: boolean;
   submitting: boolean;
   uploadedImages: UploadedImage[];
+};
+
+type NewCasePersistedState = Omit<
+  NewCaseState,
+  'submitting' | 'customSymptom' | 'uploadedImages'
+>;
+
+type NewCaseSubmissionPayload = Omit<
+  NewCasePersistedState,
+  'patientAge' | 'currentMedications'
+> & {
+  patientAge: number;
+  currentMedications: string[];
 };
 
 type NewCaseActions = {
@@ -87,10 +104,7 @@ type NewCaseActions = {
   handleBack: () => void;
   handleSubmit: () => Promise<void>;
   fillCase: (
-    payload: Omit<
-      NewCaseState,
-      'submitting' | 'customSymptom' | 'uploadedImages'
-    > & {
+    payload: NewCasePersistedState & {
       images: UploadedImage[];
     },
   ) => void;
@@ -104,17 +118,42 @@ type ExistingImageUpdatePayload = {
   provenance?: Record<string, unknown>;
 };
 
-type NewCaseImagePayload = {
-  imageUrl: string;
-  type: APITypes.Cases.CaseImageType;
-  description: string;
+type SubmitCaseArgs = {
+  isEditMode: boolean;
+  initialCase: APITypes.Cases.MedicalCase | null | undefined;
+  commonPayload: NewCaseSubmissionPayload;
+  existingImagesPayload: ExistingImageUpdatePayload[];
+};
+
+type UploadPendingImagesArgs = {
+  images: UploadedImage[];
+  caseId: string;
+  dispatch: ActionDispatch<[action: NewCaseAction]>;
+};
+
+type UseNewCaseFormActionsArgs = {
+  initialCase?: APITypes.Cases.MedicalCase | null;
+  state: NewCaseState;
+  dispatch: Dispatch<NewCaseAction>;
+};
+
+type UseNewCasePersistenceArgs = {
+  initialCase?: APITypes.Cases.MedicalCase | null;
+  state: NewCaseState;
+  dispatch: Dispatch<NewCaseAction>;
 };
 
 export type {
   NewCaseLabels,
   NewCaseState,
+  NewCasePersistedState,
   NewCaseActions,
+  GenderLabels,
   UseNewCaseFormReturn,
-  NewCaseImagePayload,
   ExistingImageUpdatePayload,
+  NewCaseSubmissionPayload,
+  SubmitCaseArgs,
+  UploadPendingImagesArgs,
+  UseNewCaseFormActionsArgs,
+  UseNewCasePersistenceArgs,
 };

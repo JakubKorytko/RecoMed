@@ -1,4 +1,8 @@
 import type { APITypes } from '@api';
+import type {
+  RecommendationCreatedBy,
+  RecommendationWarningState,
+} from './types';
 
 interface RecommendationDraft {
   id: number;
@@ -20,12 +24,8 @@ interface RecommendationDraft {
     evidenceQuality: string;
     metadata: Record<string, unknown>;
   }[];
-  createdBy: 'ai' | 'doctor';
-  warningState:
-    | 'none'
-    | 'missing_context'
-    | 'high_risk_drug'
-    | 'contraindicated';
+  createdBy: RecommendationCreatedBy;
+  warningState: RecommendationWarningState;
   isFinal: boolean;
   approvedBy: APITypes.User.User | null;
   approvedAt: string | null;

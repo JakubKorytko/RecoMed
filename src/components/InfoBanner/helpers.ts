@@ -1,4 +1,4 @@
-import type { Ionicons } from '@expo/vector-icons';
+import type { Ionicon } from '@src/types/misc';
 import type { InfoBannerVariant } from '@components/InfoBanner/types';
 import type { ThemeColors } from '@src/theme/colors';
 
@@ -16,9 +16,7 @@ const getVariantColor = (variant: InfoBannerVariant, colors: ThemeColors) => {
   }
 };
 
-const getDefaultIcon = (
-  variant: InfoBannerVariant,
-): keyof typeof Ionicons.glyphMap => {
+const getDefaultIcon = (variant: InfoBannerVariant): Ionicon => {
   switch (variant) {
     case 'error':
       return 'alert-circle';

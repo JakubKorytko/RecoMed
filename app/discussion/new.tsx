@@ -14,12 +14,13 @@ import useDiscussionCategories from '#app/DiscussionNew/useDiscussionCategories'
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import type { APITypes } from '@api';
+import type { URLParamsWithOptionalID } from '@src/types/misc';
 
 const MAX_TAGS = 5;
 
 function NewDiscussionScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ id?: string }>();
+  const params = useLocalSearchParams<URLParamsWithOptionalID>();
   const editId = params.id ?? null;
   const insets = useSafeAreaInsets();
   const { content, contentGroup } = useContent();

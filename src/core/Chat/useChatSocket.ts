@@ -1,18 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';
 import { SocketUtils } from '@api';
-import type { Dispatch, SetStateAction } from 'react';
+import type { UseChatSocketParams, UseChatSocketResult } from './types';
 import type { APITypes } from '@api';
-
-type UseChatSocketParams = {
-  conversationId?: string;
-  setMessages: Dispatch<SetStateAction<APITypes.Messages.Message[]>>;
-  enabled?: boolean;
-};
-
-type UseChatSocketResult = {
-  isConnected: boolean;
-};
 
 const upsertMessages = (
   current: APITypes.Messages.Message[],

@@ -11,6 +11,8 @@ import type {
 } from './models/request.types';
 import type { User } from './models';
 import type { APITypes } from '@api';
+import type { BanDuration } from '#app/Moderation/shared.types';
+import type { UserRole } from './models/types';
 
 const publicRoutes = {
   register: '/users/register/',
@@ -120,12 +122,12 @@ const authApi = Auth({
   $getBlockedUsers: routes.blockedUsers.get<APITypes.User.User[]>(),
 
   $changeUserRole: routes.changeUserRole.patch<
-    { role: APITypes.User.UserRole | 'moderator' | 'support_staff' },
+    { role: UserRole },
     APITypes.User.User
   >(),
   $banUser: routes.banUser.patch<
     {
-      duration: '1w' | '2w' | '1m' | '3m' | 'permanent';
+      duration: BanDuration;
       reason: string;
       category?: string;
     },

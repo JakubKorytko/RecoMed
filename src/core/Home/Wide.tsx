@@ -34,7 +34,7 @@ function HomeWide({
 }: HomeData) {
   const { colors } = useTheme();
 
-  let wideRightContent: React.ReactNode = null;
+  let wideRightContent: React.ReactNode;
   if (widePanel === 'drugLookup') {
     wideRightContent = (
       <View

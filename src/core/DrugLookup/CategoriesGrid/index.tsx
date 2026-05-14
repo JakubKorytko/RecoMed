@@ -4,9 +4,13 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { CATEGORY_KEYS } from '#app/DrugLookup/DrugList/helpers';
+import {
+  CATEGORY_COLORS,
+  CATEGORY_KEYS,
+} from '#app/DrugLookup/DrugList/helpers';
 import styles from './styles';
 import type { CategoriesGridProps } from './types';
+import type { CategoryColorKey } from '#app/DrugLookup/types';
 
 function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
   const { colors } = useTheme();
@@ -17,8 +21,8 @@ function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
   const categories = CATEGORY_KEYS.map((cat) => ({
     ...cat,
     label: categoryLabels[cat.key],
-    color: ['success', 'warning', 'info'].includes(cat.colorKey)
-      ? colors[cat.colorKey as 'success' | 'warning' | 'info']
+    color: CATEGORY_COLORS.includes(cat.colorKey as CategoryColorKey)
+      ? colors[cat.colorKey as CategoryColorKey]
       : colors.specializations[
           cat.colorKey as keyof typeof colors.specializations
         ],

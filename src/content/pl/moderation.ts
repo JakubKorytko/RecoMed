@@ -31,6 +31,7 @@ const moderation = {
   removalReason: 'Powód usunięcia (wymagany)',
   category: 'Kategoria (opcjonalnie)',
   removeContent: 'Usuń zawartość',
+  removeContentAfterReport: 'Usuń treść po zgłoszeniu',
   rejectReport: 'Odrzuć zgłoszenie',
   banAuthorAfterRemove: 'Zablokuj autora po usunięciu:',
   unBan: 'Odbanuj',

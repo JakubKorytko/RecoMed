@@ -1,11 +1,7 @@
-import type { APITypes } from '@api';
-
-type NotificationChangeEvent = {
-  notification?: APITypes.Notifications.Notification;
-  source: 'socket' | 'read' | 'read-all';
-};
-
-type NotificationChangeListener = (event: NotificationChangeEvent) => void;
+import type {
+  NotificationChangeEvent,
+  NotificationChangeListener,
+} from './types';
 
 const listeners = new Set<NotificationChangeListener>();
 
@@ -25,5 +21,4 @@ const subscribeToNotificationChanges = (
   };
 };
 
-export type { NotificationChangeEvent, NotificationChangeListener };
 export { emitNotificationChange, subscribeToNotificationChanges };

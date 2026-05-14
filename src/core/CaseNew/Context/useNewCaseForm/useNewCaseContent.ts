@@ -1,18 +1,19 @@
 import { useContent } from '@src/context/ContentContext';
-import type { APITypes } from '@api';
-import type { NewCaseLabels } from '#app/CaseNew/Context/useNewCaseForm/types';
+import type {
+  GenderLabels,
+  NewCaseLabels,
+} from '#app/CaseNew/Context/useNewCaseForm/types';
 
 function useNewCaseContent(isEditMode = false) {
   const { content, contentGroup } = useContent();
 
-  const modals = contentGroup('cases.new.modals');
   const symptomSuggestions = contentGroup('cases.new.symptomSuggestions');
   const tagSuggestions = contentGroup('cases.new.tagSuggestions');
 
   const symptomSuggestionList = Object.values(symptomSuggestions);
   const tagSuggestionList = Object.values(tagSuggestions);
 
-  const genderLabels: Record<APITypes.Cases.PatientGender, string> = {
+  const genderLabels: GenderLabels = {
     male: content('cases.new.male'),
     female: content('cases.new.female'),
     other: content('cases.new.other'),
@@ -60,10 +61,8 @@ function useNewCaseContent(isEditMode = false) {
   return {
     labels,
     genderLabels,
-    modals,
     symptomSuggestionList,
     tagSuggestionList,
-    content,
   };
 }
 

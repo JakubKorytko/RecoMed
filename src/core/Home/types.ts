@@ -1,6 +1,8 @@
 import type { APIStatusValue, APITypes } from '@api';
 
-export type HomeData = {
+type HomeWidePanel = 'feed' | 'drugLookup' | 'interactionChecker';
+
+type HomeData = {
   refreshing: boolean;
   onRefresh: () => Promise<void>;
   feed: APITypes.Feed.FeedItem[];
@@ -10,10 +12,8 @@ export type HomeData = {
   safeUser: APITypes.User.User | null;
   userStatus: APIStatusValue;
   userCanCreateCase: boolean;
-  widePanel: 'feed' | 'drugLookup' | 'interactionChecker';
-  setWideTool: (
-    nextPanel: 'feed' | 'drugLookup' | 'interactionChecker',
-  ) => void;
+  widePanel: HomeWidePanel;
+  setWideTool: (nextPanel: HomeWidePanel) => void;
   openDrugLookup: () => void;
   openCommunity: () => void;
   goToNewCase: () => void;
@@ -21,3 +21,5 @@ export type HomeData = {
   handleCasePress: (caseData: APITypes.Cases.MedicalCase) => void;
   handleDiscussionPress: (discussion: APITypes.Discussions.Discussion) => void;
 };
+
+export type { HomeData, HomeWidePanel };

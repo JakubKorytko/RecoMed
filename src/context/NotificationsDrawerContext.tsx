@@ -1,21 +1,16 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
-
-type NotificationsDrawerContextValue = {
-  isOpen: boolean;
-  open: () => void;
-  close: () => void;
-  toggle: () => void;
-};
+import type {
+  NotificationsDrawerContextValue,
+  NotificationsDrawerProviderProps,
+} from './types';
 
 const NotificationsDrawerContext =
   createContext<NotificationsDrawerContextValue | null>(null);
 
 function NotificationsDrawerProvider({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: NotificationsDrawerProviderProps) {
   const router = useRouter();
   const pathname = usePathname();
   const params = useGlobalSearchParams();

@@ -31,3 +31,4 @@ const uploadsApi = Auth({
 
 export default uploadsApi;
 export type * as UploadsTypes from './models';
+export type * as ImageTypes from './images';

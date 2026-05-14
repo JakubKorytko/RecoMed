@@ -30,6 +30,7 @@ const moderation = {
   removalReason: 'Removal reason (required)',
   category: 'Category (optional)',
   removeContent: 'Remove Content',
+  removeContentAfterReport: 'Remove content after report',
   rejectReport: 'Reject Report',
   banAuthorAfterRemove: 'Ban author after remove:',
   unBan: 'Unban',

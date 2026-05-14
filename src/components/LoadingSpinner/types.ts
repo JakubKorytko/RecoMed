@@ -1,7 +1,9 @@
+type LoadingSpinnerSize = 'sm' | 'lg';
+
 interface LoadingSpinnerProps {
   message?: string;
   fullScreen?: boolean;
-  size?: 'sm' | 'lg';
+  size?: LoadingSpinnerSize;
 }
 
-export type { LoadingSpinnerProps };
+export type { LoadingSpinnerProps, LoadingSpinnerSize };

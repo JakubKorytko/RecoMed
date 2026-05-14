@@ -1,17 +1,11 @@
-import type { APITypes } from '@api';
-import type { ConversationFilter } from '@src/types/filters';
+import type { GetFilteredConversationsArgs } from './types';
 
 const getFilteredConversations = ({
   currentUser,
   searchQuery,
   activeFilter,
   conversations,
-}: {
-  currentUser: APITypes.User.User;
-  conversations: APITypes.Messages.Conversation[];
-  searchQuery: string;
-  activeFilter: ConversationFilter;
-}) =>
+}: GetFilteredConversationsArgs) =>
   conversations.filter((conv) => {
     const otherParticipant = conv.participants.find(
       (p) => p.id !== currentUser.id,

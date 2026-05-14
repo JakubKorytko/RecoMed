@@ -5,16 +5,13 @@ import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { NotificationItemProps } from './types';
+import type { NotificationConfigMap, NotificationItemProps } from './types';
 
 function NotificationItem({ notification, onPress }: NotificationItemProps) {
   const { colors } = useTheme();
   const { locale } = useContent();
 
-  const notificationConfig: Record<
-    string,
-    { icon: keyof typeof Ionicons.glyphMap; color: string }
-  > = {
+  const notificationConfig: NotificationConfigMap = {
     caseComment: { icon: 'chatbubble', color: colors.primary[500] },
     caseCommentReply: {
       icon: 'chatbubble-ellipses',

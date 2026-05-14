@@ -13,6 +13,7 @@ import { shouldShowDrugCategories } from '@src/utils/featureFlags';
 import { CATEGORY_KEYS, filterDrugs } from '#app/DrugLookup/DrugList/helpers';
 import styles from './styles';
 import type { SearchSectionProps } from './types';
+import type { CategoryColorKey } from '#app/DrugLookup/types';
 
 function SearchSection({
   searchQuery,
@@ -40,7 +41,7 @@ function SearchSection({
     ...cat,
     label: categoryLabels[cat.key],
     color: ['success', 'warning', 'info'].includes(cat.colorKey)
-      ? colors[cat.colorKey as 'success' | 'warning' | 'info']
+      ? colors[cat.colorKey as CategoryColorKey]
       : colors.specializations[
           cat.colorKey as keyof typeof colors.specializations
         ],

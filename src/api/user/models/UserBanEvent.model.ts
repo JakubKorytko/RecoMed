@@ -1,4 +1,5 @@
 import type User from './User.model';
+import type { UserBanAction } from './types';
 
 interface UserBanEvent {
   id: number;
@@ -6,7 +7,7 @@ interface UserBanEvent {
   targetUser: User | null;
   actorUsername: string;
   targetUsername: string;
-  action: 'banned' | 'unbanned';
+  action: UserBanAction;
   durationCode: string;
   bannedUntil: string | null;
   reason: string;

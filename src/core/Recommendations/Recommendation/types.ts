@@ -9,4 +9,8 @@ type RecommendationProps = {
   canManage: boolean;
 };
 
-export type { RecommendationProps };
+type RecommendationEvidenceSectionProps = {
+  item: APITypes.Cases.RecommendationDraft;
+};
+
+export type { RecommendationProps, RecommendationEvidenceSectionProps };

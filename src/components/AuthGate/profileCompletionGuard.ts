@@ -1,8 +1,4 @@
-type GuardArgs = {
-  pathname: string;
-  isAuthRoute: boolean;
-  isProfileComplete: boolean | undefined;
-};
+import type { GuardArgs } from './types';
 
 const PROFILE_COMPLETION_ROUTE = '/auth/complete-profile' as const;
 

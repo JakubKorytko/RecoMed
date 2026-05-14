@@ -11,6 +11,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useContent } from '@src/context/ContentContext';
 import useSubmitReport from '@components/ReportModal/useSubmitReport';
+import values from '@src/values';
 import styles from './styles';
 import type { BanDuration } from '#app/Moderation/shared.types';
 import type { ReportModalProps } from '@components/ReportModal/types';
@@ -155,12 +156,12 @@ function ReportModal({
                         { color: colors.text.primary },
                       ]}
                     >
-                      Remove content after report
+                      {content('moderation.removeContentAfterReport')}
                     </Text>
                   </TouchableOpacity>
                   {removeAndResolve ? (
                     <View style={styles.reasonList}>
-                      {(['', '1w', '2w', '1m', '3m', 'permanent'] as const).map(
+                      {(['', ...values.banDuration] as const).map(
                         (duration) => (
                           <TouchableOpacity
                             key={`ban-duration-${duration || 'none'}`}

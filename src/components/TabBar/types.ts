@@ -12,4 +12,10 @@ interface TabBarProps {
   centerOnWide?: boolean;
 }
 
-export type { Tab, TabBarProps };
+type TabItemProps = {
+  tab: Tab;
+  isActive: boolean;
+  onPress: () => void;
+};
+
+export type { Tab, TabBarProps, TabItemProps };

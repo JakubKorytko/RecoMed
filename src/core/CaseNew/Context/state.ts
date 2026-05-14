@@ -1,36 +1,5 @@
-import type { APITypes } from '@api';
-import type { UploadedImage } from '#app/CaseNew/types';
+import type { NewCaseAction } from './types';
 import type { NewCaseState } from './useNewCaseForm/types';
-
-type NewCaseAction =
-  | { type: 'reset' }
-  | { type: 'setField'; field: keyof NewCaseState; value: string | boolean }
-  | { type: 'setPatientGender'; value: APITypes.Cases.PatientGender }
-  | { type: 'setSymptoms'; value: string[] }
-  | { type: 'setTags'; value: string[] }
-  | { type: 'setImages'; value: UploadedImage[] }
-  | { type: 'addImage'; value: UploadedImage }
-  | { type: 'updateImage'; id: string; patch: Partial<UploadedImage> }
-  | { type: 'removeImage'; id: string }
-  | {
-      type: 'fillCase';
-      payload: {
-        title: string;
-        description: string;
-        patientAge: string;
-        patientGender: APITypes.Cases.PatientGender;
-        symptoms: string[];
-        currentMedications: string;
-        diagnosis: string;
-        proposedTreatment: string;
-        tags: string[];
-        isUrgent: boolean;
-        consentToShare: boolean;
-        isDeidentified: boolean;
-        legalHold: boolean;
-        images: UploadedImage[];
-      };
-    };
 
 const initialState: NewCaseState = {
   title: '',

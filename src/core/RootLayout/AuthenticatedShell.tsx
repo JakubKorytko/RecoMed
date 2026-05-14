@@ -5,14 +5,12 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import PersistentNavBar from '@components/PersistentNavBar';
 import NotificationsDrawer from '#app/Notifications/NotificationsDrawer';
 import styles from './styles';
+import type { AuthenticatedShellProps } from './types';
 
 function AuthenticatedShell({
   children,
   showPersistentNav,
-}: {
-  children: React.ReactNode;
-  showPersistentNav: boolean;
-}) {
+}: AuthenticatedShellProps) {
   const { isWide } = useResponsiveLayout();
   const { colors } = useTheme();
 

@@ -5,15 +5,9 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
-import type { APITypes } from '@api';
+import type { UrgentCasesProps } from './types';
 
-function UrgentCases({
-  onPress,
-  cases,
-}: {
-  onPress: () => void;
-  cases: APITypes.Cases.MedicalCase[];
-}) {
+function UrgentCases({ onPress, cases }: UrgentCasesProps) {
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();

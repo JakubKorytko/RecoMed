@@ -1,4 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
+import type React from 'react';
 import type { Router } from 'expo-router';
 
 type HelpCenterFAQ = {
@@ -25,4 +26,16 @@ type HelpCenterViewProps = {
   callEmergency: () => void;
 };
 
-export type { HelpCenterFAQ, HelpCenterRouter, HelpCenterViewProps };
+type FAQSectionProps = {
+  filteredFAQ: HelpCenterFAQ[];
+  openFAQ: number | null;
+  setOpenFAQ: React.Dispatch<React.SetStateAction<number | null>>;
+  searchQuery: string;
+};
+
+export type {
+  HelpCenterFAQ,
+  HelpCenterRouter,
+  HelpCenterViewProps,
+  FAQSectionProps,
+};

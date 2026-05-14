@@ -1,9 +1,9 @@
 import type { APITypes } from '@api';
-import type { Ionicons } from '@expo/vector-icons';
+import type { Ionicon } from '@src/types/misc';
 
 const getAttachmentIcon = (
   type: APITypes.Messages.MessageAttachmentType,
-): keyof typeof Ionicons.glyphMap => {
+): Ionicon => {
   switch (type) {
     case 'image':
       return 'image';

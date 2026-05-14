@@ -1,5 +1,8 @@
-import type { APITypes } from '@api';
-import type { ModalConfig } from '@src/context/ModalContext';
+import type {
+  CreateHandleVerificationModalArgs,
+  CreateSignOutModalArgs,
+} from '#app/Profile/Modals/types';
+import type { ModalConfig } from '@src/context/types';
 import type { ThemeColors } from '@src/theme/colors';
 import type { ContentFunction } from '@src/content/types';
 
@@ -113,12 +116,7 @@ const createHandleVerificationModal = ({
   colors,
   content,
   verificationStatus,
-}: {
-  showModal: (config: ModalConfig) => void;
-  colors: ThemeColors;
-  content: ContentFunction;
-  verificationStatus: APITypes.User.VerificationStatus;
-}) => ({
+}: CreateHandleVerificationModalArgs) => ({
   title: content('profile.modals.verificationStatus'),
   message: content(
     'profile.modals.verificationStatusMessage',
@@ -141,12 +139,7 @@ const createSignOutModal = ({
   colors,
   content,
   onConfirmSignOut,
-}: {
-  showModal: (config: ModalConfig) => void;
-  colors: ThemeColors;
-  content: ContentFunction;
-  onConfirmSignOut: () => void;
-}) => ({
+}: CreateSignOutModalArgs) => ({
   title: content('profile.modals.signOut'),
   message: content('profile.modals.signOutMessage'),
   icon: 'log-out' as const,

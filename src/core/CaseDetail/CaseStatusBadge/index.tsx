@@ -4,13 +4,13 @@ import Badge from '@components/Badge';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { CaseStatusBadgeProps } from './types';
+import type { CaseStatusBadgeProps, CaseStatusStyleMap } from './types';
 
 function CaseStatusBadge({ status, isUrgent }: CaseStatusBadgeProps) {
   const { colors } = useTheme();
   const { content } = useContent();
 
-  const statusColors: Record<string, { bg: string; text: string }> = {
+  const statusColors: CaseStatusStyleMap = {
     draft: { bg: colors.background.tertiary, text: colors.neutral[400] },
     open: { bg: 'rgba(59, 130, 246, 0.15)', text: colors.info },
     in_review: { bg: 'rgba(245, 158, 11, 0.15)', text: colors.warning },

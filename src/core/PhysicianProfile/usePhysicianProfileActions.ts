@@ -4,13 +4,8 @@ import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI } from '@api';
-import type { APITypes, APIResult } from '@api';
-
-type UsePhysicianProfileActionsParams = {
-  physician: APITypes.User.User | null;
-  isBlocked: boolean;
-  onToggleBlock: () => Promise<void>;
-};
+import type { UsePhysicianProfileActionsParams } from '#app/PhysicianProfile/types';
+import type { APIResult } from '@api';
 
 function readErrorCode<T extends APIResult<never>>(result: T) {
   const { error } = result;

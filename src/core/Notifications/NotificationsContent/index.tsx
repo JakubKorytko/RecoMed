@@ -1,14 +1,13 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
   FlatList,
   RefreshControl,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
 import EmptyState from '@components/EmptyState';
@@ -16,8 +15,6 @@ import NotificationItem from '#app/Notifications/NotificationItem';
 import UnreadBanner from '#app/Notifications/UnreadBanner';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import Colors from '@src/theme/colors';
-import Sizes from '@src/theme/sizes';
 import { callAPI, useAPI } from '@api';
 import {
   emitNotificationChange,
@@ -27,12 +24,8 @@ import {
   countUnreadNotifications,
   getNotificationRoute,
 } from '#app/Notifications/route';
-import type { APITypes } from '@api';
-
-type NotificationsContentProps = {
-  embedded?: boolean;
-  onClose?: () => void;
-};
+import styles from './styles';
+import type { NotificationListItem, NotificationsContentProps } from './types';
 
 function NotificationsContent({
   embedded = false,
@@ -41,9 +34,9 @@ function NotificationsContent({
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
-  const [notifications, setNotifications] = useState<
-    APITypes.Notifications.Notification[]
-  >([]);
+  const [notifications, setNotifications] = useState<NotificationListItem[]>(
+    [],
+  );
   const {
     value: APINotifications,
     status: notificationsStatus,
@@ -68,7 +61,7 @@ function NotificationsContent({
   };
 
   const handleNotificationPress = async (
-    notification: APITypes.Notifications.Notification,
+    notification: NotificationListItem,
   ) => {
     await callAPI('notifications$markAsRead', {
       params: {
@@ -208,45 +201,5 @@ function NotificationsContent({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: Colors.background.primary,
-  },
-  embeddedHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: Sizes.spacing.lg,
-    paddingTop: Sizes.spacing.md,
-    paddingBottom: Sizes.spacing.sm,
-    borderBottomWidth: 1,
-  },
-  embeddedTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-  },
-  embeddedActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Sizes.spacing.xs,
-  },
-  embeddedActionButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  listContent: {
-    flexGrow: 1,
-  },
-  separator: {
-    height: 1,
-    backgroundColor: Colors.border.default,
-    marginLeft: 76,
-  },
-});
 
 export default NotificationsContent;

@@ -1,21 +1,8 @@
 import type { APITypes } from '@api';
-import type { ContentMethodParams, ContentPath } from '@src/content/types';
 
 type InteractionCheckerPanelViewProps = {
   embedded: boolean;
   onBack?: () => void;
-  colors: {
-    border: { default: string };
-    error: string;
-    primary: { [key: number]: string; 500: string };
-    text: { primary: string; secondary: string; tertiary: string };
-    warning: string;
-    background: { primary: string; tertiary: string };
-  };
-  content: <T extends ContentPath>(
-    path: T,
-    ...args: ContentMethodParams<T>
-  ) => string;
   searchQuery: string;
   searching: boolean;
   searchResults: APITypes.Drugs.DrugInfo[];
@@ -34,4 +21,9 @@ type InteractionCheckerPanelViewProps = {
   onCheckInteractions: () => void;
 };
 
-export type { InteractionCheckerPanelViewProps };
+type InteractionCheckerPanelProps = {
+  embedded?: boolean;
+  onBack?: () => void;
+};
+
+export type { InteractionCheckerPanelViewProps, InteractionCheckerPanelProps };

@@ -7,15 +7,12 @@ import { useModal } from '@src/context/ModalContext';
 import { APIStatus, callAPI } from '@api';
 import { toMessage } from '#app/AccountSecurity/helpers';
 import styles from '#app/ResetPassword/styles';
-import type { ConfirmErrors } from './types';
+import type { ConfirmErrors, ConfirmResetPasswordProps } from './types';
 
 function ConfirmResetPassword({
   normalizedUid,
   normalizedToken,
-}: {
-  normalizedUid: string | undefined;
-  normalizedToken: string | undefined;
-}) {
+}: ConfirmResetPasswordProps) {
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -29,17 +26,23 @@ function ConfirmResetPassword({
   const confirmReset = async () => {
     const nextErrors: ConfirmErrors = { formError: null };
     if (!newPassword.trim()) {
-      nextErrors.newPassword = 'New password is required.';
+      nextErrors.newPassword = content(
+        'common.resetPasswordNewPasswordRequired',
+      );
     }
     if (!newPasswordConfirm.trim()) {
-      nextErrors.newPasswordConfirm = 'Please confirm your new password.';
+      nextErrors.newPasswordConfirm = content(
+        'common.resetPasswordConfirmPasswordRequired',
+      );
     }
     if (
       newPassword &&
       newPasswordConfirm &&
       newPassword !== newPasswordConfirm
     ) {
-      nextErrors.newPasswordConfirm = 'Passwords do not match.';
+      nextErrors.newPasswordConfirm = content(
+        'common.resetPasswordPasswordsDoNotMatch',
+      );
     }
     setConfirmErrors(nextErrors);
     if (nextErrors.newPassword || nextErrors.newPasswordConfirm) {
@@ -48,7 +51,7 @@ function ConfirmResetPassword({
 
     if (!normalizedUid || !normalizedToken) {
       setConfirmErrors({
-        formError: 'This password reset link is invalid or has expired.',
+        formError: content('common.resetPasswordInvalidLink'),
       });
       return;
     }
@@ -116,8 +119,7 @@ function ConfirmResetPassword({
       !nextErrorsFromServer.newPasswordConfirm &&
       !nextErrorsFromServer.formError
     ) {
-      nextErrorsFromServer.formError =
-        'Could not reset the password. Please try again.';
+      nextErrorsFromServer.formError = content('common.resetPasswordFailed');
     }
     setConfirmErrors(nextErrorsFromServer);
     setConfirmSubmitting(false);

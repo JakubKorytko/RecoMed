@@ -1,3 +1,4 @@
+import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { Ionicons } from '@expo/vector-icons';
 import type { APITypes } from '@api';
 
@@ -11,13 +12,7 @@ type DiscussionCategoryItem = {
 type UseDiscussionHeaderActions = {
   discussion: APITypes.Discussions.Discussion | null;
   id: string;
-  setReportTarget: (
-    report: {
-      targetType: APITypes.Reports.ReportTargetType;
-      targetId: number;
-      targetAuthorId?: number;
-    } | null,
-  ) => void;
+  setReportTarget: (report: ReportTarget) => void;
 };
 
 export type { DiscussionCategoryItem, UseDiscussionHeaderActions };

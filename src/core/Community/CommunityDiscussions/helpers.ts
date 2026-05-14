@@ -1,17 +1,11 @@
-import type { APITypes } from '@api';
-import type { DiscussionSortFilter } from '@src/types/filters';
+import type { GetFilteredDiscussionsArgs } from './types';
 
 const getFilteredDiscussions = ({
   discussions,
   activeTab,
   searchQuery,
   sortBy,
-}: {
-  discussions: APITypes.Discussions.Discussion[];
-  activeTab: string;
-  searchQuery: string;
-  sortBy: DiscussionSortFilter;
-}) =>
+}: GetFilteredDiscussionsArgs) =>
   discussions
     .filter((d) => {
       if (activeTab !== 'all' && d.category !== activeTab) return false;

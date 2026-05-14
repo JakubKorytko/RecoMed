@@ -5,7 +5,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
 import type { APITypes } from '@api';
-import type { HomeData } from './types';
+import type { HomeData, HomeWidePanel } from './types';
 
 const emptyStats = {
   totalPhysicians: 0,
@@ -30,9 +30,8 @@ function useHomeData(): HomeData {
     return 'feed' as const;
   };
 
-  const [widePanel, setWidePanel] = useState<
-    'feed' | 'drugLookup' | 'interactionChecker'
-  >(getWidePanelFromTool);
+  const [widePanel, setWidePanel] =
+    useState<HomeWidePanel>(getWidePanelFromTool);
 
   const {
     value: feed,
@@ -76,9 +75,7 @@ function useHomeData(): HomeData {
     }
   }, [isWide, tool]);
 
-  const setWideTool = (
-    nextPanel: 'feed' | 'drugLookup' | 'interactionChecker',
-  ) => {
+  const setWideTool = (nextPanel: HomeWidePanel) => {
     setWidePanel(nextPanel);
 
     if (nextPanel === 'feed') {

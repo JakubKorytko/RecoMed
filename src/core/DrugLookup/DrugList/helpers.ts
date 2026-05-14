@@ -56,4 +56,6 @@ const CATEGORY_KEYS = [
   },
 ] as const;
 
-export { filterDrugs, CATEGORY_KEYS };
+const CATEGORY_COLORS = ['success', 'warning', 'info'] as const;
+
+export { filterDrugs, CATEGORY_KEYS, CATEGORY_COLORS };

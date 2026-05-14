@@ -1,6 +1,8 @@
 import type { DjangoOriginalValue } from '@api/internal.types';
 import type { APITypes } from '@api';
 
+type SocketAckStatus = 'accepted' | 'rate_limited';
+
 type MessageSocketPayload = {
   type: 'message';
   message: APITypes.Messages.Message;
@@ -21,7 +23,7 @@ type AckSocketPayload = {
   type: 'ack';
   client_id: string;
   server_id: string;
-  status: 'accepted' | 'rate_limited';
+  status: SocketAckStatus;
 };
 
 type NotificationSocketPayload = {
@@ -50,6 +52,7 @@ export type {
   ConnectedSocketPayload,
   AckSocketPayload,
   NotificationSocketPayload,
+  SocketAckStatus,
   SocketPayload,
   SocketPayloadTransformed,
 };

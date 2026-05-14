@@ -7,8 +7,9 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useCaseNew } from '#app/CaseNew/Context';
 import SubmitFooter from '#app/CaseNew/SubmitFooter';
 import styles from './styles';
+import type { CaseNewLayoutProps } from '#app/CaseNew/Layout/types';
 
-function CaseNewLayout({ children }: { children: React.ReactNode }) {
+function CaseNewLayout({ children }: CaseNewLayoutProps) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();

@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import Sizes from '@src/theme/sizes';
 import Colors from '@src/theme/colors';
-import type { BadgeVariant } from './types';
+import type { BadgeVariantColors } from './types';
 import type { SizeVariants } from '@src/theme/types';
 
 const badgeSizes = {
@@ -15,7 +15,7 @@ const badgeSizes = {
   },
 } as const satisfies SizeVariants;
 
-const variantColors: Record<BadgeVariant, { bg: string; text: string }> = {
+const variantColors: BadgeVariantColors = {
   primary: { bg: Colors.primary[900], text: Colors.primary[300] },
   secondary: { bg: Colors.secondary[900], text: Colors.secondary[300] },
   success: { bg: 'rgba(16, 185, 129, 0.15)', text: Colors.success },

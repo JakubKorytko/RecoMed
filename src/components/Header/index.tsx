@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Platform, View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname, useRouter } from 'expo-router';
@@ -8,6 +8,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useNotificationsDrawer } from '@src/context/NotificationsDrawerContext';
 import { useTheme } from '@src/context/ThemeContext';
+import { subscribeToNotificationChanges } from '#app/Notifications/events';
 import Sizes from '@src/theme/sizes';
 import styles from './styles';
 import type { HeaderProps } from './types';
@@ -28,13 +29,14 @@ const Header = ({
   const { colors } = useTheme();
   const { currentUser, currentUserStatus } = useDataBank();
   const { toggle: toggleNotificationsDrawer } = useNotificationsDrawer();
-  const { value: unreadCount, status: unreadCountStatus } = useAPI(
-    'notifications$getUnreadCount',
-    {
-      placeholder: 0,
-      weak: true,
-    },
-  );
+  const {
+    value: unreadCount,
+    status: unreadCountStatus,
+    refresh: refreshUnreadCount,
+  } = useAPI('notifications$getUnreadCount', {
+    placeholder: 0,
+    weak: true,
+  });
   const isAuthScreen =
     pathname === '/auth/login' ||
     pathname === '/auth/register' ||
@@ -45,6 +47,15 @@ const Header = ({
     currentUser != null &&
     !isAuthScreen &&
     !isNotificationsScreen;
+  useEffect(() => {
+    if (!showNotifications) {
+      return undefined;
+    }
+
+    return subscribeToNotificationChanges(() => {
+      void refreshUnreadCount();
+    });
+  }, [refreshUnreadCount, showNotifications]);
   const allRightActions = (rightAction ? [rightAction] : rightActions)
     .filter((action) => action.icon !== 'notifications-outline')
     .slice();

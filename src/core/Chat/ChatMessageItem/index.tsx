@@ -6,7 +6,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import styles from './styles';
-import type { ChatMessageItemProps } from './types';
+import type { ChatMessageItemProps, MessageStatusIconName } from './types';
 
 function ChatMessageItem({
   item,
@@ -91,7 +91,7 @@ function ChatMessageItem({
             ) : null}
             {isOwn &&
               (() => {
-                let iconName: 'checkmark-done' | 'checkmark';
+                let iconName: MessageStatusIconName;
                 if (item.status === 'read' || item.status === 'delivered') {
                   iconName = 'checkmark-done';
                 } else {

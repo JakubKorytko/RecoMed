@@ -22,7 +22,7 @@ function useCommunityScreen(): CommunityScreenData {
   } = useAPI('user$getAllPhysicians', { placeholder: [] });
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const { content, contentGroup } = useContent();
+  const { contentGroup } = useContent();
   const showActivePhysicians = shouldShowOnlineIndicators();
   const categories = contentGroup('discussions.categories');
 
@@ -55,7 +55,6 @@ function useCommunityScreen(): CommunityScreenData {
   }));
 
   return {
-    content,
     activeTab,
     setActiveTab,
     discussions,

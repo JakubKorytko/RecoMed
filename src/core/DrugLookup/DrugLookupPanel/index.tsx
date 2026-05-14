@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import {
   Linking,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -21,16 +20,11 @@ import InteractionCheckerCard from '#app/DrugLookup/InteractionCheckerCard';
 import { APIStatus, callAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
-import Sizes from '@src/theme/sizes';
 import useSearchHandler from '#app/Drugs/useSearchHandler';
 import { shouldShowDrugCategories } from '@src/utils/featureFlags';
+import styles from './styles';
 import type { APITypes } from '@api';
-
-type DrugLookupPanelProps = {
-  embedded?: boolean;
-  onBack?: () => void;
-  onOpenInteractionChecker?: () => void;
-};
+import type { DrugLookupPanelProps } from './types';
 
 function DrugLookupPanel({
   embedded = false,
@@ -168,24 +162,24 @@ function DrugLookupPanel({
         )}
 
         {!searchModel.searching &&
-          searchModel.query.length > 0 &&
-          searchModel.results.length === 0 &&
-          !searchModel.category && (
-            <EmptyState
-              icon="search-outline"
-              title={searchResultsContent.noResults}
-              description={searchResultsContent.noResultsDescription}
-            />
-          )}
+        searchModel.query.length > 0 &&
+        searchModel.results.length === 0 &&
+        !searchModel.category ? (
+          <EmptyState
+            icon="search-outline"
+            title={searchResultsContent.noResults}
+            description={searchResultsContent.noResultsDescription}
+          />
+        ) : null}
 
-        {searchModel.results.length > 0 && !searchModel.category && (
+        {searchModel.results.length > 0 && !searchModel.category ? (
           <DrugList
             drugs={searchModel.results}
             onDrugSelect={handleDrugSelect}
           />
-        )}
+        ) : null}
 
-        {searchModel.query.length === 0 && !searchModel.category && (
+        {searchModel.query.length === 0 && !searchModel.category ? (
           <>
             <View style={styles.section}>
               <SectionTitle title={content('drugLookup.recentSearches')} />
@@ -221,9 +215,9 @@ function DrugLookupPanel({
               </View>
             ) : null}
           </>
-        )}
+        ) : null}
 
-        {showDrugCategories && searchModel.category && (
+        {showDrugCategories && searchModel.category ? (
           <CategoryResults
             category={searchModel.category}
             searching={searchModel.searching}
@@ -231,51 +225,10 @@ function DrugLookupPanel({
             onBack={handleBackFromCategory}
             onDrugSelect={handleDrugSelect}
           />
-        )}
+        ) : null}
       </ScrollView>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  embeddedHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: Sizes.spacing.lg,
-    paddingTop: Sizes.spacing.md,
-    paddingBottom: Sizes.spacing.sm,
-    borderBottomWidth: 1,
-  },
-  embeddedTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    padding: Sizes.spacing.lg,
-    paddingBottom: Sizes.spacing.xxxl,
-  },
-  scrollContentEmbedded: {
-    paddingTop: Sizes.spacing.md,
-  },
-  searchContainer: {
-    marginBottom: Sizes.spacing.lg,
-  },
-  loadingContainer: {
-    paddingVertical: Sizes.spacing.xl,
-  },
-  section: {
-    marginBottom: Sizes.spacing.xl,
-  },
-  interactionCardWrap: {
-    marginBottom: Sizes.spacing.xl,
-  },
-});
 
 export default DrugLookupPanel;

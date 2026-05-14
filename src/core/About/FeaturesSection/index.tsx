@@ -6,13 +6,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 import styles from './styles';
-
-type FeatureItem = {
-  icon: keyof typeof Ionicons.glyphMap;
-  color: string;
-  title: string;
-  description: string;
-};
+import type { FeatureItem } from '#app/About/FeaturesSection/types';
 
 function FeaturesSection() {
   const { colors } = useTheme();

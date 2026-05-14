@@ -1,31 +1,12 @@
 import React, { createContext, useContext, useState } from 'react';
 import CustomModal from '@components/CustomModal';
-import type { ReactNode } from 'react';
-import type { Ionicons } from '@expo/vector-icons';
-import type { ModalButton, ModalSwitch } from '@components/CustomModal/types';
-import type { StyleProp, ViewStyle } from 'react-native';
-
-interface ModalConfig {
-  title: string;
-  message?: string;
-  buttons?: ModalButton[];
-  icon?: keyof typeof Ionicons.glyphMap;
-  iconColor?: string;
-  switches?: ModalSwitch[];
-  showVerticalScroll?: boolean;
-  scrollViewStyles?: StyleProp<ViewStyle>;
-}
-
-interface ModalContextType {
-  showModal: (config: ModalConfig) => void;
-  hideModal: () => void;
-}
+import type {
+  ModalConfig,
+  ModalContextType,
+  ModalProviderProps,
+} from './types';
 
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
-
-interface ModalProviderProps {
-  children: ReactNode;
-}
 
 const ModalProvider = ({ children }: ModalProviderProps) => {
   const [visible, setVisible] = useState(false);
@@ -74,4 +55,3 @@ const useModal = (): ModalContextType => {
 export default ModalProvider;
 
 export { useModal };
-export type { ModalConfig };

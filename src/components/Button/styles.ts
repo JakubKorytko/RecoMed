@@ -1,8 +1,7 @@
 import { StyleSheet, type TextStyle, type ViewStyle } from 'react-native';
 import Sizes from '@src/theme/sizes';
 import type { SizeVariants } from '@src/theme/types';
-import type { ThemeColors } from '@src/theme/colors';
-import type { ButtonProps } from '@components/Button/types';
+import type { ButtonVariantStyleArgs } from '@components/Button/types';
 
 const buttonSizes = {
   sm: {
@@ -47,11 +46,7 @@ const getVariantStyles = ({
   disabled,
   colors,
   variant,
-}: {
-  disabled: boolean;
-  colors: ThemeColors;
-  variant: ButtonProps['variant'];
-}): { container: ViewStyle; text: TextStyle } => {
+}: ButtonVariantStyleArgs): { container: ViewStyle; text: TextStyle } => {
   switch (variant) {
     case 'primary':
       return {

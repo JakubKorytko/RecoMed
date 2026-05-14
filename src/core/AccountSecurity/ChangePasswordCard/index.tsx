@@ -1,11 +1,10 @@
-import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { APIStatus, callAPI } from '@api';
 import { toMessage } from '#app/AccountSecurity/helpers';
-import styles from './styles';
+import ChangePasswordForm from './ChangePasswordForm';
 import type { ChangePasswordErrors } from '#app/AccountSecurity/ChangePasswordCard/types';
 import type { ChangeOrDeleteProps } from '#app/AccountSecurity/types';
 
@@ -63,7 +62,7 @@ function ChangePasswordCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
       !nextErrors.newPasswordConfirm &&
       !nextErrors.formError
     ) {
-      nextErrors.formError = 'Could not change password. Please try again.';
+      nextErrors.formError = content('privacyAndSecurity.changePasswordFailed');
     }
 
     return nextErrors;
@@ -72,20 +71,28 @@ function ChangePasswordCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
   const handleChangePassword = async () => {
     const nextErrors: ChangePasswordErrors = { formError: null };
     if (!currentPassword.trim()) {
-      nextErrors.currentPassword = 'Current password is required.';
+      nextErrors.currentPassword = content(
+        'privacyAndSecurity.changePasswordCurrentPasswordRequired',
+      );
     }
     if (!newPassword.trim()) {
-      nextErrors.newPassword = 'New password is required.';
+      nextErrors.newPassword = content(
+        'privacyAndSecurity.changePasswordNewPasswordRequired',
+      );
     }
     if (!newPasswordConfirm.trim()) {
-      nextErrors.newPasswordConfirm = 'Please confirm your new password.';
+      nextErrors.newPasswordConfirm = content(
+        'privacyAndSecurity.changePasswordConfirmPasswordRequired',
+      );
     }
     if (
       newPassword &&
       newPasswordConfirm &&
       newPassword !== newPasswordConfirm
     ) {
-      nextErrors.newPasswordConfirm = 'Passwords do not match.';
+      nextErrors.newPasswordConfirm = content(
+        'privacyAndSecurity.changePasswordPasswordsDoNotMatch',
+      );
     }
     setChangeErrors(nextErrors);
     if (
@@ -134,127 +141,41 @@ function ChangePasswordCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
   };
 
   return (
-    <View
-      style={[
-        styles.card,
-        {
-          backgroundColor: colors.background.card,
-          borderColor: colors.border.default,
-        },
-      ]}
-    >
-      <Text style={[styles.cardTitle, { color: colors.text.primary }]}>
-        {content('privacyAndSecurity.changePassword')}
-      </Text>
-      <Text style={[styles.cardDescription, { color: colors.text.secondary }]}>
-        {content('privacyAndSecurity.changePasswordDescription')}
-      </Text>
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.currentPassword')}
-        placeholderTextColor={colors.text.tertiary}
-        value={currentPassword}
-        onChangeText={(value) => {
-          setCurrentPassword(value);
-          if (changeErrors.currentPassword) {
-            setChangeErrors((prev) => ({
-              ...prev,
-              currentPassword: undefined,
-            }));
-          }
-        }}
-        secureTextEntry
-        autoComplete="current-password"
-        textContentType="password"
-      />
-      {changeErrors.currentPassword ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {changeErrors.currentPassword}
-        </Text>
-      ) : null}
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.newPassword')}
-        placeholderTextColor={colors.text.tertiary}
-        value={newPassword}
-        onChangeText={(value) => {
-          setNewPassword(value);
-          if (changeErrors.newPassword) {
-            setChangeErrors((prev) => ({
-              ...prev,
-              newPassword: undefined,
-            }));
-          }
-        }}
-        secureTextEntry
-        autoComplete="new-password"
-        textContentType="newPassword"
-      />
-      {changeErrors.newPassword ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {changeErrors.newPassword}
-        </Text>
-      ) : null}
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.confirmPassword')}
-        placeholderTextColor={colors.text.tertiary}
-        value={newPasswordConfirm}
-        onChangeText={(value) => {
-          setNewPasswordConfirm(value);
-          if (changeErrors.newPasswordConfirm) {
-            setChangeErrors((prev) => ({
-              ...prev,
-              newPasswordConfirm: undefined,
-            }));
-          }
-        }}
-        secureTextEntry
-        autoComplete="new-password"
-        textContentType="newPassword"
-      />
-      {changeErrors.newPasswordConfirm ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {changeErrors.newPasswordConfirm}
-        </Text>
-      ) : null}
-      {changeErrors.formError ? (
-        <Text style={[styles.formError, { color: colors.error }]}>
-          {changeErrors.formError}
-        </Text>
-      ) : null}
-      <TouchableOpacity
-        style={[styles.button, { backgroundColor: colors.primary[500] }]}
-        onPress={() => {
-          void handleChangePassword();
-        }}
-        disabled={changeSubmitting}
-      >
-        <Text style={styles.buttonText}>
-          {changeSubmitting
-            ? content('common.submitting')
-            : content('common.updatePassword')}
-        </Text>
-      </TouchableOpacity>
-    </View>
+    <ChangePasswordForm
+      currentPassword={currentPassword}
+      newPassword={newPassword}
+      newPasswordConfirm={newPasswordConfirm}
+      changeSubmitting={changeSubmitting}
+      changeErrors={changeErrors}
+      onCurrentPasswordChange={(value) => {
+        setCurrentPassword(value);
+        if (changeErrors.currentPassword) {
+          setChangeErrors((prev) => ({
+            ...prev,
+            currentPassword: undefined,
+          }));
+        }
+      }}
+      onNewPasswordChange={(value) => {
+        setNewPassword(value);
+        if (changeErrors.newPassword) {
+          setChangeErrors((prev) => ({
+            ...prev,
+            newPassword: undefined,
+          }));
+        }
+      }}
+      onNewPasswordConfirmChange={(value) => {
+        setNewPasswordConfirm(value);
+        if (changeErrors.newPasswordConfirm) {
+          setChangeErrors((prev) => ({
+            ...prev,
+            newPasswordConfirm: undefined,
+          }));
+        }
+      }}
+      onSubmit={handleChangePassword}
+    />
   );
 }
 

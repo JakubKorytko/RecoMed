@@ -4,13 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
-
-interface PolicySectionProps {
-  icon: keyof typeof Ionicons.glyphMap;
-  title: string;
-  content: string;
-  color?: string;
-}
+import type { PolicySectionProps } from './types';
 
 function PolicySection({ icon, title, content, color }: PolicySectionProps) {
   const { colors } = useTheme();

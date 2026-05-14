@@ -23,11 +23,10 @@ import RecommendationsList from '#app/Recommendations/RecommendationsList';
 import RecommendationsManager from '#app/Recommendations/RecommendationsManager';
 import type { DraftCard } from '#app/Recommendations/RecommendationsManager/types';
 import type { APITypes } from '@api';
-
-type URLParams = { id: string };
+import type { URLParamsWithID } from '@src/types/misc';
 
 function RecommendationsScreen() {
-  const { id } = useLocalSearchParams<URLParams>();
+  const { id } = useLocalSearchParams<URLParamsWithID>();
   const router = useRouter();
   const { colors } = useTheme();
   const { content, language } = useContent();

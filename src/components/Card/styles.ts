@@ -1,14 +1,8 @@
 import { StyleSheet } from 'react-native';
 import Sizes from '@src/theme/sizes';
-import type { ThemeColors } from '@src/theme/colors';
+import type { CardVariantStyleArgs } from '@components/Card/types';
 
-const getVariantStyle = ({
-  colors,
-  variant,
-}: {
-  colors: ThemeColors;
-  variant: 'default' | 'elevated' | 'outlined';
-}) => {
+const getVariantStyle = ({ colors, variant }: CardVariantStyleArgs) => {
   switch (variant) {
     case 'elevated':
       return { ...Sizes.shadows.md, borderWidth: 0 };

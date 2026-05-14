@@ -1,14 +1,14 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text } from 'react-native';
 import Card from '@components/Card';
 import DiscussionHeader from '#app/DiscussionDetail/DiscussionHeader';
 import DiscussionAuthorCard from '#app/DiscussionDetail/DiscussionAuthorCard';
 import CaseTags from '#app/CaseDetail/CaseTags';
 import CaseEngagementBar from '#app/CaseDetail/CaseEngagementBar';
 import DiscussionParticipants from '#app/DiscussionDetail/DiscussionParticipants';
+import RepliesSection from '#app/DiscussionDetail/RepliesSection';
 import ReplyInput from '#app/DiscussionDetail/ReplyInput';
 import { useTheme } from '@src/context/ThemeContext';
-import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { DiscussionDetailProps } from './types';
 
@@ -27,7 +27,6 @@ function DiscussionDetailCompact({
   setReportTarget,
 }: DiscussionDetailProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
 
   return (
     <>
@@ -65,12 +64,11 @@ function DiscussionDetailCompact({
         }}
       />
       <DiscussionParticipants participants={discussion.participants} />
-      <View style={styles.repliesSection}>
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-          {content('discussions.replies', discussion.replies.length)}
-        </Text>
-        {threadedReplies.map((reply) => renderReply(reply))}
-      </View>
+      <RepliesSection
+        threadedReplies={threadedReplies}
+        discussionId={discussion.id}
+        renderReply={renderReply}
+      />
       <ReplyInput
         value={newReply}
         replyingToName={replyingTo?.name ?? null}

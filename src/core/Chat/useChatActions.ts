@@ -3,20 +3,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI } from '@api';
-import type { Dispatch, SetStateAction } from 'react';
-import type { APITypes } from '@api';
-
-type UseChatActionsParams = {
-  otherUser: APITypes.User.User | null;
-  conversationId?: string;
-  setAttachment: Dispatch<
-    SetStateAction<APITypes.Messages.MessageAttachment | null>
-  >;
-  setMessages: Dispatch<SetStateAction<APITypes.Messages.Message[]>>;
-  setConversation: Dispatch<
-    SetStateAction<APITypes.Messages.Conversation | null>
-  >;
-};
+import type { UseChatActionsParams } from './types';
 
 function useChatActions({
   otherUser,

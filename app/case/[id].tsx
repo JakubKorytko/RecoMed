@@ -18,16 +18,14 @@ import CommentInput from '#app/Cases/CaseComments/CommentInput';
 import CaseDetails from '#app/Cases/CaseDetails';
 import CaseDetailWide from '#app/CaseDetail/Wide';
 import styles from '#app/CaseDetail/styles';
+import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { APITypes } from '@api';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 import type { CaseDetailViewProps } from '#app/CaseDetail/types';
-
-type URLParams = {
-  id: string;
-};
+import type { URLParamsWithID } from '@src/types/misc';
 
 function CaseDetailScreen() {
-  const { id } = useLocalSearchParams<URLParams>();
+  const { id } = useLocalSearchParams<URLParamsWithID>();
   const router = useRouter();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -60,11 +58,7 @@ function CaseDetailScreen() {
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
   const [selectedImage, setSelectedImage] =
     useState<APITypes.Cases.CaseImage | null>(null);
-  const [reportTarget, setReportTarget] = useState<{
-    targetType: APITypes.Reports.ReportTargetType;
-    targetId: number;
-    targetAuthorId?: number;
-  } | null>(null);
+  const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
 
   useFocusEffect(
     React.useCallback(() => {

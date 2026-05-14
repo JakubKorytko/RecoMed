@@ -7,12 +7,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { ViewStyle } from 'react-native';
-
-type InteractionCheckerCardProps = {
-  onPress?: () => void;
-  style?: ViewStyle;
-};
+import type { InteractionCheckerCardProps } from './types';
 
 function InteractionCheckerCard({
   onPress,

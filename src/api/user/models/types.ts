@@ -5,5 +5,6 @@ type UserRole = Refs['user']['role'];
 type Specialization = Refs['user']['specialization'];
 
 type UserCredential = Refs['userCredential'];
+type UserBanAction = 'banned' | 'unbanned';
 
-export type { UserRole, Specialization, UserCredential };
+export type { UserRole, Specialization, UserCredential, UserBanAction };

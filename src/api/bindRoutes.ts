@@ -1,8 +1,14 @@
 import values from '@src/values';
 import DjangoTransform from '@api/transformer';
 import Storage from '@src/Storage';
-import type { EmptyObject, Entries } from 'type-fest';
+import type { Entries } from 'type-fest';
 import type { RouteParams } from '@api/internal.types';
+import type {
+  BoundApiMap,
+  PostType,
+  RequestMethod,
+  TransformType,
+} from './bindRoutes.types';
 
 const defaultHeaders: HeadersInit = {
   'Content-Type': 'application/json',
@@ -18,8 +24,6 @@ const urlWithParams = <T extends `/${string}`>(
   );
 };
 
-type TransformType<T extends object, R> = (data: T | null) => R | null;
-
 class APIRequestError extends Error {
   status: number;
   data: unknown;
@@ -31,17 +35,6 @@ class APIRequestError extends Error {
     this.data = data;
   }
 }
-
-type PostParamsType<T extends `/${string}`> =
-  RouteParams<T> extends EmptyObject
-    ? { params?: undefined }
-    : { params: RouteParams<T> };
-
-type PostType<
-  T extends `/${string}`,
-  B extends object | FormData | undefined,
-> = PostParamsType<T> &
-  (B extends EmptyObject ? { body?: undefined } : { body: B });
 
 function APIEndpoint<T extends `/${string}`>(route: T) {
   const buildHeaders = (options: RequestInit, isFormData: boolean) => {
@@ -64,7 +57,7 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
   };
 
   const makeRequest =
-    (method: 'POST' | 'PATCH' | 'DELETE') =>
+    (method: RequestMethod) =>
     <B extends object | FormData | undefined, R extends object, RT = R>(
       transform?: TransformType<R, RT>,
     ) => {
@@ -182,7 +175,7 @@ async function apiRequest<T extends object>(
 
 function bindRoutes<T extends Record<string, `/${string}`>>(routes: T) {
   const entries = Object.entries(routes) as Entries<T>;
-  const api: Record<string, unknown> = {};
+  const api: BoundApiMap = {};
 
   for (const [key, value] of entries) {
     api[key] = APIEndpoint(value);

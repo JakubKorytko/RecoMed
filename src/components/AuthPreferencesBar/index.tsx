@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Switch, Text, TouchableOpacity, View } from 'react-native';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
-import Sizes from '@src/theme/sizes';
-import Typography from '@src/theme/typography';
 import values from '@src/values';
+import styles from './styles';
 
 function AuthPreferencesBar() {
   const { isDarkMode, toggleDarkMode, colors } = useTheme();
@@ -100,37 +99,5 @@ function AuthPreferencesBar() {
     </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    width: '100%',
-    maxWidth: 440,
-    marginBottom: Sizes.spacing.md,
-    gap: 10,
-  },
-  controlCard: {
-    borderWidth: 1,
-    borderRadius: Sizes.borderRadius.lg,
-    paddingHorizontal: Sizes.spacing.md,
-    paddingVertical: Sizes.spacing.md,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  labelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexShrink: 1,
-  },
-  controlLabel: {
-    ...Typography.body.md,
-    marginLeft: Sizes.spacing.sm,
-  },
-  controlValue: {
-    ...Typography.body.sm,
-    marginLeft: Sizes.spacing.sm,
-    marginTop: 2,
-  },
-});
 
 export default AuthPreferencesBar;

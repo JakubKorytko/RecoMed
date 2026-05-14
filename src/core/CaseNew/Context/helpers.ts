@@ -1,10 +1,6 @@
-import type { Ionicons } from '@expo/vector-icons';
-import type { APITypes } from '@api';
+import type { ImageTypeIcons } from './types';
 
-const IMAGE_TYPE_ICONS: Record<
-  APITypes.Cases.CaseImageType,
-  keyof typeof Ionicons.glyphMap
-> = {
+const IMAGE_TYPE_ICONS: ImageTypeIcons = {
   xray: 'scan-outline',
   mri: 'fitness-outline',
   ct: 'fitness-outline',

@@ -1,9 +1,11 @@
 import { APIStatus, callAPI, ImageUploader } from '@api';
-import type { NewCaseAction } from '#app/CaseNew/Context/state';
 import type { APITypes } from '@api';
 import type {
   ExistingImageUpdatePayload,
   NewCaseState,
+  NewCaseSubmissionPayload,
+  SubmitCaseArgs,
+  UploadPendingImagesArgs,
 } from '#app/CaseNew/Context/useNewCaseForm/types';
 import type { UploadedImage } from '#app/CaseNew/types';
 
@@ -32,7 +34,7 @@ const mapCaseImageToDraft = (
 });
 
 const createPendingImageDraft = (
-  asset: Awaited<ReturnType<typeof ImageUploader.pickImageFromLibrary>>,
+  asset: APITypes.Images.PickedImage | null,
   type: APITypes.Cases.CaseImageType = 'photo',
 ): UploadedImage | null => {
   if (!asset) return null;
@@ -62,10 +64,7 @@ const parsePatientAge = (value: string) => {
 const buildCommonPayload = (
   state: NewCaseState,
   patientAge: number,
-): Omit<NewCaseState, 'patientAge' | 'currentMedications'> & {
-  patientAge: number;
-  currentMedications: string[];
-} => ({
+): NewCaseSubmissionPayload => ({
   ...state,
   title: state.title.trim(),
   description: state.description.trim(),
@@ -119,15 +118,7 @@ const submitCase = async ({
   initialCase,
   commonPayload,
   existingImagesPayload,
-}: {
-  isEditMode: boolean;
-  initialCase: APITypes.Cases.MedicalCase | null | undefined;
-  commonPayload: Omit<NewCaseState, 'patientAge' | 'currentMedications'> & {
-    patientAge: number;
-    currentMedications: string[];
-  };
-  existingImagesPayload: ExistingImageUpdatePayload[];
-}) => {
+}: SubmitCaseArgs) => {
   if (!isEditMode) {
     return callAPI('cases$createCase', {
       body: {
@@ -157,11 +148,7 @@ const uploadPendingImages = async ({
   images,
   caseId,
   dispatch,
-}: {
-  images: UploadedImage[];
-  caseId: string;
-  dispatch: React.ActionDispatch<[action: NewCaseAction]>;
-}) => {
+}: UploadPendingImagesArgs) => {
   let uploadFailed = false;
 
   const pendingUploads = images.filter(

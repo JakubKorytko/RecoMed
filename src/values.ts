@@ -7,6 +7,8 @@ const defaultApiUrl = Platform.select({
   default: 'http://127.0.0.1:8000/api',
 });
 
+const managerRoles = ['physician', 'specialist', 'resident', 'admin'] as const;
+
 const values = {
   appName: 'RecoMed',
   version: '0.1.0',
@@ -44,6 +46,16 @@ const values = {
   },
   env: process.env.ENV || 'development',
   teamMembers: [{ name: 'Jakub Korytko', role: 'Application developer' }],
+  managerRoles: new Set(managerRoles),
+  roles: [...managerRoles, 'moderator', 'support_staff'],
+  themes: ['light', 'dark', 'system'],
+  banDuration: ['1w', '2w', '1m', '3m', 'permanent'],
+  reviewStates: [
+    'in_review',
+    'awaiting_clarification',
+    'escalated',
+    'reopened',
+  ],
 } as const;
 
 export default values;

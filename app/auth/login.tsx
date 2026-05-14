@@ -1,27 +1,14 @@
-import { Link, useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { APIStatus, callAPI } from '@api';
+import AuthPreferencesBar from '@components/AuthPreferencesBar';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
-import AuthPreferencesBar from '@components/AuthPreferencesBar';
-import Sizes from '@src/theme/sizes';
-import Typography from '@src/theme/typography';
-import values from '@src/values';
-
-type LoginParams = {
-  username?: string;
-};
+import { buildRequiredFieldErrors } from '#app/Auth/validation';
+import LoginForm from '#app/Auth/LoginForm';
+import type { LoginFieldErrors } from '#app/Auth/LoginForm/types';
+import type { LoginParams } from '#app/Auth/types';
 
 function LoginScreen() {
   const { username: usernameFromParams } = useLocalSearchParams<LoginParams>();
@@ -31,10 +18,7 @@ function LoginScreen() {
   const [username, setUsername] = useState(usernameFromParams ?? '');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [fieldErrors, setFieldErrors] = useState<{
-    username?: string;
-    password?: string;
-  }>({});
+  const [fieldErrors, setFieldErrors] = useState<LoginFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
 
   const getErrorMessage = (payload: unknown) => {
@@ -68,13 +52,18 @@ function LoginScreen() {
   };
 
   const handleLogin = async () => {
-    const nextErrors: { username?: string; password?: string } = {};
-    if (!username.trim()) {
-      nextErrors.username = content('login.usernameRequired');
-    }
-    if (!password.trim()) {
-      nextErrors.password = content('login.passwordRequired');
-    }
+    const nextErrors: LoginFieldErrors = buildRequiredFieldErrors([
+      {
+        key: 'username',
+        value: username,
+        message: content('login.usernameRequired'),
+      },
+      {
+        key: 'password',
+        value: password,
+        message: content('login.passwordRequired'),
+      },
+    ]);
     setFieldErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setFormError(null);
@@ -100,192 +89,45 @@ function LoginScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={[styles.container, { backgroundColor: colors.background.primary }]}
+      style={[{ flex: 1, backgroundColor: colors.background.primary }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        contentContainerStyle={{
+          flexGrow: 1,
+          padding: 16,
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}
+      >
         <AuthPreferencesBar />
-        <View
-          style={[
-            styles.card,
-            {
-              backgroundColor: colors.background.card,
-              borderColor: colors.border.default,
-            },
-          ]}
-        >
-          <View style={[styles.logo, { backgroundColor: colors.primary[500] }]}>
-            <Ionicons name="medical" size={26} color="#FFFFFF" />
-          </View>
-          <Text style={[styles.brand, { color: colors.text.primary }]}>
-            {values.appName}
-          </Text>
-          <Text style={[styles.subtitle, { color: colors.text.secondary }]}>
-            {content('login.signInToContinue')}
-          </Text>
-          <TextInput
-            style={[
-              styles.input,
-              {
-                color: colors.text.primary,
-                borderColor: colors.border.default,
-              },
-            ]}
-            placeholder={content('common.username')}
-            placeholderTextColor={colors.text.tertiary}
-            value={username}
-            onChangeText={(value) => {
+        <View style={{ width: '100%', maxWidth: 440 }}>
+          <LoginForm
+            username={username}
+            password={password}
+            submitting={submitting}
+            fieldErrors={fieldErrors}
+            formError={formError}
+            onUsernameChange={(value) => {
               setUsername(value);
               if (fieldErrors.username) {
                 setFieldErrors((prev) => ({ ...prev, username: undefined }));
               }
             }}
-            autoCapitalize="none"
-            autoComplete="username"
-            textContentType="username"
-            returnKeyType="next"
-          />
-          {fieldErrors.username ? (
-            <Text style={[styles.inlineError, { color: colors.error }]}>
-              {fieldErrors.username}
-            </Text>
-          ) : null}
-          <TextInput
-            style={[
-              styles.input,
-              {
-                color: colors.text.primary,
-                borderColor: colors.border.default,
-              },
-            ]}
-            placeholder={content('common.password')}
-            placeholderTextColor={colors.text.tertiary}
-            value={password}
-            onChangeText={(value) => {
+            onPasswordChange={(value) => {
               setPassword(value);
               if (fieldErrors.password) {
                 setFieldErrors((prev) => ({ ...prev, password: undefined }));
               }
             }}
-            secureTextEntry
-            autoComplete="current-password"
-            textContentType="password"
-            returnKeyType="go"
-            onSubmitEditing={() => {
+            onSubmit={() => {
               void handleLogin();
             }}
           />
-          {fieldErrors.password ? (
-            <Text style={[styles.inlineError, { color: colors.error }]}>
-              {fieldErrors.password}
-            </Text>
-          ) : null}
-          {formError ? (
-            <Text style={[styles.formError, { color: colors.error }]}>
-              {formError}
-            </Text>
-          ) : null}
-          <TouchableOpacity
-            style={[styles.button, { backgroundColor: colors.primary[500] }]}
-            onPress={() => {
-              void handleLogin();
-            }}
-            disabled={submitting}
-          >
-            <Text style={styles.buttonText}>
-              {submitting
-                ? content('login.signingIn')
-                : content('login.signIn')}
-            </Text>
-          </TouchableOpacity>
-          <Link href={'/auth/register'} asChild>
-            <TouchableOpacity>
-              <Text style={[styles.link, { color: colors.primary[500] }]}>
-                {content('login.createAccount')}
-              </Text>
-            </TouchableOpacity>
-          </Link>
-          <Link href={'/auth/reset-password'} asChild>
-            <TouchableOpacity style={styles.secondaryLinkButton}>
-              <Text style={[styles.link, { color: colors.primary[500] }]}>
-                {content('common.forgotPassword')}
-              </Text>
-            </TouchableOpacity>
-          </Link>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  scrollContent: {
-    flexGrow: 1,
-    padding: Sizes.spacing.lg,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  card: {
-    width: '100%',
-    maxWidth: 440,
-    borderWidth: 1,
-    borderRadius: Sizes.borderRadius.lg,
-    padding: Sizes.spacing.xl,
-  },
-  logo: {
-    width: 56,
-    height: 56,
-    borderRadius: Sizes.borderRadius.full,
-    justifyContent: 'center',
-    alignItems: 'center',
-    alignSelf: 'center',
-    marginBottom: Sizes.spacing.sm,
-  },
-  brand: {
-    ...Typography.headline.md,
-    textAlign: 'center',
-  },
-  subtitle: {
-    ...Typography.body.md,
-    textAlign: 'center',
-    marginBottom: Sizes.spacing.xl,
-  },
-  input: {
-    borderWidth: 1,
-    borderRadius: Sizes.borderRadius.md,
-    paddingHorizontal: Sizes.spacing.md,
-    paddingVertical: Sizes.spacing.sm,
-    marginBottom: Sizes.spacing.md,
-  },
-  inlineError: {
-    ...Typography.body.sm,
-    marginTop: -Sizes.spacing.sm,
-    marginBottom: Sizes.spacing.sm,
-  },
-  formError: {
-    ...Typography.body.sm,
-    marginBottom: Sizes.spacing.md,
-  },
-  button: {
-    borderRadius: Sizes.borderRadius.md,
-    paddingVertical: Sizes.spacing.md,
-    alignItems: 'center',
-    marginBottom: Sizes.spacing.md,
-  },
-  buttonText: {
-    ...Typography.label.lg,
-    color: '#FFFFFF',
-  },
-  link: {
-    ...Typography.body.md,
-    textAlign: 'center',
-  },
-  secondaryLinkButton: {
-    marginTop: Sizes.spacing.sm,
-  },
-});
 
 export default LoginScreen;

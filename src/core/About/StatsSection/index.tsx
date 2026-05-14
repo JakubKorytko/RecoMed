@@ -3,11 +3,7 @@ import { Text, View } from 'react-native';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
-import type { APITypes } from '@api';
-
-type StatsSectionProps = {
-  communityStats: APITypes.Stats.CommunityStats;
-};
+import type { StatsSectionProps } from '#app/About/StatsSection/types';
 
 function StatsSection({ communityStats }: StatsSectionProps) {
   const { colors } = useTheme();

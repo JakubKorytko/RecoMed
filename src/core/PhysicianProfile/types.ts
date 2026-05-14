@@ -1,6 +1,22 @@
+import type { ReportTarget } from '#app/Moderation/shared.types';
+import type { Dispatch, SetStateAction } from 'react';
 import type { APIStatusValue, APITypes } from '@api';
 
 type PhysicianTab = 'cases' | 'discussions';
+
+type PhysicianProfileNotFoundProps = {
+  onBack: () => void;
+};
+
+type PhysicianProfileScreenContentProps = {
+  isWide: boolean;
+  viewProps: PhysicianProfileViewProps | null;
+  showProfileMoreMenu: boolean;
+  handleMoreOptions: () => void;
+  reportTarget: ReportTarget;
+  setReportTarget: Dispatch<SetStateAction<ReportTarget>>;
+  onBack: () => void;
+};
 
 type PhysicianProfileViewProps = {
   physician: APITypes.User.User;
@@ -27,4 +43,16 @@ type PhysicianProfileViewProps = {
   onOpenDiscussion: (discussionId: number) => void;
 };
 
-export type { PhysicianTab, PhysicianProfileViewProps };
+type UsePhysicianProfileActionsParams = {
+  physician: APITypes.User.User | null;
+  isBlocked: boolean;
+  onToggleBlock: () => Promise<void>;
+};
+
+export type {
+  PhysicianProfileNotFoundProps,
+  PhysicianProfileScreenContentProps,
+  PhysicianTab,
+  PhysicianProfileViewProps,
+  UsePhysicianProfileActionsParams,
+};

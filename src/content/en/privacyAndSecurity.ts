@@ -23,6 +23,11 @@ const privacyAndSecurity = {
   changePassword: 'Change Password',
   changePasswordMessage:
     'A password reset link will be sent to your email address.',
+  changePasswordCurrentPasswordRequired: 'Current password is required.',
+  changePasswordNewPasswordRequired: 'A new password is required.',
+  changePasswordConfirmPasswordRequired: 'Please confirm your new password.',
+  changePasswordPasswordsDoNotMatch: 'Passwords do not match.',
+  changePasswordFailed: 'Could not change the password. Please try again.',
   emailSent: 'Email Sent',
   emailSentMessage: 'Check your inbox for the password reset link.',
   activeSessionsHeader: 'You are currently logged in on:',

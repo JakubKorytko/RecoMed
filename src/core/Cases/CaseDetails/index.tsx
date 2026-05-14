@@ -21,7 +21,10 @@ import { useContent } from '@src/context/ContentContext';
 import CaseComments from '#app/Cases/CaseComments';
 import { countCaseComments } from '#app/Cases/CasesList/helpers';
 import styles from './styles';
-import type { CaseDetailsProps } from '#app/Cases/CaseDetails/types';
+import type {
+  CaseDetailsProps,
+  LocalLikeState,
+} from '#app/Cases/CaseDetails/types';
 import type { APITypes } from '@api';
 
 function CaseDetails({
@@ -48,10 +51,7 @@ function CaseDetails({
   } = useAPI('cases$getCaseHistory', {
     caseId: String(caseData.id),
   });
-  const [localLikeState, setLocalLikeState] = useState<{
-    likes: number;
-    liked: boolean;
-  } | null>(null);
+  const [localLikeState, setLocalLikeState] = useState<LocalLikeState>(null);
 
   const handleLike = async () => {
     const result = await callAPI('cases$likeCase', {
@@ -99,7 +99,7 @@ function CaseDetails({
       message: content('cases.recommendationApprovalFailedMessage'),
       icon: 'alert-circle-outline',
       iconColor: colors.error,
-      buttons: [{ text: 'OK', primary: true }],
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
   };
 
@@ -118,7 +118,7 @@ function CaseDetails({
       message: content('cases.workflowUpdateFailedMessage'),
       icon: 'alert-circle-outline',
       iconColor: colors.error,
-      buttons: [{ text: 'OK', primary: true }],
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
   };
 

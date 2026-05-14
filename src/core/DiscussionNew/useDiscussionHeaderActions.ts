@@ -78,14 +78,14 @@ function useDiscussionHeaderActions({
       icon: 'trash-outline',
       onPress: () => {
         showModal({
-          title: 'Confirm',
-          message: 'Are you sure you want to delete this discussion?',
+          title: content('common.confirm'),
+          message: content('discussions.deleteDiscussionConfirmMessage'),
           icon: 'trash-outline',
           iconColor: colors.error,
           buttons: [
-            { text: 'Cancel' },
+            { text: content('common.cancel') },
             {
-              text: 'Delete',
+              text: content('common.delete'),
               style: 'destructive',
               onPress: () => {
                 // avoid async function directly on onPress - call an async IIFE
@@ -99,11 +99,13 @@ function useDiscussionHeaderActions({
                     return;
                   }
                   showModal({
-                    title: 'Error',
-                    message: 'Could not delete discussion',
+                    title: content('common.error'),
+                    message: content(
+                      'discussions.deleteDiscussionFailedMessage',
+                    ),
                     icon: 'alert-circle-outline',
                     iconColor: colors.error,
-                    buttons: [{ text: 'OK', primary: true }],
+                    buttons: [{ text: content('common.ok'), primary: true }],
                   });
                 })();
               },

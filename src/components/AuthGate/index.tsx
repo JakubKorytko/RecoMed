@@ -6,6 +6,7 @@ import Storage from '@src/Storage';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { getProfileCompletionRedirect } from './profileCompletionGuard';
+import styles from './styles';
 
 function AuthGate() {
   const router = useRouter();
@@ -129,11 +130,5 @@ function AuthGate() {
 
   return null;
 }
-
-const styles = StyleSheet.create({
-  blocker: {
-    zIndex: 9999,
-  },
-});
 
 export default AuthGate;

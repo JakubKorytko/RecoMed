@@ -13,11 +13,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import SendResetPasswordLink from '#app/ResetPassword/SendResetPasswordLink';
 import ConfirmResetPassword from '#app/ResetPassword/ConfirmResetPassword';
-
-type ResetPasswordParams = {
-  uid?: string | string[];
-  token?: string | string[];
-};
+import type { ResetPasswordParams } from '#app/ResetPassword/types';
 
 const getFirstParam = (value: string | string[] | undefined) => {
   if (Array.isArray(value)) {

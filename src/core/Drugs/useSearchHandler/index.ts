@@ -20,7 +20,7 @@ function useSearchHandler(
   });
 
   const searchRequestIdRef = useRef(0);
-  const searchDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchDebounceRef = useRef<number | null>(null);
 
   const handleSearch = async (
     query: string,

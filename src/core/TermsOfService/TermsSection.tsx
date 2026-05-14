@@ -2,12 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
-
-interface TermsSectionProps {
-  number: string;
-  title: string;
-  content: string;
-}
+import type { TermsSectionProps } from './types';
 
 function TermsSection({ number, title, content }: TermsSectionProps) {
   const { colors } = useTheme();

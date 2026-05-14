@@ -1,10 +1,18 @@
+import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { APITypes } from '@api';
+
+type UploadedImageStatus =
+  | 'existing'
+  | 'pending'
+  | 'uploading'
+  | 'uploaded'
+  | 'failed';
 
 type UploadedImage = {
   id: string;
   name: string;
   type: APITypes.Cases.CaseImageType;
-  status: 'existing' | 'pending' | 'uploading' | 'uploaded' | 'failed';
+  status: UploadedImageStatus;
   caseImageId?: number;
   remoteUrl?: string;
   localUri?: string;
@@ -17,13 +25,7 @@ type UploadedImage = {
 type UseCaseHeaderActions = {
   id: string;
   caseData: APITypes.Cases.MedicalCase | null;
-  setReportTarget: (
-    report: {
-      targetType: APITypes.Reports.ReportTargetType;
-      targetId: number;
-      targetAuthorId?: number;
-    } | null,
-  ) => void;
+  setReportTarget: (report: ReportTarget) => void;
 };
 
-export type { UploadedImage, UseCaseHeaderActions };
+export type { UploadedImage, UploadedImageStatus, UseCaseHeaderActions };

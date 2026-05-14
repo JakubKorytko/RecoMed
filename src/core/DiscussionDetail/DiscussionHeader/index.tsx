@@ -4,8 +4,10 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
-import type { APITypes } from '@api';
-import type { DiscussionHeaderProps } from './types';
+import type {
+  DiscussionCategoryStyleMap,
+  DiscussionHeaderProps,
+} from './types';
 
 function DiscussionHeader({
   category,
@@ -16,10 +18,7 @@ function DiscussionHeader({
   const { content, contentGroup } = useContent();
   const categories = contentGroup('discussions.categories');
 
-  const categoryColors: Record<
-    APITypes.Discussions.DiscussionCategory,
-    { bg: string; text: string; label: string }
-  > = {
+  const categoryColors: DiscussionCategoryStyleMap = {
     drugInteraction: {
       bg: colors.specializations.cardiology + '20',
       text: colors.specializations.cardiology,

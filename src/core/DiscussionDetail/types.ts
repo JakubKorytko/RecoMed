@@ -1,5 +1,14 @@
+import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import type { APITypes } from '@api';
+
+type ReplyingTo = {
+  id: number;
+  name: string;
+  excerpt: string;
+};
+
+type ReplyLikeState = Record<number, { likes: number; liked: boolean }>;
 
 type ThreadedReply = APITypes.Discussions.DiscussionReply & {
   children: ThreadedReply[];
@@ -11,21 +20,38 @@ type DiscussionDetailProps = {
   likesCount: number;
   isLiked: boolean;
   newReply: string;
-  replyingTo: { id: number; name: string; excerpt: string } | null;
+  replyingTo: ReplyingTo | null;
   setNewReply: Dispatch<SetStateAction<string>>;
   renderReply: (reply: ThreadedReply, depth?: number) => ReactNode;
-  handleLike: () => void;
-  handleReply: () => void;
-  setReplyingTo: Dispatch<
-    SetStateAction<{ id: number; name: string; excerpt: string } | null>
-  >;
-  setReportTarget: Dispatch<
-    SetStateAction<{
-      targetType: APITypes.Reports.ReportTargetType;
-      targetId: number;
-      targetAuthorId?: number;
-    } | null>
-  >;
+  handleLike: () => Promise<void>;
+  handleReply: () => Promise<void>;
+  setReplyingTo: Dispatch<SetStateAction<ReplyingTo | null>>;
+  setReportTarget: Dispatch<SetStateAction<ReportTarget>>;
 };
 
-export type { ThreadedReply, DiscussionDetailProps };
+type DiscussionDetailData = {
+  bodyProps: DiscussionDetailProps | null;
+};
+
+type LocalLikeState = {
+  likes: number;
+  liked: boolean;
+} | null;
+
+type DiscussionDetailDataArgs = {
+  discussion: APITypes.Discussions.Discussion | null | undefined;
+  currentUserId: number | undefined;
+  id: string;
+  refreshDiscussion: () => Promise<void>;
+  setReportTarget: Dispatch<SetStateAction<ReportTarget>>;
+};
+
+export type {
+  ReplyingTo,
+  ReplyLikeState,
+  ThreadedReply,
+  DiscussionDetailProps,
+  DiscussionDetailData,
+  LocalLikeState,
+  DiscussionDetailDataArgs,
+};

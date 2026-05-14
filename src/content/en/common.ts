@@ -46,6 +46,12 @@ const common = {
   sendResetLink: 'Send Reset Link',
   emailAddress: 'Email Address',
   resetPasswordConfirmTitle: 'Create New Password',
+  resetPasswordNewPasswordRequired: 'New password is required.',
+  resetPasswordConfirmPasswordRequired: 'Please confirm your new password.',
+  resetPasswordPasswordsDoNotMatch: 'Passwords do not match.',
+  resetPasswordFailed: 'Could not reset the password. Please try again.',
+  resetPasswordInvalidLink:
+    'This password reset link is invalid or has expired.',
   takePhoto: 'Take Photo',
   chooseFromLibrary: 'Choose from Library',
   removePhoto: 'Remove Photo',

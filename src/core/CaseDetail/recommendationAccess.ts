@@ -1,11 +1,11 @@
+import values from '@src/values';
 import type { APITypes } from '@api';
 
-const MANAGER_ROLES = new Set(['physician', 'specialist', 'resident', 'admin']);
 const ADMIN_ROLE = 'admin';
 
 function hasBaseRecommendationRole(role?: string): boolean {
   if (!role) return false;
-  return MANAGER_ROLES.has(role);
+  return (values.managerRoles as Set<string>).has(role);
 }
 
 function isRecommendationManager(params: {

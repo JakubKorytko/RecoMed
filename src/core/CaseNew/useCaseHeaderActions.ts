@@ -47,7 +47,7 @@ function useCaseHeaderActions({
         message: content('cases.shareCaseMessage'),
         icon: 'share-outline',
         iconColor: colors.primary[500],
-        buttons: [{ text: 'OK', primary: true }],
+        buttons: [{ text: content('common.ok'), primary: true }],
       });
     }
   };

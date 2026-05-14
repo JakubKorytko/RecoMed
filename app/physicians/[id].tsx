@@ -1,33 +1,25 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
-import Header from '@components/Header';
-import ReportModal from '@components/ReportModal';
-import { APIStatus, callAPI, useAPI } from '@api';
-import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
+import { APIStatus, callAPI, useAPI } from '@api';
+import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { shouldShowPhysicianProfileMoreMenu } from '@src/utils/featureFlags';
 import { canBanUsers } from '@src/utils/moderationAccess';
-import PhysicianProfileCompact from '#app/PhysicianProfile/Compact';
-import PhysicianProfileWide from '#app/PhysicianProfile/Wide';
+import PhysicianProfileNotFound from '#app/PhysicianProfile/NotFound';
+import PhysicianProfileScreenContent from '#app/PhysicianProfile/ScreenContent';
 import usePhysicianProfileActions from '#app/PhysicianProfile/usePhysicianProfileActions';
-import styles from '#app/PhysicianProfile/styles';
-import type { APITypes } from '@api';
+import type { BanDuration, ReportTarget } from '#app/Moderation/shared.types';
 import type {
   PhysicianProfileViewProps,
   PhysicianTab,
 } from '#app/PhysicianProfile/types';
-
-type URLParams = {
-  id: string;
-};
+import type { URLParamsWithID } from '@src/types/misc';
 
 function PhysicianProfileScreen() {
-  const { id } = useLocalSearchParams<URLParams>();
+  const { id } = useLocalSearchParams<URLParamsWithID>();
   const router = useRouter();
   const { currentUser } = useDataBank();
   const { showModal } = useModal();
@@ -36,11 +28,7 @@ function PhysicianProfileScreen() {
   const { isWide } = useResponsiveLayout();
   const [activeTab, setActiveTab] = useState<PhysicianTab>('cases');
   const [followOverride, setFollowOverride] = useState<boolean | null>(null);
-  const [reportTarget, setReportTarget] = useState<{
-    targetType: APITypes.Reports.ReportTargetType;
-    targetId: number;
-    targetAuthorId?: number;
-  } | null>(null);
+  const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
   const {
     value: physician,
     status: physicianStatus,
@@ -142,9 +130,7 @@ function PhysicianProfileScreen() {
       return;
     }
 
-    const runBan = async (
-      duration: '1w' | '2w' | '1m' | '3m' | 'permanent',
-    ) => {
+    const runBan = async (duration: BanDuration) => {
       await callAPI('user$banUser', {
         params: { userId: physician.id.toString() },
         body: {
@@ -157,19 +143,31 @@ function PhysicianProfileScreen() {
     };
 
     showModal({
-      title: 'Select Ban Duration',
-      message: `Choose ban duration for ${physician.name}.`,
+      title: content('physician.banDuration.title'),
+      message: content('physician.banDuration.message', physician.name),
       buttons: [
-        { text: '1 week', onPress: () => void runBan('1w') },
-        { text: '2 weeks', onPress: () => void runBan('2w') },
-        { text: '1 month', onPress: () => void runBan('1m') },
-        { text: '3 months', onPress: () => void runBan('3m') },
         {
-          text: 'Permanent',
+          text: content('physician.banDuration.options.oneWeek'),
+          onPress: () => void runBan('1w'),
+        },
+        {
+          text: content('physician.banDuration.options.twoWeeks'),
+          onPress: () => void runBan('2w'),
+        },
+        {
+          text: content('physician.banDuration.options.oneMonth'),
+          onPress: () => void runBan('1m'),
+        },
+        {
+          text: content('physician.banDuration.options.threeMonths'),
+          onPress: () => void runBan('3m'),
+        },
+        {
+          text: content('physician.banDuration.options.permanent'),
           onPress: () => void runBan('permanent'),
           style: 'destructive',
         },
-        { text: 'Cancel', style: 'cancel' },
+        { text: content('common.cancel'), style: 'cancel' },
       ],
       icon: 'ban-outline',
       iconColor: colors.error,
@@ -177,37 +175,13 @@ function PhysicianProfileScreen() {
   };
 
   if (physicianStatus === APIStatus.success && !physician) {
-    return (
-      <View
-        style={[
-          styles.container,
-          { backgroundColor: colors.background.primary },
-        ]}
-      >
-        <Header
-          title={content('physician.notFound.title')}
-          showBack
-          onBack={() => router.back()}
-        />
-        <View style={styles.errorContainer}>
-          <Ionicons
-            name="alert-circle-outline"
-            size={64}
-            color={colors.neutral[500]}
-          />
-          <Text style={[styles.errorText, { color: colors.text.secondary }]}>
-            {content('physician.notFound.message')}
-          </Text>
-        </View>
-      </View>
-    );
+    return <PhysicianProfileNotFound onBack={() => router.back()} />;
   }
 
   const specColor = physician
     ? colors.specializations[physician.specialization] || colors.primary[500]
     : colors.primary[500];
 
-  const showProfileMoreMenu = shouldShowPhysicianProfileMoreMenu();
   const viewProps: PhysicianProfileViewProps | null = physician
     ? {
         physician,
@@ -248,38 +222,16 @@ function PhysicianProfileScreen() {
       }
     : null;
 
-  let profileContent: React.ReactNode = null;
-  if (physician && viewProps) {
-    if (isWide) {
-      profileContent = <PhysicianProfileWide {...viewProps} />;
-    } else {
-      profileContent = <PhysicianProfileCompact {...viewProps} />;
-    }
-  }
-
   return (
-    <View
-      style={[styles.container, { backgroundColor: colors.background.primary }]}
-    >
-      <Header
-        title={content('physician.title')}
-        showBack
-        onBack={() => router.back()}
-        rightAction={
-          showProfileMoreMenu
-            ? { icon: 'ellipsis-horizontal', onPress: handleMoreOptions }
-            : undefined
-        }
-      />
-
-      {profileContent}
-
-      <ReportModal
-        visible={reportTarget !== null}
-        onClose={() => setReportTarget(null)}
-        reportTarget={reportTarget}
-      />
-    </View>
+    <PhysicianProfileScreenContent
+      isWide={isWide}
+      viewProps={viewProps}
+      showProfileMoreMenu={shouldShowPhysicianProfileMoreMenu()}
+      handleMoreOptions={handleMoreOptions}
+      reportTarget={reportTarget}
+      setReportTarget={setReportTarget}
+      onBack={() => router.back()}
+    />
   );
 }
 

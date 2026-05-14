@@ -1,5 +1,10 @@
+import type { ReactNode } from 'react';
 import type { ContentPrimitiveValue } from '@src/content/types';
 import type { APITypes } from '@api';
+
+type ProfileEditProviderProps = {
+  children: ReactNode;
+};
 
 type ProfileEditContextValue = {
   labels: {
@@ -65,4 +70,21 @@ type ProfileEditContextValue = {
   };
 };
 
-export type { ProfileEditContextValue };
+type ProfileEditActionsArgs = {
+  router: { back: () => void };
+  refreshCurrentUser: () => Promise<void>;
+  name: string;
+  email: string;
+  hospital: string;
+  specialization: APITypes.User.Specialization;
+  yearsOfExperience: string;
+  bio: string;
+  setPhotoUploading: (value: boolean) => void;
+  setPhotoUploadProgress: (value: number) => void;
+};
+
+export type {
+  ProfileEditProviderProps,
+  ProfileEditContextValue,
+  ProfileEditActionsArgs,
+};

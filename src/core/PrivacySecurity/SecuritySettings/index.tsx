@@ -7,9 +7,9 @@ import { useAPI } from '@api';
 import Card from '@components/Card';
 import SettingItem from '#app/PrivacySecurity/SettingItem';
 import styles from './styles';
-import type { HandleToggle } from '#app/PrivacySecurity/types';
+import type { SecuritySettingsProps } from '#app/PrivacySecurity/types';
 
-function SecuritySettings({ handleToggle }: { handleToggle: HandleToggle }) {
+function SecuritySettings({ handleToggle }: SecuritySettingsProps) {
   const { colors, isDarkMode } = useTheme();
   const { content } = useContent();
   const { showModal } = useModal();

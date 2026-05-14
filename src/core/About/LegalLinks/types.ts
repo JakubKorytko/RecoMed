@@ -1,7 +1,7 @@
-import type { useRouter } from 'expo-router';
+import type { Router } from 'expo-router/build/imperative-api';
 
 type LegalLinksProps = {
-  router: ReturnType<typeof useRouter>;
+  router: Router;
 };
 
 export type { LegalLinksProps };

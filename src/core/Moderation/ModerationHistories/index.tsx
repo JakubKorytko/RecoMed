@@ -7,19 +7,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import RemovalHistory from '#app/Moderation/RemovalHistory';
 import styles from './styles';
-import type { APITypes, APIStatus } from '@api';
-
-type ApiStatusValue = (typeof APIStatus)[keyof typeof APIStatus];
-
-type ModerationHistoriesProps = {
-  canBan: boolean;
-  canManageRoles: boolean;
-  banEvents: APITypes.User.UserBanEvent[];
-  banEventsStatus: ApiStatusValue;
-  historyReports: APITypes.Reports.ContentReport[];
-  historyStatus: ApiStatusValue;
-  isWideLayout?: boolean;
-};
+import type { ModerationHistoriesProps } from './types';
 
 function ModerationHistories({
   canBan,

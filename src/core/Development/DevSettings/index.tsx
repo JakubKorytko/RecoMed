@@ -6,8 +6,9 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 import styles from './styles';
+import type { DevSettingsProps } from '#app/Development/types';
 
-function DevSettings({ isWideLayout = false }: { isWideLayout?: boolean }) {
+function DevSettings({ isWideLayout = false }: DevSettingsProps) {
   const { colors } = useTheme();
   const { content } = useContent();
   const invokeModal = useDevSettingsModal();

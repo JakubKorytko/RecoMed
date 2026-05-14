@@ -6,14 +6,9 @@ import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { usePhysiciansAll } from '#app/PhysiciansAll/Context';
 import styles from './styles';
+import type { PhysiciansAllLayoutProps } from './types';
 
-function PhysiciansAllLayout({
-  sidebar,
-  children,
-}: {
-  sidebar: React.ReactNode;
-  children: React.ReactNode;
-}) {
+function PhysiciansAllLayout({ sidebar, children }: PhysiciansAllLayoutProps) {
   const router = useRouter();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();

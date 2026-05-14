@@ -1,6 +1,8 @@
 import { StyleSheet } from 'react-native';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import Colors from '@src/theme/colors';
+import profileHeaderSharedStyles from '#app/shared/profileHeaderStyles';
 
 const styles = StyleSheet.create({
   profileHeader: {
@@ -13,48 +15,17 @@ const styles = StyleSheet.create({
   },
   name: {
     ...Typography.headline.lg,
+    color: Colors.text.primary,
     marginTop: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.sm,
   },
-  credentialsRow: {
-    flexDirection: 'row',
-    gap: Sizes.spacing.xs,
-    marginBottom: Sizes.spacing.md,
-  },
-  credentialBadge: {
-    paddingHorizontal: Sizes.spacing.sm,
-    paddingVertical: 4,
-    borderRadius: Sizes.borderRadius.sm,
-  },
-  credentialText: {
-    ...Typography.label.sm,
-  },
-  specializationBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: Sizes.spacing.md,
-    paddingVertical: Sizes.spacing.sm,
-    borderRadius: Sizes.borderRadius.full,
-    marginBottom: Sizes.spacing.md,
-  },
-  specializationDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    marginRight: Sizes.spacing.sm,
-  },
-  specializationText: {
-    ...Typography.label.md,
-    fontWeight: '600',
-  },
+  ...profileHeaderSharedStyles,
   hospitalRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Sizes.spacing.xs,
     marginBottom: Sizes.spacing.xs,
   },
   hospitalText: {
-    ...Typography.body.md,
+    ...profileHeaderSharedStyles.hospitalText,
+    color: Colors.text.secondary,
   },
   experience: {
     ...Typography.body.sm,

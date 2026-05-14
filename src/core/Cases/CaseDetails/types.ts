@@ -15,4 +15,9 @@ type CaseDetailsProps = {
   showCommentsSection?: boolean;
 };
 
-export type { CaseDetailsProps };
+type LocalLikeState = {
+  likes: number;
+  liked: boolean;
+} | null;
+
+export type { CaseDetailsProps, LocalLikeState };

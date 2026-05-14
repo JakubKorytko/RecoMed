@@ -31,6 +31,8 @@ const discussions = {
   confirmDelete:
     'Czy na pewno chcesz usunąć tę odpowiedź? Tej czynności nie można cofnąć.',
   errorDeleting: 'Nie można usunąć odpowiedzi. Spróbuj ponownie.',
+  deleteDiscussionConfirmMessage: 'Czy na pewno chcesz usunąć tę dyskusję?',
+  deleteDiscussionFailedMessage: 'Nie można usunąć dyskusji',
   allDiscussions: 'Wszystkie dyskusje',
   sortBy: {
     latest: 'Najnowsze',

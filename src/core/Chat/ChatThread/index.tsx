@@ -14,14 +14,10 @@ import useChatActions from '#app/Chat/useChatActions';
 import useChatSocket from '#app/Chat/useChatSocket';
 import { getOtherParticipant } from '#app/Chat/helpers';
 import styles from '#app/Chat/ChatScreen/styles';
+import type { ChatThreadProps } from '#app/Chat/ChatThread/types';
+import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { SendMessageMethod } from '#app/Chat/ChatComposer/types';
 import type { APITypes } from '@api';
-
-type ChatThreadProps = {
-  conversationId: string;
-  onBack: () => void;
-  embedded?: boolean;
-};
 
 function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   const { currentUser } = useDataBank();
@@ -37,11 +33,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   const [sending, setSending] = useState(false);
   const [attachment, setAttachment] =
     useState<APITypes.Messages.MessageAttachment | null>(null);
-  const [reportTarget, setReportTarget] = useState<{
-    targetType: APITypes.Reports.ReportTargetType;
-    targetId: number;
-    targetAuthorId?: number;
-  } | null>(null);
+  const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
   const lastReadConversationIdRef = useRef<number | null>(null);
 
   const { handleAttachment, handleCall, handleMoreOptions } = useChatActions({

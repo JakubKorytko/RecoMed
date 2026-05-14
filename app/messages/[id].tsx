@@ -1,12 +1,9 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import ChatThread from '#app/Chat/ChatThread';
-
-type URLParams = {
-  id: string;
-};
+import type { URLParamsWithID } from '@src/types/misc';
 
 function ChatScreen() {
-  const { id } = useLocalSearchParams<URLParams>();
+  const { id } = useLocalSearchParams<URLParamsWithID>();
   const router = useRouter();
   const handleBack = () => {
     const canGoBack = router.canGoBack();

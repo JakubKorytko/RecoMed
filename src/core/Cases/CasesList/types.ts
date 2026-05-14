@@ -1,6 +1,14 @@
 import type { APITypes } from '@api';
 import type { SortFilter } from '@src/types/filters';
 
+type GetFilteredCasesArgs = {
+  cases: APITypes.Cases.MedicalCase[];
+  activeTab: string;
+  searchQuery: string;
+  activeFilter: SortFilter;
+  currentUserId?: number;
+};
+
 type CasesListProps = {
   onSelect: (caseData: APITypes.Cases.MedicalCase) => void;
   cases: APITypes.Cases.MedicalCase[];
@@ -11,4 +19,4 @@ type CasesListProps = {
   currentUserId?: number;
 };
 
-export type { CasesListProps };
+export type { CasesListProps, GetFilteredCasesArgs };

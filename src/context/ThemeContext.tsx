@@ -2,23 +2,11 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 import { getColors } from '@src/theme/colors';
 import Storage from '@src/Storage';
+import values from '@src/values';
+import type { ThemeProviderProps, ThemeContextType } from '@src/context/types';
 import type { StorageValues } from '@src/Storage';
-import type { ThemeColors } from '@src/theme/colors';
-import type { ReactNode } from 'react';
-
-interface ThemeContextType {
-  isDarkMode: boolean;
-  themeMode: StorageValues['themeMode'];
-  colors: ThemeColors;
-  setThemeMode: (mode: StorageValues['themeMode']) => void;
-  toggleDarkMode: () => void;
-}
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
-interface ThemeProviderProps {
-  children: ReactNode;
-}
 
 const ThemeProvider = ({ children }: ThemeProviderProps) => {
   const systemColorScheme = useColorScheme();
@@ -30,13 +18,8 @@ const ThemeProvider = ({ children }: ThemeProviderProps) => {
   useEffect(() => {
     const loadTheme = async () => {
       const savedTheme = await Storage.getItem(Storage.keys.themeMode);
-      const validThemes: StorageValues['themeMode'][] = [
-        'light',
-        'dark',
-        'system',
-      ];
 
-      if (savedTheme && validThemes.includes(savedTheme)) {
+      if (savedTheme && values.themes.includes(savedTheme)) {
         setThemeModeState(savedTheme);
       }
       setIsLoaded(true);

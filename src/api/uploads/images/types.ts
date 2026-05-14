@@ -37,6 +37,13 @@ type UploadPickedImageParams<T extends ImageUploadType> =
         extraFields?: Record<string, UploadFieldValue>;
       };
 
+type UploadProgressHandler = (progress: number) => void;
+
+type XHRResponseError = {
+  error: string | undefined;
+  detail: string | undefined;
+};
+
 export type {
   RouteParams,
   RouteReturnValue,
@@ -44,4 +51,6 @@ export type {
   UploadFieldValue,
   UploadPickedImageParams,
   ImageUploadType,
+  UploadProgressHandler,
+  XHRResponseError,
 };

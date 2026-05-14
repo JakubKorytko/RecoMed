@@ -14,6 +14,7 @@ import refs from '@src/refs';
 import useShortcut from '@src/utils/useShortcut/index.web';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 import AuthenticatedShell from '#app/RootLayout/AuthenticatedShell';
+import NotificationListener from '#app/Notifications/NotificationListener';
 
 function RootLayoutContent() {
   const pathname = usePathname();
@@ -183,6 +184,7 @@ function RootLayoutContent() {
     >
       <AuthGate />
       <StatusBar style={isDarkMode ? refs.theme.light : refs.theme.dark} />
+      <NotificationListener />
       <AuthenticatedShell showPersistentNav={showPersistentNav}>
         {rootStack}
       </AuthenticatedShell>

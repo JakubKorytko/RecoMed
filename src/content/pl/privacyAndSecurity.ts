@@ -27,6 +27,11 @@ const privacyAndSecurity = {
   changePassword: 'Zmień hasło',
   changePasswordMessage:
     'Link resetowania hasła zostanie wysłany na Twoją pocztę elektroniczną.',
+  changePasswordCurrentPasswordRequired: 'Obecne hasło jest wymagane.',
+  changePasswordNewPasswordRequired: 'Nowe hasło jest wymagane.',
+  changePasswordConfirmPasswordRequired: 'Potwierdź swoje nowe hasło.',
+  changePasswordPasswordsDoNotMatch: 'Hasła nie są zgodne.',
+  changePasswordFailed: 'Nie udało się zmienić hasła. Spróbuj ponownie.',
   emailSent: 'E-mail wysłany',
   emailSentMessage:
     'Sprawdź swoją skrzynkę pocztową - wysłaliśmy link do resetowania hasła.',

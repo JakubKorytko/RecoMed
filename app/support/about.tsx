@@ -18,6 +18,7 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import values from '@src/values';
+import type { SocialLinkUrls } from '#app/About/types';
 
 function AboutScreen() {
   const router = useRouter();
@@ -29,7 +30,7 @@ function AboutScreen() {
   );
 
   const handleSocialLink = (platform: string) => {
-    const urls: Record<string, string> = {
+    const urls: SocialLinkUrls = {
       twitter: values.links.twitter,
       linkedin: values.links.linkedin,
       website: values.links.website,

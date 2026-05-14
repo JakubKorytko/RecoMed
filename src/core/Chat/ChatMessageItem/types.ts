@@ -8,4 +8,6 @@ type ChatMessageItemProps = {
   onReport?: (messageId: number, senderId: number) => void;
 };
 
-export type { ChatMessageItemProps };
+type MessageStatusIconName = 'checkmark-done' | 'checkmark';
+
+export type { ChatMessageItemProps, MessageStatusIconName };

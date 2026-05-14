@@ -31,6 +31,9 @@ const discussions = {
   confirmDelete:
     'Are you sure you want to delete this reply? This action cannot be undone.',
   errorDeleting: 'Could not delete reply. Please try again.',
+  deleteDiscussionConfirmMessage:
+    'Are you sure you want to delete this discussion?',
+  deleteDiscussionFailedMessage: 'Could not delete discussion',
   allDiscussions: 'All Discussions',
   sortBy: {
     latest: 'Latest',

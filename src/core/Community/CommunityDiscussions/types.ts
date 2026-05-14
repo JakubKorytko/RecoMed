@@ -1,5 +1,15 @@
 import type { APITypes } from '@api';
-import type { DiscussionCategoryFilter } from '@src/types/filters';
+import type {
+  DiscussionCategoryFilter,
+  DiscussionSortFilter,
+} from '@src/types/filters';
+
+type GetFilteredDiscussionsArgs = {
+  discussions: APITypes.Discussions.Discussion[];
+  activeTab: string;
+  searchQuery: string;
+  sortBy: DiscussionSortFilter;
+};
 
 type CommunityDiscussionsProps = {
   discussions: APITypes.Discussions.Discussion[];
@@ -7,4 +17,4 @@ type CommunityDiscussionsProps = {
   searchQuery: string;
 };
 
-export type { CommunityDiscussionsProps };
+export type { CommunityDiscussionsProps, GetFilteredDiscussionsArgs };

@@ -54,6 +54,17 @@ const physician = {
       message: 'Thank you for your report. Our team will review it shortly.',
     },
   },
+  banDuration: {
+    title: 'Select Ban Duration',
+    message: (name: string) => `Choose ban duration for ${name}.`,
+    options: {
+      oneWeek: '1 week',
+      twoWeeks: '2 weeks',
+      oneMonth: '1 month',
+      threeMonths: '3 months',
+      permanent: 'Permanent',
+    },
+  },
   blockUser: {
     title: 'Block User?',
     message: (name: string) =>

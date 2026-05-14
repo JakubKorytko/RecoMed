@@ -6,14 +6,14 @@ import InfoBanner from '@components/InfoBanner';
 import SearchSection from '#app/InteractionChecker/SearchSection';
 import SelectedDrugs from '#app/InteractionChecker/SelectedDrugs';
 import InteractionResults from '#app/InteractionChecker/InteractionResults';
+import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { InteractionCheckerPanelViewProps } from './types';
 
 function InteractionCheckerWide({
   embedded,
   onBack,
-  colors,
-  content,
   searchQuery,
   searching,
   searchResults,
@@ -31,6 +31,9 @@ function InteractionCheckerWide({
   onRemoveDrug,
   onCheckInteractions,
 }: InteractionCheckerPanelViewProps) {
+  const { colors } = useTheme();
+  const { content } = useContent();
+
   return (
     <View style={styles.container}>
       {embedded ? (

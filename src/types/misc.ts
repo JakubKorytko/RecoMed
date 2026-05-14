@@ -12,4 +12,12 @@ type HistoryEntry = {
   afterValue: string;
 };
 
-export type { Ionicon, HistoryEntry };
+type URLParamsWithID = {
+  id: string;
+};
+
+type URLParamsWithOptionalID = {
+  id?: string;
+};
+
+export type { Ionicon, HistoryEntry, URLParamsWithID, URLParamsWithOptionalID };

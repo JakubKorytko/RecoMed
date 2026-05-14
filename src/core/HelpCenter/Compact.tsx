@@ -1,14 +1,12 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import InfoBanner from '@components/InfoBanner';
-import Card from '@components/Card';
 import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
-import FAQItem from '#app/HelpCenter/FAQItem';
+import FAQSection from '#app/HelpCenter/FAQSection';
 import QuickActions from '#app/HelpCenter/QuickActions';
 import Resources from '#app/HelpCenter/Resources';
 import { useContent } from '@src/context/ContentContext';
-import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 import type { HelpCenterViewProps } from './types';
 
@@ -28,7 +26,6 @@ function HelpCenterCompact({
   emergencyCallLabel,
   callEmergency,
 }: HelpCenterViewProps) {
-  const { colors } = useTheme();
   const { content } = useContent();
 
   return (
@@ -49,26 +46,12 @@ function HelpCenterCompact({
           onCommunityGuidelines={communityGuidelines}
         />
       </View>
-      <View style={styles.section}>
-        <SectionTitle title={content('helpCenter.faq')} />
-        <Card style={styles.faqCard}>
-          {filteredFAQ.length === 0 ? (
-            <Text style={[styles.noResults, { color: colors.text.tertiary }]}>
-              {content('helpCenter.noResults', searchQuery)}
-            </Text>
-          ) : (
-            filteredFAQ.map((faq, index) => (
-              <FAQItem
-                key={index}
-                question={faq.question}
-                answer={faq.answer}
-                isOpen={openFAQ === index}
-                onToggle={() => setOpenFAQ(openFAQ === index ? null : index)}
-              />
-            ))
-          )}
-        </Card>
-      </View>
+      <FAQSection
+        filteredFAQ={filteredFAQ}
+        openFAQ={openFAQ}
+        setOpenFAQ={setOpenFAQ}
+        searchQuery={searchQuery}
+      />
       <View style={styles.section}>
         <SectionTitle title={content('helpCenter.resources.title')} />
         <Resources router={router} />

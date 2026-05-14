@@ -1,5 +1,6 @@
 import APIOptions from '@api/APIOptions';
 import type { KeyAsString, Simplify } from 'type-fest';
+import type { ApiOptionsMap } from './APIWrappers.types';
 
 type OptKeys<T extends Record<string, unknown>> = Record<
   `opt${KeyAsString<T>}`,
@@ -9,7 +10,7 @@ type OptKeys<T extends Record<string, unknown>> = Record<
 function Auth<T extends Record<string, unknown>>(
   api: T,
 ): Simplify<T & OptKeys<T>> {
-  const apiOpts: Record<string, typeof APIOptions.AuthGuard> = {};
+  const apiOpts: ApiOptionsMap = {};
   const optKeys = Object.keys(api)
     .filter((name) => name.startsWith('$'))
     .map((name) => `opt${name}`);
