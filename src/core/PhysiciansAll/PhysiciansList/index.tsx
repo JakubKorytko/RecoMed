@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import ApiStatusView from '@components/ApiStatusView';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -10,7 +10,7 @@ import PhysicianCard from '#app/PhysiciansAll/PhysicianCard';
 import styles from './styles';
 
 function PhysiciansList() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { labels, physicians, physiciansStatus } = usePhysiciansAll();

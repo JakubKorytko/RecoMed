@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
@@ -27,7 +27,7 @@ import type { Language } from '@src/content/types';
 import type { ProfileScreenData } from '#app/Profile/types';
 
 function ProfileScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
   const { isDarkMode, toggleDarkMode, colors } = useTheme();
   const { changeLanguage, content, language } = useContent();

@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { APIStatus, callAPI, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
@@ -11,7 +11,7 @@ import BlockedUsersWide from '#app/BlockedUsers/Wide';
 import BlockedUsersCompact from '#app/BlockedUsers/Compact';
 
 function BlockedUsersScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();

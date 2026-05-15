@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router';
 import { APIStatus, ImageUploader } from '@api';
+import { useAppRouter } from '@navigation';
 import Storage from '@src/Storage';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -23,7 +23,7 @@ function useNewCaseFormActions({
   state,
   dispatch,
 }: UseNewCaseFormActionsArgs) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content, contentGroup } = useContent();

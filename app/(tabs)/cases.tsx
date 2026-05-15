@@ -1,5 +1,6 @@
-import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
+import { useLocalSearchParams, usePathname } from 'expo-router';
 import React, { useEffect, useState } from 'react';
+import { useAppRouter } from '@navigation';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
@@ -17,7 +18,7 @@ function getUrgentParamValue(urgentParam: string | string[] | undefined) {
 
 function CasesScreen() {
   const pathname = usePathname();
-  const router = useRouter();
+  const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
   const { urgent: urgentParam } = useLocalSearchParams<{
     urgent?: string | string[];

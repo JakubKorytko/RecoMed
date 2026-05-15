@@ -4,10 +4,11 @@ import { Text, TouchableOpacity } from 'react-native';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import { useAppRouter } from '@navigation';
 import styles from './styles';
-import type { LegalLinksProps } from './types';
 
-function LegalLinks({ router }: LegalLinksProps) {
+function LegalLinks() {
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { contentGroup } = useContent();
   const legal = contentGroup('about.legal');

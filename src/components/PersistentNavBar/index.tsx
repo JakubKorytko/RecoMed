@@ -1,5 +1,6 @@
-import { useRouter, usePathname, useGlobalSearchParams } from 'expo-router';
+import { usePathname, useGlobalSearchParams } from 'expo-router';
 import React from 'react';
+import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
@@ -14,7 +15,7 @@ function normalizePathname(pathname: string) {
 }
 
 function PersistentNavBar() {
-  const router = useRouter();
+  const router = useAppRouter();
   const pathname = usePathname();
   const globalSearchParams = useGlobalSearchParams();
   const { content } = useContent();
@@ -141,14 +142,17 @@ function PersistentNavBar() {
 
   const onFooterActionPress = (target: string) => {
     if (target === '/messages?compose=1') {
-      router.push({
-        pathname: '/(tabs)/messages',
-        params: mergeParams(
-          { compose: '1' },
-          { keys: MESSAGES_TAB_PARAM_KEYS },
-          globalSearchParams as LooseSearchParams,
-        ),
-      });
+      router.push(
+        {
+          pathname: '/(tabs)/messages',
+          params: mergeParams(
+            { compose: '1' },
+            { keys: MESSAGES_TAB_PARAM_KEYS },
+            globalSearchParams as LooseSearchParams,
+          ),
+        },
+        { keepFetchedData: true },
+      );
       return;
     }
     router.push(target as never);

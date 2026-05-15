@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
   FlatList,
@@ -8,6 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
 import EmptyState from '@components/EmptyState';
@@ -31,7 +31,7 @@ function NotificationsContent({
   embedded = false,
   onClose,
 }: NotificationsContentProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const [notifications, setNotifications] = useState<NotificationListItem[]>(

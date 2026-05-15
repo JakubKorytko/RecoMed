@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
@@ -9,6 +9,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
 import { useModal } from '@src/context/ModalContext';
@@ -27,7 +28,7 @@ import type { URLParamsWithID } from '@src/types/misc';
 
 function RecommendationsScreen() {
   const { id } = useLocalSearchParams<URLParamsWithID>();
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content, language } = useContent();
   const { showModal } = useModal();

@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -13,7 +13,7 @@ function DiscussionAuthorCard({
   author,
   createdAt,
 }: DiscussionAuthorCardProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content, locale } = useContent();
 

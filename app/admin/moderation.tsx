@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { APIStatus, callAPI, useAPI } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -18,7 +18,7 @@ import ModerationCompact from '#app/Moderation/Compact';
 import type { BanDuration } from '#app/Moderation/shared.types';
 
 function ModerationScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { currentUser } = useDataBank();
   const { content } = useContent();

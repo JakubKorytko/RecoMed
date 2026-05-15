@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Linking, Platform, StyleSheet, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
@@ -14,7 +14,7 @@ import HelpCenterCompact from '#app/HelpCenter/Compact';
 import type { HelpCenterFAQ } from '#app/HelpCenter/types';
 
 function HelpCenterScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const { currentUser } = useDataBank();
@@ -116,7 +116,6 @@ function HelpCenterScreen() {
       />
       {isWide ? (
         <HelpCenterWide
-          router={router}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           filteredFAQ={filteredFAQ}
@@ -133,7 +132,6 @@ function HelpCenterScreen() {
         />
       ) : (
         <HelpCenterCompact
-          router={router}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           filteredFAQ={filteredFAQ}

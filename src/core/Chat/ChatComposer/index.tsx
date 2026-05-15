@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { TextInput, TouchableOpacity, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import { shouldShowChatAttachmentAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -26,7 +26,7 @@ function ChatComposer({
   const { content } = useContent();
   const isSendDisabled = (!message.trim() && !attachment) || sending;
   const showAttachmentButton = shouldShowChatAttachmentAction();
-  const router = useRouter();
+  const router = useAppRouter();
   const { currentUser } = useDataBank();
 
   const buildTempMessage = () => {

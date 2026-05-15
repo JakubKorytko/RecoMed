@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import {
   shouldShowChatExpandedActions,
@@ -21,7 +21,7 @@ function ChatHeader({
   onReportProfile,
   onMoreOptions,
 }: ChatHeaderProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const showExpandedChatActions = shouldShowChatExpandedActions();

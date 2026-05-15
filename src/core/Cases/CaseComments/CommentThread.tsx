@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useLayoutEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import Card from '@components/Card';
 import Avatar from '@components/Avatar';
 import CommentOrReplyEditor from '@components/CommentOrReplyEditor';
@@ -37,7 +37,7 @@ function CommentThread({
   const { colors } = useTheme();
   const { content, locale } = useContent();
   const { currentUser } = useDataBank();
-  const router = useRouter();
+  const router = useAppRouter();
   const commentScroll = useCaseCommentScroll();
   const [threadRoot, setThreadRoot] = useState<View | null>(null);
 

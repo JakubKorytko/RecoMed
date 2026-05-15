@@ -7,7 +7,6 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { useGlobalSearchParams } from 'expo-router';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useNotificationsDrawer } from '@src/context/NotificationsDrawerContext';
@@ -22,11 +21,8 @@ const SLIDE_OUT_MS = 240;
 function NotificationsDrawer() {
   const { isWide } = useResponsiveLayout();
   const { width, height } = useWindowDimensions();
-  const params = useGlobalSearchParams();
   const { colors } = useTheme();
-  const { close } = useNotificationsDrawer();
-  const panel = params.panel;
-  const isOpen = panel === 'notifications';
+  const { isOpen, close } = useNotificationsDrawer();
 
   const panelWidth = Math.min(520, Math.max(380, Math.round(width * 0.36)));
   const panelWidthSV = useSharedValue(panelWidth);

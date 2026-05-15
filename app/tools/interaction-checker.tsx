@@ -1,13 +1,13 @@
-import { useRouter } from 'expo-router';
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import InteractionCheckerPanel from '#app/InteractionChecker/InteractionCheckerPanel';
 
 function InteractionCheckerScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
 

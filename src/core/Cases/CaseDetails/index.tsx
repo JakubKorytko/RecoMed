@@ -1,6 +1,6 @@
 import { Text } from 'react-native';
-import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
+import { useAppRouter } from '@navigation';
 import CaseStatusBadge from '#app/CaseDetail/CaseStatusBadge';
 import CaseAuthorCard from '#app/CaseDetail/CaseAuthorCard';
 import CasePatientInfo from '#app/CaseDetail/CasePatientInfo';
@@ -40,7 +40,7 @@ function CaseDetails({
   showCommentsSection = true,
 }: CaseDetailsProps) {
   const { showModal } = useModal();
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { currentUser } = useDataBank();

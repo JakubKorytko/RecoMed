@@ -1,8 +1,9 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 // eslint-disable-next-line no-restricted-imports -- useFocusEffect requires useCallback
 import React, { useCallback, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
+import { useAppRouter } from '@navigation';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import ApiStatusView from '@components/ApiStatusView';
@@ -28,7 +29,7 @@ import type { URLParamsWithID } from '@src/types/misc';
 
 function CaseDetailScreen() {
   const { id } = useLocalSearchParams<URLParamsWithID>();
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();

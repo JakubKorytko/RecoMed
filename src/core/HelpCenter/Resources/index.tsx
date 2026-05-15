@@ -4,12 +4,13 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { shouldShowMarketingResources } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import { useAppRouter } from '@navigation';
 import styles from './styles';
-import type { ResourcesProps } from './types';
 
-function Resources({ router }: ResourcesProps) {
+function Resources() {
   const { colors } = useTheme();
   const { contentGroup } = useContent();
+  const router = useAppRouter();
   const resources = contentGroup('helpCenter.resources');
   const showMarketing = shouldShowMarketingResources();
 

@@ -11,7 +11,6 @@ import styles from './styles';
 import type { HelpCenterViewProps } from './types';
 
 function HelpCenterWide({
-  router,
   searchQuery,
   setSearchQuery,
   filteredFAQ,
@@ -50,7 +49,7 @@ function HelpCenterWide({
           </View>
           <View style={styles.section}>
             <SectionTitle title={content('helpCenter.resources.title')} />
-            <Resources router={router} />
+            <Resources />
           </View>
         </View>
         <View style={styles.wideMain}>

@@ -13,6 +13,8 @@ module.exports = defineConfig([
   eslintPluginPrettierRecommended,
   importEslintRules.typescript,
   importEslintRules.javascript,
+  importEslintRules.appRouter,
+  importEslintRules.navigation,
   importEslintRules.excluded,
   importEslintRules.api,
   typescriptEslintRules.recommended,

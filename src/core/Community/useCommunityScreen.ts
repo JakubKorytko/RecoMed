@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import { useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
@@ -8,7 +8,7 @@ import type { APITypes } from '@api';
 import type { CommunityScreenData } from './types';
 
 function useCommunityScreen(): CommunityScreenData {
-  const router = useRouter();
+  const router = useAppRouter();
   const [activeTab, setActiveTab] = useState<DiscussionCategoryFilter>('all');
   const {
     value: discussions,

@@ -1,7 +1,15 @@
 const importPlugin = require("eslint-plugin-import");
 
 const apiImports = ["@api/*"];
-const basicImports = ["../*", "@src/components/*", "@src/core/*", "@src/api/*", "@src/api",];
+const navigationImports = ["@navigation/*", "@src/navigation", "@src/navigation/*"];
+const basicImports = [
+  "../*",
+  "@src/components/*",
+  "@src/core/*",
+  "@src/api/*",
+  "@src/api",
+  ...navigationImports,
+];
 
 const importEslintRules = {
   typescript: {
@@ -52,7 +60,7 @@ const importEslintRules = {
       "no-restricted-imports": [
         "error",
         {
-          patterns: [...basicImports, ...apiImports ],
+          patterns: [...basicImports, ...apiImports],
           paths: [
             {
               name: 'react-native',
@@ -73,8 +81,31 @@ const importEslintRules = {
               name: 'react',
               importNames: ['useRef'],
               message: 'Refs are essentially anti-patern and a hack. Is it really necessary to use ref here? Can\'t you extract pure logic? Silence only if necessary'
-            }
+            },
+            {
+              name: 'expo-router',
+              importNames: ['useRouter'],
+              message:
+                'Use useAppRouter from @navigation instead of useRouter from expo-router.',
+            },
             ]
+        },
+      ],
+    },
+  },
+  appRouter: {
+    files: ['src/navigation/useAppRouter.ts'],
+    rules: {
+      'no-restricted-imports': 'off',
+    },
+  },
+  navigation: {
+    files: ['src/navigation/**/*.{js,ts}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [...basicImports, ...apiImports, '@navigation'],
         },
       ],
     },

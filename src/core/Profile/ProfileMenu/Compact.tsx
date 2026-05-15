@@ -1,6 +1,6 @@
 import React from 'react';
 import { Switch, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import Card from '@components/Card';
 import MenuItem from '#app/Profile/MenuItem';
 import DevSettings from '#app/Development/DevSettings';
@@ -31,7 +31,7 @@ function ProfileMenuCompact({
   onSignOut,
   showFooter = true,
 }: ProfileMenuProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { isDarkMode, colors } = useTheme();
   const { content, contentGroup } = useContent();
   const menuLabels = contentGroup('profile.menuItems');

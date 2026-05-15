@@ -1,7 +1,7 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useAppRouter } from '@navigation';
 import DiscussionCard from '@components/DiscussionCard';
 import EmptyState from '@components/EmptyState';
 import { useTheme } from '@src/context/ThemeContext';
@@ -19,7 +19,7 @@ function CommunityDiscussions({
   searchQuery,
 }: CommunityDiscussionsProps) {
   const { colors } = useTheme();
-  const router = useRouter();
+  const router = useAppRouter();
   const [sortBy, setSortBy] = useState<DiscussionSortFilter>('latest');
   const { content, contentGroup } = useContent();
   const categories = contentGroup('discussions.categories');

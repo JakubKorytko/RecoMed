@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import { View } from 'react-native';
 import React from 'react';
+import { useAppRouter } from '@navigation';
 import EmptyState from '@components/EmptyState';
 import CaseCard from '@components/CaseCard';
 import { useContent } from '@src/context/ContentContext';
@@ -17,7 +17,7 @@ function CasesList({
   canCreateCase = true,
   currentUserId,
 }: CasesListProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { content } = useContent();
 
   const filteredCases = getFilteredCases({

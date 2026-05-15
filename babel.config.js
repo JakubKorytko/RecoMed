@@ -22,6 +22,7 @@ module.exports = function (api) {
                 "@src": "./src",
                 "@components": "./src/components",
                 "@api": "./src/api",
+                "@navigation": "./src/navigation",
                 "#app": "./src/core",
             }
         },

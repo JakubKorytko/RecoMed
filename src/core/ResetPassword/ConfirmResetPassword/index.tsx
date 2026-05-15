@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Text, TextInput, TouchableOpacity } from 'react-native';
+import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
@@ -13,7 +13,7 @@ function ConfirmResetPassword({
   normalizedUid,
   normalizedToken,
 }: ConfirmResetPasswordProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { showModal } = useModal();

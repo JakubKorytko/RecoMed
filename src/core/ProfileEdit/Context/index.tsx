@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState } from 'react';
-import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import useProfileEditLabels from '#app/ProfileEdit/Context/useProfileEditLabels';
@@ -14,7 +14,7 @@ import type { APITypes } from '@api';
 const ProfileEditContext = createContext<ProfileEditContextValue | null>(null);
 
 function ProfileEditProvider({ children }: ProfileEditProviderProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const insets = useSafeAreaInsets();
   const { currentUser, refreshCurrentUser } = useDataBank();
   const { content, contentGroup } = useContent();

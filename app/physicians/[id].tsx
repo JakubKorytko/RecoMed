@@ -1,5 +1,6 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
+import { useAppRouter } from '@navigation';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -20,7 +21,7 @@ import type { URLParamsWithID } from '@src/types/misc';
 
 function PhysicianProfileScreen() {
   const { id } = useLocalSearchParams<URLParamsWithID>();
-  const router = useRouter();
+  const router = useAppRouter();
   const { currentUser } = useDataBank();
   const { showModal } = useModal();
   const { colors } = useTheme();

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Switch, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import MenuItem from '#app/Profile/MenuItem';
@@ -30,7 +30,7 @@ function ProfileMenuWide({
   onSignOut,
   showFooter = true,
 }: ProfileMenuProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { isDarkMode, colors } = useTheme();
   const { content, contentGroup } = useContent();
   const menuLabels = contentGroup('profile.menuItems');

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
-import { APIStatus } from '@api';
+import { APIStatus, DataPreserve } from '@api';
 import { useTheme } from '@src/context/ThemeContext';
 import { useDevSettings } from '@src/context/DevSettings';
 import { useContent } from '@src/context/ContentContext';
@@ -90,11 +90,16 @@ const ApiStatusView = ({
   const showChildren = status === APIStatus.success;
   const showNull = status === APIStatus.idle;
   const showPlaceholder = !showChildren && !showNull;
+  const suppressEnteringAnimation =
+    DataPreserve.shouldSuppressEnteringAnimation();
+  const contentEntering = suppressEnteringAnimation
+    ? undefined
+    : FadeIn.duration(500);
 
   return (
     <>
       {showChildren && (
-        <Animated.View entering={FadeIn.duration(500)} style={viewStyle}>
+        <Animated.View entering={contentEntering} style={viewStyle}>
           {children}
         </Animated.View>
       )}

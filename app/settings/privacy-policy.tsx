@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -10,7 +10,7 @@ import PrivacyPolicyCompact from '#app/PrivacyPolicy/Compact';
 import PrivacyPolicyWide from '#app/PrivacyPolicy/Wide';
 
 function PrivacyPolicyScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();

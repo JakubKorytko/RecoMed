@@ -9,6 +9,7 @@ import type {
   ValueOf,
 } from 'type-fest';
 import type availableAPIs from './availableAPIs';
+import type { APIStatusValue } from '@api/status';
 
 type Middleware = 'AuthMiddleware';
 
@@ -92,6 +93,30 @@ type RouteParams<T extends `/${string}`> = {
   [key in _ExtractVariables<_RoutePartsToTuple<_SplitQuery<T>>>]: string;
 };
 
+type KeepFetchedDataOption = true | (keyof APIMethods)[];
+
+type RegistryEntry = {
+  api: keyof APIMethods;
+  paramsKey: string;
+  value: unknown;
+  status: APIStatusValue;
+};
+
+type PreservedEntry = {
+  value: unknown;
+  status: APIStatusValue;
+};
+
+type FetchedDataRegistration = {
+  instanceId: number;
+  api: keyof APIMethods;
+  paramsKey: string;
+  snapshot: {
+    value: unknown;
+    status: APIStatusValue;
+  };
+};
+
 export type {
   API,
   APIs,
@@ -104,4 +129,8 @@ export type {
   RouteParams,
   Middleware,
   APIEndpointOptions,
+  KeepFetchedDataOption,
+  RegistryEntry,
+  PreservedEntry,
+  FetchedDataRegistration,
 };

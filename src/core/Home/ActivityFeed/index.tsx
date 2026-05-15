@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import CaseCard from '@components/CaseCard';
 import DiscussionCard from '@components/DiscussionCard';
 import EmptyState from '@components/EmptyState';
@@ -18,7 +18,7 @@ function ActivityFeed({
 }: ActivityFeedProps) {
   const { colors } = useTheme();
   const { content } = useContent();
-  const router = useRouter();
+  const router = useAppRouter();
 
   return (
     <View style={styles.section}>

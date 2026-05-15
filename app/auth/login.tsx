@@ -1,6 +1,7 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI } from '@api';
 import AuthPreferencesBar from '@components/AuthPreferencesBar';
 import { useContent } from '@src/context/ContentContext';
@@ -13,7 +14,7 @@ import type { APIResult } from '@api';
 
 function LoginScreen() {
   const { username: usernameFromParams } = useLocalSearchParams<LoginParams>();
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const [username, setUsername] = useState(usernameFromParams ?? '');

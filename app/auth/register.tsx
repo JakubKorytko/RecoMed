@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI } from '@api';
 import Storage from '@src/Storage';
 import { useContent } from '@src/context/ContentContext';
@@ -10,7 +10,7 @@ import RegisterForm from '#app/Auth/RegisterForm';
 import type { RegisterFieldErrors } from '#app/Auth/RegisterForm/types';
 
 function RegisterScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const [username, setUsername] = useState('');

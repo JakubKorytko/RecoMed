@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI, useAPI } from '@api';
 import CategorySelector from '#app/DiscussionNew/CategorySelector';
 import ContentField from '#app/DiscussionNew/ContentField';
@@ -19,7 +20,7 @@ import type { URLParamsWithOptionalID } from '@src/types/misc';
 const MAX_TAGS = 5;
 
 function NewDiscussionScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const params = useLocalSearchParams<URLParamsWithOptionalID>();
   const editId = params.id ?? null;
   const insets = useSafeAreaInsets();

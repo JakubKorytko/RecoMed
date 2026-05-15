@@ -1,7 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  allocatePreserveInstanceId,
+  consumePreserved,
+} from './fetchedDataPreserve';
 import APIStatus from './status';
 import callAPI from './callAPI';
 import mapStatusForError from './mapStatusForError';
+import useRegisterFetchedData from './useRegisterFetchedData';
 import type { EmptyObject } from 'type-fest';
 import type { APIMethods, WithUndefined } from './internal.types';
 import type { APIStatusValue } from './status';
@@ -114,10 +119,23 @@ function useAPI<const T extends keyof APIMethods>(
   const placeholder =
     'placeholder' in resolvedOptions ? resolvedOptions.placeholder : null;
 
+  const [instanceId] = useState(allocatePreserveInstanceId);
+
+  const [preservedOnMount] = useState(() => consumePreserved(api, paramsKey));
+  const skipInitialFetchForMountRef = useRef(preservedOnMount !== null);
+  const paramsKeyOnMountRef = useRef(paramsKey);
+
   // Initial state:
+  // - Restored from navigation preserve => success, no initial fetch.
   // - If weak + missing params, keep status idle and return placeholder/null.
   // - Otherwise start in loading and fire the request in the effect.
   const [data, setData] = useState<APIResult<T>>(() => {
+    if (preservedOnMount) {
+      return {
+        value: preservedOnMount.value as APIValue<T>,
+        status: preservedOnMount.status,
+      };
+    }
     if (weak && hasUndefinedParams(requestParams)) {
       return {
         value: (placeholder ?? null) as APIValue<T>,
@@ -130,12 +148,29 @@ function useAPI<const T extends keyof APIMethods>(
     };
   });
 
+  useRegisterFetchedData({ instanceId, api, paramsKey, snapshot: data });
+
+  const requestParamsRef = useRef(requestParams);
+  useLayoutEffect(() => {
+    requestParamsRef.current = requestParams;
+  });
+
   const runLatestRef = useRef<(() => Promise<void>) | undefined>(undefined);
 
   useEffect(() => {
+    const skipInitialFetch =
+      skipInitialFetchForMountRef.current &&
+      paramsKey === paramsKeyOnMountRef.current;
+
+    if (skipInitialFetch) {
+      return;
+    }
+
     const run = async () => {
+      const currentParams = requestParamsRef.current;
+
       // In weak mode, do nothing until all params are defined.
-      if (weak && hasUndefinedParams(requestParams)) {
+      if (weak && hasUndefinedParams(currentParams)) {
         setData({
           value: (placeholder ?? null) as APIValue<T>,
           status: APIStatus.idle,
@@ -150,7 +185,7 @@ function useAPI<const T extends keyof APIMethods>(
       }));
       const result = await callAPI(
         api,
-        requestParams as Parameters<APIMethods[T]>[0],
+        currentParams as Parameters<APIMethods[T]>[0],
       );
       // If the request failed, keep the previous placeholder/value fallback.
       const status = mapStatusForError(api, result);
@@ -165,7 +200,7 @@ function useAPI<const T extends keyof APIMethods>(
 
     runLatestRef.current = run;
     void run();
-  }, [api, placeholder, requestParams, weak, paramsKey]);
+  }, [api, paramsKey, placeholder, weak]);
 
   return {
     value: data.value,

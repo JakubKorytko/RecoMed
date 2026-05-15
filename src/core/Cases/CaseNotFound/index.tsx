@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -9,7 +9,7 @@ import styles from './styles';
 
 function CaseNotFound() {
   const { colors } = useTheme();
-  const router = useRouter();
+  const router = useAppRouter();
   const { content } = useContent();
 
   return (

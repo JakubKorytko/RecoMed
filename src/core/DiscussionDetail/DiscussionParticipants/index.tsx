@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import React from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -8,7 +8,7 @@ import styles from './styles';
 import type { DiscussionParticipantsProps } from './types';
 
 function DiscussionParticipants({ participants }: DiscussionParticipantsProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
 

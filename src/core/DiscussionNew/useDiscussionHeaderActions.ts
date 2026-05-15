@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router';
 import { Share } from 'react-native';
+import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
@@ -15,7 +15,7 @@ function useDiscussionHeaderActions({
   setReportTarget,
 }: UseDiscussionHeaderActions) {
   const { currentUser } = useDataBank();
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { showModal } = useModal();

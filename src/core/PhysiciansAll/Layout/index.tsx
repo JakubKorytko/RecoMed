@@ -1,6 +1,6 @@
 import React from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -9,7 +9,7 @@ import styles from './styles';
 import type { PhysiciansAllLayoutProps } from './types';
 
 function PhysiciansAllLayout({ sidebar, children }: PhysiciansAllLayoutProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { labels, refreshing, onRefresh } = usePhysiciansAll();

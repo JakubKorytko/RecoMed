@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -13,7 +13,7 @@ function InteractionCheckerCard({
   onPress,
   style,
 }: InteractionCheckerCardProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { contentGroup } = useContent();

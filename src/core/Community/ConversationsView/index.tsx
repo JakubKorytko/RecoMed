@@ -1,7 +1,7 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useAppRouter } from '@navigation';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -21,7 +21,7 @@ const ConversationsView = ({
   activeConversationId,
   onConversationPress,
 }: ConversationsViewProps) => {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content } = useContent();

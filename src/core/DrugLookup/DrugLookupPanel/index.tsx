@@ -1,5 +1,4 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
   Linking,
@@ -8,6 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { useAppRouter } from '@navigation';
 import EmptyState from '@components/EmptyState';
 import LoadingSpinner from '@components/LoadingSpinner';
 import SearchBar from '@components/SearchBar';
@@ -31,7 +31,7 @@ function DrugLookupPanel({
   onBack,
   onOpenInteractionChecker,
 }: DrugLookupPanelProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const searchResultsContent = contentGroup('drugLookup.searchResults');

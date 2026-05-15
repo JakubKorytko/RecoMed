@@ -11,7 +11,6 @@ import styles from './styles';
 import type { HelpCenterViewProps } from './types';
 
 function HelpCenterCompact({
-  router,
   searchQuery,
   setSearchQuery,
   filteredFAQ,
@@ -54,7 +53,7 @@ function HelpCenterCompact({
       />
       <View style={styles.section}>
         <SectionTitle title={content('helpCenter.resources.title')} />
-        <Resources router={router} />
+        <Resources />
       </View>
       <InfoBanner
         variant="error"

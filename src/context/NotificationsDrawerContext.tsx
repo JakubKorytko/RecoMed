@@ -1,5 +1,7 @@
 import React, { createContext, useContext } from 'react';
-import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
+import { useGlobalSearchParams, usePathname } from 'expo-router';
+import { useAppRouter } from '@navigation';
+import type { DataPreserve } from '@api';
 import type {
   NotificationsDrawerContextValue,
   NotificationsDrawerProviderProps,
@@ -11,17 +13,23 @@ const NotificationsDrawerContext =
 function NotificationsDrawerProvider({
   children,
 }: NotificationsDrawerProviderProps) {
-  const router = useRouter();
+  const router = useAppRouter();
   const pathname = usePathname();
   const params = useGlobalSearchParams();
   const panel = params.panel;
   const isOpen = panel === 'notifications';
 
-  const replaceParams = (nextParams: Record<string, string | string[]>) => {
-    router.replace({
-      pathname: pathname as never,
-      params: nextParams,
-    });
+  const replaceParams = (
+    nextParams: Record<string, string | string[]>,
+    keepFetchedData: DataPreserve.KeepFetchedDataOption = true,
+  ) => {
+    router.replace(
+      {
+        pathname: pathname as never,
+        params: nextParams,
+      },
+      { keepFetchedData },
+    );
   };
 
   const open = () => {

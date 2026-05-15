@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView, Linking } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import { APIStatus, useAPI } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
@@ -21,7 +21,7 @@ import values from '@src/values';
 import type { SocialLinkUrls } from '#app/About/types';
 
 function AboutScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
@@ -79,7 +79,7 @@ function AboutScreen() {
                 </View>
 
                 <View style={styles.wideColumn}>
-                  <LegalLinks router={router} />
+                  <LegalLinks />
                   <FeaturesSection />
                   <SocialLinks onSocialLink={handleSocialLink} />
                   <Footer />
@@ -109,7 +109,7 @@ function AboutScreen() {
 
               <SocialLinks onSocialLink={handleSocialLink} />
 
-              <LegalLinks router={router} />
+              <LegalLinks />
 
               <Footer />
             </>

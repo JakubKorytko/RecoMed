@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Button from '@components/Button';
 import Header from '@components/Header';
 import { useContent } from '@src/context/ContentContext';
@@ -12,7 +12,7 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 function NotFoundScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();

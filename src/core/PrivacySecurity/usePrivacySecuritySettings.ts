@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useModal } from '@src/context/ModalContext';
 import { useContent } from '@src/context/ContentContext';
@@ -7,7 +7,7 @@ import { shouldShowPrivacySecurityPage } from '@src/utils/featureFlags';
 import type { HandleToggle } from './types';
 
 function usePrivacySecuritySettings() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content } = useContent();

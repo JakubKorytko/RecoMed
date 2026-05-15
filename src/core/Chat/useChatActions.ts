@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router';
 import { useContent } from '@src/context/ContentContext';
+import { useAppRouter } from '@navigation';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI } from '@api';
@@ -12,7 +12,7 @@ function useChatActions({
   setMessages,
   setConversation,
 }: UseChatActionsParams) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content, contentGroup } = useContent();

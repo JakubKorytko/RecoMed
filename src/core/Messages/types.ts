@@ -1,7 +1,7 @@
 import type { Dispatch, SetStateAction } from 'react';
 import type { APIStatusValue, APITypes } from '@api';
 
-export type MessagesScreenData = {
+type MessagesScreenData = {
   conversations: APITypes.Messages.Conversation[];
   conversationsStatus: APIStatusValue;
   physicians: APITypes.User.User[];
@@ -18,3 +18,18 @@ export type MessagesScreenData = {
   handleNewConversation: (physician: APITypes.User.User) => Promise<void>;
   onWideBack: () => void;
 };
+
+type MessagesScreenViewModel = {
+  isWide: boolean;
+  headerTitle: string;
+  headerSubtitle: string;
+  layout: MessagesScreenData;
+  fabVisible: boolean;
+  onFabPress: () => void;
+  newMessageModalVisible: boolean;
+  modalPhysicians: APITypes.User.User[];
+  onCloseNewMessageModal: () => void;
+  onSelectPhysicianFromModal: (physician: APITypes.User.User) => void;
+};
+
+export type { MessagesScreenViewModel, MessagesScreenData };

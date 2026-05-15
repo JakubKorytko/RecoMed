@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useAppRouter } from '@navigation';
 import { callAPI } from '@api';
 import Storage from '@src/Storage';
 import Button from '@components/Button';
@@ -17,7 +17,7 @@ import { ProfileEditProvider } from '#app/ProfileEdit/Context';
 import { shouldShowVerificationSection } from '@src/utils/featureFlags';
 
 function CompleteProfileScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { refreshCurrentUser } = useDataBank();

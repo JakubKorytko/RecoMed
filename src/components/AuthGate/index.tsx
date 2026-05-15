@@ -1,6 +1,7 @@
-import { usePathname, useRouter } from 'expo-router';
+import { usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import { APIStatus } from '@api';
 import Storage from '@src/Storage';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -9,7 +10,7 @@ import { getProfileCompletionRedirect } from './profileCompletionGuard';
 import styles from './styles';
 
 function AuthGate() {
-  const router = useRouter();
+  const router = useAppRouter();
   const pathname = usePathname();
   const { colors } = useTheme();
   const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();

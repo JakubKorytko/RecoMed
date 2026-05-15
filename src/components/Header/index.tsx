@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import { Platform, View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { usePathname, useRouter } from 'expo-router';
+import { usePathname } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useAppRouter } from '@navigation';
 import { APIStatus, useAPI } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -22,7 +23,7 @@ const Header = ({
   rightActions = [],
   transparent = false,
 }: HeaderProps) => {
-  const router = useRouter();
+  const router = useAppRouter();
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
   const { isWide } = useResponsiveLayout();

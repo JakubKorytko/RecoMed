@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import React from 'react';
 import { View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import PrivacySecurityContent from '#app/PrivacySecurity/Content';
 import usePrivacySecuritySettings from '#app/PrivacySecurity/usePrivacySecuritySettings';
@@ -8,7 +8,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 
 function PrivacySecurityScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const {
     showExtendedProfile,
     showOnlineStatus,

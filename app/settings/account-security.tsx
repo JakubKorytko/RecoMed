@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import React from 'react';
 import {
   KeyboardAvoidingView,
@@ -9,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import Storage from '@src/Storage';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -21,7 +21,7 @@ import ChangePasswordCard from '#app/AccountSecurity/ChangePasswordCard';
 import DeleteAccountCard from '#app/AccountSecurity/DeleteAccountCard';
 
 function AccountSecurityScreen() {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();

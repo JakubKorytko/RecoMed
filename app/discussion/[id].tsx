@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -9,6 +9,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { useAppRouter } from '@navigation';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import ReportModal from '@components/ReportModal';
@@ -30,7 +31,7 @@ import type { URLParamsWithID } from '@src/types/misc';
 
 function DiscussionDetailScreen() {
   const { id } = useLocalSearchParams<URLParamsWithID>();
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();

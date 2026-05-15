@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
@@ -29,7 +29,7 @@ function ReplyItem({
   onReplyChanged?: () => Promise<void>;
   discussionId: number;
 }) {
-  const router = useRouter();
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content, locale } = useContent();
   const { showModal } = useModal();

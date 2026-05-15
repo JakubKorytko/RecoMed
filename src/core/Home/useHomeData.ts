@@ -1,6 +1,7 @@
-import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
+import { useLocalSearchParams, usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { useAPI } from '@api';
+import { useAppRouter } from '@navigation';
+import { DataPreserve, useAPI } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
@@ -16,7 +17,7 @@ const emptyStats = {
 
 function useHomeData(): HomeData {
   const pathname = usePathname();
-  const router = useRouter();
+  const router = useAppRouter();
   const { tool } = useLocalSearchParams<{ tool?: string | string[] }>();
   const { isWide } = useResponsiveLayout();
   const { currentUser, currentUserStatus } = useDataBank();
@@ -53,6 +54,9 @@ function useHomeData(): HomeData {
     if (!onHomeRoute) {
       return;
     }
+    if (DataPreserve.shouldSuppressMountRefetch()) {
+      return;
+    }
     void refetchFeedData();
     void refetchStats();
   }, [pathname, refetchFeedData, refetchStats]);
@@ -82,17 +86,20 @@ function useHomeData(): HomeData {
     setWidePanel(nextPanel);
 
     if (nextPanel === 'feed') {
-      router.replace('/(tabs)');
+      router.replace('/(tabs)', { keepFetchedData: true });
       return;
     }
 
-    router.replace({
-      pathname: '/(tabs)',
-      params: {
-        tool:
-          nextPanel === 'drugLookup' ? 'drug-lookup' : 'interaction-checker',
+    router.replace(
+      {
+        pathname: '/(tabs)',
+        params: {
+          tool:
+            nextPanel === 'drugLookup' ? 'drug-lookup' : 'interaction-checker',
+        },
       },
-    });
+      { keepFetchedData: true },
+    );
   };
 
   const openDrugLookup = () => {
