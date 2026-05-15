@@ -17,6 +17,7 @@ type CaseDetailViewProps = {
   onApproveRecommendation: (recommendationId: number) => Promise<void>;
   onStateTransition: (toState: APITypes.Cases.CaseStatus) => Promise<void>;
   onOpenRecommendations: () => void;
+  onCommentPosted?: (payload?: { commentId: number }) => Promise<void>;
 };
 
 export type { CaseDetailViewProps };

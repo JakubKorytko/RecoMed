@@ -9,6 +9,8 @@ type ReplyItemProps = {
   onReport: () => void;
   onReplyChanged?: () => Promise<void>;
   discussionId?: number;
+  /** When this reply has nested children, sit the show/hide row closer to the card */
+  hasNestedReplies?: boolean;
 };
 
 type ReplyActionsProps = {

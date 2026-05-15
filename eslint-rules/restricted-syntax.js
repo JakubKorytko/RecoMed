@@ -1,15 +1,26 @@
 /**
- * Style rules: discourage ReturnType<> when an explicit type is preferable,
- * and consequent-only if towers with more than two stacked ifs (three `if`s
- * in one consequent branch: outer + two nested). `else if` is not matched.
+ * Single source for `no-restricted-syntax` selectors. Flat config replaces the
+ * whole rule per block — do not set this rule elsewhere or selectors are lost.
  */
-const readabilityRules = {
+const restrictedSyntaxRules = {
   typescript: {
     files: ['**/*.{ts,tsx}'],
     ignores: ['**/*.spec.{ts,tsx}', '**/*.test.{ts,tsx}'],
     rules: {
       'no-restricted-syntax': [
         'error',
+        {
+          selector:
+            'ImportDeclaration[importKind!=type] ImportSpecifier[importKind=type]',
+          message:
+            'Do not mix type and value imports. Use a separate `import type` statement.',
+        },
+        {
+          selector:
+            'ExportNamedDeclaration[exportKind!=type] ExportSpecifier[exportKind=type]',
+          message:
+            'Do not mix type and value exports. Use a separate `export type` statement.',
+        },
         {
           selector: "TSTypeReference[typeName.name='ReturnType']",
           message:
@@ -26,4 +37,4 @@ const readabilityRules = {
   },
 };
 
-module.exports = readabilityRules;
+module.exports = restrictedSyntaxRules;

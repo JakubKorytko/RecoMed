@@ -37,8 +37,9 @@ const styles = StyleSheet.create({
     paddingLeft: Sizes.spacing.md,
     borderLeftWidth: 1,
     borderLeftColor: 'rgba(22, 163, 74, 0.7)',
+    minWidth: 0,
+    alignSelf: 'stretch',
   },
-  replyChildren: { marginTop: Sizes.spacing.sm },
   rightColumnShell: { flex: 1, minWidth: 0, alignItems: 'center' },
   rightColumn: {
     width: '100%',

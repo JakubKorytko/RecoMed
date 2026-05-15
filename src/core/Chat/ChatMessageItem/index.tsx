@@ -14,105 +14,117 @@ function ChatMessageItem({
   showDate,
   otherUser,
   onReport,
+  invertCellVerticalOrder = false,
 }: ChatMessageItemProps) {
   const { colors } = useTheme();
   const { locale } = useContent();
 
-  return (
-    <>
-      {showDate && (
-        <View style={styles.dateContainer}>
-          <Text
-            style={[
-              styles.dateText,
-              {
-                color: colors.text.tertiary,
-                backgroundColor: colors.background.secondary,
-              },
-            ]}
-          >
-            {formatDateAndTime(item.createdAt, 'createdAtDate', locale)}
-          </Text>
-        </View>
+  const dateNode = showDate ? (
+    <View style={styles.dateContainer}>
+      <Text
+        style={[
+          styles.dateText,
+          {
+            color: colors.text.tertiary,
+            backgroundColor: colors.background.secondary,
+          },
+        ]}
+      >
+        {formatDateAndTime(item.createdAt, 'createdAtDate', locale)}
+      </Text>
+    </View>
+  ) : null;
+
+  const messageNode = (
+    <View
+      style={[
+        styles.messageContainer,
+        isOwn ? styles.ownMessageContainer : styles.otherMessageContainer,
+      ]}
+    >
+      {!isOwn && (
+        <Avatar name={otherUser.name} uri={otherUser.avatar} size="sm" />
       )}
       <View
         style={[
-          styles.messageContainer,
-          isOwn ? styles.ownMessageContainer : styles.otherMessageContainer,
+          styles.messageBubble,
+          isOwn
+            ? [
+                styles.ownMessageBubble,
+                { backgroundColor: colors.primary[600] },
+              ]
+            : [
+                styles.otherMessageBubble,
+                { backgroundColor: colors.background.secondary },
+              ],
         ]}
       >
-        {!isOwn && (
-          <Avatar name={otherUser.name} uri={otherUser.avatar} size="sm" />
-        )}
-        <View
+        <Text
           style={[
-            styles.messageBubble,
-            isOwn
-              ? [
-                  styles.ownMessageBubble,
-                  { backgroundColor: colors.primary[600] },
-                ]
-              : [
-                  styles.otherMessageBubble,
-                  { backgroundColor: colors.background.secondary },
-                ],
+            styles.messageText,
+            isOwn ? { color: '#FFFFFF' } : { color: colors.text.primary },
           ]}
         >
+          {item.content}
+        </Text>
+        <View style={styles.messageFooter}>
           <Text
             style={[
-              styles.messageText,
-              isOwn ? { color: '#FFFFFF' } : { color: colors.text.primary },
+              styles.messageTime,
+              isOwn
+                ? { color: 'rgba(255,255,255,0.7)' }
+                : { color: colors.text.tertiary },
             ]}
           >
-            {item.content}
+            {formatDateAndTime(item.createdAt, 'time', locale)}
           </Text>
-          <View style={styles.messageFooter}>
-            <Text
-              style={[
-                styles.messageTime,
-                isOwn
-                  ? { color: 'rgba(255,255,255,0.7)' }
-                  : { color: colors.text.tertiary },
-              ]}
+          {!isOwn && onReport ? (
+            <TouchableOpacity
+              style={styles.reportButton}
+              onPress={() => onReport(item.id, item.senderId)}
             >
-              {formatDateAndTime(item.createdAt, 'time', locale)}
-            </Text>
-            {!isOwn && onReport ? (
-              <TouchableOpacity
-                style={styles.reportButton}
-                onPress={() => onReport(item.id, item.senderId)}
-              >
+              <Ionicons
+                name="flag-outline"
+                size={12}
+                color={colors.text.tertiary}
+              />
+            </TouchableOpacity>
+          ) : null}
+          {isOwn &&
+            (() => {
+              let iconName: MessageStatusIconName;
+              if (item.status === 'read' || item.status === 'delivered') {
+                iconName = 'checkmark-done';
+              } else {
+                iconName = 'checkmark';
+              }
+              const iconColor =
+                item.status === 'read'
+                  ? 'rgba(255,255,255,0.9)'
+                  : 'rgba(255,255,255,0.6)';
+              return (
                 <Ionicons
-                  name="flag-outline"
-                  size={12}
-                  color={colors.text.tertiary}
+                  name={iconName}
+                  size={14}
+                  color={iconColor}
+                  style={styles.statusIcon}
                 />
-              </TouchableOpacity>
-            ) : null}
-            {isOwn &&
-              (() => {
-                let iconName: MessageStatusIconName;
-                if (item.status === 'read' || item.status === 'delivered') {
-                  iconName = 'checkmark-done';
-                } else {
-                  iconName = 'checkmark';
-                }
-                const iconColor =
-                  item.status === 'read'
-                    ? 'rgba(255,255,255,0.9)'
-                    : 'rgba(255,255,255,0.6)';
-                return (
-                  <Ionicons
-                    name={iconName}
-                    size={14}
-                    color={iconColor}
-                    style={styles.statusIcon}
-                  />
-                );
-              })()}
-          </View>
+              );
+            })()}
         </View>
       </View>
+    </View>
+  );
+
+  return invertCellVerticalOrder ? (
+    <>
+      {messageNode}
+      {dateNode}
+    </>
+  ) : (
+    <>
+      {dateNode}
+      {messageNode}
     </>
   );
 }

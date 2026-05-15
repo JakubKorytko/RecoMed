@@ -22,9 +22,18 @@ const styles = StyleSheet.create({
     paddingTop: Sizes.spacing.sm,
     paddingBottom: Sizes.spacing.sm,
   },
-  navItems: { gap: Sizes.spacing.xs },
-  navItemsWide: { flexDirection: 'column' },
-  navItemsNarrow: { flexDirection: 'row', flex: 1 },
+  navItems: {
+    gap: Sizes.spacing.xs,
+  },
+  navItemsWide: {
+    flexDirection: 'column',
+    position: 'relative',
+  },
+  navItemsNarrow: {
+    flexDirection: 'row',
+    flex: 1,
+    position: 'relative',
+  },
   item: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -49,6 +58,14 @@ const styles = StyleSheet.create({
     lineHeight: 14,
     fontWeight: '500',
     textAlign: 'center',
+  },
+  tabSelectionPill: {
+    position: 'absolute',
+    borderRadius: Sizes.borderRadius.lg,
+    zIndex: 0,
+  },
+  tabItemAbovePill: {
+    zIndex: 1,
   },
   footerAction: {
     width: 60,

@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 // eslint-disable-next-line no-restricted-imports -- useFocusEffect requires useCallback
-import React, { useState, useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -18,10 +18,11 @@ import { useModal } from '@src/context/ModalContext';
 import CommentInput from '#app/Cases/CaseComments/CommentInput';
 import CaseDetails from '#app/Cases/CaseDetails';
 import CaseDetailWide from '#app/CaseDetail/Wide';
+import useCaseDetailCommentComposer from '#app/CaseDetail/useCaseDetailCommentComposer';
 import styles from '#app/CaseDetail/styles';
+import { CaseCommentScrollProvider } from '@src/context/CaseCommentScrollContext';
 import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { APITypes } from '@api';
-import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 import type { CaseDetailViewProps } from '#app/CaseDetail/types';
 import type { URLParamsWithID } from '@src/types/misc';
 
@@ -56,7 +57,16 @@ function CaseDetailScreen() {
   } = useAPI('cases$getCaseHistory', {
     caseId: id,
   });
-  const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
+  const {
+    replyingTo,
+    setReplyingToAndScroll,
+    scrollView,
+    setScrollView,
+    postScrollCommentId,
+    clearPostScrollComment,
+    onCommentPostedFromInput,
+  } = useCaseDetailCommentComposer(refreshCase);
+
   const [selectedImage, setSelectedImage] =
     useState<APITypes.Cases.CaseImage | null>(null);
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
@@ -133,7 +143,7 @@ function CaseDetailScreen() {
         historyEvents,
         historyStatus,
         replyingTo,
-        setReplyingTo,
+        setReplyingTo: setReplyingToAndScroll,
         setSelectedImage,
         setReportTarget,
         refreshCase,
@@ -141,6 +151,7 @@ function CaseDetailScreen() {
         onApproveRecommendation,
         onStateTransition,
         onOpenRecommendations: openRecommendations,
+        onCommentPosted: onCommentPostedFromInput,
       }
     : null;
 
@@ -158,7 +169,7 @@ function CaseDetailScreen() {
           recommendationsStatus={recommendationsStatus}
           setReportTarget={setReportTarget}
           setSelectedImage={setSelectedImage}
-          setReplyingTo={setReplyingTo}
+          setReplyingTo={setReplyingToAndScroll}
           showManagementPanels
         />
       );
@@ -178,6 +189,7 @@ function CaseDetailScreen() {
       />
 
       <ScrollView
+        ref={setScrollView}
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
@@ -185,20 +197,26 @@ function CaseDetailScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <ApiStatusView
-          status={caseStatus}
-          placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
-          placeholderCount={12}
+        <CaseCommentScrollProvider
+          scrollView={scrollView}
+          targetCommentId={postScrollCommentId}
+          clearScrollTarget={clearPostScrollComment}
         >
-          {caseContent}
-        </ApiStatusView>
+          <ApiStatusView
+            status={caseStatus}
+            placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
+            placeholderCount={12}
+          >
+            {caseContent}
+          </ApiStatusView>
+        </CaseCommentScrollProvider>
       </ScrollView>
 
       {caseData && !isWide ? (
         <CommentInput
           replyingTo={replyingTo}
-          clearReplyingTo={() => setReplyingTo(null)}
-          onCommentPosted={refreshCase}
+          clearReplyingTo={() => setReplyingToAndScroll(null)}
+          onCommentPosted={onCommentPostedFromInput}
         />
       ) : null}
 

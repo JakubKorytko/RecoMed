@@ -4,7 +4,7 @@ const expoConfig = require("eslint-config-expo/flat");
 const eslintPluginPrettierRecommended = require("eslint-plugin-prettier/recommended");
 const importEslintRules = require('./eslint-rules/imports');
 const typescriptEslintRules = require("./eslint-rules/typescript");
-const readabilityRules = require("./eslint-rules/readability");
+const restrictedSyntaxRules = require("./eslint-rules/restricted-syntax");
 const reactCompiler = require('eslint-plugin-react-compiler');
 
 module.exports = defineConfig([
@@ -18,7 +18,7 @@ module.exports = defineConfig([
   typescriptEslintRules.recommended,
   typescriptEslintRules.additional,
   typescriptEslintRules.api,
-  readabilityRules.typescript,
+  restrictedSyntaxRules.typescript,
   {
     files: ["**/*.{js,ts,jsx,tsx}"],
     rules: {

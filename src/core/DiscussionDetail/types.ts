@@ -44,6 +44,21 @@ type DiscussionDetailDataArgs = {
   id: string;
   refreshDiscussion: () => Promise<void>;
   setReportTarget: Dispatch<SetStateAction<ReportTarget>>;
+  /** Scroll main detail scroll view so reply composer is visible (e.g. after tapping Reply). */
+  onScrollToReplyInput?: () => void;
+  /** Scroll after a new reply was posted (e.g. to show the new message). */
+  onAfterReplyPosted?: () => void;
+};
+
+type ReplyThreadBranchProps = {
+  reply: ThreadedReply;
+  depth: number;
+  discussionId: number;
+  replyLikeState: ReplyLikeState;
+  onReplyLike: (reply: APITypes.Discussions.DiscussionReply) => void;
+  onReplyTo: (reply: APITypes.Discussions.DiscussionReply) => void;
+  onReportReply: (reply: APITypes.Discussions.DiscussionReply) => void;
+  onReplyChanged?: () => Promise<void>;
 };
 
 export type {
@@ -54,4 +69,5 @@ export type {
   DiscussionDetailData,
   LocalLikeState,
   DiscussionDetailDataArgs,
+  ReplyThreadBranchProps,
 };

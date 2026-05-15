@@ -7,4 +7,10 @@ type ChatMessagesProps = {
   onReportMessage: (messageId: number, senderId: number) => void;
 };
 
-export type { ChatMessagesProps };
+type ChatListModel = {
+  fingerprint: string;
+  inverted: APITypes.Messages.Message[];
+  olderNeighbor: Map<number, APITypes.Messages.Message | undefined>;
+};
+
+export type { ChatMessagesProps, ChatListModel };

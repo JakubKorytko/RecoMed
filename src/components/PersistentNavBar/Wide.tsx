@@ -1,7 +1,9 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
+import { useNavTabPill } from '@components/PersistentNavBar/useNavTabPill';
 import styles from './styles';
 import type { PersistentNavBarProps } from './types';
 
@@ -13,6 +15,12 @@ function PersistentNavBarWide({
   onFooterActionPress,
 }: PersistentNavBarProps) {
   const { colors } = useTheme();
+  const activeIndex = items.findIndex((i) => i.key === activeKey);
+  const { handleItemLayout, pillAnimatedStyle, showPill } = useNavTabPill(
+    items.length,
+    activeIndex,
+    'vertical',
+  );
 
   return (
     <View
@@ -26,20 +34,28 @@ function PersistentNavBarWide({
       ]}
     >
       <View style={[styles.navItems, styles.navItemsWide]}>
-        {items.map((item) => {
+        {showPill ? (
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              styles.tabSelectionPill,
+              {
+                left: 0,
+                right: 0,
+                top: 0,
+                backgroundColor: colors.primary[500] + '18',
+              },
+              pillAnimatedStyle,
+            ]}
+          />
+        ) : null}
+        {items.map((item, index) => {
           const isActive = activeKey === item.key;
           return (
             <TouchableOpacity
               key={item.key}
-              style={[
-                styles.item,
-                styles.itemWide,
-                {
-                  backgroundColor: isActive
-                    ? colors.primary[500] + '18'
-                    : 'transparent',
-                },
-              ]}
+              style={[styles.item, styles.itemWide, styles.tabItemAbovePill]}
+              onLayout={handleItemLayout(index)}
               onPress={() => onItemPress(item.target)}
               activeOpacity={0.75}
               accessibilityRole="tab"

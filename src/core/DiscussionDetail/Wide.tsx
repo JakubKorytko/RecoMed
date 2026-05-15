@@ -79,6 +79,7 @@ function DiscussionDetailWide({
           <RepliesSection
             threadedReplies={threadedReplies}
             discussionId={discussion.id}
+            repliesTotalCount={discussion.replies.length}
             renderReply={renderReply}
           />
           <ReplyInput

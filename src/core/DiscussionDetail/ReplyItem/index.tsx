@@ -24,6 +24,7 @@ function ReplyItem({
   onReport,
   onReplyChanged,
   discussionId,
+  hasNestedReplies = false,
 }: ReplyItemProps & {
   onReplyChanged?: () => Promise<void>;
   discussionId: number;
@@ -99,7 +100,9 @@ function ReplyItem({
   };
 
   return (
-    <Card style={[styles.card]}>
+    <Card
+      style={[styles.card, hasNestedReplies ? styles.cardTightBottom : null]}
+    >
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.author}

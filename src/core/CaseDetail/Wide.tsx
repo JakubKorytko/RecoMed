@@ -23,6 +23,7 @@ function CaseDetailWide({
   onApproveRecommendation,
   onStateTransition,
   onOpenRecommendations,
+  onCommentPosted,
 }: CaseDetailViewProps) {
   const { colors } = useTheme();
 
@@ -73,7 +74,7 @@ function CaseDetailWide({
           <CommentInput
             replyingTo={replyingTo}
             clearReplyingTo={() => setReplyingTo(null)}
-            onCommentPosted={refreshCase}
+            onCommentPosted={onCommentPosted ?? refreshCase}
           />
         </View>
       </View>

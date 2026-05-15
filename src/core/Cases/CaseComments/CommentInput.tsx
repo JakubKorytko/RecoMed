@@ -1,5 +1,5 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
@@ -23,6 +23,19 @@ function CommentInput({
   const { content } = useContent();
   const insets = useSafeAreaInsets();
   const [newComment, setNewComment] = useState('');
+  const [textInput, setTextInput] = useState<React.ComponentRef<
+    typeof TextInput
+  > | null>(null);
+
+  useLayoutEffect(() => {
+    if (!replyingTo) {
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      textInput?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [replyingTo, textInput]);
 
   const handleComment = async () => {
     if (!newComment.trim()) return;
@@ -50,9 +63,10 @@ function CommentInput({
       return;
     }
 
+    const created = result.value;
     setNewComment('');
     clearReplyingTo();
-    await onCommentPosted();
+    await onCommentPosted?.({ commentId: created.id });
   };
 
   return (
@@ -83,6 +97,7 @@ function CommentInput({
       )}
       <View style={styles.commentInputRow}>
         <TextInput
+          ref={setTextInput}
           style={[
             styles.commentInput,
             {

@@ -157,7 +157,7 @@ function NewDiscussionScreen() {
     <NewDiscussionLayout
       title={
         editId
-          ? content('discussions.new.title') + ' - Edit'
+          ? content('discussions.new.editScreenTitle')
           : content('discussions.new.title')
       }
       onBack={() => router.back()}

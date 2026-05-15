@@ -110,6 +110,8 @@ const cases = {
   replyingTo: (name: string) => `Replying to ${name}`,
   replyTo: (name: string) => `Reply to ${name}...`,
   addComment: 'Add a comment...',
+  hideReplies: 'Hide replies',
+  showRepliesWithCount: (count: number) => `Show replies (${count})`,
   workflowHistory: 'Workflow History',
   workflowNoEvents: 'No workflow events recorded yet.',
   availableTransitions: 'Available State Transitions',

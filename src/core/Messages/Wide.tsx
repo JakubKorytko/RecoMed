@@ -108,7 +108,7 @@ function MessagesWide({
         <View
           style={[
             styles.wideChatCard,
-            { backgroundColor: colors.background.secondary },
+            { backgroundColor: colors.background.primary },
           ]}
         >
           {selectedConversationId ? (

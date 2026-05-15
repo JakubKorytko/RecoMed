@@ -6,6 +6,9 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.md,
     flexGrow: 1,
   },
+  emptyListFill: {
+    flex: 1,
+  },
 });
 
 export default styles;

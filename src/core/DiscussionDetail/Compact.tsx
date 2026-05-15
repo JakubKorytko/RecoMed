@@ -7,7 +7,6 @@ import CaseTags from '#app/CaseDetail/CaseTags';
 import CaseEngagementBar from '#app/CaseDetail/CaseEngagementBar';
 import DiscussionParticipants from '#app/DiscussionDetail/DiscussionParticipants';
 import RepliesSection from '#app/DiscussionDetail/RepliesSection';
-import ReplyInput from '#app/DiscussionDetail/ReplyInput';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 import type { DiscussionDetailProps } from './types';
@@ -17,13 +16,8 @@ function DiscussionDetailCompact({
   threadedReplies,
   likesCount,
   isLiked,
-  newReply,
-  replyingTo,
-  setNewReply,
   renderReply,
   handleLike,
-  handleReply,
-  setReplyingTo,
   setReportTarget,
 }: DiscussionDetailProps) {
   const { colors } = useTheme();
@@ -67,16 +61,8 @@ function DiscussionDetailCompact({
       <RepliesSection
         threadedReplies={threadedReplies}
         discussionId={discussion.id}
+        repliesTotalCount={discussion.replies.length}
         renderReply={renderReply}
-      />
-      <ReplyInput
-        value={newReply}
-        replyingToName={replyingTo?.name ?? null}
-        onChangeText={setNewReply}
-        onClearReplyingTo={() => setReplyingTo(null)}
-        onSend={() => {
-          void handleReply();
-        }}
       />
     </>
   );

@@ -22,6 +22,20 @@ const styles = StyleSheet.create({
     marginTop: Sizes.spacing.md,
     lineHeight: 22,
   },
+  answerTrack: {
+    position: 'relative',
+  },
+  answerMeasure: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    opacity: 0,
+    zIndex: -1,
+  },
+  answerClip: {
+    overflow: 'hidden',
+  },
 });
 
 export default styles;

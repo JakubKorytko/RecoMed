@@ -1,9 +1,11 @@
-import { useRouter, usePathname } from 'expo-router';
+import { useRouter, usePathname, useGlobalSearchParams } from 'expo-router';
 import React from 'react';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import PersistentNavBarWide from './Wide';
 import PersistentNavBarCompact from './Compact';
+import type { LooseSearchParams } from '@src/utils/mergeParams';
 import type { NavItem, FooterAction } from './types';
 
 function normalizePathname(pathname: string) {
@@ -14,6 +16,7 @@ function normalizePathname(pathname: string) {
 function PersistentNavBar() {
   const router = useRouter();
   const pathname = usePathname();
+  const globalSearchParams = useGlobalSearchParams();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
   const normalizedPathname = normalizePathname(pathname);
@@ -137,6 +140,17 @@ function PersistentNavBar() {
   };
 
   const onFooterActionPress = (target: string) => {
+    if (target === '/messages?compose=1') {
+      router.push({
+        pathname: '/(tabs)/messages',
+        params: mergeParams(
+          { compose: '1' },
+          { keys: MESSAGES_TAB_PARAM_KEYS },
+          globalSearchParams as LooseSearchParams,
+        ),
+      });
+      return;
+    }
     router.push(target as never);
   };
 

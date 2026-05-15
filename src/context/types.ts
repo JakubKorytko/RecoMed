@@ -3,7 +3,7 @@ import type { StorageValues } from '@src/Storage';
 import type { ThemeColors } from '@src/theme/colors';
 import type { ModalButton, ModalSwitch } from '@components/CustomModal/types';
 import type { Ionicon } from '@src/types/misc';
-import type { StyleProp, ViewStyle } from 'react-native';
+import type { ScrollView, StyleProp, ViewStyle } from 'react-native';
 import type {
   ContentGroupPath,
   ContentMethodParams,
@@ -85,6 +85,24 @@ interface DataBankProviderProps {
   children: ReactNode;
 }
 
+type CaseCommentScrollContextValue = {
+  scrollView: ScrollView | null;
+  targetCommentId: number | null;
+  clearScrollTarget: () => void;
+};
+
+type CaseCommentScrollProviderProps = CaseCommentScrollContextValue & {
+  children: ReactNode;
+};
+
+type MeasuredRepliesListener = () => void;
+
+type MeasuredRepliesExpandRegistry = {
+  get: (key: string) => boolean;
+  set: (key: string, value: boolean) => void;
+  subscribe: (onStoreChange: MeasuredRepliesListener) => () => void;
+};
+
 export type {
   NotificationsDrawerProviderProps,
   NotificationsDrawerContextValue,
@@ -97,4 +115,8 @@ export type {
   ContentProviderProps,
   DataBankProviderProps,
   DataBankContextType,
+  CaseCommentScrollContextValue,
+  CaseCommentScrollProviderProps,
+  MeasuredRepliesListener,
+  MeasuredRepliesExpandRegistry,
 };

@@ -1,5 +1,6 @@
-import { StyleSheet, type TextStyle, type ViewStyle } from 'react-native';
+import { StyleSheet } from 'react-native';
 import Sizes from '@src/theme/sizes';
+import type { TextStyle, ViewStyle } from 'react-native';
 import type { SizeVariants } from '@src/theme/types';
 import type { ButtonVariantStyleArgs } from '@components/Button/types';
 

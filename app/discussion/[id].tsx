@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React from 'react';
+import React, { useState } from 'react';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -21,6 +21,7 @@ import useDiscussionHeaderActions from '#app/DiscussionNew/useDiscussionHeaderAc
 import DiscussionDetailCompact from '#app/DiscussionDetail/Compact';
 import DiscussionDetailWide from '#app/DiscussionDetail/Wide';
 import useDiscussionDetailData from '#app/DiscussionDetail/useDiscussionDetailData';
+import ReplyInput from '#app/DiscussionDetail/ReplyInput';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
@@ -39,7 +40,8 @@ function DiscussionDetailScreen() {
     status: discussionStatus,
     refresh: refreshDiscussion,
   } = useAPI('discussions$getDiscussionById', { discussionId: id });
-  const [reportTarget, setReportTarget] = React.useState<ReportTarget>(null);
+  const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
+  const [scrollView, setScrollView] = useState<ScrollView | null>(null);
 
   const discussionDetail = useDiscussionDetailData({
     discussion,
@@ -47,6 +49,20 @@ function DiscussionDetailScreen() {
     id,
     refreshDiscussion,
     setReportTarget,
+    onScrollToReplyInput: () => {
+      queueMicrotask(() => {
+        requestAnimationFrame(() => {
+          scrollView?.scrollToEnd({ animated: true });
+        });
+      });
+    },
+    onAfterReplyPosted: () => {
+      queueMicrotask(() => {
+        requestAnimationFrame(() => {
+          scrollView?.scrollToEnd({ animated: true });
+        });
+      });
+    },
   });
 
   const headerActions = useDiscussionHeaderActions({
@@ -95,6 +111,8 @@ function DiscussionDetailScreen() {
     }
   }
 
+  const discussionComposer = discussionDetail.bodyProps;
+
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -107,6 +125,7 @@ function DiscussionDetailScreen() {
         rightActions={headerActions}
       />
       <ScrollView
+        ref={setScrollView}
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
@@ -122,6 +141,17 @@ function DiscussionDetailScreen() {
           {discussionContent}
         </ApiStatusView>
       </ScrollView>
+      {discussion && discussionComposer && !isWide ? (
+        <ReplyInput
+          value={discussionComposer.newReply}
+          replyingToName={discussionComposer.replyingTo?.name ?? null}
+          onChangeText={discussionComposer.setNewReply}
+          onClearReplyingTo={() => discussionComposer.setReplyingTo(null)}
+          onSend={() => {
+            void discussionComposer.handleReply();
+          }}
+        />
+      ) : null}
       <ReportModal
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}

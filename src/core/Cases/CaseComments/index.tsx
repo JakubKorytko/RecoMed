@@ -7,6 +7,7 @@ import { useContent } from '@src/context/ContentContext';
 import { APIStatus, callAPI } from '@api';
 import { useModal } from '@src/context/ModalContext';
 import CommentThread from '#app/Cases/CaseComments/CommentThread';
+import { MeasuredRepliesExpandProvider } from '@src/context/MeasuredRepliesExpandRegistry';
 import styles from './styles';
 import type { HistoryEntry } from '@src/types/misc';
 import type { CaseCommentsProps } from '#app/Cases/CaseComments/types';
@@ -116,31 +117,33 @@ function CaseComments({
 
   return (
     <>
-      <View style={styles.commentsSection}>
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
-          {content('cases.comments', countComments(caseData.comments))}
-        </Text>
-        {caseData.comments.map((comment: APITypes.Cases.CaseComment) => (
-          <CommentThread
-            key={comment.id}
-            comment={comment}
-            caseId={caseData.id}
-            likedComments={likedComments}
-            likeCounts={likeCounts}
-            editingCommentId={editingCommentId}
-            editingContent={editingContent}
-            setEditingCommentId={setEditingCommentId}
-            setEditingContent={setEditingContent}
-            onReply={onReply}
-            onReport={onReport}
-            onCommentsChanged={onCommentsChanged}
-            handleCommentLike={handleCommentLike}
-            handleEditComment={handleEditComment}
-            handleDeleteComment={handleDeleteComment}
-            handleViewHistory={handleViewHistory}
-          />
-        ))}
-      </View>
+      <MeasuredRepliesExpandProvider key={caseData.id}>
+        <View style={styles.commentsSection}>
+          <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+            {content('cases.comments', countComments(caseData.comments))}
+          </Text>
+          {caseData.comments.map((comment: APITypes.Cases.CaseComment) => (
+            <CommentThread
+              key={comment.id}
+              comment={comment}
+              caseId={caseData.id}
+              likedComments={likedComments}
+              likeCounts={likeCounts}
+              editingCommentId={editingCommentId}
+              editingContent={editingContent}
+              setEditingCommentId={setEditingCommentId}
+              setEditingContent={setEditingContent}
+              onReply={onReply}
+              onReport={onReport}
+              onCommentsChanged={onCommentsChanged}
+              handleCommentLike={handleCommentLike}
+              handleEditComment={handleEditComment}
+              handleDeleteComment={handleDeleteComment}
+              handleViewHistory={handleViewHistory}
+            />
+          ))}
+        </View>
+      </MeasuredRepliesExpandProvider>
 
       {/* History modal */}
       <RevisionHistoryModal

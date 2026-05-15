@@ -29,6 +29,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  listWrapper: {
+    flex: 1,
+    minHeight: 0,
+  },
   listContent: {
     flexGrow: 1,
   },

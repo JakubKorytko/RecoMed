@@ -158,8 +158,10 @@ function NotificationsContent({
         status={notificationsStatus}
         placeholderItemStyle={{ minHeight: 96, borderRadius: 0 }}
         placeholderCount={5}
+        viewStyle={styles.listWrapper}
       >
         <FlatList
+          style={styles.listWrapper}
           data={notifications}
           keyExtractor={(item) => item.id.toString()}
           renderItem={({ item }) => (

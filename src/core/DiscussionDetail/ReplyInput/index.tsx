@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@src/context/ThemeContext';
@@ -18,6 +18,19 @@ function ReplyInput({
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { content } = useContent();
+  const [textInput, setTextInput] = useState<React.ComponentRef<
+    typeof TextInput
+  > | null>(null);
+
+  useLayoutEffect(() => {
+    if (!replyingToName) {
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      textInput?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [replyingToName, textInput]);
 
   return (
     <View
@@ -40,13 +53,14 @@ function ReplyInput({
           <Text style={[styles.replyingToText, { color: colors.primary[500] }]}>
             {content('discussions.replyingTo', { name: replyingToName })}
           </Text>
-          <TouchableOpacity onPress={onClearReplyingTo}>
+          <TouchableOpacity onPress={() => onClearReplyingTo?.()}>
             <Ionicons name="close" size={18} color={colors.text.tertiary} />
           </TouchableOpacity>
         </View>
       ) : null}
       <View style={styles.container}>
         <TextInput
+          ref={setTextInput}
           style={[
             styles.input,
             {

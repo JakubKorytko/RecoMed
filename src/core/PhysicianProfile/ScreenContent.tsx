@@ -39,7 +39,7 @@ function PhysicianProfileScreenContent({
             : undefined
         }
       />
-      {profileBody}
+      <View style={{ flex: 1, minHeight: 0 }}>{profileBody}</View>
       <ReportModal
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}

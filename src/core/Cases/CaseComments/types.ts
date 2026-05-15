@@ -72,7 +72,7 @@ type CommentThreadProps = {
 type CommentInputProps = {
   replyingTo: ReplyingTo | null;
   clearReplyingTo: () => void;
-  onCommentPosted: () => Promise<void>;
+  onCommentPosted?: (payload?: { commentId: number }) => Promise<void>;
 };
 
 export type {

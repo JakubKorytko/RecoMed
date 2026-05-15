@@ -1,5 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
+import {
+  useGlobalSearchParams,
+  useLocalSearchParams,
+  usePathname,
+  useRouter,
+} from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Header from '@components/Header';
@@ -9,19 +14,23 @@ import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { APIStatus, callAPI, useAPI } from '@api';
+import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import MessagesWide from '#app/Messages/Wide';
 import MessagesCompact from '#app/Messages/Compact';
 import styles from '#app/Messages/styles';
+import type { LooseSearchParams } from '@src/utils/mergeParams';
 import type { APITypes } from '@api';
 
 function MessagesScreen() {
   const pathname = usePathname();
   const router = useRouter();
   const { isWide } = useResponsiveLayout();
+  const globalSearchParams = useGlobalSearchParams();
   const searchParams = useLocalSearchParams<{
     chatId?: string | string[];
     compose?: string | string[];
+    panel?: string | string[];
   }>();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -60,7 +69,15 @@ function MessagesScreen() {
   const handleCloseNewMessage = () => {
     setNewMessageModalVisible(false);
     if (shouldOpenComposer) {
-      router.replace('/(tabs)/messages');
+      router.replace({
+        pathname: '/(tabs)/messages',
+        params: mergeParams(
+          { compose: undefined },
+          { keys: MESSAGES_TAB_PARAM_KEYS },
+          globalSearchParams as LooseSearchParams,
+          searchParams as LooseSearchParams,
+        ),
+      });
     }
   };
 
@@ -68,9 +85,12 @@ function MessagesScreen() {
     if (isWide) {
       router.replace({
         pathname: '/(tabs)/messages',
-        params: {
-          chatId: conversationId,
-        },
+        params: mergeParams(
+          { chatId: conversationId },
+          { keys: MESSAGES_TAB_PARAM_KEYS },
+          globalSearchParams as LooseSearchParams,
+          searchParams as LooseSearchParams,
+        ),
       });
       return;
     }
@@ -160,7 +180,15 @@ function MessagesScreen() {
           openConversation={openConversation}
           handleNewConversation={handleNewConversation}
           onWideBack={() => {
-            router.replace('/(tabs)/messages');
+            router.replace({
+              pathname: '/(tabs)/messages',
+              params: mergeParams(
+                { chatId: undefined, compose: undefined },
+                { keys: MESSAGES_TAB_PARAM_KEYS },
+                globalSearchParams as LooseSearchParams,
+                searchParams as LooseSearchParams,
+              ),
+            });
           }}
         />
       ) : (
@@ -180,7 +208,15 @@ function MessagesScreen() {
           openConversation={openConversation}
           handleNewConversation={handleNewConversation}
           onWideBack={() => {
-            router.replace('/(tabs)/messages');
+            router.replace({
+              pathname: '/(tabs)/messages',
+              params: mergeParams(
+                { chatId: undefined, compose: undefined },
+                { keys: MESSAGES_TAB_PARAM_KEYS },
+                globalSearchParams as LooseSearchParams,
+                searchParams as LooseSearchParams,
+              ),
+            });
           }}
         />
       )}

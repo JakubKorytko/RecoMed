@@ -59,8 +59,12 @@ const transforms = {
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
   },
-  addComment: (comment: APITypes.Cases.CaseComment | null) =>
-    !!comment && !!comment.content,
+  addComment: (comment: APITypes.Cases.CaseComment | null) => {
+    if (!comment || !comment.content) {
+      return null;
+    }
+    return comment;
+  },
   likeCase: (data: LikesObject | null) => data,
 };
 
@@ -87,7 +91,7 @@ const authApi = Auth({
       replyToExcerpt?: string;
     },
     APITypes.Cases.CaseComment,
-    boolean
+    APITypes.Cases.CaseComment | null
   >(transforms.addComment),
 
   $updateComment: routes.updateComment.patch<

@@ -1,15 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Card from '@components/Card';
 import Avatar from '@components/Avatar';
 import CommentOrReplyEditor from '@components/CommentOrReplyEditor';
+import MeasuredRepliesExpandSection from '@components/MeasuredRepliesExpandSection';
 import { formatDateAndTime } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import CommentActions from '#app/Cases/CaseComments/CommentActions';
+import { countNestedCaseReplies } from '#app/Cases/CaseComments/helpers';
+import { useCaseCommentScroll } from '@src/context/CaseCommentScrollContext';
 import styles from './styles';
 import type { CommentThreadProps } from '#app/Cases/CaseComments/types';
 
@@ -35,6 +38,8 @@ function CommentThread({
   const { content, locale } = useContent();
   const { currentUser } = useDataBank();
   const router = useRouter();
+  const commentScroll = useCaseCommentScroll();
+  const [threadRoot, setThreadRoot] = useState<View | null>(null);
 
   const commentId = comment.id.toString();
   const isLiked =
@@ -42,9 +47,59 @@ function CommentThread({
     Boolean(comment.likedBy?.some((user) => user.id === currentUser?.id));
   const likesCount = likeCounts[commentId] ?? comment.likes;
 
+  const nestedReplyCount = comment.replies?.length
+    ? countNestedCaseReplies(comment.replies)
+    : 0;
+
+  useLayoutEffect(() => {
+    if (
+      commentScroll?.targetCommentId !== comment.id ||
+      !commentScroll.scrollView ||
+      !threadRoot
+    ) {
+      return;
+    }
+    const { scrollView, clearScrollTarget } = commentScroll;
+    const scrollTarget = () => {
+      const relative = scrollView.getNativeScrollRef();
+      if (!relative) {
+        scrollView.scrollToEnd({ animated: true });
+        clearScrollTarget();
+        return;
+      }
+      threadRoot.measureLayout(
+        relative,
+        (_x, y) => {
+          scrollView.scrollTo({
+            y: Math.max(0, y - 12),
+            animated: true,
+          });
+          clearScrollTarget();
+        },
+        () => {
+          scrollView.scrollToEnd({ animated: true });
+          clearScrollTarget();
+        },
+      );
+    };
+    const frame = requestAnimationFrame(scrollTarget);
+    return () => cancelAnimationFrame(frame);
+  }, [comment.id, commentScroll, threadRoot]);
+
+  let commentCardExtraStyle: { marginBottom: number } | undefined;
+  if (comment.replies && comment.replies.length > 0) {
+    commentCardExtraStyle = styles.commentCardTightBottom;
+  } else if (depth > 0) {
+    commentCardExtraStyle = styles.commentCardNested;
+  }
+
   return (
-    <View style={[styles.commentThread, depth > 0 ? styles.replyThread : null]}>
-      <Card style={styles.commentCard}>
+    <View
+      ref={setThreadRoot}
+      collapsable={false}
+      style={[styles.commentThread, depth > 0 ? styles.replyThread : null]}
+    >
+      <Card style={[styles.commentCard, commentCardExtraStyle]}>
         <View style={styles.commentHeader}>
           <TouchableOpacity
             style={styles.commentAuthor}
@@ -136,29 +191,38 @@ function CommentThread({
       </Card>
 
       {comment.replies?.length ? (
-        <View style={styles.replyChildren}>
-          {comment.replies.map((reply) => (
-            <CommentThread
-              key={reply.id}
-              comment={reply}
-              caseId={caseId}
-              depth={depth + 1}
-              likedComments={likedComments}
-              likeCounts={likeCounts}
-              editingCommentId={editingCommentId}
-              editingContent={editingContent}
-              setEditingCommentId={setEditingCommentId}
-              setEditingContent={setEditingContent}
-              onReply={onReply}
-              onReport={onReport}
-              onCommentsChanged={onCommentsChanged}
-              handleCommentLike={handleCommentLike}
-              handleEditComment={handleEditComment}
-              handleDeleteComment={handleDeleteComment}
-              handleViewHistory={handleViewHistory}
-            />
-          ))}
-        </View>
+        <MeasuredRepliesExpandSection
+          storageKey={`case-${caseId}-${comment.id}`}
+          nested={depth > 0}
+          labelWhenExpanded={content('cases.hideReplies')}
+          labelWhenCollapsed={content(
+            'cases.showRepliesWithCount',
+            nestedReplyCount,
+          )}
+          renderBody={() =>
+            comment.replies!.map((reply) => (
+              <CommentThread
+                key={reply.id}
+                comment={reply}
+                caseId={caseId}
+                depth={depth + 1}
+                likedComments={likedComments}
+                likeCounts={likeCounts}
+                editingCommentId={editingCommentId}
+                editingContent={editingContent}
+                setEditingCommentId={setEditingCommentId}
+                setEditingContent={setEditingContent}
+                onReply={onReply}
+                onReport={onReport}
+                onCommentsChanged={onCommentsChanged}
+                handleCommentLike={handleCommentLike}
+                handleEditComment={handleEditComment}
+                handleDeleteComment={handleDeleteComment}
+                handleViewHistory={handleViewHistory}
+              />
+            ))
+          }
+        />
       ) : null}
     </View>
   );

@@ -59,17 +59,24 @@ const styles = StyleSheet.create({
   commentCard: {
     marginBottom: Sizes.spacing.sm,
   },
+  commentCardNested: {
+    marginBottom: Sizes.spacing.xs,
+  },
+  /** Pulls the show/hide row up against the card when a thread continues below */
+  commentCardTightBottom: {
+    marginBottom: 2,
+  },
   commentThread: {
     marginBottom: 0,
+    minWidth: 0,
   },
   replyThread: {
     marginLeft: Sizes.spacing.lg,
     paddingLeft: Sizes.spacing.md,
     borderLeftWidth: 1,
     borderLeftColor: Colors.primary[500],
-  },
-  replyChildren: {
-    marginTop: Sizes.spacing.sm,
+    minWidth: 0,
+    alignSelf: 'stretch',
   },
   commentHeader: {
     flexDirection: 'row',

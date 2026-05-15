@@ -6,6 +6,9 @@ const styles = StyleSheet.create({
   card: {
     marginBottom: Sizes.spacing.sm,
   },
+  cardTightBottom: {
+    marginBottom: 2,
+  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',

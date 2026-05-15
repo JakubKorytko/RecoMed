@@ -5,6 +5,8 @@ import Typography from '@src/theme/typography';
 const styles = StyleSheet.create({
   wrapper: {
     borderTopWidth: 1,
+    alignSelf: 'stretch',
+    width: '100%',
   },
   replyingToBar: {
     flexDirection: 'row',

@@ -22,6 +22,8 @@ const discussions = {
   replyingTo: ({ name }: { name: string }) => `Replying to ${name}`,
   replyTo: ({ name }: { name: string }) => `Reply to ${name}...`,
   reply: 'Reply',
+  hideReplies: 'Hide replies',
+  showRepliesWithCount: (count: number) => `Show replies (${count})`,
   report: 'Report',
   edited: 'edited',
   edit: 'Edit',
@@ -46,6 +48,7 @@ const discussions = {
   startDiscussion: 'Start Discussion',
   new: {
     title: 'New Discussion',
+    editScreenTitle: 'Edit Discussion',
     selectCategory: 'Select a category',
     addTag: 'Add Tag',
     maxTags: 'Maximum five tags',

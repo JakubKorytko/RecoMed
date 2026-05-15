@@ -81,7 +81,7 @@ const ConversationItem = ({
           >
             {isOwnMessage && (
               <Text style={{ color: colors.text.tertiary }}>
-                ${content('common.you')}:{' '}
+                {content('common.you')}:{' '}
               </Text>
             )}
             {conversation.lastMessage?.content || content('chat.noMessagesYet')}

@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
 import { APIStatus, callAPI } from '@api';
-import ReplyItem from '#app/DiscussionDetail/ReplyItem';
+import ReplyThreadBranch from '#app/DiscussionDetail/ReplyThreadBranch';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
-import styles from './styles';
 import type { APITypes } from '@api';
 import type {
   DiscussionDetailData,
@@ -46,6 +44,8 @@ function useDiscussionDetailData({
   id,
   refreshDiscussion,
   setReportTarget,
+  onScrollToReplyInput,
+  onAfterReplyPosted,
 }: DiscussionDetailDataArgs): DiscussionDetailData {
   const [newReply, setNewReply] = useState('');
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
@@ -111,14 +111,17 @@ function useDiscussionDetailData({
     setNewReply('');
     setReplyingTo(null);
     await refreshDiscussion();
+    onAfterReplyPosted?.();
   };
 
-  const handleReplyToReply = (reply: APITypes.Discussions.DiscussionReply) =>
+  const handleReplyToReply = (reply: APITypes.Discussions.DiscussionReply) => {
     setReplyingTo({
       id: reply.id,
       name: reply.author.name,
       excerpt: reply.content.replace(/\s+/g, ' ').trim(),
     });
+    onScrollToReplyInput?.();
+  };
 
   const handleReplyLike = async (
     reply: APITypes.Discussions.DiscussionReply,
@@ -135,39 +138,27 @@ function useDiscussionDetailData({
     }));
   };
 
-  const renderReply = (reply: ThreadedReply, depth = 0): React.ReactNode => {
-    const local = replyLikeState[reply.id] ?? {
-      likes: reply.likes,
-      liked: false,
-    };
-    return (
-      <View key={reply.id} style={[depth > 0 ? styles.replyThread : null]}>
-        <ReplyItem
-          reply={reply}
-          isLiked={local.liked}
-          likesCount={local.likes}
-          onLike={() => {
-            void handleReplyLike(reply);
-          }}
-          onReply={() => handleReplyToReply(reply)}
-          onReport={() =>
-            setReportTarget({
-              targetType: 'discussion_reply',
-              targetId: reply.id,
-              targetAuthorId: reply.author.id,
-            })
-          }
-          onReplyChanged={refreshDiscussion}
-          discussionId={discussion.id}
-        />
-        {reply.children.length > 0 ? (
-          <View style={styles.replyChildren}>
-            {reply.children.map((child) => renderReply(child, depth + 1))}
-          </View>
-        ) : null}
-      </View>
-    );
-  };
+  const renderReply = (reply: ThreadedReply): React.ReactNode => (
+    <ReplyThreadBranch
+      key={reply.id}
+      reply={reply}
+      depth={0}
+      discussionId={discussion.id}
+      replyLikeState={replyLikeState}
+      onReplyLike={(r) => {
+        void handleReplyLike(r);
+      }}
+      onReplyTo={handleReplyToReply}
+      onReportReply={(r) =>
+        setReportTarget({
+          targetType: 'discussion_reply',
+          targetId: r.id,
+          targetAuthorId: r.author.id,
+        })
+      }
+      onReplyChanged={refreshDiscussion}
+    />
+  );
 
   return {
     bodyProps: {
