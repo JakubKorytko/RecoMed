@@ -1,14 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import StickyKeyboardFooter from '@components/StickyKeyboardFooter';
 import { useAppRouter } from '@navigation';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
@@ -115,9 +109,8 @@ function DiscussionDetailScreen() {
   const discussionComposer = discussionDetail.bodyProps;
 
   return (
-    <KeyboardAvoidingView
+    <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <Header
         title={content('discussions.title')}
@@ -143,15 +136,17 @@ function DiscussionDetailScreen() {
         </ApiStatusView>
       </ScrollView>
       {discussion && discussionComposer && !isWide ? (
-        <ReplyInput
-          value={discussionComposer.newReply}
-          replyingToName={discussionComposer.replyingTo?.name ?? null}
-          onChangeText={discussionComposer.setNewReply}
-          onClearReplyingTo={() => discussionComposer.setReplyingTo(null)}
-          onSend={() => {
-            void discussionComposer.handleReply();
-          }}
-        />
+        <StickyKeyboardFooter>
+          <ReplyInput
+            value={discussionComposer.newReply}
+            replyingToName={discussionComposer.replyingTo?.name ?? null}
+            onChangeText={discussionComposer.setNewReply}
+            onClearReplyingTo={() => discussionComposer.setReplyingTo(null)}
+            onSend={() => {
+              void discussionComposer.handleReply();
+            }}
+          />
+        </StickyKeyboardFooter>
       ) : null}
       <ReportModal
         visible={reportTarget !== null}
@@ -161,7 +156,7 @@ function DiscussionDetailScreen() {
           currentUser?.role === 'admin' || currentUser?.role === 'moderator'
         }
       />
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 

@@ -1,18 +1,18 @@
 // eslint-disable-next-line no-restricted-imports -- WebSocket connection must persist so cleanup can close it.
 import { useEffect, useRef } from 'react';
+import { APIStatus, SocketUtils, getAuthToken } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';
-import { SocketUtils } from '@api';
 import { emitNotificationChange } from './events';
 
 function NotificationListener() {
-  const { currentUser } = useDataBank();
+  const { currentUser, currentUserStatus } = useDataBank();
   const socketRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {
     let isActive = true;
 
-    if (!currentUser?.id) {
+    if (!currentUser?.id || currentUserStatus !== APIStatus.success) {
       socketRef.current?.close();
       socketRef.current = null;
       return undefined;
@@ -21,6 +21,11 @@ function NotificationListener() {
     const connect = async () => {
       try {
         if (!isActive) {
+          return;
+        }
+
+        const token = await getAuthToken();
+        if (!token) {
           return;
         }
 
@@ -77,7 +82,7 @@ function NotificationListener() {
       socketRef.current?.close();
       socketRef.current = null;
     };
-  }, [currentUser?.id]);
+  }, [currentUser?.id, currentUserStatus]);
 
   return null;
 }

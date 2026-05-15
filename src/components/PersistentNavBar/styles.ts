@@ -50,7 +50,8 @@ const styles = StyleSheet.create({
     height: 32,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: Sizes.borderRadius.md,
+    borderRadius: Sizes.borderRadius.lg,
+    overflow: 'hidden',
   },
   label: {
     marginTop: 2,
@@ -62,6 +63,7 @@ const styles = StyleSheet.create({
   tabSelectionPill: {
     position: 'absolute',
     borderRadius: Sizes.borderRadius.lg,
+    overflow: 'hidden',
     zIndex: 0,
   },
   tabItemAbovePill: {

@@ -1,7 +1,7 @@
 // ============ User API ============
 import bindRoutes from '@api/bindRoutes';
 import { Auth } from '@api/APIWrappers';
-import Storage from '@src/Storage';
+import { clearAuthToken, persistAuthToken } from '@api/authSession';
 import type { API } from '@api/internal.types';
 import type {
   ChangePasswordRequest,
@@ -55,13 +55,13 @@ const routes = bindRoutes({
 const transforms = {
   register: (data: { user: APITypes.User.User; token: string } | null) => {
     if (data?.token) {
-      void Storage.setItem(Storage.keys.authToken, data.token);
+      void persistAuthToken(data.token);
     }
     return data;
   },
   login: (data: { user: APITypes.User.User; token: string } | null) => {
     if (data?.token) {
-      void Storage.setItem(Storage.keys.authToken, data.token);
+      void persistAuthToken(data.token);
     }
     return data;
   },
@@ -190,7 +190,7 @@ const logoutAndClearSession = async (
   options?: RequestInit,
 ) => {
   const response = await authApi.$logout(args, options);
-  void Storage.removeItem(Storage.keys.authToken);
+  void clearAuthToken();
   return response;
 };
 

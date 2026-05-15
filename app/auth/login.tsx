@@ -1,13 +1,18 @@
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  keyboardAvoidingBehavior,
+} from '@src/utils/keyboardAvoiding';
 import { useAppRouter } from '@navigation';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, callAPI, persistAuthToken } from '@api';
 import AuthPreferencesBar from '@components/AuthPreferencesBar';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { buildRequiredFieldErrors } from '#app/Auth/validation';
 import LoginForm from '#app/Auth/LoginForm';
+import { useDataBank } from '@src/context/DataBankContext';
 import type { LoginFieldErrors } from '#app/Auth/LoginForm/types';
 import type { LoginParams } from '#app/Auth/types';
 import type { APIResult } from '@api';
@@ -15,6 +20,7 @@ import type { APIResult } from '@api';
 function LoginScreen() {
   const { username: usernameFromParams } = useLocalSearchParams<LoginParams>();
   const router = useAppRouter();
+  const { refreshCurrentUser } = useDataBank();
   const { colors } = useTheme();
   const { content } = useContent();
   const [username, setUsername] = useState(usernameFromParams ?? '');
@@ -91,7 +97,9 @@ function LoginScreen() {
       result.status === APIStatus.success &&
       result.value !== null &&
       Boolean(result.value.token);
-    if (loginSucceeded) {
+    if (loginSucceeded && result.value?.token) {
+      await persistAuthToken(result.value.token);
+      await refreshCurrentUser();
       router.replace('/(tabs)');
     } else {
       setFormError(getErrorMessage(result.error));
@@ -101,7 +109,7 @@ function LoginScreen() {
   return (
     <KeyboardAvoidingView
       style={[{ flex: 1, backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={keyboardAvoidingBehavior}
     >
       <ScrollView
         contentContainerStyle={{

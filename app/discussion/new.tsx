@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useLocalSearchParams } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI, useAPI } from '@api';
 import CategorySelector from '#app/DiscussionNew/CategorySelector';
@@ -23,7 +22,6 @@ function NewDiscussionScreen() {
   const router = useAppRouter();
   const params = useLocalSearchParams<URLParamsWithOptionalID>();
   const editId = params.id ?? null;
-  const insets = useSafeAreaInsets();
   const { content, contentGroup } = useContent();
   const { showModal } = useModal();
 
@@ -162,10 +160,8 @@ function NewDiscussionScreen() {
           : content('discussions.new.title')
       }
       onBack={() => router.back()}
-      bottomInset={insets.bottom}
       footer={
         <SubmitFooter
-          bottomInset={insets.bottom}
           submitting={submitting}
           onSubmit={() => {
             void handleSubmit();

@@ -1,8 +1,10 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
+import Sizes from '@src/theme/sizes';
 import { useNavTabPill } from '@components/PersistentNavBar/useNavTabPill';
 import styles from './styles';
 import type { PersistentNavBarProps } from './types';
@@ -13,6 +15,7 @@ function PersistentNavBarCompact({
   onItemPress,
 }: PersistentNavBarProps) {
   const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
   const activeIndex = items.findIndex((i) => i.key === activeKey);
   const { handleItemLayout, pillAnimatedStyle, showPill } = useNavTabPill(
     items.length,
@@ -28,6 +31,7 @@ function PersistentNavBarCompact({
         {
           backgroundColor: colors.background.secondary,
           borderColor: colors.border.default,
+          paddingBottom: Sizes.spacing.sm + insets.bottom,
         },
       ]}
     >
@@ -61,7 +65,10 @@ function PersistentNavBarCompact({
               <View
                 style={[
                   styles.iconContainer,
-                  isActive && { backgroundColor: colors.primary[500] + '20' },
+                  isActive &&
+                    !showPill && {
+                      backgroundColor: colors.primary[500] + '20',
+                    },
                 ]}
               >
                 <Ionicons

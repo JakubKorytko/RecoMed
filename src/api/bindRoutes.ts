@@ -75,7 +75,7 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
           });
           return transform ? transform(data) : (data as RT);
         } catch (error) {
-          console.error(error);
+          console.log(error);
           throw error;
         }
       };
@@ -92,7 +92,7 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
           const data = await apiRequest<R>(url, { ...options, method: 'GET' });
           return transform ? transform(data) : (data as RT);
         } catch (error) {
-          console.error(error);
+          console.log(error);
           throw error;
         }
       };
@@ -114,6 +114,17 @@ async function apiRequest<T extends object>(
   const authHeaders: HeadersInit = token
     ? { Authorization: `Token ${token}` }
     : {};
+
+  if (
+    options.method &&
+    options.method !== 'GET' &&
+    options.method !== 'HEAD' &&
+    !token
+  ) {
+    console.warn(
+      `API ${options.method} ${endpoint} sent without an auth token; POST/PATCH/DELETE will fail.`,
+    );
+  }
 
   const isFormData = options.body instanceof FormData;
   const response = await fetch(url, {

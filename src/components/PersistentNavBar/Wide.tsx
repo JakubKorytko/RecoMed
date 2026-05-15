@@ -64,7 +64,10 @@ function PersistentNavBarWide({
               <View
                 style={[
                   styles.iconContainer,
-                  isActive && { backgroundColor: colors.primary[500] + '20' },
+                  isActive &&
+                    !showPill && {
+                      backgroundColor: colors.primary[500] + '20',
+                    },
                 ]}
               >
                 <Ionicons

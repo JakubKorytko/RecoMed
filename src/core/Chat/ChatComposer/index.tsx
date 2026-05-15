@@ -5,7 +5,7 @@ import { useAppRouter } from '@navigation';
 import { shouldShowChatAttachmentAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
-import Sizes from '@src/theme/sizes';
+import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
 import { APIStatus, callAPI } from '@api';
 import { upsertMessage } from '#app/Chat/helpers';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -17,13 +17,13 @@ function ChatComposer({
   attachment,
   message,
   sending,
-  bottomInset,
   onAttach,
   onChangeMessage,
   onSend,
 }: ChatComposerProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const composerBottomPadding = useComposerBottomPadding();
   const isSendDisabled = (!message.trim() && !attachment) || sending;
   const showAttachmentButton = shouldShowChatAttachmentAction();
   const router = useAppRouter();
@@ -107,7 +107,7 @@ function ChatComposer({
       style={[
         styles.inputContainer,
         {
-          paddingBottom: bottomInset + Sizes.spacing.sm,
+          paddingBottom: composerBottomPadding,
           backgroundColor: colors.background.secondary,
           borderTopColor: attachment ? 'transparent' : colors.border.default,
         },

@@ -82,6 +82,7 @@ function RecommendationsList({
 
   const renderRecommendation = (item: APITypes.Cases.RecommendationDraft) => (
     <Recommendation
+      key={item.id}
       item={item}
       caseData={caseData}
       handleApprove={handleApprove}

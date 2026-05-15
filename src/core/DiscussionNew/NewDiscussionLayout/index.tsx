@@ -1,15 +1,21 @@
 import React from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { View } from 'react-native';
+import {
+  FORM_KEYBOARD_BOTTOM_OFFSET,
+  KeyboardAvoidingView,
+  KeyboardAwareScrollView,
+  keyboardAvoidingBehavior,
+} from '@src/utils/keyboardAvoiding';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import { STICKY_FOOTER_SCROLL_CLEARANCE } from '@src/utils/useComposerBottomPadding';
 import styles from './styles';
 import type { NewDiscussionLayoutProps } from './types';
 
 function NewDiscussionLayout({
   title,
   onBack,
-  bottomInset,
   children,
   footer,
 }: NewDiscussionLayoutProps) {
@@ -19,17 +25,18 @@ function NewDiscussionLayout({
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={keyboardAvoidingBehavior}
     >
       <Header title={title} showBack onBack={onBack} />
 
-      <ScrollView
+      <KeyboardAwareScrollView
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
           isWide ? styles.scrollContentWide : null,
-          { paddingBottom: bottomInset + 100 },
+          { paddingBottom: STICKY_FOOTER_SCROLL_CLEARANCE },
         ]}
+        bottomOffset={FORM_KEYBOARD_BOTTOM_OFFSET}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
@@ -37,9 +44,9 @@ function NewDiscussionLayout({
           {children}
           {isWide ? footer : null}
         </View>
-      </ScrollView>
+      </KeyboardAwareScrollView>
 
-      {isWide ? null : <View>{footer}</View>}
+      {isWide ? null : footer}
     </KeyboardAvoidingView>
   );
 }

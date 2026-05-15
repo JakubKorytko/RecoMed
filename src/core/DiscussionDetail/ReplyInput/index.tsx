@@ -1,10 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useLayoutEffect, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import Sizes from '@src/theme/sizes';
+import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
 import styles from './styles';
 import type { ReplyInputProps } from './types';
 
@@ -15,7 +14,7 @@ function ReplyInput({
   onClearReplyingTo,
   onSend,
 }: ReplyInputProps) {
-  const insets = useSafeAreaInsets();
+  const composerBottomPadding = useComposerBottomPadding();
   const { colors } = useTheme();
   const { content } = useContent();
   const [textInput, setTextInput] = useState<React.ComponentRef<
@@ -37,7 +36,7 @@ function ReplyInput({
       style={[
         styles.wrapper,
         {
-          paddingBottom: insets.bottom + Sizes.spacing.sm,
+          paddingBottom: composerBottomPadding,
           backgroundColor: colors.background.secondary,
           borderTopColor: colors.border.default,
         },

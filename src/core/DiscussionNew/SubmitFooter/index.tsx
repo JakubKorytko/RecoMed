@@ -3,16 +3,13 @@ import { View } from 'react-native';
 import Button from '@components/Button';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
-import Sizes from '@src/theme/sizes';
+import { useStickyFooterBottomPadding } from '@src/utils/useComposerBottomPadding';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { SubmitFooterProps } from './types';
 
-function SubmitFooter({
-  bottomInset,
-  submitting,
-  onSubmit,
-}: SubmitFooterProps) {
+function SubmitFooter({ submitting, onSubmit }: SubmitFooterProps) {
+  const footerBottomPadding = useStickyFooterBottomPadding();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { content } = useContent();
@@ -23,7 +20,7 @@ function SubmitFooter({
         styles.footer,
         isWide ? styles.footerWide : null,
         {
-          paddingBottom: bottomInset + Sizes.spacing.md,
+          paddingBottom: footerBottomPadding,
           backgroundColor: isWide ? 'transparent' : colors.background.secondary,
           borderTopColor: isWide ? 'transparent' : colors.border.default,
         },

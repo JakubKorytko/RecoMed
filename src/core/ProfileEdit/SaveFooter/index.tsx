@@ -2,20 +2,21 @@ import React from 'react';
 import { View } from 'react-native';
 import Button from '@components/Button';
 import { useTheme } from '@src/context/ThemeContext';
-import Sizes from '@src/theme/sizes';
+import { useStickyFooterBottomPadding } from '@src/utils/useComposerBottomPadding';
 import { useProfileEdit } from '#app/ProfileEdit/Context';
 import styles from './styles';
 
 function SaveFooter() {
   const { colors } = useTheme();
-  const { labels, ui, actions, insetsBottom } = useProfileEdit();
+  const footerBottomPadding = useStickyFooterBottomPadding();
+  const { labels, ui, actions } = useProfileEdit();
 
   return (
     <View
       style={[
         styles.footer,
         {
-          paddingBottom: insetsBottom + Sizes.spacing.md,
+          paddingBottom: footerBottomPadding,
           backgroundColor: colors.background.secondary,
           borderTopColor: colors.border.default,
         },

@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState } from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -15,7 +14,6 @@ const ProfileEditContext = createContext<ProfileEditContextValue | null>(null);
 
 function ProfileEditProvider({ children }: ProfileEditProviderProps) {
   const router = useAppRouter();
-  const insets = useSafeAreaInsets();
   const { currentUser, refreshCurrentUser } = useDataBank();
   const { content, contentGroup } = useContent();
 
@@ -74,7 +72,6 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     labels,
     modals,
     specializations,
-    insetsBottom: insets.bottom,
     currentUser,
     form: {
       name,

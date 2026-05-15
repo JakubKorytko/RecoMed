@@ -1,5 +1,7 @@
 import { devSettings } from '@src/context/DevSettings';
+import values from '@src/values';
 import availableAPIs from './availableAPIs';
+import { buildCallAPIKey, dedupeCallAPI } from './callAPIDedupe';
 import { APIRequestError } from './bindRoutes';
 import APIStatus from './status';
 import type { Split } from 'type-fest';
@@ -80,7 +82,7 @@ const getOptions = <const T extends keyof APIMethods>(
   };
 };
 
-const callAPI = async <const T extends keyof APIMethods>(
+const executeCallAPI = async <const T extends keyof APIMethods>(
   api: T,
   params: Parameters<APIMethods[T]>[0],
 ): Promise<APIResult<T>> => {
@@ -102,6 +104,8 @@ const callAPI = async <const T extends keyof APIMethods>(
       options,
       'along with middlewares',
       middlewares,
+      'on url',
+      values.apiUrl,
     );
 
     const value = await getMethod(api)(params, options);
@@ -143,6 +147,16 @@ const callAPI = async <const T extends keyof APIMethods>(
       error: error instanceof Error ? error.message : null,
     };
   }
+};
+
+const callAPI = async <const T extends keyof APIMethods>(
+  api: T,
+  params: Parameters<APIMethods[T]>[0],
+): Promise<APIResult<T>> => {
+  const { options } = getOptions(api);
+  const dedupeKey = buildCallAPIKey(api, params, options);
+
+  return dedupeCallAPI(dedupeKey, () => executeCallAPI(api, params));
 };
 
 export default callAPI;

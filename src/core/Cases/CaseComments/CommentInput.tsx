@@ -1,10 +1,9 @@
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import React, { useLayoutEffect, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import styles from '#app/Cases/CaseComments/styles';
-import Sizes from '@src/theme/sizes';
+import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { APIStatus, callAPI } from '@api';
@@ -21,7 +20,7 @@ function CommentInput({
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content } = useContent();
-  const insets = useSafeAreaInsets();
+  const composerBottomPadding = useComposerBottomPadding();
   const [newComment, setNewComment] = useState('');
   const [textInput, setTextInput] = useState<React.ComponentRef<
     typeof TextInput
@@ -74,7 +73,7 @@ function CommentInput({
       style={[
         styles.commentInputContainer,
         {
-          paddingBottom: insets.bottom + Sizes.spacing.sm,
+          paddingBottom: composerBottomPadding,
           backgroundColor: colors.background.secondary,
           borderTopColor: colors.border.default,
         },

@@ -21,7 +21,7 @@ const setItem = async <K extends keyof StorageValues>(
   try {
     await SecureStore.setItemAsync(key, value as string);
   } catch (error) {
-    console.warn('Error writing to storage:', error);
+    console.error('Error writing to secure storage:', error);
   }
 };
 

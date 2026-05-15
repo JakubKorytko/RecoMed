@@ -1,5 +1,4 @@
 type SubmitFooterProps = {
-  bottomInset: number;
   submitting: boolean;
   onSubmit: () => void;
 };

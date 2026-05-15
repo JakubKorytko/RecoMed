@@ -6,6 +6,7 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 import { PILL_TIMING_MS } from '@components/PersistentNavBar/helpers';
+import Sizes from '@src/theme/sizes';
 import type {
   HorizontalSlot,
   LastApplied,
@@ -160,17 +161,20 @@ function useNavTabPill(
   ]);
 
   const pillAnimatedStyle = useAnimatedStyle(() => {
+    const borderRadius = Sizes.borderRadius.lg;
     if (axis === 'horizontal') {
       return {
         transform: [{ translateX: translateX.value }],
         width: pillWidth.value,
         height: pillHeight.value,
+        borderRadius,
         opacity: pillWidth.value > 0 && pillHeight.value > 0 ? 1 : 0,
       };
     }
     return {
       transform: [{ translateY: translateY.value }],
       height: pillHeight.value,
+      borderRadius,
       opacity: pillHeight.value > 0 ? 1 : 0,
     };
   });

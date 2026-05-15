@@ -1,15 +1,14 @@
 import React from 'react';
 import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Button from '@components/Button';
 import { useTheme } from '@src/context/ThemeContext';
-import Sizes from '@src/theme/sizes';
+import { useStickyFooterBottomPadding } from '@src/utils/useComposerBottomPadding';
 import { useCaseNew } from '#app/CaseNew/Context';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 
 function SubmitFooter() {
-  const insets = useSafeAreaInsets();
+  const footerBottomPadding = useStickyFooterBottomPadding();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { labels, state, actions } = useCaseNew();
@@ -20,7 +19,7 @@ function SubmitFooter() {
         styles.footer,
         isWide ? styles.footerWide : null,
         {
-          paddingBottom: insets.bottom + Sizes.spacing.md,
+          paddingBottom: footerBottomPadding,
           backgroundColor: isWide ? 'transparent' : colors.background.secondary,
           borderTopColor: isWide ? 'transparent' : colors.border.default,
         },

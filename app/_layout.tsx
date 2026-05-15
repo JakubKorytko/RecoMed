@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { StrictMode } from 'react';
+import { KeyboardProvider } from '@src/utils/keyboardAvoiding';
 import { APIStatus } from '@api';
 import ThemeProvider, { useTheme } from '@src/context/ThemeContext';
 import ModalProvider from '@src/context/ModalContext';
@@ -11,7 +12,7 @@ import ContentProvider from '@src/context/ContentContext';
 import { NotificationsDrawerProvider } from '@src/context/NotificationsDrawerContext';
 import AuthGate from '@components/AuthGate';
 import refs from '@src/refs';
-import useShortcut from '@src/utils/useShortcut/index.web';
+import useShortcut from '@src/utils/useShortcut';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 import AuthenticatedShell from '#app/RootLayout/AuthenticatedShell';
 import NotificationListener from '#app/Notifications/NotificationListener';
@@ -180,6 +181,7 @@ function RootLayoutContent() {
 
   return (
     <SafeAreaView
+      edges={['top', 'left', 'right']}
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
       <AuthGate />
@@ -195,19 +197,21 @@ function RootLayoutContent() {
 function RootLayout() {
   return (
     <SafeAreaProvider>
-      <StrictMode>
-        <ContentProvider>
-          <DataBankProvider>
-            <ThemeProvider>
-              <NotificationsDrawerProvider>
-                <ModalProvider>
-                  <RootLayoutContent />
-                </ModalProvider>
-              </NotificationsDrawerProvider>
-            </ThemeProvider>
-          </DataBankProvider>
-        </ContentProvider>
-      </StrictMode>
+      <KeyboardProvider>
+        <StrictMode>
+          <ContentProvider>
+            <DataBankProvider>
+              <ThemeProvider>
+                <NotificationsDrawerProvider>
+                  <ModalProvider>
+                    <RootLayoutContent />
+                  </ModalProvider>
+                </NotificationsDrawerProvider>
+              </ThemeProvider>
+            </DataBankProvider>
+          </ContentProvider>
+        </StrictMode>
+      </KeyboardProvider>
     </SafeAreaProvider>
   );
 }

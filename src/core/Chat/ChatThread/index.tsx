@@ -1,7 +1,7 @@
 // eslint-disable-next-line no-restricted-imports -- This ref stores the last-read conversation id across renders.
 import React, { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View } from 'react-native';
+import StickyKeyboardFooter from '@components/StickyKeyboardFooter';
 import ReportModal from '@components/ReportModal';
 import { callAPI } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -22,7 +22,6 @@ import type { APITypes } from '@api';
 
 function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   const { currentUser } = useDataBank();
-  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const {
     conversation,
@@ -125,19 +124,16 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   }
 
   return (
-    <KeyboardAvoidingView
+    <View
       style={[
         styles.container,
         {
           backgroundColor: embedded ? 'transparent' : colors.background.primary,
         },
       ]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      keyboardVerticalOffset={0}
     >
       <ChatHeader
         otherUser={otherUser}
-        topInset={insets.top}
         onBack={onBack}
         onCall={handleCall}
         onReportProfile={() =>
@@ -161,27 +157,33 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
           })
         }
       />
-      {attachment && (
-        <ChatAttachmentPreview
+      <StickyKeyboardFooter
+        aboveTabBar={!embedded}
+        style={{
+          backgroundColor: colors.background.secondary,
+        }}
+      >
+        {attachment ? (
+          <ChatAttachmentPreview
+            attachment={attachment}
+            onRemove={() => setAttachment(null)}
+          />
+        ) : null}
+        <ChatComposer
           attachment={attachment}
-          onRemove={() => setAttachment(null)}
+          message={newMessage}
+          sending={sending}
+          onAttach={handleAttachment}
+          onChangeMessage={setNewMessage}
+          onSend={handleSend}
         />
-      )}
-      <ChatComposer
-        attachment={attachment}
-        message={newMessage}
-        sending={sending}
-        bottomInset={insets.bottom}
-        onAttach={handleAttachment}
-        onChangeMessage={setNewMessage}
-        onSend={handleSend}
-      />
+      </StickyKeyboardFooter>
       <ReportModal
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}
         reportTarget={reportTarget}
       />
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 

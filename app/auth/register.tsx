@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  keyboardAvoidingBehavior,
+} from '@src/utils/keyboardAvoiding';
 import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI } from '@api';
 import Storage from '@src/Storage';
@@ -151,7 +155,7 @@ function RegisterScreen() {
   return (
     <KeyboardAvoidingView
       style={[{ flex: 1, backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={keyboardAvoidingBehavior}
     >
       <ScrollView
         contentContainerStyle={{

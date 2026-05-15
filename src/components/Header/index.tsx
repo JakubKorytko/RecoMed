@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { Platform, View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAppRouter } from '@navigation';
 import { APIStatus, useAPI } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -10,7 +9,7 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useNotificationsDrawer } from '@src/context/NotificationsDrawerContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { subscribeToNotificationChanges } from '#app/Notifications/events';
-import Sizes from '@src/theme/sizes';
+import { useHeaderTopPadding } from '@src/utils/useComposerBottomPadding';
 import styles from './styles';
 import type { HeaderProps } from './types';
 
@@ -25,7 +24,7 @@ const Header = ({
 }: HeaderProps) => {
   const router = useAppRouter();
   const pathname = usePathname();
-  const insets = useSafeAreaInsets();
+  const headerTopPadding = useHeaderTopPadding();
   const { isWide } = useResponsiveLayout();
   const { colors } = useTheme();
   const { currentUser, currentUserStatus } = useDataBank();
@@ -116,7 +115,7 @@ const Header = ({
           borderBottomWidth: 1,
           borderBottomColor: colors.border.default,
         },
-        { paddingTop: insets.top + Sizes.spacing.sm },
+        { paddingTop: headerTopPadding },
       ]}
     >
       <View style={styles.content}>

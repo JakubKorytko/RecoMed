@@ -1,8 +1,9 @@
 import { useLocalSearchParams } from 'expo-router';
 // eslint-disable-next-line no-restricted-imports -- useFocusEffect requires useCallback
 import React, { useCallback, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
+import StickyKeyboardFooter from '@components/StickyKeyboardFooter';
 import { useAppRouter } from '@navigation';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -178,9 +179,8 @@ function CaseDetailScreen() {
   }
 
   return (
-    <KeyboardAvoidingView
+    <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <Header
         title={content('cases.caseDetails')}
@@ -214,11 +214,13 @@ function CaseDetailScreen() {
       </ScrollView>
 
       {caseData && !isWide ? (
-        <CommentInput
-          replyingTo={replyingTo}
-          clearReplyingTo={() => setReplyingToAndScroll(null)}
-          onCommentPosted={onCommentPostedFromInput}
-        />
+        <StickyKeyboardFooter>
+          <CommentInput
+            replyingTo={replyingTo}
+            clearReplyingTo={() => setReplyingToAndScroll(null)}
+            onCommentPosted={onCommentPostedFromInput}
+          />
+        </StickyKeyboardFooter>
       ) : null}
 
       <ImageViewerModal
@@ -234,7 +236,7 @@ function CaseDetailScreen() {
           currentUser?.role === 'admin' || currentUser?.role === 'moderator'
         }
       />
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 

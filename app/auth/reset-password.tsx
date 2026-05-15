@@ -1,12 +1,10 @@
 import { useLocalSearchParams } from 'expo-router';
 import React from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import {
   KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  View,
-} from 'react-native';
+  keyboardAvoidingBehavior,
+} from '@src/utils/keyboardAvoiding';
 import Header from '@components/Header';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -34,7 +32,7 @@ function ResetPasswordScreen() {
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={keyboardAvoidingBehavior}
     >
       <Header
         title={

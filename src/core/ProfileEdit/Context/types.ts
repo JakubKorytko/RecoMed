@@ -37,7 +37,6 @@ type ProfileEditContextValue = {
   };
   modals: ContentPrimitiveValue<'profile.edit.modals'>;
   specializations: Record<APITypes.User.Specialization, string>;
-  insetsBottom: number;
   currentUser: APITypes.User.User;
   form: {
     name: string;

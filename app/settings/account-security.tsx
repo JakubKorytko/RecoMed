@@ -1,13 +1,10 @@
 import React from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import {
   KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+  keyboardAvoidingBehavior,
+} from '@src/utils/keyboardAvoiding';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import Storage from '@src/Storage';
@@ -36,7 +33,7 @@ function AccountSecurityScreen() {
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={keyboardAvoidingBehavior}
     >
       <Header title={content('common.accountSecurity')} showBack />
       {isWide ? (

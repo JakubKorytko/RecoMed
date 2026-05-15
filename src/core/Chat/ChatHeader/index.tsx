@@ -9,19 +9,19 @@ import {
 } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
-import Sizes from '@src/theme/sizes';
+import { useHeaderTopPadding } from '@src/utils/useComposerBottomPadding';
 import styles from './styles';
 import type { ChatHeaderProps } from './types';
 
 function ChatHeader({
   otherUser,
-  topInset,
   onBack,
   onCall,
   onReportProfile,
   onMoreOptions,
 }: ChatHeaderProps) {
   const router = useAppRouter();
+  const headerTopPadding = useHeaderTopPadding();
   const { colors } = useTheme();
   const { content } = useContent();
   const showExpandedChatActions = shouldShowChatExpandedActions();
@@ -32,7 +32,7 @@ function ChatHeader({
       style={[
         styles.headerContainer,
         {
-          paddingTop: topInset + Sizes.spacing.sm,
+          paddingTop: headerTopPadding,
           backgroundColor: colors.background.secondary,
           borderBottomColor: colors.border.default,
         },

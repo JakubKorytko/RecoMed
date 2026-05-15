@@ -1,7 +1,13 @@
 import React from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { View } from 'react-native';
+import {
+  FORM_KEYBOARD_BOTTOM_OFFSET,
+  KeyboardAvoidingView,
+  KeyboardAwareScrollView,
+  keyboardAvoidingBehavior,
+} from '@src/utils/keyboardAvoiding';
 import Header from '@components/Header';
+import { STICKY_FOOTER_SCROLL_CLEARANCE } from '@src/utils/useComposerBottomPadding';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useCaseNew } from '#app/CaseNew/Context';
@@ -10,7 +16,6 @@ import styles from './styles';
 import type { CaseNewLayoutProps } from '#app/CaseNew/Layout/types';
 
 function CaseNewLayout({ children }: CaseNewLayoutProps) {
-  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { labels, actions } = useCaseNew();
@@ -18,17 +23,18 @@ function CaseNewLayout({ children }: CaseNewLayoutProps) {
   return (
     <KeyboardAvoidingView
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={keyboardAvoidingBehavior}
     >
       <Header title={labels.screenTitle} showBack onBack={actions.handleBack} />
 
-      <ScrollView
+      <KeyboardAwareScrollView
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
           isWide ? styles.scrollContentWide : null,
-          { paddingBottom: insets.bottom + 100 },
+          { paddingBottom: STICKY_FOOTER_SCROLL_CLEARANCE },
         ]}
+        bottomOffset={FORM_KEYBOARD_BOTTOM_OFFSET}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
@@ -36,7 +42,7 @@ function CaseNewLayout({ children }: CaseNewLayoutProps) {
           {children}
           {isWide ? <SubmitFooter /> : null}
         </View>
-      </ScrollView>
+      </KeyboardAwareScrollView>
 
       {!isWide ? <SubmitFooter /> : null}
     </KeyboardAvoidingView>
