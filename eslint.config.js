@@ -13,14 +13,15 @@ module.exports = defineConfig([
   eslintPluginPrettierRecommended,
   importEslintRules.typescript,
   importEslintRules.javascript,
-  importEslintRules.appRouter,
   importEslintRules.navigation,
-  importEslintRules.excluded,
   importEslintRules.api,
+  importEslintRules.appRouter,
+  importEslintRules.excluded,
   typescriptEslintRules.recommended,
   typescriptEslintRules.additional,
   typescriptEslintRules.api,
   restrictedSyntaxRules.typescript,
+  importEslintRules.keyboardAvoidingComponent,
   {
     files: ["**/*.{js,ts,jsx,tsx}"],
     rules: {

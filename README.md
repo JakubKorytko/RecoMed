@@ -190,4 +190,6 @@ Additional platform and app settings (name, icons, splash screen, Android/iOS op
 
 ### License
 
-Add your preferred license here (e.g. MIT, Apache 2.0) and include a `LICENSE` file in the repository.
+Copyright (c) 2026 Jakub Korytko. All rights reserved.
+
+Proprietary software - commercial use and redistribution are prohibited without prior written permission. See [LICENSE](LICENSE) for full terms.
