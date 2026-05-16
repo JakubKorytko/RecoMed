@@ -1,5 +1,29 @@
+import type { MessageLike } from '#app/Chat/types';
 import type { APITypes } from '@api';
 import type { Ionicon } from '@src/types/misc';
+
+/** REST and websocket payloads can disagree on casing; normalize before render/merge. */
+const normalizeMessage = (
+  message: MessageLike,
+  currentUserId?: number | null,
+): APITypes.Messages.Message => {
+  const createdAt = message.createdAt ?? message.created_at ?? '';
+  const senderId = Number(message.senderId ?? message.sender_id ?? 0);
+  const isOwn =
+    message.isOwn ??
+    message.is_own ??
+    (currentUserId != null && senderId === Number(currentUserId));
+
+  return {
+    id: message.id,
+    senderId,
+    content: message.content,
+    status: message.status,
+    createdAt,
+    attachments: message.attachments,
+    isOwn: Boolean(isOwn),
+  };
+};
 
 const getAttachmentIcon = (
   type: APITypes.Messages.MessageAttachmentType,
@@ -18,26 +42,28 @@ const getAttachmentIcon = (
 
 const upsertMessage = (
   current: APITypes.Messages.Message[],
-  incoming: APITypes.Messages.Message,
+  incoming: MessageLike,
+  currentUserId?: number | null,
 ) => {
+  const normalized = normalizeMessage(incoming, currentUserId);
   const existingIndex = current.findIndex(
-    (message) => message.id === incoming.id,
+    (message) => message.id === normalized.id,
   );
 
   if (existingIndex === -1) {
-    return [...current, incoming].sort(
+    return [...current, normalized].sort(
       (left, right) =>
         new Date(left.createdAt).getTime() -
         new Date(right.createdAt).getTime(),
     );
   }
 
+  const existing = current[existingIndex];
   const next = [...current];
-  next[existingIndex] = {
-    ...next[existingIndex],
-    ...incoming,
-    isOwn: Boolean(next[existingIndex]?.isOwn || incoming.isOwn),
-  };
+  next[existingIndex] = normalizeMessage(
+    { ...existing, ...normalized },
+    currentUserId,
+  );
   return next.sort(
     (left, right) =>
       new Date(left.createdAt).getTime() - new Date(right.createdAt).getTime(),
@@ -51,4 +77,9 @@ const getOtherParticipant = (
   participants.find((participant) => participant.id !== currentUserId) ??
   participants[0];
 
-export { getAttachmentIcon, getOtherParticipant, upsertMessage };
+export {
+  getAttachmentIcon,
+  getOtherParticipant,
+  normalizeMessage,
+  upsertMessage,
+};

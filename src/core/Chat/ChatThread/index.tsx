@@ -10,6 +10,7 @@ import ChatBlockingView from '#app/Chat/ChatBlockingView';
 import ChatComposer from '#app/Chat/ChatComposer';
 import ChatHeader from '#app/Chat/ChatHeader';
 import ChatMessages from '#app/Chat/ChatMessages';
+import { emitConversationListChange } from '#app/Chat/events';
 import useChatActions from '#app/Chat/useChatActions';
 import useChatSocket from '#app/Chat/useChatSocket';
 import useChatThreadResources from '#app/Chat/ChatThread/useChatThreadResources';
@@ -50,6 +51,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   });
   const { isConnected: isChatSocketConnected } = useChatSocket({
     conversationId: conversation?.id.toString(),
+    currentUserId: currentUser?.id,
     setMessages,
     enabled: Boolean(conversation?.id),
   });
@@ -76,6 +78,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
           body: undefined,
         });
         setConversation((prev) => (prev ? { ...prev, unreadCount: 0 } : prev));
+        emitConversationListChange();
       } catch (error) {
         lastReadConversationIdRef.current = null;
         console.error('Error marking conversation as read:', error);

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { APIStatus, useAPI } from '@api';
-import { getOtherParticipant } from '#app/Chat/helpers';
+import { APIStatus, DataPreserve, useAPI } from '@api';
+import { getOtherParticipant, normalizeMessage } from '#app/Chat/helpers';
 import type { APIStatusValue, APITypes } from '@api';
 import type { ChatThreadResources } from '#app/Chat/ChatThread/types';
 
@@ -28,14 +28,15 @@ function useChatThreadResources(
       conversationId: existingConversationId,
     });
 
-  const { value: messagesFromApi, status: messagesFromApiStatus } = useAPI(
-    'messages$getMessages',
-    {
-      weak: true,
-      placeholder: [],
-      conversationId: existingConversationId,
-    },
-  );
+  const {
+    value: messagesFromApi,
+    status: messagesFromApiStatus,
+    refresh: refreshMessages,
+  } = useAPI('messages$getMessages', {
+    weak: true,
+    placeholder: [],
+    conversationId: existingConversationId,
+  });
 
   const [conversation, setConversation] =
     useState<APITypes.Messages.Conversation | null>(null);
@@ -72,9 +73,23 @@ function useChatThreadResources(
       return;
     }
     if (messagesFromApiStatus === APIStatus.success) {
-      setMessages(messagesFromApi);
+      setMessages(
+        messagesFromApi.map((message) =>
+          normalizeMessage(message, currentUserId),
+        ),
+      );
     }
-  }, [isNewChat, messagesFromApi, messagesFromApiStatus]);
+  }, [isNewChat, messagesFromApi, messagesFromApiStatus, currentUserId]);
+
+  useEffect(() => {
+    if (isNewChat || !existingConversationId) {
+      return;
+    }
+    if (!DataPreserve.shouldSuppressMountRefetch()) {
+      return;
+    }
+    void refreshMessages();
+  }, [isNewChat, existingConversationId, refreshMessages]);
 
   const effectiveConversation = conversation ?? conversationFromApi ?? null;
 

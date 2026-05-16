@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { APIStatus, SocketUtils, getAuthToken } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';
+import { emitConversationListChange } from '#app/Chat/events';
 import { emitNotificationChange } from './events';
 
 function NotificationListener() {
@@ -43,6 +44,9 @@ function NotificationListener() {
             if (payload.type === 'notification') {
               console.log('New notification', payload.notification);
               emitNotificationChange({ source: 'socket' });
+              if (payload.notification.type === 'newMessage') {
+                emitConversationListChange();
+              }
               return;
             }
 

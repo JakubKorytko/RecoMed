@@ -7,6 +7,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
 import { APIStatus, callAPI } from '@api';
+import { emitConversationListChange } from '#app/Chat/events';
 import { upsertMessage } from '#app/Chat/helpers';
 import { useDataBank } from '@src/context/DataBankContext';
 import styles from './styles';
@@ -42,6 +43,7 @@ function ChatComposer({
       content: messageContent,
       status: 'sent',
       createdAt: new Date().toISOString(),
+      isOwn: true,
     };
 
     return tempMessage;
@@ -80,13 +82,15 @@ function ChatComposer({
       },
     });
     if (sentMessage && useOptimisticFallback) {
+      emitConversationListChange();
       return currentMessages.map((m) =>
         m.id === tempMessage.id ? sentMessage : m,
       );
     }
 
     if (sentMessage) {
-      return upsertMessage(currentMessages, sentMessage);
+      emitConversationListChange();
+      return upsertMessage(currentMessages, sentMessage, currentUser?.id);
     }
 
     if (useOptimisticFallback) {

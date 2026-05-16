@@ -145,10 +145,19 @@ const executeCallAPI = async <const T extends keyof APIMethods>(
   }
 };
 
+/** Each websocket needs its own one-time ticket; deduping would reuse an already-consumed ticket. */
+const CALL_API_NO_DEDUPE = new Set<keyof APIMethods>([
+  'user$createWebSocketTicket',
+]);
+
 const callAPI = async <const T extends keyof APIMethods>(
   api: T,
   params: Parameters<APIMethods[T]>[0],
 ): Promise<APIResult<T>> => {
+  if (CALL_API_NO_DEDUPE.has(api)) {
+    return executeCallAPI(api, params);
+  }
+
   const { options } = getOptions(api);
   const dedupeKey = buildCallAPIKey(api, params, options);
 

@@ -4,6 +4,7 @@ import {
   usePathname,
 } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { subscribeToConversationListChanges } from '#app/Chat/events';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -14,6 +15,12 @@ import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import type { LooseSearchParams } from '@src/utils/mergeParams';
 import type { MessagesScreenData, MessagesScreenViewModel } from './types';
 import type { APITypes } from '@api';
+
+/** Conversation list can stay cached; message bodies must refetch after sends. */
+const MESSAGES_TAB_KEEP_FETCHED_DATA: DataPreserve.KeepFetchedDataOption = [
+  'messages$getConversations',
+  'user$getAllPhysicians',
+];
 
 function useMessagesScreen(): MessagesScreenViewModel {
   const pathname = usePathname();
@@ -55,7 +62,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
 
   const replaceMessagesParams = (
     patch: LooseSearchParams,
-    options?: { keepFetchedData?: true },
+    options?: { keepFetchedData?: DataPreserve.KeepFetchedDataOption },
   ) => {
     router.replace(
       {
@@ -67,7 +74,9 @@ function useMessagesScreen(): MessagesScreenViewModel {
           searchParams as LooseSearchParams,
         ),
       },
-      options?.keepFetchedData ? { keepFetchedData: true } : undefined,
+      options?.keepFetchedData
+        ? { keepFetchedData: options.keepFetchedData }
+        : undefined,
     );
   };
 
@@ -75,7 +84,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
     if (isWide) {
       replaceMessagesParams(
         { chatId: conversationId },
-        { keepFetchedData: true },
+        { keepFetchedData: MESSAGES_TAB_KEEP_FETCHED_DATA },
       );
       return;
     }
@@ -105,7 +114,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
   const onWideBack = () => {
     replaceMessagesParams(
       { chatId: undefined, compose: undefined },
-      isWide ? undefined : { keepFetchedData: true },
+      isWide ? undefined : { keepFetchedData: MESSAGES_TAB_KEEP_FETCHED_DATA },
     );
   };
 
@@ -127,6 +136,28 @@ function useMessagesScreen(): MessagesScreenViewModel {
       setNewMessageModalVisible(true);
     }
   }, [shouldOpenComposer]);
+
+  useEffect(() => {
+    let timeoutId: number | null = null;
+
+    const scheduleRefetch = () => {
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+      }
+      timeoutId = setTimeout(() => {
+        void refetchConversations();
+      }, 200);
+    };
+
+    const unsubscribe = subscribeToConversationListChanges(scheduleRefetch);
+
+    return () => {
+      unsubscribe();
+      if (timeoutId !== null) {
+        clearTimeout(timeoutId);
+      }
+    };
+  }, [refetchConversations]);
 
   const unreadCount = conversations.reduce((sum, c) => sum + c.unreadCount, 0);
 
@@ -167,7 +198,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
       if (shouldOpenComposer) {
         replaceMessagesParams(
           { compose: undefined },
-          { keepFetchedData: true },
+          { keepFetchedData: MESSAGES_TAB_KEEP_FETCHED_DATA },
         );
       }
     },

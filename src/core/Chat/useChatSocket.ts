@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';
+import { emitConversationListChange } from '#app/Chat/events';
+import { normalizeMessage } from '#app/Chat/helpers';
 import { SocketUtils } from '@api';
 import type { UseChatSocketParams, UseChatSocketResult } from './types';
 import type { APITypes } from '@api';
@@ -7,20 +9,20 @@ import type { APITypes } from '@api';
 const upsertMessages = (
   current: APITypes.Messages.Message[],
   incoming: APITypes.Messages.Message[],
+  currentUserId?: number | null,
 ) => {
   const byId = new Map<number, APITypes.Messages.Message>();
 
   for (const message of current) {
-    byId.set(message.id, message);
+    byId.set(message.id, normalizeMessage(message, currentUserId));
   }
 
   for (const message of incoming) {
     const existing = byId.get(message.id);
-    byId.set(message.id, {
-      ...existing,
-      ...message,
-      isOwn: Boolean(existing?.isOwn || message.isOwn),
-    });
+    byId.set(
+      message.id,
+      normalizeMessage({ ...existing, ...message }, currentUserId),
+    );
   }
 
   return Array.from(byId.values()).sort(
@@ -64,9 +66,12 @@ function normalizeChatSocketPayload(
 
   const event = payload as Record<string, unknown>;
   if (event.type === 'connected') {
-    const recentMessages = Array.isArray(event.recentMessages)
-      ? (event.recentMessages as APITypes.Messages.Message[])
-      : [];
+    let recentMessages: APITypes.Messages.Message[] = [];
+    if (Array.isArray(event.recentMessages)) {
+      recentMessages = event.recentMessages as APITypes.Messages.Message[];
+    } else if (Array.isArray(event.recent_messages)) {
+      recentMessages = event.recent_messages as APITypes.Messages.Message[];
+    }
     return {
       type: 'connected',
       recentMessages,
@@ -91,6 +96,7 @@ function normalizeChatSocketPayload(
 
 function useChatSocket({
   conversationId,
+  currentUserId,
   setMessages,
   enabled = true,
 }: UseChatSocketParams): UseChatSocketResult {
@@ -139,14 +145,19 @@ function useChatSocket({
                 payload.recentMessages.length > 0
               ) {
                 setMessages((current) =>
-                  upsertMessages(current, payload.recentMessages),
+                  upsertMessages(
+                    current,
+                    payload.recentMessages,
+                    currentUserId,
+                  ),
                 );
               }
               break;
             case 'message':
               setMessages((current) =>
-                upsertMessages(current, [payload.message]),
+                upsertMessages(current, [payload.message], currentUserId),
               );
+              emitConversationListChange();
               break;
             case 'typing':
             case 'ack':
@@ -180,7 +191,7 @@ function useChatSocket({
       socketRef.current?.close();
       socketRef.current = null;
     };
-  }, [conversationId, enabled, setMessages]);
+  }, [conversationId, currentUserId, enabled, setMessages]);
 
   return { isConnected };
 }

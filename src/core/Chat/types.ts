@@ -15,6 +15,7 @@ type UseChatActionsParams = {
 
 type UseChatSocketParams = {
   conversationId?: string;
+  currentUserId?: number | null;
   setMessages: Dispatch<SetStateAction<APITypes.Messages.Message[]>>;
   enabled?: boolean;
 };
@@ -23,4 +24,22 @@ type UseChatSocketResult = {
   isConnected: boolean;
 };
 
-export type { UseChatActionsParams, UseChatSocketParams, UseChatSocketResult };
+type MessageLike = {
+  id: number;
+  content: string;
+  status: APITypes.Messages.Message['status'];
+  createdAt?: string;
+  created_at?: string;
+  senderId?: number | string;
+  sender_id?: number | string;
+  isOwn?: boolean;
+  is_own?: boolean;
+  attachments?: APITypes.Messages.Message['attachments'];
+};
+
+export type {
+  MessageLike,
+  UseChatActionsParams,
+  UseChatSocketParams,
+  UseChatSocketResult,
+};
