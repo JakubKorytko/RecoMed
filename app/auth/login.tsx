@@ -1,10 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
-import { ScrollView, View } from 'react-native';
-import {
-  KeyboardAvoidingView,
-  keyboardAvoidingBehavior,
-} from '@src/utils/keyboardAvoiding';
+import { View } from 'react-native';
+import { KeyboardAwareScrollView } from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI, persistAuthToken } from '@api';
 import AuthPreferencesBar from '@components/AuthPreferencesBar';
@@ -15,7 +12,6 @@ import LoginForm from '#app/Auth/LoginForm';
 import { useDataBank } from '@src/context/DataBankContext';
 import type { LoginFieldErrors } from '#app/Auth/LoginForm/types';
 import type { LoginParams } from '#app/Auth/types';
-import type { APIResult } from '@api';
 
 function LoginScreen() {
   const { username: usernameFromParams } = useLocalSearchParams<LoginParams>();
@@ -80,72 +76,63 @@ function LoginScreen() {
 
     setFormError(null);
     setSubmitting(true);
-    let result: APIResult<'user$login'> | undefined;
-    try {
-      result = await callAPI('user$login', {
-        params: undefined,
-        body: { username: username.trim(), password },
-      });
-    } catch (error) {
-      setFormError(getErrorMessage(error));
-    }
-    setSubmitting(false);
-    if (result === undefined) {
-      return;
-    }
+    const result = await callAPI('user$login', {
+      params: undefined,
+      body: { username: username.trim(), password },
+    });
     const loginSucceeded =
       result.status === APIStatus.success &&
       result.value !== null &&
       Boolean(result.value.token);
-    if (loginSucceeded && result.value?.token) {
+    if (loginSucceeded && result.value) {
       await persistAuthToken(result.value.token);
       await refreshCurrentUser();
       router.replace('/(tabs)');
-    } else {
-      setFormError(getErrorMessage(result.error));
+      setSubmitting(false);
+      return;
     }
+    setFormError(getErrorMessage(result.error));
+    setSubmitting(false);
   };
 
   return (
-    <KeyboardAvoidingView
-      style={[{ flex: 1, backgroundColor: colors.background.primary }]}
-      behavior={keyboardAvoidingBehavior}
+    <KeyboardAwareScrollView
+      style={{ flex: 1, backgroundColor: colors.background.primary }}
+      contentContainerStyle={{
+        flexGrow: 1,
+        padding: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+      keyboardShouldPersistTaps="handled"
+      bottomOffset={16}
     >
-      <ScrollView
-        contentContainerStyle={{
-          flexGrow: 1,
-          padding: 16,
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}
-      >
-        <AuthPreferencesBar />
-        <View style={{ width: '100%', maxWidth: 440 }}>
-          <LoginForm
-            username={username}
-            password={password}
-            submitting={submitting}
-            fieldErrors={fieldErrors}
-            formError={formError}
-            onUsernameChange={(value) => {
-              setUsername(value);
-              if (fieldErrors.username) {
-                setFieldErrors((prev) => ({ ...prev, username: undefined }));
-              }
-            }}
-            onPasswordChange={(value) => {
-              setPassword(value);
-              if (fieldErrors.password) {
-                setFieldErrors((prev) => ({ ...prev, password: undefined }));
-              }
-            }}
-            onSubmit={() => {
-              void handleLogin();
-            }}
-          />
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+      <AuthPreferencesBar />
+      <View style={{ width: '100%', maxWidth: 440 }}>
+        <LoginForm
+          username={username}
+          password={password}
+          submitting={submitting}
+          fieldErrors={fieldErrors}
+          formError={formError}
+          onUsernameChange={(value) => {
+            setUsername(value);
+            if (fieldErrors.username) {
+              setFieldErrors((prev) => ({ ...prev, username: undefined }));
+            }
+          }}
+          onPasswordChange={(value) => {
+            setPassword(value);
+            if (fieldErrors.password) {
+              setFieldErrors((prev) => ({ ...prev, password: undefined }));
+            }
+          }}
+          onSubmit={() => {
+            void handleLogin();
+          }}
+        />
+      </View>
+    </KeyboardAwareScrollView>
   );
 }
 

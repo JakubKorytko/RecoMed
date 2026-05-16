@@ -36,11 +36,27 @@ function SelectedDrugs({ drugs, onRemove }: SelectedDrugsProps) {
               },
             ]}
           >
-            <Ionicons name="medical" size={16} color={colors.primary[500]} />
-            <Text style={[styles.name, { color: colors.primary[500] }]}>
+            <Ionicons
+              name="medical"
+              size={16}
+              color={colors.primary[500]}
+              style={styles.chipIcon}
+            />
+            <Text
+              style={[styles.name, { color: colors.primary[500] }]}
+              numberOfLines={1}
+              ellipsizeMode="tail"
+            >
               {drug.name}
             </Text>
-            <TouchableOpacity onPress={() => onRemove(drug.id)}>
+            <TouchableOpacity
+              onPress={() => onRemove(drug.id)}
+              style={styles.removeButton}
+              accessibilityLabel={content(
+                'interactionChecker.removeMedication',
+              )}
+              hitSlop={{ top: 8, right: 8, bottom: 8, left: 8 }}
+            >
               <Ionicons name="close" size={18} color={colors.text.tertiary} />
             </TouchableOpacity>
           </View>

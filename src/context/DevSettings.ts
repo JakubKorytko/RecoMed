@@ -30,6 +30,19 @@ const devSettings = {
     };
     emitChange();
   },
+  resetForcedFlags(this: void) {
+    if (
+      !devSettingsStore.forcedOffline &&
+      !devSettingsStore.forcedLoadingState
+    ) {
+      return;
+    }
+    devSettingsStore = {
+      forcedOffline: false,
+      forcedLoadingState: false,
+    };
+    emitChange();
+  },
   subscribe(this: void, listener: () => void) {
     listeners = [...listeners, listener];
     return () => {
@@ -55,6 +68,8 @@ interface DevSettingsContextType {
   toggleForcedOffline: () => void;
   forcedLoadingState: boolean;
   toggleForcedLoadingState: () => void;
+  resetForcedFlags: () => void;
+  devFlagsActive: boolean;
 }
 
 const useDevSettings = (): DevSettingsContextType => {
@@ -68,6 +83,9 @@ const useDevSettings = (): DevSettingsContextType => {
     toggleForcedOffline: devSettings.toggleForcedOffline,
     forcedLoadingState: devSettingsStore.forcedLoadingState,
     toggleForcedLoadingState: devSettings.toggleForcedLoadingState,
+    resetForcedFlags: devSettings.resetForcedFlags,
+    devFlagsActive:
+      devSettingsStore.forcedOffline || devSettingsStore.forcedLoadingState,
   };
 };
 

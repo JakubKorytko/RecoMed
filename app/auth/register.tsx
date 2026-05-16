@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
-import { ScrollView, View } from 'react-native';
-import {
-  KeyboardAvoidingView,
-  keyboardAvoidingBehavior,
-} from '@src/utils/keyboardAvoiding';
+import { View } from 'react-native';
+import { KeyboardAwareScrollView } from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI } from '@api';
 import Storage from '@src/Storage';
@@ -136,7 +133,11 @@ function RegisterScreen() {
         passwordConfirm: password,
       },
     });
-    if (result.status === APIStatus.success && result.value?.token) {
+    if (
+      result.status === APIStatus.success &&
+      result.value &&
+      result.value.token
+    ) {
       await Storage.removeItem(Storage.keys.authToken);
       router.replace({
         pathname: '/auth/login',
@@ -153,51 +154,49 @@ function RegisterScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={[{ flex: 1, backgroundColor: colors.background.primary }]}
-      behavior={keyboardAvoidingBehavior}
+    <KeyboardAwareScrollView
+      style={{ flex: 1, backgroundColor: colors.background.primary }}
+      contentContainerStyle={{
+        flexGrow: 1,
+        padding: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+      keyboardShouldPersistTaps="handled"
+      bottomOffset={16}
     >
-      <ScrollView
-        contentContainerStyle={{
-          flexGrow: 1,
-          padding: 16,
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}
-      >
-        <View style={{ width: '100%', maxWidth: 440 }}>
-          <RegisterForm
-            username={username}
-            email={email}
-            password={password}
-            submitting={submitting}
-            fieldErrors={fieldErrors}
-            formError={formError}
-            onUsernameChange={(value) => {
-              setUsername(value);
-              if (fieldErrors.username) {
-                setFieldErrors((prev) => ({ ...prev, username: undefined }));
-              }
-            }}
-            onEmailChange={(value) => {
-              setEmail(value);
-              if (fieldErrors.email) {
-                setFieldErrors((prev) => ({ ...prev, email: undefined }));
-              }
-            }}
-            onPasswordChange={(value) => {
-              setPassword(value);
-              if (fieldErrors.password) {
-                setFieldErrors((prev) => ({ ...prev, password: undefined }));
-              }
-            }}
-            onSubmit={() => {
-              void handleRegister();
-            }}
-          />
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+      <View style={{ width: '100%', maxWidth: 440 }}>
+        <RegisterForm
+          username={username}
+          email={email}
+          password={password}
+          submitting={submitting}
+          fieldErrors={fieldErrors}
+          formError={formError}
+          onUsernameChange={(value) => {
+            setUsername(value);
+            if (fieldErrors.username) {
+              setFieldErrors((prev) => ({ ...prev, username: undefined }));
+            }
+          }}
+          onEmailChange={(value) => {
+            setEmail(value);
+            if (fieldErrors.email) {
+              setFieldErrors((prev) => ({ ...prev, email: undefined }));
+            }
+          }}
+          onPasswordChange={(value) => {
+            setPassword(value);
+            if (fieldErrors.password) {
+              setFieldErrors((prev) => ({ ...prev, password: undefined }));
+            }
+          }}
+          onSubmit={() => {
+            void handleRegister();
+          }}
+        />
+      </View>
+    </KeyboardAwareScrollView>
   );
 }
 

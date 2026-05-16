@@ -33,10 +33,20 @@ const styles = StyleSheet.create({
   },
   actionsRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'stretch',
     gap: Sizes.spacing.md,
+    width: '100%',
   },
   actionsRowWide: {
-    flexWrap: 'wrap',
+    justifyContent: 'flex-start',
+  },
+  actionButtonCompact: {
+    flexGrow: 1,
+    flexBasis: '47%',
+    maxWidth: '100%',
+    justifyContent: 'center',
   },
   messageButton: {
     flexDirection: 'row',
@@ -83,7 +93,10 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.md,
   },
   actionButtonWide: {
+    flexGrow: 1,
     flexBasis: '48%',
+    maxWidth: '100%',
+    justifyContent: 'center',
   },
   banButtonText: {
     ...Typography.label.md,

@@ -1,11 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
-import {
+import FormKeyboardRoot, {
   FORM_KEYBOARD_BOTTOM_OFFSET,
-  KeyboardAvoidingView,
   KeyboardAwareScrollView,
-  keyboardAvoidingBehavior,
-} from '@src/utils/keyboardAvoiding';
+} from '@components/KeyboardAvoidingView';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -23,9 +21,8 @@ function NewDiscussionLayout({
   const { isWide } = useResponsiveLayout();
 
   return (
-    <KeyboardAvoidingView
+    <FormKeyboardRoot
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={keyboardAvoidingBehavior}
     >
       <Header title={title} showBack onBack={onBack} />
 
@@ -47,7 +44,7 @@ function NewDiscussionLayout({
       </KeyboardAwareScrollView>
 
       {isWide ? null : footer}
-    </KeyboardAvoidingView>
+    </FormKeyboardRoot>
   );
 }
 

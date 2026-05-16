@@ -28,6 +28,9 @@ function PhysicianProfileHeader({
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
   const showExtendedProfile = shouldShowProfileFollowAction();
+  const actionButtonLayoutStyle = isWide
+    ? styles.actionButtonWide
+    : styles.actionButtonCompact;
 
   return (
     <View
@@ -95,7 +98,7 @@ function PhysicianProfileHeader({
           <TouchableOpacity
             style={[
               styles.messageButton,
-              isWide ? styles.actionButtonWide : null,
+              actionButtonLayoutStyle,
               { borderColor: colors.primary[500] },
             ]}
             onPress={onMessage}
@@ -115,7 +118,7 @@ function PhysicianProfileHeader({
             <TouchableOpacity
               style={[
                 styles.reportButton,
-                isWide ? styles.actionButtonWide : null,
+                actionButtonLayoutStyle,
                 { borderColor: colors.error },
               ]}
               onPress={onBlockToggle}
@@ -131,7 +134,7 @@ function PhysicianProfileHeader({
           <TouchableOpacity
             style={[
               styles.reportButton,
-              isWide ? styles.actionButtonWide : null,
+              actionButtonLayoutStyle,
               { borderColor: colors.error },
             ]}
             onPress={onReport}
@@ -145,7 +148,7 @@ function PhysicianProfileHeader({
             <TouchableOpacity
               style={[
                 styles.banButton,
-                isWide ? styles.actionButtonWide : null,
+                actionButtonLayoutStyle,
                 {
                   backgroundColor: isUserBanned ? colors.success : colors.error,
                 },
@@ -168,7 +171,7 @@ function PhysicianProfileHeader({
             <TouchableOpacity
               style={[
                 styles.followButton,
-                isWide ? styles.actionButtonWide : null,
+                actionButtonLayoutStyle,
                 { backgroundColor: colors.primary[500] },
                 isFollowing && { backgroundColor: colors.success },
               ]}

@@ -1,5 +1,4 @@
 import { useLocalSearchParams } from 'expo-router';
-// eslint-disable-next-line no-restricted-imports -- useFocusEffect requires useCallback
 import React, { useCallback, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -74,6 +73,7 @@ function CaseDetailScreen() {
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
 
   useFocusEffect(
+    // eslint-disable-next-line no-restricted-syntax -- useFocusEffect requires a stable callback reference
     useCallback(() => {
       void refreshCase();
       void refreshRecommendations();

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Platform, Text, TextInput, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 import type { FormFieldProps } from './types';
@@ -42,6 +42,7 @@ const FormField = ({
         multiline={multiline}
         numberOfLines={numberOfLines}
         textAlignVertical={multiline ? 'top' : 'center'}
+        {...(Platform.OS === 'android' ? { includeFontPadding: false } : {})}
         {...inputProps}
       />
       {(hint || showCharCount || error) && (

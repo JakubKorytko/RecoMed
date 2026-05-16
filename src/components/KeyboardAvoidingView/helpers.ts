@@ -7,7 +7,6 @@ const keyboardAvoidingBehavior = 'padding' as const;
 export { FORM_KEYBOARD_BOTTOM_OFFSET, keyboardAvoidingBehavior };
 
 export {
-  KeyboardAvoidingView,
   KeyboardAwareScrollView,
   KeyboardStickyView,
   KeyboardProvider,

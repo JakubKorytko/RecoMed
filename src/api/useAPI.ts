@@ -122,7 +122,9 @@ function useAPI<const T extends keyof APIMethods>(
   const [instanceId] = useState(allocatePreserveInstanceId);
 
   const [preservedOnMount] = useState(() => consumePreserved(api, paramsKey));
+  // eslint-disable-next-line no-restricted-syntax -- Mount-only skip flag; must not re-run when preserved state is consumed
   const skipInitialFetchForMountRef = useRef(preservedOnMount !== null);
+  // eslint-disable-next-line no-restricted-syntax -- Params key at mount for pairing with skip flag above
   const paramsKeyOnMountRef = useRef(paramsKey);
 
   // Initial state:
@@ -150,11 +152,13 @@ function useAPI<const T extends keyof APIMethods>(
 
   useRegisterFetchedData({ instanceId, api, paramsKey, snapshot: data });
 
+  // eslint-disable-next-line no-restricted-syntax -- Latest request params for async fetch without effect dependency churn
   const requestParamsRef = useRef(requestParams);
   useLayoutEffect(() => {
     requestParamsRef.current = requestParams;
   });
 
+  // eslint-disable-next-line no-restricted-syntax -- Latest refresh runner so in-flight work can call the current closure
   const runLatestRef = useRef<(() => Promise<void>) | undefined>(undefined);
 
   useEffect(() => {

@@ -1,10 +1,7 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import {
-  KeyboardAvoidingView,
-  keyboardAvoidingBehavior,
-} from '@src/utils/keyboardAvoiding';
+import FormKeyboardRoot from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import Storage from '@src/Storage';
@@ -31,9 +28,8 @@ function AccountSecurityScreen() {
   };
 
   return (
-    <KeyboardAvoidingView
+    <FormKeyboardRoot
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={keyboardAvoidingBehavior}
     >
       <Header title={content('common.accountSecurity')} showBack />
       {isWide ? (
@@ -119,7 +115,7 @@ function AccountSecurityScreen() {
           <DeleteAccountCard clearAuthAndGoLogin={clearAuthAndGoLogin} />
         </ScrollView>
       )}
-    </KeyboardAvoidingView>
+    </FormKeyboardRoot>
   );
 }
 

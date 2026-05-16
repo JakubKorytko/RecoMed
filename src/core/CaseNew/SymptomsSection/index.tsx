@@ -1,6 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import ChipSelector from '@components/ChipSelector';
 import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
@@ -36,6 +42,8 @@ function SymptomsSection() {
           value={state.customSymptom}
           onChangeText={actions.setCustomSymptom}
           onSubmitEditing={actions.addCustomSymptom}
+          textAlignVertical="center"
+          {...(Platform.OS === 'android' ? { includeFontPadding: false } : {})}
         />
         <TouchableOpacity
           style={[styles.addButton, { backgroundColor: colors.primary[500] }]}
@@ -58,7 +66,10 @@ function SymptomsSection() {
               ]}
               onPress={() => actions.toggleSymptom(symptom)}
             >
-              <Text style={[styles.chipText, { color: '#FFFFFF' }]}>
+              <Text
+                style={[styles.chipText, { color: '#FFFFFF' }]}
+                numberOfLines={1}
+              >
                 {symptom}
               </Text>
               <Ionicons name="close" size={14} color="#FFFFFF" />

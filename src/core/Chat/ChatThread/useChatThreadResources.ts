@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-restricted-imports -- Refs track route identity across remounts without reading refs during render. */
 import { useEffect, useRef, useState } from 'react';
 import { APIStatus, useAPI } from '@api';
 import { getOtherParticipant } from '#app/Chat/helpers';
@@ -41,6 +40,7 @@ function useChatThreadResources(
   const [conversation, setConversation] =
     useState<APITypes.Messages.Conversation | null>(null);
   const [messages, setMessages] = useState<APITypes.Messages.Message[]>([]);
+  // eslint-disable-next-line no-restricted-syntax -- Route identity across remounts without reading refs during render
   const prevRouteConversationIdRef = useRef(conversationId);
 
   useEffect(() => {

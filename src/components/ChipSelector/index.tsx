@@ -41,6 +41,7 @@ const ChipSelector = ({
                 styles.chipText,
                 { color: isSelected ? '#FFFFFF' : colors.text.secondary },
               ]}
+              numberOfLines={1}
             >
               {prefix}
               {option}

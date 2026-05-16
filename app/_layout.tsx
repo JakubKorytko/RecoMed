@@ -3,7 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { StrictMode } from 'react';
-import { KeyboardProvider } from '@src/utils/keyboardAvoiding';
+import { KeyboardProvider } from '@components/KeyboardAvoidingView';
 import { APIStatus } from '@api';
 import ThemeProvider, { useTheme } from '@src/context/ThemeContext';
 import ModalProvider from '@src/context/ModalContext';
@@ -16,6 +16,8 @@ import useShortcut from '@src/utils/useShortcut';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 import AuthenticatedShell from '#app/RootLayout/AuthenticatedShell';
 import NotificationListener from '#app/Notifications/NotificationListener';
+import DevSettingsBanner from '@components/DevSettingsBanner';
+import values from '@src/values';
 
 function RootLayoutContent() {
   const pathname = usePathname();
@@ -185,6 +187,7 @@ function RootLayoutContent() {
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
       <AuthGate />
+      {values.env === 'development' ? <DevSettingsBanner /> : null}
       <StatusBar style={isDarkMode ? refs.theme.light : refs.theme.dark} />
       <NotificationListener />
       <AuthenticatedShell showPersistentNav={showPersistentNav}>

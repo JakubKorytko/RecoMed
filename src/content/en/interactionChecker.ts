@@ -17,6 +17,7 @@ const interactionChecker = {
   allMedications: 'All medications',
   selectedMedications: (count: number, max: number) =>
     `Selected Medications (${count}/${max})`,
+  removeMedication: 'Remove medication',
   checkInteractions: 'AI Quick Check',
   checking: 'Checking...',
   quickCheck: {

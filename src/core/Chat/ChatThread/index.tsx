@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-restricted-imports -- This ref stores the last-read conversation id across renders.
 import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import StickyKeyboardFooter from '@components/StickyKeyboardFooter';
@@ -33,6 +32,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
     conversationStatus,
   } = useChatThreadResources(conversationId, currentUser?.id);
 
+  // eslint-disable-next-line no-restricted-syntax -- Last-read conversation id must persist across renders without triggering re-renders
   const lastReadConversationIdRef = useRef<number | null>(null);
 
   const [newMessage, setNewMessage] = useState('');

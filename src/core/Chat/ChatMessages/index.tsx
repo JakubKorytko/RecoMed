@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-restricted-imports -- Stable FlatList renderItem avoids row recycle blinks when layout shifts (e.g. notifications drawer) without message data changes.
 import React, { useCallback, useLayoutEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import ApiStatusView from '@components/ApiStatusView';
@@ -37,6 +36,7 @@ function ChatMessages({
     });
   }, [messages]);
 
+  // eslint-disable-next-line no-restricted-syntax -- Stable FlatList renderItem avoids row recycle blinks when layout shifts without message data changes
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<APITypes.Messages.Message>) => (
       <ChatMessageItem

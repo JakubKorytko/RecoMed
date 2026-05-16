@@ -1,5 +1,11 @@
 import React from 'react';
-import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useCaseNew } from '#app/CaseNew/Context';
@@ -32,6 +38,10 @@ function PatientInfoSection() {
             }
             keyboardType="numeric"
             maxLength={3}
+            textAlignVertical="center"
+            {...(Platform.OS === 'android'
+              ? { includeFontPadding: false }
+              : {})}
           />
         </View>
         <View style={styles.genderButtons}>

@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Modal,
   ScrollView,
@@ -42,13 +42,19 @@ const CustomModal = ({
     }, 100);
   };
 
-  const [switchesState, setSwitchesState] = useState<SwitchesState>(
-    switches?.reduce((acc, switchItem, index) => {
-      const key = createSwitchKey(index);
-      acc[key] = switchItem.initialValue;
-      return acc;
-    }, {} as SwitchesState) || {},
-  );
+  const [switchesState, setSwitchesState] = useState<SwitchesState>({});
+
+  useEffect(() => {
+    if (!visible || !switches?.length) {
+      return;
+    }
+    setSwitchesState(
+      switches.reduce((acc, switchItem, index) => {
+        acc[createSwitchKey(index)] = switchItem.initialValue;
+        return acc;
+      }, {} as SwitchesState),
+    );
+  }, [visible, switches]);
 
   return (
     <Modal

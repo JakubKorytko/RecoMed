@@ -1,5 +1,11 @@
 import React, { useEffect } from 'react';
-import { Platform, View, Text, TouchableOpacity } from 'react-native';
+import {
+  Platform,
+  Pressable,
+  View,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { usePathname } from 'expo-router';
 import { useAppRouter } from '@navigation';
@@ -10,6 +16,8 @@ import { useNotificationsDrawer } from '@src/context/NotificationsDrawerContext'
 import { useTheme } from '@src/context/ThemeContext';
 import { subscribeToNotificationChanges } from '#app/Notifications/events';
 import { useHeaderTopPadding } from '@src/utils/useComposerBottomPadding';
+import values from '@src/values';
+import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 import styles from './styles';
 import type { HeaderProps } from './types';
 
@@ -29,6 +37,7 @@ const Header = ({
   const { colors } = useTheme();
   const { currentUser, currentUserStatus } = useDataBank();
   const { toggle: toggleNotificationsDrawer } = useNotificationsDrawer();
+  const openDevSettings = useDevSettingsModal();
   const {
     value: unreadCount,
     status: unreadCountStatus,
@@ -133,7 +142,14 @@ const Header = ({
               />
             </TouchableOpacity>
           )}
-          <View style={styles.titleContainer}>
+          <Pressable
+            style={styles.titleContainer}
+            disabled={values.env !== 'development'}
+            onLongPress={
+              values.env === 'development' ? openDevSettings : undefined
+            }
+            delayLongPress={500}
+          >
             <Text
               style={[styles.title, { color: colors.text.primary }]}
               numberOfLines={1}
@@ -148,7 +164,7 @@ const Header = ({
                 {subtitle}
               </Text>
             )}
-          </View>
+          </Pressable>
         </View>
 
         {allRightActions.length > 0 && (

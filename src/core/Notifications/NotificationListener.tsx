@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-restricted-imports -- WebSocket connection must persist so cleanup can close it.
 import { useEffect, useRef } from 'react';
 import { APIStatus, SocketUtils, getAuthToken } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -7,6 +6,7 @@ import { emitNotificationChange } from './events';
 
 function NotificationListener() {
   const { currentUser, currentUserStatus } = useDataBank();
+  // eslint-disable-next-line no-restricted-syntax -- WebSocket connection must persist so cleanup can close it
   const socketRef = useRef<WebSocket | null>(null);
 
   useEffect(() => {

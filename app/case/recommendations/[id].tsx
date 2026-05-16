@@ -7,10 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import {
-  KeyboardAvoidingView,
-  keyboardAvoidingBehavior,
-} from '@src/utils/keyboardAvoiding';
+import FormKeyboardRoot from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
@@ -62,6 +59,7 @@ function RecommendationsScreen() {
     caseData: caseData ?? undefined,
   });
 
+  // eslint-disable-next-line no-restricted-syntax -- Imperative scroll to draft card position after layout
   const scrollRef = React.useRef<ScrollView>(null);
 
   const notifyFailure = (message: string) => {
@@ -129,9 +127,8 @@ function RecommendationsScreen() {
     : [];
 
   return (
-    <KeyboardAvoidingView
+    <FormKeyboardRoot
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={keyboardAvoidingBehavior}
     >
       <Header
         title={content('recommendations.title')}
@@ -197,7 +194,7 @@ function RecommendationsScreen() {
           </ApiStatusView>
         </View>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </FormKeyboardRoot>
   );
 }
 

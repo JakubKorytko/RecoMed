@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-restricted-imports -- Socket instances must survive rerenders for cleanup.
 import { useEffect, useRef, useState } from 'react';
 import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';
 import { SocketUtils } from '@api';
@@ -95,6 +94,7 @@ function useChatSocket({
   setMessages,
   enabled = true,
 }: UseChatSocketParams): UseChatSocketResult {
+  // eslint-disable-next-line no-restricted-syntax -- Socket instance must survive rerenders for cleanup
   const socketRef = useRef<WebSocket | null>(null);
   const [isConnected, setIsConnected] = useState(false);
 

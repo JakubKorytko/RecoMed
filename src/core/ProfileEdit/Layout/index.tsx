@@ -1,11 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
-import {
+import FormKeyboardRoot, {
   FORM_KEYBOARD_BOTTOM_OFFSET,
-  KeyboardAvoidingView,
   KeyboardAwareScrollView,
-  keyboardAvoidingBehavior,
-} from '@src/utils/keyboardAvoiding';
+} from '@components/KeyboardAvoidingView';
 import Button from '@components/Button';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
@@ -26,9 +24,8 @@ function ProfileEditLayout({
   const { labels, ui, actions } = useProfileEdit();
 
   return (
-    <KeyboardAvoidingView
+    <FormKeyboardRoot
       style={[styles.container, { backgroundColor: colors.background.primary }]}
-      behavior={keyboardAvoidingBehavior}
     >
       <Header
         title={labels.title}
@@ -66,7 +63,7 @@ function ProfileEditLayout({
       </KeyboardAwareScrollView>
 
       {isWide && showWideSaveAction ? null : <SaveFooter />}
-    </KeyboardAvoidingView>
+    </FormKeyboardRoot>
   );
 }
 

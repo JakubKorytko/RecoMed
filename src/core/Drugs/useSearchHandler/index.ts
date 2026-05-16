@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-restricted-imports -- Debounce timer and request id need stable refs between renders.
 import { useEffect, useRef, useState } from 'react';
 import { callAPI } from '@api';
 import { shouldShowDrugCategories } from '@src/utils/featureFlags';
@@ -21,7 +20,9 @@ function useSearchHandler(
     category: null,
   });
 
+  // eslint-disable-next-line no-restricted-syntax -- Monotonic request id for stale response guard
   const searchRequestIdRef = useRef(0);
+  // eslint-disable-next-line no-restricted-syntax -- Debounce timer handle must survive renders without state churn
   const searchDebounceRef = useRef<number | null>(null);
 
   useEffect(() => {

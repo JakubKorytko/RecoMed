@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-restricted-imports -- ScrollView instance for imperative scrollToEnd (avoids stale closures without useCallback)
 import { useRef, useState } from 'react';
 import type { ScrollView } from 'react-native';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
@@ -6,6 +5,7 @@ import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 function useCaseDetailCommentComposer(refreshCase: () => Promise<void>) {
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
   const [scrollView, setScrollViewState] = useState<ScrollView | null>(null);
+  // eslint-disable-next-line no-restricted-syntax -- ScrollView instance for imperative scrollToEnd without stale closures
   const scrollViewRef = useRef<ScrollView | null>(null);
   const [postScrollCommentId, setPostScrollCommentId] = useState<number | null>(
     null,

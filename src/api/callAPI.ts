@@ -14,10 +14,6 @@ const getNavigator = () => {
 };
 
 const isOffline = () => {
-  console.log(
-    'devSettings.store.forcedOffline',
-    devSettings.store.forcedOffline,
-  );
   if (devSettings.store.forcedOffline) return true;
   const navigatorRef = getNavigator();
   if (!navigatorRef) return false;
