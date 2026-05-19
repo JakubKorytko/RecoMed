@@ -45,6 +45,9 @@ const formatDateString = ({
   return date.toLocaleDateString(locale, options[option]);
 };
 
+const startOfLocalDay = (value: Date) =>
+  new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime();
+
 const getRelativeTime = (
   dateString: string | Date,
 ): DateAndTimeRelativeTime => {
@@ -53,7 +56,9 @@ const getRelativeTime = (
   const ms = now.getTime() - date.getTime();
   const mins = Math.floor(ms / (1000 * 60));
   const hours = Math.floor(ms / (1000 * 60 * 60));
-  const days = Math.floor(hours / 24);
+  const days = Math.floor(
+    (startOfLocalDay(now) - startOfLocalDay(date)) / (24 * 60 * 60 * 1000),
+  );
   const years = Math.floor(days / 365);
 
   return {

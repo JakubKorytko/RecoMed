@@ -13,7 +13,7 @@ const getLeaf = <O extends object, P extends LeafPath<O>>(
   let current: unknown = object;
 
   for (const part of parts) {
-    if (current == null || typeof current !== 'object') {
+    if (current === null || typeof current !== 'object') {
       throw new Error(`Invalid path: ${path}`);
     }
     current = current[part as keyof typeof current];
@@ -30,7 +30,7 @@ const getGroup = <O extends object, P extends GroupPath<O>>(
   let current: unknown = object;
 
   for (const part of parts) {
-    if (current == null || typeof current !== 'object') {
+    if (current === null || typeof current !== 'object') {
       throw new Error(`Invalid path: ${part}`);
     }
     current = current[part as keyof typeof current];
