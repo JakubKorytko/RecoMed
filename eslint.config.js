@@ -22,11 +22,13 @@ module.exports = defineConfig([
   typescriptEslintRules.api,
   restrictedSyntaxRules.typescript,
   importEslintRules.keyboardAvoidingComponent,
+  importEslintRules.scrollComponents,
   {
     files: ["**/*.{js,ts,jsx,tsx}"],
     rules: {
       "max-lines": ["warn", { max: 250, }],
       "max-params": "error",
+      "eqeqeq": ['error', 'always'],
       "no-nested-ternary": "error",
       "@typescript-eslint/no-unused-vars": [
         "error",

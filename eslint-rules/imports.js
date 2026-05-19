@@ -33,6 +33,25 @@ const restrictKeyboardAvoidingView = {
     'Use FormKeyboardRoot from @components/KeyboardAvoidingView instead.',
 };
 
+const restrictKeyboardAwareScrollView = {
+  name: 'react-native-keyboard-controller',
+  importNames: ['KeyboardAwareScrollView'],
+  message:
+    'Use KeyboardAwareScrollView from @components/KeyboardAvoidingView instead.',
+};
+
+const restrictScrollView = {
+  name: 'react-native',
+  importNames: ['ScrollView'],
+  message: 'Use ScrollView from @components/ScrollView instead.',
+};
+
+const restrictFlatList = {
+  name: 'react-native',
+  importNames: ['FlatList'],
+  message: 'Use FlatList from @components/FlatList instead.',
+};
+
 const restrictedImportPaths = [
   {
     name: 'react-native',
@@ -41,6 +60,9 @@ const restrictedImportPaths = [
   },
   restrictExpoUseRouter,
   restrictKeyboardAvoidingView,
+  restrictKeyboardAwareScrollView,
+  restrictScrollView,
+  restrictFlatList,
   {
     name: '@src/utils/keyboardAvoiding',
     message: 'Keyboard utilities moved to @components/KeyboardAvoidingView.',
@@ -154,7 +176,24 @@ const importEslintRules = {
     rules: {
       'no-restricted-imports': noRestrictedImportsRule(
         defaultRestrictedImportPatterns,
-        { omitPaths: [restrictKeyboardAvoidingView] },
+        {
+          omitPaths: [
+            restrictKeyboardAvoidingView,
+            restrictKeyboardAwareScrollView,
+          ],
+        },
+      ),
+    },
+  },
+  scrollComponents: {
+    files: [
+      'src/components/ScrollView/**/*.{ts,tsx}',
+      'src/components/FlatList/**/*.{ts,tsx}',
+    ],
+    rules: {
+      'no-restricted-imports': noRestrictedImportsRule(
+        defaultRestrictedImportPatterns,
+        { omitPaths: [restrictScrollView, restrictFlatList] },
       ),
     },
   },
