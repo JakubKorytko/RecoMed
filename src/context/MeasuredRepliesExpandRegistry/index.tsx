@@ -7,7 +7,7 @@ import React, {
 import type {
   MeasuredRepliesExpandRegistry,
   MeasuredRepliesListener,
-} from '@src/context/types';
+} from './types';
 
 function createMeasuredRepliesExpandRegistry(): MeasuredRepliesExpandRegistry {
   const expandedByKey = new Map<string, boolean>();
@@ -64,6 +64,10 @@ function useMeasuredRepliesExpandRegistry(): MeasuredRepliesExpandRegistry {
   return ctx;
 }
 
+function useOptionalMeasuredRepliesExpandRegistry(): MeasuredRepliesExpandRegistry | null {
+  return useContext(MeasuredRepliesExpandRegistryContext);
+}
+
 function useSyncedRepliesExpanded(
   storageKey: string,
 ): readonly [boolean, (next: boolean | ((prev: boolean) => boolean)) => void] {
@@ -83,4 +87,14 @@ function useSyncedRepliesExpanded(
   return [expanded, setExpanded] as const;
 }
 
-export { MeasuredRepliesExpandProvider, useSyncedRepliesExpanded };
+export {
+  MeasuredRepliesExpandProvider,
+  useOptionalMeasuredRepliesExpandRegistry,
+  useSyncedRepliesExpanded,
+};
+export {
+  caseRepliesExpandKey,
+  discussionRepliesExpandKey,
+} from './repliesExpandKeys';
+
+export { default as useScrollToThreadTarget } from './useScrollToThreadTarget';

@@ -9,12 +9,14 @@ const CaseCommentScrollContext =
 
 function CaseCommentScrollProvider({
   scrollView,
+  getScrollOffset,
   targetCommentId,
   clearScrollTarget,
   children,
 }: CaseCommentScrollProviderProps) {
   const value: CaseCommentScrollContextValue = {
     scrollView,
+    getScrollOffset,
     targetCommentId,
     clearScrollTarget,
   };

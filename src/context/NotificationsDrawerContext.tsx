@@ -1,7 +1,7 @@
 import React, { createContext, useContext } from 'react';
 import { useGlobalSearchParams, usePathname } from 'expo-router';
 import { useAppRouter } from '@navigation';
-import type { DataPreserve } from '@api';
+import type { KeepFetchedDataOption } from '@api';
 import type {
   NotificationsDrawerContextValue,
   NotificationsDrawerProviderProps,
@@ -21,7 +21,7 @@ function NotificationsDrawerProvider({
 
   const replaceParams = (
     nextParams: Record<string, string | string[]>,
-    keepFetchedData: DataPreserve.KeepFetchedDataOption = true,
+    keepFetchedData: KeepFetchedDataOption = true,
   ) => {
     router.replace(
       {
