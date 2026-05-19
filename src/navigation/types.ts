@@ -1,8 +1,8 @@
-import type { DataPreserve } from '@api';
+import type { KeepFetchedDataOption } from '@api';
 
 /** `true` = preserve all mounted API hooks; array = preserve only these API keys. */
 type AppRouterNavigateOptions = {
-  keepFetchedData?: DataPreserve.KeepFetchedDataOption;
+  keepFetchedData?: KeepFetchedDataOption;
 };
 
 export type { AppRouterNavigateOptions };

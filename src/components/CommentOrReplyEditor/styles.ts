@@ -1,33 +1,35 @@
 import { StyleSheet } from 'react-native';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   editView: {
-    marginTop: 12,
-    padding: 12,
-    borderRadius: 10,
-    borderWidth: 1,
-    gap: 8,
+    marginTop: Sizes.spacing.sm,
+    paddingTop: Sizes.spacing.sm,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    gap: Sizes.spacing.sm,
   },
-  contentText: {
-    fontSize: 14,
-    fontWeight: 'bold',
-    marginBottom: 4,
+  label: {
+    ...Typography.label.sm,
   },
   inputField: {
-    borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    ...Typography.body.md,
+    borderRadius: Sizes.borderRadius.lg,
+    paddingHorizontal: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.sm,
     minHeight: 72,
+    maxHeight: 160,
     textAlignVertical: 'top',
   },
   errorText: {
-    fontSize: 13,
-    marginTop: -2,
+    ...Typography.body.sm,
   },
   buttonRow: {
     flexDirection: 'row',
-    gap: 6,
+    flexWrap: 'wrap',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    gap: Sizes.spacing.sm,
   },
 });
 

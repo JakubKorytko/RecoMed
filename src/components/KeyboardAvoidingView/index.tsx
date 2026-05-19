@@ -1,33 +1,40 @@
 import React from 'react';
-import { KeyboardAvoidingView as KeyboardAvoidingViewNative } from 'react-native-keyboard-controller';
-import { Platform, View } from 'react-native';
-import { keyboardAvoidingBehavior } from './helpers';
-import type { StyleProp, ViewStyle } from 'react-native';
+import { KeyboardAwareScrollView as RNKeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import ScrollView from '@components/ScrollView';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import type { KeyboardAwareScrollViewProps } from './types';
 
-type FormKeyboardRootProps = {
-  children: React.ReactNode;
-  style?: StyleProp<ViewStyle>;
-};
+function KeyboardAwareScrollView({
+  ref,
+  scrollBarPadding,
+  bottomOffset,
+  scrollBarTrackInset,
+  scrollBarFillParent,
+  ...scrollProps
+}: KeyboardAwareScrollViewProps) {
+  const { isWide } = useResponsiveLayout();
 
-/**
- * Form screens with a sticky footer: iOS uses padding-based avoidance; Android relies
- * on resize only (see app.json) so we do not stack padding on top and flicker.
- */
-function FormKeyboardRoot({ children, style }: FormKeyboardRootProps) {
-  if (Platform.OS === 'android') {
-    return <View style={style}>{children}</View>;
+  if (isWide) {
+    return (
+      <ScrollView
+        ref={ref}
+        {...scrollProps}
+        scrollBarPadding={scrollBarPadding}
+        scrollBarTrackInset={scrollBarTrackInset}
+        scrollBarFillParent={scrollBarFillParent}
+        showsVerticalScrollIndicator
+      />
+    );
   }
 
   return (
-    <KeyboardAvoidingViewNative
-      style={style}
-      behavior={keyboardAvoidingBehavior}
-    >
-      {children}
-    </KeyboardAvoidingViewNative>
+    <RNKeyboardAwareScrollView
+      ref={ref}
+      showsVerticalScrollIndicator={false}
+      bottomOffset={bottomOffset}
+      {...scrollProps}
+    />
   );
 }
 
-export default FormKeyboardRoot;
-
-export * from './helpers';
+export default KeyboardAwareScrollView;

@@ -53,7 +53,7 @@ const Header = ({
   const isNotificationsScreen = pathname === '/settings/notifications';
   const showNotifications =
     currentUserStatus === APIStatus.success &&
-    currentUser != null &&
+    currentUser !== null &&
     !isAuthScreen &&
     !isNotificationsScreen;
   useEffect(() => {
@@ -115,6 +115,25 @@ const Header = ({
     router.back();
   };
 
+  const titleBlock = (
+    <>
+      <Text
+        style={[styles.title, { color: colors.text.primary }]}
+        numberOfLines={1}
+      >
+        {title}
+      </Text>
+      {subtitle ? (
+        <Text
+          style={[styles.subtitle, { color: colors.text.secondary }]}
+          numberOfLines={1}
+        >
+          {subtitle}
+        </Text>
+      ) : null}
+    </>
+  );
+
   return (
     <View
       style={[
@@ -142,29 +161,20 @@ const Header = ({
               />
             </TouchableOpacity>
           )}
-          <Pressable
-            style={styles.titleContainer}
-            disabled={values.env !== 'development'}
-            onLongPress={
-              values.env === 'development' ? openDevSettings : undefined
-            }
-            delayLongPress={500}
-          >
-            <Text
-              style={[styles.title, { color: colors.text.primary }]}
-              numberOfLines={1}
+          {values.env === 'development' ? (
+            <Pressable
+              style={[
+                styles.titleContainer,
+                Platform.OS === 'web' ? styles.titleContainerWeb : null,
+              ]}
+              onLongPress={openDevSettings}
+              delayLongPress={500}
             >
-              {title}
-            </Text>
-            {subtitle && (
-              <Text
-                style={[styles.subtitle, { color: colors.text.secondary }]}
-                numberOfLines={1}
-              >
-                {subtitle}
-              </Text>
-            )}
-          </Pressable>
+              {titleBlock}
+            </Pressable>
+          ) : (
+            <View style={styles.titleContainer}>{titleBlock}</View>
+          )}
         </View>
 
         {allRightActions.length > 0 && (

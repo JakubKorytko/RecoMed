@@ -21,7 +21,16 @@ const ConversationItem = ({
     conversation.participants.find((p) => p.id !== currentUser?.id) ||
     conversation.participants[0];
 
-  const isOwnMessage = conversation.lastMessage?.senderId === currentUser?.id;
+  const isLastMessageValid = conversation.lastMessage !== undefined;
+  const isCurrentUserIdValid = currentUser?.id !== undefined;
+  const isLastMessageSenderCurrentUser =
+    Number(conversation.lastMessage?.senderId) === Number(currentUser?.id);
+
+  const isOwnMessage =
+    Boolean(conversation.lastMessage?.isOwn) ||
+    (isLastMessageValid &&
+      isCurrentUserIdValid &&
+      isLastMessageSenderCurrentUser);
   const hasUnread = conversation.unreadCount > 0;
 
   return (

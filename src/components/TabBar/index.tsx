@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, ScrollView } from 'react-native';
+import { View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import styles from './styles';
 import TabItem from './TabItem';
 import type { TabBarProps } from './types';
@@ -32,11 +33,7 @@ const TabBar = ({
   }
 
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.container}
-    >
+    <ScrollView horizontal contentContainerStyle={styles.container}>
       {tabs.map((tab) => (
         <TabItem
           key={tab.key}

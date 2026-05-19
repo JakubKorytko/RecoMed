@@ -23,7 +23,11 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.xs,
   },
   titleContainer: {
-    flex: 1,
+    flexShrink: 1,
+    minWidth: 0,
+  },
+  titleContainerWeb: {
+    cursor: 'auto',
   },
   title: {
     ...Typography.headline.md,

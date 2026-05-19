@@ -26,7 +26,7 @@ function AuthGate() {
       setHasStoredToken(Boolean(token));
     };
     void loadTokenState();
-  }, [pathname]);
+  }, [pathname, currentUser, currentUserStatus]);
 
   useEffect(() => {
     if (!hasStoredToken) {

@@ -20,17 +20,17 @@ function CommentOrReplyEditor({
   const { content } = useContent();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleAPI = (id: number, content: string) => {
+  const handleAPI = (id: number, contentText: string) => {
     if (type === 'reply') {
       return callAPI('discussions$updateReply', {
         params: { discussionId: caseOrDiscussionId.toString() },
-        body: { replyId: id, content },
+        body: { replyId: id, content: contentText },
       });
     }
 
     return callAPI('cases$updateComment', {
       params: { caseId: caseOrDiscussionId.toString() },
-      body: { commentId: id, content },
+      body: { commentId: id, content: contentText },
     });
   };
 
@@ -52,37 +52,29 @@ function CommentOrReplyEditor({
     setErrorMessage(content('cases.errorUpdating'));
   };
 
+  const handleCancel = () => {
+    setReplyOrCommentId(null);
+    setEditingContent('');
+    setErrorMessage(null);
+  };
+
   if (replyOrCommentId === null) {
     return null;
   }
 
+  const canSave = editingContent.trim().length > 0;
+
   return (
-    <View
-      style={[
-        styles.editView,
-        {
-          backgroundColor: colors.background.tertiary,
-          borderColor: colors.border.default,
-        },
-      ]}
-    >
-      <Text
-        style={[
-          styles.contentText,
-          {
-            color: colors.text.primary,
-          },
-        ]}
-      >
+    <View style={[styles.editView, { borderTopColor: colors.border.default }]}>
+      <Text style={[styles.label, { color: colors.text.secondary }]}>
         {content('cases.editContent')}
       </Text>
       <TextInput
         style={[
           styles.inputField,
           {
-            borderColor: colors.border.default,
             color: colors.text.primary,
-            backgroundColor: colors.background.secondary,
+            backgroundColor: colors.background.tertiary,
           },
         ]}
         multiline
@@ -98,18 +90,18 @@ function CommentOrReplyEditor({
       <View style={styles.buttonRow}>
         <Button
           title={content('common.cancel')}
-          variant="secondary"
-          onPress={() => {
-            setReplyOrCommentId(null);
-            setEditingContent('');
-            setErrorMessage(null);
-          }}
-          style={{ flex: 1 }}
+          variant="ghost"
+          size="sm"
+          onPress={handleCancel}
         />
         <Button
           title={content('common.save')}
-          onPress={() => void handleSaveEdit()}
-          style={{ flex: 1 }}
+          variant="primary"
+          size="sm"
+          onPress={() => {
+            void handleSaveEdit();
+          }}
+          disabled={!canSave}
         />
       </View>
     </View>

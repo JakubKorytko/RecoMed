@@ -1,0 +1,69 @@
+import React from 'react';
+import { Platform, ScrollView as RNScrollView } from 'react-native';
+import ScrollViewWithBar from './ScrollViewWithBar';
+import type { AppScrollViewProps } from './types';
+
+/** Drop-in ScrollView with optional custom vertical or horizontal scrollbars. */
+function ScrollView({
+  ref,
+  children,
+  style,
+  contentContainerStyle,
+  onScroll,
+  onContentSizeChange,
+  onLayout,
+  scrollEventThrottle = 16,
+  showsVerticalScrollIndicator = false,
+  showsHorizontalScrollIndicator = false,
+  scrollBarFillParent = true,
+  horizontal,
+  ...scrollProps
+}: AppScrollViewProps) {
+  const useCustomVerticalBar = !horizontal && showsVerticalScrollIndicator;
+  const useCustomHorizontalBar = horizontal && showsHorizontalScrollIndicator;
+
+  const webContainStyle =
+    Platform.OS === 'web' && !horizontal
+      ? { minWidth: 0, overflowX: 'hidden' as const }
+      : null;
+
+  if (!useCustomVerticalBar && !useCustomHorizontalBar) {
+    return (
+      <RNScrollView
+        ref={ref}
+        {...scrollProps}
+        horizontal={horizontal}
+        style={[style, webContainStyle]}
+        contentContainerStyle={[contentContainerStyle, webContainStyle]}
+        onScroll={onScroll}
+        onContentSizeChange={onContentSizeChange}
+        onLayout={onLayout}
+        scrollEventThrottle={scrollEventThrottle}
+        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
+      >
+        {children}
+      </RNScrollView>
+    );
+  }
+
+  return (
+    <ScrollViewWithBar
+      ref={ref}
+      axis={useCustomHorizontalBar ? 'horizontal' : 'vertical'}
+      style={style}
+      contentContainerStyle={contentContainerStyle}
+      onScroll={onScroll}
+      onContentSizeChange={onContentSizeChange}
+      onLayout={onLayout}
+      scrollEventThrottle={scrollEventThrottle}
+      scrollBarFillParent={scrollBarFillParent}
+      horizontal={horizontal}
+      {...scrollProps}
+    >
+      {children}
+    </ScrollViewWithBar>
+  );
+}
+
+export default ScrollView;

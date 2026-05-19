@@ -28,7 +28,7 @@ function DevSettingsBanner() {
   const activeLabels = [
     forcedOffline ? content('development.enforceOffline') : null,
     forcedLoadingState ? content('development.enforceLoadingState') : null,
-  ].filter((label): label is string => label != null);
+  ].filter((label): label is string => label !== null);
 
   return (
     <View

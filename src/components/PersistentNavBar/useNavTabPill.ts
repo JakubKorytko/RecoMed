@@ -179,7 +179,7 @@ function useNavTabPill(
     };
   });
 
-  const showPill = activeIndex >= 0 && slots[activeIndex] != null;
+  const showPill = activeIndex >= 0 && slots[activeIndex] !== null;
 
   return { handleItemLayout, pillAnimatedStyle, showPill };
 }

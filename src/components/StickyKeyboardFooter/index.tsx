@@ -1,6 +1,6 @@
 import React from 'react';
 import { Platform, View } from 'react-native';
-import { KeyboardStickyView } from '@components/KeyboardAvoidingView';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import useKeyboardStickyOffset from '@src/utils/useKeyboardStickyOffset';
 import type { ViewProps } from 'react-native';
 

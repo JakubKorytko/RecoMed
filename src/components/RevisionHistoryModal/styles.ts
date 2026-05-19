@@ -17,6 +17,7 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.lg,
     borderWidth: 1,
     maxHeight: '85%',
+    flexDirection: 'column',
   },
   containerWide: {
     width: '100%',
@@ -26,10 +27,14 @@ const styles = StyleSheet.create({
   },
   title: {
     ...Typography.title.lg,
+    flexShrink: 0,
     marginBottom: Sizes.spacing.md,
   },
   scroll: {
-    flexGrow: 0,
+    flexGrow: 1,
+    flexShrink: 1,
+    minHeight: 0,
+    maxHeight: 360,
   },
   card: {
     borderWidth: 1,
@@ -49,6 +54,7 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
   },
   actions: {
+    flexShrink: 0,
     marginTop: Sizes.spacing.sm,
   },
   actionButton: {
