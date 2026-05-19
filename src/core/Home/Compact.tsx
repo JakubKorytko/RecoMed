@@ -1,5 +1,6 @@
 import React from 'react';
-import { RefreshControl, ScrollView } from 'react-native';
+import { RefreshControl } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
@@ -33,7 +34,6 @@ function HomeCompact({
     <ScrollView
       style={styles.scrollView}
       contentContainerStyle={styles.scrollContent}
-      showsVerticalScrollIndicator={false}
       refreshControl={
         <RefreshControl
           refreshing={refreshing}

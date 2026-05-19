@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import PhysicianCard from '@components/PhysicianCard';
 import { useContent } from '@src/context/ContentContext';

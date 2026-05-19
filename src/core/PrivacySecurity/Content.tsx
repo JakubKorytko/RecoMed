@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { ScrollView, Switch, Text, View } from 'react-native';
+import { Switch, Text, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import Card from '@components/Card';
 import SettingItem from '#app/PrivacySecurity/SettingItem';
 import SecuritySettings from '#app/PrivacySecurity/SecuritySettings';
@@ -26,7 +27,6 @@ function PrivacySecurityContent({
     <ScrollView
       style={styles.scrollView}
       contentContainerStyle={styles.scrollContent}
-      showsVerticalScrollIndicator={false}
     >
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, { color: colors.text.secondary }]}>

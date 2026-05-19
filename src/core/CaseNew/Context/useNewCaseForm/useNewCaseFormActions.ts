@@ -1,4 +1,4 @@
-import { APIStatus, ImageUploader } from '@api';
+import { APIStatus, ImageUploader, APISessionCache } from '@api';
 import { useAppRouter } from '@navigation';
 import Storage from '@src/Storage';
 import { useModal } from '@src/context/ModalContext';
@@ -160,6 +160,9 @@ function useNewCaseFormActions({
     const caseId = isEditMode
       ? String(initialCase!.id)
       : String(result.value.id);
+    APISessionCache.invalidateCaseData(caseId);
+    APISessionCache.invalidateCommunityStats();
+
     const uploadFailed = await uploadPendingImages({
       images: state.uploadedImages,
       caseId,

@@ -1,29 +1,37 @@
-import {
-  useGlobalSearchParams,
-  useLocalSearchParams,
-  usePathname,
-} from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useGlobalSearchParams, useLocalSearchParams } from 'expo-router';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { subscribeToConversationListChanges } from '#app/Chat/events';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { APIStatus, callAPI, DataPreserve, useAPI } from '@api';
+import {
+  APIStatus,
+  callAPI,
+  APISessionCache,
+  useAPI,
+  useRevalidateOnFocus,
+} from '@api';
 import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
+import applyConversationListPatch from './applyConversationListPatch';
 import type { LooseSearchParams } from '@src/utils/mergeParams';
-import type { MessagesScreenData, MessagesScreenViewModel } from './types';
-import type { APITypes } from '@api';
+import type {
+  MessagesScreenData,
+  MessagesScreenViewModel,
+  ConversationListPatch,
+} from './types';
+import type { APITypes, KeepFetchedDataOption } from '@api';
 
 /** Conversation list can stay cached; message bodies must refetch after sends. */
-const MESSAGES_TAB_KEEP_FETCHED_DATA: DataPreserve.KeepFetchedDataOption = [
+const MESSAGES_TAB_KEEP_FETCHED_DATA: KeepFetchedDataOption = [
   'messages$getConversations',
   'user$getAllPhysicians',
 ];
 
+const MESSAGES_TAB_ROUTES = ['/messages', '/(tabs)/messages'] as const;
+
 function useMessagesScreen(): MessagesScreenViewModel {
-  const pathname = usePathname();
   const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
   const globalSearchParams = useGlobalSearchParams();
@@ -48,21 +56,38 @@ function useMessagesScreen(): MessagesScreenViewModel {
     value: conversations,
     status: conversationsStatus,
     refresh: refetchConversations,
+    revalidate: revalidateConversations,
   } = useAPI('messages$getConversations', { placeholder: [] });
   const {
     value: physicians,
     status: physiciansStatus,
     refresh: refetchPhysicians,
+    revalidate: revalidatePhysicians,
   } = useAPI('user$getAllPhysicians', { placeholder: [] });
   const { currentUser, currentUserStatus } = useDataBank();
 
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [newMessageModalVisible, setNewMessageModalVisible] = useState(false);
+  const [patchedConversations, setPatchedConversations] = useState<
+    APITypes.Messages.Conversation[] | null
+  >(null);
+
+  const displayConversations = patchedConversations ?? conversations;
+  // eslint-disable-next-line no-restricted-syntax -- Latest list for optimistic patches inside debounced socket handlers
+  const conversationsRef = useRef(conversations);
+
+  useLayoutEffect(() => {
+    conversationsRef.current = conversations;
+  });
+
+  useEffect(() => {
+    setPatchedConversations(null);
+  }, [conversations]);
 
   const replaceMessagesParams = (
     patch: LooseSearchParams,
-    options?: { keepFetchedData?: DataPreserve.KeepFetchedDataOption },
+    options?: { keepFetchedData?: KeepFetchedDataOption },
   ) => {
     router.replace(
       {
@@ -100,6 +125,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
       },
     });
     if (startResult.status === APIStatus.success && startResult.value) {
+      APISessionCache.invalidateConversations();
       openConversation(startResult.value.id.toString());
     }
   };
@@ -118,18 +144,11 @@ function useMessagesScreen(): MessagesScreenViewModel {
     );
   };
 
-  useEffect(() => {
-    const onMessagesRoute =
-      pathname === '/messages' || pathname === '/(tabs)/messages';
-    if (!onMessagesRoute) {
-      return;
-    }
-    if (DataPreserve.shouldSuppressMountRefetch()) {
-      return;
-    }
-    void refetchConversations();
-    void refetchPhysicians();
-  }, [pathname, refetchConversations, refetchPhysicians]);
+  useRevalidateOnFocus(
+    MESSAGES_TAB_ROUTES,
+    revalidateConversations,
+    revalidatePhysicians,
+  );
 
   useEffect(() => {
     if (shouldOpenComposer) {
@@ -140,16 +159,27 @@ function useMessagesScreen(): MessagesScreenViewModel {
   useEffect(() => {
     let timeoutId: number | null = null;
 
-    const scheduleRefetch = () => {
+    const onConversationListChange = (patch?: ConversationListPatch) => {
+      if (patch?.conversationId) {
+        setPatchedConversations((prev) =>
+          applyConversationListPatch(prev ?? conversationsRef.current, patch, {
+            activeConversationId: selectedConversationId,
+            currentUserId: currentUser?.id,
+          }),
+        );
+      }
+
       if (timeoutId !== null) {
         clearTimeout(timeoutId);
       }
       timeoutId = setTimeout(() => {
-        void refetchConversations();
+        void revalidateConversations();
       }, 200);
     };
 
-    const unsubscribe = subscribeToConversationListChanges(scheduleRefetch);
+    const unsubscribe = subscribeToConversationListChanges(
+      onConversationListChange,
+    );
 
     return () => {
       unsubscribe();
@@ -157,12 +187,15 @@ function useMessagesScreen(): MessagesScreenViewModel {
         clearTimeout(timeoutId);
       }
     };
-  }, [refetchConversations]);
+  }, [currentUser?.id, revalidateConversations, selectedConversationId]);
 
-  const unreadCount = conversations.reduce((sum, c) => sum + c.unreadCount, 0);
+  const unreadCount = displayConversations.reduce(
+    (sum, conversation) => sum + conversation.unreadCount,
+    0,
+  );
 
   const layout: MessagesScreenData = {
-    conversations,
+    conversations: displayConversations,
     conversationsStatus,
     currentUser,
     currentUserStatus,
@@ -212,4 +245,3 @@ function useMessagesScreen(): MessagesScreenViewModel {
 }
 
 export default useMessagesScreen;
-export type { MessagesScreenViewModel };

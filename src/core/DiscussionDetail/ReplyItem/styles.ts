@@ -1,10 +1,13 @@
 import { StyleSheet } from 'react-native';
+import layoutStyles from '#app/shared/layoutStyles';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   card: {
+    ...layoutStyles.constrainedBlock,
     marginBottom: Sizes.spacing.sm,
+    overflow: 'hidden',
   },
   cardTightBottom: {
     marginBottom: 2,
@@ -43,6 +46,7 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.xs,
   },
   quoteBox: {
+    ...layoutStyles.constrainedBlock,
     borderLeftWidth: 3,
     borderRadius: Sizes.borderRadius.sm,
     paddingHorizontal: Sizes.spacing.sm,
@@ -58,6 +62,7 @@ const styles = StyleSheet.create({
   },
   content: {
     ...Typography.body.md,
+    ...layoutStyles.bodyTextWrap,
     marginBottom: Sizes.spacing.sm,
     lineHeight: 22,
   },

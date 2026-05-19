@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import layoutStyles from '#app/shared/layoutStyles';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
@@ -55,9 +56,12 @@ const styles = StyleSheet.create({
 
   commentsSection: {
     marginTop: Sizes.spacing.md,
+    ...layoutStyles.constrainedBlock,
   },
   commentCard: {
+    ...layoutStyles.constrainedBlock,
     marginBottom: Sizes.spacing.sm,
+    overflow: 'hidden',
   },
   commentCardNested: {
     marginBottom: Sizes.spacing.xs,
@@ -68,7 +72,7 @@ const styles = StyleSheet.create({
   },
   commentThread: {
     marginBottom: 0,
-    minWidth: 0,
+    ...layoutStyles.constrainedBlock,
   },
   replyThread: {
     marginLeft: Sizes.spacing.lg,
@@ -83,13 +87,18 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     marginBottom: Sizes.spacing.sm,
+    minWidth: 0,
   },
   commentAuthor: {
     flexDirection: 'row',
     alignItems: 'center',
+    flex: 1,
+    minWidth: 0,
   },
   commentAuthorInfo: {
     marginLeft: Sizes.spacing.sm,
+    flex: 1,
+    minWidth: 0,
   },
   commentAuthorName: {
     ...Typography.label.md,
@@ -103,6 +112,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
+    flexShrink: 0,
     backgroundColor: Colors.success + '15',
     paddingHorizontal: Sizes.spacing.sm,
     paddingVertical: 2,
@@ -114,10 +124,12 @@ const styles = StyleSheet.create({
   },
   commentContent: {
     ...Typography.body.md,
+    ...layoutStyles.bodyTextWrap,
     color: Colors.text.secondary,
     marginBottom: Sizes.spacing.sm,
   },
   quoteBox: {
+    ...layoutStyles.constrainedBlock,
     borderLeftWidth: 3,
     borderRadius: Sizes.borderRadius.sm,
     paddingHorizontal: Sizes.spacing.sm,
@@ -130,6 +142,7 @@ const styles = StyleSheet.create({
   },
   quoteText: {
     ...Typography.body.sm,
+    ...layoutStyles.bodyTextWrap,
   },
   commentActions: {
     flexDirection: 'row',

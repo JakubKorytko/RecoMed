@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import layoutStyles from '#app/shared/layoutStyles';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
@@ -7,9 +8,12 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background.primary },
   scrollView: { flex: 1 },
   scrollContent: { padding: Sizes.spacing.lg, paddingBottom: 100 },
-  scrollContentWide: {
-    padding: Sizes.spacing.xl,
-    paddingBottom: Sizes.spacing.xxl,
+  wideBody: {
+    flex: 1,
+    minHeight: 0,
+    minWidth: 0,
+    width: '100%',
+    overflow: 'hidden',
   },
   errorContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   errorText: {
@@ -22,16 +26,6 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
     marginBottom: Sizes.spacing.lg,
   },
-  wideLayout: {
-    flexDirection: 'row',
-    flexWrap: 'nowrap',
-    alignItems: 'flex-start',
-    gap: Sizes.spacing.xl,
-    width: '100%',
-    maxWidth: 1360,
-    alignSelf: 'center',
-  },
-  leftColumn: { flexGrow: 0, flexShrink: 0, flexBasis: 320, minWidth: 280 },
   replyThread: {
     marginLeft: Sizes.spacing.lg,
     paddingLeft: Sizes.spacing.md,
@@ -40,24 +34,21 @@ const styles = StyleSheet.create({
     minWidth: 0,
     alignSelf: 'stretch',
   },
-  rightColumnShell: { flex: 1, minWidth: 0, alignItems: 'center' },
-  rightColumn: {
-    width: '100%',
-    maxWidth: 860,
-    minWidth: 0,
-    alignSelf: 'flex-start',
-    borderWidth: 1,
-    borderRadius: Sizes.borderRadius.lg,
-    padding: Sizes.spacing.md,
-    gap: Sizes.spacing.md,
+  contentCard: {
+    marginBottom: Sizes.spacing.md,
+    ...layoutStyles.constrainedBlock,
+    overflow: 'hidden',
   },
-  contentCard: { marginBottom: Sizes.spacing.md },
   contentText: {
     ...Typography.body.lg,
+    ...layoutStyles.bodyTextWrap,
     color: Colors.text.secondary,
     lineHeight: 26,
   },
-  repliesSection: { marginTop: Sizes.spacing.md },
+  repliesSection: {
+    marginTop: Sizes.spacing.md,
+    ...layoutStyles.constrainedBlock,
+  },
   sectionTitle: {
     ...Typography.title.md,
     color: Colors.text.primary,

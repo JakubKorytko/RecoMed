@@ -1,30 +1,31 @@
 import { useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import StickyKeyboardFooter from '@components/StickyKeyboardFooter';
 import { useAppRouter } from '@navigation';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
-import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import ImageViewerModal from '#app/CaseDetail/ImageViewerModal';
 import ReportModal from '@components/ReportModal';
 import CaseNotFound from '#app/Cases/CaseNotFound';
-import { APIStatus, callAPI, useAPI } from '@api';
+import CaseDetailCompact from '#app/CaseDetail/Compact';
+import CaseDetailWide from '#app/CaseDetail/Wide';
+import { APIStatus, callAPI, APISessionCache, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import useCaseHeaderActions from '#app/CaseNew/useCaseHeaderActions';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useModal } from '@src/context/ModalContext';
-import CommentInput from '#app/Cases/CaseComments/CommentInput';
-import CaseDetails from '#app/Cases/CaseDetails';
-import CaseDetailWide from '#app/CaseDetail/Wide';
+import { appendCaseComment } from '#app/Cases/CaseComments/helpers';
 import useCaseDetailCommentComposer from '#app/CaseDetail/useCaseDetailCommentComposer';
 import styles from '#app/CaseDetail/styles';
-import { CaseCommentScrollProvider } from '@src/context/CaseCommentScrollContext';
+import { MeasuredRepliesExpandProvider } from '@src/context/MeasuredRepliesExpandRegistry';
 import type { ReportTarget } from '#app/Moderation/shared.types';
+import type {
+  CaseDetailScreenData,
+  CaseDetailViewProps,
+} from '#app/CaseDetail/types';
 import type { APITypes } from '@api';
-import type { CaseDetailViewProps } from '#app/CaseDetail/types';
 import type { URLParamsWithID } from '@src/types/misc';
 
 function CaseDetailScreen() {
@@ -40,6 +41,7 @@ function CaseDetailScreen() {
     value: caseData,
     status: caseStatus,
     refresh: refreshCase,
+    revalidate: revalidateCase,
   } = useAPI('cases$getCaseById', {
     caseId: id,
   });
@@ -48,6 +50,7 @@ function CaseDetailScreen() {
     value: recommendations,
     status: recommendationsStatus,
     refresh: refreshRecommendations,
+    revalidate: revalidateRecommendations,
   } = useAPI('cases$getRecommendations', {
     caseId: id,
   });
@@ -55,9 +58,38 @@ function CaseDetailScreen() {
     value: historyEvents,
     status: historyStatus,
     refresh: refreshHistory,
+    revalidate: revalidateHistory,
   } = useAPI('cases$getCaseHistory', {
     caseId: id,
   });
+  const [patchedComments, setPatchedComments] = useState<
+    APITypes.Cases.CaseComment[] | null
+  >(null);
+  const [selectedImage, setSelectedImage] =
+    useState<APITypes.Cases.CaseImage | null>(null);
+  const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
+  // eslint-disable-next-line no-restricted-syntax -- Latest scroll offset for scroll-into-view
+  const scrollOffsetYRef = useRef(0);
+
+  const displayCaseData =
+    caseData && patchedComments
+      ? { ...caseData, comments: patchedComments }
+      : caseData;
+
+  useEffect(() => {
+    setPatchedComments(null);
+  }, [caseData]);
+
+  const handleCommentPosted = (payload: {
+    commentId: number;
+    comment: APITypes.Cases.CaseComment;
+  }) => {
+    if (caseData) {
+      setPatchedComments(appendCaseComment(caseData.comments, payload.comment));
+    }
+    void revalidateCase();
+  };
+
   const {
     replyingTo,
     setReplyingToAndScroll,
@@ -66,20 +98,16 @@ function CaseDetailScreen() {
     postScrollCommentId,
     clearPostScrollComment,
     onCommentPostedFromInput,
-  } = useCaseDetailCommentComposer(refreshCase);
-
-  const [selectedImage, setSelectedImage] =
-    useState<APITypes.Cases.CaseImage | null>(null);
-  const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
+  } = useCaseDetailCommentComposer(handleCommentPosted);
 
   useFocusEffect(
     // eslint-disable-next-line no-restricted-syntax -- useFocusEffect requires a stable callback reference
     useCallback(() => {
-      void refreshCase();
-      void refreshRecommendations();
-      void refreshHistory();
+      void revalidateCase();
+      void revalidateRecommendations();
+      void revalidateHistory();
       return () => {};
-    }, [refreshCase, refreshHistory, refreshRecommendations]),
+    }, [revalidateCase, revalidateHistory, revalidateRecommendations]),
   );
 
   const closeImageViewer = () => {
@@ -98,6 +126,7 @@ function CaseDetailScreen() {
       body: { recommendationId },
     });
     if (result.status === APIStatus.success) {
+      APISessionCache.invalidateCaseData(id);
       await refreshRecommendations();
       return;
     }
@@ -116,6 +145,7 @@ function CaseDetailScreen() {
       body: { toState },
     });
     if (result.status === APIStatus.success) {
+      APISessionCache.invalidateCaseData(id);
       await refreshCase();
       await refreshHistory();
       return;
@@ -133,13 +163,17 @@ function CaseDetailScreen() {
     router.push(`/case/recommendations/${id}`);
   };
 
-  if (caseStatus === APIStatus.success && !caseData) {
+  const onThreadScroll = (offsetY: number) => {
+    scrollOffsetYRef.current = offsetY;
+  };
+
+  if (caseStatus === APIStatus.success && !displayCaseData) {
     return <CaseNotFound />;
   }
 
-  const viewProps: CaseDetailViewProps | null = caseData
+  const caseViewProps: CaseDetailViewProps | null = displayCaseData
     ? {
-        caseData,
+        caseData: displayCaseData,
         recommendations,
         recommendationsStatus,
         historyEvents,
@@ -149,94 +183,66 @@ function CaseDetailScreen() {
         setSelectedImage,
         setReportTarget,
         refreshCase,
+        revalidateCase,
         refreshRecommendations,
         onApproveRecommendation,
         onStateTransition,
         onOpenRecommendations: openRecommendations,
         onCommentPosted: onCommentPostedFromInput,
+        setThreadScrollView: setScrollView,
+        onThreadScroll,
       }
     : null;
 
-  let caseContent: React.ReactNode = null;
-  if (caseData && viewProps) {
-    if (isWide) {
-      caseContent = <CaseDetailWide {...viewProps} />;
-    } else {
-      caseContent = (
-        <CaseDetails
-          caseData={caseData}
-          refreshCase={refreshCase}
-          refreshRecommendations={refreshRecommendations}
-          recommendations={recommendations}
-          recommendationsStatus={recommendationsStatus}
-          setReportTarget={setReportTarget}
-          setSelectedImage={setSelectedImage}
-          setReplyingTo={setReplyingToAndScroll}
-          showManagementPanels
-        />
-      );
-    }
-  }
+  const screenData: CaseDetailScreenData = {
+    caseStatus,
+    caseViewProps,
+    scrollView,
+    setScrollView,
+    getScrollOffset: () => scrollOffsetYRef.current,
+    onScrollOffsetChange: (offsetY) => {
+      scrollOffsetYRef.current = offsetY;
+    },
+    postScrollCommentId,
+    clearPostScrollComment,
+  };
 
   return (
-    <View
-      style={[styles.container, { backgroundColor: colors.background.primary }]}
-    >
-      <Header
-        title={content('cases.caseDetails')}
-        showBack
-        onBack={() => router.back()}
-        rightActions={actions}
-      />
-
-      <ScrollView
-        ref={setScrollView}
-        style={styles.scrollView}
-        contentContainerStyle={[
-          styles.scrollContent,
-          isWide ? styles.scrollContentWide : null,
+    <MeasuredRepliesExpandProvider>
+      <View
+        style={[
+          styles.container,
+          { backgroundColor: colors.background.primary },
         ]}
-        showsVerticalScrollIndicator={false}
       >
-        <CaseCommentScrollProvider
-          scrollView={scrollView}
-          targetCommentId={postScrollCommentId}
-          clearScrollTarget={clearPostScrollComment}
-        >
-          <ApiStatusView
-            status={caseStatus}
-            placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
-            placeholderCount={12}
-          >
-            {caseContent}
-          </ApiStatusView>
-        </CaseCommentScrollProvider>
-      </ScrollView>
+        <Header
+          title={content('cases.caseDetails')}
+          showBack
+          onBack={() => router.back()}
+          rightActions={actions}
+        />
 
-      {caseData && !isWide ? (
-        <StickyKeyboardFooter>
-          <CommentInput
-            replyingTo={replyingTo}
-            clearReplyingTo={() => setReplyingToAndScroll(null)}
-            onCommentPosted={onCommentPostedFromInput}
-          />
-        </StickyKeyboardFooter>
-      ) : null}
+        {isWide ? (
+          <CaseDetailWide {...screenData} />
+        ) : (
+          <CaseDetailCompact {...screenData} />
+        )}
 
-      <ImageViewerModal
-        visible={selectedImage !== null}
-        image={selectedImage}
-        onClose={closeImageViewer}
-      />
-      <ReportModal
-        visible={reportTarget !== null}
-        onClose={() => setReportTarget(null)}
-        reportTarget={reportTarget}
-        enableModerationActions={
-          currentUser?.role === 'admin' || currentUser?.role === 'moderator'
-        }
-      />
-    </View>
+        <ImageViewerModal
+          visible={selectedImage !== null}
+          image={selectedImage}
+          onClose={closeImageViewer}
+        />
+        <ReportModal
+          visible={reportTarget !== null}
+          onClose={() => setReportTarget(null)}
+          reportTarget={reportTarget}
+          enableModerationActions={
+            currentUser?.role === 'admin' || currentUser?.role === 'moderator'
+          }
+        />
+      </View>
+    </MeasuredRepliesExpandProvider>
   );
 }
 

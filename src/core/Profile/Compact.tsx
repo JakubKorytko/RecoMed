@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import { APIStatus } from '@api';
 import ProfileHeader from '#app/Profile/ProfileHeader';
@@ -32,7 +33,6 @@ function ProfileCompact({
     <ScrollView
       style={styles.scrollView}
       contentContainerStyle={styles.scrollContent}
-      showsVerticalScrollIndicator={false}
     >
       <View style={styles.contentInner}>
         <ApiStatusView

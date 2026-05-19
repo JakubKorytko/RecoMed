@@ -1,7 +1,7 @@
-import { useLocalSearchParams, usePathname } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useAppRouter } from '@navigation';
-import { DataPreserve, useAPI } from '@api';
+import { useAPI, useRevalidateOnFocus } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
@@ -15,8 +15,9 @@ const emptyStats = {
   totalDiscussions: 0,
 } as const satisfies APITypes.Stats.CommunityStats;
 
+const HOME_TAB_ROUTES = ['/', '/(tabs)'] as const;
+
 function useHomeData(): HomeData {
-  const pathname = usePathname();
   const router = useAppRouter();
   const { tool } = useLocalSearchParams<{ tool?: string | string[] }>();
   const { isWide } = useResponsiveLayout();
@@ -35,11 +36,13 @@ function useHomeData(): HomeData {
     value: feed,
     status: feedStatus,
     refresh: refetchFeedData,
+    revalidate: revalidateFeedData,
   } = useAPI('feed$getFeed', { placeholder: [] });
   const {
     value: communityStats,
     status: statsStatus,
     refresh: refetchStats,
+    revalidate: revalidateStats,
   } = useAPI('stats$getCommunityStats', { placeholder: emptyStats });
 
   const onRefresh = async () => {
@@ -49,17 +52,7 @@ function useHomeData(): HomeData {
     setRefreshing(false);
   };
 
-  useEffect(() => {
-    const onHomeRoute = pathname === '/' || pathname === '/(tabs)';
-    if (!onHomeRoute) {
-      return;
-    }
-    if (DataPreserve.shouldSuppressMountRefetch()) {
-      return;
-    }
-    void refetchFeedData();
-    void refetchStats();
-  }, [pathname, refetchFeedData, refetchStats]);
+  useRevalidateOnFocus(HOME_TAB_ROUTES, revalidateFeedData, revalidateStats);
 
   useEffect(() => {
     if (!isWide) {

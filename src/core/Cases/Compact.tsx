@@ -1,11 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import {
-  RefreshControl,
-  ScrollView,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { RefreshControl, TouchableOpacity, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
@@ -53,7 +49,6 @@ function CasesCompact({
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

@@ -1,8 +1,9 @@
-import { ScrollView, Text, TextInput, View } from 'react-native';
+import { Text, TextInput, View } from 'react-native';
 import React from 'react';
+import ScrollView from '@components/ScrollView';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, callAPI, APISessionCache } from '@api';
 import Button from '@components/Button';
 import styles from './styles';
 import type { RecommendationsManagerProps } from './types';
@@ -20,7 +21,6 @@ function RecommendationsManager({
 }: RecommendationsManagerProps) {
   const { colors } = useTheme();
   const { content } = useContent();
-
   const setNewDraftRationale = (rationale: string) => {
     setDraftCard({ ...draftCard, rationale });
   };
@@ -60,6 +60,7 @@ function RecommendationsManager({
       notifyFailure(content('cases.workflowUpdateFailedMessage'));
       return;
     }
+    APISessionCache.invalidateCaseData(id);
     clearDraftEditor();
     await refreshAll();
   };
@@ -82,8 +83,8 @@ function RecommendationsManager({
       notifyFailure(content('cases.workflowUpdateFailedMessage'));
       return;
     }
-    setNewDraftText('');
-    setNewDraftRationale('');
+    APISessionCache.invalidateCaseData(id);
+    clearDraftEditor();
     await refreshAll();
   };
 
@@ -126,33 +127,32 @@ function RecommendationsManager({
           onChangeText={setNewDraftRationale}
           multiline
         />
-        <Button
-          title={
-            draftCard.mode === 'override'
-              ? content('common.override')
-              : content('recommendations.saveDraft')
-          }
-          onPress={() => {
-            if (draftCard.mode === 'override') {
-              void submitOverride();
-              return;
-            }
-            void handleCreateDoctorDraft();
-          }}
-          variant="primary"
-          size="md"
-          fullWidth
-        />
-        {draftCard.mode === 'override' ? (
+        <View style={styles.buttonRow}>
           <Button
-            title={content('common.cancel')}
-            onPress={clearDraftEditor}
-            variant="outline"
+            title={
+              draftCard.mode === 'override'
+                ? content('common.override')
+                : content('recommendations.saveDraft')
+            }
+            onPress={() => {
+              if (draftCard.mode === 'override') {
+                void submitOverride();
+                return;
+              }
+              void handleCreateDoctorDraft();
+            }}
+            variant="primary"
             size="md"
-            fullWidth
-            style={styles.cancelButton}
           />
-        ) : null}
+          {draftCard.mode === 'override' ? (
+            <Button
+              title={content('common.cancel')}
+              onPress={clearDraftEditor}
+              variant="outline"
+              size="md"
+            />
+          ) : null}
+        </View>
       </View>
 
       <View

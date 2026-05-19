@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useAppRouter } from '@navigation';
-import { useAPI } from '@api';
+import { useAPI, useRevalidateOnFocus } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import type { DiscussionCategoryFilter } from '@src/types/filters';
 import type { APITypes } from '@api';
 import type { CommunityScreenData } from './types';
+
+const COMMUNITY_TAB_ROUTES = ['/community', '/(tabs)/community'] as const;
 
 function useCommunityScreen(): CommunityScreenData {
   const router = useAppRouter();
@@ -14,11 +16,13 @@ function useCommunityScreen(): CommunityScreenData {
     value: discussions,
     status: discussionsStatus,
     refresh: refetchDiscussions,
+    revalidate: revalidateDiscussions,
   } = useAPI('discussions$getAllDiscussions', { placeholder: [] });
   const {
     value: physicians,
     status: physiciansStatus,
     refresh: refetchPhysicians,
+    revalidate: revalidatePhysicians,
   } = useAPI('user$getAllPhysicians', { placeholder: [] });
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -32,6 +36,12 @@ function useCommunityScreen(): CommunityScreenData {
     await refetchPhysicians();
     setRefreshing(false);
   };
+
+  useRevalidateOnFocus(
+    COMMUNITY_TAB_ROUTES,
+    revalidateDiscussions,
+    revalidatePhysicians,
+  );
 
   const handlePhysicianPress = (physician: APITypes.User.User) => {
     router.push(`/physicians/${physician.id}`);

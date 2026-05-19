@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import WrappingBodyText from '@components/WrappingBodyText';
 import { useAppRouter } from '@navigation';
 import Card from '@components/Card';
 import Avatar from '@components/Avatar';
@@ -13,6 +14,11 @@ import { useDataBank } from '@src/context/DataBankContext';
 import CommentActions from '#app/Cases/CaseComments/CommentActions';
 import { countNestedCaseReplies } from '#app/Cases/CaseComments/helpers';
 import { useCaseCommentScroll } from '@src/context/CaseCommentScrollContext';
+import {
+  useOptionalMeasuredRepliesExpandRegistry,
+  caseRepliesExpandKey,
+  useScrollToThreadTarget,
+} from '@src/context/MeasuredRepliesExpandRegistry';
 import styles from './styles';
 import type { CommentThreadProps } from '#app/Cases/CaseComments/types';
 
@@ -39,7 +45,12 @@ function CommentThread({
   const { currentUser } = useDataBank();
   const router = useAppRouter();
   const commentScroll = useCaseCommentScroll();
+  const expandRegistry = useOptionalMeasuredRepliesExpandRegistry();
   const [threadRoot, setThreadRoot] = useState<View | null>(null);
+  const parentExpandKey =
+    comment.parent !== null && comment.parent !== undefined
+      ? caseRepliesExpandKey(caseId, comment.parent)
+      : null;
 
   const commentId = comment.id.toString();
   const isLiked =
@@ -51,40 +62,21 @@ function CommentThread({
     ? countNestedCaseReplies(comment.replies)
     : 0;
 
-  useLayoutEffect(() => {
-    if (
-      commentScroll?.targetCommentId !== comment.id ||
-      !commentScroll.scrollView ||
-      !threadRoot
-    ) {
-      return;
-    }
-    const { scrollView, clearScrollTarget } = commentScroll;
-    const scrollTarget = () => {
-      const relative = scrollView.getNativeScrollRef();
-      if (!relative) {
-        scrollView.scrollToEnd({ animated: true });
-        clearScrollTarget();
-        return;
-      }
-      threadRoot.measureLayout(
-        relative,
-        (_x, y) => {
-          scrollView.scrollTo({
-            y: Math.max(0, y - 12),
-            animated: true,
-          });
-          clearScrollTarget();
-        },
-        () => {
-          scrollView.scrollToEnd({ animated: true });
-          clearScrollTarget();
-        },
-      );
-    };
-    const frame = requestAnimationFrame(scrollTarget);
-    return () => cancelAnimationFrame(frame);
-  }, [comment.id, commentScroll, threadRoot]);
+  useScrollToThreadTarget({
+    threadId: comment.id,
+    scrollContext: commentScroll
+      ? {
+          scrollView: commentScroll.scrollView,
+          getScrollOffset: commentScroll.getScrollOffset,
+          targetId: commentScroll.targetCommentId,
+          clearScrollTarget: commentScroll.clearScrollTarget,
+        }
+      : null,
+    threadRoot,
+    parentExpandKey:
+      commentScroll?.targetCommentId === comment.id ? parentExpandKey : null,
+    expandRegistry,
+  });
 
   let commentCardExtraStyle: { marginBottom: number } | undefined;
   if (comment.replies && comment.replies.length > 0) {
@@ -157,14 +149,18 @@ function CommentThread({
             <Text style={[styles.quoteAuthor, { color: colors.text.tertiary }]}>
               {comment.replyToAuthorName}
             </Text>
-            <Text style={[styles.quoteText, { color: colors.text.secondary }]}>
+            <WrappingBodyText
+              style={[styles.quoteText, { color: colors.text.secondary }]}
+            >
               {comment.replyToExcerpt}
-            </Text>
+            </WrappingBodyText>
           </View>
         ) : null}
-        <Text style={[styles.commentContent, { color: colors.text.secondary }]}>
+        <WrappingBodyText
+          style={[styles.commentContent, { color: colors.text.secondary }]}
+        >
           {comment.content}
-        </Text>
+        </WrappingBodyText>
         <CommentActions
           comment={comment}
           handleCommentLike={handleCommentLike}

@@ -1,10 +1,12 @@
-type ConversationListChangeListener = () => void;
+import type { ConversationListPatch } from '#app/Messages/types';
+
+type ConversationListChangeListener = (patch?: ConversationListPatch) => void;
 
 const listeners = new Set<ConversationListChangeListener>();
 
-const emitConversationListChange = () => {
+const emitConversationListChange = (patch?: ConversationListPatch) => {
   listeners.forEach((listener) => {
-    listener();
+    listener(patch);
   });
 };
 

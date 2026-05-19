@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView, Text } from 'react-native';
+import { Text } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';

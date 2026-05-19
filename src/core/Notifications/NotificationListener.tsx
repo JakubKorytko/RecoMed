@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { APIStatus, SocketUtils, getAuthToken } from '@api';
+import { APIStatus, SocketUtils, AuthSession } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';
 import { emitConversationListChange } from '#app/Chat/events';
@@ -25,7 +25,7 @@ function NotificationListener() {
           return;
         }
 
-        const token = await getAuthToken();
+        const token = await AuthSession.getAuthToken();
         if (!token) {
           return;
         }

@@ -1,7 +1,7 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import FormKeyboardRoot from '@components/KeyboardAvoidingView';
+import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import Storage from '@src/Storage';
@@ -13,6 +13,7 @@ import Card from '@components/Card';
 import Sizes from '@src/theme/sizes';
 import ChangePasswordCard from '#app/AccountSecurity/ChangePasswordCard';
 import DeleteAccountCard from '#app/AccountSecurity/DeleteAccountCard';
+import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot';
 
 function AccountSecurityScreen() {
   const router = useAppRouter();
@@ -90,7 +91,6 @@ function AccountSecurityScreen() {
               <ScrollView
                 style={styles.wideMainScroll}
                 contentContainerStyle={styles.wideMainScrollContent}
-                showsVerticalScrollIndicator={false}
                 keyboardShouldPersistTaps="handled"
               >
                 <View style={styles.wideMain}>
@@ -109,7 +109,6 @@ function AccountSecurityScreen() {
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
         >
           <ChangePasswordCard clearAuthAndGoLogin={clearAuthAndGoLogin} />
           <DeleteAccountCard clearAuthAndGoLogin={clearAuthAndGoLogin} />

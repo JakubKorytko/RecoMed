@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView } from 'react-native';
+import ScrollView from '@components/ScrollView';
+
 import ApiStatusView from '@components/ApiStatusView';
 import PhysicianBio from '#app/PhysicianProfile/PhysicianBio';
 import PhysicianContent from '#app/PhysicianProfile/PhysicianContent';
@@ -38,7 +39,6 @@ function PhysicianProfileCompact({
     <ScrollView
       style={styles.scrollView}
       contentContainerStyle={styles.scrollContent}
-      showsVerticalScrollIndicator={false}
     >
       <ApiStatusView
         status={physicianStatus}

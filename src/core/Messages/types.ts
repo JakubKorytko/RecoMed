@@ -32,4 +32,20 @@ type MessagesScreenViewModel = {
   onSelectPhysicianFromModal: (physician: APITypes.User.User) => void;
 };
 
-export type { MessagesScreenViewModel, MessagesScreenData };
+type ConversationListPatch = {
+  conversationId: string;
+  lastMessage?: APITypes.Messages.Message;
+  unreadCount?: number;
+};
+
+type ConversationListPatchContext = {
+  activeConversationId: string | null;
+  currentUserId?: number | null;
+};
+
+export type {
+  MessagesScreenViewModel,
+  MessagesScreenData,
+  ConversationListPatch,
+  ConversationListPatchContext,
+};

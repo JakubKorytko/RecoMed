@@ -1,17 +1,20 @@
 import { useRef, useState } from 'react';
-import type { ScrollView } from 'react-native';
+import type { CommentPostedPayload } from './types';
+import type { ScrollViewRef } from '@components/ScrollView/types';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 
-function useCaseDetailCommentComposer(refreshCase: () => Promise<void>) {
+function useCaseDetailCommentComposer(
+  onCommentPosted?: (payload: CommentPostedPayload) => void,
+) {
   const [replyingTo, setReplyingTo] = useState<ReplyingTo | null>(null);
-  const [scrollView, setScrollViewState] = useState<ScrollView | null>(null);
+  const [scrollView, setScrollViewState] = useState<ScrollViewRef | null>(null);
   // eslint-disable-next-line no-restricted-syntax -- ScrollView instance for imperative scrollToEnd without stale closures
-  const scrollViewRef = useRef<ScrollView | null>(null);
+  const scrollViewRef = useRef<ScrollViewRef | null>(null);
   const [postScrollCommentId, setPostScrollCommentId] = useState<number | null>(
     null,
   );
 
-  const setScrollView = (v: ScrollView | null) => {
+  const setScrollView = (v: ScrollViewRef | null) => {
     scrollViewRef.current = v;
     setScrollViewState(v);
   };
@@ -20,7 +23,7 @@ function useCaseDetailCommentComposer(refreshCase: () => Promise<void>) {
 
   const setReplyingToAndScroll = (next: ReplyingTo | null) => {
     setReplyingTo(next);
-    if (next != null) {
+    if (next !== null) {
       queueMicrotask(() => {
         requestAnimationFrame(() => {
           scrollViewRef.current?.scrollToEnd({ animated: true });
@@ -29,11 +32,9 @@ function useCaseDetailCommentComposer(refreshCase: () => Promise<void>) {
     }
   };
 
-  const onCommentPostedFromInput = async (payload?: { commentId: number }) => {
-    await refreshCase();
-    if (payload?.commentId != null) {
-      setPostScrollCommentId(payload.commentId);
-    }
+  const onCommentPostedFromInput = (payload: CommentPostedPayload) => {
+    onCommentPosted?.(payload);
+    setPostScrollCommentId(payload.commentId);
   };
 
   return {

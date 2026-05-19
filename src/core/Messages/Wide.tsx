@@ -1,5 +1,6 @@
 import React from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import EmptyState from '@components/EmptyState';
 import SearchBar from '@components/SearchBar';
@@ -37,8 +38,8 @@ function MessagesWide({
       <View style={styles.wideSidebar}>
         <ScrollView
           style={styles.wideSidebarScroll}
+          showsVerticalScrollIndicator={true}
           contentContainerStyle={styles.wideSidebarScrollContent}
-          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}

@@ -4,7 +4,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, callAPI, APISessionCache } from '@api';
 import { shouldShowSavePostAction } from '@src/utils/featureFlags';
 import type { UseDiscussionHeaderActions } from '#app/DiscussionNew/types';
 import type { HeaderAction } from '@components/Header/types';
@@ -95,6 +95,7 @@ function useDiscussionHeaderActions({
                     body: undefined,
                   });
                   if (res.status === APIStatus.success) {
+                    APISessionCache.invalidateDiscussionLists();
                     router.replace('/community');
                     return;
                   }

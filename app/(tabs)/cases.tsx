@@ -1,8 +1,8 @@
-import { useLocalSearchParams, usePathname } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { useAppRouter } from '@navigation';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { useAPI } from '@api';
+import { useAPI, useRevalidateOnFocus } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
@@ -16,8 +16,9 @@ function getUrgentParamValue(urgentParam: string | string[] | undefined) {
   return Array.isArray(urgentParam) ? urgentParam[0] : urgentParam;
 }
 
+const CASES_TAB_ROUTES = ['/cases', '/(tabs)/cases'] as const;
+
 function CasesScreen() {
-  const pathname = usePathname();
   const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
   const { urgent: urgentParam } = useLocalSearchParams<{
@@ -31,6 +32,7 @@ function CasesScreen() {
     value: cases,
     status: casesStatus,
     refresh: refetchCases,
+    revalidate: revalidateCases,
   } = useAPI('cases$getAllCases', {
     placeholder: [],
   });
@@ -38,6 +40,7 @@ function CasesScreen() {
     value: myCases,
     status: myCasesStatus,
     refresh: refetchMyCases,
+    revalidate: revalidateMyCases,
   } = useAPI('cases$getMyCases', {
     placeholder: [],
   });
@@ -45,6 +48,7 @@ function CasesScreen() {
     value: doctorQueueCases,
     status: doctorQueueStatus,
     refresh: refetchDoctorQueue,
+    revalidate: revalidateDoctorQueue,
   } = useAPI('cases$getDoctorQueue', {
     placeholder: [],
   });
@@ -52,6 +56,7 @@ function CasesScreen() {
     value: urgentCases,
     status: urgentCasesStatus,
     refresh: refetchUrgentCases,
+    revalidate: revalidateUrgentCases,
   } = useAPI('cases$getUrgentCases', {
     placeholder: [],
   });
@@ -76,22 +81,13 @@ function CasesScreen() {
     setRefreshing(false);
   };
 
-  useEffect(() => {
-    const onCasesRoute = pathname === '/cases' || pathname === '/(tabs)/cases';
-    if (!onCasesRoute) {
-      return;
-    }
-    void refetchCases();
-    void refetchMyCases();
-    void refetchDoctorQueue();
-    void refetchUrgentCases();
-  }, [
-    pathname,
-    refetchCases,
-    refetchMyCases,
-    refetchDoctorQueue,
-    refetchUrgentCases,
-  ]);
+  useRevalidateOnFocus(
+    CASES_TAB_ROUTES,
+    revalidateCases,
+    revalidateMyCases,
+    revalidateDoctorQueue,
+    revalidateUrgentCases,
+  );
 
   const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
     router.push(`/case/${caseData.id}`);

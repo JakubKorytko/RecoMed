@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import InfoBanner from '@components/InfoBanner';
 import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
@@ -28,7 +29,10 @@ function HelpCenterCompact({
   const { content } = useContent();
 
   return (
-    <>
+    <ScrollView
+      style={styles.scrollView}
+      contentContainerStyle={styles.scrollContent}
+    >
       <View style={styles.searchContainer}>
         <SearchBar
           value={searchQuery}
@@ -62,7 +66,7 @@ function HelpCenterCompact({
         actionLabel={emergencyCallLabel}
         onAction={callEmergency}
       />
-    </>
+    </ScrollView>
   );
 }
 

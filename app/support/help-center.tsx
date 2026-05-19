@@ -131,21 +131,23 @@ function HelpCenterScreen() {
           callEmergency={callEmergency}
         />
       ) : (
-        <HelpCenterCompact
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          filteredFAQ={filteredFAQ}
-          openFAQ={openFAQ}
-          setOpenFAQ={setOpenFAQ}
-          contactSupport={contactSupport}
-          reportBug={reportBug}
-          featureRequest={featureRequest}
-          communityGuidelines={communityGuidelinesHandler}
-          emergencyTitle={emergency.title}
-          emergencyMessage={emergency.message}
-          emergencyCallLabel={emergency.call911}
-          callEmergency={callEmergency}
-        />
+        <View style={styles.body}>
+          <HelpCenterCompact
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            filteredFAQ={filteredFAQ}
+            openFAQ={openFAQ}
+            setOpenFAQ={setOpenFAQ}
+            contactSupport={contactSupport}
+            reportBug={reportBug}
+            featureRequest={featureRequest}
+            communityGuidelines={communityGuidelinesHandler}
+            emergencyTitle={emergency.title}
+            emergencyMessage={emergency.message}
+            emergencyCallLabel={emergency.call911}
+            callEmergency={callEmergency}
+          />
+        </View>
       )}
     </View>
   );
@@ -153,6 +155,7 @@ function HelpCenterScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background.primary },
+  body: { flex: 1, minHeight: 0 },
 });
 
 export default HelpCenterScreen;

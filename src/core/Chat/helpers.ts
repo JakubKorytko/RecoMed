@@ -12,7 +12,9 @@ const normalizeMessage = (
   const isOwn =
     message.isOwn ??
     message.is_own ??
-    (currentUserId != null && senderId === Number(currentUserId));
+    (currentUserId !== null &&
+      currentUserId !== undefined &&
+      senderId === Number(currentUserId));
 
   return {
     id: message.id,

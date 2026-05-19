@@ -1,13 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
-import {
-  ActivityIndicator,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
-import FormKeyboardRoot from '@components/KeyboardAvoidingView';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
@@ -21,6 +15,8 @@ import Typography from '@src/theme/typography';
 import { isRecommendationManager } from '#app/CaseDetail/recommendationAccess';
 import RecommendationsList from '#app/Recommendations/RecommendationsList';
 import RecommendationsManager from '#app/Recommendations/RecommendationsManager';
+import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot';
+import type { ScrollViewRef } from '@components/ScrollView/types';
 import type { DraftCard } from '#app/Recommendations/RecommendationsManager/types';
 import type { APITypes } from '@api';
 import type { URLParamsWithID } from '@src/types/misc';
@@ -60,7 +56,7 @@ function RecommendationsScreen() {
   });
 
   // eslint-disable-next-line no-restricted-syntax -- Imperative scroll to draft card position after layout
-  const scrollRef = React.useRef<ScrollView>(null);
+  const scrollRef = React.useRef<ScrollViewRef>(null);
 
   const notifyFailure = (message: string) => {
     showModal({

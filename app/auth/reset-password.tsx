@@ -1,13 +1,13 @@
 import { useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { KeyboardAwareScrollView } from '@components/KeyboardAvoidingView';
 import Header from '@components/Header';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import SendResetPasswordLink from '#app/ResetPassword/SendResetPasswordLink';
 import ConfirmResetPassword from '#app/ResetPassword/ConfirmResetPassword';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import type { ResetPasswordParams } from '#app/ResetPassword/types';
 
 const getFirstParam = (value: string | string[] | undefined) => {

@@ -1,9 +1,5 @@
 import React from 'react';
 import { View } from 'react-native';
-import FormKeyboardRoot, {
-  FORM_KEYBOARD_BOTTOM_OFFSET,
-  KeyboardAwareScrollView,
-} from '@components/KeyboardAvoidingView';
 import Header from '@components/Header';
 import { STICKY_FOOTER_SCROLL_CLEARANCE } from '@src/utils/useComposerBottomPadding';
 import { useTheme } from '@src/context/ThemeContext';
@@ -11,6 +7,8 @@ import useFormContentWidth from '@src/hooks/useFormContentWidth';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useCaseNew } from '#app/CaseNew/Context';
 import SubmitFooter from '#app/CaseNew/SubmitFooter';
+import KeyboardAvoidingView from '@components/KeyboardAvoidingView';
+import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot';
 import styles from './styles';
 import type { CaseNewLayoutProps } from '#app/CaseNew/Layout/types';
 
@@ -26,7 +24,7 @@ function CaseNewLayout({ children }: CaseNewLayoutProps) {
     >
       <Header title={labels.screenTitle} showBack onBack={actions.handleBack} />
 
-      <KeyboardAwareScrollView
+      <KeyboardAvoidingView
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
@@ -35,9 +33,9 @@ function CaseNewLayout({ children }: CaseNewLayoutProps) {
             : { width: windowWidth, maxWidth: windowWidth },
           { paddingBottom: STICKY_FOOTER_SCROLL_CLEARANCE },
         ]}
-        bottomOffset={FORM_KEYBOARD_BOTTOM_OFFSET}
-        showsVerticalScrollIndicator={false}
+        bottomOffset={88}
         keyboardShouldPersistTaps="handled"
+        scrollBarPadding={16}
       >
         <View
           style={[
@@ -50,7 +48,7 @@ function CaseNewLayout({ children }: CaseNewLayoutProps) {
           {children}
           {isWide ? <SubmitFooter /> : null}
         </View>
-      </KeyboardAwareScrollView>
+      </KeyboardAvoidingView>
 
       {!isWide ? <SubmitFooter /> : null}
     </FormKeyboardRoot>

@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
@@ -23,7 +24,8 @@ function DiscussionParticipants({ participants }: DiscussionParticipantsProps) {
       </Text>
       <ScrollView
         horizontal
-        showsHorizontalScrollIndicator={false}
+        showsHorizontalScrollIndicator={true}
+        scrollBarPadding={16}
         contentContainerStyle={styles.scroll}
       >
         {participants.map((participant) => (

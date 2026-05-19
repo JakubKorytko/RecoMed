@@ -1,5 +1,13 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import Sizes from '@src/theme/sizes';
+
+const webWordBreak =
+  Platform.OS === 'web'
+    ? ({
+        overflowWrap: 'break-word' as const,
+        wordBreak: 'break-word' as const,
+      } as const)
+    : null;
 
 const layoutStyles = StyleSheet.create({
   container: {
@@ -21,6 +29,19 @@ const layoutStyles = StyleSheet.create({
   },
   contentWide: {
     maxWidth: 760,
+  },
+  /** Flex child in a row/scroll pane — allows shrink + full-width wrap. */
+  constrainedBlock: {
+    alignSelf: 'stretch',
+    minWidth: 0,
+    maxWidth: '100%',
+    width: '100%',
+  },
+  bodyTextWrap: {
+    flexShrink: 1,
+    minWidth: 0,
+    alignSelf: 'stretch',
+    ...webWordBreak,
   },
 });
 

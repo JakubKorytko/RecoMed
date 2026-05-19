@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { useAPI } from '@api';
 import Card from '@components/Card';
 import ApiStatusView from '@components/ApiStatusView';

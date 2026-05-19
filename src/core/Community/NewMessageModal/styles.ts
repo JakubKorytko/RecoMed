@@ -17,6 +17,7 @@ const styles = StyleSheet.create({
     maxHeight: '80%',
     borderRadius: Sizes.borderRadius.xl,
     overflow: 'hidden',
+    flexDirection: 'column',
   },
   header: {
     flexDirection: 'row',
@@ -44,6 +45,9 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.md,
   },
   list: {
+    flexGrow: 1,
+    flexShrink: 1,
+    minHeight: 0,
     maxHeight: 400,
   },
   emptyState: {

@@ -1,6 +1,7 @@
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import ScrollView from '@components/ScrollView';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -16,7 +17,6 @@ function TermsOfServiceCompact() {
     <ScrollView
       style={styles.scrollView}
       contentContainerStyle={styles.scrollContent}
-      showsVerticalScrollIndicator={false}
     >
       <View style={styles.lastUpdated}>
         <Ionicons name="time-outline" size={16} color={colors.text.tertiary} />

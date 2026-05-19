@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
   scrollView: { flex: 1 },
   scrollContent: {
     padding: Sizes.spacing.lg,
-    paddingBottom: Sizes.spacing.xxxl,
+    paddingBottom: Sizes.spacing.lg,
   },
   scrollContentEmbedded: { paddingTop: Sizes.spacing.md },
   searchContainer: { marginBottom: Sizes.spacing.lg },

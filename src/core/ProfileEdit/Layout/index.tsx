@@ -1,9 +1,5 @@
 import React from 'react';
 import { View } from 'react-native';
-import FormKeyboardRoot, {
-  FORM_KEYBOARD_BOTTOM_OFFSET,
-  KeyboardAwareScrollView,
-} from '@components/KeyboardAvoidingView';
 import Button from '@components/Button';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
@@ -11,6 +7,8 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { STICKY_FOOTER_SCROLL_CLEARANCE } from '@src/utils/useComposerBottomPadding';
 import { useProfileEdit } from '#app/ProfileEdit/Context';
 import SaveFooter from '#app/ProfileEdit/SaveFooter';
+import KeyboardAvoidingView from '@components/KeyboardAvoidingView';
+import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot';
 import styles from './styles';
 import type { ProfileEditLayoutProps } from '#app/ProfileEdit/Layout/types';
 
@@ -33,16 +31,16 @@ function ProfileEditLayout({
         onBack={actions.handleBack}
       />
 
-      <KeyboardAwareScrollView
+      <KeyboardAvoidingView
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,
           isWide ? styles.scrollContentWide : null,
           { paddingBottom: STICKY_FOOTER_SCROLL_CLEARANCE },
         ]}
-        bottomOffset={FORM_KEYBOARD_BOTTOM_OFFSET}
-        showsVerticalScrollIndicator={false}
+        bottomOffset={88}
         keyboardShouldPersistTaps="handled"
+        scrollBarPadding={16}
       >
         <View style={[styles.content, isWide ? styles.contentWide : null]}>
           {children}
@@ -60,7 +58,7 @@ function ProfileEditLayout({
             </View>
           ) : null}
         </View>
-      </KeyboardAwareScrollView>
+      </KeyboardAvoidingView>
 
       {isWide && showWideSaveAction ? null : <SaveFooter />}
     </FormKeyboardRoot>

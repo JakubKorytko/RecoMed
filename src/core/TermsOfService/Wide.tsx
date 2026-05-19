@@ -1,6 +1,7 @@
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import ScrollView from '@components/ScrollView';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -111,7 +112,6 @@ function TermsOfServiceWide() {
           <ScrollView
             style={styles.wideMainScroll}
             contentContainerStyle={styles.wideMainScrollContent}
-            showsVerticalScrollIndicator={false}
           >
             <View style={styles.wideMain}>
               <Card

@@ -1,4 +1,4 @@
-import { APIStatus, callAPI, getAuthToken } from '@api';
+import { APIStatus, callAPI, AuthSession } from '@api';
 import values from '@src/values';
 
 const toWebSocketBaseUrl = (apiUrl: string) =>
@@ -11,7 +11,7 @@ const buildWebSocketBaseUrl = (path: string) =>
   `${toWebSocketBaseUrl(values.apiUrl)}${path}`;
 
 const createWebSocketTicket = async () => {
-  const token = await getAuthToken();
+  const token = await AuthSession.getAuthToken();
   if (!token) {
     throw new Error('Authentication token is missing');
   }

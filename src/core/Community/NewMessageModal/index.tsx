@@ -2,13 +2,13 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import {
   Modal,
-  ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -106,8 +106,10 @@ function NewMessageModal({
 
               {/* Physicians List */}
               <ScrollView
+                scrollBarFillParent={false}
+                showsVerticalScrollIndicator
                 style={styles.list}
-                showsVerticalScrollIndicator={false}
+                scrollBarPadding={8}
               >
                 {filteredPhysicians.length === 0 ? (
                   <View style={styles.emptyState}>

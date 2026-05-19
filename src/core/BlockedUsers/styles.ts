@@ -36,21 +36,26 @@ const styles = StyleSheet.create({
     paddingBottom: Sizes.spacing.xl,
     alignItems: 'flex-start',
   },
-  listContent: {
-    paddingBottom: Sizes.spacing.lg,
-    gap: Sizes.spacing.sm,
+  blockedGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-start',
+    gap: Sizes.spacing.md,
     width: '100%',
   },
-  blockedRow: {
+  blockedCard: {
     borderWidth: 1,
     borderRadius: 12,
-    padding: 12,
+    padding: Sizes.spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
     gap: Sizes.spacing.lg,
-    width: '100%',
-    maxWidth: 560,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 280,
+    minWidth: 280,
+    maxWidth: '100%',
   },
   blockedName: { flex: 1, minWidth: 0 },
   unblockButton: {

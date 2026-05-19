@@ -4,7 +4,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, callAPI, APISessionCache } from '@api';
 import { shouldShowSavePostAction } from '@src/utils/featureFlags';
 import type { UseCaseHeaderActions } from '#app/CaseNew/types';
 import type { HeaderAction } from '@components/Header/types';
@@ -96,6 +96,7 @@ function useCaseHeaderActions({
                     body: undefined,
                   });
                   if (result.status === APIStatus.success) {
+                    APISessionCache.invalidateCaseData(id);
                     showModal({
                       title: content('cases.deleteSuccessTitle'),
                       message: content('cases.deleteSuccessMessage'),

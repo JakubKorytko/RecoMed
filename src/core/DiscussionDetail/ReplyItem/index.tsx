@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import WrappingBodyText from '@components/WrappingBodyText';
 import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
@@ -145,14 +146,18 @@ function ReplyItem({
           <Text style={[styles.quoteAuthor, { color: colors.text.tertiary }]}>
             {reply.replyToAuthorName}
           </Text>
-          <Text style={[styles.quoteText, { color: colors.text.secondary }]}>
+          <WrappingBodyText
+            style={[styles.quoteText, { color: colors.text.secondary }]}
+          >
             {reply.replyToExcerpt}
-          </Text>
+          </WrappingBodyText>
         </View>
       ) : null}
-      <Text style={[styles.content, { color: colors.text.secondary }]}>
+      <WrappingBodyText
+        style={[styles.content, { color: colors.text.secondary }]}
+      >
         {reply.content}
-      </Text>
+      </WrappingBodyText>
 
       <ReplyActions
         onLike={onLike}

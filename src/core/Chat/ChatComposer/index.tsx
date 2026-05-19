@@ -6,7 +6,7 @@ import { shouldShowChatAttachmentAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, callAPI, APISessionCache } from '@api';
 import { emitConversationListChange } from '#app/Chat/events';
 import { upsertMessage } from '#app/Chat/helpers';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -64,8 +64,10 @@ function ChatComposer({
         body: { userId: otherUserID.toString() },
       });
       if (startResult.status === APIStatus.success && startResult.value) {
+        APISessionCache.invalidateConversations();
         targetConversation = startResult.value;
         onNewConversation(startResult.value);
+        emitConversationListChange();
         router.replace(`/messages/${startResult.value.id}`);
       }
     }
@@ -81,16 +83,25 @@ function ChatComposer({
         content: tempMessage.content,
       },
     });
-    if (sentMessage && useOptimisticFallback) {
-      emitConversationListChange();
+    const confirmedMessage = sentMessage
+      ? { ...sentMessage, isOwn: true }
+      : null;
+    if (confirmedMessage) {
+      APISessionCache.invalidateConversations();
+      emitConversationListChange({
+        conversationId: targetConversation.id.toString(),
+        lastMessage: confirmedMessage,
+        unreadCount: 0,
+      });
+    }
+    if (confirmedMessage && useOptimisticFallback) {
       return currentMessages.map((m) =>
-        m.id === tempMessage.id ? sentMessage : m,
+        m.id === tempMessage.id ? confirmedMessage : m,
       );
     }
 
-    if (sentMessage) {
-      emitConversationListChange();
-      return upsertMessage(currentMessages, sentMessage, currentUser?.id);
+    if (confirmedMessage) {
+      return upsertMessage(currentMessages, confirmedMessage, currentUser?.id);
     }
 
     if (useOptimisticFallback) {

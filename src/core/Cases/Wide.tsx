@@ -1,5 +1,6 @@
 import React from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
@@ -9,6 +10,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import CasesList from '#app/Cases/CasesList';
 import QuickFilters from '#app/Cases/QuickFilters';
 import UrgentCases from '#app/Cases/UrgentCases';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { CasesScreenData } from './types';
 
@@ -35,7 +37,7 @@ function CasesWide({
   currentUserId,
 }: CasesScreenData) {
   const { colors } = useTheme();
-
+  const { isWide } = useResponsiveLayout();
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -71,8 +73,9 @@ function CasesWide({
 
         <ScrollView
           style={styles.wideScrollView}
+          showsVerticalScrollIndicator={isWide}
+          scrollBarTrackInset={{ bottom: 56 }}
           contentContainerStyle={styles.wideScrollContent}
-          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}

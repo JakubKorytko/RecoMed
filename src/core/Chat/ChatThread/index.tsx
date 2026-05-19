@@ -78,7 +78,10 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
           body: undefined,
         });
         setConversation((prev) => (prev ? { ...prev, unreadCount: 0 } : prev));
-        emitConversationListChange();
+        emitConversationListChange({
+          conversationId: conversation.id.toString(),
+          unreadCount: 0,
+        });
       } catch (error) {
         lastReadConversationIdRef.current = null;
         console.error('Error marking conversation as read:', error);

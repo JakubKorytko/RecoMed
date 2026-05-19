@@ -1,69 +1,65 @@
 import React from 'react';
-import { Text } from 'react-native';
-import Card from '@components/Card';
-import DiscussionHeader from '#app/DiscussionDetail/DiscussionHeader';
-import DiscussionAuthorCard from '#app/DiscussionDetail/DiscussionAuthorCard';
-import CaseTags from '#app/CaseDetail/CaseTags';
-import CaseEngagementBar from '#app/CaseDetail/CaseEngagementBar';
-import DiscussionParticipants from '#app/DiscussionDetail/DiscussionParticipants';
-import RepliesSection from '#app/DiscussionDetail/RepliesSection';
-import { useTheme } from '@src/context/ThemeContext';
+import ScrollView from '@components/ScrollView';
+import StickyKeyboardFooter from '@components/StickyKeyboardFooter';
+import ApiStatusView from '@components/ApiStatusView';
+import ReplyInput from '#app/DiscussionDetail/ReplyInput';
+import DiscussionDetailCompactLayout from '#app/DiscussionDetail/CompactLayout';
+import { DiscussionReplyScrollProvider } from '@src/context/DiscussionReplyScrollContext';
 import styles from './styles';
-import type { DiscussionDetailProps } from './types';
+import type { DiscussionDetailScreenData } from './types';
 
 function DiscussionDetailCompact({
-  discussion,
-  threadedReplies,
-  likesCount,
-  isLiked,
-  renderReply,
-  handleLike,
-  setReportTarget,
-}: DiscussionDetailProps) {
-  const { colors } = useTheme();
-
+  discussionStatus,
+  bodyProps,
+  scrollView,
+  setScrollView,
+  getScrollOffset,
+  onScrollOffsetChange,
+  postScrollReplyId,
+  clearPostScrollReply,
+}: DiscussionDetailScreenData) {
   return (
     <>
-      <DiscussionHeader
-        category={discussion.category}
-        isPinned={discussion.isPinned}
-        onReport={() =>
-          setReportTarget({
-            targetType: 'discussion',
-            targetId: discussion.id,
-            targetAuthorId: discussion.author.id,
-          })
-        }
-      />
-      <Text style={[styles.title, { color: colors.text.primary }]}>
-        {discussion.title}
-      </Text>
-      <DiscussionAuthorCard
-        author={discussion.author}
-        createdAt={discussion.createdAt}
-      />
-      <Card style={styles.contentCard}>
-        <Text style={[styles.contentText, { color: colors.text.secondary }]}>
-          {discussion.content}
-        </Text>
-      </Card>
-      <CaseTags tags={discussion.tags} />
-      <CaseEngagementBar
-        likes={likesCount}
-        views={discussion.views}
-        commentsCount={discussion.replies.length}
-        isLiked={isLiked}
-        onLike={() => {
-          void handleLike();
+      <ScrollView
+        ref={setScrollView}
+        style={styles.scrollView}
+        contentContainerStyle={styles.scrollContent}
+        scrollEventThrottle={16}
+        onScroll={(event) => {
+          onScrollOffsetChange(event.nativeEvent.contentOffset.y);
         }}
-      />
-      <DiscussionParticipants participants={discussion.participants} />
-      <RepliesSection
-        threadedReplies={threadedReplies}
-        discussionId={discussion.id}
-        repliesTotalCount={discussion.replies.length}
-        renderReply={renderReply}
-      />
+      >
+        <DiscussionReplyScrollProvider
+          scrollView={scrollView}
+          getScrollOffset={getScrollOffset}
+          targetReplyId={postScrollReplyId}
+          clearScrollTarget={clearPostScrollReply}
+        >
+          <ApiStatusView
+            status={discussionStatus}
+            placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
+            placeholderCount={6}
+          >
+            {bodyProps ? (
+              <DiscussionDetailCompactLayout {...bodyProps} />
+            ) : null}
+          </ApiStatusView>
+        </DiscussionReplyScrollProvider>
+      </ScrollView>
+
+      {bodyProps ? (
+        <StickyKeyboardFooter>
+          <ReplyInput
+            value={bodyProps.newReply}
+            replyingToName={bodyProps.replyingTo?.name ?? null}
+            onChangeText={bodyProps.setNewReply}
+            onClearReplyingTo={() => bodyProps.setReplyingTo(null)}
+            onSend={() => {
+              void bodyProps.handleReply();
+            }}
+          />
+        </StickyKeyboardFooter>
+      ) : null}
     </>
   );
 }

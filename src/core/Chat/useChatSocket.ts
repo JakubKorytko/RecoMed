@@ -157,7 +157,10 @@ function useChatSocket({
               setMessages((current) =>
                 upsertMessages(current, [payload.message], currentUserId),
               );
-              emitConversationListChange();
+              emitConversationListChange({
+                conversationId: socketConversationId,
+                lastMessage: normalizeMessage(payload.message, currentUserId),
+              });
               break;
             case 'typing':
             case 'ack':

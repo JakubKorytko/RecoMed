@@ -1,6 +1,7 @@
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import ScrollView from '@components/ScrollView';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -96,8 +97,13 @@ function PrivacyPolicyWide() {
 
           <ScrollView
             style={styles.wideMainScroll}
+            scrollBarPadding={16}
+            showsVerticalScrollIndicator
+            scrollBarTrackInset={{
+              bottom: 8,
+            }}
+            scrollBarFillParent={false}
             contentContainerStyle={styles.wideMainScrollContent}
-            showsVerticalScrollIndicator={false}
           >
             <View style={styles.wideMain}>
               <PolicySection

@@ -34,12 +34,12 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   wideMainScroll: {
-    flex: 1,
+    flexShrink: 1,
     minHeight: 0,
     alignSelf: 'stretch',
   },
   wideMainScrollContent: {
-    paddingBottom: Sizes.spacing.xxxl,
+    paddingBottom: Sizes.spacing.lg,
   },
   wideMain: {
     flex: 1,

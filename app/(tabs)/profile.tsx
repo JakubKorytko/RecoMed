@@ -10,7 +10,6 @@ import { shouldShowVerificationSection } from '@src/utils/featureFlags';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useAPI, callAPI } from '@api';
 import { getContent } from '@src/content';
-import Storage from '@src/Storage';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
 import ProfileWide from '#app/Profile/Wide';
@@ -89,7 +88,6 @@ function ProfileScreen() {
               params: undefined,
               body: undefined,
             });
-            await Storage.removeItem(Storage.keys.authToken);
             await refreshCurrentUser();
             router.replace('/auth/login');
           })();

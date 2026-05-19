@@ -1,5 +1,6 @@
 import React from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { useTheme } from '@src/context/ThemeContext';
@@ -30,7 +31,7 @@ function PhysiciansAllLayout({ sidebar, children }: PhysiciansAllLayoutProps) {
           <ScrollView
             style={styles.wideScrollView}
             contentContainerStyle={styles.wideScrollContent}
-            showsVerticalScrollIndicator={false}
+            showsVerticalScrollIndicator
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
@@ -58,7 +59,6 @@ function PhysiciansAllLayout({ sidebar, children }: PhysiciansAllLayoutProps) {
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}

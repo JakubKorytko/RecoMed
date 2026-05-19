@@ -1,12 +1,7 @@
 import React from 'react';
-import {
-  FlatList,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import ScrollView from '@components/ScrollView';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -56,51 +51,53 @@ function BlockedUsersWide({ blockedUsers, onUnblock }: BlockedUsersViewProps) {
           <ScrollView
             style={styles.wideMainScroll}
             contentContainerStyle={styles.wideMainScrollContent}
-            showsVerticalScrollIndicator={false}
+            scrollBarPadding={16}
+            showsVerticalScrollIndicator={true}
           >
-            <FlatList
-              data={blockedUsers}
-              keyExtractor={(item) => String(item.id)}
-              scrollEnabled={false}
-              contentContainerStyle={styles.listContent}
-              ListEmptyComponent={
-                <Text
-                  style={[styles.emptyText, { color: colors.text.secondary }]}
-                >
-                  {content('profile.menuItems.blockedUsers')}
-                </Text>
-              }
-              renderItem={({ item }) => (
-                <View
-                  style={[
-                    styles.blockedRow,
-                    {
-                      backgroundColor: colors.background.secondary,
-                      borderColor: colors.border.default,
-                    },
-                  ]}
-                >
-                  <Text
-                    style={[styles.blockedName, { color: colors.text.primary }]}
+            {blockedUsers.length === 0 ? (
+              <Text
+                style={[styles.emptyText, { color: colors.text.secondary }]}
+              >
+                {content('profile.menuItems.blockedUsers')}
+              </Text>
+            ) : (
+              <View style={styles.blockedGrid}>
+                {blockedUsers.map((item) => (
+                  <View
+                    key={item.id}
+                    style={[
+                      styles.blockedCard,
+                      {
+                        backgroundColor: colors.background.secondary,
+                        borderColor: colors.border.default,
+                      },
+                    ]}
                   >
-                    {item.name}
-                  </Text>
-                  <TouchableOpacity
-                    onPress={() => onUnblock(item.id)}
-                    style={styles.unblockButton}
-                  >
-                    <Ionicons
-                      name="lock-open-outline"
-                      size={16}
-                      color={colors.primary[500]}
-                    />
-                    <Text style={{ color: colors.primary[500] }}>
-                      {content('physician.blockUser.unblock')}
+                    <Text
+                      style={[
+                        styles.blockedName,
+                        { color: colors.text.primary },
+                      ]}
+                    >
+                      {item.name}
                     </Text>
-                  </TouchableOpacity>
-                </View>
-              )}
-            />
+                    <TouchableOpacity
+                      onPress={() => onUnblock(item.id)}
+                      style={styles.unblockButton}
+                    >
+                      <Ionicons
+                        name="lock-open-outline"
+                        size={16}
+                        color={colors.primary[500]}
+                      />
+                      <Text style={{ color: colors.primary[500] }}>
+                        {content('physician.blockUser.unblock')}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                ))}
+              </View>
+            )}
           </ScrollView>
         </View>
       </View>

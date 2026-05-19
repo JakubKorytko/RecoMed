@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { APIStatus, callAPI, useAPI } from '@api';
@@ -98,7 +99,6 @@ function ModerationScreen() {
             styles.scrollContent,
             isWide ? styles.scrollContentWide : null,
           ]}
-          showsVerticalScrollIndicator={false}
         >
           {isWide ? (
             <ModerationWide

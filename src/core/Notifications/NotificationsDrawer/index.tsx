@@ -2,11 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, {
   Easing,
-  runOnJS,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useNotificationsDrawer } from '@src/context/NotificationsDrawerContext';
@@ -57,7 +57,7 @@ function NotificationsDrawer() {
         },
         (finished) => {
           if (finished) {
-            runOnJS(setMounted)(false);
+            scheduleOnRN(setMounted, false);
           }
         },
       );

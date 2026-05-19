@@ -1,11 +1,7 @@
 import React from 'react';
-import {
-  RefreshControl,
-  ScrollView,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { RefreshControl, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import Button from '@components/Button';
 import SearchBar from '@components/SearchBar';
@@ -43,7 +39,6 @@ function CommunityCompact({
     <ScrollView
       style={styles.scrollView}
       contentContainerStyle={styles.scrollContent}
-      showsVerticalScrollIndicator={false}
       refreshControl={
         <RefreshControl
           refreshing={refreshing}

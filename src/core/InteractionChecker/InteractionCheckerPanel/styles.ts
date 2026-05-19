@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     padding: Sizes.spacing.lg,
-    paddingBottom: Sizes.spacing.xxxl,
+    paddingBottom: Sizes.spacing.lg,
   },
   scrollContentEmbedded: {
     paddingTop: Sizes.spacing.md,

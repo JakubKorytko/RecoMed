@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -21,7 +22,11 @@ function CaseImages({ images, onImagePress }: CaseImagesProps) {
       <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
         {content('cases.medicalImages', images.length)}
       </Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={true}
+        scrollBarPadding={20}
+      >
         {images.map((image) => (
           <TouchableOpacity
             key={image.id}

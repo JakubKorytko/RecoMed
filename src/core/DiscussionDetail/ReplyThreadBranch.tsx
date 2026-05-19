@@ -1,8 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import ReplyItem from '#app/DiscussionDetail/ReplyItem';
 import MeasuredRepliesExpandSection from '@components/MeasuredRepliesExpandSection';
 import { useContent } from '@src/context/ContentContext';
+import { useDiscussionReplyScroll } from '@src/context/DiscussionReplyScrollContext';
+import {
+  useOptionalMeasuredRepliesExpandRegistry,
+  discussionRepliesExpandKey,
+  useScrollToThreadTarget,
+} from '@src/context/MeasuredRepliesExpandRegistry';
 import styles from '#app/DiscussionDetail/styles';
 import { countNestedReplyBranches } from '#app/DiscussionDetail/helpers';
 import type { ReplyThreadBranchProps } from '#app/DiscussionDetail/types';
@@ -18,6 +24,29 @@ function ReplyThreadBranch({
   onReplyChanged,
 }: ReplyThreadBranchProps) {
   const { content } = useContent();
+  const replyScroll = useDiscussionReplyScroll();
+  const expandRegistry = useOptionalMeasuredRepliesExpandRegistry();
+  const [threadRoot, setThreadRoot] = useState<View | null>(null);
+  const parentExpandKey =
+    reply.parent !== null && reply.parent !== undefined
+      ? discussionRepliesExpandKey(discussionId, reply.parent)
+      : null;
+
+  useScrollToThreadTarget({
+    threadId: reply.id,
+    scrollContext: replyScroll
+      ? {
+          scrollView: replyScroll.scrollView,
+          getScrollOffset: replyScroll.getScrollOffset,
+          targetId: replyScroll.targetReplyId,
+          clearScrollTarget: replyScroll.clearScrollTarget,
+        }
+      : null,
+    threadRoot,
+    parentExpandKey:
+      replyScroll?.targetReplyId === reply.id ? parentExpandKey : null,
+    expandRegistry,
+  });
 
   const local = replyLikeState[reply.id] ?? {
     likes: reply.likes,
@@ -43,7 +72,11 @@ function ReplyThreadBranch({
     ));
 
   return (
-    <View style={[depth > 0 ? styles.replyThread : null]}>
+    <View
+      ref={setThreadRoot}
+      collapsable={false}
+      style={[depth > 0 ? styles.replyThread : null]}
+    >
       <ReplyItem
         reply={reply}
         hasNestedReplies={reply.children.length > 0}

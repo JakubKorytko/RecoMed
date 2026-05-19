@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, callAPI, APISessionCache } from '@api';
 import ReplyThreadBranch from '#app/DiscussionDetail/ReplyThreadBranch';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -42,7 +42,8 @@ function useDiscussionDetailData({
   discussion,
   currentUserId,
   id,
-  refreshDiscussion,
+  revalidateDiscussion,
+  onReplyPosted,
   setReportTarget,
   onScrollToReplyInput,
   onAfterReplyPosted,
@@ -110,7 +111,9 @@ function useDiscussionDetailData({
     }
     setNewReply('');
     setReplyingTo(null);
-    await refreshDiscussion();
+    onReplyPosted?.(result.value, replyingTo?.id ?? null);
+    APISessionCache.invalidateDiscussionDetail(id);
+    void revalidateDiscussion();
     onAfterReplyPosted?.();
   };
 
@@ -156,7 +159,7 @@ function useDiscussionDetailData({
           targetAuthorId: r.author.id,
         })
       }
-      onReplyChanged={refreshDiscussion}
+      onReplyChanged={revalidateDiscussion}
     />
   );
 

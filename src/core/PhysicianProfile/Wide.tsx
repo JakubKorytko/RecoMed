@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import PhysicianBio from '#app/PhysicianProfile/PhysicianBio';
 import PhysicianContent from '#app/PhysicianProfile/PhysicianContent';
@@ -103,8 +104,9 @@ function PhysicianProfileWide({
 
           <ScrollView
             style={styles.wideRightListScroll}
+            showsVerticalScrollIndicator
+            scrollBarPadding={16}
             contentContainerStyle={styles.wideRightListScrollContent}
-            showsVerticalScrollIndicator={false}
           >
             <PhysicianContent
               activeTab={activeTab}

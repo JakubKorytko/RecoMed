@@ -6,7 +6,11 @@ import styles from '#app/Cases/CaseComments/styles';
 import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, callAPI, APISessionCache } from '@api';
+import {
+  useOptionalMeasuredRepliesExpandRegistry,
+  caseRepliesExpandKey,
+} from '@src/context/MeasuredRepliesExpandRegistry';
 import { useModal } from '@src/context/ModalContext';
 import type { CommentInputProps } from '#app/Cases/CaseComments/types';
 import type { URLParamsWithID } from '@src/types/misc';
@@ -19,6 +23,7 @@ function CommentInput({
   const { id } = useLocalSearchParams<URLParamsWithID>();
   const { colors } = useTheme();
   const { showModal } = useModal();
+  const expandRegistry = useOptionalMeasuredRepliesExpandRegistry();
   const { content } = useContent();
   const composerBottomPadding = useComposerBottomPadding();
   const [newComment, setNewComment] = useState('');
@@ -62,10 +67,16 @@ function CommentInput({
       return;
     }
 
+    APISessionCache.invalidateCaseDetail(id);
     const created = result.value;
+    const parentId =
+      created.parent ?? (replyingTo ? Number(replyingTo.id) : null);
+    if (parentId !== null) {
+      expandRegistry?.set(caseRepliesExpandKey(id, parentId), true);
+    }
     setNewComment('');
     clearReplyingTo();
-    await onCommentPosted?.({ commentId: created.id });
+    onCommentPosted?.({ commentId: created.id, comment: created });
   };
 
   return (

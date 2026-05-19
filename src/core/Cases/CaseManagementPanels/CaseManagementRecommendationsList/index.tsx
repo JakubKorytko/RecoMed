@@ -1,5 +1,6 @@
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
+import ScrollView from '@components/ScrollView';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -69,6 +70,7 @@ function CaseManagementRecommendationsList({
           <ScrollView
             style={styles.sectionList}
             nestedScrollEnabled
+            scrollBarPadding={16}
             showsVerticalScrollIndicator
           >
             {finalRecommendations.map((item) => (
@@ -104,6 +106,7 @@ function CaseManagementRecommendationsList({
         </Text>
         {aiDraftRecommendations.length > 0 ? (
           <ScrollView
+            scrollBarPadding={16}
             style={styles.sectionList}
             nestedScrollEnabled
             showsVerticalScrollIndicator
@@ -167,6 +170,7 @@ function CaseManagementRecommendationsList({
           <ScrollView
             style={styles.sectionList}
             nestedScrollEnabled
+            scrollBarPadding={16}
             showsVerticalScrollIndicator
           >
             {doctorDraftRecommendations.map((item) => (

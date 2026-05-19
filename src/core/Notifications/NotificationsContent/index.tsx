@@ -1,13 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useState } from 'react';
-import {
-  FlatList,
-  RefreshControl,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { RefreshControl, Text, TouchableOpacity, View } from 'react-native';
 import { useAppRouter } from '@navigation';
+import FlatList from '@components/FlatList';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
 import EmptyState from '@components/EmptyState';
@@ -24,6 +19,7 @@ import {
   countUnreadNotifications,
   getNotificationRoute,
 } from '#app/Notifications/route';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { NotificationListItem, NotificationsContentProps } from './types';
 
@@ -43,6 +39,7 @@ function NotificationsContent({
     refresh: refetchNotifications,
   } = useAPI('notifications$getNotifications', { placeholder: [] });
   const [refreshing, setRefreshing] = useState(false);
+  const { isWide } = useResponsiveLayout();
 
   useEffect(() => {
     setNotifications(APINotifications);
@@ -162,6 +159,7 @@ function NotificationsContent({
       >
         <FlatList
           style={styles.listWrapper}
+          showsVerticalScrollIndicator={isWide}
           data={notifications}
           keyExtractor={(item) => item.id.toString()}
           renderItem={({ item }) => (
@@ -173,7 +171,6 @@ function NotificationsContent({
             />
           )}
           contentContainerStyle={styles.listContent}
-          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}

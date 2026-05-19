@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { useAppRouter } from '@navigation';
-import { APIStatus, callAPI, useAPI } from '@api';
+import { APIStatus, callAPI, APISessionCache, useAPI } from '@api';
 import CategorySelector from '#app/DiscussionNew/CategorySelector';
 import ContentField from '#app/DiscussionNew/ContentField';
 import GuidelinesCard from '#app/DiscussionNew/GuidelinesCard';
@@ -148,7 +148,8 @@ function NewDiscussionScreen() {
       return;
     }
 
-    const destId = editId ?? result.value.id;
+    const destId = String(editId ?? result.value.id);
+    APISessionCache.invalidateDiscussionData(destId);
     router.replace(`/discussion/${destId}`);
   };
 

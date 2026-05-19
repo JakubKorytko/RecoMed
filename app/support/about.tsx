@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, StyleSheet, ScrollView, Linking } from 'react-native';
+import { View, StyleSheet, Linking } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
 import { APIStatus, useAPI } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
@@ -51,7 +52,8 @@ function AboutScreen() {
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={isWide}
+        scrollBarPadding={12}
       >
         <HeroSection />
 

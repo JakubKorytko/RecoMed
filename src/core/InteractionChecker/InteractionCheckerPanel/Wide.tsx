@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import Button from '@components/Button';
 import InfoBanner from '@components/InfoBanner';
 import SearchSection from '#app/InteractionChecker/SearchSection';
@@ -77,11 +78,14 @@ function InteractionCheckerWide({
 
       <ScrollView
         style={styles.scrollView}
+        showsVerticalScrollIndicator
+        scrollBarTrackInset={{
+          bottom: 28,
+        }}
         contentContainerStyle={[
           styles.scrollContent,
           embedded ? styles.scrollContentEmbedded : null,
         ]}
-        showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
         <SearchSection

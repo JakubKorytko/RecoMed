@@ -1,5 +1,6 @@
 import React from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import { APIStatus } from '@api';
 import ProfileHeader from '#app/Profile/ProfileHeader';
@@ -74,7 +75,6 @@ function ProfileWide({
             <ScrollView
               style={styles.rightScrollView}
               contentContainerStyle={styles.rightScrollContent}
-              showsVerticalScrollIndicator={false}
             >
               <ApiStatusView
                 status={safeUser ? APIStatus.success : userStatus}

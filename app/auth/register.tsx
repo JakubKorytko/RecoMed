@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { KeyboardAwareScrollView } from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI } from '@api';
 import Storage from '@src/Storage';
@@ -8,6 +7,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { buildRequiredFieldErrors } from '#app/Auth/validation';
 import RegisterForm from '#app/Auth/RegisterForm';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import type { RegisterFieldErrors } from '#app/Auth/RegisterForm/types';
 
 function RegisterScreen() {

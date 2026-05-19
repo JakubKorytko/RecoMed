@@ -1,15 +1,15 @@
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { KeyboardAwareScrollView } from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
-import { APIStatus, callAPI, persistAuthToken } from '@api';
+import { APIStatus, callAPI, AuthSession } from '@api';
 import AuthPreferencesBar from '@components/AuthPreferencesBar';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { buildRequiredFieldErrors } from '#app/Auth/validation';
 import LoginForm from '#app/Auth/LoginForm';
 import { useDataBank } from '@src/context/DataBankContext';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import type { LoginFieldErrors } from '#app/Auth/LoginForm/types';
 import type { LoginParams } from '#app/Auth/types';
 
@@ -85,7 +85,7 @@ function LoginScreen() {
       result.value !== null &&
       Boolean(result.value.token);
     if (loginSucceeded && result.value) {
-      await persistAuthToken(result.value.token);
+      await AuthSession.persistAuthToken(result.value.token);
       await refreshCurrentUser();
       router.replace('/(tabs)');
       setSubmitting(false);

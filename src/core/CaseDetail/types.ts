@@ -1,6 +1,7 @@
 import type { APIStatusValue, APITypes } from '@api';
 import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
+import type { ScrollViewRef } from '@components/ScrollView/types';
 
 type CaseDetailViewProps = {
   caseData: APITypes.Cases.MedicalCase;
@@ -13,11 +14,33 @@ type CaseDetailViewProps = {
   setSelectedImage: (image: APITypes.Cases.CaseImage | null) => void;
   setReportTarget: (target: ReportTarget | null) => void;
   refreshCase: () => Promise<void>;
+  revalidateCase: () => Promise<void>;
   refreshRecommendations: () => Promise<void>;
   onApproveRecommendation: (recommendationId: number) => Promise<void>;
   onStateTransition: (toState: APITypes.Cases.CaseStatus) => Promise<void>;
   onOpenRecommendations: () => void;
-  onCommentPosted?: (payload?: { commentId: number }) => Promise<void>;
+  onCommentPosted?: (payload: {
+    commentId: number;
+    comment: APITypes.Cases.CaseComment;
+  }) => void;
+  setThreadScrollView?: (scrollView: ScrollViewRef | null) => void;
+  onThreadScroll?: (offsetY: number) => void;
 };
 
-export type { CaseDetailViewProps };
+type CaseDetailScreenData = {
+  caseStatus: APIStatusValue;
+  caseViewProps: CaseDetailViewProps | null;
+  scrollView: ScrollViewRef | null;
+  setScrollView: (scrollView: ScrollViewRef | null) => void;
+  getScrollOffset: () => number;
+  onScrollOffsetChange: (offsetY: number) => void;
+  postScrollCommentId: number | null;
+  clearPostScrollComment: () => void;
+};
+
+type CommentPostedPayload = {
+  commentId: number;
+  comment: APITypes.Cases.CaseComment;
+};
+
+export type { CaseDetailViewProps, CaseDetailScreenData, CommentPostedPayload };

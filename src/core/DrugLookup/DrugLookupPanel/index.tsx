@@ -1,12 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import {
-  Linking,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Linking, Text, TouchableOpacity, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
 import EmptyState from '@components/EmptyState';
 import LoadingSpinner from '@components/LoadingSpinner';
@@ -136,11 +131,14 @@ function DrugLookupPanel({
 
       <ScrollView
         style={styles.scrollView}
+        showsVerticalScrollIndicator
+        scrollBarTrackInset={{
+          bottom: 28,
+        }}
         contentContainerStyle={[
           styles.scrollContent,
           embedded ? styles.scrollContentEmbedded : null,
         ]}
-        showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
         <View style={styles.searchContainer}>

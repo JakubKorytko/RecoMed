@@ -23,7 +23,6 @@ function Recommendation(props: RecommendationProps) {
   const { colors } = useTheme();
   const { content } = useContent();
   const { currentUser } = useDataBank();
-
   const canApprove = isRecommendationApprover({
     role: currentUser?.role,
     currentUserId: currentUser?.id,
@@ -74,7 +73,6 @@ function Recommendation(props: RecommendationProps) {
               variant="primary"
               size="md"
               disabled={!isAdmin && approvalBlockedByWarning}
-              style={styles.actionButton}
             />
           ) : null}
           {canManage ? (
@@ -86,7 +84,6 @@ function Recommendation(props: RecommendationProps) {
                 }}
                 variant="outline"
                 size="md"
-                style={styles.actionButton}
               />
               <Button
                 title={content('common.delete')}
@@ -95,7 +92,6 @@ function Recommendation(props: RecommendationProps) {
                 }}
                 variant="outline"
                 size="md"
-                style={styles.actionButton}
               />
             </>
           ) : null}

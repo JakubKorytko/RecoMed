@@ -1,6 +1,7 @@
 import React, { useCallback, useLayoutEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { View } from 'react-native';
 import ApiStatusView from '@components/ApiStatusView';
+import FlatList from '@components/FlatList';
 import ChatEmptyState from '#app/Chat/ChatEmptyState';
 import ChatMessageItem from '#app/Chat/ChatMessageItem';
 import {
@@ -11,6 +12,7 @@ import {
   messageNeedsDateHeader,
   messagesListFingerprint,
 } from '#app/Chat/ChatMessages/helpers';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { ListRenderItemInfo } from 'react-native';
 import type { ChatListModel, ChatMessagesProps } from './types';
@@ -25,6 +27,7 @@ function ChatMessages({
   const [listModel, setListModel] = useState<ChatListModel>(() =>
     buildListModel(messages),
   );
+  const { isWide } = useResponsiveLayout();
 
   useLayoutEffect(() => {
     const nextFp = messagesListFingerprint(messages);
@@ -77,6 +80,8 @@ function ChatMessages({
         </View>
       ) : (
         <FlatList
+          scrollBarPadding={16}
+          showsVerticalScrollIndicator={isWide}
           inverted
           data={listModel.inverted}
           initialNumToRender={Math.min(
@@ -92,7 +97,6 @@ function ChatMessages({
           renderItem={renderItem}
           removeClippedSubviews={false}
           contentContainerStyle={styles.messagesList}
-          showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         />
       )}

@@ -31,7 +31,7 @@ function useChatThreadResources(
   const {
     value: messagesFromApi,
     status: messagesFromApiStatus,
-    refresh: refreshMessages,
+    revalidate: revalidateMessages,
   } = useAPI('messages$getMessages', {
     weak: true,
     placeholder: [],
@@ -88,8 +88,8 @@ function useChatThreadResources(
     if (!DataPreserve.shouldSuppressMountRefetch()) {
       return;
     }
-    void refreshMessages();
-  }, [isNewChat, existingConversationId, refreshMessages]);
+    void revalidateMessages();
+  }, [isNewChat, existingConversationId, revalidateMessages]);
 
   const effectiveConversation = conversation ?? conversationFromApi ?? null;
 

@@ -19,8 +19,11 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
     marginBottom: Sizes.spacing.xs,
   },
-  cancelButton: {
-    marginTop: Sizes.spacing.sm,
+  buttonRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: Sizes.spacing.sm,
   },
   input: {
     borderWidth: 1,

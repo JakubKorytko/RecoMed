@@ -83,11 +83,11 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.xs,
   },
   row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
     gap: Sizes.spacing.sm,
     marginTop: Sizes.spacing.md,
-  },
-  actionButton: {
-    width: '100%',
   },
 });
 

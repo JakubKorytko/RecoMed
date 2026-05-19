@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   wideRightListScrollContent: {
-    paddingBottom: Sizes.spacing.xxxl,
+    paddingBottom: Sizes.spacing.lg,
     paddingHorizontal: Sizes.spacing.md,
   },
   errorContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },

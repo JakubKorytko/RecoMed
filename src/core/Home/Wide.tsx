@@ -1,5 +1,6 @@
 import React from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
@@ -74,8 +75,9 @@ function HomeWide({
     wideRightContent = (
       <ScrollView
         style={styles.feedScroll}
+        showsVerticalScrollIndicator={true}
+        scrollBarTrackInset={{ bottom: 56 }}
         contentContainerStyle={styles.feedScrollContent}
-        showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

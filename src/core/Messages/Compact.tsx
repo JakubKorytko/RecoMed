@@ -1,5 +1,6 @@
 import React from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import ConversationsView from '#app/Community/ConversationsView';
 import OnlinePhysicians from '#app/Community/OnlinePhysicians';
@@ -31,7 +32,6 @@ function MessagesCompact({
     <ScrollView
       style={styles.scrollView}
       contentContainerStyle={styles.scrollContent}
-      showsVerticalScrollIndicator={false}
       refreshControl={
         <RefreshControl
           refreshing={refreshing}

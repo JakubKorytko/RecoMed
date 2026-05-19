@@ -3,7 +3,8 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { StrictMode } from 'react';
-import { KeyboardProvider } from '@components/KeyboardAvoidingView';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { APIStatus } from '@api';
 import ThemeProvider, { useTheme } from '@src/context/ThemeContext';
 import ModalProvider from '@src/context/ModalContext';
@@ -26,7 +27,7 @@ function RootLayoutContent() {
   const invokeModal = useDevSettingsModal();
   useShortcut(['ctrl', 'd'], invokeModal);
   const isAuthenticated =
-    currentUserStatus === APIStatus.success && currentUser != null;
+    currentUserStatus === APIStatus.success && currentUser !== null;
   const isAuthScreen =
     pathname === '/auth/login' ||
     pathname === '/auth/register' ||
@@ -199,27 +200,32 @@ function RootLayoutContent() {
 
 function RootLayout() {
   return (
-    <SafeAreaProvider>
-      <KeyboardProvider>
-        <StrictMode>
-          <ContentProvider>
-            <DataBankProvider>
-              <ThemeProvider>
-                <NotificationsDrawerProvider>
-                  <ModalProvider>
-                    <RootLayoutContent />
-                  </ModalProvider>
-                </NotificationsDrawerProvider>
-              </ThemeProvider>
-            </DataBankProvider>
-          </ContentProvider>
-        </StrictMode>
-      </KeyboardProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={styles.root}>
+      <SafeAreaProvider>
+        <KeyboardProvider>
+          <StrictMode>
+            <ContentProvider>
+              <DataBankProvider>
+                <ThemeProvider>
+                  <NotificationsDrawerProvider>
+                    <ModalProvider>
+                      <RootLayoutContent />
+                    </ModalProvider>
+                  </NotificationsDrawerProvider>
+                </ThemeProvider>
+              </DataBankProvider>
+            </ContentProvider>
+          </StrictMode>
+        </KeyboardProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
   container: {
     flex: 1,
   },

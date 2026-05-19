@@ -1,6 +1,7 @@
 import React from 'react';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import Button from '@components/Button';
 import SearchBar from '@components/SearchBar';
@@ -81,7 +82,8 @@ function CommunityWide({
       <ScrollView
         style={styles.wideScrollView}
         contentContainerStyle={styles.wideScrollContent}
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={true}
+        scrollBarTrackInset={{ bottom: 56 }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}

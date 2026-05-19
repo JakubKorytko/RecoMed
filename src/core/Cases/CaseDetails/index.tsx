@@ -16,7 +16,7 @@ import CaseManagementPanels from '#app/CaseDetail/CaseManagementPanels';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
-import { APIStatus, callAPI, useAPI } from '@api';
+import { APIStatus, callAPI, APISessionCache, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import CaseComments from '#app/Cases/CaseComments';
 import { countCaseComments } from '#app/Cases/CasesList/helpers';
@@ -91,6 +91,7 @@ function CaseDetails({
       body: { recommendationId },
     });
     if (result.status === APIStatus.success) {
+      APISessionCache.invalidateCaseData(String(caseData.id));
       await refreshRecommendations();
       return;
     }
@@ -109,6 +110,7 @@ function CaseDetails({
       body: { toState },
     });
     if (result.status === APIStatus.success) {
+      APISessionCache.invalidateCaseData(String(caseData.id));
       await refreshCase();
       await refreshHistory();
       return;
