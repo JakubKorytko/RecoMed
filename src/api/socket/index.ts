@@ -1,5 +1,5 @@
-import DjangoTransform from '@api/transformer';
 import { JSONParse } from '@src/utils/parsers';
+import DjangoTransform from '@api/helpers/transformer';
 import type { SocketPayload, SocketPayloadTransformed } from './types';
 
 function parseEventData({ data }: MessageEvent): SocketPayloadTransformed {

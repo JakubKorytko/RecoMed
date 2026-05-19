@@ -1,6 +1,6 @@
 import APIOptions from '@api/APIOptions';
 import type { KeyAsString, Simplify } from 'type-fest';
-import type { ApiOptionsMap } from './APIWrappers.types';
+import type { ApiOptionsMap } from './types/APIWrappers.types';
 
 type OptKeys<T extends Record<string, unknown>> = Record<
   `opt${KeyAsString<T>}`,

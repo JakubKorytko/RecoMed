@@ -1,0 +1,202 @@
+// ============ User API ============
+import { Auth } from '@api/APIWrappers';
+import APISessionCache from '@api/cache';
+import bindRoutes from '@api/helpers/bindRoutes';
+import AuthSession from '@api/helpers/authSession';
+import type { API } from '@api/types/internal.types';
+import type {
+  ChangePasswordRequest,
+  DeleteAccountRequest,
+  PasswordResetConfirmRequest,
+  PasswordResetRequest,
+} from './models/request.types';
+import type {
+  User,
+  ActiveSession,
+  UserBanEvent,
+  UserRoleChangeEvent,
+} from './models';
+import type { BanDuration } from '#app/Moderation/shared.types';
+import type { UserRole } from './models/types';
+
+const publicRoutes = {
+  register: '/users/register/',
+  login: '/users/login/',
+  getUserById: '/users/:userId/',
+  getAllPhysicians: '/users/physicians/',
+  searchPhysicians: '/users/search/?q=:query',
+} as const;
+
+const authRoutes = {
+  getCurrentUser: '/users/current/',
+  getActiveSessions: '/users/active_sessions/',
+  updateProfile: '/users/update_profile/',
+  completeProfile: '/users/complete_profile/',
+  profileStatus: '/users/profile_status/',
+  changePassword: '/users/account/password/',
+  resetPasswordRequest: '/users/reset-password/',
+  resetPasswordConfirm: '/users/reset-password/confirm/',
+  deleteAccount: '/users/account/',
+  createWebSocketTicket: '/users/ws-ticket/',
+  toggleFollow: '/users/:userId/toggle_follow/',
+  blockUser: '/users/:userId/block_user/',
+  unblockUser: '/users/:userId/block_user/',
+  blockedUsers: '/users/blocked_users/',
+  changeUserRole: '/users/:userId/change_role/',
+  banUser: '/users/:userId/ban_user/',
+  unbanUser: '/users/:userId/unban_user/',
+  banHistory: '/users/ban_history/',
+  roleChangeHistory: '/users/role_change_history/',
+  getRecentSearches: '/users/recent_searches/',
+  removeRecentSearch: '/users/recent_searches/?query=:query',
+  logout: '/users/logout/',
+} as const;
+
+const routes = bindRoutes({
+  ...publicRoutes,
+  ...authRoutes,
+});
+
+const transforms = {
+  register: (data: { user: User; token: string } | null) => {
+    if (data?.token) {
+      void AuthSession.persistAuthToken(data.token);
+    }
+    return data;
+  },
+  login: (data: { user: User; token: string } | null) => {
+    if (data?.token) {
+      void AuthSession.persistAuthToken(data.token);
+    }
+    return data;
+  },
+  getCurrentUser: (data: User | null) => {
+    return data;
+  },
+  updateProfile: (data: User | null) => {
+    return data;
+  },
+  completeProfile: (data: User | null) => {
+    return data;
+  },
+};
+
+// Auth required endpoints
+const authApi = Auth({
+  $getCurrentUser: routes.getCurrentUser.get<User>(transforms.getCurrentUser),
+
+  $updateProfile: routes.updateProfile.patch<Partial<User>, User>(
+    transforms.updateProfile,
+  ),
+
+  $completeProfile: routes.completeProfile.post<Partial<User>, User>(
+    transforms.completeProfile,
+  ),
+
+  $profileStatus: routes.profileStatus.get<{
+    isProfileComplete: boolean;
+    missingFields: string[];
+  }>(),
+
+  $getActiveSessions: routes.getActiveSessions.get<ActiveSession[]>(),
+
+  $getRecentSearches: routes.getRecentSearches.get<string[]>(),
+  $saveRecentSearch: routes.getRecentSearches.post<
+    { query: string },
+    string[]
+  >(),
+  $removeRecentSearch: routes.removeRecentSearch.delete<undefined, string[]>(),
+  $clearRecentSearches: routes.getRecentSearches.delete<undefined, string[]>(),
+
+  $toggleFollow: routes.toggleFollow.post<
+    undefined,
+    { following: boolean; targetId: number }
+  >(),
+  $blockUser: routes.blockUser.post<
+    undefined,
+    { blocked: boolean; targetId: number; created: boolean }
+  >(),
+  $unblockUser: routes.unblockUser.delete<
+    undefined,
+    { blocked: boolean; targetId: number; removed: boolean }
+  >(),
+  $getBlockedUsers: routes.blockedUsers.get<User[]>(),
+
+  $changeUserRole: routes.changeUserRole.patch<{ role: UserRole }, User>(),
+  $banUser: routes.banUser.patch<
+    {
+      duration: BanDuration;
+      reason: string;
+      category?: string;
+    },
+    User
+  >(),
+  $unbanUser: routes.unbanUser.patch<undefined, User>(),
+  $getRoleChangeHistory: routes.roleChangeHistory.get<UserRoleChangeEvent[]>(),
+  $getBanHistory: routes.banHistory.get<UserBanEvent[]>(),
+
+  $logout: routes.logout.post<undefined, { message: string }>(),
+  $changePassword: routes.changePassword.patch<
+    ChangePasswordRequest,
+    { status: string }
+  >(),
+  $resetPasswordRequest: routes.resetPasswordRequest.post<
+    PasswordResetRequest,
+    { status: string }
+  >(),
+  $resetPasswordConfirm: routes.resetPasswordConfirm.post<
+    PasswordResetConfirmRequest,
+    { status: string }
+  >(),
+  $deleteAccount: routes.deleteAccount.delete<
+    DeleteAccountRequest,
+    { status: string }
+  >(),
+  $createWebSocketTicket: routes.createWebSocketTicket.post<
+    undefined,
+    { ticket: string; expiresAt: string }
+  >(),
+}) satisfies API;
+
+// Public endpoints (no auth required)
+const publicApi = {
+  $register: routes.register.post<
+    {
+      username: string;
+      password: string;
+      passwordConfirm: string;
+      email: string;
+    },
+    { user: User; token: string }
+  >(transforms.register),
+
+  $login: routes.login.post<
+    { username: string; password: string },
+    { user: User; token: string }
+  >(transforms.login),
+
+  $getUserById: routes.getUserById.get<User>(),
+
+  $getAllPhysicians: routes.getAllPhysicians.get<User[]>(),
+
+  $searchPhysicians: routes.searchPhysicians.get<User[]>(),
+};
+
+const logoutAndClearSession = async (
+  args: Parameters<typeof authApi.$logout>[0],
+  options?: RequestInit,
+) => {
+  const response = await authApi.$logout(args, options);
+  await AuthSession.clearAuthToken();
+  APISessionCache.clearSessionCache();
+  return response;
+};
+
+const userApi = {
+  ...authApi,
+  $logout: logoutAndClearSession,
+  ...publicApi,
+} as const satisfies API;
+
+export default userApi;
+export type * as UserTypes from './models';

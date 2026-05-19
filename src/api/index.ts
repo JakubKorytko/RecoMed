@@ -1,10 +1,17 @@
 export { default as callAPI } from './callAPI';
-export { default as useAPI } from './useAPI';
-export { default as APIStatus } from './status';
-export { default as ImageUploader } from './uploads/images';
+export { default as useAPI } from './hooks/useAPI';
+export { default as useRevalidateOnFocus } from './hooks/useRevalidateOnFocus';
+export type {
+  APIHookReturn,
+  APIHookReturnWithPlaceholder,
+} from './types/useAPI.types';
+export type { KeepFetchedDataOption } from './types/internal.types';
+export { default as APIStatus } from './APIStatus';
+export { default as ImageUploader } from './endpoints/uploads/images';
 export { default as SocketUtils } from './socket';
-export { persistAuthToken, getAuthToken } from './authSession';
-export * as DataPreserve from './fetchedDataPreserve';
-export type { APIStatusValue } from './status';
-export type { APIValue, APIResult } from './apiTypes';
-export type * as APITypes from './types';
+export { default as AuthSession } from './helpers/authSession';
+export { default as DataPreserve } from './helpers/fetchedDataPreserve';
+export { default as APISessionCache } from './cache';
+export type { APIStatusValue } from './APIStatus';
+export type { APIValue, APIResult } from './types/apiTypes';
+export type * as APITypes from './endpoints/types';

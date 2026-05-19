@@ -1,0 +1,11 @@
+import type { UserTypes } from '@api/endpoints/user';
+
+interface DiscussionReplyRevision {
+  id: number;
+  previousContent: string;
+  newContent: string;
+  editor: UserTypes.User;
+  createdAt: string;
+}
+
+export default DiscussionReplyRevision;

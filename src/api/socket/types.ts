@@ -1,11 +1,12 @@
-import type { DjangoOriginalValue } from '@api/internal.types';
-import type { APITypes } from '@api';
+import type { DjangoOriginalValue } from '@api/types/internal.types';
+import type { MessagesTypes } from '@api/endpoints/messages';
+import type { NotificationsTypes } from '@api/endpoints/notifications';
 
 type SocketAckStatus = 'accepted' | 'rate_limited';
 
 type MessageSocketPayload = {
   type: 'message';
-  message: APITypes.Messages.Message;
+  message: MessagesTypes.Message;
 };
 
 type TypingSocketPayload = {
@@ -16,7 +17,7 @@ type TypingSocketPayload = {
 
 type ConnectedSocketPayload = {
   type: 'connected';
-  recent_messages: APITypes.Messages.Message[];
+  recent_messages: MessagesTypes.Message[];
 };
 
 type AckSocketPayload = {
@@ -28,7 +29,7 @@ type AckSocketPayload = {
 
 type NotificationSocketPayload = {
   type: 'notification';
-  notification: APITypes.Notifications.Notification;
+  notification: NotificationsTypes.Notification;
   unread_count: number;
 };
 

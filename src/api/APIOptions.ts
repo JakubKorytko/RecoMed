@@ -1,4 +1,4 @@
-import type { APIEndpointOptions } from '@api/internal.types';
+import type { APIEndpointOptions } from './types/internal.types';
 
 const APIOptions = {
   AuthGuard: {
