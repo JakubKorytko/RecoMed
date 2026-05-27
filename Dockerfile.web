@@ -1,0 +1,37 @@
+# Static Expo web export. Serves dist/ with `serve`.
+#
+#   docker compose -f docker-compose.web.yml build
+#   docker compose -f docker-compose.web.yml up -d
+
+FROM node:20-alpine AS build
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY . .
+
+ARG EXPO_PUBLIC_API_BASE_URL=https://staging.example.com/api
+ARG EXPO_PUBLIC_REGISTRATION_ENABLED=false
+ARG EXPO_PUBLIC_PASSWORD_RESET_ENABLED=false
+ARG EXPO_PUBLIC_ENV=staging
+
+ENV EXPO_PUBLIC_API_BASE_URL=$EXPO_PUBLIC_API_BASE_URL \
+    EXPO_PUBLIC_REGISTRATION_ENABLED=$EXPO_PUBLIC_REGISTRATION_ENABLED \
+    EXPO_PUBLIC_PASSWORD_RESET_ENABLED=$EXPO_PUBLIC_PASSWORD_RESET_ENABLED \
+    EXPO_PUBLIC_ENV=$EXPO_PUBLIC_ENV
+
+RUN npx expo export --platform web
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+RUN npm install -g serve@14.2.4
+
+COPY --from=build /app/dist ./dist
+
+EXPOSE 8080
+
+CMD ["serve", "-s", "dist", "-l", "8080"]

@@ -1,5 +1,6 @@
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useAPI } from '@api';
+import Storage from '@src/Storage';
 import type { DataBankContextType, DataBankProviderProps } from './types';
 
 const DataBankContext = createContext<DataBankContextType | undefined>(
@@ -7,11 +8,33 @@ const DataBankContext = createContext<DataBankContextType | undefined>(
 );
 
 const DataBankProvider = ({ children }: DataBankProviderProps) => {
+  const [hasStoredToken, setHasStoredToken] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const loadTokenState = async () => {
+      const token = await Storage.getItem(Storage.keys.authToken);
+      setHasStoredToken(Boolean(token));
+    };
+    void loadTokenState();
+  }, []);
+
   const {
     value: currentUser,
     status: currentUserStatus,
-    refresh: refreshCurrentUser,
-  } = useAPI('user$getCurrentUser');
+    refresh: refreshCurrentUserFromApi,
+  } = useAPI('user$getCurrentUser', {
+    skip: hasStoredToken !== true,
+  });
+
+  const refreshCurrentUser = async () => {
+    const token = await Storage.getItem(Storage.keys.authToken);
+    const hasToken = Boolean(token);
+    setHasStoredToken(hasToken);
+    if (!hasToken) {
+      return;
+    }
+    await refreshCurrentUserFromApi();
+  };
 
   return (
     <DataBankContext.Provider

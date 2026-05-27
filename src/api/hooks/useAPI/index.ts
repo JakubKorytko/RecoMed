@@ -53,7 +53,7 @@ function useAPI<const T extends keyof APIMethods>(
   ...args: [options?: APIHookOptions<T>]
 ) {
   const resolvedOptions = (args[0] ?? {}) as APIHookOptions<T>;
-  const { weak, ...requestParams } = resolvedOptions;
+  const { weak, skip, ...requestParams } = resolvedOptions;
   const paramsKey = getParamsKey(requestParams);
   const sessionCacheKey = APISessionCache.buildSessionCacheKey(
     api,
@@ -87,6 +87,7 @@ function useAPI<const T extends keyof APIMethods>(
       sessionCachedOnMount,
       sessionCacheKey,
       weak,
+      skip,
       requestParams,
       placeholder,
     }),
@@ -144,6 +145,7 @@ function useAPI<const T extends keyof APIMethods>(
     const run = createFetchRun({
       api,
       weak,
+      skip,
       placeholder,
       getRequestParams: () => requestParamsRef.current,
       setData,
@@ -165,7 +167,7 @@ function useAPI<const T extends keyof APIMethods>(
     }
 
     startFetch();
-  }, [api, paramsKey, placeholder, weak]);
+  }, [api, paramsKey, placeholder, skip, weak]);
 
   return {
     value: data.value,

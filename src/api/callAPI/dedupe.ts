@@ -1,3 +1,5 @@
+import isDeployedEnvironment from '@src/utils/deployment';
+
 /** How long to reuse a settled result for identical in-flight keys. */
 const CALL_API_DEDUP_WINDOW_MS = 500;
 
@@ -45,7 +47,9 @@ const dedupeCallAPI = <T>(
 ): Promise<T> => {
   const cached = dedupeCache.get(key);
   if (cached) {
-    console.log(`[callAPI] deduped: ${key}`);
+    if (!isDeployedEnvironment()) {
+      console.log(`[callAPI] deduped: ${key}`);
+    }
     return cached.promise as Promise<T>;
   }
 

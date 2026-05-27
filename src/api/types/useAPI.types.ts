@@ -5,6 +5,7 @@ import type { APIParams, APIValue } from './apiTypes';
 
 type APIHookBaseOptions<T extends keyof APIMethods> = APIParams<T> & {
   weak?: false | undefined;
+  skip?: boolean;
 };
 
 type APIHookBaseOptionsWithPlaceholder<T extends keyof APIMethods> =
@@ -17,6 +18,7 @@ type WeakAPIHookOptions<T extends keyof APIMethods> = WithUndefined<
   APIParams<T>
 > & {
   weak: true;
+  skip?: boolean;
 };
 
 type WeakAPIHookOptionsWithPlaceholder<T extends keyof APIMethods> =

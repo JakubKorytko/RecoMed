@@ -13,13 +13,10 @@ import type {
 import type { ContentObject, LikesObject } from '@api/types/request.types';
 import type { API, PaginatedResponse } from '@api/types/internal.types';
 
-const publicRoutes = {
+const authRoutes = {
   getAllDiscussions: '/discussions/',
   getDiscussionById: '/discussions/:discussionId/',
   getDiscussionsByCategory: '/discussions/by_category/?category=:category',
-} as const;
-
-const authRoutes = {
   getMyDiscussions: '/discussions/my_discussions/',
   createDiscussion: '/discussions/',
   updateDiscussion: '/discussions/:discussionId/',
@@ -35,7 +32,6 @@ const authRoutes = {
 } as const;
 
 const routes = bindRoutes({
-  ...publicRoutes,
   ...authRoutes,
 });
 
@@ -58,8 +54,17 @@ const transforms = {
   likeDiscussion: (data: LikesObject | null) => data,
 };
 
-// Auth required endpoints
 const authApi = Auth({
+  $getAllDiscussions: routes.getAllDiscussions.get<
+    PaginatedResponse<Discussion>,
+    Discussion[]
+  >(transforms.getAllDiscussions),
+
+  $getDiscussionById: routes.getDiscussionById.get<Discussion>(),
+
+  $getDiscussionsByCategory:
+    routes.getDiscussionsByCategory.get<Discussion[]>(),
+
   $getMyDiscussions: routes.getMyDiscussions.get<Discussion[]>(),
 
   $createDiscussion: routes.createDiscussion.post<
@@ -126,23 +131,7 @@ const authApi = Auth({
   }>(),
 }) satisfies API;
 
-// Public endpoints (no auth required)
-const publicApi = {
-  $getAllDiscussions: routes.getAllDiscussions.get<
-    PaginatedResponse<Discussion>,
-    Discussion[]
-  >(transforms.getAllDiscussions),
-
-  $getDiscussionById: routes.getDiscussionById.get<Discussion>(),
-
-  $getDiscussionsByCategory:
-    routes.getDiscussionsByCategory.get<Discussion[]>(),
-};
-
-const discussionsApi = {
-  ...authApi,
-  ...publicApi,
-} satisfies API;
+const discussionsApi = authApi satisfies API;
 
 export default discussionsApi;
 export type * as DiscussionsTypes from './models';

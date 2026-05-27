@@ -38,7 +38,7 @@ const values = {
     drugCategories: process.env.EXPO_PUBLIC_BETA_DRUG_CATEGORIES,
     boldStatements: process.env.EXPO_PUBLIC_BETA_BOLD_STATEMENTS,
   },
-  env: process.env.ENV || 'development',
+  env: process.env.EXPO_PUBLIC_ENV || process.env.ENV || 'development',
   teamMembers: [{ name: 'Jakub Korytko', role: 'Application developer' }],
   managerRoles: new Set(managerRoles),
   roles: [...managerRoles, 'moderator', 'support_staff'],

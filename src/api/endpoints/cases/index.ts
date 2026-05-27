@@ -23,16 +23,13 @@ import type { API, PaginatedResponse } from '@api/types/internal.types';
 import type { AddCommentResponse, LikesObject } from '@api/types/request.types';
 import type { RecommendationCreatedBy } from './models/types';
 
-const publicRoutes = {
+const authRoutes = {
   getAllCases: '/cases/',
   getCaseById: '/cases/:caseId/',
   getUrgentCases: '/cases/urgent/',
   getDoctorQueue: '/cases/doctor_queue/',
   getCasesBySpecialization:
     '/cases/by_specialization/?specialization=:specialization',
-} as const;
-
-const authRoutes = {
   getMyCases: '/cases/my_cases/',
   createCase: '/cases/',
   updateCase: '/cases/:caseId/',
@@ -58,7 +55,6 @@ const authRoutes = {
 } as const;
 
 const routes = bindRoutes({
-  ...publicRoutes,
   ...authRoutes,
 });
 
@@ -80,8 +76,21 @@ const transforms = {
   likeCase: (data: LikesObject | null) => data,
 };
 
-// Auth required endpoints
 const authApi = Auth({
+  $getAllCases: routes.getAllCases.get<
+    PaginatedResponse<MedicalCase>,
+    MedicalCase[]
+  >(transforms.getAllCases),
+
+  $getCaseById: routes.getCaseById.get<MedicalCase>(),
+
+  $getUrgentCases: routes.getUrgentCases.get<MedicalCase[]>(),
+
+  $getDoctorQueue: routes.getDoctorQueue.get<MedicalCase[]>(),
+
+  $getCasesBySpecialization:
+    routes.getCasesBySpecialization.get<MedicalCase[]>(),
+
   $getMyCases: routes.getMyCases.get<MedicalCase[]>(),
 
   $createCase: routes.createCase.post<CreateCaseRequest, MedicalCase>(),
@@ -197,27 +206,7 @@ const authApi = Auth({
   }>(),
 }) satisfies API;
 
-// Public endpoints (no auth required)
-const publicApi = {
-  $getAllCases: routes.getAllCases.get<
-    PaginatedResponse<MedicalCase>,
-    MedicalCase[]
-  >(transforms.getAllCases),
-
-  $getCaseById: routes.getCaseById.get<MedicalCase>(),
-
-  $getUrgentCases: routes.getUrgentCases.get<MedicalCase[]>(),
-
-  $getDoctorQueue: routes.getDoctorQueue.get<MedicalCase[]>(),
-
-  $getCasesBySpecialization:
-    routes.getCasesBySpecialization.get<MedicalCase[]>(),
-};
-
-const casesApi = {
-  ...authApi,
-  ...publicApi,
-} satisfies API;
+const casesApi = authApi satisfies API;
 
 export default casesApi;
 export type * as CasesTypes from './models';

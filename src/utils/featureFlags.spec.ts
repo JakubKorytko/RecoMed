@@ -1,4 +1,6 @@
 import {
+  isPasswordResetEnabled,
+  isRegistrationEnabled,
   parseBooleanFlag,
   shouldShowAccountSecurityCopiedItems,
   shouldShowDrugCategories,
@@ -22,3 +24,9 @@ console.assert(
   shouldShowPrivacySecurityPage() === shouldShowVerificationSection(),
 );
 console.assert(!shouldShowDrugCategories());
+
+console.assert(isRegistrationEnabled());
+console.assert(isPasswordResetEnabled());
+console.assert(
+  !parseBooleanFlag('false', true) && parseBooleanFlag(undefined, true),
+);

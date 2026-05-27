@@ -16,6 +16,7 @@ const buildInitialApiResult = <const T extends keyof APIMethods>({
   sessionCachedOnMount,
   sessionCacheKey,
   weak,
+  skip,
   requestParams,
   placeholder,
 }: {
@@ -26,9 +27,16 @@ const buildInitialApiResult = <const T extends keyof APIMethods>({
   } | null;
   sessionCacheKey: string;
   weak: boolean | undefined;
+  skip: boolean | undefined;
   requestParams: object;
   placeholder: unknown;
 }): APIResult<T> => {
+  if (skip) {
+    return {
+      value: (placeholder ?? null) as APIValue<T>,
+      status: APIStatus.idle,
+    };
+  }
   if (preservedOnMount) {
     if (preservedOnMount.status === APIStatus.success) {
       APISessionCache.setSessionCacheEntry(

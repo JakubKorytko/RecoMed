@@ -1,6 +1,6 @@
 import values from '@src/values';
-import Storage from '@src/Storage';
 import DjangoTransform from '@api/helpers/transformer';
+import isDeployedEnvironment from '@src/utils/deployment';
 import type { Entries } from 'type-fest';
 import type { RouteParams } from '@api/types/internal.types';
 import type {
@@ -75,7 +75,9 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
           });
           return transform ? transform(data) : (data as RT);
         } catch (error) {
-          console.log(error);
+          if (!isDeployedEnvironment()) {
+            console.log(error);
+          }
           throw error;
         }
       };
@@ -89,10 +91,16 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
       ): Promise<(typeof transform extends undefined ? R : RT) | null> => {
         const url = urlWithParams(route, params);
         try {
-          const data = await apiRequest<R>(url, { ...options, method: 'GET' });
+          const data = await apiRequest<R>(url, {
+            ...options,
+            method: 'GET',
+            headers: buildHeaders(options, false),
+          });
           return transform ? transform(data) : (data as RT);
         } catch (error) {
-          console.log(error);
+          if (!isDeployedEnvironment()) {
+            console.log(error);
+          }
           throw error;
         }
       };
@@ -109,23 +117,6 @@ async function apiRequest<T extends object>(
 ) {
   const url = `${values.apiUrl}${endpoint}`;
 
-  // Build per-request headers to avoid leaking stale auth across sessions.
-  const token = await Storage.getItem(Storage.keys.authToken);
-  const authHeaders: HeadersInit = token
-    ? { Authorization: `Token ${token}` }
-    : {};
-
-  if (
-    options.method &&
-    options.method !== 'GET' &&
-    options.method !== 'HEAD' &&
-    !token
-  ) {
-    console.warn(
-      `API ${options.method} ${endpoint} sent without an auth token; POST/PATCH/DELETE will fail.`,
-    );
-  }
-
   const isFormData = options.body instanceof FormData;
   const response = await fetch(url, {
     ...options,
@@ -137,9 +128,6 @@ async function apiRequest<T extends object>(
           headers.set(key, value);
         });
       }
-      new Headers(authHeaders).forEach((value, key) => {
-        headers.set(key, value);
-      });
       if (isFormData) {
         headers.delete('Content-Type');
       }

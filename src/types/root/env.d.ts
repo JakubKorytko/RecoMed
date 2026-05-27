@@ -9,7 +9,10 @@ declare global {
       EXPO_PUBLIC_BETA_MARKETING?: string;
       EXPO_PUBLIC_BETA_DRUG_CATEGORIES?: string;
       EXPO_PUBLIC_BETA_BOLD_STATEMENTS?: string;
-      ENV?: 'development' | 'production';
+      /** Inlined in client bundles; use for staging/production (see isDeployedEnvironment). */
+      EXPO_PUBLIC_ENV?: 'development' | 'production' | 'staging';
+      /** Metro/dev only; not reliable in `expo export` / Docker web builds. */
+      ENV?: 'development' | 'production' | 'staging';
     }
   }
 }

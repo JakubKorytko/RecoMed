@@ -19,6 +19,10 @@ import AuthenticatedShell from '#app/RootLayout/AuthenticatedShell';
 import NotificationListener from '#app/Notifications/NotificationListener';
 import DevSettingsBanner from '@components/DevSettingsBanner';
 import values from '@src/values';
+import {
+  isPasswordResetEnabled,
+  isRegistrationEnabled,
+} from '@src/utils/featureFlags';
 
 function RootLayoutContent() {
   const pathname = usePathname();
@@ -30,8 +34,8 @@ function RootLayoutContent() {
     currentUserStatus === APIStatus.success && currentUser !== null;
   const isAuthScreen =
     pathname === '/auth/login' ||
-    pathname === '/auth/register' ||
-    pathname === '/auth/reset-password';
+    (isRegistrationEnabled() && pathname === '/auth/register') ||
+    (isPasswordResetEnabled() && pathname === '/auth/reset-password');
   const showPersistentNav = isAuthenticated && !isAuthScreen;
 
   const rootStack = (

@@ -32,6 +32,14 @@ const featureFlags = {
   betaBoldStatements: parseBooleanFlag(values.beta.boldStatements),
 } as const;
 
+/** Staging/production: hide self-service registration (unset → enabled in local dev). */
+const isRegistrationEnabled = () =>
+  parseBooleanFlag(process.env.EXPO_PUBLIC_REGISTRATION_ENABLED, true);
+
+/** Staging/production: hide forgot-password on login (unset → enabled in local dev). */
+const isPasswordResetEnabled = () =>
+  parseBooleanFlag(process.env.EXPO_PUBLIC_PASSWORD_RESET_ENABLED, true);
+
 const shouldShowActivePhysicians = () => featureFlags.betaDrugCategories;
 const shouldShowChatExpandedActions = () => featureFlags.betaExpandedChats;
 const shouldShowChatAttachmentAction = () => featureFlags.betaExpandedChats;
@@ -56,6 +64,8 @@ const shouldShowPushNotifications = () => featureFlags.betaExtendedProfile;
 export {
   parseBooleanFlag,
   featureFlags,
+  isRegistrationEnabled,
+  isPasswordResetEnabled,
   shouldShowAccountSecurityCopiedItems,
   shouldShowChatAttachmentAction,
   shouldShowChatExpandedActions,

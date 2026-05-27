@@ -4,11 +4,18 @@ Use these accounts after seeding the backend with mock data. Password is the sam
 
 ## Password
 
+Default (local dev):
+
 ```
 password123
 ```
 
-Password is set when mock users are seeded (refer to **RecoMedAPI** docs).
+RecoMedAPI reads `MOCK_USER_PASSWORD` from `.env` when you run `./reco.sh populate` / `populate_mock_data`. If unset, the default above is used.
+
+| Variable | Notes |
+|----------|--------|
+| `MOCK_USER_PASSWORD` | Applied when each mock user is **first created**. Staging: set a strong value before populate on a fresh DB. |
+| `MOCK_USER_PASSWORD_FORCE` | When `true` on the API server, re-apply `MOCK_USER_PASSWORD` to existing seeded users on every populate (rotate password without wiping the DB). |
 
 ## Prerequisites
 

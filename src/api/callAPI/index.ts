@@ -4,6 +4,10 @@ import availableAPIs from '@api/endpoints';
 import APISessionCache from '@api/cache';
 import { APIRequestError } from '@api/helpers/bindRoutes';
 import APIStatus from '@api/APIStatus';
+import AuthSession from '@api/helpers/authSession';
+import Storage from '@src/Storage';
+import isDeployedEnvironment from '@src/utils/deployment';
+import Unauthorized from '@api/authUnauthorized';
 import { buildCallAPIKey, dedupeCallAPI } from './dedupe';
 import type { Split } from 'type-fest';
 import type { API, APIMethods, Middleware } from '@api/types/internal.types';
@@ -79,6 +83,21 @@ const getOptions = <const T extends keyof APIMethods>(
   };
 };
 
+const requiresAuthToken = (middlewares: Middleware[]) =>
+  middlewares.includes('AuthMiddleware');
+
+const withAuthHeaders = (
+  options: RequestInit,
+  token: string | null,
+): RequestInit => {
+  if (!token) {
+    return options;
+  }
+  const headers = new Headers(options.headers);
+  headers.set('Authorization', `Token ${token}`);
+  return { ...options, headers };
+};
+
 const executeCallAPI = async <const T extends keyof APIMethods>(
   api: T,
   params: Parameters<APIMethods[T]>[0],
@@ -91,30 +110,54 @@ const executeCallAPI = async <const T extends keyof APIMethods>(
     };
   }
 
+  const { middlewares, options } = getOptions(api);
+  const needsAuth = requiresAuthToken(middlewares);
+  const token = needsAuth
+    ? await Storage.getItem(Storage.keys.authToken)
+    : null;
+
   try {
-    const { middlewares, options } = getOptions(api);
+    if (needsAuth && !token) {
+      return {
+        value: null as APIValue<T>,
+        status: APIStatus.failed,
+        error: 'Authentication required',
+      };
+    }
 
-    console.log(
-      `Calling API ${api} with params`,
-      params,
-      'and options',
-      options,
-      'along with middlewares',
-      middlewares,
-      'on url',
-      values.apiUrl,
-    );
+    const fetchOptions = withAuthHeaders(options, token);
 
-    const value = await getMethod(api)(params, options);
+    if (!isDeployedEnvironment()) {
+      console.log(
+        `Calling API ${api} with params`,
+        params,
+        'and options',
+        fetchOptions,
+        'along with middlewares',
+        middlewares,
+        'on url',
+        values.apiUrl,
+      );
+    }
+
+    const value = await getMethod(api)(params, fetchOptions);
     return { value, status: APIStatus.success, error: null };
   } catch (error) {
-    console.error(
-      `Error loading data for call ${api} with params`,
-      params,
-      error,
-    );
+    if (!isDeployedEnvironment()) {
+      console.error(
+        `Error loading data for call ${api} with params`,
+        params,
+        error,
+      );
+    }
 
     if (error instanceof APIRequestError) {
+      if (error.status === 401 && needsAuth && token) {
+        await AuthSession.clearAuthToken();
+        APISessionCache.clearSessionCache();
+        Unauthorized.notifyUnauthorized();
+      }
+
       return {
         value: null as APIValue<T>,
         status: error.status >= 500 ? APIStatus.fatal : APIStatus.failed,

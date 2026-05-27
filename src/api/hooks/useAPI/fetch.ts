@@ -12,6 +12,7 @@ type FetchRunOptions = { showLoading?: boolean };
 type CreateFetchRunArgs<T extends keyof APIMethods> = {
   api: T;
   weak: boolean | undefined;
+  skip: boolean | undefined;
   placeholder: unknown;
   getRequestParams: () => object;
   setData: Dispatch<SetStateAction<APIResult<T>>>;
@@ -20,11 +21,20 @@ type CreateFetchRunArgs<T extends keyof APIMethods> = {
 const createFetchRun = <const T extends keyof APIMethods>({
   api,
   weak,
+  skip,
   placeholder,
   getRequestParams,
   setData,
 }: CreateFetchRunArgs<T>) => {
   return async (options?: FetchRunOptions) => {
+    if (skip) {
+      setData({
+        value: (placeholder ?? null) as APIValue<T>,
+        status: APIStatus.idle,
+      });
+      return;
+    }
+
     const currentParams = getRequestParams();
     const currentSessionCacheKey = APISessionCache.buildSessionCacheKey(
       api,

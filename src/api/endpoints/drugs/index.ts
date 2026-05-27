@@ -1,4 +1,5 @@
 // ============ Drugs API ============
+import { Auth } from '@api/APIWrappers';
 import bindRoutes from '@api/helpers/bindRoutes';
 import type {
   DrugCategory,
@@ -12,7 +13,6 @@ import type { CheckInteractionsRequest } from './models/request.types';
 import type { API, PaginatedResponse } from '@api/types/internal.types';
 import type CheckInteractionsResponse from './models/CheckInteractionsResponse.model';
 
-// All drug routes are public
 const routes = bindRoutes({
   getAllDrugs: '/drugs/',
   searchDrugs: '/drugs/search/?q=:query',
@@ -59,8 +59,7 @@ const transforms = {
   },
 };
 
-// All endpoints are public (no auth required)
-const drugsApi = {
+const drugsApi = Auth({
   $getAllDrugs: routes.getAllDrugs.get<PaginatedResponse<DrugInfo>, DrugInfo[]>(
     transforms.getAllDrugs,
   ),
@@ -100,7 +99,7 @@ const drugsApi = {
       labelSummary?: Record<string, unknown>;
     }
   >(),
-} satisfies API;
+}) satisfies API;
 
 export default drugsApi;
 export type * as DrugsTypes from './models';

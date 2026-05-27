@@ -2,8 +2,12 @@ import { usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useAppRouter } from '@navigation';
-import { APIStatus } from '@api';
+import { APIStatus, Unauthorized } from '@api';
 import Storage from '@src/Storage';
+import {
+  isPasswordResetEnabled,
+  isRegistrationEnabled,
+} from '@src/utils/featureFlags';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { getProfileCompletionRedirect } from './profileCompletionGuard';
@@ -16,9 +20,27 @@ function AuthGate() {
   const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();
   const [hasStoredToken, setHasStoredToken] = useState<boolean | null>(null);
   const [authRetryAttempted, setAuthRetryAttempted] = useState(false);
-  const isAuthRoute =
-    pathname === '/auth/login' || pathname === '/auth/register';
-  const isPublicRoute = isAuthRoute || pathname === '/auth/reset-password';
+
+  const registrationEnabled = isRegistrationEnabled();
+  const passwordResetEnabled = isPasswordResetEnabled();
+  const isLoginRoute = pathname === '/auth/login';
+  const isRegisterRoute = registrationEnabled && pathname === '/auth/register';
+  const isResetRoute =
+    passwordResetEnabled && pathname === '/auth/reset-password';
+  const isAuthRoute = isLoginRoute || isRegisterRoute;
+  const isPublicRoute = isLoginRoute || isRegisterRoute || isResetRoute;
+
+  useEffect(() => {
+    Unauthorized.setUnauthorizedHandler(() => {
+      void (async () => {
+        await Storage.removeItem(Storage.keys.authToken);
+        setHasStoredToken(false);
+        await refreshCurrentUser();
+        router.replace('/auth/login');
+      })();
+    });
+    return () => Unauthorized.setUnauthorizedHandler(null);
+  }, [refreshCurrentUser, router]);
 
   useEffect(() => {
     const loadTokenState = async () => {
@@ -69,6 +91,7 @@ function AuthGate() {
         currentUserStatus === APIStatus.fatal)
     ) {
       void Storage.removeItem(Storage.keys.authToken);
+      setHasStoredToken(false);
       if (!isPublicRoute) {
         router.replace('/auth/login');
       }
@@ -90,7 +113,7 @@ function AuthGate() {
     ) {
       const nextRoute = getProfileCompletionRedirect({
         pathname,
-        isAuthRoute: isAuthRoute || pathname === '/auth/reset-password',
+        isAuthRoute: isAuthRoute || isResetRoute,
         isProfileComplete: currentUser.isProfileComplete,
       });
       if (nextRoute) {
@@ -104,6 +127,7 @@ function AuthGate() {
     pathname,
     isAuthRoute,
     isPublicRoute,
+    isResetRoute,
     router,
     authRetryAttempted,
   ]);

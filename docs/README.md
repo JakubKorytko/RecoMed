@@ -9,7 +9,6 @@ Runbooks for running and debugging the Expo app locally.
 | [local-test-credentials.md](local-test-credentials.md) | `password123` and mock usernames after seeding (see RecoMedAPI docs) |
 | [android-ios-device-testing.md](android-ios-device-testing.md) | Physical devices, Expo Go, LAN / tunnel |
 | [web-target.md](web-target.md) | Browser target, wide layout |
-
-**RecoMedAPI** (separate repo): see RecoMedAPI docs · Swagger when API runs: `http://localhost:8000/api/docs/`
+| [staging-deployment.md](staging-deployment.md) | Web staging build: env flags, AuthGate, API client, Docker |
 
 **Specifications** (product/architecture): [specs/README.md](../specs/README.md)

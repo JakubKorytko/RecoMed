@@ -11,6 +11,10 @@ import {
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
+import {
+  isPasswordResetEnabled,
+  isRegistrationEnabled,
+} from '@src/utils/featureFlags';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 import styles from './styles';
 import type { LoginFormProps } from './types';
@@ -28,6 +32,9 @@ function LoginForm({
   const { colors } = useTheme();
   const { content } = useContent();
   const openDevSettings = useDevSettingsModal();
+  const registrationEnabled = isRegistrationEnabled();
+  const passwordResetEnabled = isPasswordResetEnabled();
+  const showInviteOnlyCopy = !registrationEnabled && !passwordResetEnabled;
 
   return (
     <View
@@ -51,7 +58,9 @@ function LoginForm({
         {values.appName}
       </Text>
       <Text style={[styles.subtitle, { color: colors.text.secondary }]}>
-        {content('login.signInToContinue')}
+        {showInviteOnlyCopy
+          ? content('login.signInInviteOnly')
+          : content('login.signInToContinue')}
       </Text>
       <TextInput
         style={[
@@ -116,20 +125,24 @@ function LoginForm({
           {submitting ? content('login.signingIn') : content('login.signIn')}
         </Text>
       </TouchableOpacity>
-      <Link href={'/auth/register'} asChild>
-        <TouchableOpacity>
-          <Text style={[styles.link, { color: colors.primary[500] }]}>
-            {content('login.createAccount')}
-          </Text>
-        </TouchableOpacity>
-      </Link>
-      <Link href={'/auth/reset-password'} asChild>
-        <TouchableOpacity style={styles.secondaryLinkButton}>
-          <Text style={[styles.link, { color: colors.primary[500] }]}>
-            {content('common.forgotPassword')}
-          </Text>
-        </TouchableOpacity>
-      </Link>
+      {registrationEnabled ? (
+        <Link href={'/auth/register'} asChild>
+          <TouchableOpacity>
+            <Text style={[styles.link, { color: colors.primary[500] }]}>
+              {content('login.createAccount')}
+            </Text>
+          </TouchableOpacity>
+        </Link>
+      ) : null}
+      {passwordResetEnabled ? (
+        <Link href={'/auth/reset-password'} asChild>
+          <TouchableOpacity style={styles.secondaryLinkButton}>
+            <Text style={[styles.link, { color: colors.primary[500] }]}>
+              {content('common.forgotPassword')}
+            </Text>
+          </TouchableOpacity>
+        </Link>
+      ) : null}
     </View>
   );
 }

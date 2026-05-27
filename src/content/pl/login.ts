@@ -17,6 +17,7 @@ const login = {
   backToLogin: 'Powrót do logowania',
   createYourAccount: 'Utwórz swoje konto',
   signInToContinue: 'Zaloguj się, aby kontynuować',
+  signInInviteOnly: 'Zaloguj się danymi udostępnionymi dla tego środowiska.',
 };
 
 export default login;

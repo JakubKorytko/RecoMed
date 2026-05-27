@@ -11,6 +11,7 @@ export { default as ImageUploader } from './endpoints/uploads/images';
 export { default as SocketUtils } from './socket';
 export { default as AuthSession } from './helpers/authSession';
 export { default as DataPreserve } from './helpers/fetchedDataPreserve';
+export { default as Unauthorized } from './authUnauthorized';
 export { default as APISessionCache } from './cache';
 export type { APIStatusValue } from './APIStatus';
 export type { APIValue, APIResult } from './types/apiTypes';

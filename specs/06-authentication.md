@@ -59,7 +59,22 @@ flowchart TD
   UserOK -->|Success| Render
 ```
 
-**Public routes**: `/auth/login`, `/auth/register`, `/auth/reset-password`.
+**Public routes** (flag-aware): `/auth/login` always; `/auth/register` and `/auth/reset-password` only when the matching `EXPO_PUBLIC_*` flag is enabled (`src/utils/featureFlags.ts`). Disabled routes redirect to login, including deep links.
+
+## Staging / production build (`ENV`)
+
+| Variable | Local dev | Staging web build |
+|----------|-----------|-------------------|
+| `ENV` | `development` (default) | `staging` |
+| `EXPO_PUBLIC_API_BASE_URL` | e.g. `http://localhost:8000/api` | `https://<host>/api` |
+| `EXPO_PUBLIC_REGISTRATION_ENABLED` | unset → `true` | `false` |
+| `EXPO_PUBLIC_PASSWORD_RESET_ENABLED` | unset → `true` | `false` |
+
+`ENV=staging` or `production` sets `isDeployedEnvironment()` - no verbose API logging (passwords and bodies are not printed). Rebuild the web image after any `EXPO_PUBLIC_*` or `ENV` change (`Dockerfile.web`, `docker-compose.web.yml`).
+
+Configure the API with the same policy (no public registration/reset, token-required reads). See [docs/staging-deployment.md](../docs/staging-deployment.md).
+
+**In-app change password** (`settings/account-security`) stays available on staging; only the login-screen Forgot password link is hidden when reset is disabled.
 
 ## Logout and session invalidation
 
@@ -70,6 +85,12 @@ flowchart TD
 3. `APISessionCache.clearSessionCache()`
 
 Invalid or expired token: failed `user$getCurrentUser` after retry clears token and sends user to login.
+
+**401 on any other protected API call:** `callAPI` clears the token, clears session cache, and invokes the `AuthGate` unauthorized handler → `/auth/login` (exempt: `user$login`, `user$register`, `user$resetPasswordRequest`, `user$resetPasswordConfirm`).
+
+**Auth before fetch:** routes with `AuthMiddleware` return early with `Authentication required` if no token is stored (`callAPI`).
+
+**Current user load:** `DataBankProvider` does not call `user$getCurrentUser` until `Storage.keys.authToken` is present.
 
 ## WebSocket ticket flow
 
@@ -82,7 +103,7 @@ Short-lived ticket from `user$createWebSocketTicket`, then `?ticket=` on the soc
 | **Invalid credentials** | Form error from API payload; generic "could not sign in" fallback |
 | **Banned account** | `code === 'account_banned'` with `ban` object; localized permanent vs until-date messages |
 | **Network / offline** | `APIStatus.offline` or `fatal` from `callAPI` |
-| **401 on protected route** | AuthGate retry then logout path |
+| **401 on protected route** | Clear token + redirect login (`callAPI` + `AuthGate`); public routes (no `AuthMiddleware`) exempt |
 
 Banned users may still have UI fields on `User` (`isBannedPermanently`, `bannedUntil`, etc.) when partially loaded; login blocks new sessions.
 

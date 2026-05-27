@@ -17,6 +17,8 @@ const login = {
   backToLogin: 'Back to login',
   createYourAccount: 'Create your account',
   signInToContinue: 'Sign in to continue',
+  signInInviteOnly:
+    'Sign in with the credentials provided for this environment.',
 };
 
 export default login;

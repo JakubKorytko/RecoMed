@@ -17,6 +17,10 @@ import { useTheme } from '@src/context/ThemeContext';
 import { subscribeToNotificationChanges } from '#app/Notifications/events';
 import { useHeaderTopPadding } from '@src/utils/useComposerBottomPadding';
 import values from '@src/values';
+import {
+  isPasswordResetEnabled,
+  isRegistrationEnabled,
+} from '@src/utils/featureFlags';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 import styles from './styles';
 import type { HeaderProps } from './types';
@@ -48,8 +52,8 @@ const Header = ({
   });
   const isAuthScreen =
     pathname === '/auth/login' ||
-    pathname === '/auth/register' ||
-    pathname === '/auth/reset-password';
+    (isRegistrationEnabled() && pathname === '/auth/register') ||
+    (isPasswordResetEnabled() && pathname === '/auth/reset-password');
   const isNotificationsScreen = pathname === '/settings/notifications';
   const showNotifications =
     currentUserStatus === APIStatus.success &&

@@ -80,6 +80,7 @@ Product and client architecture - readable without diving into every component. 
 | [local-test-credentials.md](docs/local-test-credentials.md) | Mock users after seeding (see RecoMedAPI docs) |
 | [android-ios-device-testing.md](docs/android-ios-device-testing.md) | Physical devices & Expo Go |
 | [web-target.md](docs/web-target.md) | Running and layout on web |
+| [staging-deployment.md](docs/staging-deployment.md) | Web staging build: env flags, AuthGate, Docker |
 
 Backend setup: refer to **RecoMedAPI** docs. Interactive API docs when API is up: `http://localhost:8000/api/docs/`
 

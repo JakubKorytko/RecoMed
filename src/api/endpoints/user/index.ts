@@ -22,20 +22,20 @@ import type { UserRole } from './models/types';
 const publicRoutes = {
   register: '/users/register/',
   login: '/users/login/',
-  getUserById: '/users/:userId/',
-  getAllPhysicians: '/users/physicians/',
-  searchPhysicians: '/users/search/?q=:query',
+  resetPasswordRequest: '/users/reset-password/',
+  resetPasswordConfirm: '/users/reset-password/confirm/',
 } as const;
 
 const authRoutes = {
+  getUserById: '/users/:userId/',
+  getAllPhysicians: '/users/physicians/',
+  searchPhysicians: '/users/search/?q=:query',
   getCurrentUser: '/users/current/',
   getActiveSessions: '/users/active_sessions/',
   updateProfile: '/users/update_profile/',
   completeProfile: '/users/complete_profile/',
   profileStatus: '/users/profile_status/',
   changePassword: '/users/account/password/',
-  resetPasswordRequest: '/users/reset-password/',
-  resetPasswordConfirm: '/users/reset-password/confirm/',
   deleteAccount: '/users/account/',
   createWebSocketTicket: '/users/ws-ticket/',
   toggleFollow: '/users/:userId/toggle_follow/',
@@ -81,8 +81,13 @@ const transforms = {
   },
 };
 
-// Auth required endpoints
 const authApi = Auth({
+  $getUserById: routes.getUserById.get<User>(),
+
+  $getAllPhysicians: routes.getAllPhysicians.get<User[]>(),
+
+  $searchPhysicians: routes.searchPhysicians.get<User[]>(),
+
   $getCurrentUser: routes.getCurrentUser.get<User>(transforms.getCurrentUser),
 
   $updateProfile: routes.updateProfile.patch<Partial<User>, User>(
@@ -140,14 +145,6 @@ const authApi = Auth({
     ChangePasswordRequest,
     { status: string }
   >(),
-  $resetPasswordRequest: routes.resetPasswordRequest.post<
-    PasswordResetRequest,
-    { status: string }
-  >(),
-  $resetPasswordConfirm: routes.resetPasswordConfirm.post<
-    PasswordResetConfirmRequest,
-    { status: string }
-  >(),
   $deleteAccount: routes.deleteAccount.delete<
     DeleteAccountRequest,
     { status: string }
@@ -158,7 +155,6 @@ const authApi = Auth({
   >(),
 }) satisfies API;
 
-// Public endpoints (no auth required)
 const publicApi = {
   $register: routes.register.post<
     {
@@ -175,11 +171,15 @@ const publicApi = {
     { user: User; token: string }
   >(transforms.login),
 
-  $getUserById: routes.getUserById.get<User>(),
+  $resetPasswordRequest: routes.resetPasswordRequest.post<
+    PasswordResetRequest,
+    { status: string }
+  >(),
 
-  $getAllPhysicians: routes.getAllPhysicians.get<User[]>(),
-
-  $searchPhysicians: routes.searchPhysicians.get<User[]>(),
+  $resetPasswordConfirm: routes.resetPasswordConfirm.post<
+    PasswordResetConfirmRequest,
+    { status: string }
+  >(),
 };
 
 const logoutAndClearSession = async (
