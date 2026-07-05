@@ -22,7 +22,6 @@ const makeNotification = (
   createdAt: '2026-05-03T16:00:00.000Z',
   relatedType: 'conversation',
   relatedId: '42',
-  actor: null,
   ...overrides,
 });
 

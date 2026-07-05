@@ -37,7 +37,7 @@ function HelpCenterScreen() {
   );
 
   const userName =
-    currentUser?.name ?? currentUser?.username ?? content('common.unknown');
+    currentUser?.name ?? currentUser?.email ?? content('common.unknown');
   const userId = currentUser?.id;
 
   const openSupportEmail = async (subject: string, body: string) => {
