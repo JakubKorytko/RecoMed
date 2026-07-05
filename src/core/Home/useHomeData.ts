@@ -115,12 +115,12 @@ function useHomeData(): HomeData {
     router.push('/discussion/new');
   };
 
-  const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
+  const handleCasePress = (caseData: APITypes.Cases.MedicalCaseListItem) => {
     router.push(`/case/${caseData.id}`);
   };
 
   const handleDiscussionPress = (
-    discussion: APITypes.Discussions.Discussion,
+    discussion: APITypes.Discussions.DiscussionListItem,
   ) => {
     router.push(`/discussion/${discussion.id}`);
   };

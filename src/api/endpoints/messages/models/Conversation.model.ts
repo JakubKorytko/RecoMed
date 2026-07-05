@@ -1,10 +1,10 @@
 import type { UserTypes } from '@api/endpoints/user';
-import type Message from './Message.model';
+import type ConversationLastMessage from './ConversationLastMessage.model';
 
 interface Conversation {
   id: number;
-  participants: UserTypes.User[];
-  lastMessage?: Message;
+  participants: UserTypes.UserCard[];
+  lastMessage?: ConversationLastMessage;
   unreadCount: number;
   updatedAt: string;
   isMuted?: boolean;

@@ -117,7 +117,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
   };
 
   const startConversationWithPhysician = async (
-    physician: APITypes.User.User,
+    physician: APITypes.User.UserPhysicianListItem,
   ) => {
     const startResult = await callAPI('messages$startConversation', {
       body: {

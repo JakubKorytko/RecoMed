@@ -14,7 +14,7 @@ type ChatThreadResources = {
   >;
   messages: APITypes.Messages.Message[];
   setMessages: Dispatch<SetStateAction<APITypes.Messages.Message[]>>;
-  otherUser: APITypes.User.User | null;
+  otherUser: APITypes.User.UserCard | null;
   blockingLoading: boolean;
   conversationStatus: APIStatusValue;
 };

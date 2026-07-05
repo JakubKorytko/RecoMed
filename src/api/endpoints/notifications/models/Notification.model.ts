@@ -1,5 +1,4 @@
 import type { NotificationRelatedType, NotificationType } from './types';
-import type { UserTypes } from '@api/endpoints/user';
 
 interface Notification {
   id: number;
@@ -10,7 +9,6 @@ interface Notification {
   createdAt: string;
   relatedType: NotificationRelatedType;
   relatedId: string;
-  actor: UserTypes.User | null;
 }
 
 export default Notification;

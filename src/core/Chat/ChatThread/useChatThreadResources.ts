@@ -93,7 +93,7 @@ function useChatThreadResources(
 
   const effectiveConversation = conversation ?? conversationFromApi ?? null;
 
-  let otherUser: APITypes.User.User | null = null;
+  let otherUser: APITypes.User.UserCard | null = null;
   if (isNewChat) {
     otherUser = newChatUser ?? null;
   } else if (effectiveConversation) {

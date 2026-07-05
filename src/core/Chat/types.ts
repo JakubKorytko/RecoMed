@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import type { APITypes } from '@api';
 
 type UseChatActionsParams = {
-  otherUser: APITypes.User.User | null;
+  otherUser: APITypes.User.UserCard | null;
   conversationId?: string;
   setAttachment: Dispatch<
     SetStateAction<APITypes.Messages.MessageAttachment | null>

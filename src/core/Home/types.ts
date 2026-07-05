@@ -9,7 +9,7 @@ type HomeData = {
   feedStatus: APIStatusValue;
   communityStats: APITypes.Stats.CommunityStats;
   statsStatus: APIStatusValue;
-  safeUser: APITypes.User.User | null;
+  safeUser: APITypes.User.UserSession | null;
   userStatus: APIStatusValue;
   userCanCreateCase: boolean;
   widePanel: HomeWidePanel;
@@ -18,8 +18,10 @@ type HomeData = {
   openCommunity: () => void;
   goToNewCase: () => void;
   goToNewDiscussion: () => void;
-  handleCasePress: (caseData: APITypes.Cases.MedicalCase) => void;
-  handleDiscussionPress: (discussion: APITypes.Discussions.Discussion) => void;
+  handleCasePress: (caseData: APITypes.Cases.MedicalCaseListItem) => void;
+  handleDiscussionPress: (
+    discussion: APITypes.Discussions.DiscussionListItem,
+  ) => void;
 };
 
 export type { HomeData, HomeWidePanel };

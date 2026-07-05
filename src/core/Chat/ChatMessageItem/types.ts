@@ -4,7 +4,7 @@ type ChatMessageItemProps = {
   item: APITypes.Messages.Message;
   isOwn: boolean;
   showDate: boolean;
-  otherUser: APITypes.User.User;
+  otherUser: APITypes.User.UserCard;
   onReport?: (messageId: number, senderId: number) => void;
   /** Inverted FlatList cells use `column-reverse`; put bubble first in DOM so the date chip stays above the bubble. */
   invertCellVerticalOrder?: boolean;

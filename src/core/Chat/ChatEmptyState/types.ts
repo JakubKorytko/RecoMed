@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 type ChatEmptyStateProps = {
-  otherUser: APITypes.User.User;
+  otherUser: APITypes.User.UserCard;
 };
 
 export type { ChatEmptyStateProps };

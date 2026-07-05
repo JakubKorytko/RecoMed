@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 type ChatHeaderProps = {
-  otherUser: APITypes.User.User;
+  otherUser: APITypes.User.UserCard;
   onBack: () => void;
   onCall: () => void;
   onReportProfile: () => void;

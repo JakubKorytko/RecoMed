@@ -4,9 +4,9 @@ import type { APIStatusValue, APITypes } from '@api';
 type MessagesScreenData = {
   conversations: APITypes.Messages.Conversation[];
   conversationsStatus: APIStatusValue;
-  physicians: APITypes.User.User[];
+  physicians: APITypes.User.UserPhysicianListItem[];
   physiciansStatus: APIStatusValue;
-  currentUser: APITypes.User.User | null;
+  currentUser: APITypes.User.UserSession | null;
   currentUserStatus: APIStatusValue;
   refreshing: boolean;
   searchQuery: string;
@@ -15,7 +15,9 @@ type MessagesScreenData = {
   showExtendedProfile: boolean;
   onRefresh: () => Promise<void>;
   openConversation: (conversationId: string) => void;
-  handleNewConversation: (physician: APITypes.User.User) => Promise<void>;
+  handleNewConversation: (
+    physician: APITypes.User.UserPhysicianListItem,
+  ) => Promise<void>;
   onWideBack: () => void;
 };
 
@@ -27,14 +29,16 @@ type MessagesScreenViewModel = {
   fabVisible: boolean;
   onFabPress: () => void;
   newMessageModalVisible: boolean;
-  modalPhysicians: APITypes.User.User[];
+  modalPhysicians: APITypes.User.UserPhysicianListItem[];
   onCloseNewMessageModal: () => void;
-  onSelectPhysicianFromModal: (physician: APITypes.User.User) => void;
+  onSelectPhysicianFromModal: (
+    physician: APITypes.User.UserPhysicianListItem,
+  ) => void;
 };
 
 type ConversationListPatch = {
   conversationId: string;
-  lastMessage?: APITypes.Messages.Message;
+  lastMessage?: APITypes.Messages.ConversationLastMessage;
   unreadCount?: number;
 };
 

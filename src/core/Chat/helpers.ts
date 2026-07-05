@@ -73,7 +73,7 @@ const upsertMessage = (
 };
 
 const getOtherParticipant = (
-  participants: APITypes.User.User[],
+  participants: APITypes.User.UserCard[],
   currentUserId?: number | null,
 ) =>
   participants.find((participant) => participant.id !== currentUserId) ??
