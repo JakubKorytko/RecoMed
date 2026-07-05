@@ -204,10 +204,14 @@ function printFailureDigest(failures: FailedFileReport[]): void {
 }
 
 function main(): void {
-  const args = process.argv.slice(2);
+  const rawArgs = process.argv.slice(2);
+  const quiet = rawArgs.includes('--quiet');
+  const args = rawArgs.filter((arg) => arg !== '--quiet');
 
   if (args.length === 0) {
-    console.error('Usage: npm run react-compiler -- <file|dir> [more files/dirs...]');
+    console.error(
+      'Usage: npm run react-compiler -- [--quiet] <file|dir> [more files/dirs...]',
+    );
     process.exit(1);
   }
 
@@ -223,7 +227,9 @@ function main(): void {
   for (const filePath of files) {
     const check = inspectFile(fs.readFileSync(filePath, 'utf8'), filePath);
     totals[check.status] += 1;
-    printCheck(filePath, check);
+    if (!quiet || check.status === 'failed') {
+      printCheck(filePath, check);
+    }
 
     if (check.status === 'failed') {
       failures.push({
@@ -234,8 +240,12 @@ function main(): void {
   }
 
   printFailureDigest(failures);
-  console.log();
-  console.log(`Summary: ${totals.compiled} compiled, ${totals.skipped} skipped, ${totals.failed} failed.`);
+  if (!quiet || totals.failed > 0) {
+    console.log();
+    console.log(
+      `Summary: ${totals.compiled} compiled, ${totals.skipped} skipped, ${totals.failed} failed.`,
+    );
+  }
 
   process.exit(totals.failed > 0 ? 1 : 0);
 }

@@ -9,8 +9,10 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "expo lint",
+    "check": "./reco.sh check",
     "react-compiler": "tsx ./scripts/react-compiler.ts",
     "react-compiler-all": "tsx ./scripts/react-compiler.ts app src",
+    "react-compiler-quiet": "tsx ./scripts/react-compiler.ts --quiet app src",
     "ts-check": "tsc --noEmit"
   },
   "dependencies": {
