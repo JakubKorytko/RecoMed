@@ -140,6 +140,14 @@ The container serves static files only. TLS and path routing to `/api/` are conf
 
 Rebuild after any `EXPO_PUBLIC_*` or `ENV` change.
 
+### Limited resources (local stress profile)
+
+Cap the static web container (~96 MB RAM):
+
+```bash
+docker compose -f docker-compose.web.yml -f docker-compose.limited.yml up -d --build
+```
+
 ### Local pairing with a staging API (Docker)
 
 Pick **one custom hostname** and use it consistently for the API, CORS, and the browser. When the API runs with `DEBUG=false`, it typically **rejects** `localhost` and `127.0.0.1` in `ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS`, so `http://127.0.0.1:8080` in the browser will not work even if `curl` to the API succeeds.
