@@ -1,9 +1,9 @@
-import type { UserTypes } from '@api/endpoints/user';
+import type UserCard from '@api/endpoints/user/models/UserCard.model';
 
 interface DiscussionReply {
   id: number;
-  author: UserTypes.User;
-  likedBy?: UserTypes.User[];
+  author: UserCard;
+  liked: boolean;
   content: string;
   parent?: number | null;
   replyToAuthorName?: string;

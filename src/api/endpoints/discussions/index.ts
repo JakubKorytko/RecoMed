@@ -2,7 +2,8 @@
 import { Auth } from '@api/APIWrappers';
 import bindRoutes from '@api/helpers/bindRoutes';
 import type {
-  Discussion,
+  DiscussionListItem,
+  DiscussionDetail,
   DiscussionCategory,
   DiscussionContentRevision,
   DiscussionDeletionRecord,
@@ -15,6 +16,7 @@ import type { API, PaginatedResponse } from '@api/types/internal.types';
 
 const authRoutes = {
   getAllDiscussions: '/discussions/',
+  getDiscussionsByAuthor: '/discussions/?author_id=:authorId',
   getDiscussionById: '/discussions/:discussionId/',
   getDiscussionsByCategory: '/discussions/by_category/?category=:category',
   getMyDiscussions: '/discussions/my_discussions/',
@@ -36,10 +38,20 @@ const routes = bindRoutes({
 });
 
 const transforms = {
-  getAllDiscussions: (data: PaginatedResponse<Discussion> | null) => {
+  getAllDiscussions: (data: PaginatedResponse<DiscussionListItem> | null) => {
     if (!data) return [];
     return data.results.sort((a, b) => {
       // Pinned first, then by date
+      if (a.isPinned && !b.isPinned) return -1;
+      if (!a.isPinned && b.isPinned) return 1;
+      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+    });
+  },
+  getDiscussionsByAuthor: (
+    data: PaginatedResponse<DiscussionListItem> | null,
+  ) => {
+    if (!data) return [];
+    return data.results.sort((a, b) => {
       if (a.isPinned && !b.isPinned) return -1;
       if (!a.isPinned && b.isPinned) return 1;
       return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
@@ -56,20 +68,25 @@ const transforms = {
 
 const authApi = Auth({
   $getAllDiscussions: routes.getAllDiscussions.get<
-    PaginatedResponse<Discussion>,
-    Discussion[]
+    PaginatedResponse<DiscussionListItem>,
+    DiscussionListItem[]
   >(transforms.getAllDiscussions),
 
-  $getDiscussionById: routes.getDiscussionById.get<Discussion>(),
+  $getDiscussionsByAuthor: routes.getDiscussionsByAuthor.get<
+    PaginatedResponse<DiscussionListItem>,
+    DiscussionListItem[]
+  >(transforms.getDiscussionsByAuthor),
+
+  $getDiscussionById: routes.getDiscussionById.get<DiscussionDetail>(),
 
   $getDiscussionsByCategory:
-    routes.getDiscussionsByCategory.get<Discussion[]>(),
+    routes.getDiscussionsByCategory.get<DiscussionListItem[]>(),
 
-  $getMyDiscussions: routes.getMyDiscussions.get<Discussion[]>(),
+  $getMyDiscussions: routes.getMyDiscussions.get<DiscussionListItem[]>(),
 
   $createDiscussion: routes.createDiscussion.post<
-    Partial<Discussion>,
-    Discussion
+    Partial<DiscussionDetail>,
+    DiscussionDetail
   >(),
 
   $updateDiscussion: routes.updateDiscussion.patch<
@@ -80,7 +97,7 @@ const authApi = Auth({
       isPinned?: boolean;
       isLocked?: boolean;
     },
-    Discussion
+    DiscussionDetail
   >(),
 
   $deleteDiscussion: routes.deleteDiscussion.delete<

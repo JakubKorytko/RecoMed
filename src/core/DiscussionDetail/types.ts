@@ -16,7 +16,7 @@ type ThreadedReply = APITypes.Discussions.DiscussionReply & {
 };
 
 type DiscussionDetailProps = {
-  discussion: APITypes.Discussions.Discussion;
+  discussion: APITypes.Discussions.DiscussionDetail;
   threadedReplies: ThreadedReply[];
   likesCount: number;
   isLiked: boolean;
@@ -53,8 +53,7 @@ type LocalLikeState = {
 } | null;
 
 type DiscussionDetailDataArgs = {
-  discussion: APITypes.Discussions.Discussion | null | undefined;
-  currentUserId: number | undefined;
+  discussion: APITypes.Discussions.DiscussionDetail | null | undefined;
   id: string;
   revalidateDiscussion: () => Promise<void>;
   onReplyPosted?: (

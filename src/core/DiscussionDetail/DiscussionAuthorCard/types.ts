@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 type DiscussionAuthorCardProps = {
-  author: APITypes.User.User;
+  author: APITypes.User.UserCard;
   createdAt: string;
 };
 

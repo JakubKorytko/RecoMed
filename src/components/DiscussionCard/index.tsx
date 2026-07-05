@@ -6,6 +6,10 @@ import { capitalize, formatDateAndTime } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
+import {
+  getDiscussionParticipantCount,
+  getDiscussionReplyCount,
+} from '@src/utils/listMetrics';
 import styles from './styles';
 import { getCategoryColors } from './helpers';
 import type { DiscussionCardProps } from './types';
@@ -129,7 +133,7 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
               color={colors.neutral[400]}
             />
             <Text style={[styles.statText, { color: colors.text.secondary }]}>
-              {discussion.replies.length}
+              {getDiscussionReplyCount(discussion)}
             </Text>
           </View>
         </View>
@@ -150,7 +154,7 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
                 <Avatar name={participant.name} size="sm" />
               </View>
             ))}
-            {discussion.participants.length > 3 && (
+            {getDiscussionParticipantCount(discussion) > 3 && (
               <View
                 style={[
                   styles.participantMore,
@@ -167,7 +171,7 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
                     { color: colors.text.primary },
                   ]}
                 >
-                  +{discussion.participants.length - 3}
+                  +{getDiscussionParticipantCount(discussion) - 3}
                 </Text>
               </View>
             )}

@@ -15,7 +15,7 @@ import type {
 } from './types';
 
 const getThreadedReplies = (
-  discussion: APITypes.Discussions.Discussion | null | undefined,
+  discussion: APITypes.Discussions.DiscussionDetail | null | undefined,
 ) => {
   if (!discussion) {
     return [];
@@ -40,7 +40,6 @@ const getThreadedReplies = (
 
 function useDiscussionDetailData({
   discussion,
-  currentUserId,
   id,
   revalidateDiscussion,
   onReplyPosted,
@@ -62,9 +61,7 @@ function useDiscussionDetailData({
     return { bodyProps: null };
   }
 
-  const isLiked =
-    localLikeState?.liked ??
-    Boolean(discussion.likedBy?.some((user) => user.id === currentUserId));
+  const isLiked = localLikeState?.liked ?? discussion.liked;
   const likesCount = localLikeState?.likes ?? discussion.likes;
 
   const handleLike = async () => {

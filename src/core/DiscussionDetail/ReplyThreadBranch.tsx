@@ -50,7 +50,7 @@ function ReplyThreadBranch({
 
   const local = replyLikeState[reply.id] ?? {
     likes: reply.likes,
-    liked: false,
+    liked: reply.liked,
   };
 
   const childCount =

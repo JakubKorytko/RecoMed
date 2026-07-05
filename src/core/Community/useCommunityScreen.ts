@@ -43,7 +43,9 @@ function useCommunityScreen(): CommunityScreenData {
     revalidatePhysicians,
   );
 
-  const handlePhysicianPress = (physician: APITypes.User.User) => {
+  const handlePhysicianPress = (
+    physician: APITypes.User.UserPhysicianListItem,
+  ) => {
     router.push(`/physicians/${physician.id}`);
   };
 

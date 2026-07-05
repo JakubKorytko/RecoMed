@@ -98,7 +98,6 @@ function DiscussionDetailScreenBody() {
 
   const discussionDetail = useDiscussionDetailData({
     discussion: displayDiscussion,
-    currentUserId: currentUser?.id,
     id,
     revalidateDiscussion,
     onReplyPosted: handleReplyPosted,

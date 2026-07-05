@@ -5,14 +5,14 @@ import type {
 } from '@src/types/filters';
 
 type GetFilteredDiscussionsArgs = {
-  discussions: APITypes.Discussions.Discussion[];
+  discussions: APITypes.Discussions.DiscussionListItem[];
   activeTab: string;
   searchQuery: string;
   sortBy: DiscussionSortFilter;
 };
 
 type CommunityDiscussionsProps = {
-  discussions: APITypes.Discussions.Discussion[];
+  discussions: APITypes.Discussions.DiscussionListItem[];
   activeTab: DiscussionCategoryFilter;
   searchQuery: string;
 };

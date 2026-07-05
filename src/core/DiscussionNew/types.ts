@@ -10,7 +10,7 @@ type DiscussionCategoryItem = {
 };
 
 type UseDiscussionHeaderActions = {
-  discussion: APITypes.Discussions.Discussion | null;
+  discussion: APITypes.Discussions.DiscussionDetail | null;
   id: string;
   setReportTarget: (report: ReportTarget) => void;
 };

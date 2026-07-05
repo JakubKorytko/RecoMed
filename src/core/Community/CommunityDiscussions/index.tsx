@@ -26,7 +26,7 @@ function CommunityDiscussions({
   const sortByLabels = contentGroup('discussions.sortBy');
 
   const handleDiscussionPress = (
-    discussion: APITypes.Discussions.Discussion,
+    discussion: APITypes.Discussions.DiscussionListItem,
   ) => {
     router.push(`/discussion/${discussion.id}`);
   };
@@ -81,7 +81,7 @@ function CommunityDiscussions({
         />
       ) : (
         filteredDiscussions.map(
-          (discussion: APITypes.Discussions.Discussion) => (
+          (discussion: APITypes.Discussions.DiscussionListItem) => (
             <DiscussionCard
               key={discussion.id}
               discussion={discussion}

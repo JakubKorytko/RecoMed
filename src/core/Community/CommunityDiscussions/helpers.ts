@@ -1,3 +1,4 @@
+import { getDiscussionReplyCount } from '@src/utils/listMetrics';
 import type { GetFilteredDiscussionsArgs } from './types';
 
 const getFilteredDiscussions = ({
@@ -28,7 +29,7 @@ const getFilteredDiscussions = ({
         case 'popular':
           return b.likes - a.likes;
         case 'mostReplies':
-          return b.replies.length - a.replies.length;
+          return getDiscussionReplyCount(b) - getDiscussionReplyCount(a);
         default:
           return 0;
       }

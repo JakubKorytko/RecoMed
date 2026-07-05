@@ -1,8 +1,8 @@
 import type { APITypes } from '@api';
 
 type OnlinePhysiciansProps = {
-  physicians: APITypes.User.User[];
-  onPhysicianPress: (physician: APITypes.User.User) => void;
+  physicians: APITypes.User.UserPhysicianListItem[];
+  onPhysicianPress: (physician: APITypes.User.UserPhysicianListItem) => void;
 };
 
 export type { OnlinePhysiciansProps };
