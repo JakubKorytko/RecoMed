@@ -1,0 +1,10 @@
+# Resource limits for static web (pair with docker-compose.web.yml).
+#   docker compose -f docker-compose.web.yml -f docker-compose.limited.yml up -d --build
+
+services:
+  web:
+    deploy:
+      resources:
+        limits:
+          memory: 96M
+          cpus: "0.1"

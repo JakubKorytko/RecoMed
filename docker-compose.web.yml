@@ -3,6 +3,7 @@
 #
 #   cp .env.staging.example .env
 #   docker compose -f docker-compose.web.yml up -d --build
+#   docker compose -f docker-compose.web.yml -f docker-compose.limited.yml up -d --build
 #
 # Rebuild after any EXPO_PUBLIC_* or ENV change.
 
