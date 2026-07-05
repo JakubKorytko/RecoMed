@@ -7,7 +7,7 @@ import Avatar from '@components/Avatar';
 import Badge from '@components/Badge';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
-import { countCaseComments } from '#app/Cases/CasesList/helpers';
+import { getCaseCommentCount, getCaseImageCount } from '@src/utils/listMetrics';
 import styles from './styles';
 import { getStatusColors } from './helpers';
 import type { CaseCardProps } from './types';
@@ -84,7 +84,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
         </Text>
       </View>
 
-      {caseData.images.length > 0 && (
+      {getCaseImageCount(caseData) > 0 && (
         <View style={styles.imagesPreview}>
           <Ionicons
             name="images-outline"
@@ -92,7 +92,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
             color={colors.primary[400]}
           />
           <Text style={[styles.imagesText, { color: colors.primary[400] }]}>
-            {content('common.medicalImages', caseData.images.length)}
+            {content('common.medicalImages', getCaseImageCount(caseData))}
           </Text>
         </View>
       )}
@@ -142,7 +142,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
               color={colors.neutral[400]}
             />
             <Text style={[styles.statText, { color: colors.text.secondary }]}>
-              {countCaseComments(caseData.comments)}
+              {getCaseCommentCount(caseData)}
             </Text>
           </View>
         </View>

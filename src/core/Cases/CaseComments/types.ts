@@ -8,7 +8,7 @@ type ReplyingTo = {
 };
 
 type CaseCommentsProps = {
-  caseData: APITypes.Cases.MedicalCase;
+  caseData: APITypes.Cases.MedicalCaseDetail;
   onReply: (
     commentId: string,
     authorName: string,

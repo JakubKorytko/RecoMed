@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 interface CaseCardProps {
-  caseData: APITypes.Cases.MedicalCase;
+  caseData: APITypes.Cases.MedicalCaseListItem;
   onPress: () => void;
 }
 

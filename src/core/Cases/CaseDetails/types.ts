@@ -3,9 +3,9 @@ import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 
 type CaseDetailsProps = {
-  caseData: APITypes.Cases.MedicalCase;
+  caseData: APITypes.Cases.MedicalCaseDetail;
   refreshCase: () => Promise<void>;
-  recommendations: APITypes.Cases.RecommendationDraft[] | null;
+  recommendations: APITypes.Cases.RecommendationDraftCard[] | null;
   recommendationsStatus: APIStatusValue;
   refreshRecommendations: () => Promise<void>;
   setReportTarget: (target: ReportTarget) => void;

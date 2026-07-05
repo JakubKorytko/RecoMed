@@ -8,7 +8,7 @@ type DraftCard = {
 };
 
 type RecommendationsManagerProps = {
-  recommendations: APITypes.Cases.RecommendationDraft[];
+  recommendations: APITypes.Cases.RecommendationDraftCard[];
   draftCard: DraftCard;
   setDraftCard: (card: DraftCard) => void;
   id: string;

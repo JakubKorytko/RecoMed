@@ -97,7 +97,7 @@ function RecommendationsScreen() {
     });
   };
 
-  const startOverride = (draft: APITypes.Cases.RecommendationDraft) => {
+  const startOverride = (draft: APITypes.Cases.RecommendationDraftCard) => {
     setDraftCard({
       mode: 'override',
       overrideTargetId: draft.id,

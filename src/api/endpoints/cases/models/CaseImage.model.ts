@@ -6,9 +6,10 @@ interface CaseImage {
   imageUrl?: string | null;
   type: CaseImageType;
   description: string;
+  /** Present on edit/export paths only; omitted on case detail gallery. */
   provenance?: Record<string, unknown>;
   status?: CaseImageStatus;
-  uploadedAt: string;
+  uploadedAt?: string;
 }
 
 export default CaseImage;

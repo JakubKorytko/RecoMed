@@ -120,7 +120,7 @@ type ExistingImageUpdatePayload = {
 
 type SubmitCaseArgs = {
   isEditMode: boolean;
-  initialCase: APITypes.Cases.MedicalCase | null | undefined;
+  initialCase: APITypes.Cases.MedicalCaseDetail | null | undefined;
   commonPayload: NewCaseSubmissionPayload;
   existingImagesPayload: ExistingImageUpdatePayload[];
 };
@@ -132,13 +132,13 @@ type UploadPendingImagesArgs = {
 };
 
 type UseNewCaseFormActionsArgs = {
-  initialCase?: APITypes.Cases.MedicalCase | null;
+  initialCase?: APITypes.Cases.MedicalCaseDetail | null;
   state: NewCaseState;
   dispatch: Dispatch<NewCaseAction>;
 };
 
 type UseNewCasePersistenceArgs = {
-  initialCase?: APITypes.Cases.MedicalCase | null;
+  initialCase?: APITypes.Cases.MedicalCaseDetail | null;
   state: NewCaseState;
   dispatch: Dispatch<NewCaseAction>;
 };

@@ -10,7 +10,7 @@ type CaseNewProviderProps = {
   children: ReactNode;
   // Accept `undefined` to represent "edit requested but data pending";
   // keep `null` to mean create mode and object to mean edit-with-data.
-  initialCase?: APITypes.Cases.MedicalCase | null;
+  initialCase?: APITypes.Cases.MedicalCaseDetail | null;
 };
 
 type NewCaseAction =

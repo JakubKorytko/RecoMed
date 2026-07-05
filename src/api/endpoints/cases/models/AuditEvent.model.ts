@@ -3,7 +3,7 @@ import type { UserTypes } from '@api/endpoints/user';
 interface AuditEvent {
   id: number;
   eventType: string;
-  actor: UserTypes.User | null;
+  actor: UserTypes.UserCard | null;
   targetType: string;
   targetId: string;
   details: Record<string, unknown>;

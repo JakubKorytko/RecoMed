@@ -2,7 +2,7 @@ import type { APITypes } from '@api';
 import type { SortFilter } from '@src/types/filters';
 
 type GetFilteredCasesArgs = {
-  cases: APITypes.Cases.MedicalCase[];
+  cases: APITypes.Cases.MedicalCaseListItem[];
   activeTab: string;
   searchQuery: string;
   activeFilter: SortFilter;
@@ -10,8 +10,8 @@ type GetFilteredCasesArgs = {
 };
 
 type CasesListProps = {
-  onSelect: (caseData: APITypes.Cases.MedicalCase) => void;
-  cases: APITypes.Cases.MedicalCase[];
+  onSelect: (caseData: APITypes.Cases.MedicalCaseListItem) => void;
+  cases: APITypes.Cases.MedicalCaseListItem[];
   searchQuery: string;
   activeFilter: SortFilter;
   activeTab: string;

@@ -89,7 +89,7 @@ function CasesScreen() {
     revalidateUrgentCases,
   );
 
-  const handleCasePress = (caseData: APITypes.Cases.MedicalCase) => {
+  const handleCasePress = (caseData: APITypes.Cases.MedicalCaseListItem) => {
     router.push(`/case/${caseData.id}`);
   };
 

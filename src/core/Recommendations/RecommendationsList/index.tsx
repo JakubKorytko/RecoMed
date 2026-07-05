@@ -81,10 +81,13 @@ function RecommendationsList({
     (item) => item.isFinal && !item.hasOverrides,
   );
 
-  const renderRecommendation = (item: APITypes.Cases.RecommendationDraft) => (
+  const renderRecommendation = (
+    item: APITypes.Cases.RecommendationDraftCard,
+  ) => (
     <Recommendation
       key={item.id}
       item={item}
+      caseId={caseData?.id ?? Number(id)}
       caseData={caseData}
       handleApprove={handleApprove}
       handleDeleteRecommendation={handleDeleteRecommendation}

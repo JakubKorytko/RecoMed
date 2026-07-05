@@ -93,7 +93,7 @@ function CaseManagementPanels({
         )}
       </View>
 
-      {caseData.allowedTransitions && caseData.allowedTransitions.length > 0 ? (
+      {caseData.allowedTransitions.length > 0 ? (
         <View style={styles.transitionsContainer}>
           <Text
             style={[

@@ -11,7 +11,7 @@ function hasBaseRecommendationRole(role?: string): boolean {
 function isRecommendationManager(params: {
   role?: string;
   currentUserId?: number;
-  caseData?: APITypes.Cases.MedicalCase;
+  caseData?: APITypes.Cases.MedicalCaseDetail;
 }): boolean {
   const { role, currentUserId, caseData } = params;
   if (!hasBaseRecommendationRole(role) || !currentUserId || !caseData) {
@@ -30,7 +30,7 @@ function isRecommendationManager(params: {
 function isRecommendationApprover(params: {
   role?: string;
   currentUserId?: number;
-  caseData?: APITypes.Cases.MedicalCase;
+  caseData?: APITypes.Cases.MedicalCaseDetail;
 }): boolean {
   const { role, currentUserId, caseData } = params;
   if (!hasBaseRecommendationRole(role) || !currentUserId || !caseData) {

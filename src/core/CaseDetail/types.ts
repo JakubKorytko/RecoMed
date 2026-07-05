@@ -4,8 +4,8 @@ import type { ReplyingTo } from '#app/Cases/CaseComments/types';
 import type { ScrollViewRef } from '@components/ScrollView/types';
 
 type CaseDetailViewProps = {
-  caseData: APITypes.Cases.MedicalCase;
-  recommendations: APITypes.Cases.RecommendationDraft[] | null;
+  caseData: APITypes.Cases.MedicalCaseDetail;
+  recommendations: APITypes.Cases.RecommendationDraftCard[] | null;
   recommendationsStatus: APIStatusValue;
   historyEvents: APITypes.Cases.CaseWorkflowEvent[] | null;
   historyStatus: APIStatusValue;

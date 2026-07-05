@@ -4,7 +4,7 @@ interface CaseContentRevision {
   id: number;
   previousSnapshot: Record<string, unknown>;
   newSnapshot: Record<string, unknown>;
-  editor: UserTypes.User;
+  editor: UserTypes.UserCard;
   createdAt: string;
 }
 

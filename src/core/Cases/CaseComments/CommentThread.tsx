@@ -10,7 +10,6 @@ import MeasuredRepliesExpandSection from '@components/MeasuredRepliesExpandSecti
 import { formatDateAndTime } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { useDataBank } from '@src/context/DataBankContext';
 import CommentActions from '#app/Cases/CaseComments/CommentActions';
 import { countNestedCaseReplies } from '#app/Cases/CaseComments/helpers';
 import { useCaseCommentScroll } from '@src/context/CaseCommentScrollContext';
@@ -42,7 +41,6 @@ function CommentThread({
 }: CommentThreadProps) {
   const { colors } = useTheme();
   const { content, locale } = useContent();
-  const { currentUser } = useDataBank();
   const router = useAppRouter();
   const commentScroll = useCaseCommentScroll();
   const expandRegistry = useOptionalMeasuredRepliesExpandRegistry();
@@ -53,9 +51,7 @@ function CommentThread({
       : null;
 
   const commentId = comment.id.toString();
-  const isLiked =
-    likedComments[commentId] ??
-    Boolean(comment.likedBy?.some((user) => user.id === currentUser?.id));
+  const isLiked = likedComments[commentId] ?? comment.liked;
   const likesCount = likeCounts[commentId] ?? comment.likes;
 
   const nestedReplyCount = comment.replies?.length

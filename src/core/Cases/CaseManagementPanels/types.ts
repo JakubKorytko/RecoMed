@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 type ExportCaseButtonProps = {
-  caseData: APITypes.Cases.MedicalCase;
+  caseData: APITypes.Cases.MedicalCaseDetail;
   currentUserRole?: string;
 };
 

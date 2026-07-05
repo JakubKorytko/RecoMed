@@ -15,7 +15,7 @@ interface CaseWorkflowEvent {
   fromState: CaseStatus | '';
   toState: CaseStatus | '';
   reason: string;
-  actor: UserTypes.User | null;
+  actor: UserTypes.UserCard | null;
   createdAt: string;
 }
 

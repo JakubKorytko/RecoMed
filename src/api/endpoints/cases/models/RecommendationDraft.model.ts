@@ -1,14 +1,7 @@
-import type {
-  RecommendationCreatedBy,
-  RecommendationWarningState,
-} from './types';
-import type { UserTypes } from '@api/endpoints/user';
+import type RecommendationDraftCard from './RecommendationDraftCard.model';
 
-interface RecommendationDraft {
-  id: number;
-  text: string;
-  rationale: string;
-  confidence: number;
+/** GET /cases/:id/recommendations/:draftId/ and mutation responses. */
+interface RecommendationDraft extends RecommendationDraftCard {
   citations: string[];
   modelMeta: Record<string, unknown>;
   sourceTimestamps: string[];
@@ -24,17 +17,7 @@ interface RecommendationDraft {
     evidenceQuality: string;
     metadata: Record<string, unknown>;
   }[];
-  createdBy: RecommendationCreatedBy;
-  warningState: RecommendationWarningState;
-  isFinal: boolean;
-  approvedBy: UserTypes.User | null;
-  approvedAt: string | null;
-  overrideOf: number | null;
-  hasOverrides: boolean;
   overriddenById: number | null;
-  author: UserTypes.User | null;
-  createdAt: string;
-  updatedAt: string;
 }
 
 export default RecommendationDraft;

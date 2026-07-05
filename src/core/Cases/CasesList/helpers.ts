@@ -1,12 +1,6 @@
 import values from '@src/values';
-import type { APITypes } from '@api';
+import { getCaseCommentCount, getCaseImageCount } from '@src/utils/listMetrics';
 import type { GetFilteredCasesArgs } from './types';
-
-const countCaseComments = (comments: APITypes.Cases.CaseComment[]): number =>
-  comments.reduce(
-    (total, comment) => total + 1 + countCaseComments(comment.replies ?? []),
-    0,
-  );
 
 const getFilteredCases = ({
   cases,
@@ -58,12 +52,10 @@ const getFilteredCases = ({
       filtered.sort((a, b) => b.likes - a.likes);
       break;
     case 'mostDiscussed':
-      filtered.sort(
-        (a, b) => countCaseComments(b.comments) - countCaseComments(a.comments),
-      );
+      filtered.sort((a, b) => getCaseCommentCount(b) - getCaseCommentCount(a));
       break;
     case 'withImages':
-      filtered = filtered.filter((c) => c.images.length > 0);
+      filtered = filtered.filter((c) => getCaseImageCount(c) > 0);
       filtered.sort(
         (a, b) =>
           new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -74,4 +66,4 @@ const getFilteredCases = ({
   return filtered;
 };
 
-export { countCaseComments, getFilteredCases };
+export { getFilteredCases };

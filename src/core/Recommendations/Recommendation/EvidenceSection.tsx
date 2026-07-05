@@ -1,14 +1,33 @@
-import { View, Text } from 'react-native';
+import { View, Text, ActivityIndicator } from 'react-native';
+import { useAPI, APIStatus } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 import type { RecommendationEvidenceSectionProps } from './types';
 
 function RecommendationEvidenceSection({
-  item,
+  caseId,
+  draftId,
 }: RecommendationEvidenceSectionProps) {
   const { content, contentGroup } = useContent();
   const { colors } = useTheme();
+  const { value: item, status } = useAPI('cases$getRecommendationById', {
+    caseId: caseId.toString(),
+    draftId: draftId.toString(),
+    weak: true,
+  });
+
+  if (status === APIStatus.loading || status === APIStatus.idle) {
+    return (
+      <View style={styles.evidenceLoading}>
+        <ActivityIndicator size="small" color={colors.primary[500]} />
+      </View>
+    );
+  }
+
+  if (!item) {
+    return null;
+  }
 
   const groundingContext = Array.isArray(item.groundingContext)
     ? item.groundingContext

@@ -4,7 +4,7 @@ interface CaseCommentRevision {
   id: number;
   previousContent: string;
   newContent: string;
-  editor: UserTypes.User;
+  editor: UserTypes.UserCard;
   createdAt: string;
 }
 

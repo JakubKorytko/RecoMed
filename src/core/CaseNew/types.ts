@@ -24,7 +24,7 @@ type UploadedImage = {
 
 type UseCaseHeaderActions = {
   id: string;
-  caseData: APITypes.Cases.MedicalCase | null;
+  caseData: APITypes.Cases.MedicalCaseDetail | null;
   setReportTarget: (report: ReportTarget) => void;
 };
 

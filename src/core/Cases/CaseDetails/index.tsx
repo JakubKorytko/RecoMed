@@ -14,12 +14,10 @@ import CaseTags from '#app/CaseDetail/CaseTags';
 import CaseEngagementBar from '#app/CaseDetail/CaseEngagementBar';
 import CaseManagementPanels from '#app/CaseDetail/CaseManagementPanels';
 import { useModal } from '@src/context/ModalContext';
-import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI, APISessionCache, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import CaseComments from '#app/Cases/CaseComments';
-import { countCaseComments } from '#app/Cases/CasesList/helpers';
 import styles from './styles';
 import type {
   CaseDetailsProps,
@@ -43,7 +41,6 @@ function CaseDetails({
   const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
-  const { currentUser } = useDataBank();
   const {
     value: historyEvents,
     status: historyStatus,
@@ -67,11 +64,18 @@ function CaseDetails({
       });
     }
   };
-  const isLiked =
-    localLikeState?.liked ??
-    Boolean(caseData.likedBy?.some((user) => user.id === currentUser?.id));
+  const isLiked = localLikeState?.liked ?? caseData.liked;
   const likesCount = localLikeState?.likes ?? caseData.likes;
-  const commentCount = countCaseComments(caseData.comments);
+  const commentCount = caseData.comments.reduce(
+    (total, comment) =>
+      total +
+      1 +
+      (comment.replies?.reduce(
+        (replyTotal, reply) => replyTotal + 1 + (reply.replies?.length ?? 0),
+        0,
+      ) ?? 0),
+    0,
+  );
 
   const handleReply = (
     commentId: string,

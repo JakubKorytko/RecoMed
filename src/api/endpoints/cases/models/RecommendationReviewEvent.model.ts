@@ -8,7 +8,7 @@ interface RecommendationReviewEvent {
     | 'override_created'
     | 'approval_blocked';
   notes: string;
-  actor: UserTypes.User | null;
+  actor: UserTypes.UserCard | null;
   createdAt: string;
   recommendation: number;
 }

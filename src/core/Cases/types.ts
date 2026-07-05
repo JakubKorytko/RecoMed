@@ -15,12 +15,12 @@ export type CasesScreenData = {
   activeFilter: SortFilter;
   onFilterChange: (filter: SortFilter) => void;
   casesListStatus: APIStatusValue;
-  visibleCases: APITypes.Cases.MedicalCase[];
+  visibleCases: APITypes.Cases.MedicalCaseListItem[];
   urgentCasesStatus: APIStatusValue;
-  urgentCases: APITypes.Cases.MedicalCase[];
+  urgentCases: APITypes.Cases.MedicalCaseListItem[];
   refreshing: boolean;
   onRefresh: () => Promise<void>;
-  onCasePress: (caseData: APITypes.Cases.MedicalCase) => void;
+  onCasePress: (caseData: APITypes.Cases.MedicalCaseListItem) => void;
   onUrgentCasesPress: () => void;
   userCanCreateCase: boolean;
   currentUserId?: number;

@@ -8,7 +8,7 @@ import type { APITypes } from '@api';
 import type { UseNewCaseFormReturn } from './types';
 
 function useNewCaseForm(
-  initialCase?: APITypes.Cases.MedicalCase | null,
+  initialCase?: APITypes.Cases.MedicalCaseDetail | null,
 ): UseNewCaseFormReturn {
   const { labels, genderLabels, symptomSuggestionList, tagSuggestionList } =
     useNewCaseContent(Boolean(initialCase && initialCase.id));

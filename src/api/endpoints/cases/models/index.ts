@@ -1,8 +1,11 @@
 export type { default as CaseComment } from './CaseComment.model';
-export type { default as MedicalCase } from './MedicalCase.model';
+export type { default as MedicalCaseBase } from './MedicalCaseBase.model';
+export type { default as MedicalCaseListItem } from './MedicalCaseListItem.model';
+export type { default as MedicalCaseDetail } from './MedicalCaseDetail.model';
 export type { default as CaseImage } from './CaseImage.model';
 export type { default as CaseWorkflowEvent } from './CaseWorkflowEvent.model';
 export type { default as AuditEvent } from './AuditEvent.model';
+export type { default as RecommendationDraftCard } from './RecommendationDraftCard.model';
 export type { default as RecommendationDraft } from './RecommendationDraft.model';
 export type { default as RecommendationReviewEvent } from './RecommendationReviewEvent.model';
 export type { default as CaseContentRevision } from './CaseContentRevision.model';

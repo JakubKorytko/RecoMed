@@ -10,8 +10,10 @@ import type {
   CaseDeletionRecord,
   CaseStatus,
   CaseWorkflowEvent,
-  MedicalCase,
+  MedicalCaseListItem,
+  MedicalCaseDetail,
   RecommendationDraft,
+  RecommendationDraftCard,
   RecommendationReviewEvent,
 } from './models';
 import type {
@@ -25,6 +27,7 @@ import type { RecommendationCreatedBy } from './models/types';
 
 const authRoutes = {
   getAllCases: '/cases/',
+  getCasesByAuthor: '/cases/?author_id=:authorId',
   getCaseById: '/cases/:caseId/',
   getUrgentCases: '/cases/urgent/',
   getDoctorQueue: '/cases/doctor_queue/',
@@ -44,6 +47,7 @@ const authRoutes = {
   getCaseContentHistory: '/cases/:caseId/content_history/',
   changeCaseState: '/cases/:caseId/change_state/',
   getRecommendations: '/cases/:caseId/recommendations/',
+  getRecommendationById: '/cases/:caseId/recommendations/:draftId/',
   createRecommendation: '/cases/:caseId/recommendations/',
   approveRecommendation: '/cases/:caseId/approve_recommendation/',
   overrideRecommendation: '/cases/:caseId/override_recommendation/',
@@ -59,9 +63,16 @@ const routes = bindRoutes({
 });
 
 const transforms = {
-  getAllCases: (data: PaginatedResponse<MedicalCase> | null) => {
+  getAllCases: (data: PaginatedResponse<MedicalCaseListItem> | null) => {
     if (!data) return [];
 
+    return data.results.sort(
+      (a, b) =>
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
+  },
+  getCasesByAuthor: (data: PaginatedResponse<MedicalCaseListItem> | null) => {
+    if (!data) return [];
     return data.results.sort(
       (a, b) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -78,24 +89,29 @@ const transforms = {
 
 const authApi = Auth({
   $getAllCases: routes.getAllCases.get<
-    PaginatedResponse<MedicalCase>,
-    MedicalCase[]
+    PaginatedResponse<MedicalCaseListItem>,
+    MedicalCaseListItem[]
   >(transforms.getAllCases),
 
-  $getCaseById: routes.getCaseById.get<MedicalCase>(),
+  $getCasesByAuthor: routes.getCasesByAuthor.get<
+    PaginatedResponse<MedicalCaseListItem>,
+    MedicalCaseListItem[]
+  >(transforms.getCasesByAuthor),
 
-  $getUrgentCases: routes.getUrgentCases.get<MedicalCase[]>(),
+  $getCaseById: routes.getCaseById.get<MedicalCaseDetail>(),
 
-  $getDoctorQueue: routes.getDoctorQueue.get<MedicalCase[]>(),
+  $getUrgentCases: routes.getUrgentCases.get<MedicalCaseListItem[]>(),
+
+  $getDoctorQueue: routes.getDoctorQueue.get<MedicalCaseListItem[]>(),
 
   $getCasesBySpecialization:
-    routes.getCasesBySpecialization.get<MedicalCase[]>(),
+    routes.getCasesBySpecialization.get<MedicalCaseListItem[]>(),
 
-  $getMyCases: routes.getMyCases.get<MedicalCase[]>(),
+  $getMyCases: routes.getMyCases.get<MedicalCaseListItem[]>(),
 
-  $createCase: routes.createCase.post<CreateCaseRequest, MedicalCase>(),
+  $createCase: routes.createCase.post<CreateCaseRequest, MedicalCaseDetail>(),
 
-  $updateCase: routes.updateCase.patch<UpdateCaseRequest, MedicalCase>(),
+  $updateCase: routes.updateCase.patch<UpdateCaseRequest, MedicalCaseDetail>(),
 
   $deleteCase: routes.deleteCase.delete<undefined, { deleted: boolean }>(),
 
@@ -146,10 +162,14 @@ const authApi = Auth({
       toState: CaseStatus;
       reason?: string;
     },
-    MedicalCase
+    MedicalCaseDetail
   >(),
 
-  $getRecommendations: routes.getRecommendations.get<RecommendationDraft[]>(),
+  $getRecommendations:
+    routes.getRecommendations.get<RecommendationDraftCard[]>(),
+
+  $getRecommendationById:
+    routes.getRecommendationById.get<RecommendationDraft>(),
 
   $createRecommendation: routes.createRecommendation.post<
     {
@@ -199,7 +219,7 @@ const authApi = Auth({
   $getAuditEvents: routes.getAuditEvents.get<AuditEvent[]>(),
 
   $exportCase: routes.exportCase.get<{
-    case: MedicalCase;
+    case: MedicalCaseDetail;
     workflowEvents: CaseWorkflowEvent[];
     recommendations: RecommendationDraft[];
     auditEvents: AuditEvent[];

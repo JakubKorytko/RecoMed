@@ -14,6 +14,7 @@ import type { RecommendationProps } from './types';
 function Recommendation(props: RecommendationProps) {
   const {
     item,
+    caseId,
     caseData,
     handleApprove,
     handleDeleteRecommendation,
@@ -60,7 +61,7 @@ function Recommendation(props: RecommendationProps) {
         </Text>
       ) : null}
 
-      <RecommendationEvidenceSection item={item} />
+      <RecommendationEvidenceSection caseId={caseId} draftId={item.id} />
 
       {!item.isFinal ? (
         <View style={styles.row}>

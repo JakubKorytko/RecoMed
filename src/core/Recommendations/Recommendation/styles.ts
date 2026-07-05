@@ -20,6 +20,11 @@ const styles = StyleSheet.create({
     ...Typography.label.md,
     marginBottom: Sizes.spacing.xs,
   },
+  evidenceLoading: {
+    marginTop: Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.md,
+    alignItems: 'center',
+  },
   evidenceSection: {
     borderWidth: 1,
     borderRadius: Sizes.borderRadius.md,
