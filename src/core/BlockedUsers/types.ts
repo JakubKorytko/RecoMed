@@ -1,7 +1,7 @@
 import type { APITypes, APIStatusValue } from '@api';
 
 type BlockedUsersViewProps = {
-  blockedUsers: APITypes.User.User[];
+  blockedUsers: APITypes.User.UserCard[];
   status: APIStatusValue;
   onUnblock: (userId: number) => void;
 };

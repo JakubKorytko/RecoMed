@@ -77,7 +77,7 @@ interface ContentProviderProps {
 }
 
 interface DataBankContextType {
-  currentUser: APITypes.User.User | null;
+  currentUser: APITypes.User.UserSession | null;
   currentUserStatus: APIStatusValue;
   refreshCurrentUser: () => Promise<void>;
 }

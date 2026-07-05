@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useAPI } from '@api';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -16,6 +17,10 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
   const router = useAppRouter();
   const { currentUser, refreshCurrentUser } = useDataBank();
   const { content, contentGroup } = useContent();
+  const { value: profileUser } = useAPI('user$getUserById', {
+    userId: currentUser?.id.toString() ?? '',
+    weak: true,
+  });
 
   const [name, setName] = useState(
     currentUser?.name ?? content('profile.edit.unnamedUser'),
@@ -30,17 +35,28 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     useState<APITypes.User.Specialization>(
       currentUser?.specialization ?? 'internal',
     );
-  const [yearsOfExperience, setYearsOfExperience] = useState(
-    String(currentUser?.yearsOfExperience ?? 0),
-  );
-  const [bio, setBio] = useState(
-    currentUser?.bio ?? content('profile.edit.noBio'),
-  );
+  const [yearsOfExperience, setYearsOfExperience] = useState('0');
+  const [bio, setBio] = useState(content('profile.edit.noBio'));
   const [credentials, setCredentials] = useState(
-    currentUser?.credentials.length
-      ? currentUser.credentials.join(', ')
-      : content('profile.edit.noCredentials'),
+    content('profile.edit.noCredentials'),
   );
+
+  useEffect(() => {
+    if (!profileUser) {
+      return;
+    }
+    setName(profileUser.name);
+    setEmail(profileUser.email);
+    setHospital(profileUser.hospital);
+    setSpecialization(profileUser.specialization);
+    setYearsOfExperience(String(profileUser.yearsOfExperience));
+    setBio(profileUser.bio);
+    setCredentials(
+      profileUser.credentials.length
+        ? profileUser.credentials.join(', ')
+        : content('profile.edit.noCredentials'),
+    );
+  }, [profileUser, content]);
   const [saving] = useState(false);
   const [showSpecPicker, setShowSpecPicker] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);

@@ -43,10 +43,12 @@ function PhysicianProfileScreen() {
       userId: id,
     },
   );
-  const { value: allCases } = useAPI('cases$getAllCases', {
+  const { value: cases } = useAPI('cases$getCasesByAuthor', {
+    authorId: id,
     placeholder: [],
   });
-  const { value: allDiscussions } = useAPI('discussions$getAllDiscussions', {
+  const { value: discussions } = useAPI('discussions$getDiscussionsByAuthor', {
+    authorId: id,
     placeholder: [],
   });
   const { value: blockedUsers = [], refresh: refreshBlockedUsers } = useAPI(
@@ -100,13 +102,7 @@ function PhysicianProfileScreen() {
     physician?.role !== 'moderator';
   const isViewedUserBanned =
     Boolean(physician?.isBannedPermanently) || Boolean(physician?.bannedUntil);
-  const isFollowing =
-    followOverride ??
-    Boolean(physician?.followers?.includes(currentUser?.id ?? -1));
-  const numericId = id ? parseInt(id, 10) : undefined;
-  const cases = allCases.filter((c) => c.author.id === numericId);
-  const discussions = allDiscussions.filter((d) => d.author.id === numericId);
-
+  const isFollowing = followOverride ?? physician?.isFollowing ?? false;
   const handleFollow = () => {
     if (!physician) return;
     void (async () => {

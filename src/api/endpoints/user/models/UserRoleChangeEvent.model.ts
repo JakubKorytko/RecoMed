@@ -2,8 +2,8 @@ import type { UserTypes } from '@api/endpoints/user';
 
 interface UserRoleChangeEvent {
   id: number;
-  actor: UserTypes.User | null;
-  targetUser: UserTypes.User | null;
+  actor: UserTypes.UserCard | null;
+  targetUser: UserTypes.UserCard | null;
   actorUsername: string;
   targetUsername: string;
   fromRole: UserTypes.UserRole;

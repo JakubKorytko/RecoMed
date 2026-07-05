@@ -1,4 +1,11 @@
-export type { default as User } from './User.model';
+export type { default as UserSession } from './UserSession.model';
+export type { default as UserProfile } from './UserProfile.model';
+export type { default as UserRoleMutation } from './UserRoleMutation.model';
+export type { default as UserBanMutation } from './UserBanMutation.model';
+export type { default as UserListItem } from './UserListItem.model';
+export type { default as UserPhysicianListItem } from './UserPhysicianListItem.model';
+export type { default as UserModerationListItem } from './UserModerationListItem.model';
+export type { default as UserCard } from './UserCard.model';
 export type { default as ActiveSession } from './ActiveSession.model';
 export type { default as UserStats } from './UserStats.model';
 export type { default as VerificationStatus } from './VerificationStatus.model';

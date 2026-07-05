@@ -3,7 +3,7 @@ import type { APIStatusValue, APITypes } from '@api';
 import type { Language } from '@src/content/types';
 
 export type ProfileScreenData = {
-  safeUser: APITypes.User.User | null;
+  safeUser: APITypes.User.UserProfile | null;
   userStatus: APIStatusValue;
   stats: APITypes.User.UserStats | null;
   statsStatus: APIStatusValue;

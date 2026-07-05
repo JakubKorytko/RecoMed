@@ -1,10 +1,10 @@
-import type User from './User.model';
+import type UserCard from './UserCard.model';
 import type { UserBanAction } from './types';
 
 interface UserBanEvent {
   id: number;
-  actor: User | null;
-  targetUser: User | null;
+  actor: UserCard | null;
+  targetUser: UserCard | null;
   actorUsername: string;
   targetUsername: string;
   action: UserBanAction;

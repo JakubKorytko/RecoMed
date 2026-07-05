@@ -1,7 +1,7 @@
 import type { APITypes } from '@api';
 
 type PhysicianProfileHeaderProps = {
-  physician: APITypes.User.User;
+  physician: APITypes.User.UserProfile;
   specColor: string;
   isOwnProfile: boolean;
   isFollowing: boolean;

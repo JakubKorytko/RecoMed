@@ -39,7 +39,7 @@ function PhysicianContent({
               </Text>
             </View>
           ) : (
-            cases.map((caseData: APITypes.Cases.MedicalCase) => (
+            cases.map((caseData: APITypes.Cases.MedicalCaseListItem) => (
               <CaseCard
                 key={caseData.id}
                 caseData={caseData}
@@ -64,13 +64,15 @@ function PhysicianContent({
               </Text>
             </View>
           ) : (
-            discussions.map((discussion: APITypes.Discussions.Discussion) => (
-              <DiscussionCard
-                key={discussion.id}
-                discussion={discussion}
-                onPress={() => onDiscussionPress(discussion.id)}
-              />
-            ))
+            discussions.map(
+              (discussion: APITypes.Discussions.DiscussionListItem) => (
+                <DiscussionCard
+                  key={discussion.id}
+                  discussion={discussion}
+                  onPress={() => onDiscussionPress(discussion.id)}
+                />
+              ),
+            )
           )}
         </>
       )}

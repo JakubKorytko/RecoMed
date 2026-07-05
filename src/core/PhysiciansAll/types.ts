@@ -26,7 +26,7 @@ type PhysiciansAllContextValue = {
   labels: PhysiciansAllLabels;
   filters: Record<FilterKey, string>;
   filterKeys: readonly FilterKey[];
-  physicians: APITypes.User.User[];
+  physicians: APITypes.User.UserPhysicianListItem[];
   physiciansStatus: APIStatusValue;
   refreshing: boolean;
   searchQuery: string;

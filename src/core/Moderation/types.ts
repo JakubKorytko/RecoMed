@@ -14,7 +14,7 @@ export type ModerationViewProps = {
   setBusyBanTargetId: Dispatch<SetStateAction<number | null>>;
   userSearchQuery: string;
   setUserSearchQuery: Dispatch<SetStateAction<string>>;
-  users: APITypes.User.User[];
+  users: APITypes.User.UserModerationListItem[];
   usersStatus: APIStatusValue;
   refreshUsers: () => Promise<void>;
   refreshBanEvents: () => Promise<void>;

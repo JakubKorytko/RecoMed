@@ -13,7 +13,7 @@ type UserManagementPanelProps = {
   canManageRoles: boolean;
   userSearchQuery: string;
   setUserSearchQuery: (value: string) => void;
-  users: APITypes.User.User[];
+  users: APITypes.User.UserModerationListItem[];
   usersStatus: APIStatusValue;
   busyBanTargetId: number | null;
   setBusyBanTargetId: (id: number | null) => void;
@@ -28,7 +28,7 @@ type UserManagementContentProps = {
   canManageRoles: boolean;
   userSearchQuery: string;
   setUserSearchQuery: (value: string) => void;
-  users: APITypes.User.User[];
+  users: APITypes.User.UserModerationListItem[];
   usersStatus: APIStatusValue;
   busyBanTargetId: number | null;
   banUser: BanUser;

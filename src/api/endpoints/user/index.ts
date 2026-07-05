@@ -11,7 +11,13 @@ import type {
   PasswordResetRequest,
 } from './models/request.types';
 import type {
-  User,
+  UserSession,
+  UserProfile,
+  UserRoleMutation,
+  UserBanMutation,
+  UserPhysicianListItem,
+  UserModerationListItem,
+  UserCard,
   ActiveSession,
   UserBanEvent,
   UserRoleChangeEvent,
@@ -58,45 +64,42 @@ const routes = bindRoutes({
 });
 
 const transforms = {
-  register: (data: { user: User; token: string } | null) => {
+  register: (data: { user: UserProfile; token: string } | null) => {
     if (data?.token) {
       void AuthSession.persistAuthToken(data.token);
     }
     return data;
   },
-  login: (data: { user: User; token: string } | null) => {
+  login: (data: { user: UserProfile; token: string } | null) => {
     if (data?.token) {
       void AuthSession.persistAuthToken(data.token);
     }
     return data;
   },
-  getCurrentUser: (data: User | null) => {
-    return data;
-  },
-  updateProfile: (data: User | null) => {
-    return data;
-  },
-  completeProfile: (data: User | null) => {
-    return data;
-  },
+  getCurrentUser: (data: UserSession | null) => data,
+  updateProfile: (data: UserProfile | null) => data,
+  completeProfile: (data: UserProfile | null) => data,
 };
 
 const authApi = Auth({
-  $getUserById: routes.getUserById.get<User>(),
+  $getUserById: routes.getUserById.get<UserProfile>(),
 
-  $getAllPhysicians: routes.getAllPhysicians.get<User[]>(),
+  $getAllPhysicians: routes.getAllPhysicians.get<UserPhysicianListItem[]>(),
 
-  $searchPhysicians: routes.searchPhysicians.get<User[]>(),
+  $searchPhysicians: routes.searchPhysicians.get<UserModerationListItem[]>(),
 
-  $getCurrentUser: routes.getCurrentUser.get<User>(transforms.getCurrentUser),
+  $getCurrentUser: routes.getCurrentUser.get<UserSession>(
+    transforms.getCurrentUser,
+  ),
 
-  $updateProfile: routes.updateProfile.patch<Partial<User>, User>(
+  $updateProfile: routes.updateProfile.patch<Partial<UserProfile>, UserProfile>(
     transforms.updateProfile,
   ),
 
-  $completeProfile: routes.completeProfile.post<Partial<User>, User>(
-    transforms.completeProfile,
-  ),
+  $completeProfile: routes.completeProfile.post<
+    Partial<UserProfile>,
+    UserProfile
+  >(transforms.completeProfile),
 
   $profileStatus: routes.profileStatus.get<{
     isProfileComplete: boolean;
@@ -125,18 +128,21 @@ const authApi = Auth({
     undefined,
     { blocked: boolean; targetId: number; removed: boolean }
   >(),
-  $getBlockedUsers: routes.blockedUsers.get<User[]>(),
+  $getBlockedUsers: routes.blockedUsers.get<UserCard[]>(),
 
-  $changeUserRole: routes.changeUserRole.patch<{ role: UserRole }, User>(),
+  $changeUserRole: routes.changeUserRole.patch<
+    { role: UserRole },
+    UserRoleMutation
+  >(),
   $banUser: routes.banUser.patch<
     {
       duration: BanDuration;
       reason: string;
       category?: string;
     },
-    User
+    UserBanMutation
   >(),
-  $unbanUser: routes.unbanUser.patch<undefined, User>(),
+  $unbanUser: routes.unbanUser.patch<undefined, UserBanMutation>(),
   $getRoleChangeHistory: routes.roleChangeHistory.get<UserRoleChangeEvent[]>(),
   $getBanHistory: routes.banHistory.get<UserBanEvent[]>(),
 
@@ -163,12 +169,12 @@ const publicApi = {
       passwordConfirm: string;
       email: string;
     },
-    { user: User; token: string }
+    { user: UserProfile; token: string }
   >(transforms.register),
 
   $login: routes.login.post<
     { username: string; password: string },
-    { user: User; token: string }
+    { user: UserProfile; token: string }
   >(transforms.login),
 
   $resetPasswordRequest: routes.resetPasswordRequest.post<

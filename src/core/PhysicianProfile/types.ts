@@ -19,14 +19,14 @@ type PhysicianProfileScreenContentProps = {
 };
 
 type PhysicianProfileViewProps = {
-  physician: APITypes.User.User;
+  physician: APITypes.User.UserProfile;
   physicianStatus: APIStatusValue;
   physicianStats: APITypes.User.UserStats | null;
   physicianStatsStatus: APIStatusValue;
   activeTab: PhysicianTab;
   setActiveTab: (tab: PhysicianTab) => void;
-  cases: APITypes.Cases.MedicalCase[];
-  discussions: APITypes.Discussions.Discussion[];
+  cases: APITypes.Cases.MedicalCaseListItem[];
+  discussions: APITypes.Discussions.DiscussionListItem[];
   isOwnProfile: boolean;
   isFollowing: boolean;
   isBlocked: boolean;
@@ -44,7 +44,7 @@ type PhysicianProfileViewProps = {
 };
 
 type UsePhysicianProfileActionsParams = {
-  physician: APITypes.User.User | null;
+  physician: APITypes.User.UserProfile | null;
   isBlocked: boolean;
   onToggleBlock: () => Promise<void>;
 };

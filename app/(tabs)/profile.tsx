@@ -8,7 +8,7 @@ import { useModal } from '@src/context/ModalContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { shouldShowVerificationSection } from '@src/utils/featureFlags';
 import { useDataBank } from '@src/context/DataBankContext';
-import { useAPI, callAPI } from '@api';
+import { useAPI, callAPI, APIStatus } from '@api';
 import { getContent } from '@src/content';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
@@ -31,6 +31,13 @@ function ProfileScreen() {
   const { isDarkMode, toggleDarkMode, colors } = useTheme();
   const { changeLanguage, content, language } = useContent();
   const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();
+  const { value: profileUser, status: profileUserStatus } = useAPI(
+    'user$getUserById',
+    {
+      userId: currentUser?.id.toString() ?? '',
+      weak: true,
+    },
+  );
   const { showModal } = useModal();
   const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
@@ -104,8 +111,12 @@ function ProfileScreen() {
     handlePhotoUpload();
   };
 
-  const safeUser = currentUser;
-  const userStatus = currentUserStatus;
+  const safeUser = profileUser ?? null;
+  const userStatus =
+    profileUserStatus === APIStatus.loading ||
+    profileUserStatus === APIStatus.idle
+      ? profileUserStatus
+      : currentUserStatus;
 
   const handleVerification = () => {
     if (!safeUser?.verificationStatus) {

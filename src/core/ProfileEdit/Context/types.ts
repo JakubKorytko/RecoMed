@@ -37,7 +37,7 @@ type ProfileEditContextValue = {
   };
   modals: ContentPrimitiveValue<'profile.edit.modals'>;
   specializations: Record<APITypes.User.Specialization, string>;
-  currentUser: APITypes.User.User;
+  currentUser: APITypes.User.UserSession;
   form: {
     name: string;
     email: string;

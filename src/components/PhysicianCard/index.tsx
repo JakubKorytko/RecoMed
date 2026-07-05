@@ -12,57 +12,71 @@ import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import styles from './styles';
 import type { PhysicianCardProps } from './types';
+import type { APITypes } from '@api';
 
-const PhysicianCard = ({
+function PhysicianCardCompact({
   physician,
   onPress,
-  variant = 'default',
-}: PhysicianCardProps) => {
+}: {
+  physician: APITypes.User.UserListItem;
+  onPress: () => void;
+}) {
+  const { colors } = useTheme();
+  const specColor =
+    colors.specializations[physician.specialization] || colors.primary[500];
+
+  return (
+    <TouchableOpacity
+      style={[
+        styles.compactContainer,
+        {
+          backgroundColor: colors.background.secondary,
+          borderColor: colors.border.default,
+        },
+      ]}
+      onPress={onPress}
+      activeOpacity={0.7}
+    >
+      <Avatar
+        name={physician.name}
+        uri={physician.avatar}
+        size="md"
+        isOnline={physician.isOnline}
+        showStatus
+      />
+      <View style={styles.compactContent}>
+        <Text
+          style={[styles.compactName, { color: colors.text.primary }]}
+          numberOfLines={1}
+        >
+          {physician.name}
+        </Text>
+        <Text
+          style={[styles.compactRole, { color: specColor }]}
+          numberOfLines={1}
+        >
+          {capitalize(physician.specialization)}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+}
+
+function PhysicianCardFull({
+  physician,
+  stats,
+  onPress,
+}: {
+  physician: APITypes.User.UserProfile;
+  stats?: APITypes.User.UserStats;
+  onPress: () => void;
+}) {
   const { colors } = useTheme();
   const { content } = useContent();
   const showExtendedProfile = shouldShowReputationSurfaces();
   const showFollowAction = shouldShowProfileFollowAction();
-
   const specColor =
     colors.specializations[physician.specialization] || colors.primary[500];
-
-  if (variant === 'compact') {
-    return (
-      <TouchableOpacity
-        style={[
-          styles.compactContainer,
-          {
-            backgroundColor: colors.background.secondary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        onPress={onPress}
-        activeOpacity={0.7}
-      >
-        <Avatar
-          name={physician.name}
-          uri={physician.avatar}
-          size="md"
-          isOnline={physician.isOnline}
-          showStatus
-        />
-        <View style={styles.compactContent}>
-          <Text
-            style={[styles.compactName, { color: colors.text.primary }]}
-            numberOfLines={1}
-          >
-            {physician.name}
-          </Text>
-          <Text
-            style={[styles.compactRole, { color: specColor }]}
-            numberOfLines={1}
-          >
-            {capitalize(physician.specialization)}
-          </Text>
-        </View>
-      </TouchableOpacity>
-    );
-  }
 
   return (
     <Card onPress={onPress} variant="default">
@@ -133,7 +147,7 @@ const PhysicianCard = ({
       <View style={[styles.stats, { borderColor: colors.border.default }]}>
         <View style={styles.stat}>
           <Text style={[styles.statValue, { color: colors.text.primary }]}>
-            {physician.casesContributed}
+            {stats?.casesContributed ?? '—'}
           </Text>
           <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
             {content('physician.cases')}
@@ -147,7 +161,7 @@ const PhysicianCard = ({
         />
         <View style={styles.stat}>
           <Text style={[styles.statValue, { color: colors.text.primary }]}>
-            {physician.discussionsStarted}
+            {stats?.discussionsStarted ?? '—'}
           </Text>
           <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
             {content('physician.discussions')}
@@ -163,7 +177,7 @@ const PhysicianCard = ({
             />
             <View style={styles.stat}>
               <Text style={[styles.statValue, { color: colors.text.primary }]}>
-                {physician.reputation.toLocaleString()}
+                {(stats?.reputation ?? 0).toLocaleString()}
               </Text>
               <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
                 {content('physician.reputation')}
@@ -203,6 +217,25 @@ const PhysicianCard = ({
       </View>
     </Card>
   );
-};
+}
+
+function PhysicianCard(props: PhysicianCardProps) {
+  if (props.variant === 'compact') {
+    return (
+      <PhysicianCardCompact
+        physician={props.physician}
+        onPress={props.onPress}
+      />
+    );
+  }
+
+  return (
+    <PhysicianCardFull
+      physician={props.physician}
+      stats={'stats' in props ? props.stats : undefined}
+      onPress={props.onPress}
+    />
+  );
+}
 
 export default PhysicianCard;
