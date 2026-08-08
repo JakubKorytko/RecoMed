@@ -5,7 +5,7 @@ const CALL_API_DEDUP_WINDOW_MS = 500;
 
 type DedupeEntry = {
   promise: Promise<unknown>;
-  clearTimer: number | null;
+  clearTimer: NodeJS.Timeout | null;
 };
 
 const dedupeCache = new Map<string, DedupeEntry>();

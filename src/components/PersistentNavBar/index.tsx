@@ -148,7 +148,7 @@ function PersistentNavBar() {
           params: mergeParams(
             { compose: '1' },
             { keys: MESSAGES_TAB_PARAM_KEYS },
-            globalSearchParams as LooseSearchParams,
+            globalSearchParams,
           ),
         },
         { keepFetchedData: true },

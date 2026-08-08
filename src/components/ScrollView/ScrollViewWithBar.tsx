@@ -64,7 +64,7 @@ function ScrollViewWithBar({
 
   useImperativeHandle(
     ref !== null && typeof ref !== 'function' ? ref : null,
-    () => animatedRef.current as RNScrollView,
+    () => animatedRef.current!,
   );
 
   useLayoutEffect(() => {
@@ -72,7 +72,7 @@ function ScrollViewWithBar({
       return undefined;
     }
 
-    ref(animatedRef.current as RNScrollView);
+    ref(animatedRef.current);
     return () => {
       ref(null);
     };

@@ -1,9 +1,9 @@
 import { useRouter as useExpoRouter } from 'expo-router';
 import { DataPreserve } from '@api';
-import type { Href, Router } from 'expo-router';
+import type { Href, ImperativeRouter } from 'expo-router';
 import type { AppRouterNavigateOptions } from './types';
 
-type AppRouter = Omit<Router, 'push' | 'replace'> & {
+type AppRouter = Omit<ImperativeRouter, 'push' | 'replace'> & {
   push: (href: Href, options?: AppRouterNavigateOptions) => void;
   replace: (href: Href, options?: AppRouterNavigateOptions) => void;
 };

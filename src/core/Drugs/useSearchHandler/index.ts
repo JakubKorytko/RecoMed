@@ -23,7 +23,7 @@ function useSearchHandler(
   // eslint-disable-next-line no-restricted-syntax -- Monotonic request id for stale response guard
   const searchRequestIdRef = useRef(0);
   // eslint-disable-next-line no-restricted-syntax -- Debounce timer handle must survive renders without state churn
-  const searchDebounceRef = useRef<number | null>(null);
+  const searchDebounceRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     if (searchDebounceRef.current) {

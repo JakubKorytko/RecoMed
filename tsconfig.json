@@ -28,7 +28,8 @@
         "./src/core/*"
       ],
     },
-    "typeRoots": ["./node_modules/@types", "./types/root"]
+    "typeRoots": ["./node_modules/@types", "./types/root"],
+    "types": ["node"]
   },
   "include": [
     "**/*.ts",

@@ -1,4 +1,4 @@
-import type { Ref } from 'react';
+import type { ComponentRef, Ref } from 'react';
 import type { ScrollView as RNScrollView, ScrollViewProps } from 'react-native';
 
 /** Shrinks the scrollbar track away from scroll-view edges (e.g. content padding). */
@@ -23,7 +23,7 @@ type ScrollBarConfig = {
 };
 
 /** Ref type for imperative scroll APIs (matches the underlying RN ScrollView). */
-type ScrollViewRef = RNScrollView;
+type ScrollViewRef = ComponentRef<typeof RNScrollView>;
 
 type AppScrollViewProps = Omit<ScrollViewProps, 'ref'> &
   ScrollBarConfig & {

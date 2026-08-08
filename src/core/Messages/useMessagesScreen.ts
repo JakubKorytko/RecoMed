@@ -95,8 +95,8 @@ function useMessagesScreen(): MessagesScreenViewModel {
         params: mergeParams(
           patch,
           { keys: MESSAGES_TAB_PARAM_KEYS },
-          globalSearchParams as LooseSearchParams,
-          searchParams as LooseSearchParams,
+          globalSearchParams,
+          searchParams,
         ),
       },
       options?.keepFetchedData
@@ -157,7 +157,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
   }, [shouldOpenComposer]);
 
   useEffect(() => {
-    let timeoutId: number | null = null;
+    let timeoutId: NodeJS.Timeout | null = null;
 
     const onConversationListChange = (patch?: ConversationListPatch) => {
       if (patch?.conversationId) {

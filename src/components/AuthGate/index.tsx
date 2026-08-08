@@ -145,7 +145,7 @@ function AuthGate() {
     return (
       <View
         style={[
-          StyleSheet.absoluteFillObject,
+          StyleSheet.absoluteFill,
           styles.blocker,
           { backgroundColor: colors.background.primary },
         ]}

@@ -206,7 +206,7 @@ function printFailureDigest(failures: FailedFileReport[]): void {
 function main(): void {
   const rawArgs = process.argv.slice(2);
   const quiet = rawArgs.includes('--quiet');
-  const args = rawArgs.filter((arg) => arg !== '--quiet');
+  const args = rawArgs.filter((arg: string) => arg !== '--quiet');
 
   if (args.length === 0) {
     console.error(

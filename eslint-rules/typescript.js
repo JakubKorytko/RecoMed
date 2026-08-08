@@ -1,7 +1,12 @@
 const tsEslint = require('typescript-eslint');
 
+// eslint-config-expo already registers @typescript-eslint; skip base config that redefines it.
+const recommendedTypeChecked = tsEslint.configs.recommendedTypeChecked.filter(
+  (config) => !config.plugins?.['@typescript-eslint'],
+);
+
 const typescriptEslintRules = {
-  recommended: tsEslint.configs.recommendedTypeChecked,
+  recommended: recommendedTypeChecked,
   additional: {
     languageOptions: {
       parserOptions: {

@@ -29,7 +29,9 @@ function KeyboardAwareScrollView({
 
   return (
     <RNKeyboardAwareScrollView
-      ref={ref}
+      ref={
+        ref as React.Ref<React.ComponentRef<typeof RNKeyboardAwareScrollView>>
+      }
       showsVerticalScrollIndicator={false}
       bottomOffset={bottomOffset}
       {...scrollProps}

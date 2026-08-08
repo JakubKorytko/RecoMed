@@ -64,7 +64,7 @@ function RegisterScreen() {
           normalizedField === 'email' ||
           normalizedField === 'password'
         ) {
-          const key = normalizedField as keyof RegisterFieldErrors;
+          const key = normalizedField;
           const existing = nextFieldErrors[key];
           if (!existing) {
             nextFieldErrors[key] = message;

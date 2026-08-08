@@ -1,7 +1,6 @@
-import { useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import ReportModal from '@components/ReportModal';

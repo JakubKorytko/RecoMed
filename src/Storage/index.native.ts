@@ -19,7 +19,7 @@ const setItem = async <K extends keyof StorageValues>(
   value: StorageValues[K],
 ): Promise<void> => {
   try {
-    await SecureStore.setItemAsync(key, value as string);
+    await SecureStore.setItemAsync(key, value);
   } catch (error) {
     console.error('Error writing to secure storage:', error);
   }

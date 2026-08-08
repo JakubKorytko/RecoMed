@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     ...webGrabCursor,
   },
   trackHit: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     ...webGrabCursor,
   },
 });

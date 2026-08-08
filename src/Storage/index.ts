@@ -26,7 +26,7 @@ const setItem = async <K extends keyof StorageValues>(
 ): Promise<void> => {
   try {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(key, value as string);
+      localStorage.setItem(key, value);
     }
   } catch (error) {
     console.warn('Error writing to storage:', error);
