@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
@@ -9,6 +8,7 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import Colors from '@src/theme/colors';
 import BlockedUsersWide from '#app/BlockedUsers/Wide';
 import BlockedUsersCompact from '#app/BlockedUsers/Compact';
+import type React from 'react';
 
 function BlockedUsersScreen() {
   const router = useAppRouter();

@@ -20,6 +20,8 @@
     "@react-navigation/bottom-tabs": "^7.4.0",
     "@react-navigation/elements": "^2.6.3",
     "@react-navigation/native": "^7.1.8",
+    "decode-uri-component": "file:./shims/decode-uri-component",
+    "decode-uri-component-esm": "npm:decode-uri-component@0.5.1",
     "expo": "^57.0.11",
     "expo-constants": "^57.0.9",
     "expo-font": "~57.0.1",
@@ -54,7 +56,6 @@
     "@types/babel__core": "^7.20.5",
     "@types/node": "^26.2.0",
     "@types/react": "~19.2.4",
-    "babel-plugin-module-resolver": "^5.0.2",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9.25.0",
     "eslint-config-expo": "~57.0.1",
@@ -63,7 +64,6 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-import-x": "^4.16.1",
     "eslint-plugin-prettier": "^5.5.4",
-    "eslint-plugin-react-compiler": "^19.1.0-rc.2",
     "prettier": "^3.7.4",
     "tsx": "^4.22.0",
     "typescript": "~6.0.3",
@@ -72,22 +72,27 @@
   },
   "private": true,
   "overrides": {
+    "brace-expansion@1": "^1.1.21",
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.8"
+    },
     "uuid": "^11.1.0",
     "semver": "^7.7.2",
-    "ws": "^8.18.3",
+    "ws": "^8.23.0",
     "braces": "^3.0.3",
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^7.1.1",
     "nth-check": "^2.1.1",
     "postcss": "^8.5.6",
     "send": "^0.19.0",
     "cookie": "^0.7.2",
     "path-to-regexp": "^0.1.12",
     "xml2js": "^0.6.2",
-    "@xmldom/xmldom": "^0.9.8",
+    "@xmldom/xmldom": "^0.9.12",
     "tar": "^7.4.3",
     "ip": "^2.0.1",
-    "node-forge": "^1.3.1",
+    "node-forge": "^1.4.4",
     "image-size": "$image-size",
-    "zod-validation-error": "$zod-validation-error"
+    "zod-validation-error": "$zod-validation-error",
+    "decode-uri-component": "$decode-uri-component"
   }
 }

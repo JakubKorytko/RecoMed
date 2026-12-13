@@ -8,6 +8,8 @@ FROM node:20-alpine AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
+# Local packages the lockfile links to must exist during the install.
+COPY shims ./shims
 RUN npm ci
 
 COPY . .

@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
 import styles from './styles';
+import type React from 'react';
 import type { ReplyInputProps } from './types';
 
 function ReplyInput({

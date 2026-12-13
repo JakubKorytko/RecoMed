@@ -25,7 +25,7 @@ function NotificationsDrawerProvider({
   ) => {
     router.replace(
       {
-        pathname: pathname as never,
+        pathname: pathname,
         params: nextParams,
       },
       { keepFetchedData },

@@ -1,9 +1,10 @@
-import React, {
+import {
   createContext,
   useContext,
   useState,
   useSyncExternalStore,
 } from 'react';
+import type React from 'react';
 import type {
   MeasuredRepliesExpandRegistry,
   MeasuredRepliesListener,

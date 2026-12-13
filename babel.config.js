@@ -12,21 +12,5 @@ module.exports = function (api) {
         },
       ],
     ],
-    plugins: [
-      [
-        "babel-plugin-module-resolver",
-        {
-            root: ["."],
-            alias: {
-                "@app": "./app",
-                "@src": "./src",
-                "@components": "./src/components",
-                "@api": "./src/api",
-                "@navigation": "./src/navigation",
-                "#app": "./src/core",
-            }
-        },
-      ],
-    ],
   };
 };

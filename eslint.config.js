@@ -5,11 +5,9 @@ const eslintPluginPrettierRecommended = require("eslint-plugin-prettier/recommen
 const importEslintRules = require('./eslint-rules/imports');
 const typescriptEslintRules = require("./eslint-rules/typescript");
 const restrictedSyntaxRules = require("./eslint-rules/restricted-syntax");
-const reactCompiler = require('eslint-plugin-react-compiler');
 
 module.exports = defineConfig([
   expoConfig,
-  reactCompiler.configs.recommended,
   eslintPluginPrettierRecommended,
   importEslintRules.typescript,
   importEslintRules.javascript,

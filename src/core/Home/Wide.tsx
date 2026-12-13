@@ -1,4 +1,3 @@
-import React from 'react';
 import { RefreshControl, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
@@ -12,6 +11,7 @@ import DrugLookupPanel from '#app/DrugLookup/DrugLookupPanel';
 import InteractionCheckerCard from '#app/DrugLookup/InteractionCheckerCard';
 import InteractionCheckerPanel from '#app/InteractionChecker/InteractionCheckerPanel';
 import styles from './styles';
+import type React from 'react';
 import type { HomeData } from './types';
 
 function HomeWide({

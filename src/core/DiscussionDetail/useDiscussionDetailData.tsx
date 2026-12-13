@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { APIStatus, callAPI, APISessionCache } from '@api';
 import ReplyThreadBranch from '#app/DiscussionDetail/ReplyThreadBranch';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
+import type React from 'react';
 import type { APITypes } from '@api';
 import type {
   DiscussionDetailData,

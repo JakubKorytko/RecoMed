@@ -1,7 +1,7 @@
-import React from 'react';
 import { KeyboardAwareScrollView as RNKeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import ScrollView from '@components/ScrollView';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import type React from 'react';
 import type { KeyboardAwareScrollViewProps } from './types';
 
 function KeyboardAwareScrollView({

@@ -1,10 +1,11 @@
 import Animated, { useAnimatedRef } from 'react-native-reanimated';
-import React, { useImperativeHandle, useLayoutEffect } from 'react';
+import { useImperativeHandle, useLayoutEffect } from 'react';
 import { Platform, ScrollView as RNScrollView, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import { SCROLLBAR_EDGE_INSET, styles } from '@components/ScrollView/styles';
 import useAxisScrollbar from '@components/ScrollView/useAxisScrollbar';
 import { useTheme } from '@src/context/ThemeContext';
+import type React from 'react';
 import type { ScrollAxis } from '@components/ScrollView/useAxisScrollbar/types';
 import type { AppScrollViewProps } from '@components/ScrollView/types';
 

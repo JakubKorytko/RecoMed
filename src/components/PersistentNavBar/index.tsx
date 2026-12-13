@@ -6,7 +6,6 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import PersistentNavBarWide from './Wide';
 import PersistentNavBarCompact from './Compact';
-import type { LooseSearchParams } from '@src/utils/mergeParams';
 import type { NavItem, FooterAction } from './types';
 
 function normalizePathname(pathname: string) {
@@ -136,7 +135,7 @@ function PersistentNavBar() {
 
   const onItemPress = (target: string) => {
     if (normalizedPathname !== target) {
-      router.replace(target as never);
+      router.replace(target);
     }
   };
 
@@ -155,7 +154,7 @@ function PersistentNavBar() {
       );
       return;
     }
-    router.push(target as never);
+    router.push(target);
   };
 
   const props = {
