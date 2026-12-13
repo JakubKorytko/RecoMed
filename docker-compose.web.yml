@@ -20,3 +20,8 @@ services:
     ports:
       - "127.0.0.1:${WEB_PORT:-8080}:8080"
     restart: unless-stopped
+    user: node
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
