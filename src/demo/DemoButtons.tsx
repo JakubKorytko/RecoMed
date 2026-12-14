@@ -1,0 +1,83 @@
+import React, { useEffect, useState } from 'react';
+import { Platform, Text, TouchableOpacity, View } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
+import { useAppRouter } from '@navigation';
+import { useContent } from '@src/context/ContentContext';
+import { useTheme } from '@src/context/ThemeContext';
+import { useDataBank } from '@src/context/DataBankContext';
+import { demoErrorMessage, enterDemo } from './session';
+import styles from './styles';
+import type { DemoRole } from './session';
+
+const roles: DemoRole[] = ['doctor', 'admin'];
+
+let autoSignedIn = false;
+
+/** `?as=admin` signs a new window straight in as the second user. */
+function DemoButtons() {
+  const { as } = useLocalSearchParams<{ as?: string }>();
+  const router = useAppRouter();
+  const { colors } = useTheme();
+  const { content } = useContent();
+  const { refreshCurrentUser } = useDataBank();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const enterAs = async (role: DemoRole) => {
+    setBusy(true);
+    setError(null);
+    try {
+      await enterDemo(role);
+      await refreshCurrentUser();
+      router.replace('/(tabs)');
+    } catch (failure) {
+      setError(demoErrorMessage(failure) ?? content('demo.failed'));
+    }
+    setBusy(false);
+  };
+
+  const autoRole =
+    Platform.OS === 'web' ? roles.find((role) => role === as) : undefined;
+
+  useEffect(() => {
+    // The flag keeps a re-render from signing in a second time.
+    if (!autoRole || autoSignedIn) return;
+    autoSignedIn = true;
+    // A full load drops the errors that screens mounted before sign-in hold.
+    enterDemo(autoRole)
+      .then(() => window.location.replace('/'))
+      .catch((failure: unknown) => {
+        setError(demoErrorMessage(failure) ?? content('demo.failed'));
+      });
+  }, [autoRole, content]);
+
+  return (
+    <View style={styles.group}>
+      {roles.map((role) => (
+        <TouchableOpacity
+          key={role}
+          style={[styles.button, { backgroundColor: colors.primary[500] }]}
+          disabled={busy}
+          onPress={() => {
+            void enterAs(role);
+          }}
+          accessibilityRole="button"
+        >
+          <Text style={styles.buttonText}>
+            {content(
+              role === 'admin' ? 'demo.enterAsAdmin' : 'demo.enterAsDoctor',
+            )}
+          </Text>
+        </TouchableOpacity>
+      ))}
+      {error ? (
+        <Text style={[styles.text, { color: colors.error }]}>{error}</Text>
+      ) : null}
+      <Text style={[styles.text, { color: colors.text.tertiary }]}>
+        {content('demo.orSignIn')}
+      </Text>
+    </View>
+  );
+}
+
+export default DemoButtons;

@@ -5,6 +5,8 @@ import Header from '@components/Header';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
+import { isDemo } from '@src/utils/featureFlags';
+import DemoResetPassword from '@src/demo/DemoResetPassword';
 import SendResetPasswordLink from '#app/ResetPassword/SendResetPasswordLink';
 import ConfirmResetPassword from '#app/ResetPassword/ConfirmResetPassword';
 import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
@@ -25,6 +27,15 @@ function ResetPasswordScreen() {
   const normalizedUid = getFirstParam(uid);
   const normalizedToken = getFirstParam(token);
   const isConfirmMode = Boolean(normalizedUid && normalizedToken);
+
+  const mailForm = isConfirmMode ? (
+    <ConfirmResetPassword
+      normalizedUid={normalizedUid}
+      normalizedToken={normalizedToken}
+    />
+  ) : (
+    <SendResetPasswordLink />
+  );
 
   return (
     <View
@@ -53,14 +64,7 @@ function ResetPasswordScreen() {
             },
           ]}
         >
-          {isConfirmMode ? (
-            <ConfirmResetPassword
-              normalizedUid={normalizedUid}
-              normalizedToken={normalizedToken}
-            />
-          ) : (
-            <SendResetPasswordLink />
-          )}
+          {isDemo() ? <DemoResetPassword /> : mailForm}
         </View>
       </KeyboardAwareScrollView>
     </View>

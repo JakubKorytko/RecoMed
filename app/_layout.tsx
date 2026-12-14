@@ -19,7 +19,9 @@ import AuthenticatedShell from '#app/RootLayout/AuthenticatedShell';
 import NotificationListener from '#app/Notifications/NotificationListener';
 import DevSettingsBanner from '@components/DevSettingsBanner';
 import values from '@src/values';
+import DemoNotice from '@src/demo/DemoNotice';
 import {
+  isDemo,
   isPasswordResetEnabled,
   isRegistrationEnabled,
 } from '@src/utils/featureFlags';
@@ -192,6 +194,7 @@ function RootLayoutContent() {
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
       <AuthGate />
+      {isDemo() ? <DemoNotice /> : null}
       {values.env === 'development' ? <DevSettingsBanner /> : null}
       <StatusBar style={isDarkMode ? refs.theme.light : refs.theme.dark} />
       <NotificationListener />

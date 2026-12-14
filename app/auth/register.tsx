@@ -7,6 +7,9 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { buildRequiredFieldErrors } from '#app/Auth/validation';
 import RegisterForm from '#app/Auth/RegisterForm';
+import { isDemo } from '@src/utils/featureFlags';
+import RecoveryCode from '@src/demo/RecoveryCode';
+import { demoErrorMessage, registerDemo } from '@src/demo/session';
 import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import type { RegisterFieldErrors } from '#app/Auth/RegisterForm/types';
 
@@ -20,6 +23,8 @@ function RegisterScreen() {
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<RegisterFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
+
+  const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
 
   const toUserFieldLabel = (field: string) => {
     if (field === 'username') return content('common.username');
@@ -124,6 +129,22 @@ function RegisterScreen() {
 
     setFormError(null);
     setSubmitting(true);
+    if (isDemo()) {
+      try {
+        const created = await registerDemo({
+          username: username.trim(),
+          email: email.trim(),
+          password,
+        });
+        setRecoveryCode(created.recoveryCode);
+      } catch (error) {
+        setFormError(
+          demoErrorMessage(error) ?? content('login.couldNotCreateAccount'),
+        );
+      }
+      setSubmitting(false);
+      return;
+    }
     const result = await callAPI('user$register', {
       params: undefined,
       body: {
@@ -166,35 +187,47 @@ function RegisterScreen() {
       bottomOffset={16}
     >
       <View style={{ width: '100%', maxWidth: 440 }}>
-        <RegisterForm
-          username={username}
-          email={email}
-          password={password}
-          submitting={submitting}
-          fieldErrors={fieldErrors}
-          formError={formError}
-          onUsernameChange={(value) => {
-            setUsername(value);
-            if (fieldErrors.username) {
-              setFieldErrors((prev) => ({ ...prev, username: undefined }));
-            }
-          }}
-          onEmailChange={(value) => {
-            setEmail(value);
-            if (fieldErrors.email) {
-              setFieldErrors((prev) => ({ ...prev, email: undefined }));
-            }
-          }}
-          onPasswordChange={(value) => {
-            setPassword(value);
-            if (fieldErrors.password) {
-              setFieldErrors((prev) => ({ ...prev, password: undefined }));
-            }
-          }}
-          onSubmit={() => {
-            void handleRegister();
-          }}
-        />
+        {recoveryCode ? (
+          <RecoveryCode
+            code={recoveryCode}
+            onContinue={() => {
+              router.replace({
+                pathname: '/auth/login',
+                params: { username: username.trim() },
+              });
+            }}
+          />
+        ) : (
+          <RegisterForm
+            username={username}
+            email={email}
+            password={password}
+            submitting={submitting}
+            fieldErrors={fieldErrors}
+            formError={formError}
+            onUsernameChange={(value) => {
+              setUsername(value);
+              if (fieldErrors.username) {
+                setFieldErrors((prev) => ({ ...prev, username: undefined }));
+              }
+            }}
+            onEmailChange={(value) => {
+              setEmail(value);
+              if (fieldErrors.email) {
+                setFieldErrors((prev) => ({ ...prev, email: undefined }));
+              }
+            }}
+            onPasswordChange={(value) => {
+              setPassword(value);
+              if (fieldErrors.password) {
+                setFieldErrors((prev) => ({ ...prev, password: undefined }));
+              }
+            }}
+            onSubmit={() => {
+              void handleRegister();
+            }}
+          />
+        )}
       </View>
     </KeyboardAwareScrollView>
   );

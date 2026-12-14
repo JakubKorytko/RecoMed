@@ -5,6 +5,8 @@ const StorageKeys = {
   language: 'language',
   authToken: 'auth_token',
   caseDraft: 'case_draft',
+  demoSandbox: 'demo_sandbox',
+  demoAccepted: 'demo_accepted',
 } as const;
 
 type StorageValues = {
@@ -12,6 +14,8 @@ type StorageValues = {
   [StorageKeys.language]: Refs['language'];
   [StorageKeys.authToken]: string;
   [StorageKeys.caseDraft]: string;
+  [StorageKeys.demoSandbox]: string;
+  [StorageKeys.demoAccepted]: string;
 };
 
 export type { StorageValues };

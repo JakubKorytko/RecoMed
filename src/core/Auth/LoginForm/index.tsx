@@ -12,10 +12,12 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
 import {
+  isDemo,
   isPasswordResetEnabled,
   isRegistrationEnabled,
 } from '@src/utils/featureFlags';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
+import DemoButtons from '@src/demo/DemoButtons';
 import styles from './styles';
 import type { LoginFormProps } from './types';
 
@@ -62,6 +64,7 @@ function LoginForm({
           ? content('login.signInInviteOnly')
           : content('login.signInToContinue')}
       </Text>
+      {isDemo() ? <DemoButtons /> : null}
       <TextInput
         style={[
           styles.input,

@@ -1,4 +1,6 @@
 import values from '@src/values';
+import Storage from '@src/Storage';
+import { isDemo } from '@src/utils/featureFlags';
 import DjangoTransform from '@api/helpers/transformer';
 import isDeployedEnvironment from '@src/utils/deployment';
 import type { Entries } from 'type-fest';
@@ -118,6 +120,9 @@ async function apiRequest<T extends object>(
   const url = `${values.apiUrl}${endpoint}`;
 
   const isFormData = options.body instanceof FormData;
+  const sandbox = isDemo()
+    ? await Storage.getItem(Storage.keys.demoSandbox)
+    : null;
   const response = await fetch(url, {
     ...options,
     credentials: 'include',
@@ -130,6 +135,9 @@ async function apiRequest<T extends object>(
       }
       if (isFormData) {
         headers.delete('Content-Type');
+      }
+      if (sandbox) {
+        headers.set('X-Demo-Sandbox', sandbox);
       }
       return headers;
     })(),

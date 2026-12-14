@@ -19,6 +19,7 @@ import login from './login';
 import moderation from './moderation';
 import recommendations from './recommendations';
 import development from './development';
+import demo from './demo';
 import type { EnglishType } from '@src/content/types';
 
 const en = {
@@ -43,6 +44,7 @@ const en = {
   moderation,
   recommendations,
   development,
+  demo,
 } as const satisfies EnglishType;
 
 export default en;

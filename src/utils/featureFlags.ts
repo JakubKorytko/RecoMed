@@ -40,6 +40,9 @@ const isRegistrationEnabled = () =>
 const isPasswordResetEnabled = () =>
   parseBooleanFlag(process.env.EXPO_PUBLIC_PASSWORD_RESET_ENABLED, true);
 
+/** Public demo: one-click sign-in, a private sandbox per visitor and no mail. */
+const isDemo = () => parseBooleanFlag(process.env.EXPO_PUBLIC_DEMO, false);
+
 const shouldShowActivePhysicians = () => featureFlags.betaDrugCategories;
 const shouldShowChatExpandedActions = () => featureFlags.betaExpandedChats;
 const shouldShowChatAttachmentAction = () => featureFlags.betaExpandedChats;
@@ -66,6 +69,7 @@ export {
   featureFlags,
   isRegistrationEnabled,
   isPasswordResetEnabled,
+  isDemo,
   shouldShowAccountSecurityCopiedItems,
   shouldShowChatAttachmentAction,
   shouldShowChatExpandedActions,

@@ -1,0 +1,71 @@
+import { StyleSheet } from 'react-native';
+import Sizes from '@src/theme/sizes';
+import Typography from '@src/theme/typography';
+
+const styles = StyleSheet.create({
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: Sizes.spacing.lg,
+  },
+  dialog: {
+    width: '100%',
+    maxWidth: 440,
+    borderRadius: Sizes.borderRadius.lg,
+    padding: Sizes.spacing.xl,
+    gap: Sizes.spacing.lg,
+  },
+  title: {
+    ...Typography.headline.md,
+    textAlign: 'center',
+  },
+  text: {
+    ...Typography.body.md,
+    textAlign: 'center',
+  },
+  group: {
+    width: '100%',
+    gap: Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.lg,
+  },
+  panel: {
+    paddingHorizontal: Sizes.spacing.lg,
+    paddingTop: Sizes.spacing.sm,
+    alignItems: 'center',
+  },
+  button: {
+    borderRadius: Sizes.borderRadius.lg,
+    paddingVertical: Sizes.spacing.lg,
+    alignItems: 'center',
+  },
+  buttonText: {
+    ...Typography.body.md,
+    color: '#FFFFFF',
+    fontWeight: '600',
+  },
+  outlineButton: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    paddingVertical: Sizes.spacing.sm,
+    paddingHorizontal: Sizes.spacing.lg,
+  },
+  outlineText: {
+    ...Typography.body.md,
+    fontWeight: '600',
+  },
+  input: {
+    ...Typography.body.md,
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    padding: Sizes.spacing.lg,
+  },
+  code: {
+    ...Typography.headline.md,
+    textAlign: 'center',
+    letterSpacing: 1,
+  },
+});
+
+export default styles;

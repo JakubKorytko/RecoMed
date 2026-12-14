@@ -6,7 +6,8 @@ import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
 import { useModal } from '@src/context/ModalContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { shouldShowVerificationSection } from '@src/utils/featureFlags';
+import { isDemo, shouldShowVerificationSection } from '@src/utils/featureFlags';
+import DemoPanel from '@src/demo/DemoPanel';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useAPI, callAPI, APIStatus } from '@api';
 import { getContent } from '@src/content';
@@ -179,6 +180,7 @@ function ProfileScreen() {
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
       <Header title={content('profile.title')} />
+      {isDemo() ? <DemoPanel /> : null}
       {isWide ? (
         <ProfileWide {...profileData} />
       ) : (
