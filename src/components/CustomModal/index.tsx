@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   Modal,
   Switch,
@@ -12,6 +12,7 @@ import ScrollView from '@components/ScrollView';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { getButtonStyle } from '@components/CustomModal/helpers';
+import useOnChange from '@src/hooks/useOnChange';
 import styles from './styles';
 import type { CustomModalProps, ModalButton, SwitchesState } from './types';
 
@@ -44,7 +45,7 @@ const CustomModal = ({
 
   const [switchesState, setSwitchesState] = useState<SwitchesState>({});
 
-  useEffect(() => {
+  useOnChange([visible, switches], () => {
     if (!visible || !switches?.length) {
       return;
     }
@@ -54,7 +55,7 @@ const CustomModal = ({
         return acc;
       }, {} as SwitchesState),
     );
-  }, [visible, switches]);
+  });
 
   return (
     <Modal

@@ -109,7 +109,6 @@ function useChatSocket({
     const socketConversationId = conversationId?.trim();
 
     if (!enabled || !socketConversationId) {
-      setIsConnected(false);
       return undefined;
     }
 

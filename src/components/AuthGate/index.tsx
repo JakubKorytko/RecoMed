@@ -1,5 +1,5 @@
 import { usePathname } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import { APIStatus, Unauthorized } from '@api';
@@ -20,6 +20,8 @@ function AuthGate() {
   const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();
   const [hasStoredToken, setHasStoredToken] = useState<boolean | null>(null);
   const [authRetryAttempted, setAuthRetryAttempted] = useState(false);
+  // eslint-disable-next-line no-restricted-syntax -- Starts the retry once without a render in between
+  const retryStartedRef = useRef(false);
 
   const registrationEnabled = isRegistrationEnabled();
   const passwordResetEnabled = isPasswordResetEnabled();
@@ -50,30 +52,32 @@ function AuthGate() {
     void loadTokenState();
   }, [pathname, currentUser, currentUserStatus]);
 
+  const isSignedIn = currentUserStatus === APIStatus.success && currentUser;
+  if (authRetryAttempted && (!hasStoredToken || isSignedIn)) {
+    setAuthRetryAttempted(false);
+  }
+
   useEffect(() => {
-    if (!hasStoredToken) {
-      setAuthRetryAttempted(false);
-      return;
-    }
-    if (currentUserStatus === APIStatus.success && currentUser) {
-      setAuthRetryAttempted(false);
+    if (!hasStoredToken || isSignedIn) {
+      retryStartedRef.current = false;
       return;
     }
     if (
       !currentUser &&
-      !authRetryAttempted &&
+      !retryStartedRef.current &&
       (currentUserStatus === APIStatus.idle ||
         currentUserStatus === APIStatus.failed ||
         currentUserStatus === APIStatus.fatal)
     ) {
-      setAuthRetryAttempted(true);
-      void refreshCurrentUser();
+      retryStartedRef.current = true;
+      // Marked as attempted only once it settled, so the token survives until then.
+      void refreshCurrentUser().then(() => setAuthRetryAttempted(true));
     }
   }, [
     hasStoredToken,
+    isSignedIn,
     currentUser,
     currentUserStatus,
-    authRetryAttempted,
     refreshCurrentUser,
   ]);
 
@@ -90,8 +94,9 @@ function AuthGate() {
       (currentUserStatus === APIStatus.failed ||
         currentUserStatus === APIStatus.fatal)
     ) {
-      void Storage.removeItem(Storage.keys.authToken);
-      setHasStoredToken(false);
+      void Storage.removeItem(Storage.keys.authToken).then(() =>
+        setHasStoredToken(false),
+      );
       if (!isPublicRoute) {
         router.replace('/auth/login');
       }

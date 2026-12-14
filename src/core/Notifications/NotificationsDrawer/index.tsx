@@ -27,28 +27,27 @@ function NotificationsDrawer() {
   const panelWidth = Math.min(520, Math.max(380, Math.round(width * 0.36)));
   const panelWidthSV = useSharedValue(panelWidth);
   const openProgress = useSharedValue(isOpen ? 1 : 0);
-  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   const [mounted, setMounted] = useState(isOpen);
 
   useEffect(() => {
     panelWidthSV.value = panelWidth;
   }, [panelWidth, panelWidthSV]);
 
+  if (isWide && isOpen && !mounted) setMounted(true);
+  if (!isWide && mounted) setMounted(false);
+
   useEffect(() => {
     if (!isWide) {
       openProgress.value = 0;
-      setMounted(false);
-      setPrevIsOpen(false);
       return;
     }
 
-    if (isOpen && !prevIsOpen) {
-      setMounted(true);
+    if (isOpen) {
       openProgress.value = withTiming(1, {
         duration: SLIDE_MS,
         easing: Easing.out(Easing.cubic),
       });
-    } else if (!isOpen && prevIsOpen) {
+    } else {
       openProgress.value = withTiming(
         0,
         {
@@ -62,9 +61,7 @@ function NotificationsDrawer() {
         },
       );
     }
-
-    setPrevIsOpen(isOpen);
-  }, [isWide, isOpen, prevIsOpen, openProgress, panelWidthSV]);
+  }, [isWide, isOpen, openProgress]);
 
   const backdropStyle = useAnimatedStyle(() => ({
     opacity: openProgress.value,

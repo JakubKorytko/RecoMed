@@ -1,10 +1,11 @@
 import { useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useAppRouter } from '@navigation';
 import { useAPI, useRevalidateOnFocus } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
+import useOnChange from '@src/hooks/useOnChange';
 import type { APITypes } from '@api';
 import type { HomeData, HomeWidePanel } from './types';
 
@@ -54,14 +55,14 @@ function useHomeData(): HomeData {
 
   useRevalidateOnFocus(HOME_TAB_ROUTES, revalidateFeedData, revalidateStats);
 
-  useEffect(() => {
+  useOnChange([isWide], () => {
     if (!isWide) {
       setWidePanel('feed');
     }
-  }, [isWide]);
+  });
 
-  useEffect(() => {
-    const toolValue = typeof tool === 'string' ? tool : tool?.[0];
+  const toolValue = typeof tool === 'string' ? tool : tool?.[0];
+  useOnChange([isWide, toolValue], () => {
     let nextPanel: HomeWidePanel = 'feed';
     if (toolValue === 'drug-lookup') {
       nextPanel = 'drugLookup';
@@ -73,7 +74,7 @@ function useHomeData(): HomeData {
     } else if (nextPanel !== 'feed') {
       setWidePanel('feed');
     }
-  }, [isWide, tool]);
+  });
 
   const setWideTool = (nextPanel: HomeWidePanel) => {
     setWidePanel(nextPanel);

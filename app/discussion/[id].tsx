@@ -1,5 +1,5 @@
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
@@ -21,6 +21,7 @@ import {
 } from '@src/context/MeasuredRepliesExpandRegistry';
 import { appendDiscussionReply } from '#app/DiscussionDetail/reply.helpers';
 import styles from '#app/DiscussionDetail/styles';
+import useOnChange from '@src/hooks/useOnChange';
 import type {
   DiscussionDetailScreenData,
   DiscussionDetailProps,
@@ -67,9 +68,7 @@ function DiscussionDetailScreenBody() {
       ? { ...discussion, replies: patchedReplies }
       : discussion;
 
-  useEffect(() => {
-    setPatchedReplies(null);
-  }, [discussion]);
+  useOnChange([discussion], () => setPatchedReplies(null), { skipMount: true });
 
   const clearPostScrollReply = () => setPostScrollReplyId(null);
 

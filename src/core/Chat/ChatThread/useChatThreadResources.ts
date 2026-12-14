@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { APIStatus, DataPreserve, useAPI } from '@api';
 import { getOtherParticipant, normalizeMessage } from '#app/Chat/helpers';
+import useOnChange from '@src/hooks/useOnChange';
 import type { APIStatusValue, APITypes } from '@api';
 import type { ChatThreadResources } from '#app/Chat/ChatThread/types';
 
@@ -41,45 +42,49 @@ function useChatThreadResources(
   const [conversation, setConversation] =
     useState<APITypes.Messages.Conversation | null>(null);
   const [messages, setMessages] = useState<APITypes.Messages.Message[]>([]);
-  // eslint-disable-next-line no-restricted-syntax -- Route identity across remounts without reading refs during render
-  const prevRouteConversationIdRef = useRef(conversationId);
-
-  useEffect(() => {
-    if (prevRouteConversationIdRef.current !== conversationId) {
-      prevRouteConversationIdRef.current = conversationId;
+  useOnChange(
+    [conversationId],
+    () => {
       setConversation(null);
       setMessages([]);
-    }
-  }, [conversationId]);
+    },
+    { skipMount: true },
+  );
 
-  useEffect(() => {
-    if (isNewChat) {
-      setConversation(null);
-      return;
-    }
-    if (conversationFromApiStatus === APIStatus.success) {
-      setConversation(conversationFromApi);
-    }
-    if (
-      conversationFromApiStatus === APIStatus.failed ||
-      conversationFromApiStatus === APIStatus.fatal
-    ) {
-      setConversation(null);
-    }
-  }, [isNewChat, conversationFromApi, conversationFromApiStatus]);
+  useOnChange(
+    [isNewChat, conversationFromApi, conversationFromApiStatus],
+    () => {
+      if (isNewChat) {
+        setConversation(null);
+        return;
+      }
+      if (conversationFromApiStatus === APIStatus.success) {
+        setConversation(conversationFromApi);
+      }
+      if (
+        conversationFromApiStatus === APIStatus.failed ||
+        conversationFromApiStatus === APIStatus.fatal
+      ) {
+        setConversation(null);
+      }
+    },
+  );
 
-  useEffect(() => {
-    if (isNewChat) {
-      return;
-    }
-    if (messagesFromApiStatus === APIStatus.success) {
-      setMessages(
-        messagesFromApi.map((message) =>
-          normalizeMessage(message, currentUserId),
-        ),
-      );
-    }
-  }, [isNewChat, messagesFromApi, messagesFromApiStatus, currentUserId]);
+  useOnChange(
+    [isNewChat, messagesFromApi, messagesFromApiStatus, currentUserId],
+    () => {
+      if (isNewChat) {
+        return;
+      }
+      if (messagesFromApiStatus === APIStatus.success) {
+        setMessages(
+          messagesFromApi.map((message) =>
+            normalizeMessage(message, currentUserId),
+          ),
+        );
+      }
+    },
+  );
 
   useEffect(() => {
     if (isNewChat || !existingConversationId) {

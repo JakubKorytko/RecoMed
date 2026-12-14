@@ -20,6 +20,7 @@ import {
   getNotificationRoute,
 } from '#app/Notifications/route';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import useOnChange from '@src/hooks/useOnChange';
 import styles from './styles';
 import type { NotificationListItem, NotificationsContentProps } from './types';
 
@@ -41,9 +42,7 @@ function NotificationsContent({
   const [refreshing, setRefreshing] = useState(false);
   const { isWide } = useResponsiveLayout();
 
-  useEffect(() => {
-    setNotifications(APINotifications);
-  }, [APINotifications]);
+  useOnChange([APINotifications], () => setNotifications(APINotifications));
 
   useEffect(() => {
     return subscribeToNotificationChanges(() => {

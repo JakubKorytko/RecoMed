@@ -1,5 +1,5 @@
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -19,6 +19,7 @@ import { appendCaseComment } from '#app/Cases/CaseComments/helpers';
 import useCaseDetailCommentComposer from '#app/CaseDetail/useCaseDetailCommentComposer';
 import styles from '#app/CaseDetail/styles';
 import { MeasuredRepliesExpandProvider } from '@src/context/MeasuredRepliesExpandRegistry';
+import useOnChange from '@src/hooks/useOnChange';
 import type { ReportTarget } from '#app/Moderation/shared.types';
 import type {
   CaseDetailScreenData,
@@ -75,9 +76,7 @@ function CaseDetailScreen() {
       ? { ...caseData, comments: patchedComments }
       : caseData;
 
-  useEffect(() => {
-    setPatchedComments(null);
-  }, [caseData]);
+  useOnChange([caseData], () => setPatchedComments(null), { skipMount: true });
 
   const handleCommentPosted = (payload: {
     commentId: number;

@@ -3,6 +3,7 @@ import DataPreserve from '@api/helpers/fetchedDataPreserve';
 import APIStatus from '@api/APIStatus';
 import APISessionCache from '@api/cache';
 import useRegisterFetchedData from '@api/hooks/useRegisterFetchedData';
+import useOnChange from '@src/hooks/useOnChange';
 import { createFetchRun } from './fetch';
 import {
   buildInitialApiResult,
@@ -101,36 +102,33 @@ function useAPI<const T extends keyof APIMethods>(
     requestParamsRef.current = requestParams;
   });
 
-  // eslint-disable-next-line no-restricted-syntax -- Skip param-change reset on first mount; initial state already set
-  const isInitialParamsKeyRef = useRef(true);
-  useLayoutEffect(() => {
-    if (isInitialParamsKeyRef.current) {
-      isInitialParamsKeyRef.current = false;
-      return;
-    }
+  useOnChange(
+    [api, paramsKey, weak],
+    () => {
+      if (weak && hasUndefinedParams(requestParams)) {
+        setData({
+          value: (placeholder ?? null) as APIValue<T>,
+          status: APIStatus.idle,
+        });
+        return;
+      }
 
-    if (weak && hasUndefinedParams(requestParams)) {
+      const cachedEntry = APISessionCache.getSessionCacheEntry(sessionCacheKey);
+      if (cachedEntry) {
+        setData({
+          value: cachedEntry.value as APIValue<T>,
+          status: cachedEntry.status,
+        });
+        return;
+      }
+
       setData({
         value: (placeholder ?? null) as APIValue<T>,
-        status: APIStatus.idle,
+        status: APIStatus.loading,
       });
-      return;
-    }
-
-    const cachedEntry = APISessionCache.getSessionCacheEntry(sessionCacheKey);
-    if (cachedEntry) {
-      setData({
-        value: cachedEntry.value as APIValue<T>,
-        status: cachedEntry.status,
-      });
-      return;
-    }
-
-    setData({
-      value: (placeholder ?? null) as APIValue<T>,
-      status: APIStatus.loading,
-    });
-  }, [api, paramsKey, placeholder, sessionCacheKey, weak, requestParams]);
+    },
+    { skipMount: true },
+  );
 
   // eslint-disable-next-line no-restricted-syntax -- Latest refresh runner so in-flight work can call the current closure
   const runLatestRef = useRef<

@@ -1,9 +1,10 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { useAPI } from '@api';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import useProfileEditLabels from '#app/ProfileEdit/Context/useProfileEditLabels';
+import useOnChange from '@src/hooks/useOnChange';
 import useProfileEditActions from './useProfileEditActions';
 import type {
   ProfileEditContextValue,
@@ -41,7 +42,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     content('profile.edit.noCredentials'),
   );
 
-  useEffect(() => {
+  useOnChange([profileUser], () => {
     if (!profileUser) {
       return;
     }
@@ -56,7 +57,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
         ? profileUser.credentials.join(', ')
         : content('profile.edit.noCredentials'),
     );
-  }, [profileUser, content]);
+  });
   const [saving] = useState(false);
   const [showSpecPicker, setShowSpecPicker] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);

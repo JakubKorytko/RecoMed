@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useAppRouter } from '@navigation';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useAPI, useRevalidateOnFocus } from '@api';
@@ -8,6 +8,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
 import CasesCompact from '#app/Cases/Compact';
 import CasesWide from '#app/Cases/Wide';
+import useOnChange from '@src/hooks/useOnChange';
 import type { APITypes } from '@api';
 import type { SortFilter } from '@src/types/filters';
 import type { CasesScreenData } from '#app/Cases/types';
@@ -64,13 +65,12 @@ function CasesScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<SortFilter>('latest');
 
-  useEffect(() => {
-    const urgentValue = getUrgentParamValue(urgentParam);
-
+  const urgentValue = getUrgentParamValue(urgentParam);
+  useOnChange([urgentValue], () => {
     if (urgentValue === '1' || urgentValue === 'true') {
       setActiveFilter('urgent');
     }
-  }, [urgentParam]);
+  });
 
   const onRefresh = async () => {
     setRefreshing(true);

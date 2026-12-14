@@ -1,4 +1,4 @@
-import React, { useCallback, useLayoutEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import ApiStatusView from '@components/ApiStatusView';
 import FlatList from '@components/FlatList';
@@ -13,6 +13,7 @@ import {
   messagesListFingerprint,
 } from '#app/Chat/ChatMessages/helpers';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import useOnChange from '@src/hooks/useOnChange';
 import styles from './styles';
 import type { ListRenderItemInfo } from 'react-native';
 import type { ChatListModel, ChatMessagesProps } from './types';
@@ -29,15 +30,15 @@ function ChatMessages({
   );
   const { isWide } = useResponsiveLayout();
 
-  useLayoutEffect(() => {
-    const nextFp = messagesListFingerprint(messages);
-    setListModel((prev) => {
-      if (prev.fingerprint === nextFp) {
-        return prev;
+  useOnChange(
+    [messages],
+    () => {
+      if (listModel.fingerprint !== messagesListFingerprint(messages)) {
+        setListModel(buildListModel(messages));
       }
-      return buildListModel(messages);
-    });
-  }, [messages]);
+    },
+    { skipMount: true },
+  );
 
   // eslint-disable-next-line no-restricted-syntax -- Stable FlatList renderItem avoids row recycle blinks when layout shifts without message data changes
   const renderItem = useCallback(

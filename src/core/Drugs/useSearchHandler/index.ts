@@ -25,6 +25,13 @@ function useSearchHandler(
   // eslint-disable-next-line no-restricted-syntax -- Debounce timer handle must survive renders without state churn
   const searchDebounceRef = useRef<NodeJS.Timeout | null>(null);
 
+  if (
+    !searchModel.query.trim() &&
+    (searchModel.searching || searchModel.results.length > 0)
+  ) {
+    setSearchModel((model) => ({ ...model, searching: false, results: [] }));
+  }
+
   useEffect(() => {
     if (searchDebounceRef.current) {
       clearTimeout(searchDebounceRef.current);
@@ -34,11 +41,6 @@ function useSearchHandler(
     const normalized = searchModel.query.trim();
     if (!normalized) {
       searchRequestIdRef.current += 1;
-      setSearchModel((model) => ({
-        ...model,
-        searching: false,
-        results: [],
-      }));
       return;
     }
 

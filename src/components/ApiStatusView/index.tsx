@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { APIStatus, DataPreserve } from '@api';
@@ -93,11 +93,9 @@ const ApiStatusView = ({
   const [hasShownLoading, setHasShownLoading] = useState(
     status === APIStatus.loading,
   );
-  useLayoutEffect(() => {
-    if (status === APIStatus.loading) {
-      setHasShownLoading(true);
-    }
-  }, [status]);
+  if (status === APIStatus.loading && !hasShownLoading) {
+    setHasShownLoading(true);
+  }
   const suppressEnteringAnimation =
     DataPreserve.shouldSuppressEnteringAnimation() ||
     (showChildren && !hasShownLoading);

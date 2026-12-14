@@ -14,6 +14,7 @@ import {
 } from '@api';
 import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
+import useOnChange from '@src/hooks/useOnChange';
 import applyConversationListPatch from './applyConversationListPatch';
 import type { LooseSearchParams } from '@src/utils/mergeParams';
 import type {
@@ -81,9 +82,9 @@ function useMessagesScreen(): MessagesScreenViewModel {
     conversationsRef.current = conversations;
   });
 
-  useEffect(() => {
-    setPatchedConversations(null);
-  }, [conversations]);
+  useOnChange([conversations], () => setPatchedConversations(null), {
+    skipMount: true,
+  });
 
   const replaceMessagesParams = (
     patch: LooseSearchParams,
@@ -150,11 +151,11 @@ function useMessagesScreen(): MessagesScreenViewModel {
     revalidatePhysicians,
   );
 
-  useEffect(() => {
+  useOnChange([shouldOpenComposer], () => {
     if (shouldOpenComposer) {
       setNewMessageModalVisible(true);
     }
-  }, [shouldOpenComposer]);
+  });
 
   useEffect(() => {
     let timeoutId: NodeJS.Timeout | null = null;

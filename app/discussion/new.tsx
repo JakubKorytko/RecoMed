@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI, APISessionCache, useAPI } from '@api';
@@ -13,6 +13,7 @@ import TitleField from '#app/DiscussionNew/TitleField';
 import useDiscussionCategories from '#app/DiscussionNew/useDiscussionCategories';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
+import useOnChange from '@src/hooks/useOnChange';
 import type { APITypes } from '@api';
 import type { URLParamsWithOptionalID } from '@src/types/misc';
 
@@ -47,7 +48,7 @@ function NewDiscussionScreen() {
       discussionId: editId ?? undefined,
     });
 
-  useEffect(() => {
+  useOnChange([editId, existingDiscussionStatus, existingDiscussion], () => {
     if (!editId) return;
     if (existingDiscussionStatus !== APIStatus.success || !existingDiscussion) {
       return;
@@ -56,7 +57,7 @@ function NewDiscussionScreen() {
     setContentText(existingDiscussion.content);
     setCategory(existingDiscussion.category);
     setTags(existingDiscussion.tags);
-  }, [editId, existingDiscussionStatus, existingDiscussion]);
+  });
 
   const toggleTag = (tag: string) => {
     setTags((prev) => {

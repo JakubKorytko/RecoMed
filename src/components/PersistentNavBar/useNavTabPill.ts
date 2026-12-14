@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import {
   Easing,
   useAnimatedStyle,
@@ -7,6 +7,7 @@ import {
 } from 'react-native-reanimated';
 import { PILL_TIMING_MS } from '@components/PersistentNavBar/helpers';
 import Sizes from '@src/theme/sizes';
+import useOnChange from '@src/hooks/useOnChange';
 import type {
   HorizontalSlot,
   LastApplied,
@@ -78,7 +79,8 @@ function useNavTabPill(
   const [slots, setSlots] = useState<(NavTabPillSlot | null)[]>(() =>
     Array.from({ length: itemCount }, () => null),
   );
-  const [pillSync, setPillSync] = useState<{
+  // eslint-disable-next-line no-restricted-syntax -- Animation bookkeeping that never affects rendering
+  const pillSyncRef = useRef<{
     skipTiming: boolean;
     lastApplied: LastApplied | null;
   }>({ skipTiming: true, lastApplied: null });
@@ -88,9 +90,14 @@ function useNavTabPill(
   const pillWidth = useSharedValue(0);
   const pillHeight = useSharedValue(0);
 
-  useEffect(() => {
-    setSlots(Array.from({ length: itemCount }, () => null));
-    setPillSync({ skipTiming: true, lastApplied: null });
+  useOnChange(
+    [itemCount],
+    () => setSlots(Array.from({ length: itemCount }, () => null)),
+    { skipMount: true },
+  );
+
+  useLayoutEffect(() => {
+    pillSyncRef.current = { skipTiming: true, lastApplied: null };
   }, [itemCount]);
 
   const handleItemLayout = (index: number) => (e: LayoutChangeEvent) => {
@@ -123,7 +130,7 @@ function useNavTabPill(
     if (!slot) {
       return;
     }
-    const last = pillSync.lastApplied;
+    const last = pillSyncRef.current.lastApplied;
     if (
       last &&
       last.index === activeIndex &&
@@ -131,7 +138,7 @@ function useNavTabPill(
     ) {
       return;
     }
-    const duration = pillSync.skipTiming ? 0 : PILL_TIMING_MS;
+    const duration = pillSyncRef.current.skipTiming ? 0 : PILL_TIMING_MS;
     const easing = Easing.out(Easing.cubic);
 
     if (axis === 'horizontal') {
@@ -145,20 +152,11 @@ function useNavTabPill(
       pillHeight.value = withTiming(vSlot.height, { duration, easing });
     }
 
-    setPillSync({
+    pillSyncRef.current = {
       skipTiming: false,
       lastApplied: buildLastApplied(axis, activeIndex, slot),
-    });
-  }, [
-    activeIndex,
-    axis,
-    pillHeight,
-    pillSync,
-    pillWidth,
-    slots,
-    translateX,
-    translateY,
-  ]);
+    };
+  }, [activeIndex, axis, pillHeight, pillWidth, slots, translateX, translateY]);
 
   const pillAnimatedStyle = useAnimatedStyle(() => {
     const borderRadius = Sizes.borderRadius.lg;
