@@ -3,35 +3,32 @@ import {
   getProfileCompletionRedirect,
 } from './profileCompletionGuard';
 
-const assertEqual = (actual: string | null, expected: string | null) => {
-  if (actual !== expected) {
-    throw new Error(`Expected "${expected}" but received "${actual}"`);
-  }
-};
+it('sends an incomplete profile to the completion screen', () => {
+  expect(
+    getProfileCompletionRedirect({
+      pathname: '/(tabs)',
+      isAuthRoute: false,
+      isProfileComplete: false,
+    }),
+  ).toBe(PROFILE_COMPLETION_ROUTE);
+});
 
-assertEqual(
-  getProfileCompletionRedirect({
-    pathname: '/(tabs)',
-    isAuthRoute: false,
-    isProfileComplete: false,
-  }),
-  PROFILE_COMPLETION_ROUTE,
-);
+it('leaves the completion screen once the profile is complete', () => {
+  expect(
+    getProfileCompletionRedirect({
+      pathname: PROFILE_COMPLETION_ROUTE,
+      isAuthRoute: false,
+      isProfileComplete: true,
+    }),
+  ).toBe('/(tabs)');
+});
 
-assertEqual(
-  getProfileCompletionRedirect({
-    pathname: PROFILE_COMPLETION_ROUTE,
-    isAuthRoute: false,
-    isProfileComplete: true,
-  }),
-  '/(tabs)',
-);
-
-assertEqual(
-  getProfileCompletionRedirect({
-    pathname: '/auth/login',
-    isAuthRoute: true,
-    isProfileComplete: false,
-  }),
-  null,
-);
+it('does not redirect on auth routes', () => {
+  expect(
+    getProfileCompletionRedirect({
+      pathname: '/auth/login',
+      isAuthRoute: true,
+      isProfileComplete: false,
+    }),
+  ).toBe(null);
+});

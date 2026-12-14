@@ -37,30 +37,16 @@ const pendingImage = {
   localUri: 'file:///tmp/image.jpg',
 } as const;
 
-const removedExisting = reducer(baseState, {
-  type: 'addImage',
-  value: existingImage,
+it('marks an existing image for removal instead of dropping it', () => {
+  const added = reducer(baseState, { type: 'addImage', value: existingImage });
+  const state = reducer(added, { type: 'removeImage', id: existingImage.id });
+
+  expect(state.uploadedImages[0]?.markedForRemoval).toBe(true);
 });
 
-const toggledExisting = reducer(removedExisting, {
-  type: 'removeImage',
-  id: existingImage.id,
+it('drops a pending image from the draft', () => {
+  const added = reducer(baseState, { type: 'addImage', value: pendingImage });
+  const state = reducer(added, { type: 'removeImage', id: pendingImage.id });
+
+  expect(state.uploadedImages).toHaveLength(0);
 });
-
-if (!toggledExisting.uploadedImages[0]?.markedForRemoval) {
-  throw new Error('Expected existing case image to toggle removal.');
-}
-
-const withPending = reducer(baseState, {
-  type: 'addImage',
-  value: pendingImage,
-});
-
-const removedPending = reducer(withPending, {
-  type: 'removeImage',
-  id: pendingImage.id,
-});
-
-if (removedPending.uploadedImages.length !== 0) {
-  throw new Error('Expected pending image to be removed from draft state.');
-}

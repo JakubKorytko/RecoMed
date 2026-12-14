@@ -8,25 +8,27 @@ import {
   shouldShowVerificationSection,
 } from './featureFlags';
 
-console.assert(!parseBooleanFlag(undefined));
-console.assert(parseBooleanFlag('true'));
-console.assert(parseBooleanFlag('TRUE'));
-console.assert(parseBooleanFlag('1'));
-console.assert(!parseBooleanFlag('false'));
-console.assert(!parseBooleanFlag('0'));
-console.assert(parseBooleanFlag('invalid', true));
-console.assert(!parseBooleanFlag('invalid', false));
+it('parses boolean flags with a default', () => {
+  expect(parseBooleanFlag(undefined)).toBe(false);
+  expect(parseBooleanFlag('true')).toBe(true);
+  expect(parseBooleanFlag('TRUE')).toBe(true);
+  expect(parseBooleanFlag('1')).toBe(true);
+  expect(parseBooleanFlag('false', true)).toBe(false);
+  expect(parseBooleanFlag('0')).toBe(false);
+  expect(parseBooleanFlag(undefined, true)).toBe(true);
+  expect(parseBooleanFlag('invalid', true)).toBe(true);
+  expect(parseBooleanFlag('invalid', false)).toBe(false);
+});
 
-console.assert(
-  shouldShowAccountSecurityCopiedItems() === !shouldShowVerificationSection(),
-);
-console.assert(
-  shouldShowPrivacySecurityPage() === shouldShowVerificationSection(),
-);
-console.assert(!shouldShowDrugCategories());
+it('shows either the verification section or the copied account items', () => {
+  expect(shouldShowAccountSecurityCopiedItems()).toBe(
+    !shouldShowVerificationSection(),
+  );
+  expect(shouldShowPrivacySecurityPage()).toBe(shouldShowVerificationSection());
+});
 
-console.assert(isRegistrationEnabled());
-console.assert(isPasswordResetEnabled());
-console.assert(
-  !parseBooleanFlag('false', true) && parseBooleanFlag(undefined, true),
-);
+it('keeps drug categories hidden and auth screens enabled by default', () => {
+  expect(shouldShowDrugCategories()).toBe(false);
+  expect(isRegistrationEnabled()).toBe(true);
+  expect(isPasswordResetEnabled()).toBe(true);
+});

@@ -1,15 +1,13 @@
 import { canAccessModerationPanel, canManageRoles } from './moderationAccess';
 
-const assertEqual = (actual: boolean, expected: boolean) => {
-  if (actual !== expected) {
-    throw new Error(`Expected ${expected}, got ${actual}`);
-  }
-};
+it('lets staff roles into the moderation panel', () => {
+  expect(canAccessModerationPanel('admin')).toBe(true);
+  expect(canAccessModerationPanel('moderator')).toBe(true);
+  expect(canAccessModerationPanel('support_staff')).toBe(true);
+  expect(canAccessModerationPanel('physician')).toBe(false);
+});
 
-assertEqual(canAccessModerationPanel('admin'), true);
-assertEqual(canAccessModerationPanel('moderator'), true);
-assertEqual(canAccessModerationPanel('support_staff'), true);
-assertEqual(canAccessModerationPanel('physician'), false);
-
-assertEqual(canManageRoles('admin'), true);
-assertEqual(canManageRoles('moderator'), false);
+it('lets only admins manage roles', () => {
+  expect(canManageRoles('admin')).toBe(true);
+  expect(canManageRoles('moderator')).toBe(false);
+});

@@ -2,25 +2,33 @@
 
 ## Current test setup
 
-Automated coverage is **minimal**. There is no `npm test` script yet. A handful of unit specs live beside source files and use a simple assert-throw style (no Jest runner configured):
+Jest with the `jest-expo` preset and React Native Testing Library. Run everything with:
+
+```bash
+npm test
+```
+
+Specs live beside the source files as `*.spec.ts(x)`:
 
 | File | What it covers |
 |------|----------------|
-| `src/components/AuthGate/profileCompletionGuard.spec.ts` | Profile completion redirect rules |
-| `src/core/Notifications/route.spec.ts` | Notification routing helpers |
-| `src/utils/moderationAccess.spec.ts` | Role gates for moderation UI |
-| `src/utils/featureFlags.spec.ts` | Beta flag parsing |
+| `src/demo/session.spec.ts` | Demo entry, sandbox header, registration, error messages |
+| `src/demo/DemoButtons.spec.tsx` | Demo buttons on the login screen |
+| `src/api/helpers/authSession.spec.ts` | Stored auth token, with the demo sandbox prefix |
+| `src/components/AuthGate/*.spec.ts(x)` | Auth redirects and profile completion rules |
+| `src/core/InteractionChecker/InteractionResults/index.spec.tsx` | Missing data never reads as "no interactions" |
 | `src/core/CaseNew/Context/state.spec.ts` | New-case form state reducer |
+| `src/core/Notifications/route.spec.ts` | Notification routing and unread count |
+| `src/utils/*.spec.ts` | Role gates and feature flags |
 
-Run individual specs with `npx tsx path/to/file.spec.ts` if needed until a test runner is added.
-
-Planned approach: adopt Jest or Vitest with React Native Testing Library for hooks and navigation guards; keep pure-function tests as today.
+`jest-expo` is pinned to 57.0.4 because later releases require a newer React Native than the app uses.
 
 ## CI gates (local and future CI)
 
 Before opening a PR, run:
 
 ```bash
+npm test
 npm run lint
 npm run ts-check
 ```
