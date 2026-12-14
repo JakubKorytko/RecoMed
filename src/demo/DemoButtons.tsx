@@ -28,6 +28,11 @@ function DemoButtons() {
     setError(null);
     try {
       await enterDemo(role);
+      // On web a full load drops the errors that screens mounted before sign-in hold.
+      if (Platform.OS === 'web') {
+        window.location.replace('/');
+        return;
+      }
       await refreshCurrentUser();
       router.replace('/(tabs)');
     } catch (failure) {
@@ -43,7 +48,6 @@ function DemoButtons() {
     // The flag keeps a re-render from signing in a second time.
     if (!autoRole || autoSignedIn) return;
     autoSignedIn = true;
-    // A full load drops the errors that screens mounted before sign-in hold.
     enterDemo(autoRole)
       .then(() => window.location.replace('/'))
       .catch((failure: unknown) => {
