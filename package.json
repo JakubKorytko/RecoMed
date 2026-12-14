@@ -100,7 +100,12 @@
     "node-forge": "^1.4.4",
     "image-size": "$image-size",
     "zod-validation-error": "$zod-validation-error",
-    "decode-uri-component": "$decode-uri-component"
+    "decode-uri-component": "$decode-uri-component",
+    "glob": "^14.0.9",
+    "test-exclude": {
+      ".": "^8.0.0",
+      "minimatch": "^11.0.8"
+    }
   },
   "jest": {
     "preset": "jest-expo",
