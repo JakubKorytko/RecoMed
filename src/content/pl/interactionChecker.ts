@@ -35,9 +35,9 @@ const interactionChecker = {
       'Nie znaleziono istotnych interakcji leków między wybranymi lekami.',
   },
   missingData: {
-    title: 'Nie udało się ocenić interakcji',
+    title: 'Niepełne dane o interakcjach',
     message: (names: string) =>
-      `Brak czytelnych danych o interakcjach dla: ${names}. Traktuj wynik jako nieznany, a nie jako brak interakcji.`,
+      `Brak czytelnych danych o interakcjach dla: ${names}. Mogą istnieć inne interakcje, więc brak ostrzeżenia nie oznacza, że jest bezpiecznie.`,
   },
   generalKnowledge: {
     title: 'Wiedza ogólna, niezweryfikowana',
