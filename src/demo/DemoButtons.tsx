@@ -11,6 +11,11 @@ import type { DemoRole } from './session';
 
 const roles: DemoRole[] = ['doctor', 'admin'];
 
+const labels = {
+  doctor: 'demo.enterAsDoctor',
+  admin: 'demo.enterAsAdmin',
+} as const;
+
 let autoSignedIn = false;
 
 /** `?as=admin` signs a new window straight in as the second user. */
@@ -67,11 +72,7 @@ function DemoButtons() {
           }}
           accessibilityRole="button"
         >
-          <Text style={styles.buttonText}>
-            {content(
-              role === 'admin' ? 'demo.enterAsAdmin' : 'demo.enterAsDoctor',
-            )}
-          </Text>
+          <Text style={styles.buttonText}>{content(labels[role])}</Text>
         </TouchableOpacity>
       ))}
       {error ? (

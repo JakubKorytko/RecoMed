@@ -6,8 +6,8 @@ const demo = {
   enterAsDoctor: 'Wejdź jako lekarz',
   enterAsAdmin: 'Wejdź jako admin',
   orSignIn: 'albo zaloguj się na konto',
-  openAsDoctor: 'Otwórz lekarza w nowym oknie',
-  openAsAdmin: 'Otwórz admina w nowym oknie',
+  openAsDoctor: 'Otwórz drugie okno jako lekarz',
+  openAsAdmin: 'Otwórz drugie okno jako admin',
   failed: 'Coś poszło nie tak. Spróbuj ponownie.',
   codeTitle: 'Twój kod odzyskiwania',
   codeBody:

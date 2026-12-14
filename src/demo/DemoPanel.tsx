@@ -5,6 +5,11 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import styles from './styles';
 
+const labels = {
+  doctor: 'demo.openAsDoctor',
+  admin: 'demo.openAsAdmin',
+} as const;
+
 /** A second window keeps its own login, so both users can chat in one sandbox. */
 function DemoPanel() {
   const { colors } = useTheme();
@@ -24,9 +29,7 @@ function DemoPanel() {
         accessibilityRole="button"
       >
         <Text style={[styles.outlineText, { color: colors.primary[500] }]}>
-          {content(
-            otherRole === 'admin' ? 'demo.openAsAdmin' : 'demo.openAsDoctor',
-          )}
+          {content(labels[otherRole])}
         </Text>
       </TouchableOpacity>
     </View>

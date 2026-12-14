@@ -1,18 +1,18 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
+import type { RecoveryCodeGateProps } from './types';
 
-function RecoveryCode({
-  code,
-  onContinue,
-}: {
-  code: string;
-  onContinue: () => void;
-}) {
+/** Shows a new recovery code in place of its children, then leads to the login screen. */
+function RecoveryCodeGate({ code, username, children }: RecoveryCodeGateProps) {
+  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
+
+  if (!code) return children;
 
   return (
     <View style={styles.group}>
@@ -27,7 +27,12 @@ function RecoveryCode({
       </Text>
       <TouchableOpacity
         style={[styles.button, { backgroundColor: colors.primary[500] }]}
-        onPress={onContinue}
+        onPress={() => {
+          router.replace({
+            pathname: '/auth/login',
+            params: { username },
+          });
+        }}
         accessibilityRole="button"
       >
         <Text style={styles.buttonText}>{content('demo.codeSaved')}</Text>
@@ -36,4 +41,4 @@ function RecoveryCode({
   );
 }
 
-export default RecoveryCode;
+export default RecoveryCodeGate;

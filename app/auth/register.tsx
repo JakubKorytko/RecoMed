@@ -8,7 +8,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { buildRequiredFieldErrors } from '#app/Auth/validation';
 import RegisterForm from '#app/Auth/RegisterForm';
 import { isDemo } from '@src/utils/featureFlags';
-import RecoveryCode from '@src/demo/RecoveryCode';
+import RecoveryCodeGate from '@src/demo/RecoveryCodeGate';
 import { demoErrorMessage, registerDemo } from '@src/demo/session';
 import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import type { RegisterFieldErrors } from '#app/Auth/RegisterForm/types';
@@ -174,6 +174,15 @@ function RegisterScreen() {
     setSubmitting(false);
   };
 
+  const changeField =
+    (field: keyof RegisterFieldErrors, setValue: (value: string) => void) =>
+    (value: string) => {
+      setValue(value);
+      if (fieldErrors[field]) {
+        setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+      }
+    };
+
   return (
     <KeyboardAwareScrollView
       style={{ flex: 1, backgroundColor: colors.background.primary }}
@@ -187,17 +196,7 @@ function RegisterScreen() {
       bottomOffset={16}
     >
       <View style={{ width: '100%', maxWidth: 440 }}>
-        {recoveryCode ? (
-          <RecoveryCode
-            code={recoveryCode}
-            onContinue={() => {
-              router.replace({
-                pathname: '/auth/login',
-                params: { username: username.trim() },
-              });
-            }}
-          />
-        ) : (
+        <RecoveryCodeGate code={recoveryCode} username={username.trim()}>
           <RegisterForm
             username={username}
             email={email}
@@ -205,29 +204,14 @@ function RegisterScreen() {
             submitting={submitting}
             fieldErrors={fieldErrors}
             formError={formError}
-            onUsernameChange={(value) => {
-              setUsername(value);
-              if (fieldErrors.username) {
-                setFieldErrors((prev) => ({ ...prev, username: undefined }));
-              }
-            }}
-            onEmailChange={(value) => {
-              setEmail(value);
-              if (fieldErrors.email) {
-                setFieldErrors((prev) => ({ ...prev, email: undefined }));
-              }
-            }}
-            onPasswordChange={(value) => {
-              setPassword(value);
-              if (fieldErrors.password) {
-                setFieldErrors((prev) => ({ ...prev, password: undefined }));
-              }
-            }}
+            onUsernameChange={changeField('username', setUsername)}
+            onEmailChange={changeField('email', setEmail)}
+            onPasswordChange={changeField('password', setPassword)}
             onSubmit={() => {
               void handleRegister();
             }}
           />
-        )}
+        </RecoveryCodeGate>
       </View>
     </KeyboardAwareScrollView>
   );

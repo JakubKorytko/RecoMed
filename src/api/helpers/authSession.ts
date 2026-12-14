@@ -1,7 +1,7 @@
 import Storage from '@src/Storage';
 import { isDemo } from '@src/utils/featureFlags';
 
-/** A demo token names its sandbox, which the login endpoint leaves out. */
+/** The demo API finds a visitor's database by a `sandbox.key` token, but login returns only the key. */
 const withSandbox = async (token: string) => {
   if (!isDemo() || token.includes('.')) return token;
   const sandbox = await Storage.getItem(Storage.keys.demoSandbox);
