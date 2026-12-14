@@ -139,7 +139,8 @@ function RegisterScreen() {
         setRecoveryCode(created.recoveryCode);
       } catch (error) {
         setFormError(
-          demoErrorMessage(error) ?? content('login.couldNotCreateAccount'),
+          demoErrorMessage(error, content) ??
+            content('login.couldNotCreateAccount'),
         );
       }
       setSubmitting(false);

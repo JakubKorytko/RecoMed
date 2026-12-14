@@ -74,6 +74,18 @@ it('surfaces the first message of a failed request', async () => {
     (error: unknown) => error,
   );
 
-  expect(demoErrorMessage(failure)).toBe('Unknown user.');
-  expect(demoErrorMessage(new Error('offline'))).toBeNull();
+  expect(demoErrorMessage(failure, String)).toBe('Unknown user.');
+  expect(demoErrorMessage(new Error('offline'), String)).toBeNull();
+});
+
+it('translates a known error code', async () => {
+  fetchMock.mockResolvedValue(
+    respond({ detail: 'The demo is full.', code: 'demo_full' }, false),
+  );
+
+  const failure: unknown = await enterDemo('doctor').catch(
+    (error: unknown) => error,
+  );
+
+  expect(demoErrorMessage(failure, (key) => key)).toBe('demo.full');
 });

@@ -41,7 +41,7 @@ function DemoButtons() {
       await refreshCurrentUser();
       router.replace('/(tabs)');
     } catch (failure) {
-      setError(demoErrorMessage(failure) ?? content('demo.failed'));
+      setError(demoErrorMessage(failure, content) ?? content('demo.failed'));
     }
     setBusy(false);
   };
@@ -56,7 +56,7 @@ function DemoButtons() {
     enterDemo(autoRole)
       .then(() => window.location.replace('/'))
       .catch((failure: unknown) => {
-        setError(demoErrorMessage(failure) ?? content('demo.failed'));
+        setError(demoErrorMessage(failure, content) ?? content('demo.failed'));
       });
   }, [autoRole, content]);
 

@@ -57,7 +57,7 @@ function DemoResetPassword() {
     try {
       await (question ? changePassword() : loadQuestion());
     } catch (failure) {
-      setError(demoErrorMessage(failure) ?? content('demo.failed'));
+      setError(demoErrorMessage(failure, content) ?? content('demo.failed'));
     }
     setBusy(false);
   };

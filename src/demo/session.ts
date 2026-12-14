@@ -76,9 +76,26 @@ const resetDemoPassword = (body: {
   password: string;
 }) => demoRequest<{ recoveryCode: string | null }>('recovery/reset/', body);
 
-/** First readable message of an error payload, whatever field it sits under. */
-const demoErrorMessage = (error: unknown): string | null => {
+const errorKeys = {
+  demo_full: 'demo.full',
+  demo_rate_limited: 'demo.rateLimited',
+  demo_recovery_wrong: 'demo.recoveryWrong',
+  demo_sandbox_missing: 'demo.sessionMissing',
+  demo_too_many_attempts: 'demo.tooManyAttempts',
+} as const;
+
+type ErrorKey = (typeof errorKeys)[keyof typeof errorKeys];
+
+/** Translates known error codes, else takes the first message of the payload, whatever its field. */
+const demoErrorMessage = (
+  error: unknown,
+  content: (key: ErrorKey) => string,
+): string | null => {
   if (!(error instanceof DemoError) || !error.data) return null;
+  const { code } = error.data as { code?: string };
+  if (code && code in errorKeys) {
+    return content(errorKeys[code as keyof typeof errorKeys]);
+  }
   const first = Object.values(error.data as Record<string, unknown>)[0];
   const message: unknown = Array.isArray(first) ? first[0] : first;
   return typeof message === 'string' ? message : null;

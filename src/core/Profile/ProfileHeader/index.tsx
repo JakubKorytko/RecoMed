@@ -74,8 +74,10 @@ function ProfileHeader({
           style={[styles.specializationDot, { backgroundColor: specColor }]}
         />
         <Text style={[styles.specializationText, { color: specColor }]}>
-          {currentUser.specialization.charAt(0).toUpperCase() +
-            currentUser.specialization.slice(1)}
+          {String(currentUser.specialization) === 'none'
+            ? ''
+            : currentUser.specialization.charAt(0).toUpperCase() +
+              currentUser.specialization.slice(1)}
         </Text>
         <Text style={[styles.experienceText, { color: colors.text.tertiary }]}>
           {content('profile.years', currentUser.yearsOfExperience)}
