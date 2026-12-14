@@ -12,7 +12,7 @@ const demo = {
   codeTitle: 'Twój kod odzyskiwania',
   codeBody:
     'Zapisz go teraz, nie zobaczysz go ponownie. To jedyny sposób na reset hasła, bo demo nie wysyła maili.',
-  codeSaved: 'Zapisałem',
+  codeSaved: 'Kod zapisany',
   enterCode: 'Podaj kod odzyskiwania',
   recoveryCode: 'Kod odzyskiwania',
   answer: 'Odpowiedź',
