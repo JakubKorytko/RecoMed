@@ -13,7 +13,11 @@ function NotificationListener() {
   useEffect(() => {
     let isActive = true;
 
-    if (!currentUser?.id || currentUserStatus !== APIStatus.success) {
+    // The API refuses a socket ticket until the profile is complete.
+    if (
+      !currentUser?.isProfileComplete ||
+      currentUserStatus !== APIStatus.success
+    ) {
       socketRef.current?.close();
       socketRef.current = null;
       return undefined;
@@ -86,7 +90,7 @@ function NotificationListener() {
       socketRef.current?.close();
       socketRef.current = null;
     };
-  }, [currentUser?.id, currentUserStatus]);
+  }, [currentUser?.id, currentUser?.isProfileComplete, currentUserStatus]);
 
   return null;
 }

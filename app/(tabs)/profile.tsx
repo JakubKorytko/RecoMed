@@ -35,7 +35,7 @@ function ProfileScreen() {
   const { value: profileUser, status: profileUserStatus } = useAPI(
     'user$getUserById',
     {
-      userId: currentUser?.id.toString() ?? '',
+      userId: currentUser?.id.toString(),
       weak: true,
     },
   );

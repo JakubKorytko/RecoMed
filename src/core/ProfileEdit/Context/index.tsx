@@ -18,7 +18,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
   const { currentUser, refreshCurrentUser } = useDataBank();
   const { content, contentGroup } = useContent();
   const { value: profileUser } = useAPI('user$getUserById', {
-    userId: currentUser?.id.toString() ?? '',
+    userId: currentUser?.id.toString(),
     weak: true,
   });
 
