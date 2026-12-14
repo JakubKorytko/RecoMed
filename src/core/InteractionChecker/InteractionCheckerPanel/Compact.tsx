@@ -23,6 +23,8 @@ function InteractionCheckerCompact({
   checking,
   interactions,
   nonInteractionWarnings,
+  generalKnowledge,
+  missingInteractionData,
   hasChecked,
   interactionCheckNotice,
   onSearch,
@@ -118,6 +120,8 @@ function InteractionCheckerCompact({
           <InteractionResults
             interactions={interactions}
             nonInteractionWarnings={nonInteractionWarnings}
+            generalKnowledge={generalKnowledge}
+            missingInteractionData={missingInteractionData}
           />
         ) : null}
 

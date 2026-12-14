@@ -31,6 +31,10 @@ function InteractionCheckerPanel({
   const [interactions, setInteractions] = useState<
     APITypes.Drugs.InteractionResult[]
   >([]);
+  const [generalKnowledge, setGeneralKnowledge] = useState<string[]>([]);
+  const [missingInteractionData, setMissingInteractionData] = useState<
+    string[]
+  >([]);
   const [nonInteractionWarnings, setNonInteractionWarnings] = useState<
     APITypes.Drugs.NonInteractionWarning[]
   >([]);
@@ -105,6 +109,8 @@ function InteractionCheckerPanel({
     setHasChecked(false);
     setInteractions([]);
     setNonInteractionWarnings([]);
+    setGeneralKnowledge([]);
+    setMissingInteractionData([]);
     setInteractionCheckNotice(null);
   };
 
@@ -113,6 +119,8 @@ function InteractionCheckerPanel({
     setHasChecked(false);
     setInteractions([]);
     setNonInteractionWarnings([]);
+    setGeneralKnowledge([]);
+    setMissingInteractionData([]);
     setInteractionCheckNotice(null);
   };
 
@@ -180,6 +188,8 @@ function InteractionCheckerPanel({
       });
     setInteractions(interactionResults);
     setNonInteractionWarnings(resultValue?.nonInteractionWarnings ?? []);
+    setGeneralKnowledge(resultValue?.generalKnowledge ?? []);
+    setMissingInteractionData(resultValue?.missingInteractionData ?? []);
     setHasChecked(true);
     const noticeParts: string[] = [];
     if (resultValue?.summary) {
@@ -205,6 +215,8 @@ function InteractionCheckerPanel({
     checking,
     interactions,
     nonInteractionWarnings,
+    generalKnowledge,
+    missingInteractionData,
     hasChecked,
     interactionCheckNotice,
     onSearch: (query) => {

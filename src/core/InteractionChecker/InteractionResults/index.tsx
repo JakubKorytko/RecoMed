@@ -8,6 +8,12 @@ import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import refs from '@src/refs';
+import {
+  GeneralKnowledgeCard,
+  MissingDataBanner,
+  NoInteractionsBanner,
+} from './Notices';
+import SeveritySummary from './SeveritySummary';
 import styles from './styles';
 import type { APITypes } from '@api';
 import type { InteractionResultsProps } from './types';
@@ -15,10 +21,11 @@ import type { InteractionResultsProps } from './types';
 function InteractionResults({
   interactions,
   nonInteractionWarnings,
+  generalKnowledge,
+  missingInteractionData,
 }: InteractionResultsProps) {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
-  const severity = contentGroup('interactionChecker.severity');
   const warningContent = contentGroup('interactionChecker.warnings');
 
   const getSeverityColor = (severity: APITypes.Drugs.DrugSeverity) => {
@@ -36,60 +43,14 @@ function InteractionResults({
     <View style={styles.section}>
       <SectionTitle title={content('interactionChecker.results')} />
 
-      {interactions.length === 0 ? (
-        <InfoBanner
-          variant="success"
-          title={content('interactionChecker.noInteractionsFound.title')}
-          message={content('interactionChecker.noInteractionsFound.message')}
-          icon="checkmark-circle"
-        />
-      ) : (
-        <Card style={styles.summaryCard}>
-          <View style={styles.summaryRow}>
-            <View style={styles.summaryItem}>
-              <Text style={[styles.summaryCount, { color: colors.error }]}>
-                {interactions.filter((i) => i.severity === 'severe').length}
-              </Text>
-              <Text
-                style={[styles.summaryLabel, { color: colors.text.tertiary }]}
-              >
-                {severity.severe}
-              </Text>
-            </View>
-            <View
-              style={[
-                styles.summaryDivider,
-                { backgroundColor: colors.border.default },
-              ]}
-            />
-            <View style={styles.summaryItem}>
-              <Text style={[styles.summaryCount, { color: colors.warning }]}>
-                {interactions.filter((i) => i.severity === 'moderate').length}
-              </Text>
-              <Text
-                style={[styles.summaryLabel, { color: colors.text.tertiary }]}
-              >
-                {severity.moderate}
-              </Text>
-            </View>
-            <View
-              style={[
-                styles.summaryDivider,
-                { backgroundColor: colors.border.default },
-              ]}
-            />
-            <View style={styles.summaryItem}>
-              <Text style={[styles.summaryCount, { color: colors.info }]}>
-                {interactions.filter((i) => i.severity === 'mild').length}
-              </Text>
-              <Text
-                style={[styles.summaryLabel, { color: colors.text.tertiary }]}
-              >
-                {severity.mild}
-              </Text>
-            </View>
-          </View>
-        </Card>
+      <MissingDataBanner drugNames={missingInteractionData} />
+
+      {interactions.length === 0 && missingInteractionData.length === 0 && (
+        <NoInteractionsBanner />
+      )}
+
+      {interactions.length > 0 && (
+        <SeveritySummary interactions={interactions} />
       )}
 
       {interactions.map((interaction, index) => (
@@ -238,6 +199,8 @@ function InteractionResults({
           ))}
         </>
       )}
+
+      <GeneralKnowledgeCard notes={generalKnowledge} />
     </View>
   );
 }

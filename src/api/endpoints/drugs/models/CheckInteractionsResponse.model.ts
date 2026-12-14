@@ -15,6 +15,8 @@ interface CheckInteractionsResponse {
   sourceTimestamps?: string[];
   modelMeta?: Record<string, unknown>;
   provenance?: Record<string, unknown>;
+  generalKnowledge?: string[];
+  missingInteractionData?: string[];
 }
 
 export default CheckInteractionsResponse;

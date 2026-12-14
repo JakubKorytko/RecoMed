@@ -34,6 +34,16 @@ const interactionChecker = {
     message:
       'No significant drug-drug interactions were detected between the selected medications.',
   },
+  missingData: {
+    title: 'Could not assess interactions',
+    message: (names: string) =>
+      `Interaction data could not be read for: ${names}. Treat the result as unknown, not as no interaction.`,
+  },
+  generalKnowledge: {
+    title: 'General knowledge, unverified',
+    message:
+      'Notes from the AI model itself, not taken from the drug labels. Verify before relying on them.',
+  },
   severity: {
     severe: 'Severe',
     moderate: 'Moderate',

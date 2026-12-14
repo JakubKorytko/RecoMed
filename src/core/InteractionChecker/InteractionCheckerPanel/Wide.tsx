@@ -23,6 +23,8 @@ function InteractionCheckerWide({
   checking,
   interactions,
   nonInteractionWarnings,
+  generalKnowledge,
+  missingInteractionData,
   hasChecked,
   interactionCheckNotice,
   onSearch,
@@ -136,6 +138,8 @@ function InteractionCheckerWide({
           <InteractionResults
             interactions={interactions}
             nonInteractionWarnings={nonInteractionWarnings}
+            generalKnowledge={generalKnowledge}
+            missingInteractionData={missingInteractionData}
           />
         ) : null}
       </ScrollView>
