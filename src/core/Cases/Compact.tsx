@@ -16,26 +16,13 @@ import styles from './styles';
 import type { CasesScreenData } from './types';
 
 function CasesCompact({
-  headerTitle,
-  headerSubtitle,
-  searchPlaceholder,
-  activeTab,
-  setActiveTab,
+  header,
+  search,
   tabs,
-  searchQuery,
-  setSearchQuery,
-  activeFilter,
-  onFilterChange,
-  casesListStatus,
-  visibleCases,
-  urgentCasesStatus,
-  urgentCases,
-  refreshing,
-  onRefresh,
-  onCasePress,
-  onUrgentCasesPress,
-  userCanCreateCase,
-  currentUserId,
+  filter,
+  list,
+  urgent,
+  refresh,
   onCreateCase,
 }: CasesScreenData) {
   const { colors } = useTheme();
@@ -44,16 +31,16 @@ function CasesCompact({
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
-      <Header title={headerTitle} subtitle={headerSubtitle} />
+      <Header title={header.title} subtitle={header.subtitle} />
 
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         refreshControl={
           <RefreshControl
-            refreshing={refreshing}
+            refreshing={refresh.refreshing}
             onRefresh={() => {
-              void onRefresh();
+              void refresh.onRefresh();
             }}
             tintColor={colors.primary[500]}
           />
@@ -61,42 +48,46 @@ function CasesCompact({
       >
         <View style={styles.searchContainer}>
           <SearchBar
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            placeholder={searchPlaceholder}
+            value={search.query}
+            onChangeText={search.onChange}
+            placeholder={search.placeholder}
           />
         </View>
 
-        {urgentCasesStatus !== APIStatus.loading ? (
-          <UrgentCases onPress={onUrgentCasesPress} cases={urgentCases} />
+        {urgent.status !== APIStatus.loading ? (
+          <UrgentCases onPress={urgent.onPress} cases={urgent.cases} />
         ) : null}
 
-        <TabBar tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} />
+        <TabBar
+          tabs={tabs.items}
+          activeTab={tabs.active}
+          onTabChange={tabs.onChange}
+        />
 
         <QuickFilters
-          activeFilter={activeFilter}
-          onFilterChange={onFilterChange}
+          activeFilter={filter.active}
+          onFilterChange={filter.onChange}
         />
 
         <ApiStatusView
-          status={casesListStatus}
+          status={list.status}
           placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
           placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
           placeholderCount={3}
         >
           <CasesList
-            activeTab={activeTab}
-            searchQuery={searchQuery}
-            activeFilter={activeFilter}
-            onSelect={onCasePress}
-            cases={visibleCases}
-            canCreateCase={userCanCreateCase}
-            currentUserId={currentUserId}
+            activeTab={tabs.active}
+            searchQuery={search.query}
+            activeFilter={filter.active}
+            onSelect={list.onCasePress}
+            cases={list.cases}
+            canCreateCase={list.canCreateCase}
+            currentUserId={list.currentUserId}
           />
         </ApiStatusView>
       </ScrollView>
 
-      {userCanCreateCase ? (
+      {list.canCreateCase ? (
         <TouchableOpacity
           style={[
             styles.fab,

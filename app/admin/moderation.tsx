@@ -16,6 +16,7 @@ import {
 import { useContent } from '@src/context/ContentContext';
 import ModerationWide from '#app/Moderation/Wide';
 import ModerationCompact from '#app/Moderation/Compact';
+import type { ModerationViewProps } from '#app/Moderation/types';
 import type { BanDuration } from '#app/Moderation/shared.types';
 
 function ModerationScreen() {
@@ -75,6 +76,34 @@ function ModerationScreen() {
     }
   };
 
+  const moderationProps: ModerationViewProps = {
+    history: {
+      reports: historyReports,
+      status: historyStatus,
+      refresh: refreshHistory,
+    },
+    permissions: {
+      canBan,
+      canManageRoles: isAdmin,
+      canAccessRightColumn: showRightColumn,
+    },
+    banUser,
+    busyBan: { targetId: busyBanTargetId, setTargetId: setBusyBanTargetId },
+    users: {
+      query: userSearchQuery,
+      setQuery: setUserSearchQuery,
+      items: users,
+      status: usersStatus,
+      refresh: refreshUsers,
+    },
+    banEvents: {
+      items: banEvents,
+      status: banEventsStatus,
+      refresh: refreshBanEvents,
+    },
+    isWideLayout: isWide,
+  };
+
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -101,47 +130,9 @@ function ModerationScreen() {
           ]}
         >
           {isWide ? (
-            <ModerationWide
-              historyReports={historyReports}
-              historyStatus={historyStatus}
-              refreshHistory={refreshHistory}
-              canBan={canBan}
-              canManageRoles={isAdmin}
-              canAccessRightColumn={showRightColumn}
-              banUser={banUser}
-              busyBanTargetId={busyBanTargetId}
-              setBusyBanTargetId={setBusyBanTargetId}
-              userSearchQuery={userSearchQuery}
-              setUserSearchQuery={setUserSearchQuery}
-              users={users}
-              usersStatus={usersStatus}
-              refreshUsers={refreshUsers}
-              refreshBanEvents={refreshBanEvents}
-              banEvents={banEvents}
-              banEventsStatus={banEventsStatus}
-              isWideLayout={isWide}
-            />
+            <ModerationWide {...moderationProps} />
           ) : (
-            <ModerationCompact
-              historyReports={historyReports}
-              historyStatus={historyStatus}
-              refreshHistory={refreshHistory}
-              canBan={canBan}
-              canManageRoles={isAdmin}
-              canAccessRightColumn={showRightColumn}
-              banUser={banUser}
-              busyBanTargetId={busyBanTargetId}
-              setBusyBanTargetId={setBusyBanTargetId}
-              userSearchQuery={userSearchQuery}
-              setUserSearchQuery={setUserSearchQuery}
-              users={users}
-              usersStatus={usersStatus}
-              refreshUsers={refreshUsers}
-              refreshBanEvents={refreshBanEvents}
-              banEvents={banEvents}
-              banEventsStatus={banEventsStatus}
-              isWideLayout={isWide}
-            />
+            <ModerationCompact {...moderationProps} />
           )}
         </ScrollView>
       )}

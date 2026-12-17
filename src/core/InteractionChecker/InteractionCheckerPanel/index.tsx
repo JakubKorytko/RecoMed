@@ -207,30 +207,35 @@ function InteractionCheckerPanel({
   const viewProps: InteractionCheckerPanelViewProps = {
     embedded,
     onBack,
-    searchQuery: searchModel.query,
-    searching: searchModel.searching,
-    searchResults: searchModel.results,
-    selectedCategory: searchModel.category,
+    search: {
+      query: searchModel.query,
+      onSearch: (query) => {
+        setSearchModel((model) => ({ ...model, query }));
+      },
+      searching: searchModel.searching,
+      results: searchModel.results,
+      category: searchModel.category,
+      onCategorySelect: (category) => {
+        void handleCategorySelect(category);
+      },
+      onClearCategory: handleClearCategory,
+      onAddDrug: handleAddDrug,
+    },
     selectedDrugs,
-    checking,
-    interactions,
-    nonInteractionWarnings,
-    generalKnowledge,
-    missingInteractionData,
-    hasChecked,
-    interactionCheckNotice,
-    onSearch: (query) => {
-      setSearchModel((model) => ({ ...model, query }));
-    },
-    onCategorySelect: (category) => {
-      void handleCategorySelect(category);
-    },
-    onClearCategory: handleClearCategory,
-    onAddDrug: handleAddDrug,
     onRemoveDrug: handleRemoveDrug,
+    checking,
     onCheckInteractions: () => {
       void handleCheckInteractions();
     },
+    results: hasChecked
+      ? {
+          interactions,
+          nonInteractionWarnings,
+          generalKnowledge,
+          missingInteractionData,
+          notice: interactionCheckNotice,
+        }
+      : null,
   };
 
   if (isWide) {

@@ -12,19 +12,10 @@ import styles from './styles';
 import type { HelpCenterViewProps } from './types';
 
 function HelpCenterCompact({
-  searchQuery,
-  setSearchQuery,
-  filteredFAQ,
-  openFAQ,
-  setOpenFAQ,
-  contactSupport,
-  reportBug,
-  featureRequest,
-  communityGuidelines,
-  emergencyTitle,
-  emergencyMessage,
-  emergencyCallLabel,
-  callEmergency,
+  search,
+  faq,
+  actions,
+  emergency,
 }: HelpCenterViewProps) {
   const { content } = useContent();
 
@@ -35,25 +26,25 @@ function HelpCenterCompact({
     >
       <View style={styles.searchContainer}>
         <SearchBar
-          value={searchQuery}
-          onChangeText={setSearchQuery}
+          value={search.query}
+          onChangeText={search.onChange}
           placeholder={content('helpCenter.searchPlaceholder')}
         />
       </View>
       <View style={styles.section}>
         <SectionTitle title={content('helpCenter.getHelp')} />
         <QuickActions
-          onContactSupport={contactSupport}
-          onReportBug={reportBug}
-          onFeatureRequest={featureRequest}
-          onCommunityGuidelines={communityGuidelines}
+          onContactSupport={actions.contactSupport}
+          onReportBug={actions.reportBug}
+          onFeatureRequest={actions.featureRequest}
+          onCommunityGuidelines={actions.communityGuidelines}
         />
       </View>
       <FAQSection
-        filteredFAQ={filteredFAQ}
-        openFAQ={openFAQ}
-        setOpenFAQ={setOpenFAQ}
-        searchQuery={searchQuery}
+        filteredFAQ={faq.items}
+        openFAQ={faq.openIndex}
+        setOpenFAQ={faq.setOpenIndex}
+        searchQuery={search.query}
       />
       <View style={styles.section}>
         <SectionTitle title={content('helpCenter.resources.title')} />
@@ -61,10 +52,10 @@ function HelpCenterCompact({
       </View>
       <InfoBanner
         variant="error"
-        title={emergencyTitle}
-        message={emergencyMessage}
-        actionLabel={emergencyCallLabel}
-        onAction={callEmergency}
+        title={emergency.title}
+        message={emergency.message}
+        actionLabel={emergency.callLabel}
+        onAction={actions.callEmergency}
       />
     </ScrollView>
   );

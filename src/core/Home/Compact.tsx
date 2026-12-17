@@ -11,23 +11,7 @@ import QuickActions from '#app/Home/QuickActions';
 import styles from './styles';
 import type { HomeData } from './types';
 
-function HomeCompact({
-  refreshing,
-  onRefresh,
-  feed,
-  feedStatus,
-  communityStats,
-  statsStatus,
-  safeUser,
-  userStatus,
-  userCanCreateCase,
-  openDrugLookup,
-  openCommunity,
-  goToNewCase,
-  goToNewDiscussion,
-  handleCasePress,
-  handleDiscussionPress,
-}: HomeData) {
+function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
   const { colors } = useTheme();
 
   return (
@@ -36,18 +20,18 @@ function HomeCompact({
       contentContainerStyle={styles.scrollContent}
       refreshControl={
         <RefreshControl
-          refreshing={refreshing}
+          refreshing={refresh.refreshing}
           onRefresh={() => {
-            void onRefresh();
+            void refresh.onRefresh();
           }}
           tintColor={colors.primary[500]}
           colors={[colors.primary[500]]}
         />
       }
     >
-      {safeUser ? (
+      {user.session ? (
         <ApiStatusView
-          status={statsStatus}
+          status={stats.status}
           placeholderItemStyle={{
             minHeight: 140,
             borderRadius: 18,
@@ -60,13 +44,13 @@ function HomeCompact({
           }}
         >
           <WelcomeBanner
-            currentUser={safeUser}
-            communityStats={communityStats}
+            currentUser={user.session}
+            communityStats={stats.community}
           />
         </ApiStatusView>
       ) : (
         <ApiStatusView
-          status={userStatus}
+          status={user.status}
           placeholderItemStyle={{
             minHeight: 140,
             borderRadius: 18,
@@ -81,26 +65,26 @@ function HomeCompact({
       )}
 
       <ApiStatusView
-        status={statsStatus}
+        status={stats.status}
         placeholderItemStyle={{ minHeight: 120, borderRadius: 18, flex: 1 }}
         placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
         placeholderListStyle={{ flexDirection: 'row' }}
         placeholderGap={Sizes.spacing.sm}
         placeholderCount={3}
       >
-        <QuickStats communityStats={communityStats} />
+        <QuickStats communityStats={stats.community} />
       </ApiStatusView>
 
-      {safeUser ? (
+      {user.session ? (
         <QuickActions
-          showNewCase={userCanCreateCase}
-          onNewCase={goToNewCase}
-          onNewDiscussion={goToNewDiscussion}
-          onDrugLookup={openDrugLookup}
+          showNewCase={user.canCreateCase}
+          onNewCase={actions.goToNewCase}
+          onNewDiscussion={actions.goToNewDiscussion}
+          onDrugLookup={actions.openDrugLookup}
         />
       ) : (
         <ApiStatusView
-          status={userStatus}
+          status={user.status}
           placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
           placeholderContainerStyle={{
             paddingHorizontal: Sizes.spacing.lg,
@@ -109,19 +93,19 @@ function HomeCompact({
       )}
 
       <ApiStatusView
-        status={feedStatus}
+        status={feed.status}
         placeholderItemStyle={{ minHeight: 230, borderRadius: 18 }}
         placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
         placeholderCount={2}
       >
         <ActivityFeed
-          feed={feed.filter(
+          feed={feed.items.filter(
             (item) => item.type === 'case' || item.type === 'discussion',
           )}
-          onCasePress={handleCasePress}
-          onDiscussionPress={handleDiscussionPress}
-          onSeeAll={openCommunity}
-          canCreateCase={userCanCreateCase}
+          onCasePress={feed.onCasePress}
+          onDiscussionPress={feed.onDiscussionPress}
+          onSeeAll={actions.openCommunity}
+          canCreateCase={user.canCreateCase}
         />
       </ApiStatusView>
     </ScrollView>

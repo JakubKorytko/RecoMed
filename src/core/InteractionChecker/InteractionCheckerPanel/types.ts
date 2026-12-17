@@ -1,26 +1,24 @@
 import type { APITypes } from '@api';
+import type { DrugSearch } from '#app/InteractionChecker/SearchSection/types';
+
+type CheckResults = {
+  interactions: APITypes.Drugs.InteractionResult[];
+  nonInteractionWarnings: APITypes.Drugs.NonInteractionWarning[];
+  generalKnowledge: string[];
+  missingInteractionData: string[];
+  notice: string | null;
+};
 
 type InteractionCheckerPanelViewProps = {
   embedded: boolean;
   onBack?: () => void;
-  searchQuery: string;
-  searching: boolean;
-  searchResults: APITypes.Drugs.DrugInfo[];
-  selectedCategory: APITypes.Drugs.DrugCategory | null;
+  search: DrugSearch;
   selectedDrugs: APITypes.Drugs.DrugInfo[];
-  checking: boolean;
-  interactions: APITypes.Drugs.InteractionResult[];
-  nonInteractionWarnings: APITypes.Drugs.NonInteractionWarning[];
-  hasChecked: boolean;
-  interactionCheckNotice: string | null;
-  generalKnowledge: string[];
-  missingInteractionData: string[];
-  onSearch: (query: string) => void;
-  onCategorySelect: (category: APITypes.Drugs.DrugCategory) => void;
-  onClearCategory: () => void;
-  onAddDrug: (drug: APITypes.Drugs.DrugInfo) => void;
   onRemoveDrug: (id: number) => void;
+  checking: boolean;
   onCheckInteractions: () => void;
+  // Null until a check has run.
+  results: CheckResults | null;
 };
 
 type InteractionCheckerPanelProps = {
@@ -40,6 +38,7 @@ type InteractionCheckResponse = {
 };
 
 export type {
+  CheckResults,
   InteractionCheckerPanelViewProps,
   InteractionCheckerPanelProps,
   InteractionCheckResponse,

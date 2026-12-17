@@ -15,26 +15,13 @@ import styles from './styles';
 import type { CasesScreenData } from './types';
 
 function CasesWide({
-  headerTitle,
-  headerSubtitle,
-  searchPlaceholder,
-  activeTab,
-  setActiveTab,
+  header,
+  search,
   tabs,
-  searchQuery,
-  setSearchQuery,
-  activeFilter,
-  onFilterChange,
-  casesListStatus,
-  visibleCases,
-  urgentCasesStatus,
-  urgentCases,
-  refreshing,
-  onRefresh,
-  onCasePress,
-  onUrgentCasesPress,
-  userCanCreateCase,
-  currentUserId,
+  filter,
+  list,
+  urgent,
+  refresh,
 }: CasesScreenData) {
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
@@ -42,32 +29,32 @@ function CasesWide({
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
-      <Header title={headerTitle} subtitle={headerSubtitle} />
+      <Header title={header.title} subtitle={header.subtitle} />
 
       <View style={styles.wideShell}>
         <View style={styles.wideSidebar}>
           <View style={styles.searchContainerWide}>
             <SearchBar
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              placeholder={searchPlaceholder}
+              value={search.query}
+              onChangeText={search.onChange}
+              placeholder={search.placeholder}
             />
           </View>
 
-          {urgentCasesStatus !== APIStatus.loading ? (
-            <UrgentCases onPress={onUrgentCasesPress} cases={urgentCases} />
+          {urgent.status !== APIStatus.loading ? (
+            <UrgentCases onPress={urgent.onPress} cases={urgent.cases} />
           ) : null}
 
           <TabBar
-            tabs={tabs}
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
+            tabs={tabs.items}
+            activeTab={tabs.active}
+            onTabChange={tabs.onChange}
             wrapOnWide
           />
 
           <QuickFilters
-            activeFilter={activeFilter}
-            onFilterChange={onFilterChange}
+            activeFilter={filter.active}
+            onFilterChange={filter.onChange}
           />
         </View>
 
@@ -78,16 +65,16 @@ function CasesWide({
           contentContainerStyle={styles.wideScrollContent}
           refreshControl={
             <RefreshControl
-              refreshing={refreshing}
+              refreshing={refresh.refreshing}
               onRefresh={() => {
-                void onRefresh();
+                void refresh.onRefresh();
               }}
               tintColor={colors.primary[500]}
             />
           }
         >
           <ApiStatusView
-            status={casesListStatus}
+            status={list.status}
             placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
             placeholderContainerStyle={{
               paddingHorizontal: 0,
@@ -96,13 +83,13 @@ function CasesWide({
             viewStyle={{ width: '100%', flex: 1 }}
           >
             <CasesList
-              activeTab={activeTab}
-              searchQuery={searchQuery}
-              activeFilter={activeFilter}
-              onSelect={onCasePress}
-              cases={visibleCases}
-              canCreateCase={userCanCreateCase}
-              currentUserId={currentUserId}
+              activeTab={tabs.active}
+              searchQuery={search.query}
+              activeFilter={filter.active}
+              onSelect={list.onCasePress}
+              cases={list.cases}
+              canCreateCase={list.canCreateCase}
+              currentUserId={list.currentUserId}
             />
           </ApiStatusView>
         </ScrollView>

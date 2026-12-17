@@ -16,21 +16,12 @@ import type { DiscussionCategoryFilter } from '@src/types/filters';
 import type { CommunityScreenData } from './types';
 
 function CommunityCompact({
-  activeTab,
-  setActiveTab,
-  discussions,
-  discussionsStatus,
-  physicians,
-  physiciansStatus,
-  refreshing,
-  searchQuery,
-  setSearchQuery,
-  showActivePhysicians,
-  onRefresh,
-  handlePhysicianPress,
-  openAllPhysicians,
-  openNewDiscussion,
   tabs,
+  discussions,
+  physicians,
+  search,
+  refresh,
+  openNewDiscussion,
 }: CommunityScreenData) {
   const { colors } = useTheme();
   const { content } = useContent();
@@ -41,9 +32,9 @@ function CommunityCompact({
       contentContainerStyle={styles.scrollContent}
       refreshControl={
         <RefreshControl
-          refreshing={refreshing}
+          refreshing={refresh.refreshing}
           onRefresh={() => {
-            void onRefresh();
+            void refresh.onRefresh();
           }}
           tintColor={colors.primary[500]}
         />
@@ -51,25 +42,25 @@ function CommunityCompact({
     >
       <View style={styles.searchContainer}>
         <SearchBar
-          value={searchQuery}
-          onChangeText={setSearchQuery}
+          value={search.query}
+          onChangeText={search.onChange}
           placeholder={content('community.searchPlaceholder')}
         />
       </View>
 
-      {showActivePhysicians ? (
+      {physicians.showActive ? (
         <ActivePhysiciansSection
-          physicians={physicians}
-          physiciansStatus={physiciansStatus}
+          physicians={physicians.items}
+          physiciansStatus={physicians.status}
           isWide={false}
-          onPhysicianPress={handlePhysicianPress}
-          openAllPhysicians={openAllPhysicians}
+          onPhysicianPress={physicians.onPress}
+          openAllPhysicians={physicians.openAll}
         />
       ) : (
         <View style={styles.physiciansCtaContainer}>
           <Button
             title={content('community.searchPhysicians')}
-            onPress={openAllPhysicians}
+            onPress={physicians.openAll}
             icon={<Ionicons name="medical-outline" size={16} color="#FFFFFF" />}
             iconPosition="left"
             fullWidth
@@ -78,15 +69,15 @@ function CommunityCompact({
       )}
 
       <TabBar
-        tabs={tabs}
-        activeTab={activeTab}
+        tabs={tabs.items}
+        activeTab={tabs.active}
         onTabChange={(key: string) =>
-          setActiveTab(key as DiscussionCategoryFilter)
+          tabs.onChange(key as DiscussionCategoryFilter)
         }
       />
 
       <ApiStatusView
-        status={discussionsStatus}
+        status={discussions.status}
         placeholderItemStyle={{
           minHeight: 220,
           borderRadius: 18,
@@ -97,9 +88,9 @@ function CommunityCompact({
         placeholderCount={2}
       >
         <CommunityDiscussions
-          discussions={discussions}
-          activeTab={activeTab}
-          searchQuery={searchQuery}
+          discussions={discussions.items}
+          activeTab={tabs.active}
+          searchQuery={search.query}
         />
       </ApiStatusView>
 

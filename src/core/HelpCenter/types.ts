@@ -7,19 +7,20 @@ type HelpCenterFAQ = {
 };
 
 type HelpCenterViewProps = {
-  searchQuery: string;
-  setSearchQuery: Dispatch<SetStateAction<string>>;
-  filteredFAQ: HelpCenterFAQ[];
-  openFAQ: number | null;
-  setOpenFAQ: Dispatch<SetStateAction<number | null>>;
-  contactSupport: () => void;
-  reportBug: () => void;
-  featureRequest: () => void;
-  communityGuidelines: () => void;
-  emergencyTitle: string;
-  emergencyMessage: string;
-  emergencyCallLabel: string;
-  callEmergency: () => void;
+  search: { query: string; onChange: Dispatch<SetStateAction<string>> };
+  faq: {
+    items: HelpCenterFAQ[];
+    openIndex: number | null;
+    setOpenIndex: Dispatch<SetStateAction<number | null>>;
+  };
+  actions: {
+    contactSupport: () => void;
+    reportBug: () => void;
+    featureRequest: () => void;
+    communityGuidelines: () => void;
+    callEmergency: () => void;
+  };
+  emergency: { title: string; message: string; callLabel: string };
 };
 
 type FAQSectionProps = {

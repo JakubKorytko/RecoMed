@@ -16,20 +16,11 @@ import type { DiscussionCategoryFilter } from '@src/types/filters';
 import type { CommunityScreenData } from './types';
 
 function CommunityWide({
-  activeTab,
-  setActiveTab,
-  discussions,
-  discussionsStatus,
-  physicians,
-  physiciansStatus,
-  refreshing,
-  searchQuery,
-  setSearchQuery,
-  showActivePhysicians,
-  onRefresh,
-  handlePhysicianPress,
-  openAllPhysicians,
   tabs,
+  discussions,
+  physicians,
+  search,
+  refresh,
 }: CommunityScreenData) {
   const { colors } = useTheme();
   const { content } = useContent();
@@ -39,17 +30,17 @@ function CommunityWide({
       <View style={styles.wideSidebar}>
         <View style={styles.searchContainerWide}>
           <SearchBar
-            value={searchQuery}
-            onChangeText={setSearchQuery}
+            value={search.query}
+            onChangeText={search.onChange}
             placeholder={content('community.searchPlaceholder')}
           />
         </View>
 
-        {showActivePhysicians ? null : (
+        {physicians.showActive ? null : (
           <View style={styles.physiciansCtaContainerWide}>
             <Button
               title={content('community.searchPhysicians')}
-              onPress={openAllPhysicians}
+              onPress={physicians.openAll}
               icon={
                 <Ionicons name="medical-outline" size={16} color="#FFFFFF" />
               }
@@ -60,21 +51,21 @@ function CommunityWide({
         )}
 
         <TabBar
-          tabs={tabs}
-          activeTab={activeTab}
+          tabs={tabs.items}
+          activeTab={tabs.active}
           onTabChange={(key: string) =>
-            setActiveTab(key as DiscussionCategoryFilter)
+            tabs.onChange(key as DiscussionCategoryFilter)
           }
           wrapOnWide
         />
 
-        {showActivePhysicians ? (
+        {physicians.showActive ? (
           <ActivePhysiciansSection
-            physicians={physicians}
-            physiciansStatus={physiciansStatus}
+            physicians={physicians.items}
+            physiciansStatus={physicians.status}
             isWide
-            onPhysicianPress={handlePhysicianPress}
-            openAllPhysicians={openAllPhysicians}
+            onPhysicianPress={physicians.onPress}
+            openAllPhysicians={physicians.openAll}
           />
         ) : null}
       </View>
@@ -86,16 +77,16 @@ function CommunityWide({
         scrollBarTrackInset={{ bottom: 56 }}
         refreshControl={
           <RefreshControl
-            refreshing={refreshing}
+            refreshing={refresh.refreshing}
             onRefresh={() => {
-              void onRefresh();
+              void refresh.onRefresh();
             }}
             tintColor={colors.primary[500]}
           />
         }
       >
         <ApiStatusView
-          status={discussionsStatus}
+          status={discussions.status}
           placeholderItemStyle={{
             minHeight: 220,
             borderRadius: 18,
@@ -109,9 +100,9 @@ function CommunityWide({
           viewStyle={{ width: '100%', flex: 1 }}
         >
           <CommunityDiscussions
-            discussions={discussions}
-            activeTab={activeTab}
-            searchQuery={searchQuery}
+            discussions={discussions.items}
+            activeTab={tabs.active}
+            searchQuery={search.query}
           />
         </ApiStatusView>
       </ScrollView>

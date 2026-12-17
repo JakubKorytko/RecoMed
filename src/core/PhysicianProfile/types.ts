@@ -19,28 +19,36 @@ type PhysicianProfileScreenContentProps = {
 };
 
 type PhysicianProfileViewProps = {
-  physician: APITypes.User.UserProfile;
-  physicianStatus: APIStatusValue;
-  physicianStats: APITypes.User.UserStats | null;
-  physicianStatsStatus: APIStatusValue;
-  activeTab: PhysicianTab;
-  setActiveTab: (tab: PhysicianTab) => void;
-  cases: APITypes.Cases.MedicalCaseListItem[];
-  discussions: APITypes.Discussions.DiscussionListItem[];
-  isOwnProfile: boolean;
-  isFollowing: boolean;
-  isBlocked: boolean;
-  isViewedUserBanned: boolean;
-  canBanViewedUser: boolean;
-  canBlockUser: boolean;
-  specColor: string;
-  onMessage: () => void;
-  onBlockToggle: () => void;
-  onReport: () => void;
-  onBanUser: () => void;
-  onFollow: () => void;
-  onOpenCase: (caseId: number) => void;
-  onOpenDiscussion: (discussionId: number) => void;
+  profile: {
+    physician: APITypes.User.UserProfile;
+    status: APIStatusValue;
+    stats: APITypes.User.UserStats | null;
+    statsStatus: APIStatusValue;
+    specColor: string;
+  };
+  content: {
+    activeTab: PhysicianTab;
+    setActiveTab: (tab: PhysicianTab) => void;
+    cases: APITypes.Cases.MedicalCaseListItem[];
+    discussions: APITypes.Discussions.DiscussionListItem[];
+    onOpenCase: (caseId: number) => void;
+    onOpenDiscussion: (discussionId: number) => void;
+  };
+  relation: {
+    isOwnProfile: boolean;
+    isFollowing: boolean;
+    isBlocked: boolean;
+    isViewedUserBanned: boolean;
+    canBanViewedUser: boolean;
+    canBlockUser: boolean;
+  };
+  actions: {
+    onMessage: () => void;
+    onBlockToggle: () => void;
+    onReport: () => void;
+    onBanUser: () => void;
+    onFollow: () => void;
+  };
 };
 
 type UsePhysicianProfileActionsParams = {

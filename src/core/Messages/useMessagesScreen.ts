@@ -82,9 +82,8 @@ function useMessagesScreen(): MessagesScreenViewModel {
     conversationsRef.current = conversations;
   });
 
-  useOnChange([conversations], () => setPatchedConversations(null), {
-    skipMount: true,
-  });
+  const clearPatches = () => setPatchedConversations(null);
+  useOnChange([conversations], clearPatches, { skipMount: true });
 
   const replaceMessagesParams = (
     patch: LooseSearchParams,
@@ -196,20 +195,24 @@ function useMessagesScreen(): MessagesScreenViewModel {
   );
 
   const layout: MessagesScreenData = {
-    conversations: displayConversations,
-    conversationsStatus,
-    currentUser,
-    currentUserStatus,
-    physicians,
-    physiciansStatus,
-    refreshing,
-    searchQuery,
-    setSearchQuery,
-    selectedConversationId,
-    showExtendedProfile: shouldShowOnlineIndicators(),
-    onRefresh,
-    openConversation,
-    handleNewConversation: startConversationWithPhysician,
+    conversations: {
+      items: displayConversations,
+      status: conversationsStatus,
+      selectedId: selectedConversationId,
+      onOpen: openConversation,
+    },
+    physicians: {
+      items: physicians,
+      status: physiciansStatus,
+      onStartConversation: startConversationWithPhysician,
+    },
+    user: {
+      current: currentUser,
+      status: currentUserStatus,
+      showExtendedProfile: shouldShowOnlineIndicators(),
+    },
+    search: { query: searchQuery, onChange: setSearchQuery },
+    refresh: { refreshing, onRefresh },
     onWideBack,
   };
 
@@ -222,9 +225,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
         : content('chat.messages.allCaughtUp'),
     layout,
     fabVisible: !isWide,
-    onFabPress: () => {
-      setNewMessageModalVisible(true);
-    },
+    onFabPress: () => setNewMessageModalVisible(true),
     newMessageModalVisible,
     modalPhysicians: physicians,
     onCloseNewMessageModal: () => {

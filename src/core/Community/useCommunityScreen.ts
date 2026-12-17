@@ -67,21 +67,18 @@ function useCommunityScreen(): CommunityScreenData {
   }));
 
   return {
-    activeTab,
-    setActiveTab,
-    discussions,
-    discussionsStatus,
-    physicians,
-    physiciansStatus,
-    refreshing,
-    searchQuery,
-    setSearchQuery,
-    showActivePhysicians,
-    onRefresh,
-    handlePhysicianPress,
-    openAllPhysicians,
+    tabs: { items: tabs, active: activeTab, onChange: setActiveTab },
+    discussions: { items: discussions, status: discussionsStatus },
+    physicians: {
+      items: physicians,
+      status: physiciansStatus,
+      showActive: showActivePhysicians,
+      onPress: handlePhysicianPress,
+      openAll: openAllPhysicians,
+    },
+    search: { query: searchQuery, onChange: setSearchQuery },
+    refresh: { refreshing, onRefresh },
     openNewDiscussion,
-    tabs,
   };
 }
 

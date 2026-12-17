@@ -12,28 +12,10 @@ import styles from './styles';
 import type { PhysicianProfileViewProps } from './types';
 
 function PhysicianProfileCompact({
-  physician,
-  physicianStatus,
-  physicianStats,
-  physicianStatsStatus,
-  activeTab,
-  setActiveTab,
-  cases,
-  discussions,
-  isOwnProfile,
-  isFollowing,
-  isBlocked,
-  isViewedUserBanned,
-  canBanViewedUser,
-  canBlockUser,
-  specColor,
-  onMessage,
-  onBlockToggle,
-  onReport,
-  onBanUser,
-  onFollow,
-  onOpenCase,
-  onOpenDiscussion,
+  profile,
+  content,
+  relation,
+  actions,
 }: PhysicianProfileViewProps) {
   return (
     <ScrollView
@@ -41,7 +23,7 @@ function PhysicianProfileCompact({
       contentContainerStyle={styles.scrollContent}
     >
       <ApiStatusView
-        status={physicianStatus}
+        status={profile.status}
         placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
         placeholderSpecificStyles={{
           0: {
@@ -53,42 +35,42 @@ function PhysicianProfileCompact({
       >
         <>
           <PhysicianProfileHeader
-            physician={physician}
-            specColor={specColor}
-            isOwnProfile={isOwnProfile}
-            isFollowing={isFollowing}
-            canBanUser={canBanViewedUser}
-            isUserBanned={isViewedUserBanned}
-            canBlockUser={canBlockUser}
-            isBlocked={isBlocked}
-            onMessage={onMessage}
-            onBlockToggle={onBlockToggle}
-            onReport={onReport}
-            onBanUser={onBanUser}
-            onFollow={onFollow}
+            physician={profile.physician}
+            specColor={profile.specColor}
+            isOwnProfile={relation.isOwnProfile}
+            isFollowing={relation.isFollowing}
+            canBanUser={relation.canBanViewedUser}
+            isUserBanned={relation.isViewedUserBanned}
+            canBlockUser={relation.canBlockUser}
+            isBlocked={relation.isBlocked}
+            onMessage={actions.onMessage}
+            onBlockToggle={actions.onBlockToggle}
+            onReport={actions.onReport}
+            onBanUser={actions.onBanUser}
+            onFollow={actions.onFollow}
           />
           <ApiStatusView
-            status={physicianStatsStatus}
+            status={profile.statsStatus}
             placeholderCount={1}
             placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
             placeholderContainerStyle={{ paddingHorizontal: 0 }}
           >
-            {physicianStats ? <PhysicianStats stats={physicianStats} /> : null}
+            {profile.stats ? <PhysicianStats stats={profile.stats} /> : null}
           </ApiStatusView>
-          <PhysicianBio bio={physician.bio} />
-          <PhysicianMemberSince joinedAt={physician.joinedAt} />
+          <PhysicianBio bio={profile.physician.bio} />
+          <PhysicianMemberSince joinedAt={profile.physician.joinedAt} />
           <PhysicianTabs
-            activeTab={activeTab}
-            casesCount={cases.length}
-            discussionsCount={discussions.length}
-            onChange={setActiveTab}
+            activeTab={content.activeTab}
+            casesCount={content.cases.length}
+            discussionsCount={content.discussions.length}
+            onChange={content.setActiveTab}
           />
           <PhysicianContent
-            activeTab={activeTab}
-            cases={cases}
-            discussions={discussions}
-            onCasePress={onOpenCase}
-            onDiscussionPress={onOpenDiscussion}
+            activeTab={content.activeTab}
+            cases={content.cases}
+            discussions={content.discussions}
+            onCasePress={content.onOpenCase}
+            onDiscussionPress={content.onOpenDiscussion}
           />
         </>
       </ApiStatusView>

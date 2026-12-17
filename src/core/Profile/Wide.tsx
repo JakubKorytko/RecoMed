@@ -12,23 +12,9 @@ import styles from './styles';
 import type { ProfileScreenData } from './types';
 
 function ProfileWide({
-  safeUser,
-  userStatus,
-  stats,
-  statsStatus,
-  notificationsEnabled,
-  selectedLanguage,
-  showExtendedProfile,
-  onEditAvatar,
-  onEditBio,
-  onNotificationsToggle,
-  onDarkModeToggle,
-  onLanguageSelect,
-  onVerification,
-  onChangePassword,
-  onDeleteAccount,
-  onDataProtectionInfo,
-  onSignOut,
+  account,
+  settings,
+  actions,
   footer,
 }: ProfileScreenData) {
   const { colors } = useTheme();
@@ -39,33 +25,33 @@ function ProfileWide({
         <View style={styles.wideShell}>
           <View style={styles.leftColumn}>
             <ApiStatusView
-              status={safeUser ? APIStatus.success : userStatus}
+              status={account.user ? APIStatus.success : account.status}
               placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
               placeholderContainerStyle={{ paddingHorizontal: 16 }}
             >
-              {safeUser ? (
+              {account.user ? (
                 <ProfileHeader
-                  currentUser={safeUser}
-                  onEditAvatar={onEditAvatar}
+                  currentUser={account.user}
+                  onEditAvatar={actions.onEditAvatar}
                   alignLeft
                 />
               ) : null}
             </ApiStatusView>
             <ApiStatusView
-              status={safeUser ? APIStatus.success : userStatus}
+              status={account.user ? APIStatus.success : account.status}
               placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
               placeholderContainerStyle={{ paddingHorizontal: 16 }}
             >
-              {safeUser ? (
-                <ProfileBio bio={safeUser.bio} onEdit={onEditBio} />
+              {account.user ? (
+                <ProfileBio bio={account.user.bio} onEdit={actions.onEditBio} />
               ) : null}
             </ApiStatusView>
             <ApiStatusView
-              status={safeUser ? statsStatus : userStatus}
+              status={account.user ? account.statsStatus : account.status}
               placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
               placeholderContainerStyle={{ paddingHorizontal: 16 }}
             >
-              {stats ? <ProfileStats stats={stats} /> : null}
+              {account.stats ? <ProfileStats stats={account.stats} /> : null}
             </ApiStatusView>
             <Text style={[styles.footerWide, { color: colors.text.tertiary }]}>
               {footer}
@@ -77,27 +63,27 @@ function ProfileWide({
               contentContainerStyle={styles.rightScrollContent}
             >
               <ApiStatusView
-                status={safeUser ? APIStatus.success : userStatus}
+                status={account.user ? APIStatus.success : account.status}
                 placeholderItemStyle={{ minHeight: 260, borderRadius: 18 }}
                 placeholderContainerStyle={{ paddingHorizontal: 16 }}
               >
-                {safeUser ? (
+                {account.user ? (
                   <ProfileMenu
-                    notificationsEnabled={notificationsEnabled}
-                    selectedLanguage={selectedLanguage}
-                    currentUserRole={safeUser.role}
-                    onNotificationsToggle={onNotificationsToggle}
-                    onDarkModeToggle={onDarkModeToggle}
-                    onLanguageSelect={onLanguageSelect}
+                    notificationsEnabled={settings.notificationsEnabled}
+                    selectedLanguage={settings.selectedLanguage}
+                    currentUserRole={account.user.role}
+                    onNotificationsToggle={settings.onNotificationsToggle}
+                    onDarkModeToggle={settings.onDarkModeToggle}
+                    onLanguageSelect={settings.onLanguageSelect}
                     onVerification={
-                      showExtendedProfile
-                        ? onVerification
-                        : onDataProtectionInfo
+                      account.showExtendedProfile
+                        ? actions.onVerification
+                        : actions.onDataProtectionInfo
                     }
-                    onChangePassword={onChangePassword}
-                    onDeleteAccount={onDeleteAccount}
-                    onDataProtectionInfo={onDataProtectionInfo}
-                    onSignOut={onSignOut}
+                    onChangePassword={actions.onChangePassword}
+                    onDeleteAccount={actions.onDeleteAccount}
+                    onDataProtectionInfo={actions.onDataProtectionInfo}
+                    onSignOut={actions.onSignOut}
                     isWideLayout
                     showFooter={false}
                   />

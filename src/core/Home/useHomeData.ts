@@ -131,23 +131,21 @@ function useHomeData(): HomeData {
   const userCanCreateCase = canCreateMedicalCase(safeUser?.role);
 
   return {
-    refreshing,
-    onRefresh,
-    feed,
-    feedStatus,
-    communityStats,
-    statsStatus,
-    safeUser,
-    userStatus,
-    userCanCreateCase,
-    widePanel,
-    setWideTool,
-    openDrugLookup,
-    openCommunity,
-    goToNewCase,
-    goToNewDiscussion,
-    handleCasePress,
-    handleDiscussionPress,
+    refresh: { refreshing, onRefresh },
+    feed: {
+      items: feed,
+      status: feedStatus,
+      onCasePress: handleCasePress,
+      onDiscussionPress: handleDiscussionPress,
+    },
+    stats: { community: communityStats, status: statsStatus },
+    user: {
+      session: safeUser,
+      status: userStatus,
+      canCreateCase: userCanCreateCase,
+    },
+    wide: { panel: widePanel, setTool: setWideTool },
+    actions: { openDrugLookup, openCommunity, goToNewCase, goToNewDiscussion },
   };
 }
 

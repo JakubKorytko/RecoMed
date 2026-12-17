@@ -3,21 +3,23 @@ import type { APIStatusValue, APITypes } from '@api';
 import type { DiscussionCategoryFilter } from '@src/types/filters';
 
 export type CommunityScreenData = {
-  activeTab: DiscussionCategoryFilter;
-  setActiveTab: Dispatch<SetStateAction<DiscussionCategoryFilter>>;
-  discussions: APITypes.Discussions.DiscussionListItem[];
-  discussionsStatus: APIStatusValue;
-  physicians: APITypes.User.UserPhysicianListItem[];
-  physiciansStatus: APIStatusValue;
-  refreshing: boolean;
-  searchQuery: string;
-  setSearchQuery: Dispatch<SetStateAction<string>>;
-  showActivePhysicians: boolean;
-  onRefresh: () => Promise<void>;
-  handlePhysicianPress: (
-    physician: APITypes.User.UserPhysicianListItem,
-  ) => void;
-  openAllPhysicians: () => void;
+  tabs: {
+    items: { key: string; label: string; count: number }[];
+    active: DiscussionCategoryFilter;
+    onChange: Dispatch<SetStateAction<DiscussionCategoryFilter>>;
+  };
+  discussions: {
+    items: APITypes.Discussions.DiscussionListItem[];
+    status: APIStatusValue;
+  };
+  physicians: {
+    items: APITypes.User.UserPhysicianListItem[];
+    status: APIStatusValue;
+    showActive: boolean;
+    onPress: (physician: APITypes.User.UserPhysicianListItem) => void;
+    openAll: () => void;
+  };
+  search: { query: string; onChange: Dispatch<SetStateAction<string>> };
+  refresh: { refreshing: boolean; onRefresh: () => Promise<void> };
   openNewDiscussion: () => void;
-  tabs: { key: string; label: string; count: number }[];
 };

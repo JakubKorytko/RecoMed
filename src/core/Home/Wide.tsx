@@ -14,29 +14,11 @@ import styles from './styles';
 import type React from 'react';
 import type { HomeData } from './types';
 
-function HomeWide({
-  refreshing,
-  onRefresh,
-  feed,
-  feedStatus,
-  communityStats,
-  statsStatus,
-  safeUser,
-  userStatus,
-  userCanCreateCase,
-  widePanel,
-  setWideTool,
-  openDrugLookup,
-  openCommunity,
-  goToNewCase,
-  goToNewDiscussion,
-  handleCasePress,
-  handleDiscussionPress,
-}: HomeData) {
+function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
   const { colors } = useTheme();
 
   let wideRightContent: React.ReactNode;
-  if (widePanel === 'drugLookup') {
+  if (wide.panel === 'drugLookup') {
     wideRightContent = (
       <View
         style={[
@@ -49,12 +31,12 @@ function HomeWide({
       >
         <DrugLookupPanel
           embedded
-          onBack={() => setWideTool('feed')}
-          onOpenInteractionChecker={() => setWideTool('interactionChecker')}
+          onBack={() => wide.setTool('feed')}
+          onOpenInteractionChecker={() => wide.setTool('interactionChecker')}
         />
       </View>
     );
-  } else if (widePanel === 'interactionChecker') {
+  } else if (wide.panel === 'interactionChecker') {
     wideRightContent = (
       <View
         style={[
@@ -67,7 +49,7 @@ function HomeWide({
       >
         <InteractionCheckerPanel
           embedded
-          onBack={() => setWideTool('drugLookup')}
+          onBack={() => wide.setTool('drugLookup')}
         />
       </View>
     );
@@ -80,9 +62,9 @@ function HomeWide({
         contentContainerStyle={styles.feedScrollContent}
         refreshControl={
           <RefreshControl
-            refreshing={refreshing}
+            refreshing={refresh.refreshing}
             onRefresh={() => {
-              void onRefresh();
+              void refresh.onRefresh();
             }}
             tintColor={colors.primary[500]}
             colors={[colors.primary[500]]}
@@ -90,7 +72,7 @@ function HomeWide({
         }
       >
         <ApiStatusView
-          status={feedStatus}
+          status={feed.status}
           placeholderItemStyle={{
             minHeight: 230,
             borderRadius: 18,
@@ -102,13 +84,13 @@ function HomeWide({
           placeholderCount={2}
         >
           <ActivityFeed
-            feed={feed.filter(
+            feed={feed.items.filter(
               (item) => item.type === 'case' || item.type === 'discussion',
             )}
-            onCasePress={handleCasePress}
-            onDiscussionPress={handleDiscussionPress}
-            onSeeAll={openCommunity}
-            canCreateCase={userCanCreateCase}
+            onCasePress={feed.onCasePress}
+            onDiscussionPress={feed.onDiscussionPress}
+            onSeeAll={actions.openCommunity}
+            canCreateCase={user.canCreateCase}
           />
         </ApiStatusView>
       </ScrollView>
@@ -120,9 +102,9 @@ function HomeWide({
       <View style={[styles.contentInner, styles.contentInnerWide]}>
         <View style={[styles.layout, styles.layoutWide]}>
           <View style={styles.primaryColumn}>
-            {safeUser ? (
+            {user.session ? (
               <ApiStatusView
-                status={statsStatus}
+                status={stats.status}
                 placeholderItemStyle={{
                   minHeight: 140,
                   borderRadius: 18,
@@ -135,13 +117,13 @@ function HomeWide({
                 }}
               >
                 <WelcomeBanner
-                  currentUser={safeUser}
-                  communityStats={communityStats}
+                  currentUser={user.session}
+                  communityStats={stats.community}
                 />
               </ApiStatusView>
             ) : (
               <ApiStatusView
-                status={userStatus}
+                status={user.status}
                 placeholderItemStyle={{
                   minHeight: 140,
                   borderRadius: 18,
@@ -156,7 +138,7 @@ function HomeWide({
             )}
 
             <ApiStatusView
-              status={statsStatus}
+              status={stats.status}
               placeholderItemStyle={{
                 minHeight: 120,
                 borderRadius: 18,
@@ -169,19 +151,19 @@ function HomeWide({
               placeholderGap={Sizes.spacing.sm}
               placeholderCount={3}
             >
-              <QuickStats communityStats={communityStats} />
+              <QuickStats communityStats={stats.community} />
             </ApiStatusView>
 
-            {safeUser ? (
+            {user.session ? (
               <QuickActions
-                showNewCase={userCanCreateCase}
-                onNewCase={goToNewCase}
-                onNewDiscussion={goToNewDiscussion}
-                onDrugLookup={openDrugLookup}
+                showNewCase={user.canCreateCase}
+                onNewCase={actions.goToNewCase}
+                onNewDiscussion={actions.goToNewDiscussion}
+                onDrugLookup={actions.openDrugLookup}
               />
             ) : (
               <ApiStatusView
-                status={userStatus}
+                status={user.status}
                 placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
                 placeholderContainerStyle={{
                   paddingHorizontal: Sizes.spacing.lg,
@@ -189,11 +171,11 @@ function HomeWide({
               />
             )}
 
-            {safeUser ? (
+            {user.session ? (
               <View style={styles.interactionPromoWrap}>
                 <InteractionCheckerCard
                   onPress={() => {
-                    setWideTool('interactionChecker');
+                    wide.setTool('interactionChecker');
                   }}
                   style={styles.interactionPromoCard}
                 />

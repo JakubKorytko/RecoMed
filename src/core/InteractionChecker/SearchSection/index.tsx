@@ -15,17 +15,17 @@ import styles from './styles';
 import type { SearchSectionProps } from './types';
 import type { CategoryColorKey } from '#app/DrugLookup/types';
 
-function SearchSection({
-  searchQuery,
-  onSearch,
-  searching,
-  searchResults,
-  selectedCategory,
-  onCategorySelect,
-  onClearCategory,
-  onAddDrug,
-  selectedDrugIds,
-}: SearchSectionProps) {
+function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
+  const {
+    query: searchQuery,
+    onSearch,
+    searching,
+    results: searchResults,
+    category: selectedCategory,
+    onCategorySelect,
+    onClearCategory,
+    onAddDrug,
+  } = search;
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const showDrugCategories = shouldShowDrugCategories();

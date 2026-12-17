@@ -181,41 +181,49 @@ function PhysicianProfileScreen() {
 
   const viewProps: PhysicianProfileViewProps | null = physician
     ? {
-        physician,
-        physicianStatus,
-        physicianStats,
-        physicianStatsStatus,
-        activeTab,
-        setActiveTab,
-        cases,
-        discussions,
-        isOwnProfile,
-        isFollowing,
-        isBlocked,
-        isViewedUserBanned,
-        canBanViewedUser,
-        canBlockUser,
-        specColor,
-        onMessage: () => {
-          void handleMessage();
+        profile: {
+          physician,
+          status: physicianStatus,
+          stats: physicianStats,
+          statsStatus: physicianStatsStatus,
+          specColor,
         },
-        onBlockToggle: () => {
-          void handleToggleBlock();
+        content: {
+          activeTab,
+          setActiveTab,
+          cases,
+          discussions,
+          onOpenCase: (caseId) => router.push(`/case/${caseId}`),
+          onOpenDiscussion: (discussionId) =>
+            router.push(`/discussion/${discussionId}`),
         },
-        onReport: () => {
-          setReportTarget({
-            targetType: 'profile',
-            targetId: physician.id,
-            targetAuthorId: physician.id,
-          });
+        relation: {
+          isOwnProfile,
+          isFollowing,
+          isBlocked,
+          isViewedUserBanned,
+          canBanViewedUser,
+          canBlockUser,
         },
-        onBanUser: () => {
-          void handleBanUser();
+        actions: {
+          onMessage: () => {
+            void handleMessage();
+          },
+          onBlockToggle: () => {
+            void handleToggleBlock();
+          },
+          onReport: () => {
+            setReportTarget({
+              targetType: 'profile',
+              targetId: physician.id,
+              targetAuthorId: physician.id,
+            });
+          },
+          onBanUser: () => {
+            void handleBanUser();
+          },
+          onFollow: handleFollow,
         },
-        onFollow: handleFollow,
-        onOpenCase: (caseId) => router.push(`/case/${caseId}`),
-        onOpenDiscussion: (discussionId) =>
-          router.push(`/discussion/${discussionId}`),
       }
     : null;
 

@@ -13,17 +13,10 @@ import type { MessagesScreenData } from './types';
 
 function MessagesCompact({
   conversations,
-  conversationsStatus,
-  currentUser,
-  currentUserStatus,
   physicians,
-  physiciansStatus,
-  refreshing,
-  searchQuery,
-  setSearchQuery,
-  showExtendedProfile,
-  onRefresh,
-  handleNewConversation,
+  user,
+  search,
+  refresh,
 }: MessagesScreenData) {
   const { colors } = useTheme();
   const { content } = useContent();
@@ -34,9 +27,9 @@ function MessagesCompact({
       contentContainerStyle={styles.scrollContent}
       refreshControl={
         <RefreshControl
-          refreshing={refreshing}
+          refreshing={refresh.refreshing}
           onRefresh={() => {
-            void onRefresh();
+            void refresh.onRefresh();
           }}
           tintColor={colors.primary[500]}
         />
@@ -44,15 +37,15 @@ function MessagesCompact({
     >
       <View style={styles.searchContainer}>
         <SearchBar
-          value={searchQuery}
-          onChangeText={setSearchQuery}
+          value={search.query}
+          onChangeText={search.onChange}
           placeholder={content('chat.messages.searchConversations')}
         />
       </View>
 
-      {showExtendedProfile ? (
+      {user.showExtendedProfile ? (
         <ApiStatusView
-          status={physiciansStatus}
+          status={physicians.status}
           placeholderItemStyle={{
             width: 136,
             minHeight: 72,
@@ -66,27 +59,27 @@ function MessagesCompact({
           placeholderCount={4}
         >
           <OnlinePhysicians
-            physicians={physicians}
+            physicians={physicians.items}
             onPhysicianPress={(physician) => {
-              void handleNewConversation(physician);
+              void physicians.onStartConversation(physician);
             }}
           />
         </ApiStatusView>
       ) : null}
 
       <ApiStatusView
-        status={currentUser ? conversationsStatus : currentUserStatus}
+        status={user.current ? conversations.status : user.status}
         placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
         placeholderContainerStyle={{
           paddingHorizontal: Sizes.spacing.lg,
         }}
         placeholderCount={5}
       >
-        {currentUser ? (
+        {user.current ? (
           <ConversationsView
-            conversations={conversations}
-            searchQuery={searchQuery}
-            currentUser={currentUser}
+            conversations={conversations.items}
+            searchQuery={search.query}
+            currentUser={user.current}
           />
         ) : null}
       </ApiStatusView>

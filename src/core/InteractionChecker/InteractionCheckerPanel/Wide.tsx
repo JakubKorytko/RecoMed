@@ -15,24 +15,12 @@ import type { InteractionCheckerPanelViewProps } from './types';
 function InteractionCheckerWide({
   embedded,
   onBack,
-  searchQuery,
-  searching,
-  searchResults,
-  selectedCategory,
+  search,
   selectedDrugs,
-  checking,
-  interactions,
-  nonInteractionWarnings,
-  generalKnowledge,
-  missingInteractionData,
-  hasChecked,
-  interactionCheckNotice,
-  onSearch,
-  onCategorySelect,
-  onClearCategory,
-  onAddDrug,
   onRemoveDrug,
+  checking,
   onCheckInteractions,
+  results,
 }: InteractionCheckerPanelViewProps) {
   const { colors } = useTheme();
   const { content } = useContent();
@@ -91,14 +79,7 @@ function InteractionCheckerWide({
         keyboardShouldPersistTaps="handled"
       >
         <SearchSection
-          searchQuery={searchQuery}
-          onSearch={onSearch}
-          searching={searching}
-          searchResults={searchResults}
-          selectedCategory={selectedCategory}
-          onCategorySelect={(category) => void onCategorySelect(category)}
-          onClearCategory={onClearCategory}
-          onAddDrug={onAddDrug}
+          search={search}
           selectedDrugIds={selectedDrugs.map((d) => d.id.toString())}
         />
 
@@ -125,21 +106,21 @@ function InteractionCheckerWide({
           />
         ) : null}
 
-        {interactionCheckNotice ? (
+        {results?.notice ? (
           <InfoBanner
             variant="info"
             title={content('interactionChecker.quickCheck.title')}
-            message={interactionCheckNotice}
+            message={results.notice}
             containerStyle={styles.quickCheckCard}
           />
         ) : null}
 
-        {hasChecked ? (
+        {results ? (
           <InteractionResults
-            interactions={interactions}
-            nonInteractionWarnings={nonInteractionWarnings}
-            generalKnowledge={generalKnowledge}
-            missingInteractionData={missingInteractionData}
+            interactions={results.interactions}
+            nonInteractionWarnings={results.nonInteractionWarnings}
+            generalKnowledge={results.generalKnowledge}
+            missingInteractionData={results.missingInteractionData}
           />
         ) : null}
       </ScrollView>

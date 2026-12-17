@@ -3,25 +3,31 @@ import type { APIStatusValue, APITypes } from '@api';
 type HomeWidePanel = 'feed' | 'drugLookup' | 'interactionChecker';
 
 type HomeData = {
-  refreshing: boolean;
-  onRefresh: () => Promise<void>;
-  feed: APITypes.Feed.FeedItem[];
-  feedStatus: APIStatusValue;
-  communityStats: APITypes.Stats.CommunityStats;
-  statsStatus: APIStatusValue;
-  safeUser: APITypes.User.UserSession | null;
-  userStatus: APIStatusValue;
-  userCanCreateCase: boolean;
-  widePanel: HomeWidePanel;
-  setWideTool: (nextPanel: HomeWidePanel) => void;
-  openDrugLookup: () => void;
-  openCommunity: () => void;
-  goToNewCase: () => void;
-  goToNewDiscussion: () => void;
-  handleCasePress: (caseData: APITypes.Cases.MedicalCaseListItem) => void;
-  handleDiscussionPress: (
-    discussion: APITypes.Discussions.DiscussionListItem,
-  ) => void;
+  refresh: { refreshing: boolean; onRefresh: () => Promise<void> };
+  feed: {
+    items: APITypes.Feed.FeedItem[];
+    status: APIStatusValue;
+    onCasePress: (caseData: APITypes.Cases.MedicalCaseListItem) => void;
+    onDiscussionPress: (
+      discussion: APITypes.Discussions.DiscussionListItem,
+    ) => void;
+  };
+  stats: { community: APITypes.Stats.CommunityStats; status: APIStatusValue };
+  user: {
+    session: APITypes.User.UserSession | null;
+    status: APIStatusValue;
+    canCreateCase: boolean;
+  };
+  wide: {
+    panel: HomeWidePanel;
+    setTool: (nextPanel: HomeWidePanel) => void;
+  };
+  actions: {
+    openDrugLookup: () => void;
+    openCommunity: () => void;
+    goToNewCase: () => void;
+    goToNewDiscussion: () => void;
+  };
 };
 
 export type { HomeData, HomeWidePanel };

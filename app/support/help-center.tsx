@@ -11,7 +11,7 @@ import Colors from '@src/theme/colors';
 import values from '@src/values';
 import HelpCenterWide from '#app/HelpCenter/Wide';
 import HelpCenterCompact from '#app/HelpCenter/Compact';
-import type { HelpCenterFAQ } from '#app/HelpCenter/types';
+import type { HelpCenterFAQ, HelpCenterViewProps } from '#app/HelpCenter/types';
 
 function HelpCenterScreen() {
   const router = useAppRouter();
@@ -105,6 +105,23 @@ function HelpCenterScreen() {
     });
   };
 
+  const helpCenterProps: HelpCenterViewProps = {
+    search: { query: searchQuery, onChange: setSearchQuery },
+    faq: { items: filteredFAQ, openIndex: openFAQ, setOpenIndex: setOpenFAQ },
+    actions: {
+      contactSupport,
+      reportBug,
+      featureRequest,
+      communityGuidelines: communityGuidelinesHandler,
+      callEmergency,
+    },
+    emergency: {
+      title: emergency.title,
+      message: emergency.message,
+      callLabel: emergency.call911,
+    },
+  };
+
   return (
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
@@ -115,38 +132,10 @@ function HelpCenterScreen() {
         onBack={() => router.back()}
       />
       {isWide ? (
-        <HelpCenterWide
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          filteredFAQ={filteredFAQ}
-          openFAQ={openFAQ}
-          setOpenFAQ={setOpenFAQ}
-          contactSupport={contactSupport}
-          reportBug={reportBug}
-          featureRequest={featureRequest}
-          communityGuidelines={communityGuidelinesHandler}
-          emergencyTitle={emergency.title}
-          emergencyMessage={emergency.message}
-          emergencyCallLabel={emergency.call911}
-          callEmergency={callEmergency}
-        />
+        <HelpCenterWide {...helpCenterProps} />
       ) : (
         <View style={styles.body}>
-          <HelpCenterCompact
-            searchQuery={searchQuery}
-            setSearchQuery={setSearchQuery}
-            filteredFAQ={filteredFAQ}
-            openFAQ={openFAQ}
-            setOpenFAQ={setOpenFAQ}
-            contactSupport={contactSupport}
-            reportBug={reportBug}
-            featureRequest={featureRequest}
-            communityGuidelines={communityGuidelinesHandler}
-            emergencyTitle={emergency.title}
-            emergencyMessage={emergency.message}
-            emergencyCallLabel={emergency.call911}
-            callEmergency={callEmergency}
-          />
+          <HelpCenterCompact {...helpCenterProps} />
         </View>
       )}
     </View>

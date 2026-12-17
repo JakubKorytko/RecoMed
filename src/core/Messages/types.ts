@@ -2,22 +2,26 @@ import type { Dispatch, SetStateAction } from 'react';
 import type { APIStatusValue, APITypes } from '@api';
 
 type MessagesScreenData = {
-  conversations: APITypes.Messages.Conversation[];
-  conversationsStatus: APIStatusValue;
-  physicians: APITypes.User.UserPhysicianListItem[];
-  physiciansStatus: APIStatusValue;
-  currentUser: APITypes.User.UserSession | null;
-  currentUserStatus: APIStatusValue;
-  refreshing: boolean;
-  searchQuery: string;
-  setSearchQuery: Dispatch<SetStateAction<string>>;
-  selectedConversationId: string | null;
-  showExtendedProfile: boolean;
-  onRefresh: () => Promise<void>;
-  openConversation: (conversationId: string) => void;
-  handleNewConversation: (
-    physician: APITypes.User.UserPhysicianListItem,
-  ) => Promise<void>;
+  conversations: {
+    items: APITypes.Messages.Conversation[];
+    status: APIStatusValue;
+    selectedId: string | null;
+    onOpen: (conversationId: string) => void;
+  };
+  physicians: {
+    items: APITypes.User.UserPhysicianListItem[];
+    status: APIStatusValue;
+    onStartConversation: (
+      physician: APITypes.User.UserPhysicianListItem,
+    ) => Promise<void>;
+  };
+  user: {
+    current: APITypes.User.UserSession | null;
+    status: APIStatusValue;
+    showExtendedProfile: boolean;
+  };
+  search: { query: string; onChange: Dispatch<SetStateAction<string>> };
+  refresh: { refreshing: boolean; onRefresh: () => Promise<void> };
   onWideBack: () => void;
 };
 

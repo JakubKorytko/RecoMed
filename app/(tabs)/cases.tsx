@@ -140,32 +140,31 @@ function CasesScreen() {
     }
   };
 
-  const headerTitle = content('cases.medicalCases');
-  const headerSubtitle = content('cases.sharedCases', cases.length);
-  const searchPlaceholder = content('cases.searchPlaceholder');
-  const currentUserId = currentUser?.id;
-
   const layoutProps: CasesScreenData = {
-    headerTitle,
-    headerSubtitle,
-    searchPlaceholder,
-    activeTab,
-    setActiveTab,
-    tabs: tabBarTabs,
-    searchQuery,
-    setSearchQuery,
-    activeFilter,
-    onFilterChange,
-    casesListStatus,
-    visibleCases,
-    urgentCasesStatus,
-    urgentCases,
-    refreshing,
-    onRefresh,
-    onCasePress: handleCasePress,
-    onUrgentCasesPress,
-    userCanCreateCase,
-    currentUserId,
+    header: {
+      title: content('cases.medicalCases'),
+      subtitle: content('cases.sharedCases', cases.length),
+    },
+    search: {
+      placeholder: content('cases.searchPlaceholder'),
+      query: searchQuery,
+      onChange: setSearchQuery,
+    },
+    tabs: { items: tabBarTabs, active: activeTab, onChange: setActiveTab },
+    filter: { active: activeFilter, onChange: onFilterChange },
+    list: {
+      status: casesListStatus,
+      cases: visibleCases,
+      onCasePress: handleCasePress,
+      canCreateCase: userCanCreateCase,
+      currentUserId: currentUser?.id,
+    },
+    urgent: {
+      status: urgentCasesStatus,
+      cases: urgentCases,
+      onPress: onUrgentCasesPress,
+    },
+    refresh: { refreshing, onRefresh },
     onCreateCase: () => router.push('/case/new'),
   };
 

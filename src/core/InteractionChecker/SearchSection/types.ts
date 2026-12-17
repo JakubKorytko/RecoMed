@@ -1,15 +1,19 @@
 import type { APITypes } from '@api';
 
-type SearchSectionProps = {
-  searchQuery: string;
+type DrugSearch = {
+  query: string;
   onSearch: (query: string) => void;
   searching: boolean;
-  searchResults: APITypes.Drugs.DrugInfo[];
-  selectedCategory: APITypes.Drugs.DrugCategory | null;
+  results: APITypes.Drugs.DrugInfo[];
+  category: APITypes.Drugs.DrugCategory | null;
   onCategorySelect: (category: APITypes.Drugs.DrugCategory) => void;
   onClearCategory: () => void;
   onAddDrug: (drug: APITypes.Drugs.DrugInfo) => void;
+};
+
+type SearchSectionProps = {
+  search: DrugSearch;
   selectedDrugIds: string[];
 };
 
-export type { SearchSectionProps };
+export type { DrugSearch, SearchSectionProps };

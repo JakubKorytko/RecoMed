@@ -15,19 +15,10 @@ import type { MessagesScreenData } from './types';
 
 function MessagesWide({
   conversations,
-  conversationsStatus,
-  currentUser,
-  currentUserStatus,
   physicians,
-  physiciansStatus,
-  refreshing,
-  searchQuery,
-  setSearchQuery,
-  selectedConversationId,
-  showExtendedProfile,
-  onRefresh,
-  openConversation,
-  handleNewConversation,
+  user,
+  search,
+  refresh,
   onWideBack,
 }: MessagesScreenData) {
   const { colors } = useTheme();
@@ -42,9 +33,9 @@ function MessagesWide({
           contentContainerStyle={styles.wideSidebarScrollContent}
           refreshControl={
             <RefreshControl
-              refreshing={refreshing}
+              refreshing={refresh.refreshing}
               onRefresh={() => {
-                void onRefresh();
+                void refresh.onRefresh();
               }}
               tintColor={colors.primary[500]}
             />
@@ -52,15 +43,15 @@ function MessagesWide({
         >
           <View style={styles.searchContainerWide}>
             <SearchBar
-              value={searchQuery}
-              onChangeText={setSearchQuery}
+              value={search.query}
+              onChangeText={search.onChange}
               placeholder={content('chat.messages.searchConversations')}
             />
           </View>
 
-          {showExtendedProfile ? (
+          {user.showExtendedProfile ? (
             <ApiStatusView
-              status={physiciansStatus}
+              status={physicians.status}
               placeholderItemStyle={{
                 width: 136,
                 minHeight: 72,
@@ -74,30 +65,30 @@ function MessagesWide({
               placeholderCount={4}
             >
               <OnlinePhysicians
-                physicians={physicians}
+                physicians={physicians.items}
                 onPhysicianPress={(physician) => {
-                  void handleNewConversation(physician);
+                  void physicians.onStartConversation(physician);
                 }}
               />
             </ApiStatusView>
           ) : null}
 
           <ApiStatusView
-            status={currentUser ? conversationsStatus : currentUserStatus}
+            status={user.current ? conversations.status : user.status}
             placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
             placeholderContainerStyle={{
               paddingHorizontal: 0,
             }}
             placeholderCount={5}
           >
-            {currentUser ? (
+            {user.current ? (
               <ConversationsView
-                conversations={conversations}
-                searchQuery={searchQuery}
-                currentUser={currentUser}
-                activeConversationId={selectedConversationId ?? undefined}
+                conversations={conversations.items}
+                searchQuery={search.query}
+                currentUser={user.current}
+                activeConversationId={conversations.selectedId ?? undefined}
                 onConversationPress={(conversation) => {
-                  openConversation(conversation.id.toString());
+                  conversations.onOpen(conversation.id.toString());
                 }}
               />
             ) : null}
@@ -112,9 +103,9 @@ function MessagesWide({
             { backgroundColor: colors.background.primary },
           ]}
         >
-          {selectedConversationId ? (
+          {conversations.selectedId ? (
             <ChatThread
-              conversationId={selectedConversationId}
+              conversationId={conversations.selectedId}
               embedded
               onBack={onWideBack}
             />

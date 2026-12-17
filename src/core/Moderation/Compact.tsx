@@ -5,54 +5,43 @@ import ModerationHistories from '#app/Moderation/ModerationHistories';
 import type { ModerationViewProps } from './types';
 
 function ModerationCompact({
-  historyReports,
-  historyStatus,
-  refreshHistory,
-  canBan,
-  canManageRoles,
-  canAccessRightColumn,
-  banUser,
-  busyBanTargetId,
-  setBusyBanTargetId,
-  userSearchQuery,
-  setUserSearchQuery,
+  history,
+  permissions,
+  busyBan,
   users,
-  usersStatus,
-  refreshUsers,
-  refreshBanEvents,
   banEvents,
-  banEventsStatus,
+  banUser,
 }: ModerationViewProps) {
   return (
     <>
       <OpenReports
-        refreshHistory={refreshHistory}
-        canBan={canBan}
+        refreshHistory={history.refresh}
+        canBan={permissions.canBan}
         banUser={banUser}
-        busyBanTargetId={busyBanTargetId}
+        busyBanTargetId={busyBan.targetId}
       />
-      {canAccessRightColumn ? (
+      {permissions.canAccessRightColumn ? (
         <UserManagementPanel
-          canBan={canBan}
-          canManageRoles={canManageRoles}
-          busyBanTargetId={busyBanTargetId}
+          canBan={permissions.canBan}
+          canManageRoles={permissions.canManageRoles}
+          busyBanTargetId={busyBan.targetId}
           banUser={banUser}
-          refreshBanEvents={refreshBanEvents}
-          refreshUsers={refreshUsers}
-          setBusyBanTargetId={setBusyBanTargetId}
-          setUserSearchQuery={setUserSearchQuery}
-          userSearchQuery={userSearchQuery}
-          users={users}
-          usersStatus={usersStatus}
+          refreshBanEvents={banEvents.refresh}
+          refreshUsers={users.refresh}
+          setBusyBanTargetId={busyBan.setTargetId}
+          setUserSearchQuery={users.setQuery}
+          userSearchQuery={users.query}
+          users={users.items}
+          usersStatus={users.status}
         />
       ) : null}
       <ModerationHistories
-        canBan={canBan}
-        canManageRoles={canManageRoles}
-        banEvents={banEvents}
-        banEventsStatus={banEventsStatus}
-        historyReports={historyReports}
-        historyStatus={historyStatus}
+        canBan={permissions.canBan}
+        canManageRoles={permissions.canManageRoles}
+        banEvents={banEvents.items}
+        banEventsStatus={banEvents.status}
+        historyReports={history.reports}
+        historyStatus={history.status}
       />
     </>
   );
