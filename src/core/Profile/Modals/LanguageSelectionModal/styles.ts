@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
   },
   languageTextSelected: {
     color: Colors.primary[500],
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
   modalCancel: {
     marginTop: Sizes.spacing.md,

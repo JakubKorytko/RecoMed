@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Typography from '@src/theme/typography';
 import Sizes from '@src/theme/sizes';
 
@@ -103,7 +104,7 @@ const styles = StyleSheet.create({
   },
   statusText: {
     ...Typography.label.sm,
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
 });
 

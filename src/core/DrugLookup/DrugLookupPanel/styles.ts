@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
@@ -12,7 +13,7 @@ const styles = StyleSheet.create({
     paddingBottom: Sizes.spacing.sm,
     borderBottomWidth: 1,
   },
-  embeddedTitle: { fontSize: 18, fontWeight: '700' },
+  embeddedTitle: { fontSize: 18, fontFamily: fonts.bold },
   scrollView: { flex: 1 },
   scrollContent: {
     padding: Sizes.spacing.lg,

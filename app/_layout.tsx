@@ -1,3 +1,4 @@
+import { useFonts } from 'expo-font';
 import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet } from 'react-native';
@@ -13,6 +14,7 @@ import ContentProvider from '@src/context/ContentContext';
 import { NotificationsDrawerProvider } from '@src/context/NotificationsDrawerContext';
 import AuthGate from '@components/AuthGate';
 import refs from '@src/refs';
+import { fontAssets } from '@src/theme/fonts';
 import useShortcut from '@src/utils/useShortcut';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 import AuthenticatedShell from '#app/RootLayout/AuthenticatedShell';
@@ -206,6 +208,10 @@ function RootLayoutContent() {
 }
 
 function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts(fontAssets);
+
+  if (!fontsLoaded && !fontError) return null;
+
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>

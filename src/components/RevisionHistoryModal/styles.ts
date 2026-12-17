@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
@@ -65,7 +66,7 @@ const styles = StyleSheet.create({
   },
   actionText: {
     ...Typography.label.md,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
 });
 

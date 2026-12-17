@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Typography from '@src/theme/typography';
 import Sizes from '@src/theme/sizes';
 
@@ -58,7 +59,7 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     ...Typography.label.sm,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
     fontSize: 10,
   },
 });

@@ -1,6 +1,7 @@
 import { Modal, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
+import fonts from '@src/theme/fonts';
 import values from '@src/values';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -58,7 +59,7 @@ function LanguageSelectionModal({
                   { color: colors.text.secondary },
                   selectedLanguage === lang && {
                     color: colors.primary[500],
-                    fontWeight: '600',
+                    fontFamily: fonts.semibold,
                   },
                 ]}
               >

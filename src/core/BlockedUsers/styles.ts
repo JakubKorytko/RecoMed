@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
@@ -28,7 +29,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Sizes.spacing.sm,
   },
-  summaryTitle: { fontSize: 18, fontWeight: '700' },
+  summaryTitle: { fontSize: 18, fontFamily: fonts.bold },
   summaryText: { lineHeight: 20 },
   summaryMetric: { ...Typography.headline.md },
   wideMainScroll: { flex: 1, minHeight: 0, alignSelf: 'stretch' },

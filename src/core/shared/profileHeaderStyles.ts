@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
@@ -32,7 +33,7 @@ const profileHeaderSharedStyles = StyleSheet.create({
   },
   specializationText: {
     ...Typography.label.md,
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
   hospitalRow: {
     flexDirection: 'row',

@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 
@@ -15,7 +16,7 @@ const styles = StyleSheet.create({
   },
   embeddedTitle: {
     fontSize: 18,
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
   embeddedActions: {
     flexDirection: 'row',

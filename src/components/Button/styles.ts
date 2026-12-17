@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Sizes from '@src/theme/sizes';
 import type { TextStyle, ViewStyle } from 'react-native';
 import type { SizeVariants } from '@src/theme/types';
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   text: {
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
   textWithLeftIcon: {
     marginLeft: Sizes.spacing.sm,

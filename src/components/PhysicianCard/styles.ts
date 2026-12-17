@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Typography from '@src/theme/typography';
 import Sizes from '@src/theme/sizes';
 
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
   },
   specializationText: {
     ...Typography.label.md,
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
   experienceText: {
     ...Typography.body.sm,

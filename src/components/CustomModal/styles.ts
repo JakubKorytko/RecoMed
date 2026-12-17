@@ -1,4 +1,5 @@
 import { StyleSheet, Dimensions } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Typography from '@src/theme/typography';
 import Sizes from '@src/theme/sizes';
 
@@ -56,7 +57,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     ...Typography.label.lg,
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
 
   row: {

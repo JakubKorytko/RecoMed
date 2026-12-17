@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import fonts from '@src/theme/fonts';
 import { useTheme } from '@src/context/ThemeContext';
 import { useProfileEdit } from '#app/ProfileEdit/Context';
 import styles from './styles';
@@ -68,7 +69,7 @@ function SpecializationPicker() {
                     { color: colors.text.secondary },
                     form.specialization === key && {
                       color: colors.primary[500],
-                      fontWeight: '600',
+                      fontFamily: fonts.semibold,
                     },
                   ]}
                 >

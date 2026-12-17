@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Sizes from '@src/theme/sizes';
 import Colors from '@src/theme/colors';
 import type { BadgeVariantColors } from './types';
@@ -35,7 +36,7 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   label: {
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },

@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
     fontSize: 11,
     lineHeight: 14,
-    fontWeight: '500',
+    fontFamily: fonts.medium,
     textAlign: 'center',
   },
   tabSelectionPill: {

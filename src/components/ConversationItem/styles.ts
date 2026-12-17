@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Typography from '@src/theme/typography';
 import Sizes from '@src/theme/sizes';
 
@@ -26,7 +27,7 @@ const styles = StyleSheet.create({
     ...Typography.title.sm,
   },
   unreadName: {
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
   time: {
     ...Typography.body.sm,
@@ -56,7 +57,7 @@ const styles = StyleSheet.create({
   unreadCount: {
     ...Typography.label.sm,
     color: '#FFFFFF',
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
 });
 

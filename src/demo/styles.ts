@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
   buttonText: {
     ...Typography.body.md,
     color: '#FFFFFF',
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
   outlineButton: {
     borderWidth: 1,
@@ -53,7 +54,7 @@ const styles = StyleSheet.create({
   },
   outlineText: {
     ...Typography.body.md,
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
   input: {
     ...Typography.body.md,

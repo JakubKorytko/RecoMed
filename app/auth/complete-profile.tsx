@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import fonts from '@src/theme/fonts';
 import { useAppRouter } from '@navigation';
 import { callAPI } from '@api';
 import Storage from '@src/Storage';
@@ -78,7 +79,7 @@ const styles = StyleSheet.create({
   },
   noticeTitle: {
     fontSize: 18,
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
   noticeText: {
     fontSize: 14,

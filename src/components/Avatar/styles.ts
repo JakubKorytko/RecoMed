@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import type { SizeVariants } from '@src/theme/types';
 
 const avatarSizes = {
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   initials: {
-    fontWeight: '600',
+    fontFamily: fonts.semibold,
   },
   statusIndicator: {
     position: 'absolute',

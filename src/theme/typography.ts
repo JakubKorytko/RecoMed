@@ -1,13 +1,8 @@
 import { Platform } from 'react-native';
+import fonts from './fonts';
 
 // Typography system for RecoMed
 // Using system fonts with medical-professional styling
-
-const fontFamily = Platform.select({
-  ios: 'System',
-  android: 'Roboto',
-  web: '"SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-});
 
 const monoFontFamily = Platform.select({
   ios: 'Menlo',
@@ -19,24 +14,24 @@ const Typography = {
   // Display styles - for hero sections
   display: {
     lg: {
-      fontFamily,
+      fontFamily: fonts.bold,
       fontSize: 48,
       lineHeight: 56,
-      fontWeight: '700' as const,
+
       letterSpacing: -1,
     },
     md: {
-      fontFamily,
+      fontFamily: fonts.bold,
       fontSize: 40,
       lineHeight: 48,
-      fontWeight: '700' as const,
+
       letterSpacing: -0.5,
     },
     sm: {
-      fontFamily,
+      fontFamily: fonts.semibold,
       fontSize: 32,
       lineHeight: 40,
-      fontWeight: '600' as const,
+
       letterSpacing: 0,
     },
   },
@@ -44,24 +39,24 @@ const Typography = {
   // Headline styles
   headline: {
     lg: {
-      fontFamily,
+      fontFamily: fonts.semibold,
       fontSize: 28,
       lineHeight: 36,
-      fontWeight: '600' as const,
+
       letterSpacing: 0,
     },
     md: {
-      fontFamily,
+      fontFamily: fonts.semibold,
       fontSize: 24,
       lineHeight: 32,
-      fontWeight: '600' as const,
+
       letterSpacing: 0,
     },
     sm: {
-      fontFamily,
+      fontFamily: fonts.semibold,
       fontSize: 20,
       lineHeight: 28,
-      fontWeight: '600' as const,
+
       letterSpacing: 0,
     },
   },
@@ -69,24 +64,24 @@ const Typography = {
   // Title styles
   title: {
     lg: {
-      fontFamily,
+      fontFamily: fonts.semibold,
       fontSize: 18,
       lineHeight: 26,
-      fontWeight: '600' as const,
+
       letterSpacing: 0,
     },
     md: {
-      fontFamily,
+      fontFamily: fonts.semibold,
       fontSize: 16,
       lineHeight: 24,
-      fontWeight: '600' as const,
+
       letterSpacing: 0.1,
     },
     sm: {
-      fontFamily,
+      fontFamily: fonts.semibold,
       fontSize: 14,
       lineHeight: 20,
-      fontWeight: '600' as const,
+
       letterSpacing: 0.1,
     },
   },
@@ -94,24 +89,24 @@ const Typography = {
   // Body styles
   body: {
     lg: {
-      fontFamily,
+      fontFamily: fonts.regular,
       fontSize: 16,
       lineHeight: 24,
-      fontWeight: '400' as const,
+
       letterSpacing: 0.25,
     },
     md: {
-      fontFamily,
+      fontFamily: fonts.regular,
       fontSize: 14,
       lineHeight: 20,
-      fontWeight: '400' as const,
+
       letterSpacing: 0.25,
     },
     sm: {
-      fontFamily,
+      fontFamily: fonts.regular,
       fontSize: 12,
       lineHeight: 16,
-      fontWeight: '400' as const,
+
       letterSpacing: 0.4,
     },
   },
@@ -119,24 +114,24 @@ const Typography = {
   // Label styles
   label: {
     lg: {
-      fontFamily,
+      fontFamily: fonts.medium,
       fontSize: 14,
       lineHeight: 20,
-      fontWeight: '500' as const,
+
       letterSpacing: 0.1,
     },
     md: {
-      fontFamily,
+      fontFamily: fonts.medium,
       fontSize: 12,
       lineHeight: 16,
-      fontWeight: '500' as const,
+
       letterSpacing: 0.5,
     },
     sm: {
-      fontFamily,
+      fontFamily: fonts.medium,
       fontSize: 10,
       lineHeight: 14,
-      fontWeight: '500' as const,
+
       letterSpacing: 0.5,
     },
   },

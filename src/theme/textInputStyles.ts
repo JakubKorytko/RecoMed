@@ -17,13 +17,12 @@ const variantStyles = {
  * Use textAlignVertical on the TextInput (center for single-line).
  */
 function singleLineTextInputStyle(variant: TextVariant = 'body.md'): TextStyle {
-  const { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight } =
+  const { fontFamily, fontSize, letterSpacing, lineHeight } =
     variantStyles[variant];
 
   return {
     fontFamily,
     fontSize,
-    fontWeight,
     letterSpacing,
     ...(Platform.OS === 'ios' ? { lineHeight } : {}),
   };

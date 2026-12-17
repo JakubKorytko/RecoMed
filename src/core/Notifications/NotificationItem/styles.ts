@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import fonts from '@src/theme/fonts';
 import Sizes from '@src/theme/sizes';
 import Colors from '@src/theme/colors';
 import Typography from '@src/theme/typography';
@@ -27,7 +28,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   unreadTitle: {
-    fontWeight: '700',
+    fontFamily: fonts.bold,
   },
   body: {
     ...Typography.body.md,
