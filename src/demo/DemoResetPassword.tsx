@@ -54,8 +54,9 @@ function DemoResetPassword() {
   const submit = async () => {
     setBusy(true);
     setError(null);
+    const step = question ? changePassword : loadQuestion;
     try {
-      await (question ? changePassword() : loadQuestion());
+      await step();
     } catch (failure) {
       setError(demoErrorMessage(failure, content) ?? content('demo.failed'));
     }
