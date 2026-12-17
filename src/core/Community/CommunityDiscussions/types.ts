@@ -15,6 +15,7 @@ type CommunityDiscussionsProps = {
   discussions: APITypes.Discussions.DiscussionListItem[];
   activeTab: DiscussionCategoryFilter;
   searchQuery: string;
+  onClearSearch?: () => void;
 };
 
 export type { CommunityDiscussionsProps, GetFilteredDiscussionsArgs };

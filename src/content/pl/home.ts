@@ -17,7 +17,7 @@ const home = {
   noActivityFound: 'Brak aktywności',
   noActivityDescription:
     'W Twoim kanale aktywności nie ma ostatnich przypadków ani dyskusji.',
-  startActivity: 'Rozpocznij aktywność',
+  startActivity: 'Udostępnij nowy przypadek',
 } as const;
 
 export default home;

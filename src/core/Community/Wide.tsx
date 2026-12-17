@@ -24,14 +24,15 @@ function CommunityWide({
   refresh,
 }: CommunityScreenData) {
   const { colors } = useTheme();
+  const retry = () => {
+    void refresh.onRefresh();
+  };
   const { content } = useContent();
 
   return (
     <ApiStatusGroup
       style={styles.wideShell}
-      onRetry={() => {
-        void refresh.onRefresh();
-      }}
+      onRetry={retry}
       messageStyle={styles.groupMessage}
     >
       <View style={styles.wideSidebar}>
@@ -73,6 +74,7 @@ function CommunityWide({
 
         {physicians.showActive ? (
           <ActivePhysiciansSection
+            onRetry={retry}
             physicians={physicians.items}
             physiciansStatus={physicians.status}
             isWide
@@ -99,6 +101,7 @@ function CommunityWide({
       >
         <ApiStatusView
           status={discussions.status}
+          onRetry={retry}
           placeholderItemStyle={{
             minHeight: 220,
             borderRadius: 18,
@@ -115,6 +118,7 @@ function CommunityWide({
             discussions={discussions.items}
             activeTab={tabs.active}
             searchQuery={search.query}
+            onClearSearch={() => search.onChange('')}
           />
         </ApiStatusView>
       </ScrollView>

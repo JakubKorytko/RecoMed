@@ -46,6 +46,9 @@ const discussions = {
   noDiscussionsDescription:
     'Be the first to start a discussion in this category',
   startDiscussion: 'Start Discussion',
+  noMatchesFor: (query: string) => `Nothing matches "${query}"`,
+  tryAdjustingSearch: 'Try adjusting your search terms',
+  clearSearch: 'Clear search',
   new: {
     title: 'New Discussion',
     editScreenTitle: 'Edit Discussion',

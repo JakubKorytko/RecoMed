@@ -4,7 +4,7 @@ import type { DiscussionCategoryFilter } from '@src/types/filters';
 
 export type CommunityScreenData = {
   tabs: {
-    items: { key: string; label: string; count: number }[];
+    items: { key: string; label: string; count: number | string }[];
     active: DiscussionCategoryFilter;
     onChange: Dispatch<SetStateAction<DiscussionCategoryFilter>>;
   };

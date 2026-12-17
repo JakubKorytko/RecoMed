@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAppRouter } from '@navigation';
-import { useAPI, useRevalidateOnFocus } from '@api';
+import { APIStatus, useAPI, useRevalidateOnFocus } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import type { DiscussionCategoryFilter } from '@src/types/filters';
@@ -57,13 +57,14 @@ function useCommunityScreen(): CommunityScreenData {
     router.push('/discussion/new');
   };
 
+  const loaded = discussionsStatus === APIStatus.success;
+
   const tabs = Object.entries(categories).map(([key, value]) => ({
     key,
     label: value,
-    count:
-      key === 'all'
-        ? discussions.length
-        : discussions.filter((d) => d.category === key).length,
+    count: loaded
+      ? discussions.filter((d) => key === 'all' || d.category === key).length
+      : '-',
   }));
 
   return {

@@ -45,6 +45,9 @@ const discussions = {
   noDiscussionsDescription:
     'Bądź pierwszym, który rozpocznie dyskusję w tej kategorii',
   startDiscussion: 'Rozpocznij dyskusję',
+  noMatchesFor: (query: string) => `Nic nie pasuje do "${query}"`,
+  tryAdjustingSearch: 'Spróbuj dostosować swoje wyszukiwanie',
+  clearSearch: 'Wyczyść wyszukiwanie',
   new: {
     title: 'Nowa dyskusja',
     editScreenTitle: 'Edycja dyskusji',

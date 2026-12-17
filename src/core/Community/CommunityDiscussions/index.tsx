@@ -9,6 +9,7 @@ import { useContent } from '@src/context/ContentContext';
 import refs from '@src/refs';
 import styles from './styles';
 import { getFilteredDiscussions } from './helpers';
+import type { EmptyStateProps } from '@components/EmptyState/types';
 import type { APITypes } from '@api';
 import type { DiscussionSortFilter } from '@src/types/filters';
 import type { CommunityDiscussionsProps } from './types';
@@ -17,6 +18,7 @@ function CommunityDiscussions({
   discussions,
   activeTab,
   searchQuery,
+  onClearSearch,
 }: CommunityDiscussionsProps) {
   const { colors } = useTheme();
   const router = useAppRouter();
@@ -37,6 +39,24 @@ function CommunityDiscussions({
     searchQuery,
     sortBy,
   });
+
+  const emptyState: EmptyStateProps = searchQuery
+    ? {
+        icon: 'search-outline',
+        title: content('discussions.noMatchesFor', searchQuery),
+        description: content('discussions.tryAdjustingSearch'),
+        actionLabel: onClearSearch
+          ? content('discussions.clearSearch')
+          : undefined,
+        onAction: onClearSearch,
+      }
+    : {
+        icon: 'chatbubbles-outline',
+        title: content('discussions.noDiscussionsFound'),
+        description: content('discussions.noDiscussionsDescription'),
+        actionLabel: content('discussions.startDiscussion'),
+        onAction: () => router.push('/discussion/new'),
+      };
 
   return (
     <View style={styles.discussionsSection}>
@@ -72,13 +92,7 @@ function CommunityDiscussions({
       </View>
 
       {filteredDiscussions.length === 0 ? (
-        <EmptyState
-          icon="chatbubbles-outline"
-          title={content('discussions.noDiscussionsFound')}
-          description={content('discussions.noDiscussionsDescription')}
-          actionLabel={content('discussions.startDiscussion')}
-          onAction={() => router.push('/discussion/new')}
-        />
+        <EmptyState {...emptyState} />
       ) : (
         filteredDiscussions.map(
           (discussion: APITypes.Discussions.DiscussionListItem) => (

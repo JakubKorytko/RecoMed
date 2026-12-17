@@ -15,6 +15,10 @@ import type { HomeData } from './types';
 function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
   const { colors } = useTheme();
 
+  const retry = () => {
+    void refresh.onRefresh();
+  };
+
   return (
     <ScrollView
       style={styles.scrollView}
@@ -30,14 +34,10 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
         />
       }
     >
-      <ApiStatusGroup
-        onRetry={() => {
-          void refresh.onRefresh();
-        }}
-        messageStyle={styles.groupMessage}
-      >
+      <ApiStatusGroup onRetry={retry} messageStyle={styles.groupMessage}>
         {user.session ? (
           <ApiStatusView
+            onRetry={retry}
             status={stats.status}
             placeholderItemStyle={{
               minHeight: 140,
@@ -54,6 +54,7 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
           </ApiStatusView>
         ) : (
           <ApiStatusView
+            onRetry={retry}
             status={user.status}
             placeholderItemStyle={{
               minHeight: 140,
@@ -66,6 +67,7 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
         )}
 
         <ApiStatusView
+          onRetry={retry}
           status={stats.status}
           placeholderItemStyle={{ minHeight: 120, borderRadius: 18, flex: 1 }}
           placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
@@ -85,6 +87,7 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
           />
         ) : (
           <ApiStatusView
+            onRetry={retry}
             status={user.status}
             placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
             placeholderContainerStyle={{
@@ -94,6 +97,7 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
         )}
 
         <ApiStatusView
+          onRetry={retry}
           status={feed.status}
           placeholderItemStyle={{ minHeight: 230, borderRadius: 18 }}
           placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}

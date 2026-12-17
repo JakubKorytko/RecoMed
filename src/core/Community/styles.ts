@@ -92,6 +92,10 @@ const styles = StyleSheet.create({
     maxWidth: 820,
     paddingBottom: Sizes.spacing.xxxl,
   },
+  compactRoot: {
+    flex: 1,
+    minHeight: 0,
+  },
   fab: {
     ...fabBaseStyle,
     boxShadow: `0px 4px 8px 0px ${Colors.primary[500]}4D`,

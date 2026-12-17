@@ -16,7 +16,7 @@ const home = {
   noActivityFound: 'No Activity Found',
   noActivityDescription:
     'There are no recent cases or discussions in your feed.',
-  startActivity: 'Start Activity',
+  startActivity: 'Share New Case',
 } as const;
 
 export default home;

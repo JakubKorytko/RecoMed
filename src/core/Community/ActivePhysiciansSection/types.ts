@@ -6,6 +6,7 @@ type ActivePhysiciansSectionProps = {
   isWide: boolean;
   onPhysicianPress: (physician: APITypes.User.UserPhysicianListItem) => void;
   openAllPhysicians: () => void;
+  onRetry?: () => void;
 };
 
 export type { ActivePhysiciansSectionProps };

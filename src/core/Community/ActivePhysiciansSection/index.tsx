@@ -15,6 +15,7 @@ function ActivePhysiciansSection({
   isWide,
   onPhysicianPress,
   openAllPhysicians,
+  onRetry,
 }: ActivePhysiciansSectionProps) {
   const { colors } = useTheme();
   const { content } = useContent();
@@ -35,6 +36,7 @@ function ActivePhysiciansSection({
       </View>
       <ApiStatusView
         status={physiciansStatus}
+        onRetry={onRetry}
         placeholderItemStyle={{
           width: 164,
           minHeight: 88,

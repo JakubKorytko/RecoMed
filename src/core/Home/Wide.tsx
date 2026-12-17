@@ -18,6 +18,10 @@ import type { HomeData } from './types';
 function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
   const { colors } = useTheme();
 
+  const retry = () => {
+    void refresh.onRefresh();
+  };
+
   let wideRightContent: React.ReactNode;
   if (wide.panel === 'drugLookup') {
     wideRightContent = (
@@ -73,6 +77,7 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
         }
       >
         <ApiStatusView
+          onRetry={retry}
           status={feed.status}
           placeholderItemStyle={{
             minHeight: 230,
@@ -102,15 +107,14 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
     <View style={styles.wideShell}>
       <ApiStatusGroup
         style={[styles.contentInner, styles.contentInnerWide]}
-        onRetry={() => {
-          void refresh.onRefresh();
-        }}
+        onRetry={retry}
         messageStyle={styles.groupMessage}
       >
         <View style={[styles.layout, styles.layoutWide]}>
           <View style={styles.primaryColumn}>
             {user.session ? (
               <ApiStatusView
+                onRetry={retry}
                 status={stats.status}
                 placeholderItemStyle={{
                   minHeight: 140,
@@ -127,6 +131,7 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
               </ApiStatusView>
             ) : (
               <ApiStatusView
+                onRetry={retry}
                 status={user.status}
                 placeholderItemStyle={{
                   minHeight: 140,
@@ -139,6 +144,7 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
             )}
 
             <ApiStatusView
+              onRetry={retry}
               status={stats.status}
               placeholderItemStyle={{
                 minHeight: 120,
@@ -164,6 +170,7 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
               />
             ) : (
               <ApiStatusView
+                onRetry={retry}
                 status={user.status}
                 placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
                 placeholderContainerStyle={{
