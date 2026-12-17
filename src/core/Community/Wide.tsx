@@ -3,6 +3,7 @@ import { RefreshControl, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
+import ApiStatusGroup from '@components/ApiStatusGroup';
 import Button from '@components/Button';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
@@ -26,7 +27,13 @@ function CommunityWide({
   const { content } = useContent();
 
   return (
-    <View style={styles.wideShell}>
+    <ApiStatusGroup
+      style={styles.wideShell}
+      onRetry={() => {
+        void refresh.onRefresh();
+      }}
+      messageStyle={styles.groupMessage}
+    >
       <View style={styles.wideSidebar}>
         <View style={styles.searchContainerWide}>
           <SearchBar
@@ -111,7 +118,7 @@ function CommunityWide({
           />
         </ApiStatusView>
       </ScrollView>
-    </View>
+    </ApiStatusGroup>
   );
 }
 

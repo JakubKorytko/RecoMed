@@ -43,6 +43,12 @@ const styles = StyleSheet.create({
   physiciansScrollWide: {
     paddingHorizontal: 0,
   },
+  groupMessage: {
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+    paddingHorizontal: Sizes.spacing.lg,
+  },
   wideShell: {
     flex: 1,
     width: '100%',

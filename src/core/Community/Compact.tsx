@@ -3,6 +3,7 @@ import { RefreshControl, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
+import ApiStatusGroup from '@components/ApiStatusGroup';
 import Button from '@components/Button';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
@@ -40,66 +41,73 @@ function CommunityCompact({
         />
       }
     >
-      <View style={styles.searchContainer}>
-        <SearchBar
-          value={search.query}
-          onChangeText={search.onChange}
-          placeholder={content('community.searchPlaceholder')}
-        />
-      </View>
-
-      {physicians.showActive ? (
-        <ActivePhysiciansSection
-          physicians={physicians.items}
-          physiciansStatus={physicians.status}
-          isWide={false}
-          onPhysicianPress={physicians.onPress}
-          openAllPhysicians={physicians.openAll}
-        />
-      ) : (
-        <View style={styles.physiciansCtaContainer}>
-          <Button
-            title={content('community.searchPhysicians')}
-            variant="outline"
-            onPress={physicians.openAll}
-            icon={
-              <Ionicons
-                name="medical-outline"
-                size={16}
-                color={colors.primary[400]}
-              />
-            }
-            iconPosition="left"
-            fullWidth
+      <ApiStatusGroup
+        onRetry={() => {
+          void refresh.onRefresh();
+        }}
+        messageStyle={styles.groupMessage}
+      >
+        <View style={styles.searchContainer}>
+          <SearchBar
+            value={search.query}
+            onChangeText={search.onChange}
+            placeholder={content('community.searchPlaceholder')}
           />
         </View>
-      )}
 
-      <TabBar
-        tabs={tabs.items}
-        activeTab={tabs.active}
-        onTabChange={(key: string) =>
-          tabs.onChange(key as DiscussionCategoryFilter)
-        }
-      />
+        {physicians.showActive ? (
+          <ActivePhysiciansSection
+            physicians={physicians.items}
+            physiciansStatus={physicians.status}
+            isWide={false}
+            onPhysicianPress={physicians.onPress}
+            openAllPhysicians={physicians.openAll}
+          />
+        ) : (
+          <View style={styles.physiciansCtaContainer}>
+            <Button
+              title={content('community.searchPhysicians')}
+              variant="outline"
+              onPress={physicians.openAll}
+              icon={
+                <Ionicons
+                  name="medical-outline"
+                  size={16}
+                  color={colors.primary[400]}
+                />
+              }
+              iconPosition="left"
+              fullWidth
+            />
+          </View>
+        )}
 
-      <ApiStatusView
-        status={discussions.status}
-        placeholderItemStyle={{
-          minHeight: 220,
-          borderRadius: 18,
-        }}
-        placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
-        placeholderListStyle={undefined}
-        placeholderGap={Sizes.spacing.sm}
-        placeholderCount={2}
-      >
-        <CommunityDiscussions
-          discussions={discussions.items}
+        <TabBar
+          tabs={tabs.items}
           activeTab={tabs.active}
-          searchQuery={search.query}
+          onTabChange={(key: string) =>
+            tabs.onChange(key as DiscussionCategoryFilter)
+          }
         />
-      </ApiStatusView>
+
+        <ApiStatusView
+          status={discussions.status}
+          placeholderItemStyle={{
+            minHeight: 220,
+            borderRadius: 18,
+          }}
+          placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+          placeholderListStyle={undefined}
+          placeholderGap={Sizes.spacing.sm}
+          placeholderCount={2}
+        >
+          <CommunityDiscussions
+            discussions={discussions.items}
+            activeTab={tabs.active}
+            searchQuery={search.query}
+          />
+        </ApiStatusView>
+      </ApiStatusGroup>
 
       <TouchableOpacity
         style={[

@@ -12,6 +12,12 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingHorizontal: Sizes.spacing.lg,
   },
+  groupMessage: {
+    width: '100%',
+    maxWidth: 640,
+    alignSelf: 'center',
+    paddingHorizontal: Sizes.spacing.lg,
+  },
   wideShell: {
     flex: 1,
   },

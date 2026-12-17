@@ -1,6 +1,7 @@
 import { RefreshControl, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
+import ApiStatusGroup from '@components/ApiStatusGroup';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import ActivityFeed from '#app/Home/ActivityFeed';
@@ -99,7 +100,13 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
 
   return (
     <View style={styles.wideShell}>
-      <View style={[styles.contentInner, styles.contentInnerWide]}>
+      <ApiStatusGroup
+        style={[styles.contentInner, styles.contentInnerWide]}
+        onRetry={() => {
+          void refresh.onRefresh();
+        }}
+        messageStyle={styles.groupMessage}
+      >
         <View style={[styles.layout, styles.layoutWide]}>
           <View style={styles.primaryColumn}>
             {user.session ? (
@@ -179,7 +186,7 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
 
           <View style={styles.secondaryColumn}>{wideRightContent}</View>
         </View>
-      </View>
+      </ApiStatusGroup>
     </View>
   );
 }
