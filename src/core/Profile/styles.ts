@@ -16,6 +16,9 @@ const styles = StyleSheet.create({
   widePage: { flex: 1, minHeight: 0 },
   wideShell: {
     flex: 1,
+    width: '100%',
+    maxWidth: 1200,
+    alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'stretch',
     gap: Sizes.spacing.xxxl,
@@ -26,7 +29,13 @@ const styles = StyleSheet.create({
     minWidth: 0,
     alignSelf: 'flex-start',
   },
-  rightColumn: { flex: 1, minWidth: 0, minHeight: 0, alignSelf: 'stretch' },
+  rightColumn: {
+    flex: 1,
+    minWidth: 0,
+    minHeight: 0,
+    maxWidth: 680,
+    alignSelf: 'stretch',
+  },
   rightScrollView: { flex: 1, minHeight: 0 },
   rightScrollContent: { flexGrow: 1, paddingBottom: Sizes.spacing.xxxl },
   footerWide: {
