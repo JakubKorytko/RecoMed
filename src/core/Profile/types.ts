@@ -9,6 +9,7 @@ export type ProfileScreenData = {
     stats: APITypes.User.UserStats | null;
     statsStatus: APIStatusValue;
     onRetryStats: () => void;
+    onRetry: () => void;
     showExtendedProfile: boolean;
   };
   settings: {

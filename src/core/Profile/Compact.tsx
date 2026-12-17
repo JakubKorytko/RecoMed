@@ -1,7 +1,7 @@
 import React from 'react';
-import { View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
+import ApiStatusGroup from '@components/ApiStatusGroup';
 import { APIStatus } from '@api';
 import ProfileHeader from '#app/Profile/ProfileHeader';
 import ProfileStats from '#app/Profile/ProfileStats';
@@ -16,7 +16,11 @@ function ProfileCompact({ account, settings, actions }: ProfileScreenData) {
       style={styles.scrollView}
       contentContainerStyle={styles.scrollContent}
     >
-      <View style={styles.contentInner}>
+      <ApiStatusGroup
+        style={styles.contentInner}
+        onRetry={account.onRetry}
+        messageStyle={styles.groupMessage}
+      >
         <ApiStatusView
           status={account.user ? APIStatus.success : account.status}
           placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
@@ -71,7 +75,7 @@ function ProfileCompact({ account, settings, actions }: ProfileScreenData) {
             />
           ) : null}
         </ApiStatusView>
-      </View>
+      </ApiStatusGroup>
     </ScrollView>
   );
 }

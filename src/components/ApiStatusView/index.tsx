@@ -1,12 +1,13 @@
-import { Ionicons } from '@expo/vector-icons';
-import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import React, { useContext, useEffect, useId, useState } from 'react';
+import { View } from 'react-native';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { APIStatus, DataPreserve } from '@api';
 import { useTheme } from '@src/context/ThemeContext';
 import { useDevSettings } from '@src/context/DevSettings';
-import Button from '@components/Button';
+import { GroupContext } from '@components/ApiStatusGroup/store';
 import { useContent } from '@src/context/ContentContext';
+import StatusMessage from './StatusMessage';
+import { getStatusMessage } from './statusInfo';
 import styles from './styles';
 import type { ApiStatusViewProps } from './types';
 
@@ -25,6 +26,8 @@ const ApiStatusView = ({
 }: ApiStatusViewProps) => {
   const { colors } = useTheme();
   const { content } = useContent();
+  const group = useContext(GroupContext);
+  const viewId = useId();
   const { forcedLoadingState, forcedOffline } = useDevSettings();
   let status = originalStatus;
 
@@ -34,69 +37,17 @@ const ApiStatusView = ({
     status = APIStatus.loading;
   }
 
-  const getOverlayState = () => {
-    if (status === APIStatus.offline) {
-      return {
-        icon: 'cloud-offline-outline' as const,
-        title: content('common.offlineTitle'),
-        message: content('common.offlineMessage'),
-      };
-    }
-
-    if (status === APIStatus.blocked) {
-      return {
-        icon: 'eye-off-outline' as const,
-        title: content('common.blockedContentTitle'),
-        message: content('common.blockedContentMessage'),
-      };
-    }
-
-    if (status === APIStatus.accountBanned) {
-      return {
-        icon: 'ban-outline' as const,
-        title: content('common.bannedProfileTitle'),
-        message: content('common.bannedProfileMessage'),
-      };
-    }
-
-    if (status === APIStatus.caseDeleted) {
-      return {
-        icon: 'trash-outline' as const,
-        title: content('common.deletedCaseTitle'),
-        message: content('common.deletedCaseMessage'),
-      };
-    }
-
-    if (status === APIStatus.discussionDeleted) {
-      return {
-        icon: 'trash-outline' as const,
-        title: content('common.deletedDiscussionTitle'),
-        message: content('common.deletedDiscussionMessage'),
-      };
-    }
-
-    if (status === APIStatus.failed || status === APIStatus.fatal) {
-      return {
-        icon: 'alert-circle-outline' as const,
-        title: content('common.requestFailedTitle'),
-        message: content('common.requestFailedMessage'),
-      };
-    }
-
-    return null;
-  };
+  useEffect(() => {
+    group?.report(viewId, status);
+    return () => group?.forget(viewId);
+  }, [group, viewId, status]);
 
   const isLoading = status === APIStatus.loading;
   const count = Math.max(1, placeholderCount);
-  const overlayState = getOverlayState();
+  const overlayState = getStatusMessage(status, content);
   const showChildren = status === APIStatus.success;
   const showNull = status === APIStatus.idle;
   const showPlaceholder = !showChildren && !showNull && overlayState === null;
-  const canRetry =
-    onRetry !== undefined &&
-    (status === APIStatus.offline ||
-      status === APIStatus.failed ||
-      status === APIStatus.fatal);
   const [hasShownLoading, setHasShownLoading] = useState(
     status === APIStatus.loading,
   );
@@ -119,41 +70,11 @@ const ApiStatusView = ({
       )}
       {showNull && null}
       {!showChildren && !showNull && overlayState ? (
-        <View style={[styles.container, placeholderContainerStyle]}>
-          <View
-            style={[
-              styles.messageCard,
-              {
-                backgroundColor: colors.background.secondary,
-                borderColor: colors.border.default,
-              },
-            ]}
-          >
-            <Ionicons
-              name={overlayState.icon}
-              size={32}
-              color={colors.text.tertiary}
-            />
-            <Text style={[styles.statusTitle, { color: colors.text.primary }]}>
-              {overlayState.title}
-            </Text>
-            <Text
-              style={[styles.statusMessage, { color: colors.text.secondary }]}
-            >
-              {overlayState.message}
-            </Text>
-            {canRetry ? (
-              <Button
-                title={content('common.retry')}
-                onPress={() => {
-                  onRetry();
-                }}
-                variant="outline"
-                style={styles.retryButton}
-              />
-            ) : null}
-          </View>
-        </View>
+        <StatusMessage
+          status={status}
+          onRetry={onRetry}
+          containerStyle={placeholderContainerStyle}
+        />
       ) : null}
       {showPlaceholder && (
         <View style={[styles.container, placeholderContainerStyle]}>

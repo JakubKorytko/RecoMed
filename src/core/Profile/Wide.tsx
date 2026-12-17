@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
+import ApiStatusGroup from '@components/ApiStatusGroup';
 import { APIStatus } from '@api';
 import ProfileHeader from '#app/Profile/ProfileHeader';
 import ProfileStats from '#app/Profile/ProfileStats';
@@ -22,7 +23,11 @@ function ProfileWide({
   return (
     <View style={styles.widePage}>
       <View style={styles.contentInnerWide}>
-        <View style={styles.wideShell}>
+        <ApiStatusGroup
+          style={styles.wideShell}
+          onRetry={account.onRetry}
+          messageStyle={styles.groupMessage}
+        >
           <View style={styles.leftColumn}>
             <ApiStatusView
               status={account.user ? APIStatus.success : account.status}
@@ -92,7 +97,7 @@ function ProfileWide({
               </ApiStatusView>
             </ScrollView>
           </View>
-        </View>
+        </ApiStatusGroup>
       </View>
     </View>
   );

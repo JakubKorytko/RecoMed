@@ -161,6 +161,10 @@ function ProfileScreen() {
       status: userStatus,
       stats: stats ?? null,
       statsStatus,
+      onRetry: () => {
+        void refreshCurrentUser();
+        void revalidateStats();
+      },
       onRetryStats: () => {
         void revalidateStats();
       },
