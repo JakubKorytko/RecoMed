@@ -22,8 +22,6 @@ function QuickActions({
             icon: 'add' as const,
             label: content('home.newCase'),
             onPress: onNewCase,
-            backgroundColor: colors.primary[500] + '20',
-            iconColor: colors.primary[500],
           },
         ]
       : []),
@@ -31,15 +29,11 @@ function QuickActions({
       icon: 'create-outline' as const,
       label: content('home.startDiscussion'),
       onPress: onNewDiscussion,
-      backgroundColor: colors.secondary[500] + '20',
-      iconColor: colors.secondary[500],
     },
     {
       icon: 'medkit-outline' as const,
       label: content('home.drugLookup'),
       onPress: onDrugLookup,
-      backgroundColor: colors.info + '20',
-      iconColor: colors.info,
     },
   ];
 
@@ -48,15 +42,11 @@ function QuickActions({
       {actions.map((action, index) => (
         <TouchableOpacity
           key={index}
-          style={styles.button}
+          style={[styles.button, { borderColor: colors.border.default }]}
           onPress={action.onPress}
         >
-          <View
-            style={[styles.icon, { backgroundColor: action.backgroundColor }]}
-          >
-            <Ionicons name={action.icon} size={24} color={action.iconColor} />
-          </View>
-          <Text style={[styles.text, { color: colors.text.secondary }]}>
+          <Ionicons name={action.icon} size={18} color={colors.primary[400]} />
+          <Text style={[styles.text, { color: colors.text.primary }]}>
             {action.label}
           </Text>
         </TouchableOpacity>

@@ -1,21 +1,12 @@
 import { StyleSheet } from 'react-native';
 import Sizes from '@src/theme/sizes';
-import Colors from '@src/theme/colors';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   banner: {
     marginHorizontal: Sizes.spacing.lg,
-    marginTop: Sizes.spacing.md,
+    marginTop: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.lg,
-    borderRadius: Sizes.borderRadius.xl,
-    overflow: 'hidden',
-  },
-  gradient: {
-    padding: Sizes.spacing.xl,
-    borderRadius: Sizes.borderRadius.xl,
-  },
-  content: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -24,18 +15,15 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   text: {
-    ...Typography.body.lg,
-    color: Colors.text.secondary,
+    ...Typography.body.md,
   },
   name: {
     ...Typography.headline.lg,
-    color: Colors.text.primary,
-    marginTop: Sizes.spacing.xs,
+    marginTop: 2,
   },
   subtext: {
     ...Typography.body.sm,
-    color: Colors.primary[400],
-    marginTop: Sizes.spacing.sm,
+    marginTop: Sizes.spacing.xs,
   },
 });
 

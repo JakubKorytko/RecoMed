@@ -35,10 +35,7 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
           placeholderItemStyle={{
             minHeight: 140,
             borderRadius: 18,
-            backgroundColor: '#0D9488',
-            borderColor: '#14B8A6',
           }}
-          placeholderBarColor="#5EEAD4"
           placeholderContainerStyle={{
             paddingHorizontal: Sizes.spacing.lg,
           }}
@@ -54,10 +51,7 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
           placeholderItemStyle={{
             minHeight: 140,
             borderRadius: 18,
-            backgroundColor: '#0D9488',
-            borderColor: '#14B8A6',
           }}
-          placeholderBarColor="#5EEAD4"
           placeholderContainerStyle={{
             paddingHorizontal: Sizes.spacing.lg,
           }}

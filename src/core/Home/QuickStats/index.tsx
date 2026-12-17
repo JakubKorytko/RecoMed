@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
@@ -11,40 +10,29 @@ function QuickStats({ communityStats }: QuickStatsProps) {
   const { content } = useContent();
 
   const stats = [
+    { value: communityStats.totalCases, label: content('home.cases') },
     {
-      icon: 'folder-open' as const,
-      value: communityStats.totalCases,
-      label: content('home.cases'),
-      color: colors.primary[400],
-    },
-    {
-      icon: 'chatbubbles' as const,
       value: communityStats.totalDiscussions,
       label: content('home.discussions'),
-      color: colors.secondary[400],
     },
     {
-      icon: 'people' as const,
       value: communityStats.totalPhysicians,
       label: content('home.physicians'),
-      color: colors.success,
     },
   ];
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { borderColor: colors.border.default }]}>
       {stats.map((stat, index) => (
         <View
-          key={index}
+          key={stat.label}
           style={[
-            styles.card,
-            {
-              backgroundColor: colors.background.secondary,
-              borderColor: colors.border.default,
-            },
+            styles.item,
+            index > 0
+              ? { borderLeftWidth: 1, borderLeftColor: colors.border.default }
+              : null,
           ]}
         >
-          <Ionicons name={stat.icon} size={24} color={stat.color} />
           <Text style={[styles.number, { color: colors.text.primary }]}>
             {stat.value.toLocaleString()}
           </Text>
