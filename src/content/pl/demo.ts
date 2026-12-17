@@ -6,6 +6,7 @@ const demo = {
   enterAsDoctor: 'Wejdź jako lekarz',
   enterAsAdmin: 'Wejdź jako admin',
   orSignIn: 'albo zaloguj się na konto',
+  section: 'Demo',
   openAsDoctor: 'Otwórz drugie okno jako lekarz',
   openAsAdmin: 'Otwórz drugie okno jako admin',
   failed: 'Coś poszło nie tak. Spróbuj ponownie.',

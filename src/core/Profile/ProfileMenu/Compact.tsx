@@ -2,11 +2,13 @@ import React from 'react';
 import { Switch, Text, View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import Card from '@components/Card';
+import DemoPanel from '@src/demo/DemoPanel';
 import MenuItem from '#app/Profile/MenuItem';
 import DevSettings from '#app/Development/DevSettings';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import {
+  isDemo,
   shouldShowAccountSecurityCopiedItems,
   shouldShowPrivacySecurityPage,
   shouldShowPushNotifications,
@@ -43,6 +45,7 @@ function ProfileMenuCompact({
 
   return (
     <>
+      {isDemo() ? <DemoPanel /> : null}
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {sectionLabels.account}

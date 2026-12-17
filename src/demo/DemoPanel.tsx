@@ -1,5 +1,7 @@
 import React from 'react';
-import { Platform, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, Text, View } from 'react-native';
+import Card from '@components/Card';
+import MenuItem from '#app/Profile/MenuItem';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -21,17 +23,18 @@ function DemoPanel() {
 
   return (
     <View style={styles.panel}>
-      <TouchableOpacity
-        style={[styles.outlineButton, { borderColor: colors.primary[500] }]}
-        onPress={() => {
-          window.open(`/auth/login?as=${otherRole}`, '_blank', 'noopener');
-        }}
-        accessibilityRole="button"
-      >
-        <Text style={[styles.outlineText, { color: colors.primary[500] }]}>
-          {content(labels[otherRole])}
-        </Text>
-      </TouchableOpacity>
+      <Text style={[styles.panelTitle, { color: colors.text.tertiary }]}>
+        {content('demo.section')}
+      </Text>
+      <Card style={styles.panelCard}>
+        <MenuItem
+          icon="people-outline"
+          label={content(labels[otherRole])}
+          onPress={() => {
+            window.open(`/auth/login?as=${otherRole}`, '_blank', 'noopener');
+          }}
+        />
+      </Card>
     </View>
   );
 }

@@ -4,9 +4,11 @@ import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Card from '@components/Card';
+import DemoPanel from '@src/demo/DemoPanel';
 import MenuItem from '#app/Profile/MenuItem';
 import DevSettings from '#app/Development/DevSettings';
 import {
+  isDemo,
   shouldShowAccountSecurityCopiedItems,
   shouldShowPrivacySecurityPage,
   shouldShowPushNotifications,
@@ -43,6 +45,7 @@ function ProfileMenuWide({
 
   return (
     <>
+      {isDemo() ? <DemoPanel /> : null}
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {sectionLabels.account}

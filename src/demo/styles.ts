@@ -32,9 +32,17 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.lg,
   },
   panel: {
+    marginBottom: Sizes.spacing.lg,
     paddingHorizontal: Sizes.spacing.lg,
-    paddingTop: Sizes.spacing.sm,
-    alignItems: 'center',
+  },
+  panelTitle: {
+    ...Typography.eyebrow,
+    marginBottom: Sizes.spacing.sm,
+    marginLeft: Sizes.spacing.sm,
+  },
+  panelCard: {
+    padding: 0,
+    overflow: 'hidden',
   },
   button: {
     borderRadius: Sizes.borderRadius.lg,
