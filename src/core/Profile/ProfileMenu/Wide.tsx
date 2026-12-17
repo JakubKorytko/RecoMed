@@ -3,6 +3,7 @@ import { Switch, Text, View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import Card from '@components/Card';
 import MenuItem from '#app/Profile/MenuItem';
 import DevSettings from '#app/Development/DevSettings';
 import {
@@ -46,12 +47,11 @@ function ProfileMenuWide({
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {sectionLabels.account}
         </Text>
-        <View style={styles.sectionGridWide}>
+        <Card style={styles.card}>
           <MenuItem
             icon="person-outline"
             label={menuLabels.editProfile}
             onPress={() => router.push('/settings/edit-profile')}
-            wideLayout
           />
           {showVerificationSection ? (
             <MenuItem
@@ -59,7 +59,6 @@ function ProfileMenuWide({
               label={menuLabels.verification}
               value={content('profile.verified')}
               onPress={onVerification}
-              wideLayout
             />
           ) : null}
           {showPrivacySecurityPage ? (
@@ -67,14 +66,12 @@ function ProfileMenuWide({
               icon="lock-closed-outline"
               label={menuLabels.privacyAndSecurity}
               onPress={() => router.push('/settings/privacy-security')}
-              wideLayout
             />
           ) : null}
           <MenuItem
             icon="ban-outline"
             label={menuLabels.blockedUsers}
             onPress={() => router.push('/settings/blocked-users')}
-            wideLayout
           />
           {showAccountSecurityCopiedItems ? (
             <>
@@ -82,37 +79,33 @@ function ProfileMenuWide({
                 icon="key-outline"
                 label={menuLabels.changePassword}
                 onPress={onChangePassword}
-                wideLayout
               />
               <MenuItem
                 icon="trash-outline"
                 label={menuLabels.deleteAccount}
                 onPress={onDeleteAccount}
-                wideLayout
               />
               <MenuItem
                 icon="shield-outline"
                 label={menuLabels.dataProtectionInfo}
                 onPress={onDataProtectionInfo}
-                wideLayout
               />
             </>
           ) : null}
-        </View>
+        </Card>
       </View>
 
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {sectionLabels.preferences}
         </Text>
-        <View style={styles.sectionGridWide}>
+        <Card style={styles.card}>
           {shouldShowPushNotifications() && (
             <MenuItem
               icon="notifications-outline"
               label={menuLabels.notifications}
               onPress={() => {}}
               showArrow={false}
-              wideLayout
               rightElement={
                 <Switch
                   value={notificationsEnabled}
@@ -133,7 +126,6 @@ function ProfileMenuWide({
             label={menuLabels.darkMode}
             onPress={onDarkModeToggle}
             showArrow={false}
-            wideLayout
             rightElement={
               <Switch
                 value={isDarkMode}
@@ -153,63 +145,58 @@ function ProfileMenuWide({
             label={menuLabels.language}
             value={values.languages[selectedLanguage]}
             onPress={onLanguageSelect}
-            wideLayout
           />
-        </View>
+        </Card>
       </View>
 
       <View style={styles.section}>
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {sectionLabels.support}
         </Text>
-        <View style={styles.sectionGridWide}>
+        <Card style={styles.card}>
           <MenuItem
             icon="help-circle-outline"
             label={menuLabels.helpCenter}
             onPress={() => router.push('/support/help-center')}
-            wideLayout
           />
           {isReviewer ? (
             <MenuItem
               icon="shield-checkmark-outline"
               label={menuLabels.moderationPanel}
               onPress={() => router.push('/admin/moderation')}
-              wideLayout
             />
           ) : null}
           <MenuItem
             icon="document-text-outline"
             label={menuLabels.termsOfService}
             onPress={() => router.push('/settings/terms-of-service')}
-            wideLayout
           />
           <MenuItem
             icon="shield-outline"
             label={menuLabels.privacyPolicy}
             onPress={() => router.push('/settings/privacy-policy')}
-            wideLayout
           />
           <MenuItem
             icon="information-circle-outline"
             label={menuLabels.aboutRecoMed}
             value={content('profile.version')}
             onPress={() => router.push('/support/about')}
-            wideLayout
           />
-        </View>
+        </Card>
       </View>
 
       {values.env === 'development' && <DevSettings isWideLayout />}
 
       <View style={styles.section}>
-        <MenuItem
-          icon="log-out-outline"
-          label={menuLabels.signOut}
-          onPress={onSignOut}
-          showArrow={false}
-          color={colors.error}
-          wideLayout
-        />
+        <Card style={styles.card}>
+          <MenuItem
+            icon="log-out-outline"
+            label={menuLabels.signOut}
+            onPress={onSignOut}
+            showArrow={false}
+            color={colors.error}
+          />
+        </Card>
       </View>
 
       {showFooter ? (

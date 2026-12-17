@@ -60,11 +60,12 @@ const styles = StyleSheet.create({
   },
   commentCard: {
     ...layoutStyles.constrainedBlock,
-    marginBottom: Sizes.spacing.sm,
+    marginBottom: 0,
+    paddingVertical: Sizes.spacing.md,
     overflow: 'hidden',
   },
   commentCardNested: {
-    marginBottom: Sizes.spacing.xs,
+    marginBottom: 0,
   },
   /** Pulls the show/hide row up against the card when a thread continues below */
   commentCardTightBottom: {
@@ -78,7 +79,7 @@ const styles = StyleSheet.create({
     marginLeft: Sizes.spacing.lg,
     paddingLeft: Sizes.spacing.md,
     borderLeftWidth: 1,
-    borderLeftColor: Colors.primary[500],
+    borderLeftColor: Colors.border.light,
     minWidth: 0,
     alignSelf: 'stretch',
   },

@@ -87,7 +87,7 @@ function CommentThread({
       collapsable={false}
       style={[styles.commentThread, depth > 0 ? styles.replyThread : null]}
     >
-      <Card style={[styles.commentCard, commentCardExtraStyle]}>
+      <Card variant="flat" style={[styles.commentCard, commentCardExtraStyle]}>
         <View style={styles.commentHeader}>
           <TouchableOpacity
             style={styles.commentAuthor}

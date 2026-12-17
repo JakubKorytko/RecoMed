@@ -61,7 +61,7 @@ function CommunityWide({
           onTabChange={(key: string) =>
             tabs.onChange(key as DiscussionCategoryFilter)
           }
-          wrapOnWide
+          listOnWide
         />
 
         {physicians.showActive ? (

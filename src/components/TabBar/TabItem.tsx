@@ -13,9 +13,11 @@ function TabItem({ tab, isActive, onPress }: TabItemProps) {
         styles.tab,
         {
           backgroundColor: isActive
-            ? colors.primary[500]
+            ? colors.primary[500] + '1A'
             : colors.background.secondary,
-          borderColor: isActive ? colors.primary[500] : colors.border.default,
+          borderColor: isActive
+            ? colors.primary[500] + '55'
+            : colors.border.default,
         },
       ]}
       onPress={onPress}
@@ -24,7 +26,7 @@ function TabItem({ tab, isActive, onPress }: TabItemProps) {
       <Text
         style={[
           styles.label,
-          { color: isActive ? '#FFFFFF' : colors.text.secondary },
+          { color: isActive ? colors.primary[300] : colors.text.secondary },
         ]}
       >
         {tab.label}
@@ -35,7 +37,7 @@ function TabItem({ tab, isActive, onPress }: TabItemProps) {
             styles.countBadge,
             {
               backgroundColor: isActive
-                ? 'rgba(255, 255, 255, 0.2)'
+                ? colors.primary[500] + '26'
                 : colors.background.tertiary,
             },
           ]}
@@ -43,7 +45,7 @@ function TabItem({ tab, isActive, onPress }: TabItemProps) {
           <Text
             style={[
               styles.countText,
-              { color: isActive ? '#FFFFFF' : colors.text.secondary },
+              { color: isActive ? colors.primary[300] : colors.text.secondary },
             ]}
           >
             {tab.count}

@@ -52,7 +52,7 @@ const ConversationsView = ({
           style={[
             styles.sectionTitle,
             isWide ? styles.sectionTitleWide : null,
-            { color: colors.text.primary },
+            { color: colors.text.tertiary },
           ]}
         >
           {content('chat.messages.conversations')}
@@ -112,10 +112,12 @@ const ConversationsView = ({
           style={[
             styles.list,
             isWide ? styles.listWide : null,
-            {
-              backgroundColor: colors.background.secondary,
-              borderColor: colors.border.default,
-            },
+            isWide
+              ? null
+              : {
+                  backgroundColor: colors.background.secondary,
+                  borderColor: colors.border.default,
+                },
           ]}
         >
           {filteredConversations.map(

@@ -31,8 +31,11 @@ const styles = StyleSheet.create({
   wideSidebar: {
     width: 360,
     flexShrink: 0,
+    minHeight: 0,
+  },
+  wideSidebarContent: {
     gap: Sizes.spacing.md,
-    alignSelf: 'flex-start',
+    paddingBottom: Sizes.spacing.xxxl,
   },
   searchContainerWide: {
     paddingVertical: Sizes.spacing.sm,

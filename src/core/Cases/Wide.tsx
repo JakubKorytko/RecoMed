@@ -33,29 +33,34 @@ function CasesWide({
 
       <View style={styles.wideShell}>
         <View style={styles.wideSidebar}>
-          <View style={styles.searchContainerWide}>
-            <SearchBar
-              value={search.query}
-              onChangeText={search.onChange}
-              placeholder={search.placeholder}
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.wideSidebarContent}
+          >
+            <View style={styles.searchContainerWide}>
+              <SearchBar
+                value={search.query}
+                onChangeText={search.onChange}
+                placeholder={search.placeholder}
+              />
+            </View>
+
+            {urgent.status !== APIStatus.loading ? (
+              <UrgentCases onPress={urgent.onPress} cases={urgent.cases} />
+            ) : null}
+
+            <TabBar
+              tabs={tabs.items}
+              activeTab={tabs.active}
+              onTabChange={tabs.onChange}
+              listOnWide
             />
-          </View>
 
-          {urgent.status !== APIStatus.loading ? (
-            <UrgentCases onPress={urgent.onPress} cases={urgent.cases} />
-          ) : null}
-
-          <TabBar
-            tabs={tabs.items}
-            activeTab={tabs.active}
-            onTabChange={tabs.onChange}
-            wrapOnWide
-          />
-
-          <QuickFilters
-            activeFilter={filter.active}
-            onFilterChange={filter.onChange}
-          />
+            <QuickFilters
+              activeFilter={filter.active}
+              onFilterChange={filter.onChange}
+            />
+          </ScrollView>
         </View>
 
         <ScrollView

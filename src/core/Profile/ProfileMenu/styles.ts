@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.lg,
   },
   sectionTitle: {
-    ...Typography.label.lg,
+    ...Typography.eyebrow,
     color: Colors.text.tertiary,
     marginBottom: Sizes.spacing.sm,
     marginLeft: Sizes.spacing.sm,

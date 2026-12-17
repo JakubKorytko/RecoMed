@@ -36,6 +36,9 @@ const styles = StyleSheet.create({
   },
   listWide: {
     marginHorizontal: 0,
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    borderRadius: 0,
   },
   sectionTitle: {
     ...Typography.eyebrow,

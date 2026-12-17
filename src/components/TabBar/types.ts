@@ -8,8 +8,7 @@ interface TabBarProps {
   tabs: Tab[];
   activeTab: string;
   onTabChange: (key: string) => void;
-  wrapOnWide?: boolean;
-  centerOnWide?: boolean;
+  listOnWide?: boolean;
 }
 
 type TabItemProps = {

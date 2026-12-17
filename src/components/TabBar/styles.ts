@@ -9,14 +9,24 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.sm,
     gap: Sizes.spacing.sm,
   },
-  wrapContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+  listContainer: {
+    gap: 2,
     paddingVertical: Sizes.spacing.sm,
-    gap: Sizes.spacing.sm,
   },
-  wrapContainerCenter: {
-    justifyContent: 'center',
+  listItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.sm,
+    borderRadius: Sizes.borderRadius.md,
+  },
+  listLabel: {
+    ...Typography.label.lg,
+    lineHeight: 18,
+  },
+  listCount: {
+    ...Typography.label.md,
   },
   tab: {
     flexDirection: 'row',

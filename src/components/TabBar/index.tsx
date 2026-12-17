@@ -3,25 +3,15 @@ import { View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import styles from './styles';
 import TabItem from './TabItem';
+import TabListItem from './TabListItem';
 import type { TabBarProps } from './types';
 
-const TabBar = ({
-  tabs,
-  activeTab,
-  onTabChange,
-  wrapOnWide,
-  centerOnWide,
-}: TabBarProps) => {
-  if (wrapOnWide) {
+const TabBar = ({ tabs, activeTab, onTabChange, listOnWide }: TabBarProps) => {
+  if (listOnWide) {
     return (
-      <View
-        style={[
-          styles.wrapContainer,
-          centerOnWide ? styles.wrapContainerCenter : null,
-        ]}
-      >
+      <View style={styles.listContainer}>
         {tabs.map((tab) => (
-          <TabItem
+          <TabListItem
             key={tab.key}
             tab={tab}
             isActive={tab.key === activeTab}

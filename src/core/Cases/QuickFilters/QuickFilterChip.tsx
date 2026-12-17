@@ -12,7 +12,7 @@ function QuickFilterChip({ filter, isActive, onPress }: QuickFilterChipProps) {
   const inactiveTextColor = isUrgentFilter
     ? colors.error
     : colors.text.secondary;
-  const iconColor = isActive ? '#FFFFFF' : inactiveTextColor;
+  const iconColor = isActive ? activeColor : inactiveTextColor;
 
   return (
     <TouchableOpacity
@@ -23,8 +23,8 @@ function QuickFilterChip({ filter, isActive, onPress }: QuickFilterChipProps) {
           borderColor: colors.border.default,
         },
         isActive && {
-          backgroundColor: activeColor,
-          borderColor: activeColor,
+          backgroundColor: activeColor + '1A',
+          borderColor: activeColor + '55',
         },
       ]}
       onPress={onPress}
@@ -34,7 +34,7 @@ function QuickFilterChip({ filter, isActive, onPress }: QuickFilterChipProps) {
         style={[
           styles.text,
           { color: inactiveTextColor },
-          isActive && { color: '#FFFFFF' },
+          isActive && { color: activeColor },
         ]}
       >
         {filter.label}

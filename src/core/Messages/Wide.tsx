@@ -26,7 +26,15 @@ function MessagesWide({
 
   return (
     <View style={styles.wideShell}>
-      <View style={styles.wideSidebar}>
+      <View
+        style={[
+          styles.wideSidebar,
+          {
+            backgroundColor: colors.background.secondary,
+            borderRightColor: colors.border.default,
+          },
+        ]}
+      >
         <ScrollView
           style={styles.wideSidebarScroll}
           showsVerticalScrollIndicator={true}
