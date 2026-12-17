@@ -10,6 +10,7 @@ import type { DiscussionDetailScreenData } from './types';
 
 function DiscussionDetailCompact({
   discussionStatus,
+  onRetry,
   bodyProps,
   scrollView,
   setScrollView,
@@ -37,6 +38,7 @@ function DiscussionDetailCompact({
         >
           <ApiStatusView
             status={discussionStatus}
+            onRetry={onRetry}
             placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
             placeholderCount={6}
           >

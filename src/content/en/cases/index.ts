@@ -106,6 +106,8 @@ const cases = {
   errorUpdating: 'Could not update comment. Please try again.',
   errorDeleting: 'Could not delete comment. Please try again.',
   comments: (count: number) => `Comments (${count})`,
+  noCommentsYet: 'No comments yet. Be the first to share your thoughts.',
+  caseShort: 'Case',
   commentPosted: 'Comment Posted',
   commentFailedTitle: 'Comment Failed',
   commentFailedMessage:

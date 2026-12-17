@@ -108,10 +108,6 @@ function CaseDetailScreen() {
     }, [revalidateCase, revalidateHistory, revalidateRecommendations]),
   );
 
-  const closeImageViewer = () => {
-    setSelectedImage(null);
-  };
-
   const actions = useCaseHeaderActions({
     id,
     caseData,
@@ -194,6 +190,9 @@ function CaseDetailScreen() {
 
   const screenData: CaseDetailScreenData = {
     caseStatus,
+    onRetry: () => {
+      void refreshCase();
+    },
     caseViewProps,
     scrollView,
     setScrollView,
@@ -214,10 +213,14 @@ function CaseDetailScreen() {
         ]}
       >
         <Header
-          title={content('cases.caseDetails')}
+          title={
+            !isWide && actions.length > 3
+              ? content('cases.caseShort')
+              : content('cases.caseDetails')
+          }
           showBack
           onBack={() => router.back()}
-          rightActions={actions}
+          rightActions={caseData ? actions : undefined}
         />
 
         {isWide ? (
@@ -229,7 +232,7 @@ function CaseDetailScreen() {
         <ImageViewerModal
           visible={selectedImage !== null}
           image={selectedImage}
-          onClose={closeImageViewer}
+          onClose={() => setSelectedImage(null)}
         />
         <ReportModal
           visible={reportTarget !== null}

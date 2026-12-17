@@ -12,6 +12,21 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.lg,
     paddingBottom: 100,
   },
+  wideStatus: {
+    padding: Sizes.spacing.lg,
+  },
+  widePlaceholderRow: {
+    flexDirection: 'row',
+    gap: Sizes.spacing.lg,
+  },
+  widePlaceholderMain: {
+    flex: 3,
+    minHeight: 420,
+  },
+  widePlaceholderSide: {
+    flex: 2,
+    minHeight: 420,
+  },
   wideBody: {
     flex: 1,
     minHeight: 0,

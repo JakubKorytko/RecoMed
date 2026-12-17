@@ -9,6 +9,7 @@ import type { CaseDetailScreenData } from './types';
 
 function CaseDetailWide({
   caseStatus,
+  onRetry,
   caseViewProps,
   scrollView,
   getScrollOffset,
@@ -26,8 +27,14 @@ function CaseDetailWide({
         <ApiStatusView
           status={caseStatus}
           viewStyle={detailWideHostFill}
-          placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
-          placeholderCount={12}
+          onRetry={onRetry}
+          placeholderContainerStyle={styles.wideStatus}
+          placeholderListStyle={styles.widePlaceholderRow}
+          placeholderCount={2}
+          placeholderSpecificStyles={{
+            0: styles.widePlaceholderMain,
+            1: styles.widePlaceholderSide,
+          }}
         >
           {caseViewProps ? <CaseDetailWideLayout {...caseViewProps} /> : null}
         </ApiStatusView>

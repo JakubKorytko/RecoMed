@@ -54,6 +54,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
+  emptyComments: {
+    ...Typography.body,
+    paddingVertical: Sizes.spacing.md,
+  },
   commentsSection: {
     marginTop: Sizes.spacing.md,
     ...layoutStyles.constrainedBlock,

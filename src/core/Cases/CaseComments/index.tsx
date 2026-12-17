@@ -120,6 +120,13 @@ function CaseComments({
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('cases.comments', countComments(caseData.comments))}
         </Text>
+        {caseData.comments.length === 0 ? (
+          <Text
+            style={[styles.emptyComments, { color: colors.text.secondary }]}
+          >
+            {content('cases.noCommentsYet')}
+          </Text>
+        ) : null}
         {caseData.comments.map((comment: APITypes.Cases.CaseComment) => (
           <CommentThread
             key={comment.id}

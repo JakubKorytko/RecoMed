@@ -108,6 +108,8 @@ const cases = {
   errorUpdating: 'Nie można zaktualizować komentarza. Spróbuj ponownie.',
   errorDeleting: 'Nie można usunąć komentarza. Spróbuj ponownie.',
   comments: (count: number) => `Komentarze (${count})`,
+  noCommentsYet: 'Brak komentarzy. Napisz pierwszy.',
+  caseShort: 'Przypadek',
   commentPosted: 'Komentarz opublikowany',
   commentFailedTitle: 'Nie udało się opublikować komentarza',
   commentFailedMessage:

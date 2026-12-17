@@ -51,6 +51,7 @@ function DiscussionDetailScreenBody() {
     value: discussion,
     status: discussionStatus,
     revalidate: revalidateDiscussion,
+    refresh: refreshDiscussion,
   } = useAPI('discussions$getDiscussionById', { discussionId: id });
   const [patchedReplies, setPatchedReplies] = useState<
     APITypes.Discussions.DiscussionReply[] | null
@@ -134,6 +135,9 @@ function DiscussionDetailScreenBody() {
 
   const screenData: DiscussionDetailScreenData = {
     discussionStatus,
+    onRetry: () => {
+      void refreshDiscussion();
+    },
     bodyProps,
     scrollView,
     setScrollView,
@@ -153,7 +157,7 @@ function DiscussionDetailScreenBody() {
         title={content('discussions.title')}
         showBack
         onBack={() => router.back()}
-        rightActions={headerActions}
+        rightActions={discussion ? headerActions : undefined}
       />
 
       {isWide ? (

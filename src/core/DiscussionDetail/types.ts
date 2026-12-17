@@ -38,6 +38,7 @@ type DiscussionDetailData = {
 
 type DiscussionDetailScreenData = {
   discussionStatus: APIStatusValue;
+  onRetry: () => void;
   bodyProps: DiscussionDetailProps | null;
   scrollView: ScrollViewRef | null;
   setScrollView: (scrollView: ScrollViewRef | null) => void;

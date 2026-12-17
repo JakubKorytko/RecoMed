@@ -10,6 +10,7 @@ import type { CaseDetailScreenData } from './types';
 
 function CaseDetailCompact({
   caseStatus,
+  onRetry,
   caseViewProps,
   scrollView,
   setScrollView,
@@ -37,6 +38,7 @@ function CaseDetailCompact({
         >
           <ApiStatusView
             status={caseStatus}
+            onRetry={onRetry}
             placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
             placeholderCount={12}
           >

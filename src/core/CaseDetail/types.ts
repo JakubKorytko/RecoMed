@@ -29,6 +29,7 @@ type CaseDetailViewProps = {
 
 type CaseDetailScreenData = {
   caseStatus: APIStatusValue;
+  onRetry: () => void;
   caseViewProps: CaseDetailViewProps | null;
   scrollView: ScrollViewRef | null;
   setScrollView: (scrollView: ScrollViewRef | null) => void;

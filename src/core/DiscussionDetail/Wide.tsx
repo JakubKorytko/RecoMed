@@ -9,6 +9,7 @@ import type { DiscussionDetailScreenData } from './types';
 
 function DiscussionDetailWide({
   discussionStatus,
+  onRetry,
   bodyProps,
   scrollView,
   getScrollOffset,
@@ -26,8 +27,14 @@ function DiscussionDetailWide({
         <ApiStatusView
           status={discussionStatus}
           viewStyle={detailWideHostFill}
-          placeholderItemStyle={{ minHeight: 100, borderRadius: 18 }}
-          placeholderCount={6}
+          onRetry={onRetry}
+          placeholderContainerStyle={styles.wideStatus}
+          placeholderListStyle={styles.widePlaceholderRow}
+          placeholderCount={2}
+          placeholderSpecificStyles={{
+            0: styles.widePlaceholderMain,
+            1: styles.widePlaceholderSide,
+          }}
         >
           {bodyProps ? <DiscussionDetailWideLayout {...bodyProps} /> : null}
         </ApiStatusView>
