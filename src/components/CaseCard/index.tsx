@@ -65,10 +65,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
       </Text>
 
       <View
-        style={[
-          styles.patientInfo,
-          { backgroundColor: colors.background.secondary, paddingLeft: 0 },
-        ]}
+        style={[styles.patientInfo, { paddingLeft: 0, paddingHorizontal: 0 }]}
       >
         <Ionicons name="person-outline" size={14} color={colors.neutral[400]} />
         <Text style={[styles.patientText, { color: colors.text.secondary }]}>
@@ -99,13 +96,7 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
 
       <View style={styles.tags}>
         {caseData.tags.slice(0, 4).map((tag, index) => (
-          <View
-            key={index}
-            style={[
-              styles.tag,
-              { backgroundColor: colors.background.secondary },
-            ]}
-          >
+          <View key={index} style={styles.tag}>
             <Text style={[styles.tagText, { color: colors.primary[400] }]}>
               #{tag}
             </Text>

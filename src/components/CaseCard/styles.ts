@@ -72,9 +72,7 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.md,
   },
   tag: {
-    paddingHorizontal: Sizes.spacing.sm,
-    paddingVertical: 2,
-    borderRadius: Sizes.borderRadius.sm,
+    paddingRight: Sizes.spacing.sm,
   },
   tagText: {
     ...Typography.body.sm,

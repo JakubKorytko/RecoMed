@@ -29,8 +29,8 @@ function InteractionCheckerCard({
         isWide ? styles.cardWide : null,
         style,
         {
-          backgroundColor: colors.primary[500] + '10',
-          borderColor: colors.primary[500] + '30',
+          backgroundColor: 'transparent',
+          borderColor: colors.border.light,
         },
       ]}
     >
@@ -38,10 +38,10 @@ function InteractionCheckerCard({
         <Ionicons
           name="git-compare-outline"
           size={24}
-          color={colors.primary[500]}
+          color={colors.primary[400]}
         />
         <View style={styles.text}>
-          <Text style={[styles.title, { color: colors.primary[400] }]}>
+          <Text style={[styles.title, { color: colors.text.primary }]}>
             {checker.title}
           </Text>
           <Text style={[styles.subtitle, { color: colors.text.secondary }]}>
@@ -53,12 +53,14 @@ function InteractionCheckerCard({
         style={[
           styles.button,
           isWide ? styles.buttonWide : null,
-          { backgroundColor: colors.primary[500] },
+          { borderColor: colors.primary[500] },
         ]}
         onPress={handlePress}
       >
-        <Text style={styles.buttonText}>{checker.button}</Text>
-        <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />
+        <Text style={[styles.buttonText, { color: colors.primary[400] }]}>
+          {checker.button}
+        </Text>
+        <Ionicons name="arrow-forward" size={18} color={colors.primary[400]} />
       </TouchableOpacity>
     </Card>
   );

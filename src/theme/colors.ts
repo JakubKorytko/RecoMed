@@ -88,26 +88,26 @@ const DarkColors = {
 
   // Background colors
   background: {
-    primary: '#0F172A',
-    secondary: '#1E293B',
-    tertiary: '#334155',
-    card: '#1E293B',
-    elevated: '#334155',
+    primary: '#0A0E13',
+    secondary: '#10161D',
+    tertiary: '#18202A',
+    card: '#10161D',
+    elevated: '#18202A',
   },
 
   // Text colors
   text: {
-    primary: '#F8FAFC',
-    secondary: '#94A3B8',
-    tertiary: '#64748B',
-    inverse: '#0F172A',
+    primary: '#F4F7FA',
+    secondary: '#9AA7B5',
+    tertiary: '#6B7885',
+    inverse: '#0A0E13',
     accent: '#0FBE9F',
   },
 
   // Border colors
   border: {
-    default: '#334155',
-    light: '#475569',
+    default: '#1B232C',
+    light: '#27313C',
     focus: '#0FBE9F',
   },
 };

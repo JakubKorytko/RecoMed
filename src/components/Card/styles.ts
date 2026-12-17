@@ -19,7 +19,7 @@ const getVariantStyle = ({ colors, variant }: CardVariantStyleArgs) => {
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: Sizes.borderRadius.lg,
+    borderRadius: Sizes.borderRadius.xl,
     padding: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.md,
   },

@@ -14,8 +14,10 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.md,
   },
   title: {
-    ...Typography.headline.sm,
-    color: Colors.text.primary,
+    ...Typography.label.sm,
+    color: Colors.text.tertiary,
+    textTransform: 'uppercase',
+    letterSpacing: 1.2,
   },
   seeAll: {
     ...Typography.label.md,

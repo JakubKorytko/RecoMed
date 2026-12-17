@@ -11,6 +11,8 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.lg,
   },
   button: {
+    flexGrow: 1,
+    justifyContent: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     gap: Sizes.spacing.sm,

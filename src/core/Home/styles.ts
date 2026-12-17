@@ -40,9 +40,8 @@ const styles = StyleSheet.create({
   },
   interactionPromoWrap: {
     marginTop: Sizes.spacing.sm,
-    alignSelf: 'center',
-    width: '100%',
-    maxWidth: 520,
+    marginHorizontal: Sizes.spacing.lg,
+    alignSelf: 'stretch',
   },
   interactionPromoCard: {
     marginBottom: 0,

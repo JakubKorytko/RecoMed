@@ -38,12 +38,12 @@ const Avatar = ({
             styles.fallback,
             getImageStyle(dimension),
             {
-              backgroundColor: colors.primary[600],
+              backgroundColor: colors.primary[500] + '26',
             },
           ]}
         >
           <Text
-            style={[styles.initials, { fontSize, color: colors.text.primary }]}
+            style={[styles.initials, { fontSize, color: colors.primary[300] }]}
           >
             {initials}
           </Text>
