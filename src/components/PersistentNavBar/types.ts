@@ -1,16 +1,19 @@
+import type { Href } from 'expo-router';
 import type { Ionicon } from '@src/types/misc';
+
+type RoutePath = Extract<Href, string>;
 
 type NavItem = {
   key: string;
   label: string;
   icon: Ionicon;
   activeIcon: Ionicon;
-  target: string;
+  target: RoutePath;
 };
 
 type FooterAction = {
   icon: Ionicon;
-  target: string;
+  target: RoutePath;
   accessibilityLabel: string;
 };
 
@@ -18,8 +21,8 @@ type PersistentNavBarProps = {
   items: NavItem[];
   activeKey: string | undefined;
   footerAction: FooterAction | null;
-  onItemPress: (target: string) => void;
-  onFooterActionPress: (target: string) => void;
+  onItemPress: (target: RoutePath) => void;
+  onFooterActionPress: (target: RoutePath) => void;
 };
 
 type NavTabPillAxis = 'horizontal' | 'vertical';
@@ -42,6 +45,7 @@ type LastAppliedVertical = { index: number; y: number; height: number };
 type LastApplied = LastAppliedHorizontal | LastAppliedVertical;
 
 export type {
+  RoutePath,
   NavItem,
   FooterAction,
   PersistentNavBarProps,

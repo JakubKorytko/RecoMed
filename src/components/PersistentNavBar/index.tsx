@@ -6,7 +6,7 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import PersistentNavBarWide from './Wide';
 import PersistentNavBarCompact from './Compact';
-import type { NavItem, FooterAction } from './types';
+import type { NavItem, FooterAction, RoutePath } from './types';
 
 function normalizePathname(pathname: string) {
   const normalized = pathname.replace('/(tabs)', '');
@@ -133,13 +133,13 @@ function PersistentNavBar() {
 
   const footerAction = activeAction ?? null;
 
-  const onItemPress = (target: string) => {
+  const onItemPress = (target: RoutePath) => {
     if (normalizedPathname !== target) {
       router.replace(target);
     }
   };
 
-  const onFooterActionPress = (target: string) => {
+  const onFooterActionPress = (target: RoutePath) => {
     if (target === '/messages?compose=1') {
       router.push(
         {

@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from 'react';
-import { useGlobalSearchParams, usePathname } from 'expo-router';
+import { useGlobalSearchParams, usePathname, type Href } from 'expo-router';
 import { useAppRouter } from '@navigation';
 import type { KeepFetchedDataOption } from '@api';
 import type {
@@ -24,10 +24,8 @@ function NotificationsDrawerProvider({
     keepFetchedData: KeepFetchedDataOption = true,
   ) => {
     router.replace(
-      {
-        pathname: pathname,
-        params: nextParams,
-      },
+      // usePathname() is a plain string, typed routes only know the literal paths
+      { pathname, params: nextParams } as Href,
       { keepFetchedData },
     );
   };
