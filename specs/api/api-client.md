@@ -112,12 +112,12 @@ Use this in screens that need dedicated empty/error UI for deleted or blocked co
 
 ## Testing API hooks
 
-There is no Jest harness wired to components yet. Unit tests today are small `*.spec.ts` files run manually or via a future test runner.
+There is no Jest harness wired to components yet. Unit tests today are small `*.test.ts` files run manually or via a future test runner.
 
 To test logic that calls the API:
 
 1. Mock `callAPI` at the module boundary (`jest.mock('@api', () => ({ callAPI: jest.fn(), ... }))` when Jest is added).
-2. Or extract pure helpers (see `profileCompletionGuard.spec.ts`, `route.spec.ts`) and test those without mocking fetch.
+2. Or extract pure helpers (see `profileCompletionGuard.test.ts`, `route.test.ts`) and test those without mocking fetch.
 3. For hook integration tests, prefer testing the fetch layer (`callAPI/index.ts`) and transformers in isolation.
 
 Manual verification: run **RecoMedAPI** locally, refer to **RecoMedAPI** docs, use Swagger (e.g. `/api/docs/` on the running server), and exercise flows in the app with Metro network logging (`callAPI` logs each request in development).

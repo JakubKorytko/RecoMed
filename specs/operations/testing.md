@@ -8,18 +8,18 @@ Jest with the `jest-expo` preset and React Native Testing Library. Run everythin
 npm test
 ```
 
-Specs live beside the source files as `*.spec.ts(x)`:
+Tests live beside the source files as `*.test.ts(x)`:
 
 | File | What it covers |
 |------|----------------|
-| `src/demo/session.spec.ts` | Demo entry, sandbox header, registration, error messages |
-| `src/demo/DemoButtons.spec.tsx` | Demo buttons on the login screen |
-| `src/api/helpers/authSession.spec.ts` | Stored auth token, with the demo sandbox prefix |
-| `src/components/AuthGate/*.spec.ts(x)` | Auth redirects and profile completion rules |
-| `src/core/InteractionChecker/InteractionResults/index.spec.tsx` | Missing data never reads as "no interactions" |
-| `src/core/CaseNew/Context/state.spec.ts` | New-case form state reducer |
-| `src/core/Notifications/route.spec.ts` | Notification routing and unread count |
-| `src/utils/*.spec.ts` | Role gates and feature flags |
+| `src/demo/session.test.ts` | Demo entry, sandbox header, registration, error messages |
+| `src/demo/DemoButtons.test.tsx` | Demo buttons on the login screen |
+| `src/api/helpers/authSession.test.ts` | Stored auth token, with the demo sandbox prefix |
+| `src/components/AuthGate/*.test.ts(x)` | Auth redirects and profile completion rules |
+| `src/core/InteractionChecker/InteractionResults/index.test.tsx` | Missing data never reads as "no interactions" |
+| `src/core/CaseNew/Context/state.test.ts` | New-case form state reducer |
+| `src/core/Notifications/route.test.ts` | Notification routing and unread count |
+| `src/utils/*.test.ts` | Role gates and feature flags |
 
 `jest-expo` is pinned to 57.0.4 because later releases require a newer React Native than the app uses.
 
