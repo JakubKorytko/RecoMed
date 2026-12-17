@@ -1,6 +1,7 @@
 import React, { createContext, useContext } from 'react';
-import { useGlobalSearchParams, usePathname, type Href } from 'expo-router';
+import { useGlobalSearchParams, usePathname } from 'expo-router';
 import { useAppRouter } from '@navigation';
+import type { Href } from 'expo-router';
 import type { KeepFetchedDataOption } from '@api';
 import type {
   NotificationsDrawerContextValue,
