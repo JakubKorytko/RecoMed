@@ -62,6 +62,7 @@ const common = {
   offlineTitle: 'No Connection',
   offlineMessage:
     'You are offline right now. Please check your connection and try again.',
+  retry: 'Retry',
   requestFailedTitle: 'Could Not Load',
   requestFailedMessage:
     'Something went wrong while loading this content. Please try again.',

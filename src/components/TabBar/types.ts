@@ -1,7 +1,7 @@
 interface Tab {
   key: string;
   label: string;
-  count?: number;
+  count?: number | string;
 }
 
 interface TabBarProps {

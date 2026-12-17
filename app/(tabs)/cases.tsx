@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { useAppRouter } from '@navigation';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { useAPI, useRevalidateOnFocus } from '@api';
+import { APIStatus, useAPI, useRevalidateOnFocus } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
@@ -121,6 +121,8 @@ function CasesScreen() {
     visibleCases = doctorQueueCases;
   }
 
+  const casesLoaded = casesStatus === APIStatus.success;
+
   const tabBarTabs = tabs.map(([key, label]) => {
     let count: number;
     if (key === 'all') {
@@ -130,7 +132,7 @@ function CasesScreen() {
     } else {
       count = cases.filter((c) => c.status === key).length;
     }
-    return { key, label, count };
+    return { key, label, count: casesLoaded ? count : '-' };
   });
 
   const onFilterChange = (nextFilter: SortFilter) => {
@@ -143,7 +145,9 @@ function CasesScreen() {
   const layoutProps: CasesScreenData = {
     header: {
       title: content('cases.medicalCases'),
-      subtitle: content('cases.sharedCases', cases.length),
+      subtitle: casesLoaded
+        ? content('cases.sharedCases', cases.length)
+        : undefined,
     },
     search: {
       placeholder: content('cases.searchPlaceholder'),
@@ -158,6 +162,12 @@ function CasesScreen() {
       onCasePress: handleCasePress,
       canCreateCase: userCanCreateCase,
       currentUserId: currentUser?.id,
+      onRetry: () => {
+        void onRefresh();
+      },
+      activeTabLabel: tabs.find(([key]) => key === activeTab)?.[1],
+      onClearSearch: () => setSearchQuery(''),
+      onShowAll: () => setActiveTab('all'),
     },
     urgent: {
       status: urgentCasesStatus,

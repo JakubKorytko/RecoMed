@@ -43,7 +43,11 @@ function ProfileScreen() {
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const showExtendedProfile = shouldShowVerificationSection();
-  const { value: stats, status: statsStatus } = useAPI('stats$getUserStats', {
+  const {
+    value: stats,
+    status: statsStatus,
+    revalidate: revalidateStats,
+  } = useAPI('stats$getUserStats', {
     weak: true,
     userId: currentUser?.id.toString(),
   });
@@ -157,6 +161,9 @@ function ProfileScreen() {
       status: userStatus,
       stats: stats ?? null,
       statsStatus,
+      onRetryStats: () => {
+        void revalidateStats();
+      },
       showExtendedProfile,
     },
     settings: {

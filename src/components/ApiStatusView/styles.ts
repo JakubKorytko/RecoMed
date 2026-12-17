@@ -49,16 +49,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  statusOverlay: {
-    ...StyleSheet.absoluteFill,
+  messageCard: {
+    width: '100%',
     alignItems: 'center',
-    justifyContent: 'center',
-    padding: Sizes.spacing.md,
-  },
-  statusContent: {
-    alignItems: 'center',
-    justifyContent: 'center',
     gap: Sizes.spacing.xs,
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.xl,
+    padding: Sizes.spacing.xl,
+  },
+  retryButton: {
+    marginTop: Sizes.spacing.md,
+    alignSelf: 'center',
   },
   statusTitle: {
     textAlign: 'center',

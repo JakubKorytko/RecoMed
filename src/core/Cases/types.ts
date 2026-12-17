@@ -4,7 +4,7 @@ import type { Tab } from '@components/TabBar/types';
 import type { SortFilter } from '@src/types/filters';
 
 export type CasesScreenData = {
-  header: { title: string; subtitle: string };
+  header: { title: string; subtitle?: string };
   search: {
     placeholder: string;
     query: string;
@@ -22,6 +22,10 @@ export type CasesScreenData = {
     onCasePress: (caseData: APITypes.Cases.MedicalCaseListItem) => void;
     canCreateCase: boolean;
     currentUserId?: number;
+    onRetry: () => void;
+    activeTabLabel?: string;
+    onClearSearch: () => void;
+    onShowAll: () => void;
   };
   urgent: {
     status: APIStatusValue;

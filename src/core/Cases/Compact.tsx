@@ -71,6 +71,7 @@ function CasesCompact({
 
         <ApiStatusView
           status={list.status}
+          onRetry={list.onRetry}
           placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
           placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
           placeholderCount={3}
@@ -83,6 +84,9 @@ function CasesCompact({
             cases={list.cases}
             canCreateCase={list.canCreateCase}
             currentUserId={list.currentUserId}
+            activeTabLabel={list.activeTabLabel}
+            onClearSearch={list.onClearSearch}
+            onShowAll={list.onShowAll}
           />
         </ApiStatusView>
       </ScrollView>

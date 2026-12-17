@@ -17,6 +17,9 @@ type CasesListProps = {
   activeTab: string;
   canCreateCase?: boolean;
   currentUserId?: number;
+  activeTabLabel?: string;
+  onClearSearch?: () => void;
+  onShowAll?: () => void;
 };
 
 export type { CasesListProps, GetFilteredCasesArgs };

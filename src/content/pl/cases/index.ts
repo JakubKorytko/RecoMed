@@ -78,7 +78,12 @@ const cases = {
   posted: 'Opublikowany',
   urgentLabel: 'PILNE',
   noCasesFound: 'Nie znaleziono przypadków',
+  noMatchesFor: (query: string) => `Nic nie pasuje do "${query}"`,
   tryAdjustingSearch: 'Spróbuj dostosować swoje wyszukiwanie',
+  clearSearch: 'Wyczyść wyszukiwanie',
+  noCasesInStatus: (status: string) => `Brak przypadków w statusie "${status}"`,
+  noCasesInStatusHint: 'Żaden przypadek nie ma teraz tego statusu',
+  showAllCases: 'Pokaż wszystkie przypadki',
   shareCaseToGetInsights:
     'Udostępnij przypadek, aby uzyskać opinie od społeczności',
   shareNewCase: 'Udostępnij nowy przypadek',

@@ -80,6 +80,7 @@ function CasesWide({
         >
           <ApiStatusView
             status={list.status}
+            onRetry={list.onRetry}
             placeholderItemStyle={{ minHeight: 190, borderRadius: 18 }}
             placeholderContainerStyle={{
               paddingHorizontal: 0,
@@ -95,6 +96,9 @@ function CasesWide({
               cases={list.cases}
               canCreateCase={list.canCreateCase}
               currentUserId={list.currentUserId}
+              activeTabLabel={list.activeTabLabel}
+              onClearSearch={list.onClearSearch}
+              onShowAll={list.onShowAll}
             />
           </ApiStatusView>
         </ScrollView>

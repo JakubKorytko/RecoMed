@@ -48,6 +48,7 @@ function ProfileWide({
             </ApiStatusView>
             <ApiStatusView
               status={account.user ? account.statsStatus : account.status}
+              onRetry={account.onRetryStats}
               placeholderItemStyle={{ minHeight: 96, borderRadius: 18 }}
               placeholderContainerStyle={{ paddingHorizontal: 16 }}
             >

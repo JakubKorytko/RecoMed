@@ -63,6 +63,7 @@ const common = {
   offlineTitle: 'Brak połączenia',
   offlineMessage:
     'Jesteś teraz offline. Sprawdź połączenie i spróbuj ponownie.',
+  retry: 'Spróbuj ponownie',
   requestFailedTitle: 'Nie udało się wczytać',
   requestFailedMessage:
     'Coś poszło nie tak podczas wczytywania tej treści. Spróbuj ponownie.',

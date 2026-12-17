@@ -5,6 +5,7 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { APIStatus, DataPreserve } from '@api';
 import { useTheme } from '@src/context/ThemeContext';
 import { useDevSettings } from '@src/context/DevSettings';
+import Button from '@components/Button';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { ApiStatusViewProps } from './types';
@@ -20,6 +21,7 @@ const ApiStatusView = ({
   placeholderBarColor,
   placeholderSpecificStyles,
   viewStyle,
+  onRetry,
 }: ApiStatusViewProps) => {
   const { colors } = useTheme();
   const { content } = useContent();
@@ -89,7 +91,12 @@ const ApiStatusView = ({
   const overlayState = getOverlayState();
   const showChildren = status === APIStatus.success;
   const showNull = status === APIStatus.idle;
-  const showPlaceholder = !showChildren && !showNull;
+  const showPlaceholder = !showChildren && !showNull && overlayState === null;
+  const canRetry =
+    onRetry !== undefined &&
+    (status === APIStatus.offline ||
+      status === APIStatus.failed ||
+      status === APIStatus.fatal);
   const [hasShownLoading, setHasShownLoading] = useState(
     status === APIStatus.loading,
   );
@@ -111,6 +118,43 @@ const ApiStatusView = ({
         </Animated.View>
       )}
       {showNull && null}
+      {!showChildren && !showNull && overlayState ? (
+        <View style={[styles.container, placeholderContainerStyle]}>
+          <View
+            style={[
+              styles.messageCard,
+              {
+                backgroundColor: colors.background.secondary,
+                borderColor: colors.border.default,
+              },
+            ]}
+          >
+            <Ionicons
+              name={overlayState.icon}
+              size={32}
+              color={colors.text.tertiary}
+            />
+            <Text style={[styles.statusTitle, { color: colors.text.primary }]}>
+              {overlayState.title}
+            </Text>
+            <Text
+              style={[styles.statusMessage, { color: colors.text.secondary }]}
+            >
+              {overlayState.message}
+            </Text>
+            {canRetry ? (
+              <Button
+                title={content('common.retry')}
+                onPress={() => {
+                  onRetry();
+                }}
+                variant="outline"
+                style={styles.retryButton}
+              />
+            ) : null}
+          </View>
+        </View>
+      ) : null}
       {showPlaceholder && (
         <View style={[styles.container, placeholderContainerStyle]}>
           <View style={styles.placeholderStack}>
@@ -173,30 +217,6 @@ const ApiStatusView = ({
                 </Animated.View>
               ))}
             </View>
-            {overlayState ? (
-              <View style={styles.statusOverlay} pointerEvents="none">
-                <View style={styles.statusContent}>
-                  <Ionicons
-                    name={overlayState.icon}
-                    size={34}
-                    color={colors.text.tertiary}
-                  />
-                  <Text
-                    style={[styles.statusTitle, { color: colors.text.primary }]}
-                  >
-                    {overlayState.title}
-                  </Text>
-                  <Text
-                    style={[
-                      styles.statusMessage,
-                      { color: colors.text.secondary },
-                    ]}
-                  >
-                    {overlayState.message}
-                  </Text>
-                </View>
-              </View>
-            ) : null}
           </View>
         </View>
       )}

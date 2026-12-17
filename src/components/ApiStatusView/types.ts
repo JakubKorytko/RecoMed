@@ -13,6 +13,7 @@ type ApiStatusViewProps = {
   placeholderBarColor?: string;
   placeholderSpecificStyles?: Record<number, StyleProp<ViewStyle>>;
   viewStyle?: StyleProp<ViewStyle>;
+  onRetry?: () => void;
 };
 
 export type { ApiStatusViewProps };
