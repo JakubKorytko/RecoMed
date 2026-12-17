@@ -20,11 +20,12 @@ const demo = {
   newPassword: 'Nowe hasło',
   next: 'Dalej',
   setPassword: 'Ustaw nowe hasło',
-  full: 'Demo jest pełne, spróbuj później.',
-  rateLimited: 'Za dużo nowych sesji demo, spróbuj później.',
-  recoveryWrong: 'Zła nazwa użytkownika albo odpowiedź odzyskiwania.',
-  sessionMissing: 'Sesja demo wygasła. Wejdź do demo jeszcze raz.',
-  tooManyAttempts: 'Za dużo prób, spróbuj później.',
+  full: 'Za dużo osób korzysta teraz z demo. Spróbuj za chwilę.',
+  rateLimited: 'Za dużo nowych sesji z Twojego adresu. Spróbuj później.',
+  recoveryWrong:
+    'Zła nazwa użytkownika, kod odzyskiwania albo odpowiedź na pytanie.',
+  sessionMissing: 'Sesja demo wygasła. Zacznij od nowa na ekranie logowania.',
+  tooManyAttempts: 'Za dużo prób. Spróbuj ponownie później.',
 };
 
 export default demo;
