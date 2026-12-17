@@ -12,8 +12,8 @@ function CasePatientInfo({ age, gender }: CasePatientInfoProps) {
   const { content } = useContent();
 
   return (
-    <Card style={styles.card}>
-      <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+    <Card style={styles.card} variant="flat">
+      <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
         {content('cases.patientInformation')}
       </Text>
       <View style={styles.grid}>

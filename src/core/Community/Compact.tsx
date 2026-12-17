@@ -60,8 +60,15 @@ function CommunityCompact({
         <View style={styles.physiciansCtaContainer}>
           <Button
             title={content('community.searchPhysicians')}
+            variant="outline"
             onPress={physicians.openAll}
-            icon={<Ionicons name="medical-outline" size={16} color="#FFFFFF" />}
+            icon={
+              <Ionicons
+                name="medical-outline"
+                size={16}
+                color={colors.primary[400]}
+              />
+            }
             iconPosition="left"
             fullWidth
           />

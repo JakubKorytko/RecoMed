@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.md,
   },
   title: {
-    ...Typography.title.md,
+    ...Typography.eyebrow,
   },
   actionText: {
     ...Typography.label.md,

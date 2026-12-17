@@ -11,8 +11,8 @@ function CaseProposedTreatment({ treatment }: CaseProposedTreatmentProps) {
   const { content } = useContent();
 
   return (
-    <Card style={styles.card}>
-      <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+    <Card style={styles.card} variant="flat">
+      <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
         {content('cases.proposedTreatment')}
       </Text>
       <Text style={[styles.text, { color: colors.text.secondary }]}>

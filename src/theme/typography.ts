@@ -136,6 +136,15 @@ const Typography = {
     },
   },
 
+  // Small uppercase section label
+  eyebrow: {
+    fontFamily: fonts.semibold,
+    fontSize: 11,
+    lineHeight: 16,
+    letterSpacing: 1.2,
+    textTransform: 'uppercase' as const,
+  },
+
   // Monospace for medical codes, IDs
   mono: {
     fontFamily: monoFontFamily,

@@ -6,8 +6,8 @@ import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   sectionTitle: {
-    ...Typography.title.md,
-    color: Colors.text.primary,
+    ...Typography.eyebrow,
+    color: Colors.text.tertiary,
     marginBottom: Sizes.spacing.md,
   },
   replyingToBar: {

@@ -6,6 +6,15 @@ const getVariantStyle = ({ colors, variant }: CardVariantStyleArgs) => {
   switch (variant) {
     case 'elevated':
       return { ...Sizes.shadows.md, borderWidth: 0 };
+    case 'flat':
+      return {
+        backgroundColor: 'transparent',
+        borderWidth: 0,
+        borderRadius: 0,
+        paddingHorizontal: 0,
+        borderBottomWidth: 1,
+        borderBottomColor: colors.border.default,
+      };
     case 'outlined':
       return {
         backgroundColor: 'transparent',

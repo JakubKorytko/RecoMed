@@ -38,8 +38,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 0,
   },
   sectionTitle: {
-    ...Typography.title.lg,
-    color: Colors.text.primary,
+    ...Typography.eyebrow,
+    color: Colors.text.tertiary,
     paddingHorizontal: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.md,
   },

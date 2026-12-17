@@ -41,7 +41,7 @@ function CommunityDiscussions({
   return (
     <View style={styles.discussionsSection}>
       <View style={styles.sectionHeader}>
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {activeTab === 'all'
             ? content('discussions.allDiscussions')
             : categories[activeTab]}

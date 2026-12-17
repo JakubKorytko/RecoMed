@@ -25,8 +25,8 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.md,
   },
   sectionTitle: {
-    ...Typography.title.lg,
-    color: Colors.text.primary,
+    ...Typography.eyebrow,
+    color: Colors.text.tertiary,
   },
 });
 

@@ -40,9 +40,14 @@ function CommunityWide({
           <View style={styles.physiciansCtaContainerWide}>
             <Button
               title={content('community.searchPhysicians')}
+              variant="outline"
               onPress={physicians.openAll}
               icon={
-                <Ionicons name="medical-outline" size={16} color="#FFFFFF" />
+                <Ionicons
+                  name="medical-outline"
+                  size={16}
+                  color={colors.primary[400]}
+                />
               }
               iconPosition="left"
               fullWidth

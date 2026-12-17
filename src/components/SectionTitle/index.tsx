@@ -14,7 +14,7 @@ const SectionTitle = ({
 
   return (
     <View style={[styles.container, containerStyle]}>
-      <Text style={[styles.title, { color: colors.text.primary }]}>
+      <Text style={[styles.title, { color: colors.text.tertiary }]}>
         {title}
       </Text>
       {actionText && onAction && (

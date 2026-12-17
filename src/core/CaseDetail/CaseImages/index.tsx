@@ -18,8 +18,8 @@ function CaseImages({ images, onImagePress }: CaseImagesProps) {
   }
 
   return (
-    <Card style={styles.card}>
-      <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+    <Card style={styles.card} variant="flat">
+      <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
         {content('cases.medicalImages', images.length)}
       </Text>
       <ScrollView

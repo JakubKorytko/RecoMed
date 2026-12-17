@@ -11,8 +11,8 @@ function CaseSymptoms({ symptoms }: CaseSymptomsProps) {
   const { content } = useContent();
 
   return (
-    <Card style={styles.card}>
-      <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+    <Card style={styles.card} variant="flat">
+      <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
         {content('cases.presentingSymptoms')}
       </Text>
       <View style={styles.list}>

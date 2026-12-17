@@ -16,8 +16,8 @@ function CaseMedications({ medications }: CaseMedicationsProps) {
   }
 
   return (
-    <Card style={styles.card}>
-      <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+    <Card style={styles.card} variant="flat">
+      <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
         {content('cases.currentMedications')}
       </Text>
       {medications.map((med, index) => (

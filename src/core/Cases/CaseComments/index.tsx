@@ -117,7 +117,7 @@ function CaseComments({
   return (
     <>
       <View style={styles.commentsSection}>
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('cases.comments', countComments(caseData.comments))}
         </Text>
         {caseData.comments.map((comment: APITypes.Cases.CaseComment) => (
