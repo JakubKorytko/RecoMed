@@ -17,6 +17,9 @@ const styles = StyleSheet.create({
   },
   contentInnerWide: {
     flex: 1,
+    width: '100%',
+    maxWidth: 1320,
+    alignSelf: 'center',
     paddingHorizontal: Sizes.spacing.xxxl,
     paddingTop: Sizes.spacing.xl,
     minHeight: 0,

@@ -4,6 +4,9 @@ import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   inputContainer: {
+    width: '100%',
+    maxWidth: 900,
+    alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'flex-end',
     padding: Sizes.spacing.md,

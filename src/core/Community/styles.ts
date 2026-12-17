@@ -45,6 +45,9 @@ const styles = StyleSheet.create({
   },
   wideShell: {
     flex: 1,
+    width: '100%',
+    maxWidth: 1320,
+    alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'stretch',
     minHeight: 0,
@@ -80,6 +83,7 @@ const styles = StyleSheet.create({
     minHeight: 0,
   },
   wideScrollContent: {
+    maxWidth: 820,
     paddingBottom: Sizes.spacing.xxxl,
   },
   fab: {
