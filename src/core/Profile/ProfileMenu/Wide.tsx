@@ -185,7 +185,7 @@ function ProfileMenuWide({
         </Card>
       </View>
 
-      {values.env === 'development' && <DevSettings isWideLayout />}
+      {values.env === 'development' && <DevSettings />}
 
       <View style={styles.section}>
         <Card style={styles.card}>
