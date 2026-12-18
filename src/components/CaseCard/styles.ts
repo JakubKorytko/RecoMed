@@ -4,6 +4,15 @@ import Typography from '@src/theme/typography';
 import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
+  urgentAccent: {
+    position: 'absolute',
+    left: 0,
+    top: Sizes.spacing.lg,
+    bottom: Sizes.spacing.lg,
+    width: 3,
+    borderTopRightRadius: 2,
+    borderBottomRightRadius: 2,
+  },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',

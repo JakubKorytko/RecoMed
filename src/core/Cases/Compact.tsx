@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { RefreshControl, TouchableOpacity, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
@@ -12,6 +12,8 @@ import Sizes from '@src/theme/sizes';
 import CasesList from '#app/Cases/CasesList';
 import QuickFilters from '#app/Cases/QuickFilters';
 import UrgentCases from '#app/Cases/UrgentCases';
+import Fab from '@components/Fab';
+import useHideOnScroll from '@src/hooks/useHideOnScroll';
 import styles from './styles';
 import type { CasesScreenData } from './types';
 
@@ -26,6 +28,7 @@ function CasesCompact({
   onCreateCase,
 }: CasesScreenData) {
   const { colors } = useTheme();
+  const fab = useHideOnScroll();
 
   return (
     <View
@@ -34,6 +37,7 @@ function CasesCompact({
       <Header title={header.title} subtitle={header.subtitle} />
 
       <ScrollView
+        onScroll={fab.onScroll}
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         refreshControl={
@@ -92,18 +96,9 @@ function CasesCompact({
       </ScrollView>
 
       {list.canCreateCase ? (
-        <TouchableOpacity
-          style={[
-            styles.fab,
-            {
-              backgroundColor: colors.primary[500],
-              shadowColor: colors.primary[500],
-            },
-          ]}
-          onPress={onCreateCase}
-        >
+        <Fab onPress={onCreateCase} animatedStyle={fab.style}>
           <Ionicons name="add" size={28} color="#FFFFFF" />
-        </TouchableOpacity>
+        </Fab>
       ) : null}
     </View>
   );

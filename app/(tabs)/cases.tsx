@@ -9,6 +9,7 @@ import canCreateMedicalCase from '@src/utils/userCapabilities';
 import CasesCompact from '#app/Cases/Compact';
 import CasesWide from '#app/Cases/Wide';
 import useOnChange from '@src/hooks/useOnChange';
+import useCountUp from '@src/hooks/useCountUp';
 import type { APITypes } from '@api';
 import type { SortFilter } from '@src/types/filters';
 import type { CasesScreenData } from '#app/Cases/types';
@@ -122,6 +123,7 @@ function CasesScreen() {
   }
 
   const casesLoaded = casesStatus === APIStatus.success;
+  const sharedCount = useCountUp(cases.length, 'cases-shared');
 
   const tabBarTabs = tabs.map(([key, label]) => {
     let count: number;
@@ -146,7 +148,7 @@ function CasesScreen() {
     header: {
       title: content('cases.medicalCases'),
       subtitle: casesLoaded
-        ? content('cases.sharedCases', cases.length)
+        ? content('cases.sharedCases', sharedCount)
         : undefined,
     },
     search: {

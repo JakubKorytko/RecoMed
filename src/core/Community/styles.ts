@@ -2,8 +2,6 @@ import { StyleSheet } from 'react-native';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
-import { fabBaseStyle } from '#app/shared/fabStyles';
-import withAlpha from '@src/theme/withAlpha';
 
 const styles = StyleSheet.create({
   scrollView: {
@@ -97,24 +95,9 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 0,
   },
-  fab: {
-    ...fabBaseStyle,
-    boxShadow: `0px 4px 8px 0px ${withAlpha(Colors.primary[500], 'intense')}`,
-  },
-  fabInner: {
-    width: '100%',
-    height: '100%',
-    borderRadius: 30,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   wideScrollWrap: {
     flex: 1,
     minHeight: 0,
-  },
-  fabWide: {
-    left: Sizes.spacing.xxxl,
-    right: 'auto',
   },
 });
 

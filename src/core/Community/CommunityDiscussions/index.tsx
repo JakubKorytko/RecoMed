@@ -1,12 +1,6 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useState } from 'react';
-import Animated, {
-  FadeIn,
-  FadeInDown,
-  FadeOut,
-  LinearTransition,
-} from 'react-native-reanimated';
+import { useState } from 'react';
 import { useAppRouter } from '@navigation';
 import DiscussionCard from '@components/DiscussionCard';
 import EmptyState from '@components/EmptyState';
@@ -14,24 +8,14 @@ import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import refs from '@src/refs';
+import AnimatedListItem from '@components/AnimatedListItem';
+import useCascadeOnce from '@src/hooks/useCascadeOnce';
 import styles from './styles';
 import { getFilteredDiscussions } from './helpers';
 import getEmptyState from './getEmptyState';
 import type { APITypes } from '@api';
 import type { DiscussionSortFilter } from '@src/types/filters';
 import type { CommunityDiscussionsProps } from './types';
-
-/** Set once the list has played its entrance cascade in this session. */
-let cascadePlayed = false;
-const CASCADE_CARDS = 5;
-const CASCADE_STEP_MS = 70;
-
-function getEntering(playCascade: boolean, index: number) {
-  if (playCascade && index < CASCADE_CARDS) {
-    return FadeInDown.delay(index * CASCADE_STEP_MS).duration(320);
-  }
-  return FadeIn.duration(200);
-}
 
 function CommunityDiscussions({
   discussions,
@@ -44,11 +28,7 @@ function CommunityDiscussions({
   const [sortBy, setSortBy] = useState<DiscussionSortFilter>('latest');
   const { content, contentGroup } = useContent();
   const { showModal } = useModal();
-  const [playCascade] = useState(!cascadePlayed);
-
-  useEffect(() => {
-    cascadePlayed = true;
-  }, []);
+  const cascade = useCascadeOnce('community-discussions');
   const categories = contentGroup('discussions.categories');
   const sortByLabels = contentGroup('discussions.sortBy');
 
@@ -120,17 +100,16 @@ function CommunityDiscussions({
             discussion: APITypes.Discussions.DiscussionListItem,
             index: number,
           ) => (
-            <Animated.View
+            <AnimatedListItem
               key={discussion.id}
-              entering={getEntering(playCascade, index)}
-              exiting={FadeOut.duration(120)}
-              layout={LinearTransition.duration(260)}
+              index={index}
+              cascade={cascade}
             >
               <DiscussionCard
                 discussion={discussion}
                 onPress={() => handleDiscussionPress(discussion)}
               />
-            </Animated.View>
+            </AnimatedListItem>
           ),
         )
       )}

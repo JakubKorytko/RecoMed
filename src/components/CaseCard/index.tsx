@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useTheme } from '@src/context/ThemeContext';
 import { capitalize, formatDateAndTime } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
@@ -11,6 +12,25 @@ import { getCaseCommentCount, getCaseImageCount } from '@src/utils/listMetrics';
 import styles from './styles';
 import { getStatusColors } from './helpers';
 import type { CaseCardProps } from './types';
+import type { ViewStyle } from 'react-native';
+
+const ACCENT_IN: ViewStyle = {
+  animationName: { from: { opacity: 0 }, to: { opacity: 1 } },
+  animationDuration: '500ms',
+  animationDelay: '350ms',
+  animationFillMode: 'backwards',
+};
+
+const BADGE_FLASH: ViewStyle = {
+  animationName: {
+    '0%': { transform: [{ scale: 1 }] },
+    '40%': { transform: [{ scale: 1.2 }] },
+    '100%': { transform: [{ scale: 1 }] },
+  },
+  animationDuration: '600ms',
+  animationDelay: '450ms',
+  animationIterationCount: 1,
+};
 
 const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
   const { colors } = useTheme();
@@ -23,6 +43,16 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
 
   return (
     <Card onPress={onPress} variant="default">
+      {caseData.isUrgent && (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            styles.urgentAccent,
+            { backgroundColor: colors.error },
+            ACCENT_IN,
+          ]}
+        />
+      )}
       <View style={styles.header}>
         <View style={styles.authorInfo}>
           <Avatar
@@ -46,7 +76,9 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
         </View>
         <View style={styles.badges}>
           {caseData.isUrgent && (
-            <Badge label="URGENT" variant="error" size="sm" />
+            <Animated.View style={BADGE_FLASH}>
+              <Badge label="URGENT" variant="error" size="sm" />
+            </Animated.View>
           )}
         </View>
       </View>

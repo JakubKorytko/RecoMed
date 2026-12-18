@@ -1,8 +1,6 @@
 import { StyleSheet } from 'react-native';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
-import { fabBaseStyle } from '#app/shared/fabStyles';
-import withAlpha from '@src/theme/withAlpha';
 
 const styles = StyleSheet.create({
   container: {
@@ -51,10 +49,6 @@ const styles = StyleSheet.create({
   wideScrollContent: {
     maxWidth: 820,
     paddingBottom: Sizes.spacing.xxxl,
-  },
-  fab: {
-    ...fabBaseStyle,
-    boxShadow: `0px 4px 8px 0px ${withAlpha(Colors.primary[500], 'intense')}`,
   },
 });
 

@@ -1,12 +1,11 @@
 import React, { useRef } from 'react';
 import { RefreshControl, View } from 'react-native';
-import Animated from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import ApiStatusGroup from '@components/ApiStatusGroup';
 import Button from '@components/Button';
-import Interactive from '@components/Interactive';
+import Fab from '@components/Fab';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
 import { useTheme } from '@src/context/ThemeContext';
@@ -131,24 +130,9 @@ function CommunityCompact({
 
       <NewDiscussionsPill count={newDiscussions.count} onPress={showNew} />
 
-      <Animated.View
-        style={[
-          styles.fab,
-          {
-            backgroundColor: colors.primary[500],
-            shadowColor: colors.primary[500],
-          },
-          fab.style,
-        ]}
-      >
-        <Interactive
-          style={styles.fabInner}
-          pressedScale={0.92}
-          onPress={openNewDiscussion}
-        >
-          <Ionicons name="add" size={28} color={colors.text.primary} />
-        </Interactive>
-      </Animated.View>
+      <Fab onPress={openNewDiscussion} animatedStyle={fab.style}>
+        <Ionicons name="add" size={28} color={colors.text.primary} />
+      </Fab>
     </View>
   );
 }
