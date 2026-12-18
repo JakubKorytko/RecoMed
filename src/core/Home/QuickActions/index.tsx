@@ -1,8 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { QuickActionsProps } from './types';
 
@@ -40,16 +42,20 @@ function QuickActions({
   return (
     <View style={styles.container}>
       {actions.map((action, index) => (
-        <TouchableOpacity
+        <Interactive
           key={index}
           style={[styles.button, { borderColor: colors.border.default }]}
+          hoverStyle={{
+            borderColor: withAlpha(colors.primary[500], 'intense'),
+            backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          }}
           onPress={action.onPress}
         >
           <Ionicons name={action.icon} size={18} color={colors.primary[400]} />
           <Text style={[styles.text, { color: colors.text.primary }]}>
             {action.label}
           </Text>
-        </TouchableOpacity>
+        </Interactive>
       ))}
     </View>
   );

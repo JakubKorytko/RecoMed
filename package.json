@@ -110,6 +110,7 @@
   },
   "jest": {
     "preset": "jest-expo",
+    "setupFiles": ["<rootDir>/jest.setup.js"],
     "moduleNameMapper": {
       "^@src/(.*)$": "<rootDir>/src/$1",
       "^@app/(.*)$": "<rootDir>/app/$1",

@@ -1,13 +1,21 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useAppRouter } from '@navigation';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useContent } from '@src/context/ContentContext';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { InteractionCheckerCardProps } from './types';
+
+const ARROW_TRANSITION = {
+  transitionProperty: 'transform',
+  transitionDuration: 150,
+} as const;
 
 function InteractionCheckerCard({
   onPress,
@@ -49,19 +57,37 @@ function InteractionCheckerCard({
           </Text>
         </View>
       </View>
-      <TouchableOpacity
+      <Interactive
         style={[
           styles.button,
           isWide ? styles.buttonWide : null,
           { borderColor: colors.primary[500] },
         ]}
+        hoverStyle={{
+          backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+        }}
         onPress={handlePress}
       >
-        <Text style={[styles.buttonText, { color: colors.primary[400] }]}>
-          {checker.button}
-        </Text>
-        <Ionicons name="arrow-forward" size={18} color={colors.primary[400]} />
-      </TouchableOpacity>
+        {({ hovered }) => (
+          <>
+            <Text style={[styles.buttonText, { color: colors.primary[400] }]}>
+              {checker.button}
+            </Text>
+            <Animated.View
+              style={[
+                ARROW_TRANSITION,
+                { transform: [{ translateX: hovered ? 4 : 0 }] },
+              ]}
+            >
+              <Ionicons
+                name="arrow-forward"
+                size={18}
+                color={colors.primary[400]}
+              />
+            </Animated.View>
+          </>
+        )}
+      </Interactive>
     </Card>
   );
 }

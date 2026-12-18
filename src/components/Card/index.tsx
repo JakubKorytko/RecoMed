@@ -1,27 +1,37 @@
 import React from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles, { getVariantStyle } from './styles';
 import type { CardProps } from './types';
 
 const Card = ({ children, onPress, style, variant = 'default' }: CardProps) => {
   const { colors } = useTheme();
 
-  const Container = onPress ? TouchableOpacity : View;
+  const cardStyle = [
+    styles.card,
+    { backgroundColor: colors.background.card },
+    getVariantStyle({ variant, colors }),
+    style,
+  ];
+
+  if (!onPress) return <View style={cardStyle}>{children}</View>;
+
+  const hoverStyle =
+    variant === 'flat' || variant === 'elevated'
+      ? { backgroundColor: withAlpha(colors.primary[500], 'subtle') }
+      : { borderColor: withAlpha(colors.primary[500], 'intense') };
 
   return (
-    <Container
-      style={[
-        styles.card,
-        { backgroundColor: colors.background.card },
-        getVariantStyle({ variant, colors }),
-        style,
-      ]}
+    <Interactive
       onPress={onPress}
-      activeOpacity={0.7}
+      style={cardStyle}
+      hoverStyle={hoverStyle}
+      pressedScale={0.985}
     >
       {children}
-    </Container>
+    </Interactive>
   );
 };
 

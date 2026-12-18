@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useAppRouter } from '@navigation';
 import CaseCard from '@components/CaseCard';
 import DiscussionCard from '@components/DiscussionCard';
@@ -8,6 +9,11 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { ActivityFeedProps } from './types';
+
+/** Set once the feed has played its entrance animation in this session. */
+let feedEntered = false;
+const ENTERING_CARDS = 5;
+const ENTERING_STEP_MS = 70;
 
 function ActivityFeed({
   feed,
@@ -19,6 +25,11 @@ function ActivityFeed({
   const { colors } = useTheme();
   const { content } = useContent();
   const router = useAppRouter();
+  const [playEntering] = useState(!feedEntered);
+
+  useEffect(() => {
+    feedEntered = true;
+  }, []);
 
   return (
     <View style={styles.section}>
@@ -44,22 +55,28 @@ function ActivityFeed({
           onAction={canCreateCase ? () => router.push('/case/new') : undefined}
         />
       ) : (
-        feed.map((item) => {
+        feed.map((item, index) => {
+          const entering =
+            playEntering && index < ENTERING_CARDS
+              ? FadeInDown.delay(index * ENTERING_STEP_MS).duration(320)
+              : undefined;
           if (item.type === 'case') {
             return (
-              <CaseCard
-                key={`case-${item.id}`}
-                caseData={item.data}
-                onPress={() => onCasePress(item.data)}
-              />
+              <Animated.View key={`case-${item.id}`} entering={entering}>
+                <CaseCard
+                  caseData={item.data}
+                  onPress={() => onCasePress(item.data)}
+                />
+              </Animated.View>
             );
           } else if (item.type === 'discussion') {
             return (
-              <DiscussionCard
-                key={`discussion-${item.id}`}
-                discussion={item.data}
-                onPress={() => onDiscussionPress(item.data)}
-              />
+              <Animated.View key={`discussion-${item.id}`} entering={entering}>
+                <DiscussionCard
+                  discussion={item.data}
+                  onPress={() => onDiscussionPress(item.data)}
+                />
+              </Animated.View>
             );
           }
           return null;

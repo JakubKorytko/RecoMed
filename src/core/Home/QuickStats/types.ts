@@ -4,4 +4,12 @@ type QuickStatsProps = {
   communityStats: APITypes.Stats.CommunityStats;
 };
 
-export type { QuickStatsProps };
+type StatItemProps = {
+  id: string;
+  value: number;
+  label: string;
+  withDivider: boolean;
+  onPress: () => void;
+};
+
+export type { QuickStatsProps, StatItemProps };
