@@ -123,7 +123,7 @@ const cases = {
   replyTo: (name: string) => `Odpowiedz dla ${name}...`,
   addComment: 'Dołącz do dyskusji...',
   markAccepted: 'Oznacz jako przyjętą odpowiedź',
-  unmarkAccepted: 'Usuń oznaczenie odpowiedzi',
+  unmarkAccepted: 'Usuń oznaczenie przyjętej odpowiedzi',
   acceptFailed: 'Nie udało się zmienić przyjętej odpowiedzi. Spróbuj ponownie.',
   sortOldest: 'Najstarsze',
   sortTop: 'Najlepsze',
