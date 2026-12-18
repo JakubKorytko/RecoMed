@@ -6,6 +6,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useDevSettings } from '@src/context/DevSettings';
 import { useTheme } from '@src/context/ThemeContext';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
+import META_SEPARATOR from '@src/constants/separators';
 import styles from './styles';
 
 function DevSettingsBanner() {
@@ -54,7 +55,7 @@ function DevSettingsBanner() {
             </Text>
             {!collapsed ? (
               <Text style={[styles.subtitle, { color: colors.text.secondary }]}>
-                {activeLabels.join(' · ')}
+                {activeLabels.join(META_SEPARATOR)}
               </Text>
             ) : null}
           </View>

@@ -12,6 +12,7 @@ import { useModal } from '@src/context/ModalContext';
 import { capitalize } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useHeaderTopPadding } from '@src/utils/useComposerBottomPadding';
+import META_SEPARATOR from '@src/constants/separators';
 import styles from './styles';
 import type { ChatHeaderProps } from './types';
 
@@ -77,7 +78,7 @@ function ChatHeader({
             numberOfLines={1}
           >
             {capitalize(otherUser.specialization)}
-            {' \u00B7 '}
+            {META_SEPARATOR}
             {otherUser.hospital}
           </Text>
           {showOnlineStatus ? (

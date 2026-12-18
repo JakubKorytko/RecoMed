@@ -7,6 +7,7 @@ import { capitalize, formatDateAndTime } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
+import META_SEPARATOR from '@src/constants/separators';
 import styles from './styles';
 import type { APITypes } from '@api';
 
@@ -62,7 +63,7 @@ function CommentHeader({ comment, caseAuthorId }: CommentHeaderProps) {
             numberOfLines={1}
           >
             {capitalize(comment.author.specialization)}
-            {' \u00B7 '}
+            {META_SEPARATOR}
             {formatDateAndTime(comment.createdAt, 'relativeDate', locale)}
           </Text>
         </View>
