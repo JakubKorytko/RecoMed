@@ -8,14 +8,14 @@ const appendCaseComment = (
   const normalized = { ...created, replies: created.replies ?? [] };
 
   if (parentId === null) {
-    return [normalized, ...comments];
+    return [...comments, normalized];
   }
 
   return comments.map((comment) => {
     if (comment.id === parentId) {
       return {
         ...comment,
-        replies: [normalized, ...(comment.replies ?? [])],
+        replies: [...(comment.replies ?? []), normalized],
       };
     }
     if (comment.replies?.length) {

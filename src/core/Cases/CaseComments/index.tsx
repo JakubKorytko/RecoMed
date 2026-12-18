@@ -200,8 +200,8 @@ function CaseComments({
         {sortedComments.map((comment: APITypes.Cases.CaseComment, index) => (
           <AnimatedListItem
             key={comment.id}
-            index={initialIds.has(comment.id) ? index : 0}
-            cascade
+            index={index}
+            cascade={initialIds.has(comment.id)}
             animateLayout={false}
           >
             <CommentThread
