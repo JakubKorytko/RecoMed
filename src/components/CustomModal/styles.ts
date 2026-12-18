@@ -36,6 +36,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: Sizes.spacing.sm,
   },
+  titleOnly: {
+    marginBottom: Sizes.spacing.lg,
+  },
   messageScroll: {
     maxHeight: 200,
     marginBottom: Sizes.spacing.lg,

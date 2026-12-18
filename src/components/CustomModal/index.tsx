@@ -98,7 +98,13 @@ const CustomModal = ({
               )}
 
               {/* Title */}
-              <Text style={[styles.title, { color: colors.text.primary }]}>
+              <Text
+                style={[
+                  styles.title,
+                  !message && styles.titleOnly,
+                  { color: colors.text.primary },
+                ]}
+              >
                 {title}
               </Text>
 
