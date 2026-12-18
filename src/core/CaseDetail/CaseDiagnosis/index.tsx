@@ -4,6 +4,7 @@ import { Text, View } from 'react-native';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { CaseDiagnosisProps } from './types';
 
@@ -16,8 +17,8 @@ function CaseDiagnosis({ diagnosis }: CaseDiagnosisProps) {
       style={[
         styles.card,
         {
-          backgroundColor: colors.success + '10',
-          borderColor: colors.success + '30',
+          backgroundColor: withAlpha(colors.success, 'subtle'),
+          borderColor: withAlpha(colors.success, 'strong'),
         },
       ]}
     >

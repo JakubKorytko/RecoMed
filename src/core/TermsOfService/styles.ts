@@ -3,6 +3,7 @@ import fonts from '@src/theme/fonts';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import withAlpha from '@src/theme/withAlpha';
 
 const styles = StyleSheet.create({
   scrollView: {
@@ -72,8 +73,8 @@ const styles = StyleSheet.create({
   },
   warningCard: {
     marginBottom: Sizes.spacing.lg,
-    backgroundColor: Colors.warning + '10',
-    borderColor: Colors.warning + '30',
+    backgroundColor: withAlpha(Colors.warning, 'subtle'),
+    borderColor: withAlpha(Colors.warning, 'strong'),
     borderWidth: 1,
   },
   warningHeader: {
@@ -129,8 +130,8 @@ const styles = StyleSheet.create({
   },
   agreementCard: {
     alignItems: 'center',
-    backgroundColor: Colors.success + '10',
-    borderColor: Colors.success + '30',
+    backgroundColor: withAlpha(Colors.success, 'subtle'),
+    borderColor: withAlpha(Colors.success, 'strong'),
     borderWidth: 1,
   },
   agreementText: {

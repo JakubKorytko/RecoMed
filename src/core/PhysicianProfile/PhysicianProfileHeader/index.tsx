@@ -6,6 +6,7 @@ import { shouldShowProfileFollowAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { PhysicianProfileHeaderProps } from './types';
 
@@ -68,7 +69,7 @@ function PhysicianProfileHeader({
       <View
         style={[
           styles.specializationBadge,
-          { backgroundColor: specColor + '20' },
+          { backgroundColor: withAlpha(specColor, 'medium') },
         ]}
       >
         <View

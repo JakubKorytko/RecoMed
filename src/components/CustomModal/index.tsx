@@ -13,6 +13,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { getButtonStyle } from '@components/CustomModal/helpers';
 import useOnChange from '@src/hooks/useOnChange';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { CustomModalProps, ModalButton, SwitchesState } from './types';
 
@@ -84,8 +85,10 @@ const CustomModal = ({
                   style={[
                     styles.iconContainer,
                     {
-                      backgroundColor:
-                        (iconColor || colors.primary[500]) + '15',
+                      backgroundColor: withAlpha(
+                        iconColor || colors.primary[500],
+                        'soft',
+                      ),
                     },
                   ]}
                 >

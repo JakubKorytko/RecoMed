@@ -7,6 +7,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import values from '@src/values';
 import { shouldShowBoldStatements } from '@src/utils/featureFlags';
+import withAlpha from '@src/theme/withAlpha';
 import PolicySection from './PolicySection';
 import styles from './styles';
 
@@ -42,8 +43,8 @@ function PrivacyPolicyWide() {
               style={[
                 styles.introCard,
                 {
-                  backgroundColor: colors.primary[500] + '10',
-                  borderColor: colors.primary[500] + '30',
+                  backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+                  borderColor: withAlpha(colors.primary[500], 'strong'),
                 },
               ]}
             >

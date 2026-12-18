@@ -3,6 +3,7 @@ import fonts from '@src/theme/fonts';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import withAlpha from '@src/theme/withAlpha';
 
 const styles = StyleSheet.create({
   modalOverlay: {
@@ -36,7 +37,7 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.xs,
   },
   languageOptionSelected: {
-    backgroundColor: Colors.primary[500] + '15',
+    backgroundColor: withAlpha(Colors.primary[500], 'soft'),
   },
   languageText: {
     ...Typography.body.lg,

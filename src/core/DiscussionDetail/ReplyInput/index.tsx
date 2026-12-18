@@ -4,6 +4,7 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type React from 'react';
 import type { ReplyInputProps } from './types';
@@ -47,7 +48,7 @@ function ReplyInput({
         <View
           style={[
             styles.replyingToBar,
-            { backgroundColor: colors.primary[500] + '15' },
+            { backgroundColor: withAlpha(colors.primary[500], 'soft') },
           ]}
         >
           <Text style={[styles.replyingToText, { color: colors.primary[500] }]}>

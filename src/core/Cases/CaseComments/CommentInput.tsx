@@ -14,6 +14,7 @@ import {
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import Avatar from '@components/Avatar';
+import withAlpha from '@src/theme/withAlpha';
 import type React from 'react';
 import type { CommentInputProps } from '#app/Cases/CaseComments/types';
 import type { URLParamsWithID } from '@src/types/misc';
@@ -98,7 +99,7 @@ function CommentInput({
         <View
           style={[
             styles.replyingToBar,
-            { backgroundColor: colors.primary[500] + '15' },
+            { backgroundColor: withAlpha(colors.primary[500], 'soft') },
           ]}
         >
           <Text style={[styles.replyingToText, { color: colors.primary[500] }]}>

@@ -11,6 +11,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { shouldShowDrugCategories } from '@src/utils/featureFlags';
 import { CATEGORY_KEYS, filterDrugs } from '#app/DrugLookup/DrugList/helpers';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { SearchSectionProps } from './types';
 import type { CategoryColorKey } from '#app/DrugLookup/types';
@@ -62,7 +63,7 @@ function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
         <View
           style={[
             styles.categoryFilterBadge,
-            { backgroundColor: colors.primary[500] + '15' },
+            { backgroundColor: withAlpha(colors.primary[500], 'soft') },
           ]}
         >
           <Text
@@ -103,7 +104,7 @@ function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
               key={`${drug.externalId || drug.id}-${drug.name}-${index}`}
               icon="medical"
               iconColor={colors.primary[500]}
-              iconBackground={colors.primary[500] + '20'}
+              iconBackground={withAlpha(colors.primary[500], 'medium')}
               title={drug.name}
               subtitle={drug.genericName}
               onPress={() => onAddDrug(drug)}
@@ -149,7 +150,7 @@ function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
                   <View
                     style={[
                       styles.categoryIcon,
-                      { backgroundColor: category.color + '20' },
+                      { backgroundColor: withAlpha(category.color, 'medium') },
                     ]}
                   >
                     <Ionicons

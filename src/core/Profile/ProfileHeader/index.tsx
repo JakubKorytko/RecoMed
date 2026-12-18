@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { ProfileHeaderProps } from './types';
 
@@ -67,7 +68,7 @@ function ProfileHeader({
       <View
         style={[
           styles.specializationBadge,
-          { backgroundColor: specColor + '20' },
+          { backgroundColor: withAlpha(specColor, 'medium') },
         ]}
       >
         <View

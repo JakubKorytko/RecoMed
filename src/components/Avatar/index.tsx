@@ -2,6 +2,7 @@ import React from 'react';
 import { Image, Text, View } from 'react-native';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles, { getImageStyle, avatarSizes } from './styles';
 import { getInitials } from './helpers';
 import type { AvatarProps } from './types';
@@ -38,7 +39,7 @@ const Avatar = ({
             styles.fallback,
             getImageStyle(dimension),
             {
-              backgroundColor: colors.primary[500] + '26',
+              backgroundColor: withAlpha(colors.primary[500], 'medium'),
             },
           ]}
         >

@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { UnreadBannerProps } from './types';
 
@@ -18,7 +19,7 @@ function UnreadBanner({ unreadCount, onMarkAllRead }: UnreadBannerProps) {
       style={[
         styles.banner,
         {
-          backgroundColor: colors.primary[500] + '15',
+          backgroundColor: withAlpha(colors.primary[500], 'soft'),
           borderBottomColor: colors.border.default,
         },
       ]}

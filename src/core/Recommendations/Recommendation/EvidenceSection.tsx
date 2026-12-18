@@ -2,6 +2,7 @@ import { View, Text, ActivityIndicator } from 'react-native';
 import { useAPI, APIStatus } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { RecommendationEvidenceSectionProps } from './types';
 
@@ -160,8 +161,11 @@ function RecommendationEvidenceSection({
                     style={[
                       styles.citationChip,
                       {
-                        borderColor: colors.primary[500] + '30',
-                        backgroundColor: colors.primary[500] + '10',
+                        borderColor: withAlpha(colors.primary[500], 'strong'),
+                        backgroundColor: withAlpha(
+                          colors.primary[500],
+                          'subtle',
+                        ),
                       },
                     ]}
                   >

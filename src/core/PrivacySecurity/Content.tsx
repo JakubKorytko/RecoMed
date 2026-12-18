@@ -7,6 +7,7 @@ import SettingItem from '#app/PrivacySecurity/SettingItem';
 import SecuritySettings from '#app/PrivacySecurity/SecuritySettings';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { PrivacySecurityContentProps } from './types';
 
@@ -132,8 +133,8 @@ function PrivacySecurityContent({
         style={[
           styles.infoCard,
           {
-            backgroundColor: colors.success + '10',
-            borderColor: colors.success + '30',
+            backgroundColor: withAlpha(colors.success, 'subtle'),
+            borderColor: withAlpha(colors.success, 'strong'),
           },
         ]}
       >

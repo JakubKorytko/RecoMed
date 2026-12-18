@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { CaseSymptomsProps } from './types';
 
@@ -21,7 +22,7 @@ function CaseSymptoms({ symptoms }: CaseSymptomsProps) {
             key={index}
             style={[
               styles.chip,
-              { backgroundColor: colors.primary[500] + '20' },
+              { backgroundColor: withAlpha(colors.primary[500], 'medium') },
             ]}
           >
             <Text style={[styles.text, { color: colors.primary[500] }]}>

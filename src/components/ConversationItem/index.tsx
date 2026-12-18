@@ -5,6 +5,7 @@ import { capitalize, formatDateAndTime } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { ConversationItemProps } from './types';
 
@@ -41,11 +42,13 @@ const ConversationItem = ({
           borderBottomColor: colors.border.default,
           backgroundColor: colors.background.card,
         },
-        hasUnread && { backgroundColor: colors.primary[500] + '08' },
+        hasUnread && {
+          backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+        },
         isActive && styles.activeContainer,
         isActive && {
           borderLeftColor: colors.primary[500],
-          backgroundColor: colors.primary[500] + '10',
+          backgroundColor: withAlpha(colors.primary[500], 'subtle'),
         },
       ]}
       onPress={onPress}

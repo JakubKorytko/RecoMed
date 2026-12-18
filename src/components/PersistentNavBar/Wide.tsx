@@ -4,6 +4,7 @@ import Animated from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
 import { useNavTabPill } from '@components/PersistentNavBar/useNavTabPill';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { PersistentNavBarProps } from './types';
 
@@ -43,7 +44,7 @@ function PersistentNavBarWide({
                 left: 0,
                 right: 0,
                 top: 0,
-                backgroundColor: colors.primary[500] + '18',
+                backgroundColor: withAlpha(colors.primary[500], 'soft'),
               },
               pillAnimatedStyle,
             ]}
@@ -66,7 +67,7 @@ function PersistentNavBarWide({
                   styles.iconContainer,
                   isActive &&
                     !showPill && {
-                      backgroundColor: colors.primary[500] + '20',
+                      backgroundColor: withAlpha(colors.primary[500], 'medium'),
                     },
                 ]}
               >

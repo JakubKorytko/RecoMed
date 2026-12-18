@@ -6,6 +6,7 @@ import { useAppRouter } from '@navigation';
 import { capitalize, formatDateAndTime } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { APITypes } from '@api';
 
@@ -42,7 +43,7 @@ function CommentHeader({ comment, caseAuthorId }: CommentHeaderProps) {
               <View
                 style={[
                   styles.authorBadge,
-                  { backgroundColor: colors.primary[500] + '22' },
+                  { backgroundColor: withAlpha(colors.primary[500], 'medium') },
                 ]}
               >
                 <Text
@@ -70,7 +71,7 @@ function CommentHeader({ comment, caseAuthorId }: CommentHeaderProps) {
         <View
           style={[
             styles.acceptedBadge,
-            { backgroundColor: colors.success + '15' },
+            { backgroundColor: withAlpha(colors.success, 'soft') },
           ]}
         >
           <Ionicons name="checkmark-circle" size={14} color={colors.success} />

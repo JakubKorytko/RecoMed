@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import fonts from '@src/theme/fonts';
 import { useTheme } from '@src/context/ThemeContext';
 import { useProfileEdit } from '#app/ProfileEdit/Context';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { APITypes } from '@api';
 
@@ -55,7 +56,7 @@ function SpecializationPicker() {
                   styles.specOption,
                   { borderBottomColor: colors.border.default },
                   form.specialization === key && {
-                    backgroundColor: colors.primary[500] + '15',
+                    backgroundColor: withAlpha(colors.primary[500], 'soft'),
                   },
                 ]}
                 onPress={() => {

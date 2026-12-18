@@ -4,6 +4,7 @@ import React from 'react';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { UrgentCasesProps } from './types';
 
@@ -22,8 +23,8 @@ function UrgentCases({ onPress, cases }: UrgentCasesProps) {
         styles.urgentBanner,
         isWide ? styles.urgentBannerWide : null,
         {
-          backgroundColor: colors.error + '15',
-          borderColor: colors.error + '30',
+          backgroundColor: withAlpha(colors.error, 'soft'),
+          borderColor: withAlpha(colors.error, 'strong'),
         },
       ]}
       onPress={onPress}
@@ -31,7 +32,7 @@ function UrgentCases({ onPress, cases }: UrgentCasesProps) {
       <View
         style={[
           styles.urgentIconContainer,
-          { backgroundColor: colors.error + '20' },
+          { backgroundColor: withAlpha(colors.error, 'medium') },
         ]}
       >
         <Ionicons name="warning" size={20} color={colors.error} />

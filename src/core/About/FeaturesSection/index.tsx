@@ -5,6 +5,7 @@ import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { shouldShowBoldStatements } from '@src/utils/featureFlags';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { FeatureItem } from '#app/About/FeaturesSection/types';
 
@@ -59,7 +60,12 @@ function FeaturesSection() {
       >
         {featureItems.map((item, index) => (
           <View key={index} style={styles.item}>
-            <View style={[styles.icon, { backgroundColor: item.color + '20' }]}>
+            <View
+              style={[
+                styles.icon,
+                { backgroundColor: withAlpha(item.color, 'medium') },
+              ]}
+            >
               <Ionicons name={item.icon} size={24} color={item.color} />
             </View>
             <View style={styles.content}>

@@ -6,6 +6,7 @@ import ListItem from '@components/ListItem';
 import LoadingSpinner from '@components/LoadingSpinner';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { CategoryResultsProps } from './types';
 
@@ -51,7 +52,7 @@ function CategoryResults({
               key={drug.id}
               icon="medical"
               iconColor={colors.primary[500]}
-              iconBackground={colors.primary[500] + '20'}
+              iconBackground={withAlpha(colors.primary[500], 'medium')}
               title={drug.name}
               subtitle={drug.genericName}
               onPress={() => void onDrugSelect(drug)}

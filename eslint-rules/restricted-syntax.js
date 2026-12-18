@@ -59,6 +59,12 @@ const restrictedSyntaxRules = {
           message:
             'Avoid more than two consequent nested if statements in one branch (three stacked ifs); prefer early returns, guard clauses, or a small helper.',
         },
+        {
+          selector:
+            "BinaryExpression[operator='+'][right.type='Literal'][right.value=/^[0-9A-Fa-f]{2}$/]",
+          message:
+            'Do not append hex alpha to a color. Use withAlpha(color, level) from @src/theme/withAlpha.',
+        },
         ...restrictedHookCalls,
       ],
     },

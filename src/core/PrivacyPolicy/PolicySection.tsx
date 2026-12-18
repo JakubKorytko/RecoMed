@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { PolicySectionProps } from './types';
 
@@ -19,7 +20,10 @@ function PolicySection({ icon, title, content, color }: PolicySectionProps) {
     >
       <View style={styles.policyHeader}>
         <View
-          style={[styles.policyIcon, { backgroundColor: iconColor + '20' }]}
+          style={[
+            styles.policyIcon,
+            { backgroundColor: withAlpha(iconColor, 'medium') },
+          ]}
         >
           <Ionicons name={icon} size={20} color={iconColor} />
         </View>

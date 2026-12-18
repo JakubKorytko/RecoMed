@@ -2,6 +2,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { MenuItemProps } from './types';
 
@@ -37,7 +38,7 @@ const MenuItem = ({
       <View
         style={[
           styles.menuIconContainer,
-          { backgroundColor: itemColor + '15' },
+          { backgroundColor: withAlpha(itemColor, 'soft') },
         ]}
       >
         <Ionicons name={icon} size={20} color={itemColor} />

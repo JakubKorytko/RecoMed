@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { CategorySelectorProps } from './types';
 
@@ -40,7 +41,7 @@ function CategorySelector({
             <View
               style={[
                 styles.categoryIcon,
-                { backgroundColor: cat.color + '20' },
+                { backgroundColor: withAlpha(cat.color, 'medium') },
               ]}
             >
               <Ionicons name={cat.icon} size={24} color={cat.color} />

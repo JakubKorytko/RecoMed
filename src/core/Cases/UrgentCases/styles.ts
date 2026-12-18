@@ -2,18 +2,19 @@ import { StyleSheet } from 'react-native';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import withAlpha from '@src/theme/withAlpha';
 
 const styles = StyleSheet.create({
   urgentBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.error + '15',
+    backgroundColor: withAlpha(Colors.error, 'soft'),
     marginHorizontal: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.md,
     padding: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.error + '30',
+    borderColor: withAlpha(Colors.error, 'strong'),
   },
   urgentBannerWide: {
     marginHorizontal: 0,
@@ -22,7 +23,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: Colors.error + '20',
+    backgroundColor: withAlpha(Colors.error, 'medium'),
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: Sizes.spacing.md,

@@ -5,6 +5,7 @@ import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { usePhysiciansAll } from '#app/PhysiciansAll/Context';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 
 function SortOptions() {
@@ -25,7 +26,7 @@ function SortOptions() {
               styles.button,
               { backgroundColor: colors.background.secondary },
               sortBy === 'reputation' && {
-                backgroundColor: colors.primary[500] + '20',
+                backgroundColor: withAlpha(colors.primary[500], 'medium'),
               },
             ]}
             onPress={() => setSortBy('reputation')}
@@ -55,7 +56,7 @@ function SortOptions() {
             styles.button,
             { backgroundColor: colors.background.secondary },
             sortBy === 'name' && {
-              backgroundColor: colors.primary[500] + '20',
+              backgroundColor: withAlpha(colors.primary[500], 'medium'),
             },
           ]}
           onPress={() => setSortBy('name')}
@@ -83,7 +84,7 @@ function SortOptions() {
               styles.button,
               { backgroundColor: colors.background.secondary },
               sortBy === 'online' && {
-                backgroundColor: colors.primary[500] + '20',
+                backgroundColor: withAlpha(colors.primary[500], 'medium'),
               },
             ]}
             onPress={() => setSortBy('online')}

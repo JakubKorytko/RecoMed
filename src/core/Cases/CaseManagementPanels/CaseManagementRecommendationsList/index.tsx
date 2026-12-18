@@ -11,6 +11,7 @@ import {
 import styles from '#app/Cases/CaseManagementPanels/CaseManagementRecommendationsList/styles';
 import EmptyState from '@components/EmptyState';
 import Button from '@components/Button';
+import withAlpha from '@src/theme/withAlpha';
 import type { CaseManagementRecommendationsListProps } from '#app/Cases/CaseManagementPanels/CaseManagementRecommendationsList/types';
 
 function CaseManagementRecommendationsList({
@@ -48,8 +49,8 @@ function CaseManagementRecommendationsList({
           style={[
             styles.linkButton,
             {
-              backgroundColor: colors.primary[500] + '12',
-              borderColor: colors.primary[500] + '35',
+              backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+              borderColor: withAlpha(colors.primary[500], 'strong'),
             },
           ]}
           onPress={onOpenRecommendations}

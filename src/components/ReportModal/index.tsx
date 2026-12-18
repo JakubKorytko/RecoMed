@@ -12,6 +12,7 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useContent } from '@src/context/ContentContext';
 import useSubmitReport from '@components/ReportModal/useSubmitReport';
 import values from '@src/values';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { BanDuration } from '#app/Moderation/shared.types';
 import type { ReportModalProps } from '@components/ReportModal/types';
@@ -98,7 +99,7 @@ function ReportModal({
                             : colors.border.default,
                         backgroundColor:
                           selectedReason === reason
-                            ? colors.primary[500] + '15'
+                            ? withAlpha(colors.primary[500], 'soft')
                             : colors.background.tertiary,
                       },
                     ]}
@@ -141,7 +142,7 @@ function ReportModal({
                           ? colors.error
                           : colors.border.default,
                         backgroundColor: removeAndResolve
-                          ? colors.error + '15'
+                          ? withAlpha(colors.error, 'soft')
                           : colors.background.tertiary,
                       },
                     ]}
@@ -171,7 +172,7 @@ function ReportModal({
                                     : colors.border.default,
                                 backgroundColor:
                                   banDuration === duration
-                                    ? colors.primary[500] + '15'
+                                    ? withAlpha(colors.primary[500], 'soft')
                                     : colors.background.tertiary,
                               },
                             ]}

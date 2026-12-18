@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { TabItemProps } from './types';
 
@@ -13,10 +14,10 @@ function TabItem({ tab, isActive, onPress }: TabItemProps) {
         styles.tab,
         {
           backgroundColor: isActive
-            ? colors.primary[500] + '1A'
+            ? withAlpha(colors.primary[500], 'soft')
             : colors.background.secondary,
           borderColor: isActive
-            ? colors.primary[500] + '55'
+            ? withAlpha(colors.primary[500], 'intense')
             : colors.border.default,
         },
       ]}
@@ -37,7 +38,7 @@ function TabItem({ tab, isActive, onPress }: TabItemProps) {
             styles.countBadge,
             {
               backgroundColor: isActive
-                ? colors.primary[500] + '26'
+                ? withAlpha(colors.primary[500], 'medium')
                 : colors.background.tertiary,
             },
           ]}

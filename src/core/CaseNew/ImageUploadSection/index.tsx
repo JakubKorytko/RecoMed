@@ -7,6 +7,7 @@ import SectionTitle from '@components/SectionTitle';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useCaseNew } from '#app/CaseNew/Context';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { UploadedImage } from '#app/CaseNew/types';
 
@@ -68,7 +69,7 @@ function ImageUploadSection() {
               key={image.id}
               icon={imageTypeIcons[image.type]}
               iconColor={getIconColor(image)}
-              iconBackground={getIconColor(image) + '20'}
+              iconBackground={withAlpha(getIconColor(image), 'medium')}
               title={image.name}
               subtitle={getImageSubtitle(image)}
               showChevron={false}

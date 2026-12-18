@@ -12,6 +12,7 @@ import RevisionHistoryModal from '@components/RevisionHistoryModal';
 import { useModal } from '@src/context/ModalContext';
 import CommentOrReplyEditor from '@components/CommentOrReplyEditor';
 import ReplyActions from '#app/DiscussionDetail/ReplyItem/ReplyActions';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { HistoryEntry } from '@src/types/misc';
 import type { ReplyItemProps } from './types';
@@ -138,7 +139,7 @@ function ReplyItem({
           style={[
             styles.quoteBox,
             {
-              backgroundColor: colors.primary[500] + '10',
+              backgroundColor: withAlpha(colors.primary[500], 'subtle'),
               borderLeftColor: colors.primary[500],
             },
           ]}

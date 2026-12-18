@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { QuickFilterChipProps } from './types';
 
@@ -23,8 +24,8 @@ function QuickFilterChip({ filter, isActive, onPress }: QuickFilterChipProps) {
           borderColor: colors.border.default,
         },
         isActive && {
-          backgroundColor: activeColor + '1A',
-          borderColor: activeColor + '55',
+          backgroundColor: withAlpha(activeColor, 'soft'),
+          borderColor: withAlpha(activeColor, 'intense'),
         },
       ]}
       onPress={onPress}

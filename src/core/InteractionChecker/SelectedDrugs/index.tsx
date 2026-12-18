@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { SelectedDrugsProps } from './types';
 
@@ -31,8 +32,8 @@ function SelectedDrugs({ drugs, onRemove }: SelectedDrugsProps) {
             style={[
               styles.chip,
               {
-                backgroundColor: colors.primary[500] + '15',
-                borderColor: colors.primary[500] + '30',
+                backgroundColor: withAlpha(colors.primary[500], 'soft'),
+                borderColor: withAlpha(colors.primary[500], 'strong'),
               },
             ]}
           >

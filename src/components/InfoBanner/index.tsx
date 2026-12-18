@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import { getVariantColor, getDefaultIcon } from './helpers';
 import type { InfoBannerProps } from './types';
@@ -25,8 +26,8 @@ const InfoBanner = ({
       style={[
         styles.container,
         {
-          backgroundColor: variantColor + '10',
-          borderColor: variantColor + '30',
+          backgroundColor: withAlpha(variantColor, 'subtle'),
+          borderColor: withAlpha(variantColor, 'strong'),
         },
         containerStyle,
       ]}

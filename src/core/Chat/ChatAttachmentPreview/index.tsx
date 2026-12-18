@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { getAttachmentIcon } from '#app/Chat/helpers';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { ChatAttachmentPreviewProps } from './types';
 
@@ -25,7 +26,7 @@ function ChatAttachmentPreview({
       <View
         style={[
           styles.attachmentChip,
-          { backgroundColor: colors.primary[500] + '15' },
+          { backgroundColor: withAlpha(colors.primary[500], 'soft') },
         ]}
       >
         <Ionicons

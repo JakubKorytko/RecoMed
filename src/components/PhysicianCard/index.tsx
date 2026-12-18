@@ -10,6 +10,7 @@ import { useContent } from '@src/context/ContentContext';
 import { capitalize } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { PhysicianCardProps } from './types';
 import type { APITypes } from '@api';
@@ -118,7 +119,7 @@ function PhysicianCardFull({
       <View
         style={[
           styles.specializationBadge,
-          { backgroundColor: specColor + '20' },
+          { backgroundColor: withAlpha(specColor, 'medium') },
         ]}
       >
         <View

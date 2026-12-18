@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { TagsSectionProps } from './types';
 
@@ -105,7 +106,7 @@ function TagsSection({
               key={tag}
               style={[
                 styles.selectedTag,
-                { backgroundColor: colors.primary[500] + '20' },
+                { backgroundColor: withAlpha(colors.primary[500], 'medium') },
               ]}
               onPress={() => onToggleTag(tag)}
             >

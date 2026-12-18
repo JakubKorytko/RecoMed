@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { ListItemProps } from './types';
 
@@ -25,7 +26,10 @@ const ListItem = ({
         <View
           style={[
             styles.iconContainer,
-            { backgroundColor: iconBackground || colors.primary[500] + '20' },
+            {
+              backgroundColor:
+                iconBackground || withAlpha(colors.primary[500], 'medium'),
+            },
           ]}
         >
           <Ionicons

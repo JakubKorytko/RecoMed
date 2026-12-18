@@ -3,6 +3,7 @@ import Card from '@components/Card';
 import ListItem from '@components/ListItem';
 import { useTheme } from '@src/context/ThemeContext';
 import { filterDrugs } from '#app/DrugLookup/DrugList/helpers';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { DrugListProps } from './types';
 
@@ -18,7 +19,7 @@ function DrugList({ drugs, showLimit, onDrugSelect }: DrugListProps) {
           key={`${drug.externalId || drug.id}-${drug.name}-${index}`}
           icon="medical"
           iconColor={colors.primary[500]}
-          iconBackground={colors.primary[500] + '20'}
+          iconBackground={withAlpha(colors.primary[500], 'medium')}
           title={drug.name}
           subtitle={
             drug.genericName && drug.genericName !== drug.name

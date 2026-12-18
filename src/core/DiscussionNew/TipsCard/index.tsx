@@ -4,6 +4,7 @@ import { Text, View } from 'react-native';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 
 function TipsCard() {
@@ -16,8 +17,8 @@ function TipsCard() {
       style={[
         styles.tipsCard,
         {
-          backgroundColor: colors.warning + '10',
-          borderColor: colors.warning + '30',
+          backgroundColor: withAlpha(colors.warning, 'subtle'),
+          borderColor: withAlpha(colors.warning, 'strong'),
         },
       ]}
     >

@@ -10,6 +10,7 @@ import {
   getDiscussionParticipantCount,
   getDiscussionReplyCount,
 } from '@src/utils/listMetrics';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import { getCategoryColors } from './helpers';
 import type { DiscussionCardProps } from './types';
@@ -32,7 +33,7 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
             <View
               style={[
                 styles.pinnedBadge,
-                { backgroundColor: colors.warning + '20' },
+                { backgroundColor: withAlpha(colors.warning, 'medium') },
               ]}
             >
               <Ionicons name="pin" size={12} color={colors.warning} />

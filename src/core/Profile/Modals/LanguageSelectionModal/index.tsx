@@ -5,6 +5,7 @@ import fonts from '@src/theme/fonts';
 import values from '@src/values';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { Language } from '@src/content/types';
 import type { LanguageSelectionModalProps } from './types';
@@ -48,7 +49,7 @@ function LanguageSelectionModal({
               style={[
                 styles.languageOption,
                 selectedLanguage === lang && {
-                  backgroundColor: colors.primary[500] + '15',
+                  backgroundColor: withAlpha(colors.primary[500], 'soft'),
                 },
               ]}
               onPress={() => onSelect(lang as Language)}

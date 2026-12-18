@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type {
   DiscussionCategoryStyleMap,
@@ -20,27 +21,27 @@ function DiscussionHeader({
 
   const categoryColors: DiscussionCategoryStyleMap = {
     drugInteraction: {
-      bg: colors.specializations.cardiology + '20',
+      bg: withAlpha(colors.specializations.cardiology, 'medium'),
       text: colors.specializations.cardiology,
       label: categories.drugInteraction,
     },
     diagnosis: {
-      bg: colors.specializations.neurology + '20',
+      bg: withAlpha(colors.specializations.neurology, 'medium'),
       text: colors.specializations.neurology,
       label: categories.diagnosis,
     },
     treatment: {
-      bg: colors.specializations.oncology + '20',
+      bg: withAlpha(colors.specializations.oncology, 'medium'),
       text: colors.specializations.oncology,
       label: categories.treatment,
     },
     sideEffects: {
-      bg: colors.specializations.emergency + '20',
+      bg: withAlpha(colors.specializations.emergency, 'medium'),
       text: colors.specializations.emergency,
       label: categories.sideEffects,
     },
     general: {
-      bg: colors.primary[500] + '20',
+      bg: withAlpha(colors.primary[500], 'medium'),
       text: colors.primary[500],
       label: categories.general,
     },
@@ -59,7 +60,7 @@ function DiscussionHeader({
         <View
           style={[
             styles.pinnedBadge,
-            { backgroundColor: colors.warning + '15' },
+            { backgroundColor: withAlpha(colors.warning, 'soft') },
           ]}
         >
           <Ionicons name="pin" size={14} color={colors.warning} />

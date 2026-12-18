@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { SettingItemProps } from './types';
 
@@ -25,7 +26,9 @@ function SettingItem({
       activeOpacity={onPress ? 0.7 : 1}
       disabled={!onPress && !rightElement}
     >
-      <View style={[styles.icon, { backgroundColor: itemColor + '15' }]}>
+      <View
+        style={[styles.icon, { backgroundColor: withAlpha(itemColor, 'soft') }]}
+      >
         <Ionicons name={icon} size={20} color={itemColor} />
       </View>
       <View style={styles.content}>

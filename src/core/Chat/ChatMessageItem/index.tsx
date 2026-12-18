@@ -7,6 +7,7 @@ import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { formatDateAndTime } from '@src/utils/formatters';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { ChatMessageItemProps, MessageStatusIconName } from './types';
 
@@ -78,8 +79,8 @@ function ChatMessageItem({
             ? [
                 styles.ownMessageBubble,
                 {
-                  backgroundColor: colors.primary[500] + '26',
-                  borderColor: colors.primary[500] + '4D',
+                  backgroundColor: withAlpha(colors.primary[500], 'medium'),
+                  borderColor: withAlpha(colors.primary[500], 'intense'),
                 },
               ]
             : [

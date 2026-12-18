@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 
 function MissionCard() {
@@ -15,8 +16,8 @@ function MissionCard() {
       style={[
         styles.card,
         {
-          backgroundColor: colors.primary[500] + '10',
-          borderColor: colors.primary[500] + '30',
+          backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          borderColor: withAlpha(colors.primary[500], 'strong'),
         },
       ]}
     >

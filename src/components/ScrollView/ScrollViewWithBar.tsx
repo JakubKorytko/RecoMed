@@ -5,6 +5,7 @@ import { GestureDetector } from 'react-native-gesture-handler';
 import { SCROLLBAR_EDGE_INSET, styles } from '@components/ScrollView/styles';
 import useAxisScrollbar from '@components/ScrollView/useAxisScrollbar';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import type React from 'react';
 import type { ScrollAxis } from '@components/ScrollView/useAxisScrollbar/types';
 import type { AppScrollViewProps } from '@components/ScrollView/types';
@@ -116,7 +117,7 @@ function ScrollViewWithBar({
           isHorizontal ? styles.scrollbarHorizontal : styles.scrollbarVertical,
           trackInsetStyle,
           {
-            backgroundColor: colors.border.default + '40',
+            backgroundColor: withAlpha(colors.border.default, 'intense'),
             opacity: isScrollbarVisible ? 1 : 0,
           },
         ]}

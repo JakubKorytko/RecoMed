@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import withAlpha from '@src/theme/withAlpha';
 
 const styles = StyleSheet.create({
   scrollView: {
@@ -58,8 +59,8 @@ const styles = StyleSheet.create({
   },
   introCard: {
     marginBottom: Sizes.spacing.lg,
-    backgroundColor: Colors.primary[500] + '10',
-    borderColor: Colors.primary[500] + '30',
+    backgroundColor: withAlpha(Colors.primary[500], 'subtle'),
+    borderColor: withAlpha(Colors.primary[500], 'strong'),
     borderWidth: 1,
   },
   introText: {

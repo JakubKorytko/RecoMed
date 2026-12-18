@@ -16,6 +16,7 @@ import {
   caseRepliesExpandKey,
   useScrollToThreadTarget,
 } from '@src/context/MeasuredRepliesExpandRegistry';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { CommentThreadProps } from '#app/Cases/CaseComments/types';
 
@@ -95,8 +96,8 @@ function CommentThread({
             ? [
                 styles.commentCardAccepted,
                 {
-                  borderColor: colors.success + '55',
-                  backgroundColor: colors.success + '0D',
+                  borderColor: withAlpha(colors.success, 'intense'),
+                  backgroundColor: withAlpha(colors.success, 'subtle'),
                 },
               ]
             : null,
@@ -108,7 +109,7 @@ function CommentThread({
             style={[
               styles.quoteBox,
               {
-                backgroundColor: colors.primary[500] + '10',
+                backgroundColor: withAlpha(colors.primary[500], 'subtle'),
                 borderLeftColor: colors.primary[500],
               },
             ]}

@@ -8,6 +8,7 @@ import {
   CATEGORY_COLORS,
   CATEGORY_KEYS,
 } from '#app/DrugLookup/DrugList/helpers';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { CategoriesGridProps } from './types';
 import type { CategoryColorKey } from '#app/DrugLookup/types';
@@ -41,7 +42,10 @@ function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
           onPress={() => onCategorySelect(category.key)}
         >
           <View
-            style={[styles.icon, { backgroundColor: category.color + '20' }]}
+            style={[
+              styles.icon,
+              { backgroundColor: withAlpha(category.color, 'medium') },
+            ]}
           >
             <Ionicons name={category.icon} size={24} color={category.color} />
           </View>

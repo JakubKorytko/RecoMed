@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { NotificationConfigMap, NotificationItemProps } from './types';
 
@@ -40,7 +41,10 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
       activeOpacity={0.7}
     >
       <View
-        style={[styles.iconContainer, { backgroundColor: config.color + '20' }]}
+        style={[
+          styles.iconContainer,
+          { backgroundColor: withAlpha(config.color, 'medium') },
+        ]}
       >
         <Ionicons name={config.icon} size={20} color={config.color} />
       </View>

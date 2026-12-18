@@ -4,6 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { PhysicianCardProps } from './types';
 
@@ -47,7 +48,7 @@ function PhysicianCard({ physician, onPress, style }: PhysicianCardProps) {
           <View
             style={[
               styles.reputationBadge,
-              { backgroundColor: colors.warning + '15' },
+              { backgroundColor: withAlpha(colors.warning, 'soft') },
             ]}
           >
             <Ionicons name="star" size={12} color={colors.warning} />

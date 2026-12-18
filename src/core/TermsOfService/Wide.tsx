@@ -6,6 +6,7 @@ import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import values from '@src/values';
+import withAlpha from '@src/theme/withAlpha';
 import TermsSection from './TermsSection';
 import styles from './styles';
 
@@ -56,8 +57,8 @@ function TermsOfServiceWide() {
               style={[
                 styles.warningCard,
                 {
-                  backgroundColor: colors.warning + '10',
-                  borderColor: colors.warning + '30',
+                  backgroundColor: withAlpha(colors.warning, 'subtle'),
+                  borderColor: withAlpha(colors.warning, 'strong'),
                 },
               ]}
             >
@@ -78,8 +79,8 @@ function TermsOfServiceWide() {
               style={[
                 styles.agreementCard,
                 {
-                  backgroundColor: colors.success + '10',
-                  borderColor: colors.success + '30',
+                  backgroundColor: withAlpha(colors.success, 'subtle'),
+                  borderColor: withAlpha(colors.success, 'strong'),
                 },
               ]}
             >

@@ -3,6 +3,7 @@ import layoutStyles from '#app/shared/layoutStyles';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import withAlpha from '@src/theme/withAlpha';
 
 const styles = StyleSheet.create({
   sectionTitle: {
@@ -13,7 +14,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: Colors.primary[500] + '15',
+    backgroundColor: withAlpha(Colors.primary[500], 'soft'),
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
     marginBottom: Sizes.spacing.sm,
@@ -172,7 +173,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     flexShrink: 0,
-    backgroundColor: Colors.success + '15',
+    backgroundColor: withAlpha(Colors.success, 'soft'),
     paddingHorizontal: Sizes.spacing.sm,
     paddingVertical: 2,
     borderRadius: Sizes.borderRadius.sm,
