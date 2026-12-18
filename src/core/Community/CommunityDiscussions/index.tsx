@@ -9,7 +9,7 @@ import { useContent } from '@src/context/ContentContext';
 import refs from '@src/refs';
 import styles from './styles';
 import { getFilteredDiscussions } from './helpers';
-import type { EmptyStateProps } from '@components/EmptyState/types';
+import getEmptyState from './getEmptyState';
 import type { APITypes } from '@api';
 import type { DiscussionSortFilter } from '@src/types/filters';
 import type { CommunityDiscussionsProps } from './types';
@@ -40,23 +40,12 @@ function CommunityDiscussions({
     sortBy,
   });
 
-  const emptyState: EmptyStateProps = searchQuery
-    ? {
-        icon: 'search-outline',
-        title: content('discussions.noMatchesFor', searchQuery),
-        description: content('discussions.tryAdjustingSearch'),
-        actionLabel: onClearSearch
-          ? content('discussions.clearSearch')
-          : undefined,
-        onAction: onClearSearch,
-      }
-    : {
-        icon: 'chatbubbles-outline',
-        title: content('discussions.noDiscussionsFound'),
-        description: content('discussions.noDiscussionsDescription'),
-        actionLabel: content('discussions.startDiscussion'),
-        onAction: () => router.push('/discussion/new'),
-      };
+  const emptyState = getEmptyState({
+    content,
+    searchQuery,
+    onStartDiscussion: () => router.push('/discussion/new'),
+    onClearSearch,
+  });
 
   return (
     <View style={styles.discussionsSection}>

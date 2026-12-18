@@ -10,7 +10,7 @@ import EmptyState from '@components/EmptyState';
 import ConversationItem from '@components/ConversationItem';
 import styles from './styles';
 import { getFilteredConversations } from './helpers';
-import type { EmptyStateProps } from '@components/EmptyState/types';
+import getEmptyState from './getEmptyState';
 import type { APITypes } from '@api';
 import type { ConversationFilter } from '@src/types/filters';
 import type { ConversationsViewProps } from './types';
@@ -47,40 +47,14 @@ const ConversationsView = ({
     router.push(`/messages/${conversation.id}`);
   };
 
-  let emptyState: EmptyStateProps = {
-    icon: 'chatbubbles-outline',
-    title: content('chat.messages.noConversationsYet'),
-    description: content('chat.messages.noConversationsDescription'),
-    actionLabel: content('chat.messages.findColleagues'),
-    onAction: () => router.push('/(tabs)/community'),
-  };
-  if (searchQuery) {
-    emptyState = {
-      icon: 'search-outline',
-      title: content('chat.messages.noMatchesFor', searchQuery),
-      description: content('chat.messages.tryAdjustingSearch'),
-      actionLabel: onClearSearch
-        ? content('chat.messages.clearSearch')
-        : undefined,
-      onAction: onClearSearch,
-    };
-  } else if (activeFilter !== 'all') {
-    emptyState = {
-      icon: 'chatbubbles-outline',
-      title: content(
-        activeFilter === 'unread'
-          ? 'chat.messages.noUnread'
-          : 'chat.messages.noArchived',
-      ),
-      description: content(
-        activeFilter === 'unread'
-          ? 'chat.messages.noUnreadDescription'
-          : 'chat.messages.noArchivedDescription',
-      ),
-      actionLabel: content('chat.messages.showAll'),
-      onAction: () => setActiveFilter('all'),
-    };
-  }
+  const emptyState = getEmptyState({
+    content,
+    searchQuery,
+    activeFilter,
+    onFindColleagues: () => router.push('/(tabs)/community'),
+    onClearSearch,
+    onShowAll: () => setActiveFilter('all'),
+  });
 
   return (
     <View style={styles.section}>

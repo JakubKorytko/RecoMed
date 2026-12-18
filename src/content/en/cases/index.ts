@@ -80,7 +80,7 @@ const cases = {
   noMatchesFor: (query: string) => `Nothing matches "${query}"`,
   tryAdjustingSearch: 'Try adjusting your search terms',
   clearSearch: 'Clear search',
-  noCasesInStatus: (status: string) => `No cases in "${status}"`,
+  noCasesInStatus: (status: string) => `No cases with status "${status}"`,
   noCasesInStatusHint: 'Nothing has this status right now',
   showAllCases: 'Show all cases',
   shareCaseToGetInsights: 'Share a case to get insights from the community',
