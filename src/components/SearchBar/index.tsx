@@ -1,9 +1,17 @@
-import React from 'react';
-import { View, TextInput, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import { TextInput, TouchableOpacity } from 'react-native';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { SearchBarProps } from './types';
+import type { ViewStyle } from 'react-native';
+
+const FOCUS_TRANSITION: ViewStyle = {
+  transitionProperty: ['borderColor'],
+  transitionDuration: 180,
+};
 
 const SearchBar = ({
   value,
@@ -15,6 +23,7 @@ const SearchBar = ({
   autoFocus = false,
 }: SearchBarProps) => {
   const { colors } = useTheme();
+  const [focused, setFocused] = useState(false);
 
   const handleClear = () => {
     onChangeText('');
@@ -22,14 +31,17 @@ const SearchBar = ({
   };
 
   return (
-    <View
+    <Animated.View
       style={[
         styles.container,
         {
           backgroundColor: colors.background.secondary,
-          borderColor: colors.border.default,
+          borderColor: focused
+            ? withAlpha(colors.primary[500], 'intense')
+            : colors.border.default,
         },
         style,
+        FOCUS_TRANSITION,
       ]}
     >
       <Ionicons
@@ -39,23 +51,38 @@ const SearchBar = ({
         style={styles.searchIcon}
       />
       <TextInput
-        style={[styles.input, { color: colors.text.primary }]}
+        style={[
+          styles.input,
+          styles.inputNoOutline,
+          { color: colors.text.primary },
+        ]}
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
         placeholderTextColor={colors.neutral[500]}
         onSubmitEditing={onSubmit}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         autoFocus={autoFocus}
         returnKeyType="search"
         autoCapitalize="none"
         autoCorrect={false}
       />
       {value.length > 0 && (
-        <TouchableOpacity onPress={handleClear} style={styles.clearButton}>
-          <Ionicons name="close-circle" size={20} color={colors.neutral[400]} />
-        </TouchableOpacity>
+        <Animated.View
+          entering={FadeIn.duration(150)}
+          exiting={FadeOut.duration(120)}
+        >
+          <TouchableOpacity onPress={handleClear} style={styles.clearButton}>
+            <Ionicons
+              name="close-circle"
+              size={20}
+              color={colors.neutral[400]}
+            />
+          </TouchableOpacity>
+        </Animated.View>
       )}
-    </View>
+    </Animated.View>
   );
 };
 

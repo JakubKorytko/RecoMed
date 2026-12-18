@@ -1,22 +1,17 @@
 import React from 'react';
 import { TouchableOpacity, Text } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
-import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { TabItemProps } from './types';
 
-function TabListItem({ tab, isActive, onPress }: TabItemProps) {
+function TabListItem({ tab, isActive, onPress, onLayout }: TabItemProps) {
   const { colors } = useTheme();
 
   return (
     <TouchableOpacity
-      style={[
-        styles.listItem,
-        isActive
-          ? { backgroundColor: withAlpha(colors.primary[500], 'soft') }
-          : null,
-      ]}
+      style={[styles.listItem]}
       onPress={onPress}
+      onLayout={onLayout}
       activeOpacity={0.7}
     >
       <Text

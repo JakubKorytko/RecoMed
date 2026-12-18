@@ -22,4 +22,5 @@ export type CommunityScreenData = {
   search: { query: string; onChange: Dispatch<SetStateAction<string>> };
   refresh: { refreshing: boolean; onRefresh: () => Promise<void> };
   openNewDiscussion: () => void;
+  newDiscussions: { count: number; onDismiss: () => void };
 };

@@ -1,9 +1,16 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Animated, {
+  FadeIn,
+  FadeInDown,
+  FadeOut,
+  LinearTransition,
+} from 'react-native-reanimated';
 import { useAppRouter } from '@navigation';
 import DiscussionCard from '@components/DiscussionCard';
 import EmptyState from '@components/EmptyState';
+import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import refs from '@src/refs';
@@ -13,6 +20,18 @@ import getEmptyState from './getEmptyState';
 import type { APITypes } from '@api';
 import type { DiscussionSortFilter } from '@src/types/filters';
 import type { CommunityDiscussionsProps } from './types';
+
+/** Set once the list has played its entrance cascade in this session. */
+let cascadePlayed = false;
+const CASCADE_CARDS = 5;
+const CASCADE_STEP_MS = 70;
+
+function getEntering(playCascade: boolean, index: number) {
+  if (playCascade && index < CASCADE_CARDS) {
+    return FadeInDown.delay(index * CASCADE_STEP_MS).duration(320);
+  }
+  return FadeIn.duration(200);
+}
 
 function CommunityDiscussions({
   discussions,
@@ -24,6 +43,12 @@ function CommunityDiscussions({
   const router = useAppRouter();
   const [sortBy, setSortBy] = useState<DiscussionSortFilter>('latest');
   const { content, contentGroup } = useContent();
+  const { showModal } = useModal();
+  const [playCascade] = useState(!cascadePlayed);
+
+  useEffect(() => {
+    cascadePlayed = true;
+  }, []);
   const categories = contentGroup('discussions.categories');
   const sortByLabels = contentGroup('discussions.sortBy');
 
@@ -40,6 +65,25 @@ function CommunityDiscussions({
     sortBy,
   });
 
+  const openSortMenu = () => {
+    const options: DiscussionSortFilter[] = [
+      refs.sort.discussion.latest,
+      refs.sort.discussion.popular,
+      refs.sort.discussion.mostReplies,
+    ];
+    showModal({
+      title: content('discussions.sortTitle'),
+      buttons: [
+        ...options.map((option) => ({
+          text: sortByLabels[option],
+          primary: option === sortBy,
+          onPress: () => setSortBy(option),
+        })),
+        { text: content('common.cancel'), style: 'cancel' as const },
+      ],
+    });
+  };
+
   const emptyState = getEmptyState({
     content,
     searchQuery,
@@ -55,19 +99,7 @@ function CommunityDiscussions({
             ? content('discussions.allDiscussions')
             : categories[activeTab]}
         </Text>
-        <TouchableOpacity
-          style={styles.sortButton}
-          onPress={() => {
-            const options: DiscussionSortFilter[] = [
-              refs.sort.discussion.latest,
-              refs.sort.discussion.popular,
-              refs.sort.discussion.mostReplies,
-            ];
-            const currentIndex = options.indexOf(sortBy);
-            const nextIndex = (currentIndex + 1) % options.length;
-            setSortBy(options[nextIndex]);
-          }}
-        >
+        <TouchableOpacity style={styles.sortButton} onPress={openSortMenu}>
           <Ionicons
             name="funnel-outline"
             size={16}
@@ -84,12 +116,21 @@ function CommunityDiscussions({
         <EmptyState {...emptyState} />
       ) : (
         filteredDiscussions.map(
-          (discussion: APITypes.Discussions.DiscussionListItem) => (
-            <DiscussionCard
+          (
+            discussion: APITypes.Discussions.DiscussionListItem,
+            index: number,
+          ) => (
+            <Animated.View
               key={discussion.id}
-              discussion={discussion}
-              onPress={() => handleDiscussionPress(discussion)}
-            />
+              entering={getEntering(playCascade, index)}
+              exiting={FadeOut.duration(120)}
+              layout={LinearTransition.duration(260)}
+            >
+              <DiscussionCard
+                discussion={discussion}
+                onPress={() => handleDiscussionPress(discussion)}
+              />
+            </Animated.View>
           ),
         )
       )}

@@ -18,6 +18,7 @@ function Interactive({
   style,
   hoverStyle,
   pressedScale = 0.98,
+  hoverLift = 0,
   disabled = false,
   accessibilityLabel,
 }: InteractiveProps) {
@@ -37,7 +38,12 @@ function Interactive({
         style,
         hovered && !disabled ? hoverStyle : null,
         TRANSITION,
-        { transform: [{ scale: pressed ? pressedScale : 1 }] },
+        {
+          transform: [
+            { translateY: hovered && !disabled ? -hoverLift : 0 },
+            { scale: pressed ? pressedScale : 1 },
+          ],
+        },
       ]}
     >
       {typeof children === 'function' ? children({ hovered }) : children}

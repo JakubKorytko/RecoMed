@@ -18,6 +18,9 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
     paddingVertical: Sizes.spacing.md,
   },
+  inputNoOutline: {
+    outlineWidth: 0,
+  },
   clearButton: {
     marginLeft: Sizes.spacing.sm,
     padding: 2,

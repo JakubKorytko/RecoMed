@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
+import Animated, { BounceIn } from 'react-native-reanimated';
 import { useTheme } from '@src/context/ThemeContext';
 import { capitalize, formatDateAndTime } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
@@ -26,18 +27,27 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
   ];
 
   return (
-    <Card onPress={onPress} variant="default">
+    <Card
+      onPress={onPress}
+      variant="default"
+      style={
+        discussion.isPinned
+          ? { borderColor: withAlpha(colors.warning, 'strong') }
+          : undefined
+      }
+    >
       <View style={styles.header}>
         <View style={styles.categoryBadge}>
           {discussion.isPinned && (
-            <View
+            <Animated.View
+              entering={BounceIn.delay(250).duration(600)}
               style={[
                 styles.pinnedBadge,
                 { backgroundColor: withAlpha(colors.warning, 'medium') },
               ]}
             >
               <Ionicons name="pin" size={12} color={colors.warning} />
-            </View>
+            </Animated.View>
           )}
           <View
             style={[styles.categoryTag, { backgroundColor: categoryStyle.bg }]}

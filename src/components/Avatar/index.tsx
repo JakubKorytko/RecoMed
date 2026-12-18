@@ -1,11 +1,23 @@
 import React from 'react';
 import { Image, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles, { getImageStyle, avatarSizes } from './styles';
 import { getInitials } from './helpers';
 import type { AvatarProps } from './types';
+import type { ViewStyle } from 'react-native';
+
+const PULSE_ANIMATION: ViewStyle = {
+  animationName: {
+    from: { transform: [{ scale: 1 }], opacity: 0.55 },
+    to: { transform: [{ scale: 2.4 }], opacity: 0 },
+  },
+  animationDuration: '2200ms',
+  animationIterationCount: 'infinite',
+  animationTimingFunction: 'ease-out',
+};
 
 const Avatar = ({
   uri,
@@ -13,6 +25,7 @@ const Avatar = ({
   size = 'md',
   isOnline = false,
   showStatus = false,
+  pulseWhenOnline = false,
 }: AvatarProps) => {
   const { colors } = useTheme();
   const { size: dimension, fontSize } = avatarSizes[size];
@@ -49,6 +62,19 @@ const Avatar = ({
             {initials}
           </Text>
         </View>
+      )}
+      {shouldShowStatus && isOnline && pulseWhenOnline && (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            styles.statusIndicator,
+            getImageStyle(statusSize),
+            {
+              backgroundColor: colors.status.online,
+              ...PULSE_ANIMATION,
+            },
+          ]}
+        />
       )}
       {shouldShowStatus && (
         <View

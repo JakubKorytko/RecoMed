@@ -1,11 +1,12 @@
 import React from 'react';
-import { View, TouchableOpacity, Text } from 'react-native';
+import { TouchableOpacity, Text } from 'react-native';
+import Animated, { ZoomIn } from 'react-native-reanimated';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { TabItemProps } from './types';
 
-function TabItem({ tab, isActive, onPress }: TabItemProps) {
+function TabItem({ tab, isActive, onPress, onLayout }: TabItemProps) {
   const { colors } = useTheme();
 
   return (
@@ -14,14 +15,13 @@ function TabItem({ tab, isActive, onPress }: TabItemProps) {
         styles.tab,
         {
           backgroundColor: isActive
-            ? withAlpha(colors.primary[500], 'soft')
+            ? 'transparent'
             : colors.background.secondary,
-          borderColor: isActive
-            ? withAlpha(colors.primary[500], 'intense')
-            : colors.border.default,
+          borderColor: isActive ? 'transparent' : colors.border.default,
         },
       ]}
       onPress={onPress}
+      onLayout={onLayout}
       activeOpacity={0.7}
     >
       <Text
@@ -33,7 +33,9 @@ function TabItem({ tab, isActive, onPress }: TabItemProps) {
         {tab.label}
       </Text>
       {tab.count !== undefined && (
-        <View
+        <Animated.View
+          key={String(tab.count)}
+          entering={ZoomIn.duration(180)}
           style={[
             styles.countBadge,
             {
@@ -51,7 +53,7 @@ function TabItem({ tab, isActive, onPress }: TabItemProps) {
           >
             {tab.count}
           </Text>
-        </View>
+        </Animated.View>
       )}
     </TouchableOpacity>
   );

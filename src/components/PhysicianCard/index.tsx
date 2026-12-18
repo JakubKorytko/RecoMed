@@ -11,6 +11,7 @@ import { capitalize } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import withAlpha from '@src/theme/withAlpha';
+import Interactive from '@components/Interactive';
 import styles from './styles';
 import type { PhysicianCardProps } from './types';
 import type { APITypes } from '@api';
@@ -27,7 +28,7 @@ function PhysicianCardCompact({
     colors.specializations[physician.specialization] || colors.primary[500];
 
   return (
-    <TouchableOpacity
+    <Interactive
       style={[
         styles.compactContainer,
         {
@@ -35,8 +36,11 @@ function PhysicianCardCompact({
           borderColor: colors.border.default,
         },
       ]}
+      hoverStyle={{
+        borderColor: withAlpha(colors.primary[500], 'intense'),
+      }}
+      hoverLift={3}
       onPress={onPress}
-      activeOpacity={0.7}
     >
       <Avatar
         name={physician.name}
@@ -44,6 +48,7 @@ function PhysicianCardCompact({
         size="md"
         isOnline={physician.isOnline}
         showStatus
+        pulseWhenOnline
       />
       <View style={styles.compactContent}>
         <Text
@@ -59,7 +64,7 @@ function PhysicianCardCompact({
           {capitalize(physician.specialization)}
         </Text>
       </View>
-    </TouchableOpacity>
+    </Interactive>
   );
 }
 

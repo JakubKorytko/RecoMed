@@ -6,6 +6,7 @@ interface AvatarProps {
   size?: keyof typeof avatarSizes;
   isOnline?: boolean;
   showStatus?: boolean;
+  pulseWhenOnline?: boolean;
 }
 
 export type { AvatarProps };

@@ -1,3 +1,5 @@
+import type { LayoutChangeEvent } from 'react-native';
+
 interface Tab {
   key: string;
   label: string;
@@ -15,6 +17,9 @@ type TabItemProps = {
   tab: Tab;
   isActive: boolean;
   onPress: () => void;
+  onLayout?: (event: LayoutChangeEvent) => void;
 };
 
-export type { Tab, TabBarProps, TabItemProps };
+type TabLayout = { x: number; y: number; width: number; height: number };
+
+export type { Tab, TabBarProps, TabItemProps, TabLayout };

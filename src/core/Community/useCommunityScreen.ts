@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useAppRouter } from '@navigation';
 import { APIStatus, useAPI, useRevalidateOnFocus } from '@api';
 import { useContent } from '@src/context/ContentContext';
+import { useDataBank } from '@src/context/DataBankContext';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
+import useNewDiscussions from './useNewDiscussions';
 import type { DiscussionCategoryFilter } from '@src/types/filters';
 import type { APITypes } from '@api';
 import type { CommunityScreenData } from './types';
@@ -11,6 +13,7 @@ const COMMUNITY_TAB_ROUTES = ['/community', '/(tabs)/community'] as const;
 
 function useCommunityScreen(): CommunityScreenData {
   const router = useAppRouter();
+  const { currentUser } = useDataBank();
   const [activeTab, setActiveTab] = useState<DiscussionCategoryFilter>('all');
   const {
     value: discussions,
@@ -58,6 +61,11 @@ function useCommunityScreen(): CommunityScreenData {
   };
 
   const loaded = discussionsStatus === APIStatus.success;
+  const newDiscussions = useNewDiscussions(
+    discussions,
+    loaded,
+    currentUser?.id,
+  );
 
   const tabs = Object.entries(categories).map(([key, value]) => ({
     key,
@@ -80,6 +88,10 @@ function useCommunityScreen(): CommunityScreenData {
     search: { query: searchQuery, onChange: setSearchQuery },
     refresh: { refreshing, onRefresh },
     openNewDiscussion,
+    newDiscussions: {
+      count: newDiscussions.count,
+      onDismiss: newDiscussions.dismiss,
+    },
   };
 }
 

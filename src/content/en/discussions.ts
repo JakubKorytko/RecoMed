@@ -37,6 +37,7 @@ const discussions = {
     'Are you sure you want to delete this discussion?',
   deleteDiscussionFailedMessage: 'Could not delete discussion',
   allDiscussions: 'All Discussions',
+  sortTitle: 'Sort discussions',
   sortBy: {
     latest: 'Latest',
     popular: 'Popular',

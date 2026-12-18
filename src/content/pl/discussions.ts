@@ -36,6 +36,7 @@ const discussions = {
   deleteDiscussionConfirmMessage: 'Czy na pewno chcesz usunąć tę dyskusję?',
   deleteDiscussionFailedMessage: 'Nie można usunąć dyskusji',
   allDiscussions: 'Wszystkie dyskusje',
+  sortTitle: 'Sortuj dyskusje',
   sortBy: {
     latest: 'Najnowsze',
     popular: 'Popularne',

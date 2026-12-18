@@ -21,6 +21,7 @@ const getFilteredDiscussions = ({
       return true;
     })
     .sort((a, b) => {
+      if (a.isPinned !== b.isPinned) return a.isPinned ? -1 : 1;
       switch (sortBy) {
         case 'latest':
           return (

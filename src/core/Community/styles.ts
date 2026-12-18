@@ -101,6 +101,17 @@ const styles = StyleSheet.create({
     ...fabBaseStyle,
     boxShadow: `0px 4px 8px 0px ${withAlpha(Colors.primary[500], 'intense')}`,
   },
+  fabInner: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 30,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  wideScrollWrap: {
+    flex: 1,
+    minHeight: 0,
+  },
   fabWide: {
     left: Sizes.spacing.xxxl,
     right: 'auto',
