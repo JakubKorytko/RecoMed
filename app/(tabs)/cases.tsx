@@ -139,7 +139,7 @@ function CasesScreen() {
 
   const onFilterChange = (nextFilter: SortFilter) => {
     setActiveFilter(nextFilter);
-    if (nextFilter !== 'urgent') {
+    if (nextFilter !== 'urgent' && urgentValue) {
       router.replace('/(tabs)/cases');
     }
   };
