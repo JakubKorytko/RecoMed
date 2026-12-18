@@ -11,6 +11,21 @@ const TRANSITION = {
   transitionTimingFunction: 'ease-out',
 } as const;
 
+function getScale({
+  pressed,
+  hovered,
+  pressedScale,
+  hoverScale,
+}: {
+  pressed: boolean;
+  hovered: boolean;
+  pressedScale: number;
+  hoverScale: number;
+}) {
+  if (pressed) return pressedScale;
+  return hovered ? hoverScale : 1;
+}
+
 /** Pressable surface with an animated hover tint (web) and a press-in scale. */
 function Interactive({
   children,
@@ -19,6 +34,7 @@ function Interactive({
   hoverStyle,
   pressedScale = 0.98,
   hoverLift = 0,
+  hoverScale = 1,
   disabled = false,
   accessibilityLabel,
 }: InteractiveProps) {
@@ -41,7 +57,7 @@ function Interactive({
         {
           transform: [
             { translateY: hovered && !disabled ? -hoverLift : 0 },
-            { scale: pressed ? pressedScale : 1 },
+            { scale: getScale({ pressed, hovered, pressedScale, hoverScale }) },
           ],
         },
       ]}

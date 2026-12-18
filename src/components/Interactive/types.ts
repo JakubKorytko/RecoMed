@@ -10,6 +10,7 @@ type InteractiveProps = {
   hoverStyle?: ViewStyle;
   pressedScale?: number;
   hoverLift?: number;
+  hoverScale?: number;
   disabled?: boolean;
   accessibilityLabel?: string;
 };

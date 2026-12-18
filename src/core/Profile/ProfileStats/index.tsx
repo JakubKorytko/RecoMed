@@ -5,6 +5,7 @@ import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
+import StatValue from './StatValue';
 import type { ProfileStatsProps } from './types';
 
 function ProfileStats({ stats }: ProfileStatsProps) {
@@ -61,14 +62,10 @@ function ProfileStats({ stats }: ProfileStatsProps) {
             {item.hasIcon ? (
               <View style={styles.reputationRow}>
                 <Ionicons name="star" size={14} color={colors.warning} />
-                <Text style={[styles.value, { color: colors.text.primary }]}>
-                  {item.value.toLocaleString()}
-                </Text>
+                <StatValue value={item.value} statKey={item.label} grouped />
               </View>
             ) : (
-              <Text style={[styles.value, { color: colors.text.primary }]}>
-                {item.value}
-              </Text>
+              <StatValue value={item.value} statKey={item.label} />
             )}
             <Text style={[styles.label, { color: colors.text.tertiary }]}>
               {item.label}

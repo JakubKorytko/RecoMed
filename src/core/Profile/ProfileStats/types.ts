@@ -4,4 +4,10 @@ type ProfileStatsProps = {
   stats: APITypes.User.UserStats;
 };
 
-export type { ProfileStatsProps };
+type StatValueProps = {
+  value: number;
+  statKey: string;
+  grouped?: boolean;
+};
+
+export type { ProfileStatsProps, StatValueProps };
