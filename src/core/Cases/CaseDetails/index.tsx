@@ -172,6 +172,12 @@ function CaseDetails({
           onApproveRecommendation={handleApproveRecommendation}
           onStateTransition={handleStateTransition}
           onOpenRecommendations={handleOpenRecommendations}
+          onRetryRecommendations={() => {
+            void refreshRecommendations();
+          }}
+          onRetryHistory={() => {
+            void refreshHistory();
+          }}
         />
       ) : null}
 

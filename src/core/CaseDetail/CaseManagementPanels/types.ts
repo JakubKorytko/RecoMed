@@ -9,6 +9,8 @@ type CaseManagementPanelsProps = {
   onApproveRecommendation: (recommendationId: number) => Promise<void>;
   onStateTransition: (toState: APITypes.Cases.CaseStatus) => Promise<void>;
   onOpenRecommendations: () => void;
+  onRetryRecommendations: () => void;
+  onRetryHistory: () => void;
 };
 
 export type { CaseManagementPanelsProps };

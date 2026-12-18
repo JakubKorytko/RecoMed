@@ -20,6 +20,7 @@ function CaseDetailWideLayout({
   refreshCase,
   revalidateCase,
   refreshRecommendations,
+  refreshHistory,
   onApproveRecommendation,
   onStateTransition,
   onOpenRecommendations,
@@ -60,6 +61,12 @@ function CaseDetailWideLayout({
             onApproveRecommendation={onApproveRecommendation}
             onStateTransition={onStateTransition}
             onOpenRecommendations={onOpenRecommendations}
+            onRetryRecommendations={() => {
+              void refreshRecommendations();
+            }}
+            onRetryHistory={() => {
+              void refreshHistory();
+            }}
           />
         </>
       }

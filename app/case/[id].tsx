@@ -59,9 +59,7 @@ function CaseDetailScreen() {
     status: historyStatus,
     refresh: refreshHistory,
     revalidate: revalidateHistory,
-  } = useAPI('cases$getCaseHistory', {
-    caseId: id,
-  });
+  } = useAPI('cases$getCaseHistory', { caseId: id });
   const [patchedComments, setPatchedComments] = useState<
     APITypes.Cases.CaseComment[] | null
   >(null);
@@ -179,6 +177,7 @@ function CaseDetailScreen() {
         refreshCase,
         revalidateCase,
         refreshRecommendations,
+        refreshHistory,
         onApproveRecommendation,
         onStateTransition,
         onOpenRecommendations: openRecommendations,

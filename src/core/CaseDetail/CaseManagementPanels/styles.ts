@@ -3,6 +3,10 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
+  statusPlaceholder: {
+    minHeight: 60,
+    borderRadius: 12,
+  },
   card: {
     borderRadius: Sizes.borderRadius.lg,
     padding: Sizes.spacing.md,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { APIStatus } from '@api';
+import ApiStatusView from '@components/ApiStatusView';
 import Sizes from '@src/theme/sizes';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -19,6 +19,8 @@ function CaseManagementPanels({
   onApproveRecommendation,
   onStateTransition,
   onOpenRecommendations,
+  onRetryRecommendations,
+  onRetryHistory,
 }: CaseManagementPanelsProps) {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
@@ -56,14 +58,20 @@ function CaseManagementPanels({
         </Text>
       </View>
 
-      {recommendationsStatus === APIStatus.success && recommendations && (
-        <CaseManagementRecommendationsList
-          recommendations={recommendations}
-          onApproveRecommendation={onApproveRecommendation}
-          onOpenRecommendations={onOpenRecommendations}
-          caseData={caseData}
-        />
-      )}
+      <ApiStatusView
+        status={recommendationsStatus}
+        onRetry={onRetryRecommendations}
+        placeholderItemStyle={styles.statusPlaceholder}
+      >
+        {recommendations ? (
+          <CaseManagementRecommendationsList
+            recommendations={recommendations}
+            onApproveRecommendation={onApproveRecommendation}
+            onOpenRecommendations={onOpenRecommendations}
+            caseData={caseData}
+          />
+        ) : null}
+      </ApiStatusView>
 
       <View
         style={[styles.card, { backgroundColor: colors.background.secondary }]}
@@ -71,26 +79,30 @@ function CaseManagementPanels({
         <Text style={[styles.title, { color: colors.text.primary }]}>
           {content('cases.workflowHistory')}
         </Text>
-        {historyStatus === APIStatus.success &&
-        historyEvents &&
-        historyEvents.length > 0 ? (
-          historyEvents.map((event) => (
-            <View key={event.id} style={styles.historyRow}>
-              <Text style={[styles.action, { color: colors.text.primary }]}>
-                {content(`cases.workflowActions.${event.action}`)}
-              </Text>
-              <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                {event.fromState
-                  ? `${event.fromState} -> ${event.toState}`
-                  : event.toState}
-              </Text>
-            </View>
-          ))
-        ) : (
-          <Text style={[styles.meta, { color: colors.text.secondary }]}>
-            {content('cases.workflowNoEvents')}
-          </Text>
-        )}
+        <ApiStatusView
+          status={historyStatus}
+          onRetry={onRetryHistory}
+          placeholderItemStyle={styles.statusPlaceholder}
+        >
+          {historyEvents && historyEvents.length > 0 ? (
+            historyEvents.map((event) => (
+              <View key={event.id} style={styles.historyRow}>
+                <Text style={[styles.action, { color: colors.text.primary }]}>
+                  {content(`cases.workflowActions.${event.action}`)}
+                </Text>
+                <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                  {event.fromState
+                    ? `${event.fromState} -> ${event.toState}`
+                    : event.toState}
+                </Text>
+              </View>
+            ))
+          ) : (
+            <Text style={[styles.meta, { color: colors.text.secondary }]}>
+              {content('cases.workflowNoEvents')}
+            </Text>
+          )}
+        </ApiStatusView>
       </View>
 
       {caseData.allowedTransitions.length > 0 ? (

@@ -16,6 +16,7 @@ type CaseDetailViewProps = {
   refreshCase: () => Promise<void>;
   revalidateCase: () => Promise<void>;
   refreshRecommendations: () => Promise<void>;
+  refreshHistory: () => Promise<void>;
   onApproveRecommendation: (recommendationId: number) => Promise<void>;
   onStateTransition: (toState: APITypes.Cases.CaseStatus) => Promise<void>;
   onOpenRecommendations: () => void;
