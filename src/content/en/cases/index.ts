@@ -118,7 +118,7 @@ const cases = {
   replyTo: (name: string) => `Reply to ${name}...`,
   addComment: 'Add to the discussion...',
   markAccepted: 'Mark as accepted answer',
-  unmarkAccepted: 'Remove accepted mark',
+  unmarkAccepted: 'Unmark accepted answer',
   acceptFailed: 'Could not update the accepted answer. Please try again.',
   sortOldest: 'Oldest',
   sortTop: 'Top',
