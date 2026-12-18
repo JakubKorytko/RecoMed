@@ -1,9 +1,11 @@
 import React from 'react';
 import { Text, View } from 'react-native';
+import Animated, { ZoomIn } from 'react-native-reanimated';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
+import Interactive from '@components/Interactive';
 import styles from './styles';
 import type { CaseSymptomsProps } from './types';
 
@@ -18,17 +20,22 @@ function CaseSymptoms({ symptoms }: CaseSymptomsProps) {
       </Text>
       <View style={styles.list}>
         {symptoms.map((symptom, index) => (
-          <View
+          <Animated.View
             key={index}
-            style={[
-              styles.chip,
-              { backgroundColor: withAlpha(colors.primary[500], 'medium') },
-            ]}
+            entering={ZoomIn.delay(350 + index * 60).duration(240)}
           >
-            <Text style={[styles.text, { color: colors.primary[500] }]}>
-              {symptom}
-            </Text>
-          </View>
+            <Interactive
+              style={[
+                styles.chip,
+                { backgroundColor: withAlpha(colors.primary[500], 'medium') },
+              ]}
+              hoverLift={2}
+            >
+              <Text style={[styles.text, { color: colors.primary[500] }]}>
+                {symptom}
+              </Text>
+            </Interactive>
+          </Animated.View>
         ))}
       </View>
     </Card>

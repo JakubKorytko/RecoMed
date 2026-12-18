@@ -14,10 +14,23 @@ import {
 } from '#app/Chat/ChatMessages/helpers';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useOnChange from '@src/hooks/useOnChange';
+import { APIStatus } from '@api';
 import styles from './styles';
 import type { ListRenderItemInfo } from 'react-native';
 import type { ChatListModel, ChatMessagesProps } from './types';
 import type { APITypes } from '@api';
+
+function shouldAnimateIn({
+  item,
+  initialIds,
+}: {
+  item: APITypes.Messages.Message;
+  initialIds: Set<number> | null;
+}) {
+  if (initialIds === null || initialIds.has(item.id)) return false;
+  // Own messages animate only while optimistic; the confirmed copy swaps in quietly.
+  return item.isOwn ? item.id < 0 : true;
+}
 
 function ChatMessages({
   status,
@@ -29,6 +42,13 @@ function ChatMessages({
     buildListModel(messages),
   );
   const { isWide } = useResponsiveLayout();
+  const [initialIds, setInitialIds] = useState<Set<number> | null>(null);
+
+  useOnChange([status], () => {
+    if (initialIds === null && status === APIStatus.success) {
+      setInitialIds(new Set(messages.map((message) => message.id)));
+    }
+  });
 
   useOnChange(
     [messages],
@@ -48,6 +68,7 @@ function ChatMessages({
       return (
         <ChatMessageItem
           invertCellVerticalOrder
+          animateIn={shouldAnimateIn({ item, initialIds })}
           item={item}
           isOwn={Boolean(item.isOwn)}
           showDate={showDate}
@@ -57,7 +78,7 @@ function ChatMessages({
         />
       );
     },
-    [listModel, otherUser, onReportMessage],
+    [listModel, otherUser, onReportMessage, initialIds],
   );
 
   return (

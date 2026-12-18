@@ -18,6 +18,8 @@ import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI, APISessionCache, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import CaseComments from '#app/Cases/CaseComments';
+import Reveal from '@components/Reveal';
+import useCascadeOnce from '@src/hooks/useCascadeOnce';
 import styles from './styles';
 import type {
   CaseDetailsProps,
@@ -48,6 +50,7 @@ function CaseDetails({
   } = useAPI('cases$getCaseHistory', {
     caseId: String(caseData.id),
   });
+  const play = useCascadeOnce(`case-${caseData.id}`);
   const [localLikeState, setLocalLikeState] = useState<LocalLikeState>(null);
 
   const handleLike = async () => {
@@ -134,22 +137,40 @@ function CaseDetails({
 
   return (
     <>
-      <CaseStatusBadge status={caseData.status} isUrgent={caseData.isUrgent} />
+      <Reveal index={0} play={play}>
+        <CaseStatusBadge
+          status={caseData.status}
+          isUrgent={caseData.isUrgent}
+        />
+      </Reveal>
 
-      <Text style={[styles.title, { color: colors.text.primary }]}>
-        {caseData.title}
-      </Text>
+      <Reveal index={1} play={play}>
+        <Text style={[styles.title, { color: colors.text.primary }]}>
+          {caseData.title}
+        </Text>
+      </Reveal>
 
-      <CaseAuthorCard author={caseData.author} createdAt={caseData.createdAt} />
+      <Reveal index={2} play={play}>
+        <CaseAuthorCard
+          author={caseData.author}
+          createdAt={caseData.createdAt}
+        />
+      </Reveal>
 
-      <CasePatientInfo
-        age={caseData.patientAge}
-        gender={caseData.patientGender}
-      />
+      <Reveal index={3} play={play}>
+        <CasePatientInfo
+          age={caseData.patientAge}
+          gender={caseData.patientGender}
+        />
+      </Reveal>
 
-      <CaseSymptoms symptoms={caseData.symptoms} />
+      <Reveal index={4} play={play}>
+        <CaseSymptoms symptoms={caseData.symptoms} />
+      </Reveal>
 
-      <CaseDescription description={caseData.description} />
+      <Reveal index={5} play={play}>
+        <CaseDescription description={caseData.description} />
+      </Reveal>
 
       <CaseMedications medications={caseData.currentMedications} />
 

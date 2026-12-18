@@ -8,6 +8,8 @@ import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import EmptyState from '@components/EmptyState';
 import ConversationItem from '@components/ConversationItem';
+import AnimatedListItem from '@components/AnimatedListItem';
+import useCascadeOnce from '@src/hooks/useCascadeOnce';
 import styles from './styles';
 import { getFilteredConversations } from './helpers';
 import getEmptyState from './getEmptyState';
@@ -24,6 +26,7 @@ const ConversationsView = ({
   onClearSearch,
 }: ConversationsViewProps) => {
   const router = useAppRouter();
+  const cascade = useCascadeOnce('conversations');
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content } = useContent();
@@ -126,13 +129,18 @@ const ConversationsView = ({
           ]}
         >
           {filteredConversations.map(
-            (conversation: APITypes.Messages.Conversation) => (
-              <ConversationItem
+            (conversation: APITypes.Messages.Conversation, index) => (
+              <AnimatedListItem
                 key={conversation.id}
-                conversation={conversation}
-                onPress={() => handleConversationPress(conversation)}
-                isActive={activeConversationId === conversation.id.toString()}
-              />
+                index={index}
+                cascade={cascade}
+              >
+                <ConversationItem
+                  conversation={conversation}
+                  onPress={() => handleConversationPress(conversation)}
+                  isActive={activeConversationId === conversation.id.toString()}
+                />
+              </AnimatedListItem>
             ),
           )}
         </View>

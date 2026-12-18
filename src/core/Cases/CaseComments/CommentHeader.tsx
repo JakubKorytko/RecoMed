@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import Animated, { BounceIn } from 'react-native-reanimated';
 import Avatar from '@components/Avatar';
 import { useAppRouter } from '@navigation';
 import { capitalize, formatDateAndTime } from '@src/utils/formatters';
@@ -69,7 +70,8 @@ function CommentHeader({ comment, caseAuthorId }: CommentHeaderProps) {
         </View>
       </TouchableOpacity>
       {comment.isAcceptedAnswer && (
-        <View
+        <Animated.View
+          entering={BounceIn.duration(500)}
           style={[
             styles.acceptedBadge,
             { backgroundColor: withAlpha(colors.success, 'soft') },
@@ -79,7 +81,7 @@ function CommentHeader({ comment, caseAuthorId }: CommentHeaderProps) {
           <Text style={[styles.acceptedText, { color: colors.success }]}>
             {content('cases.accepted')}
           </Text>
-        </View>
+        </Animated.View>
       )}
     </View>
   );

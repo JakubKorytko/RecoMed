@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useState } from 'react';
 import { TextInput, TouchableOpacity, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useAppRouter } from '@navigation';
 import { shouldShowChatAttachmentAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
@@ -10,9 +11,17 @@ import { APIStatus, callAPI, APISessionCache } from '@api';
 import { emitConversationListChange } from '#app/Chat/events';
 import { upsertMessage } from '#app/Chat/helpers';
 import { useDataBank } from '@src/context/DataBankContext';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { ChatComposerProps, SendMessageObject } from './types';
 import type { APITypes } from '@api';
+import type { ViewStyle } from 'react-native';
+
+const FOCUS_TRANSITION: ViewStyle = {
+  transitionProperty: ['borderColor'],
+  transitionDuration: 180,
+};
 
 function ChatComposer({
   attachment,
@@ -29,6 +38,7 @@ function ChatComposer({
   const showAttachmentButton = shouldShowChatAttachmentAction();
   const router = useAppRouter();
   const { currentUser } = useDataBank();
+  const [focused, setFocused] = useState(false);
 
   const buildTempMessage = () => {
     if ((!message.trim() && !attachment) || sending || !currentUser) return;
@@ -137,29 +147,41 @@ function ChatComposer({
           />
         </TouchableOpacity>
       ) : null}
-      <TextInput
+      <Animated.View
         style={[
-          styles.input,
+          styles.inputWrap,
           {
-            color: colors.text.primary,
             backgroundColor: colors.background.tertiary,
+            borderColor: focused
+              ? withAlpha(colors.primary[500], 'intense')
+              : 'transparent',
           },
+          FOCUS_TRANSITION,
         ]}
-        placeholder={
-          attachment ? content('chat.addMessage') : content('chat.typeMessage')
-        }
-        placeholderTextColor={colors.text.tertiary}
-        value={message}
-        onChangeText={onChangeMessage}
-        multiline
-        maxLength={1000}
-      />
-      <TouchableOpacity
+      >
+        <TextInput
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
+          style={[styles.input, { color: colors.text.primary }]}
+          placeholder={
+            attachment
+              ? content('chat.addMessage')
+              : content('chat.typeMessage')
+          }
+          placeholderTextColor={colors.text.tertiary}
+          value={message}
+          onChangeText={onChangeMessage}
+          multiline
+          maxLength={1000}
+        />
+      </Animated.View>
+      <Interactive
         style={[
           styles.sendButton,
           { backgroundColor: colors.primary[500] },
           isSendDisabled && { backgroundColor: colors.background.tertiary },
         ]}
+        pressedScale={0.88}
         onPress={onPress}
         disabled={isSendDisabled}
       >
@@ -168,7 +190,7 @@ function ChatComposer({
           size={20}
           color={isSendDisabled ? colors.neutral[500] : '#FFFFFF'}
         />
-      </TouchableOpacity>
+      </Interactive>
     </View>
   );
 }

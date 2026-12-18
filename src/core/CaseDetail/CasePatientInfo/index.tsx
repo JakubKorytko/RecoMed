@@ -4,12 +4,14 @@ import { Text, View } from 'react-native';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import useCountUp from '@src/hooks/useCountUp';
 import styles from './styles';
 import type { CasePatientInfoProps } from './types';
 
 function CasePatientInfo({ age, gender }: CasePatientInfoProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const animatedAge = useCountUp(age, 'case-patient-age');
 
   return (
     <Card style={styles.card} variant="flat">
@@ -29,7 +31,7 @@ function CasePatientInfo({ age, gender }: CasePatientInfoProps) {
             {content('cases.age')}
           </Text>
           <Text style={[styles.value, { color: colors.text.primary }]}>
-            {age} {content('cases.years')}
+            {animatedAge} {content('cases.years')}
           </Text>
         </View>
         <View

@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
+import LikeButton from '@components/LikeButton';
 import styles from './styles';
 import type { CaseEngagementBarProps } from './types';
 
@@ -18,22 +19,16 @@ function CaseEngagementBar({
     <View
       style={[styles.bar, { backgroundColor: colors.background.secondary }]}
     >
-      <TouchableOpacity style={styles.button} onPress={onLike}>
-        <Ionicons
-          name={isLiked ? 'heart' : 'heart-outline'}
-          size={22}
-          color={isLiked ? colors.error : colors.text.secondary}
-        />
-        <Text
-          style={[
-            styles.text,
-            { color: colors.text.secondary },
-            isLiked && { color: colors.error },
-          ]}
-        >
-          {likes}
-        </Text>
-      </TouchableOpacity>
+      <LikeButton
+        liked={isLiked}
+        count={likes}
+        onPress={onLike}
+        iconSize={22}
+        idleIconColor={colors.text.secondary}
+        idleTextColor={colors.text.secondary}
+        style={styles.button}
+        textStyle={styles.text}
+      />
       <View style={styles.button}>
         <Ionicons name="eye-outline" size={22} color={colors.text.secondary} />
         <Text style={[styles.text, { color: colors.text.secondary }]}>

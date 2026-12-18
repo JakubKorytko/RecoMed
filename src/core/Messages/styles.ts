@@ -4,6 +4,9 @@ import Sizes from '@src/theme/sizes';
 import { fabBaseStyle } from '#app/shared/fabStyles';
 
 const styles = StyleSheet.create({
+  threadFill: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     backgroundColor: Colors.background.primary,

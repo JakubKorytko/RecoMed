@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { Pressable, Text, TouchableOpacity, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
@@ -8,8 +9,24 @@ import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { formatDateAndTime } from '@src/utils/formatters';
 import withAlpha from '@src/theme/withAlpha';
+import Interactive from '@components/Interactive';
 import styles from './styles';
 import type { ChatMessageItemProps, MessageStatusIconName } from './types';
+import type { ViewStyle } from 'react-native';
+
+function bubbleIn(fromX: number): ViewStyle {
+  return {
+    animationName: {
+      from: { opacity: 0, transform: [{ translateX: fromX }, { scale: 0.94 }] },
+      to: { opacity: 1, transform: [{ translateX: 0 }, { scale: 1 }] },
+    },
+    animationDuration: '280ms',
+    animationTimingFunction: 'ease-out',
+  };
+}
+
+const BUBBLE_IN_OWN = bubbleIn(28);
+const BUBBLE_IN_OTHER = bubbleIn(-28);
 
 function ChatMessageItem({
   item,
@@ -19,6 +36,7 @@ function ChatMessageItem({
   otherUser,
   onReport,
   invertCellVerticalOrder = false,
+  animateIn = false,
 }: ChatMessageItemProps) {
   const { colors } = useTheme();
   const { content, locale } = useContent();
@@ -120,7 +138,7 @@ function ChatMessageItem({
         </View>
       </TouchableOpacity>
       {showMenuButton ? (
-        <TouchableOpacity
+        <Interactive
           style={[styles.menuButton, { opacity: hovered ? 1 : 0 }]}
           onPress={openMessageMenu}
           accessibilityLabel={content('cases.moreActions')}
@@ -130,20 +148,27 @@ function ChatMessageItem({
             size={16}
             color={colors.text.tertiary}
           />
-        </TouchableOpacity>
+        </Interactive>
       ) : null}
     </Pressable>
+  );
+  const animatedMessageNode = animateIn ? (
+    <Animated.View style={isOwn ? BUBBLE_IN_OWN : BUBBLE_IN_OTHER}>
+      {messageNode}
+    </Animated.View>
+  ) : (
+    messageNode
   );
 
   return invertCellVerticalOrder ? (
     <>
-      {messageNode}
+      {animatedMessageNode}
       {dateNode}
     </>
   ) : (
     <>
       {dateNode}
-      {messageNode}
+      {animatedMessageNode}
     </>
   );
 }

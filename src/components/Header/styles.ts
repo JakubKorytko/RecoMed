@@ -45,6 +45,7 @@ const styles = StyleSheet.create({
   actionButton: {
     position: 'relative',
     padding: Sizes.spacing.xs,
+    borderRadius: Sizes.borderRadius.md,
   },
   badge: {
     position: 'absolute',

@@ -9,6 +9,7 @@ import { APIStatus, callAPI } from '@api';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import CommentThread from '#app/Cases/CaseComments/CommentThread';
+import AnimatedListItem from '@components/AnimatedListItem';
 import styles from './styles';
 import type { HistoryEntry } from '@src/types/misc';
 import type { CaseCommentsProps } from '#app/Cases/CaseComments/types';
@@ -24,6 +25,9 @@ function CaseComments({
   const { content } = useContent();
   const { showModal } = useModal();
   const { currentUser } = useDataBank();
+  const [initialIds] = useState(
+    () => new Set(caseData.comments.map((comment) => comment.id)),
+  );
   const [likedComments, setLikedComments] = useState<Record<string, boolean>>(
     {},
   );
@@ -193,33 +197,39 @@ function CaseComments({
             </Text>
           </View>
         ) : null}
-        {sortedComments.map((comment: APITypes.Cases.CaseComment) => (
-          <CommentThread
+        {sortedComments.map((comment: APITypes.Cases.CaseComment, index) => (
+          <AnimatedListItem
             key={comment.id}
-            caseAuthorId={caseData.author.id}
-            comment={comment}
-            caseId={caseData.id}
-            likedComments={likedComments}
-            likeCounts={likeCounts}
-            editingCommentId={editingCommentId}
-            editingContent={editingContent}
-            setEditingCommentId={setEditingCommentId}
-            setEditingContent={setEditingContent}
-            onReply={onReply}
-            onReport={onReport}
-            onCommentsChanged={onCommentsChanged}
-            handleCommentLike={handleCommentLike}
-            handleEditComment={handleEditComment}
-            handleDeleteComment={handleDeleteComment}
-            handleViewHistory={handleViewHistory}
-            onAccept={
-              canAccept
-                ? (id) => {
-                    void handleAccept(id);
-                  }
-                : undefined
-            }
-          />
+            index={initialIds.has(comment.id) ? index : 0}
+            cascade
+            animateLayout={false}
+          >
+            <CommentThread
+              caseAuthorId={caseData.author.id}
+              comment={comment}
+              caseId={caseData.id}
+              likedComments={likedComments}
+              likeCounts={likeCounts}
+              editingCommentId={editingCommentId}
+              editingContent={editingContent}
+              setEditingCommentId={setEditingCommentId}
+              setEditingContent={setEditingContent}
+              onReply={onReply}
+              onReport={onReport}
+              onCommentsChanged={onCommentsChanged}
+              handleCommentLike={handleCommentLike}
+              handleEditComment={handleEditComment}
+              handleDeleteComment={handleDeleteComment}
+              handleViewHistory={handleViewHistory}
+              onAccept={
+                canAccept
+                  ? (id) => {
+                      void handleAccept(id);
+                    }
+                  : undefined
+              }
+            />
+          </AnimatedListItem>
         ))}
       </View>
 

@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import styles from '#app/Cases/CaseComments/styles';
@@ -15,9 +16,16 @@ import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import Avatar from '@components/Avatar';
 import withAlpha from '@src/theme/withAlpha';
+import Interactive from '@components/Interactive';
 import type React from 'react';
 import type { CommentInputProps } from '#app/Cases/CaseComments/types';
 import type { URLParamsWithID } from '@src/types/misc';
+import type { ViewStyle } from 'react-native';
+
+const FOCUS_TRANSITION: ViewStyle = {
+  transitionProperty: ['borderColor'],
+  transitionDuration: 180,
+};
 
 function CommentInput({
   replyingTo,
@@ -32,6 +40,7 @@ function CommentInput({
   const { currentUser } = useDataBank();
   const composerBottomPadding = useComposerBottomPadding();
   const [newComment, setNewComment] = useState('');
+  const [focused, setFocused] = useState(false);
   const [textInput, setTextInput] = useState<React.ComponentRef<
     typeof TextInput
   > | null>(null);
@@ -120,26 +129,35 @@ function CommentInput({
             />
           </View>
         ) : null}
-        <TextInput
-          ref={setTextInput}
+        <Animated.View
           style={[
-            styles.commentInput,
+            styles.commentInputWrap,
             {
-              color: colors.text.primary,
               backgroundColor: colors.background.tertiary,
+              borderColor: focused
+                ? withAlpha(colors.primary[500], 'intense')
+                : 'transparent',
             },
+            FOCUS_TRANSITION,
           ]}
-          placeholder={
-            replyingTo
-              ? content('cases.replyTo', replyingTo.name)
-              : content('cases.addComment')
-          }
-          placeholderTextColor={colors.text.tertiary}
-          value={newComment}
-          onChangeText={setNewComment}
-          multiline
-        />
-        <TouchableOpacity
+        >
+          <TextInput
+            ref={setTextInput}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            style={[styles.commentInput, { color: colors.text.primary }]}
+            placeholder={
+              replyingTo
+                ? content('cases.replyTo', replyingTo.name)
+                : content('cases.addComment')
+            }
+            placeholderTextColor={colors.text.tertiary}
+            value={newComment}
+            onChangeText={setNewComment}
+            multiline
+          />
+        </Animated.View>
+        <Interactive
           style={[
             styles.sendButton,
             { backgroundColor: colors.primary[500] },
@@ -147,6 +165,7 @@ function CommentInput({
               backgroundColor: colors.background.tertiary,
             },
           ]}
+          pressedScale={0.88}
           onPress={() => {
             void handleComment();
           }}
@@ -157,7 +176,7 @@ function CommentInput({
             size={20}
             color={newComment.trim() ? '#FFFFFF' : colors.neutral[500]}
           />
-        </TouchableOpacity>
+        </Interactive>
       </View>
     </View>
   );

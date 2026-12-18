@@ -34,16 +34,19 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: Colors.border.default,
   },
-  commentInput: {
+  commentInputWrap: {
     flex: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    borderWidth: 1,
+    marginRight: Sizes.spacing.sm,
+  },
+  commentInput: {
     ...Typography.body.md,
     color: Colors.text.primary,
-    backgroundColor: Colors.background.tertiary,
-    borderRadius: Sizes.borderRadius.lg,
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
     maxHeight: 100,
-    marginRight: Sizes.spacing.sm,
+    outlineWidth: 0,
   },
   sendButton: {
     width: 44,

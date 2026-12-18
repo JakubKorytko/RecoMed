@@ -5,6 +5,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
+import LikeButton from '@components/LikeButton';
 import styles from './styles';
 import type { ModalButton } from '@components/CustomModal/types';
 import type { CommentActionsProps } from '#app/Cases/CaseComments/types';
@@ -60,29 +61,18 @@ function CommentActions({
 
   return (
     <View style={styles.commentActions}>
-      <TouchableOpacity
-        style={styles.commentAction}
+      <LikeButton
+        liked={isLiked}
+        count={likesCount}
         onPress={() => {
           void handleCommentLike(comment.id.toString());
         }}
-      >
-        <Ionicons
-          name={isLiked ? 'heart' : 'heart-outline'}
-          size={16}
-          color={isLiked ? colors.error : colors.neutral[400]}
-        />
-        <Text
-          style={[
-            styles.commentActionText,
-            { color: colors.text.tertiary },
-            isLiked && {
-              color: colors.error,
-            },
-          ]}
-        >
-          {likesCount}
-        </Text>
-      </TouchableOpacity>
+        iconSize={16}
+        idleIconColor={colors.neutral[400]}
+        idleTextColor={colors.text.tertiary}
+        style={styles.commentAction}
+        textStyle={styles.commentActionText}
+      />
       <TouchableOpacity
         style={styles.commentAction}
         onPress={() =>

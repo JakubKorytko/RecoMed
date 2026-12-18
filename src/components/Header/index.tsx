@@ -22,6 +22,8 @@ import {
   isRegistrationEnabled,
 } from '@src/utils/featureFlags';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { HeaderProps } from './types';
 
@@ -184,11 +186,17 @@ const Header = ({
         {allRightActions.length > 0 && (
           <View style={styles.actions}>
             {allRightActions.map((action, index) => (
-              <TouchableOpacity
+              <Interactive
                 key={index}
                 style={styles.actionButton}
+                hoverStyle={{
+                  backgroundColor:
+                    action.icon === 'trash-outline'
+                      ? withAlpha(colors.error, 'soft')
+                      : colors.background.tertiary,
+                }}
+                pressedScale={0.92}
                 onPress={action.onPress}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
               >
                 <Ionicons
                   name={action.icon}
@@ -206,7 +214,7 @@ const Header = ({
                     </Text>
                   </View>
                 )}
-              </TouchableOpacity>
+              </Interactive>
             ))}
           </View>
         )}

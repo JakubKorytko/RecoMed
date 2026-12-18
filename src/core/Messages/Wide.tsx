@@ -1,5 +1,6 @@
 import React from 'react';
 import { RefreshControl, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import EmptyState from '@components/EmptyState';
@@ -119,11 +120,17 @@ function MessagesWide({
           ]}
         >
           {conversations.selectedId ? (
-            <ChatThread
-              conversationId={conversations.selectedId}
-              embedded
-              onBack={onWideBack}
-            />
+            <Animated.View
+              key={conversations.selectedId}
+              entering={FadeIn.duration(220)}
+              style={styles.threadFill}
+            >
+              <ChatThread
+                conversationId={conversations.selectedId}
+                embedded
+                onBack={onWideBack}
+              />
+            </Animated.View>
           ) : (
             <EmptyState
               icon="chatbubbles-outline"

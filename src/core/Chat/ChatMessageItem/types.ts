@@ -9,6 +9,7 @@ type ChatMessageItemProps = {
   onReport?: (messageId: number, senderId: number) => void;
   /** Inverted FlatList cells use `column-reverse`; put bubble first in DOM so the date chip stays above the bubble. */
   invertCellVerticalOrder?: boolean;
+  animateIn?: boolean;
 };
 
 type MessageStatusIconName = 'checkmark-done' | 'checkmark';

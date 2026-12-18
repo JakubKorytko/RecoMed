@@ -6,7 +6,12 @@ import type { InteractiveProps } from './types';
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 const TRANSITION = {
-  transitionProperty: ['transform', 'backgroundColor', 'borderColor'],
+  transitionProperty: [
+    'transform',
+    'backgroundColor',
+    'borderColor',
+    'opacity',
+  ],
   transitionDuration: 150,
   transitionTimingFunction: 'ease-out',
 } as const;

@@ -1,11 +1,13 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Animated, { BounceIn } from 'react-native-reanimated';
 import { useTheme } from '@src/context/ThemeContext';
 import { capitalize, formatDateAndTime } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
+import Interactive from '@components/Interactive';
 import styles from './styles';
 import type { ConversationItemProps } from './types';
 
@@ -33,9 +35,14 @@ const ConversationItem = ({
       isCurrentUserIdValid &&
       isLastMessageSenderCurrentUser);
   const hasUnread = conversation.unreadCount > 0;
+  const hoverStyle = {
+    backgroundColor: isActive
+      ? withAlpha(colors.primary[500], 'soft')
+      : colors.background.tertiary,
+  };
 
   return (
-    <TouchableOpacity
+    <Interactive
       style={[
         styles.container,
         {
@@ -51,8 +58,9 @@ const ConversationItem = ({
           backgroundColor: withAlpha(colors.primary[500], 'subtle'),
         },
       ]}
+      hoverStyle={hoverStyle}
+      pressedScale={0.99}
       onPress={onPress}
-      activeOpacity={0.7}
     >
       <Avatar
         name={otherParticipant.name}
@@ -99,7 +107,9 @@ const ConversationItem = ({
             {conversation.lastMessage?.content || content('chat.noMessagesYet')}
           </Text>
           {hasUnread && (
-            <View
+            <Animated.View
+              key={conversation.unreadCount}
+              entering={BounceIn.duration(400)}
               style={[
                 styles.unreadBadge,
                 { backgroundColor: colors.primary[500] },
@@ -108,7 +118,7 @@ const ConversationItem = ({
               <Text style={styles.unreadCount}>
                 {conversation.unreadCount > 9 ? '9+' : conversation.unreadCount}
               </Text>
-            </View>
+            </Animated.View>
           )}
         </View>
         <Text style={[styles.role, { color: colors.text.tertiary }]}>
@@ -116,7 +126,7 @@ const ConversationItem = ({
           {otherParticipant.hospital.split(' ')[0]}
         </Text>
       </View>
-    </TouchableOpacity>
+    </Interactive>
   );
 };
 
