@@ -4,7 +4,9 @@ import React from 'react';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
+import { useModal } from '@src/context/ModalContext';
 import styles from './styles';
+import type { ModalButton } from '@components/CustomModal/types';
 import type { CommentActionsProps } from '#app/Cases/CaseComments/types';
 
 function CommentActions({
@@ -17,10 +19,44 @@ function CommentActions({
   handleViewHistory,
   onReport,
   onReply,
+  onAccept,
 }: CommentActionsProps) {
   const { colors } = useTheme();
   const { content } = useContent();
   const { currentUser } = useDataBank();
+  const { showModal } = useModal();
+
+  const openMenu = () => {
+    const isOwn = currentUser?.id === comment.author.id;
+    const buttons: ModalButton[] = [];
+    if (isOwn) {
+      buttons.push({
+        text: content('cases.edit'),
+        onPress: () => handleEditComment(comment.id, comment.content),
+      });
+      buttons.push({
+        text: content('cases.delete'),
+        style: 'destructive',
+        onPress: () => handleDeleteComment(comment.id),
+      });
+    }
+    if (onAccept) {
+      buttons.push({
+        text: content(
+          comment.isAcceptedAnswer
+            ? 'cases.unmarkAccepted'
+            : 'cases.markAccepted',
+        ),
+        onPress: () => onAccept(comment.id),
+      });
+    }
+    buttons.push({
+      text: content('discussions.report'),
+      onPress: () => onReport('case_comment', comment.id, comment.author.id),
+    });
+    buttons.push({ text: content('common.cancel'), style: 'cancel' });
+    showModal({ title: content('cases.moreActions'), buttons });
+  };
 
   return (
     <View style={styles.commentActions}>
@@ -79,47 +115,16 @@ function CommentActions({
           </Text>
         </TouchableOpacity>
       )}
-      {currentUser?.id === comment.author.id && (
-        <>
-          <TouchableOpacity
-            style={styles.commentAction}
-            onPress={() => handleEditComment(comment.id, comment.content)}
-          >
-            <Ionicons
-              name="pencil-outline"
-              size={16}
-              color={colors.neutral[400]}
-            />
-            <Text
-              style={[
-                styles.commentActionText,
-                { color: colors.text.tertiary },
-              ]}
-            >
-              {content('cases.edit')}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.commentAction}
-            onPress={() => handleDeleteComment(comment.id)}
-          >
-            <Ionicons name="trash-outline" size={16} color={colors.error} />
-            <Text style={[styles.commentActionText, { color: colors.error }]}>
-              {content('cases.delete')}
-            </Text>
-          </TouchableOpacity>
-        </>
-      )}
       <TouchableOpacity
         style={styles.commentAction}
-        onPress={() => onReport('case_comment', comment.id, comment.author.id)}
+        accessibilityLabel={content('cases.moreActions')}
+        onPress={openMenu}
       >
-        <Ionicons name="flag-outline" size={16} color={colors.neutral[400]} />
-        <Text
-          style={[styles.commentActionText, { color: colors.text.tertiary }]}
-        >
-          {content('discussions.report')}
-        </Text>
+        <Ionicons
+          name="ellipsis-horizontal"
+          size={16}
+          color={colors.neutral[400]}
+        />
       </TouchableOpacity>
     </View>
   );

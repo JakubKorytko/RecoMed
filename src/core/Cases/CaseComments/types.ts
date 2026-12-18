@@ -40,10 +40,12 @@ type CommentActionsProps = {
   ) => void;
   isLiked: boolean;
   handleViewHistory: (commentId: number) => Promise<void>;
+  onAccept?: (commentId: number) => void;
 };
 
 type CommentThreadProps = {
   comment: APITypes.Cases.CaseComment;
+  caseAuthorId: number;
   caseId: number;
   depth?: number;
   likedComments: Record<string, boolean>;
@@ -67,6 +69,7 @@ type CommentThreadProps = {
   handleEditComment: (commentId: number, currentContent: string) => void;
   handleDeleteComment: (commentId: number) => void;
   handleViewHistory: (commentId: number) => Promise<void>;
+  onAccept?: (commentId: number) => void;
 };
 
 type CommentInputProps = {

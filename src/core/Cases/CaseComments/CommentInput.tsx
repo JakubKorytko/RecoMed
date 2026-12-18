@@ -12,6 +12,8 @@ import {
   caseRepliesExpandKey,
 } from '@src/context/MeasuredRepliesExpandRegistry';
 import { useModal } from '@src/context/ModalContext';
+import { useDataBank } from '@src/context/DataBankContext';
+import Avatar from '@components/Avatar';
 import type React from 'react';
 import type { CommentInputProps } from '#app/Cases/CaseComments/types';
 import type { URLParamsWithID } from '@src/types/misc';
@@ -26,6 +28,7 @@ function CommentInput({
   const { showModal } = useModal();
   const expandRegistry = useOptionalMeasuredRepliesExpandRegistry();
   const { content } = useContent();
+  const { currentUser } = useDataBank();
   const composerBottomPadding = useComposerBottomPadding();
   const [newComment, setNewComment] = useState('');
   const [textInput, setTextInput] = useState<React.ComponentRef<
@@ -107,6 +110,15 @@ function CommentInput({
         </View>
       )}
       <View style={styles.commentInputRow}>
+        {currentUser ? (
+          <View style={styles.commentInputAvatar}>
+            <Avatar
+              name={currentUser.name}
+              uri={currentUser.avatar}
+              size="sm"
+            />
+          </View>
+        ) : null}
         <TextInput
           ref={setTextInput}
           style={[

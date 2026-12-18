@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import CommentInput from '#app/Cases/CaseComments/CommentInput';
 import RevisionHistoryModal from '@components/RevisionHistoryModal';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { APIStatus, callAPI } from '@api';
 import { useModal } from '@src/context/ModalContext';
+import { useDataBank } from '@src/context/DataBankContext';
 import CommentThread from '#app/Cases/CaseComments/CommentThread';
 import styles from './styles';
 import type { HistoryEntry } from '@src/types/misc';
@@ -21,6 +23,7 @@ function CaseComments({
   const { colors } = useTheme();
   const { content } = useContent();
   const { showModal } = useModal();
+  const { currentUser } = useDataBank();
   const [likedComments, setLikedComments] = useState<Record<string, boolean>>(
     {},
   );
@@ -29,6 +32,7 @@ function CaseComments({
   const [editingContent, setEditingContent] = useState('');
   const [historyVisible, setHistoryVisible] = useState(false);
   const [historyEntries, setHistoryEntries] = useState<HistoryEntry[]>([]);
+  const [sort, setSort] = useState<'oldest' | 'top'>('oldest');
   const countComments = (comments: APITypes.Cases.CaseComment[]): number =>
     comments.reduce(
       (total, comment) => total + 1 + countComments(comment.replies ?? []),
@@ -50,6 +54,27 @@ function CaseComments({
       [commentId]: Boolean(likeResult.liked),
     }));
   };
+
+  const handleAccept = async (commentId: number) => {
+    const result = await callAPI('cases$acceptComment', {
+      params: { caseId: caseData.id.toString() },
+      body: { commentId },
+    });
+    if (result.status !== APIStatus.success) {
+      showModal({
+        title: content('common.error'),
+        message: content('cases.acceptFailed'),
+        icon: 'alert-circle-outline',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
+    await onCommentsChanged();
+  };
+
+  const canAccept =
+    currentUser?.id === caseData.author.id || currentUser?.role === 'admin';
 
   const handleEditComment = (commentId: number, currentContent: string) => {
     setEditingCommentId(commentId);
@@ -114,22 +139,64 @@ function CaseComments({
     }
   };
 
+  const sortedComments = [...caseData.comments].sort((a, b) => {
+    if (a.isAcceptedAnswer !== b.isAcceptedAnswer) {
+      return a.isAcceptedAnswer ? -1 : 1;
+    }
+    return sort === 'top' ? b.likes - a.likes : 0;
+  });
+
   return (
     <>
       <View style={styles.commentsSection}>
-        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
-          {content('cases.comments', countComments(caseData.comments))}
-        </Text>
-        {caseData.comments.length === 0 ? (
-          <Text
-            style={[styles.emptyComments, { color: colors.text.secondary }]}
-          >
-            {content('cases.noCommentsYet')}
+        <View style={styles.commentsHeader}>
+          <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
+            {content('cases.comments', countComments(caseData.comments))}
           </Text>
+          {caseData.comments.length > 1 ? (
+            <View style={styles.sortRow}>
+              {(['oldest', 'top'] as const).map((option) => (
+                <TouchableOpacity key={option} onPress={() => setSort(option)}>
+                  <Text
+                    style={[
+                      styles.sortOption,
+                      {
+                        color:
+                          sort === option
+                            ? colors.primary[500]
+                            : colors.text.tertiary,
+                      },
+                    ]}
+                  >
+                    {content(
+                      option === 'oldest'
+                        ? 'cases.sortOldest'
+                        : 'cases.sortTop',
+                    )}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          ) : null}
+        </View>
+        {caseData.comments.length === 0 ? (
+          <View style={styles.emptyCommentsBox}>
+            <Ionicons
+              name="chatbubbles-outline"
+              size={32}
+              color={colors.text.tertiary}
+            />
+            <Text
+              style={[styles.emptyComments, { color: colors.text.secondary }]}
+            >
+              {content('cases.noCommentsYet')}
+            </Text>
+          </View>
         ) : null}
-        {caseData.comments.map((comment: APITypes.Cases.CaseComment) => (
+        {sortedComments.map((comment: APITypes.Cases.CaseComment) => (
           <CommentThread
             key={comment.id}
+            caseAuthorId={caseData.author.id}
             comment={comment}
             caseId={caseData.id}
             likedComments={likedComments}
@@ -145,6 +212,13 @@ function CaseComments({
             handleEditComment={handleEditComment}
             handleDeleteComment={handleDeleteComment}
             handleViewHistory={handleViewHistory}
+            onAccept={
+              canAccept
+                ? (id) => {
+                    void handleAccept(id);
+                  }
+                : undefined
+            }
           />
         ))}
       </View>

@@ -8,7 +8,6 @@ const styles = StyleSheet.create({
   sectionTitle: {
     ...Typography.eyebrow,
     color: Colors.text.tertiary,
-    marginBottom: Sizes.spacing.md,
   },
   replyingToBar: {
     flexDirection: 'row',
@@ -55,8 +54,8 @@ const styles = StyleSheet.create({
   },
 
   emptyComments: {
-    ...Typography.body,
-    paddingVertical: Sizes.spacing.md,
+    ...Typography.body.md,
+    textAlign: 'center',
   },
   commentsSection: {
     marginTop: Sizes.spacing.md,
@@ -108,6 +107,61 @@ const styles = StyleSheet.create({
   commentAuthorName: {
     ...Typography.label.md,
     color: Colors.text.primary,
+  },
+  commentNameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.xs,
+    minWidth: 0,
+  },
+  authorBadge: {
+    flexShrink: 0,
+    paddingHorizontal: 6,
+    paddingVertical: 1,
+    borderRadius: Sizes.borderRadius.sm,
+  },
+  authorBadgeText: {
+    ...Typography.label.sm,
+    fontSize: 10,
+  },
+  commentCardAccepted: {
+    borderWidth: 1,
+    paddingHorizontal: Sizes.spacing.md,
+  },
+  replyAvatars: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginRight: Sizes.spacing.xs,
+  },
+  replyAvatar: {
+    borderWidth: 2,
+    borderRadius: 14,
+  },
+  replyAvatarOverlap: {
+    marginLeft: -8,
+  },
+  commentsHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: Sizes.spacing.md,
+  },
+  sortRow: {
+    flexDirection: 'row',
+    gap: Sizes.spacing.md,
+  },
+  sortOption: {
+    ...Typography.label.sm,
+  },
+  emptyCommentsBox: {
+    alignItems: 'center',
+    gap: Sizes.spacing.sm,
+    paddingVertical: Sizes.spacing.xl,
+  },
+  commentInputAvatar: {
+    marginRight: Sizes.spacing.sm,
+    alignSelf: 'flex-end',
+    marginBottom: 6,
   },
   commentTime: {
     ...Typography.body.sm,

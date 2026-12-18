@@ -22,6 +22,7 @@ function MeasuredRepliesExpandSection({
   labelWhenExpanded,
   labelWhenCollapsed,
   nested = false,
+  leading,
   renderBody,
 }: MeasuredRepliesExpandSectionProps) {
   const { colors } = useTheme();
@@ -67,6 +68,7 @@ function MeasuredRepliesExpandSection({
         accessibilityState={{ expanded }}
         accessibilityLabel={expanded ? labelWhenExpanded : labelWhenCollapsed}
       >
+        {leading}
         <View style={styles.repliesToggleLabelWrap}>
           <Text
             style={[styles.repliesToggleText, { color: accent }]}

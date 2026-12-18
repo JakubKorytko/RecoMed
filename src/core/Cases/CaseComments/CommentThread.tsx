@@ -1,15 +1,13 @@
-import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import WrappingBodyText from '@components/WrappingBodyText';
-import { useAppRouter } from '@navigation';
 import Card from '@components/Card';
-import Avatar from '@components/Avatar';
 import CommentOrReplyEditor from '@components/CommentOrReplyEditor';
 import MeasuredRepliesExpandSection from '@components/MeasuredRepliesExpandSection';
-import { formatDateAndTime } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import CommentHeader from '#app/Cases/CaseComments/CommentHeader';
+import ReplyAvatars from '#app/Cases/CaseComments/ReplyAvatars';
 import CommentActions from '#app/Cases/CaseComments/CommentActions';
 import { countNestedCaseReplies } from '#app/Cases/CaseComments/helpers';
 import { useCaseCommentScroll } from '@src/context/CaseCommentScrollContext';
@@ -24,6 +22,7 @@ import type { CommentThreadProps } from '#app/Cases/CaseComments/types';
 function CommentThread({
   comment,
   caseId,
+  caseAuthorId,
   depth = 0,
   likedComments,
   likeCounts,
@@ -38,10 +37,10 @@ function CommentThread({
   handleEditComment,
   handleDeleteComment,
   handleViewHistory,
+  onAccept,
 }: CommentThreadProps) {
   const { colors } = useTheme();
-  const { content, locale } = useContent();
-  const router = useAppRouter();
+  const { content } = useContent();
   const commentScroll = useCaseCommentScroll();
   const expandRegistry = useOptionalMeasuredRepliesExpandRegistry();
   const [threadRoot, setThreadRoot] = useState<View | null>(null);
@@ -87,51 +86,23 @@ function CommentThread({
       collapsable={false}
       style={[styles.commentThread, depth > 0 ? styles.replyThread : null]}
     >
-      <Card variant="flat" style={[styles.commentCard, commentCardExtraStyle]}>
-        <View style={styles.commentHeader}>
-          <TouchableOpacity
-            style={styles.commentAuthor}
-            onPress={() => router.push(`/physicians/${comment.author.id}`)}
-          >
-            <Avatar
-              name={comment.author.name}
-              uri={comment.author.avatar}
-              size="sm"
-            />
-            <View style={styles.commentAuthorInfo}>
-              <Text
-                style={[
-                  styles.commentAuthorName,
-                  { color: colors.text.primary },
-                ]}
-              >
-                {comment.author.name}
-              </Text>
-              <Text
-                style={[styles.commentTime, { color: colors.text.tertiary }]}
-              >
-                {formatDateAndTime(comment.createdAt, 'date', locale)}
-              </Text>
-            </View>
-          </TouchableOpacity>
-          {comment.isAcceptedAnswer && (
-            <View
-              style={[
-                styles.acceptedBadge,
-                { backgroundColor: colors.success + '15' },
-              ]}
-            >
-              <Ionicons
-                name="checkmark-circle"
-                size={14}
-                color={colors.success}
-              />
-              <Text style={[styles.acceptedText, { color: colors.success }]}>
-                {content('cases.accepted')}
-              </Text>
-            </View>
-          )}
-        </View>
+      <Card
+        variant="flat"
+        style={[
+          styles.commentCard,
+          commentCardExtraStyle,
+          comment.isAcceptedAnswer
+            ? [
+                styles.commentCardAccepted,
+                {
+                  borderColor: colors.success + '55',
+                  backgroundColor: colors.success + '0D',
+                },
+              ]
+            : null,
+        ]}
+      >
+        <CommentHeader comment={comment} caseAuthorId={caseAuthorId} />
         {comment.replyToAuthorName && comment.replyToExcerpt ? (
           <View
             style={[
@@ -167,6 +138,7 @@ function CommentThread({
           onReport={onReport}
           isLiked={isLiked}
           handleViewHistory={handleViewHistory}
+          onAccept={onAccept}
         />
 
         {editingCommentId === comment.id ? (
@@ -186,6 +158,7 @@ function CommentThread({
         <MeasuredRepliesExpandSection
           storageKey={`case-${caseId}-${comment.id}`}
           nested={depth > 0}
+          leading={<ReplyAvatars replies={comment.replies ?? []} />}
           labelWhenExpanded={content('cases.hideReplies')}
           labelWhenCollapsed={content(
             'cases.showRepliesWithCount',
@@ -197,6 +170,7 @@ function CommentThread({
                 key={reply.id}
                 comment={reply}
                 caseId={caseId}
+                caseAuthorId={caseAuthorId}
                 depth={depth + 1}
                 likedComments={likedComments}
                 likeCounts={likeCounts}
@@ -211,6 +185,7 @@ function CommentThread({
                 handleEditComment={handleEditComment}
                 handleDeleteComment={handleDeleteComment}
                 handleViewHistory={handleViewHistory}
+                onAccept={onAccept}
               />
             ))
           }

@@ -3,6 +3,10 @@ import fonts from '@src/theme/fonts';
 import type { SizeVariants } from '@src/theme/types';
 
 const avatarSizes = {
+  xs: {
+    fontSize: 9,
+    size: 22,
+  },
   sm: {
     fontSize: 12,
     size: 32,

@@ -42,6 +42,7 @@ const authRoutes = {
   deleteComment: '/cases/:caseId/delete_comment/',
   getCommentHistory: '/cases/:caseId/comment_history/?comment_id=:commentId',
   likeComment: '/cases/:caseId/like_comment/',
+  acceptComment: '/cases/:caseId/accept_comment/',
   likeCase: '/cases/:caseId/like/',
   getCaseHistory: '/cases/:caseId/history/',
   getCaseContentHistory: '/cases/:caseId/content_history/',
@@ -149,6 +150,11 @@ const authApi = Auth({
     LikesObject,
     LikesObject | null
   >((data) => data),
+
+  $acceptComment: routes.acceptComment.post<
+    { commentId: number },
+    { commentId: number; isAcceptedAnswer: boolean }
+  >(),
 
   $getCaseHistory: routes.getCaseHistory.get<CaseWorkflowEvent[]>(),
 
