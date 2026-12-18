@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { formatDateAndTime } from '@src/utils/formatters';
 import styles from './styles';
 import type { ChatMessageItemProps, MessageStatusIconName } from './types';
@@ -21,6 +22,9 @@ function ChatMessageItem({
   const { colors } = useTheme();
   const { content, locale } = useContent();
   const { showModal } = useModal();
+  const { isWide } = useResponsiveLayout();
+  const [hovered, setHovered] = useState(false);
+  const showMenuButton = isWide && !isOwn && Boolean(onReport);
 
   const openMessageMenu = () => {
     if (isOwn || !onReport) return;
@@ -53,7 +57,9 @@ function ChatMessageItem({
   ) : null;
 
   const messageNode = (
-    <View
+    <Pressable
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
       style={[
         styles.messageContainer,
         isOwn ? styles.ownMessageContainer : styles.otherMessageContainer,
@@ -112,7 +118,20 @@ function ChatMessageItem({
             })()}
         </View>
       </TouchableOpacity>
-    </View>
+      {showMenuButton ? (
+        <TouchableOpacity
+          style={[styles.menuButton, { opacity: hovered ? 1 : 0 }]}
+          onPress={openMessageMenu}
+          accessibilityLabel={content('cases.moreActions')}
+        >
+          <Ionicons
+            name="ellipsis-horizontal"
+            size={16}
+            color={colors.text.tertiary}
+          />
+        </TouchableOpacity>
+      ) : null}
+    </Pressable>
   );
 
   return invertCellVerticalOrder ? (

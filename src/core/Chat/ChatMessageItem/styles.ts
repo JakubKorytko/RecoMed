@@ -55,6 +55,11 @@ const styles = StyleSheet.create({
   statusIcon: {
     marginLeft: 4,
   },
+  menuButton: {
+    alignSelf: 'center',
+    marginLeft: Sizes.spacing.xs,
+    padding: Sizes.spacing.xs,
+  },
   avatarSpacer: {
     width: 32,
   },
