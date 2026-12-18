@@ -42,19 +42,21 @@ function ChatMessages({
 
   // eslint-disable-next-line no-restricted-syntax -- Stable FlatList renderItem avoids row recycle blinks when layout shifts without message data changes
   const renderItem = useCallback(
-    ({ item }: ListRenderItemInfo<APITypes.Messages.Message>) => (
-      <ChatMessageItem
-        invertCellVerticalOrder
-        item={item}
-        isOwn={Boolean(item.isOwn)}
-        showDate={messageNeedsDateHeader(
-          item,
-          listModel.olderNeighbor.get(item.id),
-        )}
-        otherUser={otherUser}
-        onReport={onReportMessage}
-      />
-    ),
+    ({ item }: ListRenderItemInfo<APITypes.Messages.Message>) => {
+      const older = listModel.olderNeighbor.get(item.id);
+      const showDate = messageNeedsDateHeader(item, older);
+      return (
+        <ChatMessageItem
+          invertCellVerticalOrder
+          item={item}
+          isOwn={Boolean(item.isOwn)}
+          showDate={showDate}
+          showAvatar={showDate || !older || Boolean(older.isOwn)}
+          otherUser={otherUser}
+          onReport={onReportMessage}
+        />
+      );
+    },
     [listModel, otherUser, onReportMessage],
   );
 

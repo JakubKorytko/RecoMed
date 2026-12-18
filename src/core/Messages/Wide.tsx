@@ -20,9 +20,13 @@ function MessagesWide({
   search,
   refresh,
   onWideBack,
+  onNewMessage,
 }: MessagesScreenData) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const retry = () => {
+    void refresh.onRefresh();
+  };
 
   return (
     <View style={styles.wideShell}>
@@ -60,6 +64,7 @@ function MessagesWide({
           {user.showExtendedProfile ? (
             <ApiStatusView
               status={physicians.status}
+              onRetry={retry}
               placeholderItemStyle={{
                 width: 136,
                 minHeight: 72,
@@ -83,6 +88,7 @@ function MessagesWide({
 
           <ApiStatusView
             status={user.current ? conversations.status : user.status}
+            onRetry={retry}
             placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
             placeholderContainerStyle={{
               paddingHorizontal: 0,
@@ -93,6 +99,7 @@ function MessagesWide({
               <ConversationsView
                 conversations={conversations.items}
                 searchQuery={search.query}
+                onClearSearch={() => search.onChange('')}
                 currentUser={user.current}
                 activeConversationId={conversations.selectedId ?? undefined}
                 onConversationPress={(conversation) => {
@@ -120,8 +127,12 @@ function MessagesWide({
           ) : (
             <EmptyState
               icon="chatbubbles-outline"
-              title={content('chat.messages.conversations')}
-              description={content('chat.startConversation')}
+              title={content('chat.messages.selectConversation')}
+              description={content(
+                'chat.messages.selectConversationDescription',
+              )}
+              actionLabel={content('chat.messages.newMessage')}
+              onAction={onNewMessage}
             />
           )}
         </View>

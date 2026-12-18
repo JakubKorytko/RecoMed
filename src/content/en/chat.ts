@@ -71,6 +71,17 @@ const chat = {
     noConversationsDescription:
       'Start a conversation with a colleague to collaborate on cases',
     findColleagues: 'Find Colleagues',
+    selectConversation: 'Select a conversation',
+    selectConversationDescription:
+      'Pick a conversation from the list or start a new one',
+    noMatchesFor: (query: string) => `Nothing matches "${query}"`,
+    tryAdjustingSearch: 'Try adjusting your search terms',
+    clearSearch: 'Clear search',
+    noUnread: 'No unread conversations',
+    noArchived: 'No archived conversations',
+    noUnreadDescription: 'You are all caught up',
+    noArchivedDescription: 'Archived conversations will appear here',
+    showAll: 'Show all conversations',
   },
 } as const;
 

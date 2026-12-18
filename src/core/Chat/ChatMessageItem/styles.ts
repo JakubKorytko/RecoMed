@@ -31,6 +31,7 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
   },
   ownMessageBubble: {
+    borderWidth: 1,
     borderBottomRightRadius: Sizes.borderRadius.sm,
   },
   otherMessageBubble: {
@@ -54,9 +55,8 @@ const styles = StyleSheet.create({
   statusIcon: {
     marginLeft: 4,
   },
-  reportButton: {
-    marginLeft: Sizes.spacing.xs,
-    padding: 2,
+  avatarSpacer: {
+    width: 32,
   },
 });
 

@@ -141,6 +141,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
       <ChatHeader
         otherUser={otherUser}
         onBack={onBack}
+        showBack={!embedded}
         onCall={handleCall}
         onReportProfile={() =>
           setReportTarget({

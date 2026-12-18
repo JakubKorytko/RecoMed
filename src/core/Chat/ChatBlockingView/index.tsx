@@ -44,8 +44,13 @@ function ChatBlockingView({ loading, handleBack }: ChatBlockingViewProps) {
       <Header title={content('chat.title')} showBack onBack={handleBack} />
       <ApiStatusView
         status={APIStatus.loading}
-        placeholderItemStyle={{ minHeight: 220, borderRadius: 18 }}
+        placeholderItemStyle={{ minHeight: 54, borderRadius: 14, width: 110 }}
+        placeholderCount={4}
         placeholderContainerStyle={{ paddingHorizontal: Sizes.spacing.lg }}
+        placeholderSpecificStyles={{
+          1: { width: 160 },
+          2: { width: 130, alignSelf: 'flex-end' },
+        }}
       />
     </View>
   );

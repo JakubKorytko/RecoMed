@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
+import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import styles from './styles';
@@ -12,12 +13,28 @@ function ChatMessageItem({
   item,
   isOwn,
   showDate,
+  showAvatar = true,
   otherUser,
   onReport,
   invertCellVerticalOrder = false,
 }: ChatMessageItemProps) {
   const { colors } = useTheme();
-  const { locale } = useContent();
+  const { content, locale } = useContent();
+  const { showModal } = useModal();
+
+  const openMessageMenu = () => {
+    if (isOwn || !onReport) return;
+    showModal({
+      title: content('cases.moreActions'),
+      buttons: [
+        {
+          text: content('discussions.report'),
+          onPress: () => onReport(item.id, item.senderId),
+        },
+        { text: content('common.cancel'), style: 'cancel' },
+      ],
+    });
+  };
 
   const dateNode = showDate ? (
     <View style={styles.dateContainer}>
@@ -42,16 +59,22 @@ function ChatMessageItem({
         isOwn ? styles.ownMessageContainer : styles.otherMessageContainer,
       ]}
     >
-      {!isOwn && (
+      {!isOwn && showAvatar ? (
         <Avatar name={otherUser.name} uri={otherUser.avatar} size="sm" />
-      )}
-      <View
+      ) : null}
+      {!isOwn && !showAvatar ? <View style={styles.avatarSpacer} /> : null}
+      <TouchableOpacity
+        activeOpacity={1}
+        onLongPress={openMessageMenu}
         style={[
           styles.messageBubble,
           isOwn
             ? [
                 styles.ownMessageBubble,
-                { backgroundColor: colors.primary[600] },
+                {
+                  backgroundColor: colors.primary[500] + '26',
+                  borderColor: colors.primary[500] + '4D',
+                },
               ]
             : [
                 styles.otherMessageBubble,
@@ -59,37 +82,13 @@ function ChatMessageItem({
               ],
         ]}
       >
-        <Text
-          style={[
-            styles.messageText,
-            isOwn ? { color: '#FFFFFF' } : { color: colors.text.primary },
-          ]}
-        >
+        <Text style={[styles.messageText, { color: colors.text.primary }]}>
           {item.content}
         </Text>
         <View style={styles.messageFooter}>
-          <Text
-            style={[
-              styles.messageTime,
-              isOwn
-                ? { color: 'rgba(255,255,255,0.7)' }
-                : { color: colors.text.tertiary },
-            ]}
-          >
+          <Text style={[styles.messageTime, { color: colors.text.tertiary }]}>
             {formatDateAndTime(item.createdAt, 'time', locale)}
           </Text>
-          {!isOwn && onReport ? (
-            <TouchableOpacity
-              style={styles.reportButton}
-              onPress={() => onReport(item.id, item.senderId)}
-            >
-              <Ionicons
-                name="flag-outline"
-                size={12}
-                color={colors.text.tertiary}
-              />
-            </TouchableOpacity>
-          ) : null}
           {isOwn &&
             (() => {
               let iconName: MessageStatusIconName;
@@ -100,8 +99,8 @@ function ChatMessageItem({
               }
               const iconColor =
                 item.status === 'read'
-                  ? 'rgba(255,255,255,0.9)'
-                  : 'rgba(255,255,255,0.6)';
+                  ? colors.primary[500]
+                  : colors.text.tertiary;
               return (
                 <Ionicons
                   name={iconName}
@@ -112,7 +111,7 @@ function ChatMessageItem({
               );
             })()}
         </View>
-      </View>
+      </TouchableOpacity>
     </View>
   );
 

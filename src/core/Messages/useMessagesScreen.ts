@@ -16,6 +16,7 @@ import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import useOnChange from '@src/hooks/useOnChange';
 import applyConversationListPatch from './applyConversationListPatch';
+import getHeaderSubtitle from './getHeaderSubtitle';
 import type { LooseSearchParams } from '@src/utils/mergeParams';
 import type {
   MessagesScreenData,
@@ -82,8 +83,9 @@ function useMessagesScreen(): MessagesScreenViewModel {
     conversationsRef.current = conversations;
   });
 
-  const clearPatches = () => setPatchedConversations(null);
-  useOnChange([conversations], clearPatches, { skipMount: true });
+  useOnChange([conversations], () => setPatchedConversations(null), {
+    skipMount: true,
+  });
 
   const replaceMessagesParams = (
     patch: LooseSearchParams,
@@ -189,11 +191,6 @@ function useMessagesScreen(): MessagesScreenViewModel {
     };
   }, [currentUser?.id, revalidateConversations, selectedConversationId]);
 
-  const unreadCount = displayConversations.reduce(
-    (sum, conversation) => sum + conversation.unreadCount,
-    0,
-  );
-
   const layout: MessagesScreenData = {
     conversations: {
       items: displayConversations,
@@ -214,15 +211,17 @@ function useMessagesScreen(): MessagesScreenViewModel {
     search: { query: searchQuery, onChange: setSearchQuery },
     refresh: { refreshing, onRefresh },
     onWideBack,
+    onNewMessage: () => setNewMessageModalVisible(true),
   };
 
   return {
     isWide,
     headerTitle: content('chat.messages.title'),
-    headerSubtitle:
-      unreadCount > 0
-        ? content('chat.messages.unreadCount', unreadCount)
-        : content('chat.messages.allCaughtUp'),
+    headerSubtitle: getHeaderSubtitle(
+      conversationsStatus,
+      displayConversations,
+      content,
+    ),
     layout,
     fabVisible: !isWide,
     onFabPress: () => setNewMessageModalVisible(true),

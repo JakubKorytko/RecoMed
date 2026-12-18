@@ -80,6 +80,16 @@ const chat = {
     noConversationsDescription:
       'Rozpocznij rozmowę ze współpracownikiem, aby wspólnie pracować nad przypadkami',
     findColleagues: 'Znajdź współpracowników',
+    selectConversation: 'Wybierz rozmowę',
+    selectConversationDescription: 'Wybierz rozmowę z listy albo zacznij nową',
+    noMatchesFor: (query: string) => `Nic nie pasuje do "${query}"`,
+    tryAdjustingSearch: 'Spróbuj dostosować swoje wyszukiwanie',
+    clearSearch: 'Wyczyść wyszukiwanie',
+    noUnread: 'Brak nieprzeczytanych rozmów',
+    noArchived: 'Brak zarchiwizowanych rozmów',
+    noUnreadDescription: 'Wszystko przeczytane',
+    noArchivedDescription: 'Zarchiwizowane rozmowy pojawią się tutaj',
+    showAll: 'Pokaż wszystkie rozmowy',
   },
 } as const;
 

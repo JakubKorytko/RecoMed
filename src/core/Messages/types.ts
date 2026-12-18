@@ -23,6 +23,7 @@ type MessagesScreenData = {
   search: { query: string; onChange: Dispatch<SetStateAction<string>> };
   refresh: { refreshing: boolean; onRefresh: () => Promise<void> };
   onWideBack: () => void;
+  onNewMessage: () => void;
 };
 
 type MessagesScreenViewModel = {

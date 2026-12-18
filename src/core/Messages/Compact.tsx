@@ -20,6 +20,9 @@ function MessagesCompact({
 }: MessagesScreenData) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const retry = () => {
+    void refresh.onRefresh();
+  };
 
   return (
     <ScrollView
@@ -46,6 +49,7 @@ function MessagesCompact({
       {user.showExtendedProfile ? (
         <ApiStatusView
           status={physicians.status}
+          onRetry={retry}
           placeholderItemStyle={{
             width: 136,
             minHeight: 72,
@@ -69,6 +73,7 @@ function MessagesCompact({
 
       <ApiStatusView
         status={user.current ? conversations.status : user.status}
+        onRetry={retry}
         placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
         placeholderContainerStyle={{
           paddingHorizontal: Sizes.spacing.lg,
@@ -79,6 +84,7 @@ function MessagesCompact({
           <ConversationsView
             conversations={conversations.items}
             searchQuery={search.query}
+            onClearSearch={() => search.onChange('')}
             currentUser={user.current}
           />
         ) : null}

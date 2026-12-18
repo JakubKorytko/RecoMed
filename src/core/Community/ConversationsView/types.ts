@@ -13,6 +13,7 @@ interface ConversationsViewProps {
   searchQuery: string;
   currentUser: APITypes.User.UserSession;
   activeConversationId?: string;
+  onClearSearch?: () => void;
   onConversationPress?: (conversation: APITypes.Messages.Conversation) => void;
 }
 
