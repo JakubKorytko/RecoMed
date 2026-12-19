@@ -1,4 +1,5 @@
 import styles from '@components/CustomModal/styles';
+import withAlpha from '@src/theme/withAlpha';
 import type { ThemeColors } from '@src/theme/colors';
 import type { ModalButton } from '@components/CustomModal/types';
 
@@ -12,18 +13,12 @@ const getButtonStyle = (
   const isPrimary =
     button.primary || (!isCancel && !isDestructive && buttons.length === 1);
 
-  let backgroundColor: string;
-  if (isPrimary) {
-    backgroundColor = colors.primary[500];
-  } else if (isDestructive) {
-    backgroundColor = colors.error;
-  } else {
-    backgroundColor = colors.background.tertiary;
-  }
+  const accent = isDestructive ? colors.error : colors.primary[500];
+  const isTinted = isPrimary || isDestructive;
 
   let textColor: string;
-  if (isPrimary || isDestructive) {
-    textColor = '#FFFFFF';
+  if (isTinted) {
+    textColor = accent;
   } else if (isCancel) {
     textColor = colors.text.secondary;
   } else {
@@ -34,11 +29,18 @@ const getButtonStyle = (
     container: [
       styles.button,
       {
-        backgroundColor,
-        borderWidth: isCancel ? 1 : 0,
-        borderColor: isCancel ? colors.border.default : 'transparent',
+        backgroundColor: isTinted
+          ? withAlpha(accent, 'subtle')
+          : colors.background.tertiary,
+        borderWidth: 1,
+        borderColor: isTinted ? accent : colors.border.default,
       },
     ],
+    hover: {
+      backgroundColor: isTinted
+        ? withAlpha(accent, 'soft')
+        : colors.background.secondary,
+    },
     text: [
       styles.buttonText,
       {

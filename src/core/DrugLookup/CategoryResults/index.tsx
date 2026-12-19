@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import Card from '@components/Card';
 import ListItem from '@components/ListItem';
 import LoadingSpinner from '@components/LoadingSpinner';
@@ -18,22 +19,27 @@ function CategoryResults({
   onDrugSelect,
 }: CategoryResultsProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, contentGroup } = useContent();
+  const categoryLabels = contentGroup('drugLookup.categories');
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity
+        <Interactive
           onPress={onBack}
+          hoverStyle={{ borderColor: colors.primary[500] }}
           style={[
             styles.backButton,
-            { backgroundColor: colors.background.secondary },
+            {
+              backgroundColor: colors.background.secondary,
+              borderColor: colors.border.default,
+            },
           ]}
         >
           <Ionicons name="arrow-back" size={20} color={colors.text.primary} />
-        </TouchableOpacity>
+        </Interactive>
         <Text style={[styles.title, { color: colors.text.primary }]}>
-          {category}
+          {categoryLabels[category as keyof typeof categoryLabels]}
         </Text>
       </View>
 
@@ -54,7 +60,11 @@ function CategoryResults({
               iconColor={colors.primary[500]}
               iconBackground={withAlpha(colors.primary[500], 'medium')}
               title={drug.name}
-              subtitle={drug.genericName}
+              subtitle={
+                drug.genericName?.toLowerCase() === drug.name.toLowerCase()
+                  ? undefined
+                  : drug.genericName
+              }
               onPress={() => void onDrugSelect(drug)}
               showBorder={index < results.length - 1}
             />

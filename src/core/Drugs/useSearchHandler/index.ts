@@ -27,6 +27,7 @@ function useSearchHandler(
 
   if (
     !searchModel.query.trim() &&
+    !searchModel.category &&
     (searchModel.searching || searchModel.results.length > 0)
   ) {
     setSearchModel((model) => ({ ...model, searching: false, results: [] }));

@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -32,13 +33,17 @@ function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
   return (
     <View style={styles.grid}>
       {categories.map((category, index) => (
-        <TouchableOpacity
+        <Interactive
           key={index}
           style={[
             styles.card,
             isWide ? styles.cardWide : null,
-            { backgroundColor: colors.background.secondary },
+            {
+              backgroundColor: colors.background.secondary,
+              borderColor: colors.border.default,
+            },
           ]}
+          hoverStyle={{ borderColor: category.color }}
           onPress={() => onCategorySelect(category.key)}
         >
           <View
@@ -52,7 +57,7 @@ function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
           <Text style={[styles.label, { color: colors.text.secondary }]}>
             {category.label}
           </Text>
-        </TouchableOpacity>
+        </Interactive>
       ))}
     </View>
   );

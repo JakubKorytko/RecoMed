@@ -1,12 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import {
-  Modal,
-  Text,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
+import { Modal, Text, TouchableWithoutFeedback, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import Switch from '@components/Switch';
 import ScrollView from '@components/ScrollView';
 import { useTheme } from '@src/context/ThemeContext';
@@ -178,14 +173,14 @@ const CustomModal = ({
                     colors,
                   );
                   return (
-                    <TouchableOpacity
+                    <Interactive
                       key={index}
                       style={buttonStyles.container}
+                      hoverStyle={buttonStyles.hover}
                       onPress={() => handleButtonPress(button)}
-                      activeOpacity={0.8}
                     >
                       <Text style={buttonStyles.text}>{button.text}</Text>
-                    </TouchableOpacity>
+                    </Interactive>
                   );
                 })}
               </View>
