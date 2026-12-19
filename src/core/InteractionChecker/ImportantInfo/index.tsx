@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { ImportantInfoProps } from './types';
 
@@ -48,8 +49,8 @@ function ImportantInfo({ results, containerStyle }: ImportantInfoProps) {
       style={[
         styles.container,
         {
-          backgroundColor: colors.background.secondary,
-          borderColor: colors.border.default,
+          backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          borderColor: withAlpha(colors.primary[500], 'medium'),
         },
         containerStyle,
       ]}
@@ -67,7 +68,10 @@ function ImportantInfo({ results, containerStyle }: ImportantInfoProps) {
       {rows.map((row) => (
         <View
           key={row.title}
-          style={[styles.row, { borderTopColor: colors.border.default }]}
+          style={[
+            styles.row,
+            { borderTopColor: withAlpha(colors.primary[500], 'medium') },
+          ]}
         >
           <Text style={[styles.title, { color: colors.text.primary }]}>
             {row.title}

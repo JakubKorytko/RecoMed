@@ -46,12 +46,6 @@ function InteractionCheckerWide({
         </View>
       ) : null}
 
-      <View
-        style={[styles.wideTopSection, embedded ? null : styles.wideCenter]}
-      >
-        <ImportantInfo results={results} />
-      </View>
-
       <ScrollView
         style={styles.scrollView}
         showsVerticalScrollIndicator
@@ -96,6 +90,11 @@ function InteractionCheckerWide({
             }}
           />
         ) : null}
+
+        <ImportantInfo
+          results={results}
+          containerStyle={styles.importantInfo}
+        />
 
         {results ? (
           <InteractionResults

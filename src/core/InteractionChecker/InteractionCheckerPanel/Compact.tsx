@@ -58,11 +58,6 @@ function InteractionCheckerCompact({
         ]}
         keyboardShouldPersistTaps="handled"
       >
-        <ImportantInfo
-          results={results}
-          containerStyle={styles.instructionsCard}
-        />
-
         <SearchSection
           search={search}
           selectedDrugIds={selectedDrugs.map((d) => d.id.toString())}
@@ -92,6 +87,11 @@ function InteractionCheckerCompact({
             }}
           />
         ) : null}
+
+        <ImportantInfo
+          results={results}
+          containerStyle={styles.importantInfo}
+        />
 
         {results ? (
           <InteractionResults

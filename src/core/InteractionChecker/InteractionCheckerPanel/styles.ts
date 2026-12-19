@@ -65,6 +65,9 @@ const styles = StyleSheet.create({
   checkButtonWide: {
     alignSelf: 'flex-start',
   },
+  importantInfo: {
+    marginBottom: Sizes.spacing.lg,
+  },
   quickCheckCard: {
     marginBottom: Sizes.spacing.lg,
   },
