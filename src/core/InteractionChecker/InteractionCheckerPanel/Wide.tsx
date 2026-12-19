@@ -52,6 +52,7 @@ function InteractionCheckerWide({
         <View style={styles.wideBannerRow}>
           <View style={styles.wideBannerItem}>
             <InfoBanner
+              muted
               variant="info"
               title={content('interactionChecker.howToUse.title')}
               message={content('interactionChecker.howToUse.message')}
@@ -60,6 +61,7 @@ function InteractionCheckerWide({
           </View>
           <View style={styles.wideBannerItem}>
             <InfoBanner
+              muted
               variant="warning"
               title={content('interactionChecker.disclaimer.title')}
               message={content('interactionChecker.disclaimer.message')}
@@ -116,6 +118,8 @@ function InteractionCheckerWide({
 
         {results?.notice ? (
           <InfoBanner
+            muted
+            plain
             variant="info"
             title={content('interactionChecker.quickCheck.title')}
             message={results.notice}

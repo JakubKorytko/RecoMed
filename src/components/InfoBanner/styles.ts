@@ -8,6 +8,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: Sizes.spacing.lg,
   },
+  plain: {
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    paddingHorizontal: 0,
+    paddingVertical: Sizes.spacing.sm,
+  },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

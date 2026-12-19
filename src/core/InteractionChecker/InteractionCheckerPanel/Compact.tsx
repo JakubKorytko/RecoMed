@@ -59,6 +59,7 @@ function InteractionCheckerCompact({
         keyboardShouldPersistTaps="handled"
       >
         <InfoBanner
+          muted
           variant="info"
           title={content('interactionChecker.howToUse.title')}
           message={content('interactionChecker.howToUse.message')}
@@ -97,6 +98,8 @@ function InteractionCheckerCompact({
 
         {results?.notice ? (
           <InfoBanner
+            muted
+            plain
             variant="info"
             title={content('interactionChecker.quickCheck.title')}
             message={results.notice}
@@ -114,6 +117,7 @@ function InteractionCheckerCompact({
         ) : null}
 
         <InfoBanner
+          muted
           variant="warning"
           title={content('interactionChecker.disclaimer.title')}
           message={content('interactionChecker.disclaimer.message')}

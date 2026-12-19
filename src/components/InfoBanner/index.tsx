@@ -15,6 +15,8 @@ const InfoBanner = ({
   actionLabel,
   onAction,
   rightElement,
+  muted = false,
+  plain = false,
   containerStyle,
 }: InfoBannerProps) => {
   const { colors } = useTheme();
@@ -26,9 +28,14 @@ const InfoBanner = ({
       style={[
         styles.container,
         {
-          backgroundColor: withAlpha(variantColor, 'subtle'),
-          borderColor: withAlpha(variantColor, 'medium'),
+          backgroundColor: muted
+            ? colors.background.secondary
+            : withAlpha(variantColor, 'subtle'),
+          borderColor: muted
+            ? colors.border.default
+            : withAlpha(variantColor, 'medium'),
         },
+        plain && styles.plain,
         containerStyle,
       ]}
     >

@@ -13,6 +13,7 @@ function MissingDataBanner({ drugNames }: { drugNames: string[] }) {
 
   return (
     <InfoBanner
+      muted
       variant="warning"
       title={content('interactionChecker.missingData.title')}
       message={content(

@@ -100,7 +100,7 @@ function InteractionResults({
           <View
             style={[
               styles.recommendationBox,
-              { backgroundColor: colors.background.tertiary },
+              { borderTopColor: colors.border.default },
             ]}
           >
             <Ionicons
@@ -122,13 +122,9 @@ function InteractionResults({
 
       {nonInteractionWarnings.length > 0 && (
         <>
-          <SectionTitle
-            title={warningContent.title}
-            containerStyle={{
-              marginTop: 10,
-            }}
-          />
           <InfoBanner
+            muted
+            plain
             variant="warning"
             title={warningContent.title}
             message={warningContent.message}
@@ -178,7 +174,7 @@ function InteractionResults({
               <View
                 style={[
                   styles.recommendationBox,
-                  { backgroundColor: colors.background.tertiary },
+                  { borderTopColor: colors.border.default },
                 ]}
               >
                 <Ionicons

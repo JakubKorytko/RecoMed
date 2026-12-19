@@ -86,8 +86,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: Sizes.spacing.sm,
-    padding: Sizes.spacing.md,
-    borderRadius: Sizes.borderRadius.md,
+    paddingTop: Sizes.spacing.md,
+    borderTopWidth: 1,
   },
   recommendationText: {
     ...Typography.body.sm,

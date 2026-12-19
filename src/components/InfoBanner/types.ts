@@ -12,6 +12,8 @@ interface InfoBannerProps {
   actionLabel?: string;
   onAction?: () => void;
   rightElement?: React.ReactNode;
+  muted?: boolean;
+  plain?: boolean;
   containerStyle?: ViewStyle;
 }
 
