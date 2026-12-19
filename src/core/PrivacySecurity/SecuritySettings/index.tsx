@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Switch, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Switch from '@components/Switch';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';

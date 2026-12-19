@@ -1,5 +1,6 @@
 import React from 'react';
-import { Switch, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Switch from '@components/Switch';
 import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';

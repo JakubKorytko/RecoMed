@@ -1,5 +1,6 @@
 import React from 'react';
-import { Switch, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Switch from '@components/Switch';
 import { useAppRouter } from '@navigation';
 import Card from '@components/Card';
 import DemoPanel from '@src/demo/DemoPanel';

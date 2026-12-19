@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Switch, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Switch from '@components/Switch';
 import ScrollView from '@components/ScrollView';
 import Card from '@components/Card';
 import SettingItem from '#app/PrivacySecurity/SettingItem';
