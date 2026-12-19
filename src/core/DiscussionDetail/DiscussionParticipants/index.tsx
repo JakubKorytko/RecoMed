@@ -19,7 +19,7 @@ function DiscussionParticipants({ participants }: DiscussionParticipantsProps) {
 
   return (
     <View style={styles.section}>
-      <Text style={[styles.title, { color: colors.text.primary }]}>
+      <Text style={[styles.title, { color: colors.text.tertiary }]}>
         {content('discussions.participating', participants.length)}
       </Text>
       <ScrollView

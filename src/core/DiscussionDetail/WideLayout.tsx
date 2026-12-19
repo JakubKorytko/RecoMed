@@ -26,7 +26,6 @@ function DiscussionDetailWideLayout({
   handleLike,
   handleReply,
   setReplyingTo,
-  setReportTarget,
   setThreadScrollView = () => {},
   onThreadScroll,
 }: DiscussionDetailProps) {
@@ -45,13 +44,6 @@ function DiscussionDetailWideLayout({
           <DiscussionHeader
             category={discussion.category}
             isPinned={discussion.isPinned}
-            onReport={() =>
-              setReportTarget({
-                targetType: 'discussion',
-                targetId: discussion.id,
-                targetAuthorId: discussion.author.id,
-              })
-            }
           />
           <Text style={[styles.title, { color: colors.text.primary }]}>
             {discussion.title}
@@ -60,7 +52,7 @@ function DiscussionDetailWideLayout({
             author={discussion.author}
             createdAt={discussion.createdAt}
           />
-          <Card style={styles.contentCard}>
+          <Card style={styles.contentCard} variant="flat">
             <WrappingBodyText
               style={[styles.contentText, { color: colors.text.secondary }]}
             >

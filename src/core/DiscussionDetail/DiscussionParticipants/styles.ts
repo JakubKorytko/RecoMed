@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.lg,
   },
   title: {
-    ...Typography.title.md,
+    ...Typography.eyebrow,
     marginBottom: Sizes.spacing.md,
   },
   scroll: {

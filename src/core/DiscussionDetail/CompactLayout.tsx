@@ -18,7 +18,6 @@ function DiscussionDetailCompactLayout({
   isLiked,
   renderReply,
   handleLike,
-  setReportTarget,
 }: DiscussionDetailProps) {
   const { colors } = useTheme();
 
@@ -27,13 +26,6 @@ function DiscussionDetailCompactLayout({
       <DiscussionHeader
         category={discussion.category}
         isPinned={discussion.isPinned}
-        onReport={() =>
-          setReportTarget({
-            targetType: 'discussion',
-            targetId: discussion.id,
-            targetAuthorId: discussion.author.id,
-          })
-        }
       />
       <Text style={[styles.title, { color: colors.text.primary }]}>
         {discussion.title}
@@ -42,7 +34,7 @@ function DiscussionDetailCompactLayout({
         author={discussion.author}
         createdAt={discussion.createdAt}
       />
-      <Card style={styles.contentCard}>
+      <Card style={styles.contentCard} variant="flat">
         <Text style={[styles.contentText, { color: colors.text.secondary }]}>
           {discussion.content}
         </Text>

@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
     marginLeft: Sizes.spacing.lg,
     paddingLeft: Sizes.spacing.md,
     borderLeftWidth: 1,
-    borderLeftColor: 'rgba(22, 163, 74, 0.7)',
+    borderLeftColor: Colors.border.light,
     minWidth: 0,
     alignSelf: 'stretch',
   },
@@ -54,8 +54,8 @@ const styles = StyleSheet.create({
     ...layoutStyles.constrainedBlock,
   },
   sectionTitle: {
-    ...Typography.title.md,
-    color: Colors.text.primary,
+    ...Typography.eyebrow,
+    color: Colors.text.tertiary,
     marginBottom: Sizes.spacing.md,
   },
 });

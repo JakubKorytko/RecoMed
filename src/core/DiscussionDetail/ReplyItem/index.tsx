@@ -6,7 +6,8 @@ import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { formatDateAndTime } from '@src/utils/formatters';
+import { capitalize, formatDateAndTime } from '@src/utils/formatters';
+import META_SEPARATOR from '@src/constants/separators';
 import { APIStatus, callAPI } from '@api';
 import RevisionHistoryModal from '@components/RevisionHistoryModal';
 import { useModal } from '@src/context/ModalContext';
@@ -103,6 +104,7 @@ function ReplyItem({
 
   return (
     <Card
+      variant="flat"
       style={[styles.card, hasNestedReplies ? styles.cardTightBottom : null]}
     >
       <View style={styles.header}>
@@ -128,8 +130,13 @@ function ReplyItem({
                 </Text>
               )}
             </View>
-            <Text style={[styles.time, { color: colors.text.tertiary }]}>
-              {formatDateAndTime(reply.createdAt, 'date', locale)}
+            <Text
+              style={[styles.time, { color: colors.text.tertiary }]}
+              numberOfLines={1}
+            >
+              {capitalize(reply.author.specialization)}
+              {META_SEPARATOR}
+              {formatDateAndTime(reply.createdAt, 'relativeDate', locale)}
             </Text>
           </View>
         </TouchableOpacity>

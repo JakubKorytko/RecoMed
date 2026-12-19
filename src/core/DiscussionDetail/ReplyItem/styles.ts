@@ -6,7 +6,8 @@ import Typography from '@src/theme/typography';
 const styles = StyleSheet.create({
   card: {
     ...layoutStyles.constrainedBlock,
-    marginBottom: Sizes.spacing.sm,
+    marginBottom: 0,
+    paddingVertical: Sizes.spacing.md,
     overflow: 'hidden',
   },
   cardTightBottom: {
@@ -74,6 +75,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Sizes.spacing.xs,
+    paddingHorizontal: Sizes.spacing.xs,
+    paddingVertical: 2,
+    borderRadius: Sizes.borderRadius.sm,
   },
   actionText: {
     ...Typography.label.sm,

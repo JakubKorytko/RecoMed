@@ -14,7 +14,6 @@ type DiscussionCategoryStyleMap = Record<
 type DiscussionHeaderProps = {
   category: APITypes.Discussions.DiscussionCategory;
   isPinned: boolean;
-  onReport: () => void;
 };
 
 export type {

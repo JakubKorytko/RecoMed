@@ -8,6 +8,7 @@ import { APIStatus, callAPI, APISessionCache } from '@api';
 import { shouldShowSavePostAction } from '@src/utils/featureFlags';
 import type { UseDiscussionHeaderActions } from '#app/DiscussionNew/types';
 import type { HeaderAction } from '@components/Header/types';
+import type { ModalButton } from '@components/CustomModal/types';
 
 function useDiscussionHeaderActions({
   discussion,
@@ -68,64 +69,70 @@ function useDiscussionHeaderActions({
     },
   });
 
-  if (canModify) {
-    headerActions.push({
-      icon: 'create-outline',
-      onPress: () => router.push(`/discussion/new?id=${id}`),
-    });
-
-    headerActions.push({
+  const handleDelete = () => {
+    showModal({
+      title: content('common.confirm'),
+      message: content('discussions.deleteDiscussionConfirmMessage'),
       icon: 'trash-outline',
-      onPress: () => {
-        showModal({
-          title: content('common.confirm'),
-          message: content('discussions.deleteDiscussionConfirmMessage'),
-          icon: 'trash-outline',
-          iconColor: colors.error,
-          buttons: [
-            { text: content('common.cancel') },
-            {
-              text: content('common.delete'),
-              style: 'destructive',
-              onPress: () => {
-                // avoid async function directly on onPress - call an async IIFE
-                void (async () => {
-                  const res = await callAPI('discussions$deleteDiscussion', {
-                    params: { discussionId: id },
-                    body: undefined,
-                  });
-                  if (res.status === APIStatus.success) {
-                    APISessionCache.invalidateDiscussionLists();
-                    router.replace('/community');
-                    return;
-                  }
-                  showModal({
-                    title: content('common.error'),
-                    message: content(
-                      'discussions.deleteDiscussionFailedMessage',
-                    ),
-                    icon: 'alert-circle-outline',
-                    iconColor: colors.error,
-                    buttons: [{ text: content('common.ok'), primary: true }],
-                  });
-                })();
-              },
-            },
-          ],
-        });
-      },
+      iconColor: colors.error,
+      buttons: [
+        { text: content('common.cancel') },
+        {
+          text: content('common.delete'),
+          style: 'destructive',
+          onPress: () => {
+            // avoid async function directly on onPress - call an async IIFE
+            void (async () => {
+              const res = await callAPI('discussions$deleteDiscussion', {
+                params: { discussionId: id },
+                body: undefined,
+              });
+              if (res.status === APIStatus.success) {
+                APISessionCache.invalidateDiscussionLists();
+                router.replace('/community');
+                return;
+              }
+              showModal({
+                title: content('common.error'),
+                message: content('discussions.deleteDiscussionFailedMessage'),
+                icon: 'alert-circle-outline',
+                iconColor: colors.error,
+                buttons: [{ text: content('common.ok'), primary: true }],
+              });
+            })();
+          },
+        },
+      ],
     });
-  }
+  };
 
-  headerActions.push({
-    icon: 'flag-outline',
-    onPress: () =>
-      setReportTarget({
-        targetType: 'discussion',
-        targetId: Number(id),
-        targetAuthorId: discussion?.author.id,
-      }),
-  });
+  const openMore = () => {
+    const buttons: ModalButton[] = [];
+    if (canModify) {
+      buttons.push({
+        text: content('cases.edit'),
+        onPress: () => router.push(`/discussion/new?id=${id}`),
+      });
+      buttons.push({
+        text: content('common.delete'),
+        style: 'destructive',
+        onPress: handleDelete,
+      });
+    }
+    buttons.push({
+      text: content('discussions.report'),
+      onPress: () =>
+        setReportTarget({
+          targetType: 'discussion',
+          targetId: Number(id),
+          targetAuthorId: discussion?.author.id,
+        }),
+    });
+    buttons.push({ text: content('common.cancel'), style: 'cancel' });
+    showModal({ title: content('cases.moreActions'), buttons });
+  };
+
+  headerActions.push({ icon: 'ellipsis-horizontal', onPress: openMore });
 
   return headerActions;
 }

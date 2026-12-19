@@ -3,9 +3,10 @@ import { View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
-import type { APITypes } from '@api';
 
-function ReplyAvatars({ replies }: { replies: APITypes.Cases.CaseComment[] }) {
+type ReplyAuthor = { id: number; name: string; avatar: string | null };
+
+function ReplyAvatars({ replies }: { replies: { author: ReplyAuthor }[] }) {
   const { colors } = useTheme();
   const authors = replies
     .map((reply) => reply.author)

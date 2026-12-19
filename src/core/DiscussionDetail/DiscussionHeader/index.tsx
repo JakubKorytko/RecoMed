@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
@@ -10,11 +10,7 @@ import type {
   DiscussionHeaderProps,
 } from './types';
 
-function DiscussionHeader({
-  category,
-  isPinned,
-  onReport,
-}: DiscussionHeaderProps) {
+function DiscussionHeader({ category, isPinned }: DiscussionHeaderProps) {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const categories = contentGroup('discussions.categories');
@@ -69,9 +65,6 @@ function DiscussionHeader({
           </Text>
         </View>
       )}
-      <TouchableOpacity onPress={onReport}>
-        <Ionicons name="flag-outline" size={18} color={colors.neutral[400]} />
-      </TouchableOpacity>
     </View>
   );
 }

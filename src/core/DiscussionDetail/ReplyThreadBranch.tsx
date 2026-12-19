@@ -9,6 +9,7 @@ import {
   discussionRepliesExpandKey,
   useScrollToThreadTarget,
 } from '@src/context/MeasuredRepliesExpandRegistry';
+import ReplyAvatars from '#app/Cases/CaseComments/ReplyAvatars';
 import styles from '#app/DiscussionDetail/styles';
 import { countNestedReplyBranches } from '#app/DiscussionDetail/helpers';
 import type { ReplyThreadBranchProps } from '#app/DiscussionDetail/types';
@@ -94,6 +95,7 @@ function ReplyThreadBranch({
         <MeasuredRepliesExpandSection
           storageKey={`discussion-${discussionId}-${reply.id}`}
           nested={depth > 0}
+          leading={<ReplyAvatars replies={reply.children} />}
           labelWhenExpanded={content('discussions.hideReplies')}
           labelWhenCollapsed={content(
             'discussions.showRepliesWithCount',

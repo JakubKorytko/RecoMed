@@ -24,14 +24,23 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     padding: Sizes.spacing.md,
   },
-  input: {
+  avatar: {
+    marginRight: Sizes.spacing.sm,
+    alignSelf: 'flex-end',
+    marginBottom: 6,
+  },
+  inputWrap: {
     flex: 1,
-    ...Typography.body.md,
     borderRadius: Sizes.borderRadius.lg,
+    borderWidth: 1,
+    marginRight: Sizes.spacing.sm,
+  },
+  input: {
+    ...Typography.body.md,
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.sm,
     maxHeight: 100,
-    marginRight: Sizes.spacing.sm,
+    outlineWidth: 0,
   },
   sendButton: {
     width: 44,

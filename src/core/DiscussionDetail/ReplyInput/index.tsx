@@ -1,6 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLayoutEffect, useState } from 'react';
 import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import Avatar from '@components/Avatar';
+import Interactive from '@components/Interactive';
+import { useDataBank } from '@src/context/DataBankContext';
+import { FOCUS_TRANSITION } from '@src/theme/animations';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
@@ -19,6 +24,8 @@ function ReplyInput({
   const composerBottomPadding = useComposerBottomPadding();
   const { colors } = useTheme();
   const { content } = useContent();
+  const { currentUser } = useDataBank();
+  const [focused, setFocused] = useState(false);
   const [textInput, setTextInput] = useState<React.ComponentRef<
     typeof TextInput
   > | null>(null);
@@ -60,31 +67,50 @@ function ReplyInput({
         </View>
       ) : null}
       <View style={styles.container}>
-        <TextInput
-          ref={setTextInput}
+        {currentUser ? (
+          <View style={styles.avatar}>
+            <Avatar
+              name={currentUser.name}
+              uri={currentUser.avatar}
+              size="sm"
+            />
+          </View>
+        ) : null}
+        <Animated.View
           style={[
-            styles.input,
+            styles.inputWrap,
             {
-              color: colors.text.primary,
               backgroundColor: colors.background.tertiary,
+              borderColor: focused
+                ? withAlpha(colors.primary[500], 'intense')
+                : 'transparent',
             },
+            FOCUS_TRANSITION,
           ]}
-          placeholder={
-            replyingToName
-              ? content('discussions.replyTo', { name: replyingToName })
-              : content('discussions.addReply')
-          }
-          placeholderTextColor={colors.text.tertiary}
-          value={value}
-          onChangeText={onChangeText}
-          multiline
-        />
-        <TouchableOpacity
+        >
+          <TextInput
+            ref={setTextInput}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            style={[styles.input, { color: colors.text.primary }]}
+            placeholder={
+              replyingToName
+                ? content('discussions.replyTo', { name: replyingToName })
+                : content('discussions.addReply')
+            }
+            placeholderTextColor={colors.text.tertiary}
+            value={value}
+            onChangeText={onChangeText}
+            multiline
+          />
+        </Animated.View>
+        <Interactive
           style={[
             styles.sendButton,
             { backgroundColor: colors.primary[500] },
             !value.trim() && { backgroundColor: colors.background.tertiary },
           ]}
+          pressedScale={0.88}
           onPress={onSend}
           disabled={!value.trim()}
         >
@@ -93,7 +119,7 @@ function ReplyInput({
             size={20}
             color={value.trim() ? '#FFFFFF' : colors.neutral[500]}
           />
-        </TouchableOpacity>
+        </Interactive>
       </View>
     </View>
   );

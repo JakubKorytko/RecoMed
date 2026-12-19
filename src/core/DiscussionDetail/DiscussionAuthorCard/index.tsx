@@ -1,13 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import { transformTransition } from '@src/theme/animations';
 import { formatDateAndTime } from '@src/utils/formatters';
 import styles from './styles';
 import type { DiscussionAuthorCardProps } from './types';
+
+const ARROW_SHIFT = transformTransition(150);
 
 function DiscussionAuthorCard({
   author,
@@ -18,33 +23,49 @@ function DiscussionAuthorCard({
   const { content, locale } = useContent();
 
   return (
-    <TouchableOpacity
+    <Interactive
       style={[styles.card, { backgroundColor: colors.background.secondary }]}
+      hoverStyle={{ backgroundColor: colors.background.tertiary }}
       onPress={() => router.push(`/physicians/${author.id}`)}
     >
-      <Avatar
-        name={author.name}
-        uri={author.avatar}
-        size="lg"
-        isOnline={author.isOnline}
-        showStatus
-      />
-      <View style={styles.info}>
-        <Text style={[styles.name, { color: colors.text.primary }]}>
-          {author.name}
-        </Text>
-        <Text style={[styles.role, { color: colors.text.secondary }]}>
-          {author.specialization.charAt(0).toUpperCase() +
-            author.specialization.slice(1)}{' '}
-          • {author.hospital}
-        </Text>
-        <Text style={[styles.date, { color: colors.text.tertiary }]}>
-          {content('discussions.started')}{' '}
-          {formatDateAndTime(createdAt, 'date', locale)}
-        </Text>
-      </View>
-      <Ionicons name="chevron-forward" size={20} color={colors.neutral[500]} />
-    </TouchableOpacity>
+      {({ hovered }) => (
+        <>
+          <Avatar
+            name={author.name}
+            uri={author.avatar}
+            size="lg"
+            isOnline={author.isOnline}
+            showStatus
+          />
+          <View style={styles.info}>
+            <Text style={[styles.name, { color: colors.text.primary }]}>
+              {author.name}
+            </Text>
+            <Text style={[styles.role, { color: colors.text.secondary }]}>
+              {author.specialization.charAt(0).toUpperCase() +
+                author.specialization.slice(1)}{' '}
+              • {author.hospital}
+            </Text>
+            <Text style={[styles.date, { color: colors.text.tertiary }]}>
+              {content('discussions.started')}{' '}
+              {formatDateAndTime(createdAt, 'date', locale)}
+            </Text>
+          </View>
+          <Animated.View
+            style={[
+              ARROW_SHIFT,
+              { transform: [{ translateX: hovered ? 4 : 0 }] },
+            ]}
+          >
+            <Ionicons
+              name="chevron-forward"
+              size={20}
+              color={colors.neutral[500]}
+            />
+          </Animated.View>
+        </>
+      )}
+    </Interactive>
   );
 }
 
