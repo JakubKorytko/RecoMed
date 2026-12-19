@@ -3,7 +3,6 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Card from '@components/Card';
 import ListItem from '@components/ListItem';
-import SectionTitle from '@components/SectionTitle';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useCaseNew } from '#app/CaseNew/Context';
@@ -35,8 +34,7 @@ function ImageUploadSection() {
   };
 
   return (
-    <View style={styles.section}>
-      <SectionTitle title={labels.imagesTitle} />
+    <View>
       <TouchableOpacity
         style={[
           styles.imageUploadButton,

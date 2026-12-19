@@ -18,6 +18,7 @@ const initialState: NewCaseState = {
   legalHold: false,
   submitting: false,
   uploadedImages: [],
+  submitFocus: null,
 };
 
 const reducer = (state: NewCaseState, action: NewCaseAction): NewCaseState => {
@@ -32,6 +33,14 @@ const reducer = (state: NewCaseState, action: NewCaseAction): NewCaseState => {
         uploadedImages: images,
       };
     }
+    case 'submitFailed':
+      return {
+        ...state,
+        submitFocus: {
+          field: action.field,
+          id: (state.submitFocus?.id ?? 0) + 1,
+        },
+      };
     case 'setField':
       return { ...state, [action.field]: action.value };
     case 'setPatientGender':

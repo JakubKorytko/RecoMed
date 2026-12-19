@@ -1,48 +1,37 @@
 import { StyleSheet } from 'react-native';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
-import {
-  FORM_CONTROL_HEIGHT,
-  singleLineTextInputStyle,
-} from '@src/theme/textInputStyles';
+import { FORM_CONTROL_HEIGHT } from '@src/theme/textInputStyles';
 
 const styles = StyleSheet.create({
-  section: {
-    marginBottom: Sizes.spacing.xl,
-  },
-  patientRow: {
+  row: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: Sizes.spacing.md,
   },
-  ageInput: {
-    width: 80,
+  age: {
+    width: 140,
   },
-  input: {
-    height: FORM_CONTROL_HEIGHT,
-    borderRadius: Sizes.borderRadius.md,
-    borderWidth: 1,
-    paddingHorizontal: Sizes.spacing.md,
-    paddingVertical: 0,
-    ...singleLineTextInputStyle('body.md'),
-  },
-  genderButtons: {
+  gender: {
     flex: 1,
+  },
+  label: {
+    ...Typography.label.lg,
+    marginBottom: Sizes.spacing.sm,
+  },
+  segments: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: Sizes.spacing.sm,
-  },
-  genderButton: {
-    flex: 1,
-    minHeight: FORM_CONTROL_HEIGHT,
-    justifyContent: 'center',
-    paddingHorizontal: Sizes.spacing.sm,
-    paddingVertical: 0,
-    borderRadius: Sizes.borderRadius.md,
+    height: FORM_CONTROL_HEIGHT,
     borderWidth: 1,
-    alignItems: 'center',
+    borderRadius: Sizes.borderRadius.md,
+    overflow: 'hidden',
   },
-  genderButtonText: {
+  segment: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  segmentText: {
     ...Typography.label.md,
   },
 });

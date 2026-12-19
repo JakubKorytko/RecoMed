@@ -8,13 +8,15 @@ import {
   buildCommonPayload,
   buildExistingImagesPayload,
   createPendingImageDraft,
-  parsePatientAge,
   submitCase,
   uploadPendingImages,
-  validateSubmission,
 } from './helpers';
+import {
+  getFieldErrors,
+  getFirstErrorField,
+  parsePatientAge,
+} from './validation';
 import type { APITypes } from '@api';
-import type { ContentPath } from '@src/content/types';
 import type { UploadedImage } from '#app/CaseNew/types';
 import type { NewCasePersistedState, UseNewCaseFormActionsArgs } from './types';
 
@@ -98,16 +100,6 @@ function useNewCaseFormActions({
     });
   };
 
-  const showValidationError = (messageKey: ContentPath) => {
-    showModal({
-      title: content('common.missingInformation'),
-      message: content(messageKey),
-      icon: 'alert-circle',
-      iconColor: colors.warning,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
-
   const showUploadFailedModal = () => {
     showModal({
       title: content('common.uploadFailedTitle'),
@@ -130,9 +122,11 @@ function useNewCaseFormActions({
 
   const handleSubmit = async () => {
     const isEditMode = Boolean(initialCase?.id);
-    const error = validateSubmission(state, isEditMode);
-    if (error) {
-      showValidationError(error);
+    const firstErrorField = getFirstErrorField(
+      getFieldErrors({ state, isEditMode }),
+    );
+    if (firstErrorField) {
+      dispatch({ type: 'submitFailed', field: firstErrorField });
       return;
     }
 

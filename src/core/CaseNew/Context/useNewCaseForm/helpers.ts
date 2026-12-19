@@ -9,17 +9,6 @@ import type {
 } from '#app/CaseNew/Context/useNewCaseForm/types';
 import type { UploadedImage } from '#app/CaseNew/types';
 
-const getSubmitErrorMessage = (state: NewCaseState) => {
-  if (!state.title.trim()) return 'cases.new.enterTitle' as const;
-  if (!state.description.trim()) return 'cases.new.enterDescription' as const;
-  if (!state.patientAge.trim()) return 'cases.new.enterAge' as const;
-  if (!/^\d+$/.test(state.patientAge.trim()))
-    return 'cases.new.enterAge' as const;
-  if (state.symptoms.length === 0)
-    return 'cases.new.addSymptomRequired' as const;
-  return null;
-};
-
 const mapCaseImageToDraft = (
   image: APITypes.Cases.CaseImage,
 ): UploadedImage => ({
@@ -53,14 +42,6 @@ const createPendingImageDraft = (
   };
 };
 
-const parsePatientAge = (value: string) => {
-  const normalized = value.trim();
-  if (!normalized) return null;
-  if (!/^\d+$/.test(normalized)) return null;
-  const parsed = Number.parseInt(normalized, 10);
-  return Number.isNaN(parsed) ? null : parsed;
-};
-
 const buildCommonPayload = (
   state: NewCaseState,
   patientAge: number,
@@ -83,18 +64,6 @@ const buildCommonPayload = (
   isDeidentified: state.isDeidentified,
   legalHold: state.legalHold,
 });
-
-const validateSubmission = (state: NewCaseState, isEditMode: boolean) => {
-  const submitErrorMessage = getSubmitErrorMessage(state);
-  if (submitErrorMessage) return submitErrorMessage;
-
-  const patientAge = parsePatientAge(state.patientAge);
-  if (patientAge === null) return 'cases.new.enterAge';
-  if (!isEditMode && !state.isDeidentified)
-    return 'cases.new.isDeidentifiedRequiredMessage';
-
-  return null;
-};
 
 const buildExistingImagesPayload = (images: UploadedImage[]) =>
   images.reduce<ExistingImageUpdatePayload[]>((acc, image) => {
@@ -207,12 +176,9 @@ const uploadPendingImages = async ({
 };
 
 export {
-  getSubmitErrorMessage,
   mapCaseImageToDraft,
   createPendingImageDraft,
-  parsePatientAge,
   buildCommonPayload,
-  validateSubmission,
   buildExistingImagesPayload,
   submitCase,
   uploadPendingImages,

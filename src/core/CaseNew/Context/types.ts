@@ -3,6 +3,7 @@ import type { APITypes } from '@api';
 import type { Ionicon } from '@src/types/misc';
 import type { NewCaseState } from '#app/CaseNew/Context/useNewCaseForm/types';
 import type { UploadedImage } from '#app/CaseNew/types';
+import type { FieldKey } from '#app/CaseNew/Context/useNewCaseForm/validation';
 
 type ImageTypeIcons = Record<APITypes.Cases.CaseImageType, Ionicon>;
 
@@ -15,6 +16,7 @@ type CaseNewProviderProps = {
 
 type NewCaseAction =
   | { type: 'reset' }
+  | { type: 'submitFailed'; field: FieldKey }
   | { type: 'setField'; field: keyof NewCaseState; value: string | boolean }
   | { type: 'setPatientGender'; value: APITypes.Cases.PatientGender }
   | { type: 'setSymptoms'; value: string[] }

@@ -18,6 +18,7 @@ const baseState: NewCaseState = {
   legalHold: false,
   submitting: false,
   uploadedImages: [],
+  submitFocus: null,
 };
 
 const existingImage = {

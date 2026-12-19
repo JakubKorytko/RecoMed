@@ -1,18 +1,13 @@
 import React from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { useAPI, APIStatus } from '@api';
-import CaseTitleField from '#app/CaseNew/Fields/CaseTitleField';
-import CurrentMedicationsField from '#app/CaseNew/Fields/CurrentMedicationsField';
-import DescriptionField from '#app/CaseNew/Fields/DescriptionField';
-import DiagnosisField from '#app/CaseNew/Fields/DiagnosisField';
-import TreatmentField from '#app/CaseNew/Fields/TreatmentField';
-import ComplianceSection from '#app/CaseNew/ComplianceSection';
+import BasicsCard from '#app/CaseNew/BasicsCard';
+import ClinicalCard from '#app/CaseNew/ClinicalCard';
+import ImagesCard from '#app/CaseNew/ImagesCard';
+import PatientCard from '#app/CaseNew/PatientCard';
+import SharingCard from '#app/CaseNew/SharingCard';
+import TagsCard from '#app/CaseNew/TagsCard';
 import CaseNewLayout from '#app/CaseNew/Layout';
-import ImageUploadSection from '#app/CaseNew/ImageUploadSection';
-import PatientInfoSection from '#app/CaseNew/PatientInfoSection';
-import SymptomsSection from '#app/CaseNew/SymptomsSection';
-import TagsSection from '#app/CaseNew/TagsSection';
-import UrgentBanner from '#app/CaseNew/UrgentBanner';
 import { CaseNewProvider } from '#app/CaseNew/Context';
 import type { APITypes } from '@api';
 import type { URLParamsWithOptionalID } from '@src/types/misc';
@@ -50,19 +45,22 @@ function NewCaseScreen() {
       key={editId ? `edit-${editId}` : 'create'}
       initialCase={initialCaseForProvider}
     >
-      <CaseNewLayout>
-        <UrgentBanner />
-        <CaseTitleField />
-        <PatientInfoSection />
-        <SymptomsSection />
-        <DescriptionField />
-        <CurrentMedicationsField />
-        <DiagnosisField />
-        <TreatmentField />
-        <ComplianceSection />
-        <ImageUploadSection />
-        <TagsSection />
-      </CaseNewLayout>
+      <CaseNewLayout
+        primary={
+          <>
+            <BasicsCard />
+            <PatientCard />
+          </>
+        }
+        secondary={
+          <>
+            <ClinicalCard />
+            <ImagesCard />
+            <TagsCard />
+            <SharingCard />
+          </>
+        }
+      />
     </CaseNewProvider>
   );
 }

@@ -8,19 +8,29 @@ import {
   View,
 } from 'react-native';
 import ChipSelector from '@components/ChipSelector';
-import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
+import FieldAnchor from '#app/CaseNew/FieldAnchor';
 import { useCaseNew } from '#app/CaseNew/Context';
 import styles from './styles';
 
 function SymptomsSection() {
   const { colors } = useTheme();
-  const { labels, state, customSymptoms, actions, symptomSuggestionList } =
-    useCaseNew();
+  const {
+    labels,
+    state,
+    errors,
+    customSymptoms,
+    actions,
+    symptomSuggestionList,
+  } = useCaseNew();
 
   return (
-    <View style={styles.section}>
-      <SectionTitle title={labels.symptomsTitle} />
+    <FieldAnchor field="symptoms">
+      <Text style={[styles.label, { color: colors.text.primary }]}>
+        {labels.symptomsTitle}
+        <Text style={styles.required}> *</Text>
+      </Text>
       <ChipSelector
         options={symptomSuggestionList}
         selected={state.symptoms}
@@ -46,10 +56,16 @@ function SymptomsSection() {
           {...(Platform.OS === 'android' ? { includeFontPadding: false } : {})}
         />
         <TouchableOpacity
-          style={[styles.addButton, { backgroundColor: colors.primary[500] }]}
+          style={[
+            styles.addButton,
+            {
+              backgroundColor: withAlpha(colors.primary[500], 'soft'),
+              borderColor: withAlpha(colors.primary[500], 'intense'),
+            },
+          ]}
           onPress={actions.addCustomSymptom}
         >
-          <Ionicons name="add" size={24} color="#FFFFFF" />
+          <Ionicons name="add" size={22} color={colors.primary[500]} />
         </TouchableOpacity>
       </View>
       {customSymptoms.length > 0 && (
@@ -60,24 +76,29 @@ function SymptomsSection() {
               style={[
                 styles.chip,
                 {
-                  backgroundColor: colors.primary[500],
+                  backgroundColor: withAlpha(colors.primary[500], 'soft'),
                   borderColor: colors.primary[500],
                 },
               ]}
               onPress={() => actions.toggleSymptom(symptom)}
             >
               <Text
-                style={[styles.chipText, { color: '#FFFFFF' }]}
+                style={[styles.chipText, { color: colors.primary[500] }]}
                 numberOfLines={1}
               >
                 {symptom}
               </Text>
-              <Ionicons name="close" size={14} color="#FFFFFF" />
+              <Ionicons name="close" size={14} color={colors.primary[500]} />
             </TouchableOpacity>
           ))}
         </View>
       )}
-    </View>
+      {errors.symptoms ? (
+        <Text style={[styles.error, { color: colors.error }]}>
+          {errors.symptoms}
+        </Text>
+      ) : null}
+    </FieldAnchor>
   );
 }
 

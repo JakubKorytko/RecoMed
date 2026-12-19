@@ -3,12 +3,9 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
-  section: {
-    marginBottom: Sizes.spacing.xl,
-  },
-  card: {
-    borderRadius: Sizes.borderRadius.lg,
-    padding: Sizes.spacing.md,
+  error: {
+    ...Typography.body.sm,
+    marginBottom: Sizes.spacing.md,
   },
   row: {
     flexDirection: 'row',

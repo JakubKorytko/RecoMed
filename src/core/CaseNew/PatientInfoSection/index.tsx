@@ -1,79 +1,69 @@
 import React from 'react';
-import {
-  Platform,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import SectionTitle from '@components/SectionTitle';
+import { Text, TouchableOpacity, View } from 'react-native';
+import FormField from '@components/FormField';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
+import FieldAnchor from '#app/CaseNew/FieldAnchor';
 import { useCaseNew } from '#app/CaseNew/Context';
 import styles from './styles';
 import type { KeyAsString } from 'type-fest';
 
 function PatientInfoSection() {
   const { colors } = useTheme();
-  const { labels, state, genderLabels, actions } = useCaseNew();
+  const { labels, state, errors, genderLabels, actions } = useCaseNew();
 
   return (
-    <View style={styles.section}>
-      <SectionTitle title={labels.patientInfoTitle} />
-      <View style={styles.patientRow}>
-        <View style={styles.ageInput}>
-          <TextInput
-            style={[
-              styles.input,
-              {
-                backgroundColor: colors.background.secondary,
-                borderColor: colors.border.default,
-                color: colors.text.primary,
-              },
-            ]}
-            placeholder={labels.agePlaceholder}
-            placeholderTextColor={colors.neutral[500]}
+    <View style={styles.row}>
+      <View style={styles.age}>
+        <FieldAnchor field="patientAge">
+          <FormField
+            label={labels.ageLabel}
+            required
+            error={errors.patientAge}
             value={state.patientAge}
             onChangeText={(value) =>
               actions.setPatientAge(value.replace(/\D/g, ''))
             }
             keyboardType="numeric"
             maxLength={3}
-            textAlignVertical="center"
-            {...(Platform.OS === 'android'
-              ? { includeFontPadding: false }
-              : {})}
           />
-        </View>
-        <View style={styles.genderButtons}>
+        </FieldAnchor>
+      </View>
+      <View style={styles.gender}>
+        <Text style={[styles.label, { color: colors.text.primary }]}>
+          {labels.genderLabel}
+        </Text>
+        <View style={[styles.segments, { borderColor: colors.border.default }]}>
           {(
             Object.keys(genderLabels) as KeyAsString<typeof genderLabels>[]
-          ).map((gender) => (
-            <TouchableOpacity
-              key={gender}
-              style={[
-                styles.genderButton,
-                {
-                  backgroundColor: colors.background.secondary,
-                  borderColor: colors.border.default,
-                },
-                state.patientGender === gender && {
-                  backgroundColor: colors.primary[500],
-                  borderColor: colors.primary[500],
-                },
-              ]}
-              onPress={() => actions.setPatientGender(gender)}
-            >
-              <Text
+          ).map((gender) => {
+            const selected = state.patientGender === gender;
+            return (
+              <TouchableOpacity
+                key={gender}
                 style={[
-                  styles.genderButtonText,
-                  { color: colors.text.secondary },
-                  state.patientGender === gender && { color: '#FFFFFF' },
+                  styles.segment,
+                  selected && {
+                    backgroundColor: withAlpha(colors.primary[500], 'soft'),
+                  },
                 ]}
+                onPress={() => actions.setPatientGender(gender)}
               >
-                {genderLabels[gender]}
-              </Text>
-            </TouchableOpacity>
-          ))}
+                <Text
+                  style={[
+                    styles.segmentText,
+                    {
+                      color: selected
+                        ? colors.primary[500]
+                        : colors.text.secondary,
+                    },
+                  ]}
+                >
+                  {genderLabels[gender]}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </View>
       </View>
     </View>

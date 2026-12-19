@@ -7,8 +7,16 @@ import {
 } from '@src/theme/textInputStyles';
 
 const styles = StyleSheet.create({
-  section: {
-    marginBottom: Sizes.spacing.xl,
+  label: {
+    ...Typography.label.lg,
+    marginBottom: Sizes.spacing.sm,
+  },
+  required: {
+    color: '#EF4444',
+  },
+  error: {
+    ...Typography.body.sm,
+    marginTop: Sizes.spacing.xs,
   },
   addSymptomRow: {
     flexDirection: 'row',
@@ -31,6 +39,7 @@ const styles = StyleSheet.create({
     width: FORM_CONTROL_HEIGHT,
     height: FORM_CONTROL_HEIGHT,
     borderRadius: Sizes.borderRadius.md,
+    borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },

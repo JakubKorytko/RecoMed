@@ -39,7 +39,7 @@ function useNewCasePersistence({
             dispatch({ type: 'setTags', value: value as string[] });
             return;
           }
-          if (key === 'uploadedImages') {
+          if (key === 'uploadedImages' || key === 'submitFocus') {
             return;
           }
           dispatch({
@@ -82,7 +82,11 @@ function useNewCasePersistence({
     void (async () => {
       if (persistKey !== 'draft') return;
 
-      const { uploadedImages: _uploadedImages, ...persistedState } = state;
+      const {
+        uploadedImages: _uploadedImages,
+        submitFocus: _submitFocus,
+        ...persistedState
+      } = state;
       await Storage.setItem(
         Storage.keys.caseDraft,
         JSON.stringify({

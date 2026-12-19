@@ -3,12 +3,9 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
-  section: {
-    marginBottom: Sizes.spacing.xl,
-  },
   imageUploadButton: {
     borderRadius: Sizes.borderRadius.lg,
-    borderWidth: 2,
+    borderWidth: 1,
     borderStyle: 'dashed',
     paddingVertical: Sizes.spacing.xxl,
     alignItems: 'center',

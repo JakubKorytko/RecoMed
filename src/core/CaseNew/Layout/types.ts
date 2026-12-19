@@ -1,7 +1,8 @@
 import type React from 'react';
 
 type CaseNewLayoutProps = {
-  children: React.ReactNode;
+  primary: React.ReactNode;
+  secondary: React.ReactNode;
 };
 
 export type { CaseNewLayoutProps };

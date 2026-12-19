@@ -3,6 +3,7 @@ import type { ActionDispatch, Dispatch } from 'react';
 import type { APITypes } from '@api';
 import type IMAGE_TYPE_ICONS from '#app/CaseNew/Context/helpers';
 import type { UploadedImage } from '#app/CaseNew/types';
+import type { FieldKey } from './validation';
 
 type NewCaseLabels = {
   screenTitle: string;
@@ -18,7 +19,10 @@ type NewCaseLabels = {
   caseTitleLabel: string;
   caseTitlePlaceholder: string;
   patientInfoTitle: string;
-  agePlaceholder: string;
+  ageLabel: string;
+  genderLabel: string;
+  optionalLabel: string;
+  clinicalDetailsTitle: string;
   symptomsTitle: string;
   addCustomSymptomPlaceholder: string;
   descriptionLabel: string;
@@ -45,6 +49,7 @@ type UseNewCaseFormReturn = {
   imageTypeIcons: typeof IMAGE_TYPE_ICONS;
   state: NewCaseState;
   customSymptoms: string[];
+  errors: Partial<Record<FieldKey, string>>;
   actions: NewCaseActions;
 };
 
@@ -67,11 +72,14 @@ type NewCaseState = {
   legalHold: boolean;
   submitting: boolean;
   uploadedImages: UploadedImage[];
+  submitFocus: SubmitFocus | null;
 };
+
+type SubmitFocus = { field: FieldKey; id: number };
 
 type NewCasePersistedState = Omit<
   NewCaseState,
-  'submitting' | 'customSymptom' | 'uploadedImages'
+  'submitting' | 'customSymptom' | 'uploadedImages' | 'submitFocus'
 >;
 
 type NewCaseSubmissionPayload = Omit<
@@ -149,6 +157,7 @@ export type {
   NewCasePersistedState,
   NewCaseActions,
   GenderLabels,
+  SubmitFocus,
   UseNewCaseFormReturn,
   ExistingImageUpdatePayload,
   NewCaseSubmissionPayload,
