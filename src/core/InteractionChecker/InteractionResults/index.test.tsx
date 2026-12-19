@@ -40,5 +40,4 @@ it('never calls a check with missing data clean', async () => {
   expect(
     screen.queryByText('interactionChecker.noInteractionsFound.title'),
   ).toBeNull();
-  expect(screen.getByText('interactionChecker.missingData.title')).toBeTruthy();
 });

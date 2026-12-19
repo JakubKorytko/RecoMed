@@ -24,6 +24,7 @@ const interactionChecker = {
     title: 'Tylko szybkie sprawdzenie',
   },
   results: 'Wyniki',
+  importantInfo: 'Ważne informacje',
   warnings: {
     title: 'Potencjalne ostrzeżenia',
     message:

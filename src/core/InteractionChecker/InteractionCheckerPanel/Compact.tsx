@@ -3,7 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import Button from '@components/Button';
-import InfoBanner from '@components/InfoBanner';
+import ImportantInfo from '#app/InteractionChecker/ImportantInfo';
 import SearchSection from '#app/InteractionChecker/SearchSection';
 import SelectedDrugs from '#app/InteractionChecker/SelectedDrugs';
 import InteractionResults from '#app/InteractionChecker/InteractionResults';
@@ -58,11 +58,8 @@ function InteractionCheckerCompact({
         ]}
         keyboardShouldPersistTaps="handled"
       >
-        <InfoBanner
-          muted
-          variant="info"
-          title={content('interactionChecker.howToUse.title')}
-          message={content('interactionChecker.howToUse.message')}
+        <ImportantInfo
+          results={results}
           containerStyle={styles.instructionsCard}
         />
 
@@ -96,17 +93,6 @@ function InteractionCheckerCompact({
           />
         ) : null}
 
-        {results?.notice ? (
-          <InfoBanner
-            muted
-            plain
-            variant="info"
-            title={content('interactionChecker.quickCheck.title')}
-            message={results.notice}
-            containerStyle={styles.quickCheckCard}
-          />
-        ) : null}
-
         {results ? (
           <InteractionResults
             interactions={results.interactions}
@@ -115,14 +101,6 @@ function InteractionCheckerCompact({
             missingInteractionData={results.missingInteractionData}
           />
         ) : null}
-
-        <InfoBanner
-          muted
-          variant="warning"
-          title={content('interactionChecker.disclaimer.title')}
-          message={content('interactionChecker.disclaimer.message')}
-          containerStyle={styles.disclaimerCard}
-        />
       </ScrollView>
     </View>
   );

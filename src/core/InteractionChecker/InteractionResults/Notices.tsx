@@ -6,26 +6,6 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 
-function MissingDataBanner({ drugNames }: { drugNames: string[] }) {
-  const { content } = useContent();
-
-  if (drugNames.length === 0) return null;
-
-  return (
-    <InfoBanner
-      muted
-      variant="warning"
-      title={content('interactionChecker.missingData.title')}
-      message={content(
-        'interactionChecker.missingData.message',
-        drugNames.join(', '),
-      )}
-      icon="help-circle-outline"
-      containerStyle={styles.warningNotice}
-    />
-  );
-}
-
 function NoInteractionsBanner() {
   const { content } = useContent();
 
@@ -67,4 +47,4 @@ function GeneralKnowledgeCard({ notes }: { notes: string[] }) {
   );
 }
 
-export { GeneralKnowledgeCard, MissingDataBanner, NoInteractionsBanner };
+export { GeneralKnowledgeCard, NoInteractionsBanner };

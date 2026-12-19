@@ -3,16 +3,11 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Badge from '@components/Badge';
 import Card from '@components/Card';
-import InfoBanner from '@components/InfoBanner';
 import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import refs from '@src/refs';
-import {
-  GeneralKnowledgeCard,
-  MissingDataBanner,
-  NoInteractionsBanner,
-} from './Notices';
+import { GeneralKnowledgeCard, NoInteractionsBanner } from './Notices';
 import SeveritySummary from './SeveritySummary';
 import styles from './styles';
 import type { APITypes } from '@api';
@@ -25,8 +20,7 @@ function InteractionResults({
   missingInteractionData,
 }: InteractionResultsProps) {
   const { colors } = useTheme();
-  const { content, contentGroup } = useContent();
-  const warningContent = contentGroup('interactionChecker.warnings');
+  const { content } = useContent();
 
   const getSeverityColor = (severity: APITypes.Drugs.DrugSeverity) => {
     switch (severity) {
@@ -42,8 +36,6 @@ function InteractionResults({
   return (
     <View style={styles.section}>
       <SectionTitle title={content('interactionChecker.results')} />
-
-      <MissingDataBanner drugNames={missingInteractionData} />
 
       {interactions.length === 0 && missingInteractionData.length === 0 && (
         <NoInteractionsBanner />
@@ -122,16 +114,6 @@ function InteractionResults({
 
       {nonInteractionWarnings.length > 0 && (
         <>
-          <InfoBanner
-            muted
-            plain
-            variant="warning"
-            title={warningContent.title}
-            message={warningContent.message}
-            icon="warning-outline"
-            containerStyle={styles.warningNotice}
-          />
-
           {nonInteractionWarnings.map((warning, index) => (
             <Card
               key={`${warning.drug.name}-${warning.title}-${index}`}

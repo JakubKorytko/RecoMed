@@ -3,7 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import Button from '@components/Button';
-import InfoBanner from '@components/InfoBanner';
+import ImportantInfo from '#app/InteractionChecker/ImportantInfo';
 import SearchSection from '#app/InteractionChecker/SearchSection';
 import SelectedDrugs from '#app/InteractionChecker/SelectedDrugs';
 import InteractionResults from '#app/InteractionChecker/InteractionResults';
@@ -49,26 +49,7 @@ function InteractionCheckerWide({
       <View
         style={[styles.wideTopSection, embedded ? null : styles.wideCenter]}
       >
-        <View style={styles.wideBannerRow}>
-          <View style={styles.wideBannerItem}>
-            <InfoBanner
-              muted
-              variant="info"
-              title={content('interactionChecker.howToUse.title')}
-              message={content('interactionChecker.howToUse.message')}
-              containerStyle={styles.instructionsCardWide}
-            />
-          </View>
-          <View style={styles.wideBannerItem}>
-            <InfoBanner
-              muted
-              variant="warning"
-              title={content('interactionChecker.disclaimer.title')}
-              message={content('interactionChecker.disclaimer.message')}
-              containerStyle={styles.disclaimerCardWide}
-            />
-          </View>
-        </View>
+        <ImportantInfo results={results} />
       </View>
 
       <ScrollView
@@ -113,17 +94,6 @@ function InteractionCheckerWide({
               borderColor: colors.primary[500],
               backgroundColor: withAlpha(colors.primary[500], 'subtle'),
             }}
-          />
-        ) : null}
-
-        {results?.notice ? (
-          <InfoBanner
-            muted
-            plain
-            variant="info"
-            title={content('interactionChecker.quickCheck.title')}
-            message={results.notice}
-            containerStyle={styles.quickCheckCard}
           />
         ) : null}
 
