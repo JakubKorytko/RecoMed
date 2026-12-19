@@ -14,7 +14,7 @@ function PhysicianBio({ bio }: PhysicianBioProps) {
 
   return (
     <Card style={[styles.bioCard, isWide ? styles.bioCardWide : null]}>
-      <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+      <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
         {content('physician.about')}
       </Text>
       <Text style={[styles.bioText, { color: colors.text.secondary }]}>

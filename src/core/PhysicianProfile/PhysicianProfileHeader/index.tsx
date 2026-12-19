@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import Avatar from '@components/Avatar';
 import { shouldShowProfileFollowAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
@@ -82,7 +83,11 @@ function PhysicianProfileHeader({
       </View>
 
       <View style={styles.hospitalRow}>
-        <Ionicons name="medical" size={16} color={colors.neutral[400]} />
+        <Ionicons
+          name="business-outline"
+          size={16}
+          color={colors.neutral[400]}
+        />
         <Text style={[styles.hospitalText, { color: colors.text.secondary }]}>
           {physician.hospital}
         </Text>
@@ -96,12 +101,19 @@ function PhysicianProfileHeader({
         <View
           style={[styles.actionsRow, isWide ? styles.actionsRowWide : null]}
         >
-          <TouchableOpacity
+          <Interactive
             style={[
               styles.messageButton,
               actionButtonLayoutStyle,
-              { borderColor: colors.primary[500] },
+              styles.messageButtonFull,
+              {
+                borderColor: colors.primary[500],
+                backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+              },
             ]}
+            hoverStyle={{
+              backgroundColor: withAlpha(colors.primary[500], 'soft'),
+            }}
             onPress={onMessage}
           >
             <Ionicons
@@ -114,39 +126,73 @@ function PhysicianProfileHeader({
             >
               {content('physician.message')}
             </Text>
-          </TouchableOpacity>
+          </Interactive>
           {canBlockUser ? (
-            <TouchableOpacity
+            <Interactive
               style={[
                 styles.reportButton,
                 actionButtonLayoutStyle,
-                { borderColor: colors.error },
+                { borderColor: colors.border.default },
               ]}
+              hoverStyle={{
+                borderColor: colors.error,
+                backgroundColor: withAlpha(colors.error, 'subtle'),
+              }}
               onPress={onBlockToggle}
             >
-              <Ionicons name="ban-outline" size={20} color={colors.error} />
-              <Text style={[styles.reportButtonText, { color: colors.error }]}>
-                {isBlocked
-                  ? content('physician.blockUser.unblock')
-                  : content('physician.blockUser.block')}
-              </Text>
-            </TouchableOpacity>
+              {({ hovered }) => (
+                <>
+                  <Ionicons
+                    name="ban-outline"
+                    size={20}
+                    color={hovered ? colors.error : colors.text.tertiary}
+                  />
+                  <Text
+                    style={[
+                      styles.reportButtonText,
+                      { color: hovered ? colors.error : colors.text.secondary },
+                    ]}
+                  >
+                    {isBlocked
+                      ? content('physician.blockUser.unblock')
+                      : content('physician.blockUser.block')}
+                  </Text>
+                </>
+              )}
+            </Interactive>
           ) : null}
-          <TouchableOpacity
+          <Interactive
             style={[
               styles.reportButton,
               actionButtonLayoutStyle,
-              { borderColor: colors.error },
+              { borderColor: colors.border.default },
             ]}
+            hoverStyle={{
+              borderColor: colors.error,
+              backgroundColor: withAlpha(colors.error, 'subtle'),
+            }}
             onPress={onReport}
           >
-            <Ionicons name="flag-outline" size={20} color={colors.error} />
-            <Text style={[styles.reportButtonText, { color: colors.error }]}>
-              {content('physician.report')}
-            </Text>
-          </TouchableOpacity>
+            {({ hovered }) => (
+              <>
+                <Ionicons
+                  name="flag-outline"
+                  size={20}
+                  color={hovered ? colors.error : colors.text.tertiary}
+                />
+                <Text
+                  style={[
+                    styles.reportButtonText,
+                    { color: hovered ? colors.error : colors.text.secondary },
+                  ]}
+                >
+                  {content('physician.report')}
+                </Text>
+              </>
+            )}
+          </Interactive>
           {canBanUser ? (
-            <TouchableOpacity
+            <Interactive
               style={[
                 styles.banButton,
                 actionButtonLayoutStyle,
@@ -166,10 +212,10 @@ function PhysicianProfileHeader({
                   ? content('moderation.unBanUser')
                   : content('moderation.banUser')}
               </Text>
-            </TouchableOpacity>
+            </Interactive>
           ) : null}
           {showExtendedProfile ? (
-            <TouchableOpacity
+            <Interactive
               style={[
                 styles.followButton,
                 actionButtonLayoutStyle,
@@ -188,7 +234,7 @@ function PhysicianProfileHeader({
                   ? content('physician.following')
                   : content('physician.follow')}
               </Text>
-            </TouchableOpacity>
+            </Interactive>
           ) : null}
         </View>
       )}

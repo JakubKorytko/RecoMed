@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 0,
   },
   sectionTitle: {
-    ...Typography.title.md,
+    ...Typography.eyebrow,
     marginBottom: Sizes.spacing.sm,
   },
   bioText: {

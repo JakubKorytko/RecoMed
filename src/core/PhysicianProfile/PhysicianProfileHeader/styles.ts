@@ -21,6 +21,7 @@ const styles = StyleSheet.create({
   },
   ...profileHeaderSharedStyles,
   hospitalRow: {
+    ...profileHeaderSharedStyles.hospitalRow,
     marginBottom: Sizes.spacing.xs,
   },
   hospitalText: {
@@ -56,6 +57,9 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.md,
     borderWidth: 1.5,
+  },
+  messageButtonFull: {
+    flexBasis: '100%',
   },
   messageButtonText: {
     ...Typography.label.md,

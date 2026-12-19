@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -16,6 +17,7 @@ function PhysicianTabs({
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
+  const hover = { backgroundColor: colors.background.tertiary };
 
   return (
     <View
@@ -25,7 +27,8 @@ function PhysicianTabs({
         { backgroundColor: colors.background.secondary },
       ]}
     >
-      <TouchableOpacity
+      <Interactive
+        hoverStyle={hover}
         style={[
           styles.tab,
           activeTab === 'cases' && [
@@ -51,8 +54,9 @@ function PhysicianTabs({
         >
           {content('physician.cases')} ({casesCount})
         </Text>
-      </TouchableOpacity>
-      <TouchableOpacity
+      </Interactive>
+      <Interactive
+        hoverStyle={hover}
         style={[
           styles.tab,
           activeTab === 'discussions' && [
@@ -80,7 +84,7 @@ function PhysicianTabs({
         >
           {content('physician.discussions')} ({discussionsCount})
         </Text>
-      </TouchableOpacity>
+      </Interactive>
     </View>
   );
 }
