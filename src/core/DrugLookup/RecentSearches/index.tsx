@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { APIStatus, useAPI } from '@api';
@@ -14,6 +15,7 @@ function RecentSearches({
 }: RecentSearchesProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const hover = { backgroundColor: colors.background.secondary };
   const {
     value: recentSearches,
     status: recentSearchesStatus,
@@ -47,7 +49,8 @@ function RecentSearches({
         <Text style={[styles.stateText, { color: colors.text.secondary }]}>
           {content('drugLookup.recentSearchesLoadFailed')}
         </Text>
-        <TouchableOpacity
+        <Interactive
+          hoverStyle={hover}
           style={[
             styles.retryButton,
             {
@@ -64,7 +67,7 @@ function RecentSearches({
           >
             {content('drugLookup.retryLoadRecentSearches')}
           </Text>
-        </TouchableOpacity>
+        </Interactive>
       </View>
     );
   }
@@ -83,8 +86,9 @@ function RecentSearches({
     <View style={styles.container}>
       {recentSearches.map((search, index) => (
         <View key={index} style={styles.item}>
-          <TouchableOpacity
+          <Interactive
             style={styles.searchHitArea}
+            hoverStyle={hover}
             onPress={() => onSearch(search)}
           >
             <Ionicons
@@ -95,9 +99,10 @@ function RecentSearches({
             <Text style={[styles.text, { color: colors.text.secondary }]}>
               {search}
             </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
+          </Interactive>
+          <Interactive
             style={styles.deleteButton}
+            hoverStyle={hover}
             onPress={() => onDeleteSearch(search)}
           >
             <Ionicons
@@ -105,7 +110,7 @@ function RecentSearches({
               size={16}
               color={colors.text.tertiary}
             />
-          </TouchableOpacity>
+          </Interactive>
         </View>
       ))}
     </View>

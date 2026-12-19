@@ -47,6 +47,8 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.sm,
     maxHeight: 100,
     outlineWidth: 0,
+    outlineStyle: 'solid',
+    outlineColor: 'transparent',
   },
   sendButton: {
     width: 44,

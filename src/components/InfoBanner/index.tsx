@@ -27,16 +27,18 @@ const InfoBanner = ({
         styles.container,
         {
           backgroundColor: withAlpha(variantColor, 'subtle'),
-          borderColor: withAlpha(variantColor, 'strong'),
+          borderColor: withAlpha(variantColor, 'medium'),
         },
         containerStyle,
       ]}
     >
       <View style={styles.header}>
         <View style={styles.headerLeft}>
-          <Ionicons name={iconName} size={24} color={variantColor} />
+          <Ionicons name={iconName} size={22} color={variantColor} />
           <View style={styles.textContainer}>
-            <Text style={[styles.title, { color: variantColor }]}>{title}</Text>
+            <Text style={[styles.title, { color: colors.text.primary }]}>
+              {title}
+            </Text>
           </View>
         </View>
         {rightElement}

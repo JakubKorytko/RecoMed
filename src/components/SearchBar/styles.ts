@@ -20,6 +20,8 @@ const styles = StyleSheet.create({
   },
   inputNoOutline: {
     outlineWidth: 0,
+    outlineStyle: 'solid',
+    outlineColor: 'transparent',
   },
   clearButton: {
     marginLeft: Sizes.spacing.sm,

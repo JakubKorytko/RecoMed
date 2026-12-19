@@ -17,6 +17,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Sizes.spacing.sm,
     paddingVertical: Sizes.spacing.sm,
+    paddingHorizontal: Sizes.spacing.sm,
+    borderRadius: Sizes.borderRadius.md,
     flex: 1,
   },
   text: {
@@ -26,6 +28,7 @@ const styles = StyleSheet.create({
   deleteButton: {
     paddingVertical: Sizes.spacing.xs,
     paddingHorizontal: Sizes.spacing.xs,
+    borderRadius: Sizes.borderRadius.md,
   },
   stateText: {
     ...Typography.body.md,
