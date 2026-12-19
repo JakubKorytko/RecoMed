@@ -49,6 +49,7 @@ function CategoriesGrid({ onCategorySelect }: CategoriesGridProps) {
           <View
             style={[
               styles.icon,
+              isWide ? styles.iconWide : null,
               { backgroundColor: withAlpha(category.color, 'medium') },
             ]}
           >

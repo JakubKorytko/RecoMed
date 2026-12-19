@@ -19,6 +19,11 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.lg,
     paddingBottom: Sizes.spacing.lg,
   },
+  scrollContentWide: {
+    width: '100%',
+    maxWidth: 1040,
+    alignSelf: 'center',
+  },
   scrollContentEmbedded: { paddingTop: Sizes.spacing.md },
   searchContainer: { marginBottom: Sizes.spacing.lg },
   loadingContainer: { paddingVertical: Sizes.spacing.xl },

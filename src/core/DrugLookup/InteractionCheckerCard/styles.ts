@@ -11,6 +11,21 @@ const styles = StyleSheet.create({
     width: 'auto',
     maxWidth: 420,
   },
+  cardHorizontal: {
+    alignSelf: 'stretch',
+    maxWidth: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Sizes.spacing.lg,
+  },
+  headerHorizontal: {
+    flex: 1,
+    marginBottom: 0,
+  },
+  buttonHorizontal: {
+    width: 220,
+  },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -18,6 +18,16 @@ const styles = StyleSheet.create({
   },
   cardWide: {
     flexBasis: '30%',
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    gap: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.md,
+  },
+  iconWide: {
+    marginBottom: 0,
+  },
+  labelWide: {
+    textAlign: 'left',
   },
   icon: {
     width: 48,

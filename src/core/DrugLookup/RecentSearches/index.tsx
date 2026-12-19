@@ -83,9 +83,28 @@ function RecentSearches({
   }
 
   return (
-    <View style={styles.container}>
+    <View
+      style={[
+        styles.list,
+        {
+          backgroundColor: colors.background.secondary,
+          borderColor: colors.border.default,
+        },
+      ]}
+    >
       {recentSearches.map((search, index) => (
-        <View key={index} style={styles.item}>
+        <View
+          key={index}
+          style={[
+            styles.item,
+            index < recentSearches.length - 1
+              ? {
+                  borderBottomWidth: 1,
+                  borderBottomColor: colors.border.default,
+                }
+              : null,
+          ]}
+        >
           <Interactive
             style={styles.searchHitArea}
             hoverStyle={hover}

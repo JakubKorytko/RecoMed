@@ -7,6 +7,11 @@ const styles = StyleSheet.create({
   container: {
     gap: Sizes.spacing.sm,
   },
+  list: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    overflow: 'hidden',
+  },
   item: {
     flexDirection: 'row',
     alignItems: 'center',

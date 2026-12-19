@@ -15,6 +15,7 @@ import InteractionCheckerCard from '#app/DrugLookup/InteractionCheckerCard';
 import { APIStatus, callAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useSearchHandler from '#app/Drugs/useSearchHandler';
 import { shouldShowDrugCategories } from '@src/utils/featureFlags';
 import styles from './styles';
@@ -28,6 +29,7 @@ function DrugLookupPanel({
 }: DrugLookupPanelProps) {
   const router = useAppRouter();
   const { colors } = useTheme();
+  const { isWide } = useResponsiveLayout();
   const { content, contentGroup } = useContent();
   const searchResultsContent = contentGroup('drugLookup.searchResults');
   const showDrugCategories = shouldShowDrugCategories();
@@ -138,6 +140,7 @@ function DrugLookupPanel({
         contentContainerStyle={[
           styles.scrollContent,
           embedded ? styles.scrollContentEmbedded : null,
+          isWide && !embedded ? styles.scrollContentWide : null,
         ]}
         keyboardShouldPersistTaps="handled"
       >
@@ -203,6 +206,7 @@ function DrugLookupPanel({
             {!embedded ? (
               <View style={styles.interactionCardWrap}>
                 <InteractionCheckerCard
+                  horizontal={isWide}
                   onPress={
                     onOpenInteractionChecker
                       ? onOpenInteractionChecker

@@ -18,6 +18,7 @@ const ARROW_TRANSITION = transformTransition(150);
 function InteractionCheckerCard({
   onPress,
   style,
+  horizontal = false,
 }: InteractionCheckerCardProps) {
   const router = useAppRouter();
   const { colors } = useTheme();
@@ -33,6 +34,7 @@ function InteractionCheckerCard({
       style={[
         styles.card,
         isWide ? styles.cardWide : null,
+        horizontal ? styles.cardHorizontal : null,
         style,
         {
           backgroundColor: 'transparent',
@@ -40,7 +42,9 @@ function InteractionCheckerCard({
         },
       ]}
     >
-      <View style={styles.header}>
+      <View
+        style={[styles.header, horizontal ? styles.headerHorizontal : null]}
+      >
         <Ionicons
           name="git-compare-outline"
           size={24}
@@ -59,6 +63,7 @@ function InteractionCheckerCard({
         style={[
           styles.button,
           isWide ? styles.buttonWide : null,
+          horizontal ? styles.buttonHorizontal : null,
           { borderColor: colors.primary[500] },
         ]}
         hoverStyle={{
