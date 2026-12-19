@@ -19,6 +19,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.md,
     ...Typography.body.md,
+    outlineWidth: 0,
+    outlineStyle: 'solid',
+    outlineColor: 'transparent',
   },
   textArea: {
     minHeight: 120,

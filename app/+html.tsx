@@ -3,11 +3,15 @@ import React from 'react';
 import Colors from '@src/theme/colors';
 import type { PropsWithChildren } from 'react';
 
-// Keyboard-only focus ring in the brand color; replaces the browser default white ring.
+// Brand-colored focus rings; low-specificity input rule lets component styles opt out.
 const FOCUS_RING_CSS = `
 [tabindex]:focus-visible, a:focus-visible, button:focus-visible {
   outline: 2px solid ${Colors.primary[500]};
   outline-offset: 3px;
+}
+:where(input, textarea):focus-visible {
+  outline: 2px solid ${Colors.primary[500]}73;
+  outline-offset: 0;
 }
 `;
 
