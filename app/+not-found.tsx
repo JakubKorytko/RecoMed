@@ -6,6 +6,7 @@ import Button from '@components/Button';
 import Header from '@components/Header';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
@@ -51,7 +52,13 @@ function NotFoundScreen() {
           <Button
             title={content('common.goHome')}
             onPress={() => router.replace('/')}
-            style={styles.actionButton}
+            variant="outline"
+            textStyle={{ color: colors.primary[500] }}
+            style={{
+              ...styles.actionButton,
+              borderColor: colors.primary[500],
+              backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+            }}
           />
         </View>
       </View>
