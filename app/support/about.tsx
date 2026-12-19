@@ -55,67 +55,43 @@ function AboutScreen() {
         showsVerticalScrollIndicator={isWide}
         scrollBarPadding={12}
       >
-        <HeroSection />
+        <View style={isWide ? styles.wideCenter : null}>
+          <HeroSection />
 
-        <View
-          style={[styles.bodyContent, isWide ? styles.bodyContentWide : null]}
-        >
-          {isWide ? (
-            <>
-              <View style={styles.wideLayout}>
-                <View style={styles.wideColumn}>
-                  <MissionCard />
-                  <ApiStatusView
-                    status={communityStatsStatus}
-                    placeholderCount={1}
-                    placeholderItemStyle={{ minHeight: 124, borderRadius: 18 }}
-                    placeholderContainerStyle={{ paddingHorizontal: 0 }}
-                    viewStyle={styles.statsSection}
-                  >
-                    {communityStats &&
-                    communityStatsStatus === APIStatus.success ? (
-                      <StatsSection communityStats={communityStats} />
-                    ) : null}
-                  </ApiStatusView>
-                  <TeamSection />
-                </View>
+          <View
+            style={[styles.bodyContent, isWide ? styles.bodyContentWide : null]}
+          >
+            <MissionCard />
 
-                <View style={styles.wideColumn}>
-                  <LegalLinks />
-                  <FeaturesSection />
-                  <SocialLinks onSocialLink={handleSocialLink} />
-                  <Footer />
-                </View>
+            {isWide ? null : <FeaturesSection />}
+
+            <ApiStatusView
+              status={communityStatsStatus}
+              placeholderCount={1}
+              placeholderItemStyle={{ minHeight: 124, borderRadius: 18 }}
+              placeholderContainerStyle={{ paddingHorizontal: 0 }}
+              viewStyle={styles.statsSection}
+            >
+              {communityStats && communityStatsStatus === APIStatus.success ? (
+                <StatsSection communityStats={communityStats} />
+              ) : null}
+            </ApiStatusView>
+
+            {isWide ? <FeaturesSection grid /> : null}
+
+            <TeamSection />
+
+            <View style={isWide ? styles.linksRow : null}>
+              <View style={isWide ? styles.linksColumn : null}>
+                <SocialLinks onSocialLink={handleSocialLink} />
               </View>
-            </>
-          ) : (
-            <>
-              <MissionCard />
+              <View style={isWide ? styles.linksColumn : null}>
+                <LegalLinks />
+              </View>
+            </View>
 
-              <FeaturesSection />
-
-              <ApiStatusView
-                status={communityStatsStatus}
-                placeholderCount={1}
-                placeholderItemStyle={{ minHeight: 124, borderRadius: 18 }}
-                placeholderContainerStyle={{ paddingHorizontal: 0 }}
-                viewStyle={styles.statsSection}
-              >
-                {communityStats &&
-                communityStatsStatus === APIStatus.success ? (
-                  <StatsSection communityStats={communityStats} />
-                ) : null}
-              </ApiStatusView>
-
-              <TeamSection />
-
-              <SocialLinks onSocialLink={handleSocialLink} />
-
-              <LegalLinks />
-
-              <Footer />
-            </>
-          )}
+            <Footer />
+          </View>
         </View>
       </ScrollView>
     </View>
@@ -138,20 +114,22 @@ const styles = StyleSheet.create({
     paddingTop: Sizes.spacing.xl,
   },
   bodyContentWide: {
-    paddingHorizontal: Sizes.spacing.xl,
+    paddingHorizontal: 0,
   },
-  wideLayout: {
+  wideCenter: {
+    width: '100%',
+    maxWidth: 1040,
+    alignSelf: 'center',
+  },
+  linksRow: {
     flexDirection: 'row',
-    gap: Sizes.spacing.xl,
-    alignItems: 'flex-start',
   },
-  wideColumn: {
+  linksColumn: {
     flex: 1,
     minWidth: 0,
-    gap: Sizes.spacing.xl,
   },
   statsSection: {
-    marginBottom: 0,
+    marginBottom: Sizes.spacing.xl,
   },
 });
 

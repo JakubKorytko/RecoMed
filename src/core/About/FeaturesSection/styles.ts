@@ -13,6 +13,20 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
     marginBottom: Sizes.spacing.md,
   },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Sizes.spacing.md,
+  },
+  tile: {
+    flexGrow: 1,
+    flexBasis: '45%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: Sizes.spacing.md,
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+  },
   card: {
     padding: Sizes.spacing.md,
   },

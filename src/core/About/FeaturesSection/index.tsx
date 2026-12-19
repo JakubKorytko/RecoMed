@@ -9,7 +9,7 @@ import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { FeatureItem } from '#app/About/FeaturesSection/types';
 
-function FeaturesSection() {
+function FeaturesSection({ grid = false }: { grid?: boolean }) {
   const { colors } = useTheme();
   const { contentGroup } = useContent();
   const features = contentGroup('about.features');
@@ -55,35 +55,81 @@ function FeaturesSection() {
       <Text style={[styles.title, { color: colors.text.primary }]}>
         {features.title}
       </Text>
-      <Card
-        style={[styles.card, { backgroundColor: colors.background.secondary }]}
-      >
-        {featureItems.map((item, index) => (
-          <View key={index} style={styles.item}>
+      {grid ? (
+        <View style={styles.grid}>
+          {featureItems.map((item, index) => (
             <View
+              key={index}
               style={[
-                styles.icon,
-                { backgroundColor: withAlpha(item.color, 'medium') },
+                styles.tile,
+                {
+                  backgroundColor: colors.background.secondary,
+                  borderColor: colors.border.default,
+                },
               ]}
             >
-              <Ionicons name={item.icon} size={24} color={item.color} />
-            </View>
-            <View style={styles.content}>
-              <Text style={[styles.itemTitle, { color: colors.text.primary }]}>
-                {item.title}
-              </Text>
-              <Text
+              <View
                 style={[
-                  styles.itemDescription,
-                  { color: colors.text.secondary },
+                  styles.icon,
+                  { backgroundColor: withAlpha(item.color, 'medium') },
                 ]}
               >
-                {item.description}
-              </Text>
+                <Ionicons name={item.icon} size={24} color={item.color} />
+              </View>
+              <View style={styles.content}>
+                <Text
+                  style={[styles.itemTitle, { color: colors.text.primary }]}
+                >
+                  {item.title}
+                </Text>
+                <Text
+                  style={[
+                    styles.itemDescription,
+                    { color: colors.text.secondary },
+                  ]}
+                >
+                  {item.description}
+                </Text>
+              </View>
             </View>
-          </View>
-        ))}
-      </Card>
+          ))}
+        </View>
+      ) : (
+        <Card
+          style={[
+            styles.card,
+            { backgroundColor: colors.background.secondary },
+          ]}
+        >
+          {featureItems.map((item, index) => (
+            <View key={index} style={styles.item}>
+              <View
+                style={[
+                  styles.icon,
+                  { backgroundColor: withAlpha(item.color, 'medium') },
+                ]}
+              >
+                <Ionicons name={item.icon} size={24} color={item.color} />
+              </View>
+              <View style={styles.content}>
+                <Text
+                  style={[styles.itemTitle, { color: colors.text.primary }]}
+                >
+                  {item.title}
+                </Text>
+                <Text
+                  style={[
+                    styles.itemDescription,
+                    { color: colors.text.secondary },
+                  ]}
+                >
+                  {item.description}
+                </Text>
+              </View>
+            </View>
+          ))}
+        </Card>
+      )}
     </View>
   );
 }
