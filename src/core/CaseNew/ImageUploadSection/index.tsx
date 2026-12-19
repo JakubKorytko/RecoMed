@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import Card from '@components/Card';
+import Interactive from '@components/Interactive';
 import ListItem from '@components/ListItem';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -35,7 +37,7 @@ function ImageUploadSection() {
 
   return (
     <View>
-      <TouchableOpacity
+      <Interactive
         style={[
           styles.imageUploadButton,
           {
@@ -43,22 +45,40 @@ function ImageUploadSection() {
             borderColor: colors.border.default,
           },
         ]}
+        hoverStyle={{
+          borderColor: withAlpha(colors.primary[500], 'intense'),
+          backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+        }}
+        pressedScale={0.985}
         onPress={actions.handleUploadImage}
       >
-        <Ionicons
-          name="cloud-upload-outline"
-          size={32}
-          color={colors.neutral[400]}
-        />
-        <Text
-          style={[styles.imageUploadText, { color: colors.text.secondary }]}
-        >
-          {labels.uploadLabel}
-        </Text>
-        <Text style={[styles.imageUploadHint, { color: colors.text.tertiary }]}>
-          {labels.uploadHint}
-        </Text>
-      </TouchableOpacity>
+        {({ hovered }) => (
+          <>
+            <Animated.View
+              style={[
+                hovered ? styles.iconLifted : null,
+                styles.iconTransition,
+              ]}
+            >
+              <Ionicons
+                name="cloud-upload-outline"
+                size={32}
+                color={hovered ? colors.primary[500] : colors.neutral[400]}
+              />
+            </Animated.View>
+            <Text
+              style={[styles.imageUploadText, { color: colors.text.secondary }]}
+            >
+              {labels.uploadLabel}
+            </Text>
+            <Text
+              style={[styles.imageUploadHint, { color: colors.text.tertiary }]}
+            >
+              {labels.uploadHint}
+            </Text>
+          </>
+        )}
+      </Interactive>
 
       {state.uploadedImages.length > 0 && (
         <Card style={styles.uploadedImagesCard}>

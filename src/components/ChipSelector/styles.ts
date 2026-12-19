@@ -9,6 +9,10 @@ const styles = StyleSheet.create({
     alignContent: 'flex-start',
     gap: Sizes.spacing.sm,
   },
+  chipWrapper: {
+    flexShrink: 0,
+    maxWidth: '100%',
+  },
   chip: {
     flexDirection: 'row',
     flexShrink: 0,

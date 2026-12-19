@@ -14,10 +14,6 @@ const styles = StyleSheet.create({
   required: {
     color: '#EF4444',
   },
-  error: {
-    ...Typography.body.sm,
-    marginTop: Sizes.spacing.xs,
-  },
   addSymptomRow: {
     flexDirection: 'row',
     alignItems: 'center',

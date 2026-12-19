@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
+import FieldError from '@components/FieldError';
 import Switch from '@components/Switch';
 import { useTheme } from '@src/context/ThemeContext';
 import FieldAnchor from '#app/CaseNew/FieldAnchor';
@@ -36,7 +37,7 @@ function ComplianceSection() {
         />
       </View>
 
-      <FieldAnchor field="isDeidentified">
+      <FieldAnchor field="isDeidentified" effect="flash">
         <View
           style={[styles.row, { borderBottomColor: colors.border.default }]}
         >
@@ -61,9 +62,7 @@ function ComplianceSection() {
           />
         </View>
         {errors.isDeidentified ? (
-          <Text style={[styles.error, { color: colors.error }]}>
-            {errors.isDeidentified}
-          </Text>
+          <FieldError message={errors.isDeidentified} style={styles.error} />
         ) : null}
       </FieldAnchor>
 

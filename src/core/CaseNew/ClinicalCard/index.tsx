@@ -9,7 +9,7 @@ function ClinicalCard() {
   const { labels } = useCaseNew();
 
   return (
-    <SectionCard title={labels.clinicalDetailsTitle} optional>
+    <SectionCard index={2} title={labels.clinicalDetailsTitle} optional>
       <CurrentMedicationsField />
       <DiagnosisField />
       <TreatmentField />

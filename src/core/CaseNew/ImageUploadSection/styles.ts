@@ -10,6 +10,13 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.xxl,
     alignItems: 'center',
   },
+  iconTransition: {
+    transitionProperty: ['transform'],
+    transitionDuration: 180,
+  },
+  iconLifted: {
+    transform: [{ translateY: -4 }],
+  },
   imageUploadText: {
     ...Typography.label.lg,
     marginTop: Sizes.spacing.sm,

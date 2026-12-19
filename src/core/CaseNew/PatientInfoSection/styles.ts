@@ -26,6 +26,11 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.md,
     overflow: 'hidden',
   },
+  pill: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+  },
   segment: {
     flex: 1,
     alignItems: 'center',

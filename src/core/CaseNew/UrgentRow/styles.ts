@@ -13,6 +13,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: Sizes.borderRadius.md,
   },
+  rowTransition: {
+    transitionProperty: ['borderColor', 'backgroundColor'],
+    transitionDuration: 220,
+  },
+  textTransition: {
+    transitionProperty: ['color'],
+    transitionDuration: 220,
+  },
   textBlock: {
     flex: 1,
   },

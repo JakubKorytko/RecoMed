@@ -4,6 +4,9 @@ import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   card: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.xl,
+    padding: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.lg,
   },
   header: {

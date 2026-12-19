@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native';
 import ChipSelector from '@components/ChipSelector';
+import FieldError from '@components/FieldError';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import FieldAnchor from '#app/CaseNew/FieldAnchor';
@@ -93,11 +94,7 @@ function SymptomsSection() {
           ))}
         </View>
       )}
-      {errors.symptoms ? (
-        <Text style={[styles.error, { color: colors.error }]}>
-          {errors.symptoms}
-        </Text>
-      ) : null}
+      {errors.symptoms ? <FieldError message={errors.symptoms} /> : null}
     </FieldAnchor>
   );
 }

@@ -4,7 +4,6 @@ import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   error: {
-    ...Typography.body.sm,
     marginBottom: Sizes.spacing.md,
   },
   row: {

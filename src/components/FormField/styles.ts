@@ -37,10 +37,6 @@ const styles = StyleSheet.create({
     ...Typography.body.sm,
     textAlign: 'right',
   },
-  error: {
-    ...Typography.body.sm,
-    marginTop: Sizes.spacing.xs,
-  },
 });
 
 export default styles;

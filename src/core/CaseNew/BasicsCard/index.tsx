@@ -11,7 +11,10 @@ function BasicsCard() {
   const { state } = useCaseNew();
 
   return (
-    <SectionCard accentColor={state.isUrgent ? colors.error : undefined}>
+    <SectionCard
+      index={0}
+      accentColor={state.isUrgent ? colors.error : undefined}
+    >
       <CaseTitleField />
       <UrgentRow />
       <DescriptionField />

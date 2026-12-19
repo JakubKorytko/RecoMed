@@ -1,10 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
+import { scalePulse } from '@src/theme/animations';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { ChipSelectorProps } from './types';
+
+const SELECT_POP = scalePulse({ peak: 1.08, durationMs: 220 });
 
 const ChipSelector = ({
   options,
@@ -21,44 +26,52 @@ const ChipSelector = ({
       {options.map((option) => {
         const isSelected = selected.includes(option);
         return (
-          <TouchableOpacity
+          <Animated.View
             key={option}
-            style={[
-              styles.chip,
-              {
-                backgroundColor: isSelected
-                  ? withAlpha(colors.primary[500], 'soft')
-                  : 'transparent',
-                borderColor: isSelected
-                  ? colors.primary[500]
-                  : colors.border.default,
-              },
-            ]}
-            onPress={() => onToggle(option)}
-            activeOpacity={0.7}
+            style={[styles.chipWrapper, isSelected ? SELECT_POP : null]}
           >
-            <Text
+            <Interactive
               style={[
-                styles.chipText,
+                styles.chip,
                 {
-                  color: isSelected
+                  backgroundColor: isSelected
+                    ? withAlpha(colors.primary[500], 'soft')
+                    : 'transparent',
+                  borderColor: isSelected
                     ? colors.primary[500]
-                    : colors.text.secondary,
+                    : colors.border.default,
                 },
               ]}
-              numberOfLines={1}
+              hoverStyle={{
+                borderColor: withAlpha(colors.primary[500], 'intense'),
+                backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+              }}
+              pressedScale={0.95}
+              onPress={() => onToggle(option)}
             >
-              {prefix}
-              {option}
-            </Text>
-            {showCheckmark && isSelected && (
-              <Ionicons
-                name="checkmark"
-                size={14}
-                color={colors.primary[500]}
-              />
-            )}
-          </TouchableOpacity>
+              <Text
+                style={[
+                  styles.chipText,
+                  {
+                    color: isSelected
+                      ? colors.primary[500]
+                      : colors.text.secondary,
+                  },
+                ]}
+                numberOfLines={1}
+              >
+                {prefix}
+                {option}
+              </Text>
+              {showCheckmark && isSelected && (
+                <Ionicons
+                  name="checkmark"
+                  size={14}
+                  color={colors.primary[500]}
+                />
+              )}
+            </Interactive>
+          </Animated.View>
         );
       })}
     </View>

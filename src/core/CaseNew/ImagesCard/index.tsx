@@ -7,7 +7,7 @@ function ImagesCard() {
   const { labels } = useCaseNew();
 
   return (
-    <SectionCard title={labels.imagesTitle} optional>
+    <SectionCard index={3} title={labels.imagesTitle} optional>
       <ImageUploadSection />
     </SectionCard>
   );

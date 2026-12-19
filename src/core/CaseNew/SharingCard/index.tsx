@@ -7,7 +7,7 @@ function SharingCard() {
   const { labels } = useCaseNew();
 
   return (
-    <SectionCard title={labels.complianceTitle}>
+    <SectionCard index={5} title={labels.complianceTitle}>
       <ComplianceSection />
     </SectionCard>
   );
