@@ -4,41 +4,42 @@ import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   section: {
+    marginTop: Sizes.spacing.lg,
     marginBottom: Sizes.spacing.lg,
+    marginHorizontal: Sizes.spacing.lg,
   },
   gradient: {
     alignItems: 'center',
-    paddingVertical: Sizes.spacing.xxxl,
+    paddingVertical: Sizes.spacing.xxl,
     paddingHorizontal: Sizes.spacing.lg,
+    borderRadius: Sizes.borderRadius.xl,
+    borderWidth: 1,
+    overflow: 'hidden',
   },
   logoContainer: {
-    width: 80,
-    height: 80,
+    width: 72,
+    height: 72,
     borderRadius: 20,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: Sizes.spacing.md,
   },
   title: {
     ...Typography.display.sm,
-    color: '#FFFFFF',
     marginBottom: Sizes.spacing.xs,
   },
   subtitle: {
     ...Typography.body.lg,
-    color: 'rgba(255, 255, 255, 0.8)',
     marginBottom: Sizes.spacing.lg,
   },
   versionBadge: {
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    borderWidth: 1,
     paddingHorizontal: Sizes.spacing.md,
     paddingVertical: Sizes.spacing.xs,
     borderRadius: Sizes.borderRadius.full,
   },
   versionText: {
     ...Typography.label.md,
-    color: '#FFFFFF',
   },
 });
 

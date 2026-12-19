@@ -37,11 +37,11 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.sm,
     paddingVertical: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.md,
+    borderWidth: 1,
     marginTop: Sizes.spacing.md,
   },
   actionText: {
     ...Typography.label.lg,
-    color: '#FFFFFF',
   },
 });
 

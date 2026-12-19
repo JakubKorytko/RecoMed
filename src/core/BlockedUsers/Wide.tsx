@@ -36,11 +36,6 @@ function BlockedUsersWide({ blockedUsers, onUnblock }: BlockedUsersViewProps) {
                 </Text>
               </View>
               <Text
-                style={[styles.summaryText, { color: colors.text.secondary }]}
-              >
-                {content('profile.menuItems.blockedUsers')}
-              </Text>
-              <Text
                 style={[styles.summaryMetric, { color: colors.text.tertiary }]}
               >
                 {blockedUsers.length}

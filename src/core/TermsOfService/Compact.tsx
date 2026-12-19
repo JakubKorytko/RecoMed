@@ -45,13 +45,13 @@ function TermsOfServiceCompact() {
           styles.warningCard,
           {
             backgroundColor: withAlpha(colors.warning, 'subtle'),
-            borderColor: withAlpha(colors.warning, 'strong'),
+            borderColor: withAlpha(colors.warning, 'medium'),
           },
         ]}
       >
         <View style={styles.warningHeader}>
           <Ionicons name="warning" size={20} color={colors.warning} />
-          <Text style={[styles.warningTitle, { color: colors.warning }]}>
+          <Text style={[styles.warningTitle, { color: colors.text.primary }]}>
             {content('termsOfService.warningTitle')}
           </Text>
         </View>
@@ -120,7 +120,7 @@ function TermsOfServiceCompact() {
           styles.agreementCard,
           {
             backgroundColor: withAlpha(colors.success, 'subtle'),
-            borderColor: withAlpha(colors.success, 'strong'),
+            borderColor: withAlpha(colors.success, 'medium'),
           },
         ]}
       >

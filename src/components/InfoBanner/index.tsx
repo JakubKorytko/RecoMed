@@ -50,10 +50,18 @@ const InfoBanner = ({
       )}
       {actionLabel && onAction && (
         <TouchableOpacity
-          style={[styles.actionButton, { backgroundColor: variantColor }]}
+          style={[
+            styles.actionButton,
+            {
+              borderColor: variantColor,
+              backgroundColor: withAlpha(variantColor, 'subtle'),
+            },
+          ]}
           onPress={onAction}
         >
-          <Text style={styles.actionText}>{actionLabel}</Text>
+          <Text style={[styles.actionText, { color: variantColor }]}>
+            {actionLabel}
+          </Text>
         </TouchableOpacity>
       )}
     </View>
