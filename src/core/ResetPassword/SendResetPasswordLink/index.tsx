@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Text, TextInput, TouchableOpacity } from 'react-native';
+import { Text } from 'react-native';
+import FormField from '@components/FormField';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
 import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -67,16 +70,8 @@ function SendResetPasswordLink() {
       <Text style={[styles.subtitle, { color: colors.text.secondary }]}>
         {content('common.resetPasswordMessage')}
       </Text>
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.emailAddress')}
-        placeholderTextColor={colors.text.tertiary}
+      <FormField
+        label={content('common.emailAddress')}
         value={email}
         onChangeText={(value) => {
           setEmail(value);
@@ -88,30 +83,33 @@ function SendResetPasswordLink() {
         keyboardType="email-address"
         autoComplete="email"
         textContentType="emailAddress"
+        error={requestErrors.email}
       />
-      {requestErrors.email ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {requestErrors.email}
-        </Text>
-      ) : null}
       {requestErrors.formError ? (
         <Text style={[styles.formError, { color: colors.error }]}>
           {requestErrors.formError}
         </Text>
       ) : null}
-      <TouchableOpacity
-        style={[styles.button, { backgroundColor: colors.primary[500] }]}
+      <Interactive
+        style={[
+          styles.button,
+          {
+            borderColor: colors.primary[500],
+            backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          },
+        ]}
+        hoverStyle={{ backgroundColor: withAlpha(colors.primary[500], 'soft') }}
         onPress={() => {
           void requestReset();
         }}
         disabled={requestSubmitting}
       >
-        <Text style={styles.buttonText}>
+        <Text style={[styles.buttonText, { color: colors.primary[500] }]}>
           {requestSubmitting
             ? content('common.submitting')
             : content('common.sendResetLink')}
         </Text>
-      </TouchableOpacity>
+      </Interactive>
     </>
   );
 }

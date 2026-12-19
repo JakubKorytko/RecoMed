@@ -12,7 +12,13 @@ jest.mock('@src/context/ContentContext', () => ({
 }));
 jest.mock('@src/context/ThemeContext', () => ({
   useTheme: () => ({
-    colors: { primary: {}, text: {}, error: '#f00' },
+    colors: {
+      primary: { 500: '#10b981' },
+      text: {},
+      border: { default: '#333' },
+      background: { card: '#111' },
+      error: '#f00',
+    },
   }),
 }));
 jest.mock('@src/context/DataBankContext', () => ({

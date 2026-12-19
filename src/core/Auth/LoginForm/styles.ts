@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
   logo: {
     width: 56,
     height: 56,
-    borderRadius: Sizes.borderRadius.full,
+    borderRadius: Sizes.borderRadius.lg,
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
@@ -48,11 +48,11 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.md,
     paddingVertical: Sizes.spacing.md,
     alignItems: 'center',
+    borderWidth: 1,
     marginBottom: Sizes.spacing.md,
   },
   buttonText: {
     ...Typography.label.lg,
-    color: '#FFFFFF',
   },
   link: {
     ...Typography.body.md,

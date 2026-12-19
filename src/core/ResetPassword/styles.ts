@@ -28,10 +28,10 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.md,
     paddingVertical: Sizes.spacing.md,
     alignItems: 'center',
+    borderWidth: 1,
   },
   buttonText: {
     ...Typography.label.lg,
-    color: '#FFFFFF',
   },
 });
 

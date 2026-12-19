@@ -1,13 +1,10 @@
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import {
-  Pressable,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import FormField from '@components/FormField';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
@@ -49,12 +46,15 @@ function LoginForm({
       ]}
     >
       <Pressable
-        style={[styles.logo, { backgroundColor: colors.primary[500] }]}
+        style={[
+          styles.logo,
+          { backgroundColor: withAlpha(colors.primary[500], 'medium') },
+        ]}
         disabled={values.env !== 'development'}
         onLongPress={values.env === 'development' ? openDevSettings : undefined}
         delayLongPress={500}
       >
-        <Ionicons name="medical" size={26} color="#FFFFFF" />
+        <Ionicons name="medical" size={26} color={colors.primary[500]} />
       </Pressable>
       <Text style={[styles.brand, { color: colors.text.primary }]}>
         {values.appName}
@@ -65,38 +65,18 @@ function LoginForm({
           : content('login.signInToContinue')}
       </Text>
       {isDemo() ? <DemoButtons /> : null}
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.username')}
-        placeholderTextColor={colors.text.tertiary}
+      <FormField
+        label={content('common.username')}
         value={username}
         onChangeText={onUsernameChange}
         autoCapitalize="none"
         autoComplete="username"
         textContentType="username"
         returnKeyType="next"
+        error={fieldErrors.username}
       />
-      {fieldErrors.username ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {fieldErrors.username}
-        </Text>
-      ) : null}
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.password')}
-        placeholderTextColor={colors.text.tertiary}
+      <FormField
+        label={content('common.password')}
         value={password}
         onChangeText={onPasswordChange}
         secureTextEntry
@@ -106,44 +86,47 @@ function LoginForm({
         onSubmitEditing={() => {
           void onSubmit();
         }}
+        error={fieldErrors.password}
       />
-      {fieldErrors.password ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {fieldErrors.password}
-        </Text>
-      ) : null}
       {formError ? (
         <Text style={[styles.formError, { color: colors.error }]}>
           {formError}
         </Text>
       ) : null}
-      <TouchableOpacity
-        style={[styles.button, { backgroundColor: colors.primary[500] }]}
+      <Interactive
+        style={[
+          styles.button,
+          {
+            borderColor: colors.primary[500],
+            backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          },
+        ]}
+        hoverStyle={{ backgroundColor: withAlpha(colors.primary[500], 'soft') }}
         onPress={() => {
           void onSubmit();
         }}
         disabled={submitting}
       >
-        <Text style={styles.buttonText}>
+        <Text style={[styles.buttonText, { color: colors.primary[500] }]}>
           {submitting ? content('login.signingIn') : content('login.signIn')}
         </Text>
-      </TouchableOpacity>
+      </Interactive>
       {registrationEnabled ? (
         <Link href={'/auth/register'} asChild>
-          <TouchableOpacity>
+          <Interactive>
             <Text style={[styles.link, { color: colors.primary[500] }]}>
               {content('login.createAccount')}
             </Text>
-          </TouchableOpacity>
+          </Interactive>
         </Link>
       ) : null}
       {passwordResetEnabled ? (
         <Link href={'/auth/reset-password'} asChild>
-          <TouchableOpacity style={styles.secondaryLinkButton}>
+          <Interactive style={styles.secondaryLinkButton}>
             <Text style={[styles.link, { color: colors.primary[500] }]}>
               {content('common.forgotPassword')}
             </Text>
-          </TouchableOpacity>
+          </Interactive>
         </Link>
       ) : null}
     </View>

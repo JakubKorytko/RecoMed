@@ -48,10 +48,10 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.lg,
     paddingVertical: Sizes.spacing.lg,
     alignItems: 'center',
+    borderWidth: 1,
   },
   buttonText: {
     ...Typography.body.md,
-    color: '#FFFFFF',
     fontFamily: fonts.semibold,
   },
   outlineButton: {

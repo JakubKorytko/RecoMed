@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Platform, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -63,17 +65,42 @@ function DemoButtons() {
   return (
     <View style={styles.group}>
       {roles.map((role) => (
-        <TouchableOpacity
+        <Interactive
           key={role}
-          style={[styles.button, { backgroundColor: colors.primary[500] }]}
+          style={[
+            styles.button,
+            {
+              borderColor:
+                role === 'doctor' ? colors.primary[500] : colors.border.default,
+              backgroundColor:
+                role === 'doctor'
+                  ? withAlpha(colors.primary[500], 'subtle')
+                  : 'transparent',
+            },
+          ]}
+          hoverStyle={{
+            backgroundColor:
+              role === 'doctor'
+                ? withAlpha(colors.primary[500], 'soft')
+                : colors.background.card,
+          }}
           disabled={busy}
           onPress={() => {
             void enterAs(role);
           }}
-          accessibilityRole="button"
         >
-          <Text style={styles.buttonText}>{content(labels[role])}</Text>
-        </TouchableOpacity>
+          <Text
+            style={[
+              styles.buttonText,
+              {
+                color:
+                  role === 'doctor' ? colors.primary[500] : colors.text.primary,
+              },
+            ]}
+          >
+            {content(labels[role])}
+          </Text>
+        </Interactive>
       ))}
       {error ? (
         <Text style={[styles.text, { color: colors.error }]}>{error}</Text>

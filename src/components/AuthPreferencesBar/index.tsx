@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import Switch from '@components/Switch';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
 import { useContent } from '@src/context/ContentContext';
@@ -51,7 +52,8 @@ function AuthPreferencesBar() {
           />
         </View>
 
-        <TouchableOpacity
+        <Interactive
+          hoverStyle={{ backgroundColor: colors.background.secondary }}
           style={[
             styles.controlCard,
             {
@@ -62,7 +64,6 @@ function AuthPreferencesBar() {
           onPress={() => {
             setLanguageModalVisible(true);
           }}
-          activeOpacity={0.85}
         >
           <View style={styles.labelRow}>
             <Ionicons
@@ -88,7 +89,7 @@ function AuthPreferencesBar() {
             size={18}
             color={colors.text.tertiary}
           />
-        </TouchableOpacity>
+        </Interactive>
       </View>
 
       <LanguageSelectionModal

@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Text, TextInput, TouchableOpacity } from 'react-native';
+import { Text } from 'react-native';
+import FormField from '@components/FormField';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
 import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -130,16 +133,8 @@ function ConfirmResetPassword({
       <Text style={[styles.subtitle, { color: colors.text.secondary }]}>
         {content('common.resetPasswordConfirmTitle')}
       </Text>
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.newPassword')}
-        placeholderTextColor={colors.text.tertiary}
+      <FormField
+        label={content('common.newPassword')}
         value={newPassword}
         onChangeText={(value) => {
           setNewPassword(value);
@@ -153,22 +148,10 @@ function ConfirmResetPassword({
         secureTextEntry
         autoComplete="new-password"
         textContentType="newPassword"
+        error={confirmErrors.newPassword}
       />
-      {confirmErrors.newPassword ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {confirmErrors.newPassword}
-        </Text>
-      ) : null}
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.confirmPassword')}
-        placeholderTextColor={colors.text.tertiary}
+      <FormField
+        label={content('common.confirmPassword')}
         value={newPasswordConfirm}
         onChangeText={(value) => {
           setNewPasswordConfirm(value);
@@ -182,30 +165,33 @@ function ConfirmResetPassword({
         secureTextEntry
         autoComplete="new-password"
         textContentType="newPassword"
+        error={confirmErrors.newPasswordConfirm}
       />
-      {confirmErrors.newPasswordConfirm ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {confirmErrors.newPasswordConfirm}
-        </Text>
-      ) : null}
       {confirmErrors.formError ? (
         <Text style={[styles.formError, { color: colors.error }]}>
           {confirmErrors.formError}
         </Text>
       ) : null}
-      <TouchableOpacity
-        style={[styles.button, { backgroundColor: colors.primary[500] }]}
+      <Interactive
+        style={[
+          styles.button,
+          {
+            borderColor: colors.primary[500],
+            backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          },
+        ]}
+        hoverStyle={{ backgroundColor: withAlpha(colors.primary[500], 'soft') }}
         onPress={() => {
           void confirmReset();
         }}
         disabled={confirmSubmitting}
       >
-        <Text style={styles.buttonText}>
+        <Text style={[styles.buttonText, { color: colors.primary[500] }]}>
           {confirmSubmitting
             ? content('common.submitting')
             : content('common.updatePassword')}
         </Text>
-      </TouchableOpacity>
+      </Interactive>
     </>
   );
 }

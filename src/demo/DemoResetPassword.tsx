@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import FormField from '@components/FormField';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -63,18 +66,11 @@ function DemoResetPassword() {
     setBusy(false);
   };
 
-  const inputStyle = [
-    styles.input,
-    { color: colors.text.primary, borderColor: colors.border.default },
-  ];
-
   return (
     <RecoveryCodeGate code={newCode} username={username.trim()}>
       <View style={styles.group}>
-        <TextInput
-          style={inputStyle}
-          placeholder={content('common.username')}
-          placeholderTextColor={colors.text.tertiary}
+        <FormField
+          label={content('common.username')}
           value={username}
           onChangeText={(value) => {
             setUsername(value);
@@ -92,20 +88,16 @@ function DemoResetPassword() {
                 {content('demo.hint', question.hint)}
               </Text>
             ) : null}
-            <TextInput
-              style={inputStyle}
-              placeholder={content(
+            <FormField
+              label={content(
                 question.question ? 'demo.answer' : 'demo.recoveryCode',
               )}
-              placeholderTextColor={colors.text.tertiary}
               value={secret}
               onChangeText={setSecret}
               autoCapitalize="none"
             />
-            <TextInput
-              style={inputStyle}
-              placeholder={content('demo.newPassword')}
-              placeholderTextColor={colors.text.tertiary}
+            <FormField
+              label={content('demo.newPassword')}
               value={password}
               onChangeText={setPassword}
               secureTextEntry
@@ -115,18 +107,26 @@ function DemoResetPassword() {
         {error ? (
           <Text style={[styles.text, { color: colors.error }]}>{error}</Text>
         ) : null}
-        <TouchableOpacity
-          style={[styles.button, { backgroundColor: colors.primary[500] }]}
+        <Interactive
+          style={[
+            styles.button,
+            {
+              borderColor: colors.primary[500],
+              backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+            },
+          ]}
+          hoverStyle={{
+            backgroundColor: withAlpha(colors.primary[500], 'soft'),
+          }}
           disabled={busy || !username.trim()}
           onPress={() => {
             void submit();
           }}
-          accessibilityRole="button"
         >
-          <Text style={styles.buttonText}>
+          <Text style={[styles.buttonText, { color: colors.primary[500] }]}>
             {content(question ? 'demo.setPassword' : 'demo.next')}
           </Text>
-        </TouchableOpacity>
+        </Interactive>
       </View>
     </RecoveryCodeGate>
   );
