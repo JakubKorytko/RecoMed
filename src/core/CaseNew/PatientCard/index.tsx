@@ -8,7 +8,7 @@ function PatientCard() {
   const { labels } = useCaseNew();
 
   return (
-    <SectionCard index={1} title={labels.patientInfoTitle}>
+    <SectionCard index={2} title={labels.patientInfoTitle}>
       <PatientInfoSection />
       <SymptomsSection />
     </SectionCard>

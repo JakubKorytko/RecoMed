@@ -7,7 +7,7 @@ function TagsCard() {
   const { labels } = useCaseNew();
 
   return (
-    <SectionCard index={4} title={labels.tagsTitle} optional>
+    <SectionCard index={5} title={labels.tagsTitle} optional>
       <TagsSection />
     </SectionCard>
   );

@@ -7,7 +7,10 @@ import { useCaseNew } from '#app/CaseNew/Context';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 
-function SubmitFooter() {
+type ContentFrame = { x: number; width: number };
+
+// On wide layouts the button lines up with the right edge of the form content.
+function SubmitFooter({ contentFrame }: { contentFrame: ContentFrame | null }) {
   const footerBottomPadding = useStickyFooterBottomPadding();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
@@ -17,24 +20,39 @@ function SubmitFooter() {
     <View
       style={[
         styles.footer,
-        isWide ? styles.footerWide : null,
+        isWide ? styles.wideBar : null,
         {
           paddingBottom: footerBottomPadding,
-          backgroundColor: isWide ? 'transparent' : colors.background.secondary,
-          borderTopColor: isWide ? 'transparent' : colors.border.default,
+          backgroundColor: isWide
+            ? colors.background.primary
+            : colors.background.secondary,
+          borderTopColor: colors.border.default,
         },
       ]}
     >
-      <Button
-        title={state.submitting ? labels.submittingLabel : labels.submitLabel}
-        onPress={() => {
-          void actions.handleSubmit();
-        }}
-        loading={state.submitting}
-        fullWidth={!isWide}
-        size="lg"
-        style={isWide ? styles.submitButtonWide : undefined}
-      />
+      <View
+        style={
+          isWide
+            ? [
+                styles.wideInner,
+                contentFrame
+                  ? { marginLeft: contentFrame.x, width: contentFrame.width }
+                  : { width: '100%' },
+              ]
+            : null
+        }
+      >
+        <Button
+          title={state.submitting ? labels.submittingLabel : labels.submitLabel}
+          onPress={() => {
+            void actions.handleSubmit();
+          }}
+          loading={state.submitting}
+          fullWidth={!isWide}
+          size="lg"
+          style={isWide ? styles.submitButtonWide : undefined}
+        />
+      </View>
     </View>
   );
 }

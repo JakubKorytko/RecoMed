@@ -23,6 +23,10 @@ function CaseNewLayout({ primary, secondary }: CaseNewLayoutProps) {
   const { labels, actions } = useCaseNew();
   const [scrollView, setScrollView] = useState<ScrollViewRef | null>(null);
   const [contentNode, setContentNode] = useState<View | null>(null);
+  const [contentFrame, setContentFrame] = useState<{
+    x: number;
+    width: number;
+  } | null>(null);
 
   const scrollValue = {
     scrollView,
@@ -53,6 +57,9 @@ function CaseNewLayout({ primary, secondary }: CaseNewLayoutProps) {
         <FormScrollContext.Provider value={scrollValue}>
           <View
             ref={setContentNode}
+            onLayout={({ nativeEvent: { layout } }) =>
+              setContentFrame({ x: layout.x, width: layout.width })
+            }
             style={[
               styles.content,
               isWide
@@ -71,12 +78,11 @@ function CaseNewLayout({ primary, secondary }: CaseNewLayoutProps) {
                 {secondary}
               </>
             )}
-            {isWide ? <SubmitFooter /> : null}
           </View>
         </FormScrollContext.Provider>
       </KeyboardAvoidingView>
 
-      {!isWide ? <SubmitFooter /> : null}
+      <SubmitFooter contentFrame={contentFrame} />
     </FormKeyboardRoot>
   );
 }

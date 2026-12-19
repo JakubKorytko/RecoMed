@@ -50,6 +50,7 @@ function NewCaseScreen() {
           <>
             <BasicsCard />
             <PatientCard />
+            <SharingCard />
           </>
         }
         secondary={
@@ -57,7 +58,6 @@ function NewCaseScreen() {
             <ClinicalCard />
             <ImagesCard />
             <TagsCard />
-            <SharingCard />
           </>
         }
       />
