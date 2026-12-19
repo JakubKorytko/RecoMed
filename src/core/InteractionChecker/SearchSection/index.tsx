@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import Card from '@components/Card';
 import EmptyState from '@components/EmptyState';
 import ListItem from '@components/ListItem';
@@ -137,12 +138,16 @@ function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
             </Text>
             <View style={styles.categoriesGrid}>
               {categories.map((category, index) => (
-                <TouchableOpacity
+                <Interactive
                   key={index}
                   style={[
                     styles.categoryCard,
-                    { backgroundColor: colors.background.secondary },
+                    {
+                      backgroundColor: colors.background.secondary,
+                      borderColor: colors.border.default,
+                    },
                   ]}
+                  hoverStyle={{ borderColor: category.color }}
                   onPress={() => {
                     void onCategorySelect(category.key);
                   }}
@@ -168,7 +173,7 @@ function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
                   >
                     {category.label}
                   </Text>
-                </TouchableOpacity>
+                </Interactive>
               ))}
             </View>
           </View>

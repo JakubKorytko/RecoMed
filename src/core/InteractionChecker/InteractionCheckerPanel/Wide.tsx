@@ -46,7 +46,9 @@ function InteractionCheckerWide({
         </View>
       ) : null}
 
-      <View style={styles.wideTopSection}>
+      <View
+        style={[styles.wideTopSection, embedded ? null : styles.wideCenter]}
+      >
         <View style={styles.wideBannerRow}>
           <View style={styles.wideBannerItem}>
             <InfoBanner
@@ -76,6 +78,7 @@ function InteractionCheckerWide({
         contentContainerStyle={[
           styles.scrollContent,
           embedded ? styles.scrollContentEmbedded : null,
+          embedded ? null : styles.wideCenter,
         ]}
         keyboardShouldPersistTaps="handled"
       >

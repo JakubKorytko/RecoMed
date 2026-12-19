@@ -40,7 +40,9 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.sm,
   },
   categoryCard: {
-    width: '30%',
+    flexGrow: 1,
+    flexBasis: '30%',
+    borderWidth: 1,
     alignItems: 'center',
     padding: Sizes.spacing.md,
     borderRadius: Sizes.borderRadius.lg,

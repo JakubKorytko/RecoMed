@@ -19,6 +19,11 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: fonts.bold,
   },
+  wideCenter: {
+    width: '100%',
+    maxWidth: 1040,
+    alignSelf: 'center',
+  },
   wideTopSection: {
     paddingHorizontal: Sizes.spacing.lg,
     paddingTop: Sizes.spacing.lg,
@@ -28,7 +33,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Sizes.spacing.md,
-    alignItems: 'flex-start',
+    alignItems: 'stretch',
   },
   wideBannerItem: {
     flexGrow: 1,
@@ -52,6 +57,7 @@ const styles = StyleSheet.create({
   instructionsCardWide: {
     marginBottom: 0,
     width: '100%',
+    height: '100%',
   },
   checkButton: {
     marginBottom: Sizes.spacing.xl,
@@ -68,6 +74,7 @@ const styles = StyleSheet.create({
   disclaimerCardWide: {
     marginTop: 0,
     width: '100%',
+    height: '100%',
   },
 });
 
