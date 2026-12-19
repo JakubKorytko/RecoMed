@@ -32,11 +32,6 @@ const styles = StyleSheet.create({
   },
   wideListPanel: {
     flex: 1,
-    minHeight: '100%',
-    borderWidth: 1,
-    borderRadius: Sizes.borderRadius.xl,
-    paddingVertical: Sizes.spacing.lg,
-    overflow: 'hidden',
   },
 });
 

@@ -42,17 +42,7 @@ function PhysiciansAllLayout({ sidebar, children }: PhysiciansAllLayoutProps) {
               />
             }
           >
-            <View
-              style={[
-                styles.wideListPanel,
-                {
-                  backgroundColor: colors.background.secondary,
-                  borderColor: colors.border.default,
-                },
-              ]}
-            >
-              {children}
-            </View>
+            <View style={styles.wideListPanel}>{children}</View>
           </ScrollView>
         </View>
       ) : (

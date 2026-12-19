@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.lg,
   },
   containerWide: {
-    paddingHorizontal: Sizes.spacing.xl,
+    paddingHorizontal: 0,
   },
   list: {
     gap: Sizes.spacing.sm,

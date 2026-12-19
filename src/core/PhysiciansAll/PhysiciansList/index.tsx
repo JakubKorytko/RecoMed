@@ -3,6 +3,8 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import ApiStatusView from '@components/ApiStatusView';
+import Reveal from '@components/Reveal';
+import useCascadeOnce from '@src/hooks/useCascadeOnce';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { usePhysiciansAll } from '#app/PhysiciansAll/Context';
@@ -14,6 +16,7 @@ function PhysiciansList() {
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { labels, physicians, physiciansStatus } = usePhysiciansAll();
+  const play = useCascadeOnce('physicians-all');
 
   return (
     <ApiStatusView
@@ -43,13 +46,18 @@ function PhysiciansList() {
           </View>
         ) : (
           <View style={[styles.list, isWide ? styles.listWide : null]}>
-            {physicians.map((physician) => (
-              <PhysicianCard
+            {physicians.map((physician, index) => (
+              <View
                 key={physician.id}
-                physician={physician}
                 style={isWide ? styles.cardWide : undefined}
-                onPress={() => router.push(`/physicians/${physician.id}`)}
-              />
+              >
+                <Reveal index={Math.min(index, 8)} play={play}>
+                  <PhysicianCard
+                    physician={physician}
+                    onPress={() => router.push(`/physicians/${physician.id}`)}
+                  />
+                </Reveal>
+              </View>
             ))}
           </View>
         )}

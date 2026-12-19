@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -13,6 +14,7 @@ function SortOptions() {
   const { isWide } = useResponsiveLayout();
   const { labels, sortBy, setSortBy } = usePhysiciansAll();
   const showExtendedProfile = shouldShowReputationSurfaces();
+  const hover = { backgroundColor: colors.background.tertiary };
 
   return (
     <View style={[styles.container, isWide ? styles.containerWide : null]}>
@@ -21,7 +23,8 @@ function SortOptions() {
       </Text>
       <View style={[styles.options, isWide ? styles.optionsWide : null]}>
         {showExtendedProfile ? (
-          <TouchableOpacity
+          <Interactive
+            hoverStyle={hover}
             style={[
               styles.button,
               { backgroundColor: colors.background.secondary },
@@ -49,9 +52,10 @@ function SortOptions() {
             >
               {labels.sortReputation}
             </Text>
-          </TouchableOpacity>
+          </Interactive>
         ) : null}
-        <TouchableOpacity
+        <Interactive
+          hoverStyle={hover}
           style={[
             styles.button,
             { backgroundColor: colors.background.secondary },
@@ -77,9 +81,10 @@ function SortOptions() {
           >
             {labels.sortName}
           </Text>
-        </TouchableOpacity>
+        </Interactive>
         {showExtendedProfile ? (
-          <TouchableOpacity
+          <Interactive
+            hoverStyle={hover}
             style={[
               styles.button,
               { backgroundColor: colors.background.secondary },
@@ -107,7 +112,7 @@ function SortOptions() {
             >
               {labels.sortOnline}
             </Text>
-          </TouchableOpacity>
+          </Interactive>
         ) : null}
       </View>
     </View>
