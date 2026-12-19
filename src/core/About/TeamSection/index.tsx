@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -32,16 +32,23 @@ function TeamSection() {
               },
             ]}
           >
-            <View
-              style={[styles.avatar, { backgroundColor: colors.primary[600] }]}
-            >
-              <Text style={[styles.avatarText, { color: '#FFFFFF' }]}>
-                {member.name
-                  .split(' ')
-                  .map((n) => n[0])
-                  .join('')}
-              </Text>
-            </View>
+            {member.avatar ? (
+              <Image source={member.avatar} style={styles.avatar} />
+            ) : (
+              <View
+                style={[
+                  styles.avatar,
+                  { backgroundColor: colors.primary[600] },
+                ]}
+              >
+                <Text style={[styles.avatarText, { color: '#FFFFFF' }]}>
+                  {member.name
+                    .split(' ')
+                    .map((n) => n[0])
+                    .join('')}
+                </Text>
+              </View>
+            )}
             <Text style={[styles.name, { color: colors.text.primary }]}>
               {member.name}
             </Text>

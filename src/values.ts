@@ -39,7 +39,24 @@ const values = {
     boldStatements: process.env.EXPO_PUBLIC_BETA_BOLD_STATEMENTS,
   },
   env: process.env.EXPO_PUBLIC_ENV || process.env.ENV || 'development',
-  teamMembers: [{ name: 'Jakub Korytko', role: 'Application developer' }],
+  teamMembers: [
+    { name: 'Jakub Korytko', role: 'Application developer', avatar: null },
+    {
+      name: 'Larry',
+      role: 'Chief Napping Officer',
+      avatar: require('../assets/images/team/larry.png') as number,
+    },
+    {
+      name: 'Barry',
+      role: 'Head of Purrchasing',
+      avatar: require('../assets/images/team/barry.png') as number,
+    },
+    {
+      name: 'Garry',
+      role: 'VP of Midnight Zoomies',
+      avatar: require('../assets/images/team/garry.png') as number,
+    },
+  ],
   managerRoles: new Set(managerRoles),
   roles: [...managerRoles, 'moderator', 'support_staff'],
   themes: ['light', 'dark', 'system'],
