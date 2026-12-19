@@ -10,6 +10,9 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.md,
     gap: Sizes.spacing.sm,
   },
+  containerWide: {
+    paddingHorizontal: 0,
+  },
   indicator: {
     width: 8,
     height: 8,

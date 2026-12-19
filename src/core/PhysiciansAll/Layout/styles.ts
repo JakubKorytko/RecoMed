@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
   wideSidebar: {
     width: 340,
     padding: Sizes.spacing.lg,
+    paddingTop: 0,
     gap: Sizes.spacing.md,
   },
   wideScrollView: {
