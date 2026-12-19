@@ -5,14 +5,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import Interactive from '@components/Interactive';
+import { transformTransition } from '@src/theme/animations';
 import styles from './styles';
 import type { MenuItemProps } from './types';
-import type { ViewStyle } from 'react-native';
 
-const ARROW_SHIFT: ViewStyle = {
-  transitionProperty: 'transform',
-  transitionDuration: 150,
-};
+const ARROW_SHIFT = transformTransition(150);
 
 const MenuItem = ({
   icon,

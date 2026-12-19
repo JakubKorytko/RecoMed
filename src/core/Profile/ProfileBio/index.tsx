@@ -7,14 +7,11 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import Interactive from '@components/Interactive';
 import withAlpha from '@src/theme/withAlpha';
+import { transformTransition } from '@src/theme/animations';
 import styles from './styles';
 import type { ProfileBioProps } from './types';
-import type { ViewStyle } from 'react-native';
 
-const ICON_TILT: ViewStyle = {
-  transitionProperty: 'transform',
-  transitionDuration: 180,
-};
+const ICON_TILT = transformTransition(180);
 
 function ProfileBio({ bio, onEdit }: ProfileBioProps) {
   const { colors } = useTheme();

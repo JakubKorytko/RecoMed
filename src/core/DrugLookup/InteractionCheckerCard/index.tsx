@@ -9,13 +9,11 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useContent } from '@src/context/ContentContext';
 import Interactive from '@components/Interactive';
 import withAlpha from '@src/theme/withAlpha';
+import { transformTransition } from '@src/theme/animations';
 import styles from './styles';
 import type { InteractionCheckerCardProps } from './types';
 
-const ARROW_TRANSITION = {
-  transitionProperty: 'transform',
-  transitionDuration: 150,
-} as const;
+const ARROW_TRANSITION = transformTransition(150);
 
 function InteractionCheckerCard({
   onPress,

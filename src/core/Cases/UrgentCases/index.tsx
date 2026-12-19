@@ -7,26 +7,19 @@ import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import withAlpha from '@src/theme/withAlpha';
 import Interactive from '@components/Interactive';
+import { scalePulse, transformTransition } from '@src/theme/animations';
 import styles from './styles';
 import type { UrgentCasesProps } from './types';
-import type { ViewStyle } from 'react-native';
 
-const PULSE: ViewStyle = {
-  animationName: {
-    '0%': { transform: [{ scale: 1 }] },
-    '50%': { transform: [{ scale: 1.14 }] },
-    '100%': { transform: [{ scale: 1 }] },
-  },
-  animationDuration: '1400ms',
-  animationIterationCount: 3,
-  animationDelay: '600ms',
-  animationTimingFunction: 'ease-in-out',
-};
+const PULSE = scalePulse({
+  peak: 1.14,
+  durationMs: 1400,
+  iterations: 3,
+  delayMs: 600,
+  easing: 'ease-in-out',
+});
 
-const ARROW_SHIFT: ViewStyle = {
-  transitionProperty: 'transform',
-  transitionDuration: 150,
-};
+const ARROW_SHIFT = transformTransition(150);
 
 function UrgentCases({ onPress, cases }: UrgentCasesProps) {
   const { colors } = useTheme();

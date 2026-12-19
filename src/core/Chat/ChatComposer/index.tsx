@@ -13,15 +13,10 @@ import { upsertMessage } from '#app/Chat/helpers';
 import { useDataBank } from '@src/context/DataBankContext';
 import Interactive from '@components/Interactive';
 import withAlpha from '@src/theme/withAlpha';
+import { FOCUS_TRANSITION } from '@src/theme/animations';
 import styles from './styles';
 import type { ChatComposerProps, SendMessageObject } from './types';
 import type { APITypes } from '@api';
-import type { ViewStyle } from 'react-native';
-
-const FOCUS_TRANSITION: ViewStyle = {
-  transitionProperty: ['borderColor'],
-  transitionDuration: 180,
-};
 
 function ChatComposer({
   attachment,

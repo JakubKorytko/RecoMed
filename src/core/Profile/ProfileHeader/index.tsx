@@ -7,25 +7,18 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
 import Interactive from '@components/Interactive';
+import { scalePulse, transformTransition } from '@src/theme/animations';
 import styles from './styles';
 import type { ProfileHeaderProps } from './types';
-import type { ViewStyle } from 'react-native';
 
-const BADGE_POP: ViewStyle = {
-  transitionProperty: 'transform',
-  transitionDuration: 160,
-};
+const BADGE_POP = transformTransition(160);
 
-const SPEC_FLASH: ViewStyle = {
-  animationName: {
-    '0%': { transform: [{ scale: 1 }] },
-    '40%': { transform: [{ scale: 1.08 }] },
-    '100%': { transform: [{ scale: 1 }] },
-  },
-  animationDuration: '600ms',
-  animationDelay: '700ms',
-  animationIterationCount: 1,
-};
+const SPEC_FLASH = scalePulse({
+  peak: 1.08,
+  peakAt: 40,
+  durationMs: 600,
+  delayMs: 700,
+});
 
 function ProfileHeader({
   currentUser,

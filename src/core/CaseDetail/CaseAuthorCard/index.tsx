@@ -8,14 +8,11 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import Interactive from '@components/Interactive';
+import { transformTransition } from '@src/theme/animations';
 import styles from './styles';
 import type { CaseAuthorCardProps } from './types';
-import type { ViewStyle } from 'react-native';
 
-const ARROW_SHIFT: ViewStyle = {
-  transitionProperty: 'transform',
-  transitionDuration: 150,
-};
+const ARROW_SHIFT = transformTransition(150);
 
 function CaseAuthorCard({ author, createdAt }: CaseAuthorCardProps) {
   const router = useAppRouter();

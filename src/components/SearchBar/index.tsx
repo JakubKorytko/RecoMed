@@ -4,14 +4,9 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
+import { FOCUS_TRANSITION } from '@src/theme/animations';
 import styles from './styles';
 import type { SearchBarProps } from './types';
-import type { ViewStyle } from 'react-native';
-
-const FOCUS_TRANSITION: ViewStyle = {
-  transitionProperty: ['borderColor'],
-  transitionDuration: 180,
-};
 
 const SearchBar = ({
   value,

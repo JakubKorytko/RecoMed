@@ -3,18 +3,10 @@ import React, { useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
+import { scalePulse } from '@src/theme/animations';
 import type { LikeButtonProps } from './types';
-import type { ViewStyle } from 'react-native';
 
-const HEART_POP: ViewStyle = {
-  animationName: {
-    '0%': { transform: [{ scale: 1 }] },
-    '40%': { transform: [{ scale: 1.45 }] },
-    '100%': { transform: [{ scale: 1 }] },
-  },
-  animationDuration: '350ms',
-  animationIterationCount: 1,
-};
+const HEART_POP = scalePulse({ peak: 1.45, peakAt: 40, durationMs: 350 });
 
 /** Heart and count that pops on every press and slides the new count in. */
 function LikeButton({

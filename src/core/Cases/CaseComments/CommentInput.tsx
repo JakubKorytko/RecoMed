@@ -17,15 +17,10 @@ import { useDataBank } from '@src/context/DataBankContext';
 import Avatar from '@components/Avatar';
 import withAlpha from '@src/theme/withAlpha';
 import Interactive from '@components/Interactive';
+import { FOCUS_TRANSITION } from '@src/theme/animations';
 import type React from 'react';
 import type { CommentInputProps } from '#app/Cases/CaseComments/types';
 import type { URLParamsWithID } from '@src/types/misc';
-import type { ViewStyle } from 'react-native';
-
-const FOCUS_TRANSITION: ViewStyle = {
-  transitionProperty: ['borderColor'],
-  transitionDuration: 180,
-};
 
 function CommentInput({
   replyingTo,

@@ -9,6 +9,7 @@ import Badge from '@components/Badge';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
 import { getCaseCommentCount, getCaseImageCount } from '@src/utils/listMetrics';
+import { scalePulse } from '@src/theme/animations';
 import styles from './styles';
 import { getStatusColors } from './helpers';
 import type { CaseCardProps } from './types';
@@ -21,16 +22,12 @@ const ACCENT_IN: ViewStyle = {
   animationFillMode: 'backwards',
 };
 
-const BADGE_FLASH: ViewStyle = {
-  animationName: {
-    '0%': { transform: [{ scale: 1 }] },
-    '40%': { transform: [{ scale: 1.2 }] },
-    '100%': { transform: [{ scale: 1 }] },
-  },
-  animationDuration: '600ms',
-  animationDelay: '450ms',
-  animationIterationCount: 1,
-};
+const BADGE_FLASH = scalePulse({
+  peak: 1.2,
+  peakAt: 40,
+  durationMs: 600,
+  delayMs: 450,
+});
 
 const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
   const { colors } = useTheme();
