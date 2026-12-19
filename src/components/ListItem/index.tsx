@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
@@ -68,13 +69,13 @@ const ListItem = ({
 
   if (onPress) {
     return (
-      <TouchableOpacity
+      <Interactive
         style={containerStyles}
+        hoverStyle={{ backgroundColor: colors.background.secondary }}
         onPress={onPress}
-        activeOpacity={0.7}
       >
         {content}
-      </TouchableOpacity>
+      </Interactive>
     );
   }
 

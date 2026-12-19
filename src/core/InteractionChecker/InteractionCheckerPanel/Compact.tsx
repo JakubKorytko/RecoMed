@@ -8,6 +8,7 @@ import SearchSection from '#app/InteractionChecker/SearchSection';
 import SelectedDrugs from '#app/InteractionChecker/SelectedDrugs';
 import InteractionResults from '#app/InteractionChecker/InteractionResults';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
 import type { InteractionCheckerPanelViewProps } from './types';
@@ -84,7 +85,13 @@ function InteractionCheckerCompact({
             loading={checking}
             fullWidth={!embedded}
             size="lg"
-            style={styles.checkButton}
+            variant="outline"
+            textStyle={{ color: colors.primary[500] }}
+            style={{
+              ...styles.checkButton,
+              borderColor: colors.primary[500],
+              backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+            }}
           />
         ) : null}
 

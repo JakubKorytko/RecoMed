@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -31,13 +32,13 @@ function DrugDetail({ drug, onClose }: DrugDetailProps) {
               </Text>
             ) : null}
           </View>
-          <TouchableOpacity onPress={onClose}>
+          <Interactive onPress={onClose}>
             <Ionicons
               name="close-circle"
               size={28}
               color={colors.neutral[400]}
             />
-          </TouchableOpacity>
+          </Interactive>
         </View>
         {drug.manufacturer ? (
           <Text style={[styles.manufacturer, { color: colors.text.tertiary }]}>
