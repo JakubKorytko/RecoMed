@@ -44,7 +44,7 @@ function PrivacyPolicyWide() {
                 styles.introCard,
                 {
                   backgroundColor: withAlpha(colors.primary[500], 'subtle'),
-                  borderColor: withAlpha(colors.primary[500], 'strong'),
+                  borderColor: withAlpha(colors.primary[500], 'medium'),
                 },
               ]}
             >

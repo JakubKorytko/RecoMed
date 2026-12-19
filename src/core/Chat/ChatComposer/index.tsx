@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { TextInput, TouchableOpacity, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useAppRouter } from '@navigation';
 import { shouldShowChatAttachmentAction } from '@src/utils/featureFlags';
@@ -134,13 +134,17 @@ function ChatComposer({
       ]}
     >
       {showAttachmentButton ? (
-        <TouchableOpacity style={styles.attachButton} onPress={onAttach}>
+        <Interactive
+          style={styles.attachButton}
+          hoverStyle={{ backgroundColor: colors.background.card }}
+          onPress={onAttach}
+        >
           <Ionicons
             name="attach"
             size={24}
             color={attachment ? colors.primary[500] : colors.neutral[400]}
           />
-        </TouchableOpacity>
+        </Interactive>
       ) : null}
       <Animated.View
         style={[

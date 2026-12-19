@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import {
@@ -31,6 +32,7 @@ function ChatHeader({
   const showExpandedChatActions = shouldShowChatExpandedActions();
   const showOnlineStatus = shouldShowOnlineIndicators();
   const { showModal } = useModal();
+  const hover = { backgroundColor: colors.background.card };
 
   const openMenu = () => {
     showModal({
@@ -54,11 +56,16 @@ function ChatHeader({
       ]}
     >
       {showBack ? (
-        <TouchableOpacity style={styles.backButton} onPress={onBack}>
+        <Interactive
+          hoverStyle={hover}
+          style={styles.backButton}
+          onPress={onBack}
+        >
           <Ionicons name="chevron-back" size={24} color={colors.text.primary} />
-        </TouchableOpacity>
+        </Interactive>
       ) : null}
-      <TouchableOpacity
+      <Interactive
+        hoverStyle={hover}
         style={styles.headerProfile}
         onPress={() => router.push(`/physicians/${otherUser.id}`)}
       >
@@ -98,41 +105,54 @@ function ChatHeader({
             </Text>
           ) : null}
         </View>
-      </TouchableOpacity>
+      </Interactive>
       <View style={styles.headerActions}>
         {showExpandedChatActions ? (
-          <TouchableOpacity style={styles.headerAction} onPress={onCall}>
+          <Interactive
+            hoverStyle={hover}
+            style={styles.headerAction}
+            onPress={onCall}
+          >
             <Ionicons
               name="call-outline"
               size={22}
               color={colors.text.primary}
             />
-          </TouchableOpacity>
+          </Interactive>
         ) : null}
         {showExpandedChatActions ? (
-          <TouchableOpacity
+          <Interactive
+            hoverStyle={hover}
             style={styles.headerAction}
             onPress={onReportProfile}
           >
             <Ionicons name="flag-outline" size={22} color={colors.error} />
-          </TouchableOpacity>
+          </Interactive>
         ) : (
-          <TouchableOpacity style={styles.headerAction} onPress={openMenu}>
+          <Interactive
+            hoverStyle={hover}
+            style={styles.headerAction}
+            onPress={openMenu}
+          >
             <Ionicons
               name="ellipsis-horizontal"
               size={22}
               color={colors.text.secondary}
             />
-          </TouchableOpacity>
+          </Interactive>
         )}
         {showExpandedChatActions ? (
-          <TouchableOpacity style={styles.headerAction} onPress={onMoreOptions}>
+          <Interactive
+            hoverStyle={hover}
+            style={styles.headerAction}
+            onPress={onMoreOptions}
+          >
             <Ionicons
               name="ellipsis-vertical"
               size={22}
               color={colors.text.primary}
             />
-          </TouchableOpacity>
+          </Interactive>
         ) : null}
       </View>
     </View>

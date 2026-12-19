@@ -11,10 +11,12 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   backButton: {
+    borderRadius: Sizes.borderRadius.md,
     padding: Sizes.spacing.xs,
     marginRight: Sizes.spacing.xs,
   },
   headerProfile: {
+    borderRadius: Sizes.borderRadius.md,
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
@@ -33,6 +35,7 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.sm,
   },
   headerAction: {
+    borderRadius: Sizes.borderRadius.md,
     padding: Sizes.spacing.xs,
   },
 });

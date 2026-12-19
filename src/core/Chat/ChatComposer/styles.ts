@@ -13,6 +13,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
   },
   attachButton: {
+    borderRadius: Sizes.borderRadius.md,
     padding: Sizes.spacing.sm,
     marginRight: Sizes.spacing.xs,
   },
