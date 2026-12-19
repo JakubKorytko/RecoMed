@@ -3,18 +3,25 @@ import { View } from 'react-native';
 import Button from '@components/Button';
 import { useTheme } from '@src/context/ThemeContext';
 import { useStickyFooterBottomPadding } from '@src/utils/useComposerBottomPadding';
-import { useCaseNew } from '#app/CaseNew/Context';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import styles from './styles';
+import styles from './submitBarStyles';
+import type { ContentFrame } from './types';
 
-type ContentFrame = { x: number; width: number };
+type SubmitBarProps = {
+  label: string;
+  loading: boolean;
+  onPress: () => void;
+  contentFrame: ContentFrame | null;
+};
 
 // On wide layouts the button lines up with the right edge of the form content.
-function SubmitFooter({ contentFrame }: { contentFrame: ContentFrame | null }) {
+function SubmitBar({ label, loading, onPress, contentFrame }: SubmitBarProps) {
   const footerBottomPadding = useStickyFooterBottomPadding();
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
-  const { labels, state, actions } = useCaseNew();
+  const wideInnerStyle = contentFrame
+    ? { marginLeft: contentFrame.x, width: contentFrame.width }
+    : { width: '100%' as const };
 
   return (
     <View
@@ -30,24 +37,11 @@ function SubmitFooter({ contentFrame }: { contentFrame: ContentFrame | null }) {
         },
       ]}
     >
-      <View
-        style={
-          isWide
-            ? [
-                styles.wideInner,
-                contentFrame
-                  ? { marginLeft: contentFrame.x, width: contentFrame.width }
-                  : { width: '100%' },
-              ]
-            : null
-        }
-      >
+      <View style={isWide ? [styles.wideInner, wideInnerStyle] : null}>
         <Button
-          title={state.submitting ? labels.submittingLabel : labels.submitLabel}
-          onPress={() => {
-            void actions.handleSubmit();
-          }}
-          loading={state.submitting}
+          title={label}
+          onPress={onPress}
+          loading={loading}
           fullWidth={!isWide}
           size="lg"
           style={isWide ? styles.submitButtonWide : undefined}
@@ -57,4 +51,4 @@ function SubmitFooter({ contentFrame }: { contentFrame: ContentFrame | null }) {
   );
 }
 
-export default SubmitFooter;
+export default SubmitBar;

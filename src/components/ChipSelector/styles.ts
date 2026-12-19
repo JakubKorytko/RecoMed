@@ -13,6 +13,9 @@ const styles = StyleSheet.create({
     flexShrink: 0,
     maxWidth: '100%',
   },
+  chipLocked: {
+    opacity: 0.4,
+  },
   chip: {
     flexDirection: 'row',
     flexShrink: 0,

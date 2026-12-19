@@ -3,14 +3,28 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
-  guidelinesCard: {
-    marginBottom: Sizes.spacing.xl,
+  dimmed: {
+    opacity: 0.7,
+  },
+  revealed: {
+    opacity: 1,
+  },
+  tips: {
+    gap: Sizes.spacing.xs,
+  },
+  tip: {
+    ...Typography.body.sm,
+  },
+  divider: {
+    marginTop: Sizes.spacing.lg,
+    paddingTop: Sizes.spacing.md,
+    borderTopWidth: 1,
   },
   guidelinesTitle: {
-    ...Typography.label.lg,
+    ...Typography.label.md,
     marginBottom: Sizes.spacing.xs,
   },
-  guidelinesText: {
+  guidelines: {
     ...Typography.body.sm,
     lineHeight: 18,
   },

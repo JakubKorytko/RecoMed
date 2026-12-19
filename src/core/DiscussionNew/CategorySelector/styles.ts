@@ -4,50 +4,31 @@ import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   section: {
-    marginBottom: Sizes.spacing.xl,
+    marginBottom: Sizes.spacing.lg,
   },
   label: {
     ...Typography.label.lg,
-    marginBottom: Sizes.spacing.xs,
-  },
-  hint: {
-    ...Typography.body.sm,
-    marginBottom: Sizes.spacing.md,
-  },
-  categoriesGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Sizes.spacing.md,
-  },
-  categoryCard: {
-    width: '47%',
-    padding: Sizes.spacing.md,
-    borderRadius: Sizes.borderRadius.lg,
-    borderWidth: 2,
-    alignItems: 'center',
-    position: 'relative',
-  },
-  categoryIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
     marginBottom: Sizes.spacing.sm,
   },
-  categoryLabel: {
-    ...Typography.label.md,
-    textAlign: 'center',
+  required: {
+    color: '#EF4444',
   },
-  categoryCheck: {
-    position: 'absolute',
-    top: Sizes.spacing.sm,
-    right: Sizes.spacing.sm,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    justifyContent: 'center',
+  pills: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Sizes.spacing.sm,
+  },
+  pill: {
+    flexDirection: 'row',
     alignItems: 'center',
+    gap: Sizes.spacing.sm,
+    paddingHorizontal: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.sm,
+    borderRadius: Sizes.borderRadius.full,
+    borderWidth: 1,
+  },
+  pillText: {
+    ...Typography.label.md,
   },
 });
 

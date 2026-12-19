@@ -17,6 +17,7 @@ const ChipSelector = ({
   onToggle,
   showCheckmark = true,
   prefix = '',
+  maxSelected,
   containerStyle,
 }: ChipSelectorProps) => {
   const { colors } = useTheme();
@@ -25,10 +26,18 @@ const ChipSelector = ({
     <View style={[styles.container, containerStyle]}>
       {options.map((option) => {
         const isSelected = selected.includes(option);
+        const isLocked =
+          maxSelected !== undefined &&
+          selected.length >= maxSelected &&
+          !isSelected;
         return (
           <Animated.View
             key={option}
-            style={[styles.chipWrapper, isSelected ? SELECT_POP : null]}
+            style={[
+              styles.chipWrapper,
+              isSelected ? SELECT_POP : null,
+              isLocked ? styles.chipLocked : null,
+            ]}
           >
             <Interactive
               style={[
@@ -47,6 +56,7 @@ const ChipSelector = ({
                 backgroundColor: withAlpha(colors.primary[500], 'subtle'),
               }}
               pressedScale={0.95}
+              disabled={isLocked}
               onPress={() => onToggle(option)}
             >
               <Text

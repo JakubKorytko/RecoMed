@@ -37,7 +37,6 @@ function useNewCaseContent(isEditMode = false) {
     patientInfoTitle: content('cases.patientInformation'),
     ageLabel: content('cases.age'),
     genderLabel: content('cases.gender'),
-    optionalLabel: content('cases.new.optional'),
     clinicalDetailsTitle: content('cases.new.clinicalDetails'),
     symptomsTitle: content('cases.presentingSymptoms'),
     addCustomSymptomPlaceholder: content('cases.new.addCustomSymptom'),

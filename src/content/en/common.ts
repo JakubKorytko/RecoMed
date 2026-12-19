@@ -87,6 +87,7 @@ const common = {
   reportContent: 'Report content',
   selectReason: 'Select a reason',
   submitReport: 'Submit report',
+  optional: 'Optional',
   additionalDetailsOptional: 'Additional details (optional)',
   reportSubmitted: 'Report submitted',
   reportSubmittedMessage:

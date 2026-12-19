@@ -6,6 +6,8 @@ interface ChipSelectorProps {
   onToggle: (option: string) => void;
   showCheckmark?: boolean;
   prefix?: string;
+  // Once this many are selected the others are disabled.
+  maxSelected?: number;
   containerStyle?: ViewStyle;
 }
 

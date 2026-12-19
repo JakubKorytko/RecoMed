@@ -89,6 +89,7 @@ const common = {
   reportContent: 'Zgłoś treść',
   selectReason: 'Wybierz powód',
   submitReport: 'Wyślij zgłoszenie',
+  optional: 'Opcjonalne',
   additionalDetailsOptional: 'Dodatkowe szczegóły (opcjonalnie)',
   reportSubmitted: 'Zgłoszenie wysłane',
   reportSubmittedMessage:

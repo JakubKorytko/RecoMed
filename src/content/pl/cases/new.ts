@@ -46,7 +46,6 @@ const newCases = {
   diagnosisPlaceholder: 'Twoja podejrzewana diagnoza (opcjonalnie)',
   treatmentPlaceholder:
     'Twoje rozważania dotyczące leczenia lub pytania do społeczności',
-  optional: 'Opcjonalne',
   clinicalDetails: 'Szczegóły kliniczne',
   tapToUploadImages: 'Dotknij, aby przesłać obrazy',
   imageUploadHint: 'RTG, MRI, skany CT, EKG lub zdjęcia',

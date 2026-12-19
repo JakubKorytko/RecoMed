@@ -21,7 +21,6 @@ type NewCaseLabels = {
   patientInfoTitle: string;
   ageLabel: string;
   genderLabel: string;
-  optionalLabel: string;
   clinicalDetailsTitle: string;
   symptomsTitle: string;
   addCustomSymptomPlaceholder: string;

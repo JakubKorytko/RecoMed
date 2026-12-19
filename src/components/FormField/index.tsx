@@ -8,6 +8,11 @@ import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { FormFieldProps } from './types';
 
+const COLOR_TRANSITION = {
+  transitionProperty: ['color'],
+  transitionDuration: 180,
+} as const;
+
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
 const FormField = ({
@@ -33,6 +38,13 @@ const FormField = ({
     return focused
       ? withAlpha(colors.primary[500], 'intense')
       : colors.border.default;
+  };
+
+  // Counter warns near the limit and turns to error color at it.
+  const getCountColor = (length: number) => {
+    if (!maxLength) return colors.text.tertiary;
+    if (length >= maxLength) return colors.error;
+    return length >= maxLength * 0.9 ? colors.warning : colors.text.tertiary;
   };
 
   return (
@@ -80,9 +92,15 @@ const FormField = ({
           )}
           {!error && !hint && <View />}
           {showCharCount && maxLength && (
-            <Text style={[styles.charCount, { color: colors.text.tertiary }]}>
+            <Animated.Text
+              style={[
+                styles.charCount,
+                { color: getCountColor(value?.length ?? 0) },
+                COLOR_TRANSITION,
+              ]}
+            >
               {value?.length || 0}/{maxLength}
-            </Text>
+            </Animated.Text>
           )}
         </View>
       )}

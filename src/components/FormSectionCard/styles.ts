@@ -18,7 +18,12 @@ const styles = StyleSheet.create({
   title: {
     marginBottom: 0,
   },
-  optional: {
+  meta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Sizes.spacing.sm,
+  },
+  metaText: {
     ...Typography.body.sm,
   },
 });

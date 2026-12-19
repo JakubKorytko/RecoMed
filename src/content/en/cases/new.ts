@@ -47,7 +47,6 @@ const newCases = {
   diagnosisPlaceholder: 'Your suspected diagnosis (optional)',
   treatmentPlaceholder:
     'Your treatment considerations or questions for the community',
-  optional: 'Optional',
   clinicalDetails: 'Clinical details',
   tapToUploadImages: 'Tap to upload images',
   imageUploadHint: 'X-rays, MRIs, CT scans, ECGs, or photos',
