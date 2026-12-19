@@ -66,6 +66,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   importantInfo: {
+    marginTop: Sizes.spacing.sm,
     marginBottom: Sizes.spacing.lg,
   },
   quickCheckCard: {

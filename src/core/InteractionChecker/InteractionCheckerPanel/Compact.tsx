@@ -3,6 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import Button from '@components/Button';
+import ResultsSkeleton from '#app/InteractionChecker/ResultsSkeleton';
 import ImportantInfo from '#app/InteractionChecker/ImportantInfo';
 import SearchSection from '#app/InteractionChecker/SearchSection';
 import SelectedDrugs from '#app/InteractionChecker/SelectedDrugs';
@@ -11,6 +12,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
+import useScrollToChecks from './useScrollToChecks';
 import type { InteractionCheckerPanelViewProps } from './types';
 
 function InteractionCheckerCompact({
@@ -25,6 +27,8 @@ function InteractionCheckerCompact({
 }: InteractionCheckerPanelViewProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { scrollRef, onNotesLayout, onResultsLayout } =
+    useScrollToChecks(checking);
 
   return (
     <View style={styles.container}>
@@ -47,6 +51,7 @@ function InteractionCheckerCompact({
       ) : null}
 
       <ScrollView
+        ref={scrollRef}
         style={styles.scrollView}
         showsVerticalScrollIndicator
         scrollBarTrackInset={{
@@ -88,18 +93,24 @@ function InteractionCheckerCompact({
           />
         ) : null}
 
-        <ImportantInfo
-          results={results}
-          containerStyle={styles.importantInfo}
-        />
-
-        {results ? (
-          <InteractionResults
-            interactions={results.interactions}
-            nonInteractionWarnings={results.nonInteractionWarnings}
-            generalKnowledge={results.generalKnowledge}
-            missingInteractionData={results.missingInteractionData}
+        <View onLayout={onNotesLayout}>
+          <ImportantInfo
+            results={results}
+            containerStyle={styles.importantInfo}
           />
+        </View>
+
+        {checking ? <ResultsSkeleton /> : null}
+
+        {results && !checking ? (
+          <View onLayout={onResultsLayout}>
+            <InteractionResults
+              interactions={results.interactions}
+              nonInteractionWarnings={results.nonInteractionWarnings}
+              generalKnowledge={results.generalKnowledge}
+              missingInteractionData={results.missingInteractionData}
+            />
+          </View>
         ) : null}
       </ScrollView>
     </View>
