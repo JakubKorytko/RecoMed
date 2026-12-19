@@ -94,7 +94,7 @@ function RecommendationsManager({
         style={[styles.card, { backgroundColor: colors.background.secondary }]}
         onLayout={(event) => setDraftCardY(event.nativeEvent.layout.y)}
       >
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {draftCard.mode === 'override'
             ? content('recommendations.overrideSelectedRecommendation')
             : content('recommendations.createDoctorDraft')}
@@ -158,7 +158,7 @@ function RecommendationsManager({
       <View
         style={[styles.card, { backgroundColor: colors.background.secondary }]}
       >
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('recommendations.reviewEvents')}
         </Text>
         <ScrollView

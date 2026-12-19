@@ -99,7 +99,7 @@ function RecommendationsList({
   return (
     <>
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('cases.finalRecommendations')}
         </Text>
         {finalDrafts.length > 0 ? (
@@ -112,7 +112,7 @@ function RecommendationsList({
       </View>
 
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('cases.aiDraftRecommendations')}
         </Text>
         {pendingAIDrafts.length > 0 ? (
@@ -131,7 +131,7 @@ function RecommendationsList({
       </View>
 
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: colors.text.primary }]}>
+        <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('cases.doctorDraftRecommendations')}
         </Text>
         {pendingDoctorDrafts.length > 0 ? (

@@ -4,13 +4,29 @@ import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   card: {
+    borderWidth: 1,
     borderRadius: Sizes.borderRadius.lg,
     padding: Sizes.spacing.md,
     marginBottom: Sizes.spacing.md,
   },
   body: {
     ...Typography.body.lg,
-    marginBottom: Sizes.spacing.xs,
+    marginBottom: Sizes.spacing.sm,
+  },
+  badgeRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Sizes.spacing.xs,
+    marginBottom: Sizes.spacing.sm,
+  },
+  badge: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.full,
+    paddingHorizontal: Sizes.spacing.sm,
+    paddingVertical: 2,
+  },
+  badgeText: {
+    ...Typography.label.sm,
   },
   meta: {
     ...Typography.body.md,

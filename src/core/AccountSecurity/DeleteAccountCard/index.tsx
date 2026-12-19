@@ -1,5 +1,9 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text } from 'react-native';
+import FormField from '@components/FormField';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
+
 import Sizes from '@src/theme/sizes';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -107,16 +111,8 @@ function DeleteAccountCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
       <Text style={[styles.cardDescription, { color: colors.text.secondary }]}>
         {content('privacyAndSecurity.deleteAccountMessage')}
       </Text>
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.currentPassword')}
-        placeholderTextColor={colors.text.tertiary}
+      <FormField
+        label={content('common.currentPassword')}
         value={deletePassword}
         onChangeText={(value) => {
           setDeletePassword(value);
@@ -124,36 +120,37 @@ function DeleteAccountCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
             setDeleteErrors((prev) => ({ ...prev, password: undefined }));
           }
         }}
+        error={deleteErrors.password}
         secureTextEntry
         autoComplete="current-password"
         textContentType="password"
       />
-      {deleteErrors.password ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {deleteErrors.password}
-        </Text>
-      ) : null}
       {deleteErrors.formError ? (
         <Text style={[styles.formError, { color: colors.error }]}>
           {deleteErrors.formError}
         </Text>
       ) : null}
-      <TouchableOpacity
+      <Interactive
         style={[
           styles.button,
-          { backgroundColor: colors.error, marginTop: Sizes.spacing.sm },
+          {
+            borderColor: colors.error,
+            backgroundColor: withAlpha(colors.error, 'subtle'),
+            marginTop: Sizes.spacing.sm,
+          },
         ]}
+        hoverStyle={{ backgroundColor: withAlpha(colors.error, 'soft') }}
         onPress={() => {
           void handleDeleteAccount();
         }}
         disabled={deleteSubmitting}
       >
-        <Text style={styles.buttonText}>
+        <Text style={[styles.buttonText, { color: colors.error }]}>
           {deleteSubmitting
             ? content('common.submitting')
             : content('privacyAndSecurity.deleteAccount')}
         </Text>
-      </TouchableOpacity>
+      </Interactive>
     </View>
   );
 }

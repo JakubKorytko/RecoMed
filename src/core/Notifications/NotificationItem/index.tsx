@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import { useContent } from '@src/context/ContentContext';
@@ -29,7 +30,8 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
   const config = notificationConfig[notification.type];
 
   return (
-    <TouchableOpacity
+    <Interactive
+      hoverStyle={{ backgroundColor: colors.background.card }}
       style={[
         styles.item,
         { backgroundColor: colors.background.primary },
@@ -38,7 +40,6 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
         },
       ]}
       onPress={() => onPress(notification)}
-      activeOpacity={0.7}
     >
       <View
         style={[
@@ -73,7 +74,7 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
           style={[styles.unreadDot, { backgroundColor: colors.primary[500] }]}
         />
       )}
-    </TouchableOpacity>
+    </Interactive>
   );
 }
 

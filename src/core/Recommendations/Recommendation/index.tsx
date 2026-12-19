@@ -7,6 +7,7 @@ import {
 } from '#app/CaseDetail/recommendationAccess';
 import Button from '@components/Button';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import RecommendationEvidenceSection from './EvidenceSection';
 import type { RecommendationProps } from './types';
@@ -37,24 +38,46 @@ function Recommendation(props: RecommendationProps) {
   return (
     <View
       key={item.id}
-      style={[styles.card, { backgroundColor: colors.background.secondary }]}
+      style={[
+        styles.card,
+        {
+          backgroundColor: colors.background.secondary,
+          borderColor: colors.border.default,
+        },
+      ]}
     >
       <Text style={[styles.body, { color: colors.text.primary }]}>
         {item.text}
       </Text>
-      {item.isFinal ? (
-        <Text style={[styles.finalBadge, { color: colors.success }]}>
-          {content('recommendations.finalRecommendation')}
-        </Text>
-      ) : null}
-      <Text style={[styles.meta, { color: colors.text.secondary }]}>
-        {content('cases.confidenceLabel', {
-          confidence: Math.round(item.confidence * 100),
-        })}
-      </Text>
-      <Text style={[styles.meta, { color: colors.text.secondary }]}>
-        {content(`cases.warningStates.${item.warningState}`)}
-      </Text>
+      <View style={styles.badgeRow}>
+        {item.isFinal ? (
+          <View
+            style={[
+              styles.badge,
+              {
+                borderColor: withAlpha(colors.success, 'medium'),
+                backgroundColor: withAlpha(colors.success, 'subtle'),
+              },
+            ]}
+          >
+            <Text style={[styles.badgeText, { color: colors.success }]}>
+              {content('recommendations.finalRecommendation')}
+            </Text>
+          </View>
+        ) : null}
+        <View style={[styles.badge, { borderColor: colors.border.default }]}>
+          <Text style={[styles.badgeText, { color: colors.text.secondary }]}>
+            {content('cases.confidenceLabel', {
+              confidence: Math.round(item.confidence * 100),
+            })}
+          </Text>
+        </View>
+        <View style={[styles.badge, { borderColor: colors.border.default }]}>
+          <Text style={[styles.badgeText, { color: colors.text.secondary }]}>
+            {content(`cases.warningStates.${item.warningState}`)}
+          </Text>
+        </View>
+      </View>
       {item.rationale ? (
         <Text style={[styles.meta, { color: colors.text.secondary }]}>
           {item.rationale}

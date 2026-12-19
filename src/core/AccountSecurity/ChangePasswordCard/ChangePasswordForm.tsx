@@ -1,5 +1,9 @@
 import React from 'react';
-import { Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import FormField from '@components/FormField';
+import Interactive from '@components/Interactive';
+import withAlpha from '@src/theme/withAlpha';
+
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
@@ -35,87 +39,58 @@ function ChangePasswordForm({
       <Text style={[styles.cardDescription, { color: colors.text.secondary }]}>
         {content('privacyAndSecurity.changePasswordDescription')}
       </Text>
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.currentPassword')}
-        placeholderTextColor={colors.text.tertiary}
+      <FormField
+        label={content('common.currentPassword')}
         value={currentPassword}
         onChangeText={onCurrentPasswordChange}
+        error={changeErrors.currentPassword}
         secureTextEntry
         autoComplete="current-password"
         textContentType="password"
       />
-      {changeErrors.currentPassword ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {changeErrors.currentPassword}
-        </Text>
-      ) : null}
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.newPassword')}
-        placeholderTextColor={colors.text.tertiary}
+      <FormField
+        label={content('common.newPassword')}
         value={newPassword}
         onChangeText={onNewPasswordChange}
+        error={changeErrors.newPassword}
         secureTextEntry
         autoComplete="new-password"
         textContentType="newPassword"
       />
-      {changeErrors.newPassword ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {changeErrors.newPassword}
-        </Text>
-      ) : null}
-      <TextInput
-        style={[
-          styles.input,
-          {
-            color: colors.text.primary,
-            borderColor: colors.border.default,
-          },
-        ]}
-        placeholder={content('common.confirmPassword')}
-        placeholderTextColor={colors.text.tertiary}
+      <FormField
+        label={content('common.confirmPassword')}
         value={newPasswordConfirm}
         onChangeText={onNewPasswordConfirmChange}
+        error={changeErrors.newPasswordConfirm}
         secureTextEntry
         autoComplete="new-password"
         textContentType="newPassword"
       />
-      {changeErrors.newPasswordConfirm ? (
-        <Text style={[styles.inlineError, { color: colors.error }]}>
-          {changeErrors.newPasswordConfirm}
-        </Text>
-      ) : null}
       {changeErrors.formError ? (
         <Text style={[styles.formError, { color: colors.error }]}>
           {changeErrors.formError}
         </Text>
       ) : null}
-      <TouchableOpacity
-        style={[styles.button, { backgroundColor: colors.primary[500] }]}
+      <Interactive
+        style={[
+          styles.button,
+          {
+            borderColor: colors.primary[500],
+            backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          },
+        ]}
+        hoverStyle={{ backgroundColor: withAlpha(colors.primary[500], 'soft') }}
         onPress={() => {
           void onSubmit();
         }}
         disabled={changeSubmitting}
       >
-        <Text style={styles.buttonText}>
+        <Text style={[styles.buttonText, { color: colors.primary[500] }]}>
           {changeSubmitting
             ? content('common.submitting')
             : content('common.updatePassword')}
         </Text>
-      </TouchableOpacity>
+      </Interactive>
     </View>
   );
 }

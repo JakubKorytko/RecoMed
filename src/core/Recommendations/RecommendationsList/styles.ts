@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     maxHeight: 420,
   },
   sectionTitle: {
-    ...Typography.title.lg,
+    ...Typography.eyebrow,
     marginBottom: Sizes.spacing.sm,
   },
   section: {
