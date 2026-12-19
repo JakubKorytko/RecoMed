@@ -9,6 +9,7 @@ import { useProfileEdit } from '#app/ProfileEdit/Context';
 import SaveFooter from '#app/ProfileEdit/SaveFooter';
 import KeyboardAvoidingView from '@components/KeyboardAvoidingView';
 import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot';
+import getSaveButtonStyle from '#app/ProfileEdit/saveButtonStyle';
 import styles from './styles';
 import type { ProfileEditLayoutProps } from '#app/ProfileEdit/Layout/types';
 
@@ -53,7 +54,12 @@ function ProfileEditLayout({
                 }}
                 loading={ui.saving}
                 size="lg"
-                style={styles.saveActionWideButton}
+                variant="outline"
+                textStyle={getSaveButtonStyle(colors).textStyle}
+                style={{
+                  ...styles.saveActionWideButton,
+                  ...getSaveButtonStyle(colors).style,
+                }}
               />
             </View>
           ) : null}

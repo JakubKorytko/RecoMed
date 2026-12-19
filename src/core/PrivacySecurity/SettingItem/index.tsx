@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
@@ -20,10 +21,12 @@ function SettingItem({
   const itemColor = color || colors.text.primary;
 
   return (
-    <TouchableOpacity
+    <Interactive
       style={[styles.item, { borderBottomColor: colors.border.default }]}
+      hoverStyle={
+        onPress ? { backgroundColor: colors.background.card } : undefined
+      }
       onPress={onPress}
-      activeOpacity={onPress ? 0.7 : 1}
       disabled={!onPress && !rightElement}
     >
       <View
@@ -52,7 +55,7 @@ function SettingItem({
           color={colors.neutral[500]}
         />
       )}
-    </TouchableOpacity>
+    </Interactive>
   );
 }
 

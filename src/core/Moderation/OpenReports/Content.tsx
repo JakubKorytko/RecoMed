@@ -1,5 +1,7 @@
 import React from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Text, View } from 'react-native';
+import FormField from '@components/FormField';
+import withAlpha from '@src/theme/withAlpha';
 import ScrollView from '@components/ScrollView';
 import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
@@ -120,7 +122,8 @@ function OpenReportsContent({
                       {content('moderation.details', report.details)}
                     </Text>
                   ) : null}
-                  <TextInput
+                  <FormField
+                    label={content('moderation.removalReason')}
                     value={resolutionReason}
                     onChangeText={(text) =>
                       setReasonByReport((prev) => ({
@@ -128,18 +131,9 @@ function OpenReportsContent({
                         [report.id]: text,
                       }))
                     }
-                    placeholder={content('moderation.removalReason')}
-                    placeholderTextColor={colors.text.tertiary}
-                    style={[
-                      styles.input,
-                      {
-                        color: colors.text.primary,
-                        borderColor: colors.border.default,
-                        backgroundColor: colors.background.secondary,
-                      },
-                    ]}
                   />
-                  <TextInput
+                  <FormField
+                    label={content('moderation.category')}
                     value={resolutionCategory}
                     onChangeText={(text) =>
                       setCategoryByReport((prev) => ({
@@ -147,19 +141,15 @@ function OpenReportsContent({
                         [report.id]: text,
                       }))
                     }
-                    placeholder={content('moderation.category')}
-                    placeholderTextColor={colors.text.tertiary}
-                    style={[
-                      styles.input,
-                      {
-                        color: colors.text.primary,
-                        borderColor: colors.border.default,
-                        backgroundColor: colors.background.secondary,
-                      },
-                    ]}
                   />
                   <Button
                     title={content('moderation.removeContent')}
+                    variant="outline"
+                    style={{
+                      borderColor: colors.error,
+                      backgroundColor: withAlpha(colors.error, 'subtle'),
+                    }}
+                    textStyle={{ color: colors.error }}
                     onPress={() => {
                       void resolveReport(report.id, 'removed');
                     }}
@@ -190,11 +180,24 @@ function OpenReportsContent({
                             key={`ban-duration-${report.id}-${duration || 'none'}`}
                             title={duration ? duration : 'none'}
                             size="sm"
-                            variant={
+                            variant="outline"
+                            style={
                               (banDurationByReport[report.id] ?? '') ===
                               duration
-                                ? 'primary'
-                                : 'outline'
+                                ? {
+                                    borderColor: colors.primary[500],
+                                    backgroundColor: withAlpha(
+                                      colors.primary[500],
+                                      'soft',
+                                    ),
+                                  }
+                                : { borderColor: colors.border.default }
+                            }
+                            textStyle={
+                              (banDurationByReport[report.id] ?? '') ===
+                              duration
+                                ? { color: colors.primary[500] }
+                                : { color: colors.text.secondary }
                             }
                             onPress={() =>
                               setBanDurationByReport((prev) => ({

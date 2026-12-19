@@ -4,6 +4,7 @@ import Button from '@components/Button';
 import { useTheme } from '@src/context/ThemeContext';
 import { useStickyFooterBottomPadding } from '@src/utils/useComposerBottomPadding';
 import { useProfileEdit } from '#app/ProfileEdit/Context';
+import getSaveButtonStyle from '#app/ProfileEdit/saveButtonStyle';
 import styles from './styles';
 
 function SaveFooter() {
@@ -30,6 +31,8 @@ function SaveFooter() {
         loading={ui.saving}
         fullWidth
         size="lg"
+        variant="outline"
+        {...getSaveButtonStyle(colors)}
       />
     </View>
   );

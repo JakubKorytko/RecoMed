@@ -27,7 +27,7 @@ function ProfessionalInfoSection() {
         onChangeText={actions.setYearsOfExperience}
         keyboardType="numeric"
         maxLength={2}
-        containerStyle={{ width: 120 }}
+        containerStyle={{ width: 170 }}
       />
       <FormField
         label={labels.credentials}

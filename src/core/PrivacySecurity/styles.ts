@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
   },
   section: { marginBottom: Sizes.spacing.lg },
   sectionTitle: {
-    ...Typography.label.lg,
+    ...Typography.eyebrow,
     marginBottom: Sizes.spacing.sm,
     marginLeft: Sizes.spacing.sm,
   },

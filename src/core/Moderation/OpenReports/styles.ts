@@ -6,6 +6,7 @@ import Colors from '@src/theme/colors';
 const styles = StyleSheet.create({
   card: {
     gap: Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.md,
   },
   cardMeta: {
     ...Typography.body.sm,
@@ -26,11 +27,11 @@ const styles = StyleSheet.create({
     marginTop: 0,
   },
   sectionList: {
-    maxHeight: 320,
+    maxHeight: 520,
   },
   sectionListWide: {
-    height: 420,
-    maxHeight: 420,
+    height: 600,
+    maxHeight: 600,
   },
   cardTitle: {
     ...Typography.title.sm,
