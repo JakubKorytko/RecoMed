@@ -16,6 +16,9 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   wideBody: {
+    width: '100%',
+    maxWidth: 1180,
+    alignSelf: 'center',
     marginTop: Sizes.spacing.lg,
     paddingLeft: Sizes.spacing.lg,
     paddingRight: Sizes.spacing.lg,
@@ -29,11 +32,10 @@ const styles = StyleSheet.create({
   wideMain: {
     flex: 1,
     minWidth: 0,
-    maxWidth: 820,
-    flexBasis: 820,
     alignSelf: 'flex-start',
     gap: Sizes.spacing.xl,
   },
+  wideEmergency: { marginTop: Sizes.spacing.xl },
   faqCard: { padding: 0, overflow: 'hidden' },
   noResults: {
     ...Typography.body.md,
