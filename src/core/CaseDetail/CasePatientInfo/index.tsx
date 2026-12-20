@@ -46,7 +46,7 @@ function CasePatientInfo({ age, gender }: CasePatientInfoProps) {
             {content('cases.gender')}
           </Text>
           <Text style={[styles.value, { color: colors.text.primary }]}>
-            {gender.charAt(0).toUpperCase() + gender.slice(1)}
+            {content(`cases.new.${gender}`)}
           </Text>
         </View>
       </View>

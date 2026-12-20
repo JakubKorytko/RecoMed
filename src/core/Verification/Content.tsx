@@ -109,14 +109,16 @@ function VerificationContent({
           <Text style={[styles.title, { color: colors.text.primary }]}>
             {content('verification.details')}
           </Text>
-          {submitted.map(([label, value]) => (
-            <Text
-              key={label}
-              style={[styles.fact, { color: colors.text.secondary }]}
-            >
-              {label}: {value}
-            </Text>
-          ))}
+          {submitted
+            .filter(([, value]) => value)
+            .map(([label, value]) => (
+              <Text
+                key={label}
+                style={[styles.fact, { color: colors.text.secondary }]}
+              >
+                {label}: {value}
+              </Text>
+            ))}
         </View>
       ) : null}
       {canSubmit ? (

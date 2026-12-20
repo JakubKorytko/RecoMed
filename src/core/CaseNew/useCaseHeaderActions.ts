@@ -5,6 +5,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { APIStatus, callAPI, APISessionCache } from '@api';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useSavedPost from '#app/SavedPosts/useSavedPost';
 import type { UseCaseHeaderActions } from '#app/CaseNew/types';
 import type { HeaderAction } from '@components/Header/types';
@@ -19,6 +20,7 @@ function useCaseHeaderActions({
   const { content } = useContent();
   const { showModal } = useModal();
   const { currentUser } = useDataBank();
+  const { isWide } = useResponsiveLayout();
   const { isSaved, toggleSaved } = useSavedPost({
     targetType: 'case',
     targetId: id,
@@ -128,8 +130,30 @@ function useCaseHeaderActions({
     });
   }
 
+  if (canManage && !isWide) {
+    const [edit, remove] = actions.splice(-2);
+    actions.push({
+      icon: 'ellipsis-horizontal',
+      label: content('cases.moreActions'),
+      onPress: () =>
+        showModal({
+          title: content('cases.moreActions'),
+          buttons: [
+            { text: edit.label ?? '', onPress: edit.onPress },
+            {
+              text: remove.label ?? '',
+              style: 'destructive',
+              onPress: remove.onPress,
+            },
+            { text: content('common.cancel'), style: 'cancel' },
+          ],
+        }),
+    });
+  }
+
   actions.push({
     icon: 'flag-outline',
+    label: content('discussions.report'),
     onPress: () =>
       setReportTarget({
         targetType: 'case',
