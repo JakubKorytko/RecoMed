@@ -1,8 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import Button from '@components/Button';
+import EcgLine from '@components/EcgLine';
 import Header from '@components/Header';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -38,10 +38,9 @@ function NotFoundScreen() {
           },
         ]}
       >
-        <Ionicons
-          name="alert-circle-outline"
-          size={64}
-          color={colors.neutral[500]}
+        <EcgLine
+          color={colors.primary[500]}
+          mutedColor={withAlpha(colors.primary[500], 'strong')}
         />
         <Text style={[styles.title, { color: colors.text.primary }]}>404</Text>
         <Text style={[styles.message, { color: colors.text.secondary }]}>
