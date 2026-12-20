@@ -171,7 +171,9 @@ function PhysicianProfileScreen() {
     });
   };
 
-  if (physicianStatus === APIStatus.success && !physician) {
+  const isMissing = physicianStatus === APIStatus.success && !physician;
+
+  if (isMissing || physicianStatus === APIStatus.failed) {
     return <PhysicianProfileNotFound onBack={() => router.back()} />;
   }
 

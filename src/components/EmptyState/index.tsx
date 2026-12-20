@@ -3,6 +3,7 @@ import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
 import Button from '@components/Button';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { EmptyStateProps } from './types';
 
@@ -36,8 +37,13 @@ const EmptyState = ({
         <Button
           title={actionLabel}
           onPress={onAction}
-          variant="primary"
-          style={styles.button}
+          variant="outline"
+          textStyle={{ color: colors.primary[500] }}
+          style={{
+            ...styles.button,
+            borderColor: colors.primary[500],
+            backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          }}
         />
       )}
     </View>
