@@ -20,6 +20,7 @@ import moderation from './moderation';
 import recommendations from './recommendations';
 import development from './development';
 import demo from './demo';
+import legal from './legal';
 import type { ContentPrimitiveType } from '@src/content/types';
 
 const pl = {
@@ -45,6 +46,7 @@ const pl = {
   recommendations,
   development,
   demo,
+  legal,
 } as const satisfies ContentPrimitiveType;
 
 export default pl;

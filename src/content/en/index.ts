@@ -20,6 +20,7 @@ import moderation from './moderation';
 import recommendations from './recommendations';
 import development from './development';
 import demo from './demo';
+import legal from './legal';
 import type { EnglishType } from '@src/content/types';
 
 const en = {
@@ -45,6 +46,7 @@ const en = {
   recommendations,
   development,
   demo,
+  legal,
 } as const satisfies EnglishType;
 
 export default en;
