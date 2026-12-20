@@ -6,32 +6,31 @@ import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import useOnChange from '@src/hooks/useOnChange';
 import useDiscussionCategories from './useDiscussionCategories';
-import { getFirstInvalidField, getInvalidFields } from './validation';
+import useDiscussionTags from './useDiscussionTags';
+import {
+  getFirstInvalidField,
+  getInvalidFields,
+  getVisibleErrors,
+} from './validation';
 import type { APITypes } from '@api';
 import type { URLParamsWithOptionalID } from '@src/types/misc';
+import type { NewDiscussionForm } from './types';
 import type { DiscussionFieldKey } from './validation';
-
-const MAX_TAGS = 5;
 
 type SubmitFocus = { field: DiscussionFieldKey; id: number };
 
-function useNewDiscussionForm() {
+function useNewDiscussionForm(): NewDiscussionForm {
   const router = useAppRouter();
   const params = useLocalSearchParams<URLParamsWithOptionalID>();
   const editId = params.id ?? null;
-  const { content, contentGroup } = useContent();
+  const { content } = useContent();
   const { showModal } = useModal();
-
-  const tagSuggestionList = Object.values(
-    contentGroup('discussions.new.tagSuggestions'),
-  );
 
   const [title, setTitle] = useState('');
   const [contentText, setContentText] = useState('');
   const [category, setCategory] =
     useState<APITypes.Discussions.DiscussionCategory | null>(null);
-  const [tags, setTags] = useState<string[]>([]);
-  const [customTag, setCustomTag] = useState('');
+  const tagPicker = useDiscussionTags();
   const [submitting, setSubmitting] = useState(false);
   const [submitFocus, setSubmitFocus] = useState<SubmitFocus | null>(null);
 
@@ -52,41 +51,15 @@ function useNewDiscussionForm() {
     setTitle(existingDiscussion.title);
     setContentText(existingDiscussion.content);
     setCategory(existingDiscussion.category);
-    setTags(existingDiscussion.tags);
+    tagPicker.setSelected(existingDiscussion.tags);
   });
 
   const invalid = getInvalidFields({ title, contentText, category });
-  // Errors appear only after the first failed submit.
-  const showErrors = submitFocus !== null;
-  const errors = {
-    category:
-      showErrors && invalid.category
-        ? content('discussions.new.selectCategoryRequired')
-        : null,
-    title:
-      showErrors && invalid.title
-        ? content('discussions.new.enterTitle')
-        : null,
-    content:
-      showErrors && invalid.content
-        ? content('discussions.new.enterContent')
-        : null,
-  };
-
-  const toggleTag = (tag: string) => {
-    setTags((prev) => {
-      if (prev.includes(tag)) return prev.filter((t) => t !== tag);
-      return prev.length < MAX_TAGS ? [...prev, tag] : prev;
-    });
-  };
-
-  const addCustomTag = () => {
-    const tag = customTag.trim().toLowerCase().replace(/\s+/g, '-');
-    if (tag && !tags.includes(tag) && tags.length < MAX_TAGS) {
-      setTags((prev) => [...prev, tag]);
-      setCustomTag('');
-    }
-  };
+  const errors = getVisibleErrors({
+    invalid,
+    visible: submitFocus !== null,
+    translate: (path) => content(path),
+  });
 
   const showFailedModal = () => {
     showModal({
@@ -122,7 +95,7 @@ function useNewDiscussionForm() {
         })
       : await callAPI('discussions$createDiscussion', {
           params: undefined,
-          body: { ...body, tags },
+          body: { ...body, tags: tagPicker.selected },
         });
     setSubmitting(false);
 
@@ -139,25 +112,19 @@ function useNewDiscussionForm() {
   return {
     isEditMode: Boolean(editId),
     categories,
-    tagSuggestionList,
     title,
     setTitle,
     contentText,
     setContentText,
     category,
     setCategory,
-    tags,
-    customTag,
-    setCustomTag,
+    tagPicker,
     submitting,
     submitFocus,
     errors,
-    toggleTag,
-    addCustomTag,
     handleSubmit,
     goBack: () => router.back(),
   };
 }
 
 export default useNewDiscussionForm;
-export { MAX_TAGS };

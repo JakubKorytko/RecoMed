@@ -1,11 +1,7 @@
+import type { TagPicker } from '#app/DiscussionNew/types';
+
 type TagsSectionProps = {
-  tags: string[];
-  suggestions: string[];
-  customTag: string;
-  maxTags: number;
-  onToggleTag: (tag: string) => void;
-  onCustomTagChange: (value: string) => void;
-  onAddCustomTag: () => void;
+  picker: TagPicker;
 };
 
 export type { TagsSectionProps };

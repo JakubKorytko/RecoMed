@@ -4,15 +4,16 @@ import ChipSelector from '@components/ChipSelector';
 import { useContent } from '@src/context/ContentContext';
 import type { TagsSectionProps } from './types';
 
-function TagsSection({
-  tags,
-  suggestions,
-  customTag,
-  maxTags,
-  onToggleTag,
-  onCustomTagChange,
-  onAddCustomTag,
-}: TagsSectionProps) {
+function TagsSection({ picker }: TagsSectionProps) {
+  const {
+    selected: tags,
+    suggestions,
+    customTag,
+    max: maxTags,
+    toggle: onToggleTag,
+    setCustomTag: onCustomTagChange,
+    addCustom: onAddCustomTag,
+  } = picker;
   const { content } = useContent();
   const customTags = tags.filter((tag) => !suggestions.includes(tag));
 
