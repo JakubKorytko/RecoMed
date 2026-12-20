@@ -87,10 +87,20 @@ function PhysicianProfileScreen() {
     });
   };
 
+  const handleReport = () => {
+    if (!physician) return;
+    setReportTarget({
+      targetType: 'profile',
+      targetId: physician.id,
+      targetAuthorId: physician.id,
+    });
+  };
+
   const { handleMoreOptions, handleMessage } = usePhysicianProfileActions({
     physician,
     isBlocked,
     onToggleBlock: handleToggleBlock,
+    onReport: handleReport,
   });
 
   const isOwnProfile = id === currentUser?.id.toString();
@@ -213,13 +223,7 @@ function PhysicianProfileScreen() {
           onBlockToggle: () => {
             void handleToggleBlock();
           },
-          onReport: () => {
-            setReportTarget({
-              targetType: 'profile',
-              targetId: physician.id,
-              targetAuthorId: physician.id,
-            });
-          },
+          onReport: handleReport,
           onBanUser: () => {
             void handleBanUser();
           },

@@ -19,6 +19,7 @@ import type {
   UserModerationListItem,
   UserCard,
   ActiveSession,
+  PrivacySettings,
   UserBanEvent,
   UserRoleChangeEvent,
 } from './models';
@@ -38,6 +39,7 @@ const authRoutes = {
   searchPhysicians: '/users/search/?q=:query',
   getCurrentUser: '/users/current/',
   getActiveSessions: '/users/active_sessions/',
+  privacy: '/users/privacy/',
   updateProfile: '/users/update_profile/',
   completeProfile: '/users/complete_profile/',
   profileStatus: '/users/profile_status/',
@@ -107,6 +109,12 @@ const authApi = Auth({
   }>(),
 
   $getActiveSessions: routes.getActiveSessions.get<ActiveSession[]>(),
+
+  $getPrivacy: routes.privacy.get<PrivacySettings>(),
+  $updatePrivacy: routes.privacy.patch<
+    Partial<PrivacySettings>,
+    PrivacySettings
+  >(),
 
   $getRecentSearches: routes.getRecentSearches.get<string[]>(),
   $saveRecentSearch: routes.getRecentSearches.post<

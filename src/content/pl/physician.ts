@@ -74,6 +74,10 @@ const physician = {
       permanent: 'Na stałe',
     },
   },
+  messagesOff: {
+    title: 'Wiadomości są wyłączone',
+    message: 'Ten lekarz nie przyjmuje nowych wiadomości.',
+  },
   blockUser: {
     title: 'Zablokować użytkownika?',
     message: (name: string) =>

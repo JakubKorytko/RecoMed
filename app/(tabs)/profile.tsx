@@ -35,7 +35,6 @@ function ProfileScreen() {
     },
   );
   const { showModal } = useModal();
-  const [notificationsEnabled, setNotificationsEnabled] = useState(true);
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const showExtendedProfile = shouldShowVerificationSection();
@@ -47,10 +46,6 @@ function ProfileScreen() {
     weak: true,
     userId: currentUser?.id.toString(),
   });
-
-  const handleNotificationsToggle = (value: boolean) => {
-    setNotificationsEnabled(value);
-  };
 
   const handleDarkModeToggle = () => {
     toggleDarkMode();
@@ -120,24 +115,6 @@ function ProfileScreen() {
     );
   };
 
-  const handleChangePassword = () => {
-    router.push('/settings/account-security');
-  };
-
-  const handleDeleteAccount = () => {
-    router.push('/settings/account-security');
-  };
-
-  const handleDataProtectionInfo = () => {
-    showModal({
-      title: content('privacyAndSecurity.yourDataIsProtected'),
-      message: content('privacyAndSecurity.yourDataIsProtectedMessage'),
-      icon: 'shield-checkmark',
-      iconColor: colors.success,
-      buttons: [{ text: content('privacyAndSecurity.ok'), primary: true }],
-    });
-  };
-
   const profileData: ProfileScreenData = {
     account: {
       user: safeUser,
@@ -154,10 +131,8 @@ function ProfileScreen() {
       showExtendedProfile,
     },
     settings: {
-      notificationsEnabled,
       selectedLanguage,
       isDarkMode,
-      onNotificationsToggle: handleNotificationsToggle,
       onDarkModeToggle: handleDarkModeToggle,
       onLanguageSelect: handleLanguageSelect,
     },
@@ -165,9 +140,6 @@ function ProfileScreen() {
       onEditAvatar: handleEditAvatar,
       onEditBio: handleEditBio,
       onVerification: handleVerification,
-      onChangePassword: handleChangePassword,
-      onDeleteAccount: handleDeleteAccount,
-      onDataProtectionInfo: handleDataProtectionInfo,
       onSignOut: handleSignOut,
     },
     footer: content('profile.footer'),

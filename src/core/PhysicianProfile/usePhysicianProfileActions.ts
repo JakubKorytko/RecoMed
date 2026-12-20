@@ -21,6 +21,7 @@ function usePhysicianProfileActions({
   physician,
   isBlocked,
   onToggleBlock,
+  onReport,
 }: UsePhysicianProfileActionsParams) {
   const router = useAppRouter();
   const { colors } = useTheme();
@@ -33,7 +34,6 @@ function usePhysicianProfileActions({
 
     const options = contentGroup('physician.options');
     const shareProfile = contentGroup('physician.shareProfile');
-    const reportUser = contentGroup('physician.reportUser');
     const blockUser = contentGroup('physician.blockUser');
 
     showModal({
@@ -66,14 +66,7 @@ function usePhysicianProfileActions({
         },
         {
           text: options.reportUser,
-          onPress: () =>
-            showModal({
-              title: reportUser.title,
-              message: content('common.comingSoonMessage'),
-              icon: 'flag',
-              iconColor: colors.warning,
-              buttons: [{ text: content('common.ok'), primary: true }],
-            }),
+          onPress: onReport,
         },
         {
           text: isBlocked
@@ -126,6 +119,16 @@ function usePhysicianProfileActions({
         title: content('physician.blockUser.blocked.title'),
         message: content('physician.blockUser.cannotMessage'),
         icon: 'ban',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
+    if (code === 'messages_disabled') {
+      showModal({
+        title: content('physician.messagesOff.title'),
+        message: content('physician.messagesOff.message'),
+        icon: 'chatbubble-ellipses-outline',
         iconColor: colors.error,
         buttons: [{ text: content('common.ok'), primary: true }],
       });

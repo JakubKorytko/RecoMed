@@ -16,16 +16,19 @@ import type { PrivacySecurityContentProps } from './types';
 function PrivacySecurityContent({
   showOnlineStatus,
   allowMessages,
-  showActivity,
-  handleToggle,
+  sessions,
   setShowOnlineStatus,
   setAllowMessages,
-  setShowActivity,
-  handleDeleteAccount,
+  openAccountSecurity,
 }: PrivacySecurityContentProps) {
   const { colors, isDarkMode } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
+
+  const switchColors = {
+    trackColor: { false: colors.neutral[400], true: colors.primary[500] },
+    thumbColor: isDarkMode ? colors.text.primary : colors.neutral[50],
+  };
 
   const privacySection = (
     <View style={styles.section}>
@@ -41,18 +44,8 @@ function PrivacySecurityContent({
           rightElement={
             <Switch
               value={showOnlineStatus}
-              onValueChange={(v) =>
-                handleToggle(
-                  content('privacyAndSecurity.onlineStatusVisibility'),
-                  v,
-                  setShowOnlineStatus,
-                )
-              }
-              trackColor={{
-                false: colors.neutral[400],
-                true: colors.primary[500],
-              }}
-              thumbColor={isDarkMode ? colors.text.primary : colors.neutral[50]}
+              onValueChange={setShowOnlineStatus}
+              {...switchColors}
             />
           }
         />
@@ -64,41 +57,8 @@ function PrivacySecurityContent({
           rightElement={
             <Switch
               value={allowMessages}
-              onValueChange={(v) =>
-                handleToggle(
-                  content('privacyAndSecurity.directMessages'),
-                  v,
-                  setAllowMessages,
-                )
-              }
-              trackColor={{
-                false: colors.neutral[400],
-                true: colors.primary[500],
-              }}
-              thumbColor={isDarkMode ? colors.text.primary : colors.neutral[50]}
-            />
-          }
-        />
-        <SettingItem
-          icon="pulse-outline"
-          label={content('privacyAndSecurity.showActivity')}
-          description={content('privacyAndSecurity.showActivityMessage')}
-          showArrow={false}
-          rightElement={
-            <Switch
-              value={showActivity}
-              onValueChange={(v) =>
-                handleToggle(
-                  content('privacyAndSecurity.publicActivity'),
-                  v,
-                  setShowActivity,
-                )
-              }
-              trackColor={{
-                false: colors.neutral[400],
-                true: colors.primary[500],
-              }}
-              thumbColor={isDarkMode ? colors.text.primary : colors.neutral[50]}
+              onValueChange={setAllowMessages}
+              {...switchColors}
             />
           }
         />
@@ -106,7 +66,12 @@ function PrivacySecurityContent({
     </View>
   );
 
-  const securitySection = <SecuritySettings handleToggle={handleToggle} />;
+  const securitySection = (
+    <SecuritySettings
+      sessions={sessions}
+      openAccountSecurity={openAccountSecurity}
+    />
+  );
 
   const dataSection = (
     <View style={styles.section}>
@@ -118,7 +83,7 @@ function PrivacySecurityContent({
           icon="trash-outline"
           label={content('privacyAndSecurity.deleteAccount')}
           description={content('privacyAndSecurity.deleteAccountMessage')}
-          onPress={handleDeleteAccount}
+          onPress={openAccountSecurity}
           color={colors.error}
         />
       </Card>

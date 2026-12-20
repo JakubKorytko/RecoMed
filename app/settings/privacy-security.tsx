@@ -9,23 +9,9 @@ import { useContent } from '@src/context/ContentContext';
 
 function PrivacySecurityScreen() {
   const router = useAppRouter();
-  const {
-    showExtendedProfile,
-    showOnlineStatus,
-    allowMessages,
-    showActivity,
-    setShowOnlineStatus,
-    setAllowMessages,
-    setShowActivity,
-    handleToggle,
-    handleDeleteAccount,
-  } = usePrivacySecuritySettings();
+  const settings = usePrivacySecuritySettings();
   const { colors } = useTheme();
   const { content } = useContent();
-
-  if (!showExtendedProfile) {
-    return null;
-  }
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background.primary }}>
@@ -34,16 +20,7 @@ function PrivacySecurityScreen() {
         showBack
         onBack={() => router.back()}
       />
-      <PrivacySecurityContent
-        showOnlineStatus={showOnlineStatus}
-        allowMessages={allowMessages}
-        showActivity={showActivity}
-        handleToggle={handleToggle}
-        setShowOnlineStatus={setShowOnlineStatus}
-        setAllowMessages={setAllowMessages}
-        setShowActivity={setShowActivity}
-        handleDeleteAccount={handleDeleteAccount}
-      />
+      <PrivacySecurityContent {...settings} />
     </View>
   );
 }

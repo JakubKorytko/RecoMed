@@ -1,26 +1,17 @@
-type HandleToggle = (
-  setting: string,
-  value: boolean,
-  setter: (next: boolean) => void,
-) => void;
-
-type SecuritySettingsProps = {
-  handleToggle: HandleToggle;
-};
+import type { APITypes } from '@api';
 
 type PrivacySecurityContentProps = {
   showOnlineStatus: boolean;
   allowMessages: boolean;
-  showActivity: boolean;
-  handleToggle: HandleToggle;
+  sessions: APITypes.User.ActiveSession[];
   setShowOnlineStatus: (next: boolean) => void;
   setAllowMessages: (next: boolean) => void;
-  setShowActivity: (next: boolean) => void;
-  handleDeleteAccount: () => void;
+  openAccountSecurity: () => void;
 };
 
-export type {
-  HandleToggle,
-  SecuritySettingsProps,
+type SecuritySettingsProps = Pick<
   PrivacySecurityContentProps,
-};
+  'sessions' | 'openAccountSecurity'
+>;
+
+export type { PrivacySecurityContentProps, SecuritySettingsProps };

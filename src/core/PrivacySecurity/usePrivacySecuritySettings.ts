@@ -1,40 +1,49 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useAppRouter } from '@navigation';
-import { shouldShowPrivacySecurityPage } from '@src/utils/featureFlags';
-import type { HandleToggle } from './types';
+import { APIStatus, callAPI, useAPI } from '@api';
+import type { APITypes } from '@api';
+
+const DEFAULTS: APITypes.User.PrivacySettings = {
+  showOnlineStatus: true,
+  allowMessages: true,
+};
 
 function usePrivacySecuritySettings() {
   const router = useAppRouter();
+  const [pending, setPending] = useState<
+    Partial<APITypes.User.PrivacySettings>
+  >({});
+  const { value: privacy, revalidate } = useAPI('user$getPrivacy', {
+    placeholder: DEFAULTS,
+  });
+  const { value: sessions } = useAPI('user$getActiveSessions', {
+    placeholder: [],
+  });
 
-  const showExtendedProfile = shouldShowPrivacySecurityPage();
-  const [showOnlineStatus, setShowOnlineStatus] = useState(true);
-  const [allowMessages, setAllowMessages] = useState(true);
-  const [showActivity, setShowActivity] = useState(true);
+  const settings = { ...privacy, ...pending };
 
-  const handleDeleteAccount = () => {
-    router.push('/settings/account-security');
-  };
-
-  const handleToggle: HandleToggle = (_setting, value, setter) => {
-    setter(value);
-  };
-
-  useEffect(() => {
-    if (!showExtendedProfile) {
-      router.replace('/(tabs)/profile');
+  const updateSetting = async (
+    change: Partial<APITypes.User.PrivacySettings>,
+  ) => {
+    setPending((current) => ({ ...current, ...change }));
+    const result = await callAPI('user$updatePrivacy', {
+      params: undefined,
+      body: change,
+    });
+    if (result.status === APIStatus.success) {
+      await revalidate();
     }
-  }, [router, showExtendedProfile]);
+    setPending({});
+  };
 
   return {
-    showExtendedProfile,
-    showOnlineStatus,
-    allowMessages,
-    showActivity,
-    setShowOnlineStatus,
-    setAllowMessages,
-    setShowActivity,
-    handleToggle,
-    handleDeleteAccount,
+    showOnlineStatus: settings.showOnlineStatus,
+    allowMessages: settings.allowMessages,
+    sessions,
+    setShowOnlineStatus: (next: boolean) =>
+      updateSetting({ showOnlineStatus: next }),
+    setAllowMessages: (next: boolean) => updateSetting({ allowMessages: next }),
+    openAccountSecurity: () => router.push('/settings/account-security'),
   };
 }
 

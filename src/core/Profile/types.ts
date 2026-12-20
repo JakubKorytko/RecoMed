@@ -13,10 +13,8 @@ export type ProfileScreenData = {
     showExtendedProfile: boolean;
   };
   settings: {
-    notificationsEnabled: boolean;
     selectedLanguage: Language;
     isDarkMode: boolean;
-    onNotificationsToggle: (value: boolean) => void;
     onDarkModeToggle: () => void;
     onLanguageSelect: () => void;
   };
@@ -24,9 +22,6 @@ export type ProfileScreenData = {
     onEditAvatar: () => void;
     onEditBio: () => void;
     onVerification: () => void;
-    onChangePassword: () => void;
-    onDeleteAccount: () => void;
-    onDataProtectionInfo: () => void;
     onSignOut: () => void;
   };
   footer: ReactNode;

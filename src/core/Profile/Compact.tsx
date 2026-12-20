@@ -68,20 +68,11 @@ function ProfileCompact({ account, settings, actions }: ProfileScreenData) {
           >
             {account.user ? (
               <ProfileMenu
-                notificationsEnabled={settings.notificationsEnabled}
                 selectedLanguage={settings.selectedLanguage}
                 currentUserRole={account.user.role}
-                onNotificationsToggle={settings.onNotificationsToggle}
                 onDarkModeToggle={settings.onDarkModeToggle}
                 onLanguageSelect={settings.onLanguageSelect}
-                onVerification={
-                  account.showExtendedProfile
-                    ? actions.onVerification
-                    : actions.onDataProtectionInfo
-                }
-                onChangePassword={actions.onChangePassword}
-                onDeleteAccount={actions.onDeleteAccount}
-                onDataProtectionInfo={actions.onDataProtectionInfo}
+                onVerification={actions.onVerification}
                 onSignOut={actions.onSignOut}
               />
             ) : null}

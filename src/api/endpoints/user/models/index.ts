@@ -7,6 +7,7 @@ export type { default as UserPhysicianListItem } from './UserPhysicianListItem.m
 export type { default as UserModerationListItem } from './UserModerationListItem.model';
 export type { default as UserCard } from './UserCard.model';
 export type { default as ActiveSession } from './ActiveSession.model';
+export type { default as PrivacySettings } from './PrivacySettings.model';
 export type { default as UserStats } from './UserStats.model';
 export type { default as VerificationStatus } from './VerificationStatus.model';
 export type { default as UserRoleChangeEvent } from './UserRoleChangeEvent.model';

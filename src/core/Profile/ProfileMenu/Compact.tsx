@@ -8,29 +8,18 @@ import MenuItem from '#app/Profile/MenuItem';
 import DevSettings from '#app/Development/DevSettings';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import {
-  isDemo,
-  shouldShowAccountSecurityCopiedItems,
-  shouldShowPrivacySecurityPage,
-  shouldShowPushNotifications,
-  shouldShowVerificationSection,
-} from '@src/utils/featureFlags';
+import { isDemo, shouldShowVerificationSection } from '@src/utils/featureFlags';
 import { canAccessModerationPanel } from '@src/utils/moderationAccess';
 import values from '@src/values';
 import styles from './styles';
 import type { ProfileMenuProps } from './types';
 
 function ProfileMenuCompact({
-  notificationsEnabled,
   selectedLanguage,
   currentUserRole,
-  onNotificationsToggle,
   onDarkModeToggle,
   onLanguageSelect,
   onVerification,
-  onChangePassword,
-  onDeleteAccount,
-  onDataProtectionInfo,
   onSignOut,
   showFooter = true,
 }: ProfileMenuProps) {
@@ -40,8 +29,6 @@ function ProfileMenuCompact({
   const menuLabels = contentGroup('profile.menuItems');
   const sectionLabels = contentGroup('profile.sections');
   const showVerificationSection = shouldShowVerificationSection();
-  const showPrivacySecurityPage = shouldShowPrivacySecurityPage();
-  const showAccountSecurityCopiedItems = shouldShowAccountSecurityCopiedItems();
   const isReviewer = canAccessModerationPanel(currentUserRole);
 
   return (
@@ -65,37 +52,16 @@ function ProfileMenuCompact({
               onPress={onVerification}
             />
           ) : null}
-          {showPrivacySecurityPage ? (
-            <MenuItem
-              icon="lock-closed-outline"
-              label={menuLabels.privacyAndSecurity}
-              onPress={() => router.push('/settings/privacy-security')}
-            />
-          ) : null}
+          <MenuItem
+            icon="lock-closed-outline"
+            label={menuLabels.privacyAndSecurity}
+            onPress={() => router.push('/settings/privacy-security')}
+          />
           <MenuItem
             icon="ban-outline"
             label={menuLabels.blockedUsers}
             onPress={() => router.push('/settings/blocked-users')}
           />
-          {showAccountSecurityCopiedItems ? (
-            <>
-              <MenuItem
-                icon="key-outline"
-                label={menuLabels.changePassword}
-                onPress={onChangePassword}
-              />
-              <MenuItem
-                icon="trash-outline"
-                label={menuLabels.deleteAccount}
-                onPress={onDeleteAccount}
-              />
-              <MenuItem
-                icon="shield-outline"
-                label={menuLabels.dataProtectionInfo}
-                onPress={onDataProtectionInfo}
-              />
-            </>
-          ) : null}
         </Card>
       </View>
 
@@ -104,27 +70,6 @@ function ProfileMenuCompact({
           {sectionLabels.preferences}
         </Text>
         <Card style={styles.card}>
-          {shouldShowPushNotifications() && (
-            <MenuItem
-              icon="notifications-outline"
-              label={menuLabels.notifications}
-              onPress={() => {}}
-              showArrow={false}
-              rightElement={
-                <Switch
-                  value={notificationsEnabled}
-                  onValueChange={onNotificationsToggle}
-                  trackColor={{
-                    false: colors.neutral[400],
-                    true: colors.primary[500],
-                  }}
-                  thumbColor={
-                    isDarkMode ? colors.text.primary : colors.neutral[50]
-                  }
-                />
-              }
-            />
-          )}
           <MenuItem
             icon="moon-outline"
             label={menuLabels.darkMode}

@@ -55,6 +55,7 @@ type UsePhysicianProfileActionsParams = {
   physician: APITypes.User.UserProfile | null;
   isBlocked: boolean;
   onToggleBlock: () => Promise<void>;
+  onReport: () => void;
 };
 
 export type {

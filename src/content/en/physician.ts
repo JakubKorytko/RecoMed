@@ -65,6 +65,10 @@ const physician = {
       permanent: 'Permanent',
     },
   },
+  messagesOff: {
+    title: 'Messages are turned off',
+    message: 'This physician does not accept new messages.',
+  },
   blockUser: {
     title: 'Block User?',
     message: (name: string) =>
