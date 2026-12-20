@@ -5,6 +5,13 @@ import { mapCaseImageToDraft } from './helpers';
 import type { APITypes } from '@api';
 import type { NewCaseState, UseNewCasePersistenceArgs } from './types';
 
+// Upload blobs and submit focus are transient and stay out of the saved draft.
+const getPersistableState = ({
+  uploadedImages,
+  submitFocus,
+  ...persisted
+}: NewCaseState) => persisted;
+
 function useNewCasePersistence({
   initialCase,
   state,
@@ -82,15 +89,10 @@ function useNewCasePersistence({
     void (async () => {
       if (persistKey !== 'draft') return;
 
-      const {
-        uploadedImages: _uploadedImages,
-        submitFocus: _submitFocus,
-        ...persistedState
-      } = state;
       await Storage.setItem(
         Storage.keys.caseDraft,
         JSON.stringify({
-          ...persistedState,
+          ...getPersistableState(state),
           submitting: false,
         }),
       );

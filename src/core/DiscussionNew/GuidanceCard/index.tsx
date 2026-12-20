@@ -5,6 +5,9 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 
+// Written as an escape to keep the source ASCII.
+const BULLET = '\u2022';
+
 function GuidanceCard() {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
@@ -22,7 +25,7 @@ function GuidanceCard() {
             key={tip}
             style={[styles.tip, { color: colors.text.secondary }]}
           >
-            {'\u2022'} {tip}
+            {BULLET} {tip}
           </Text>
         ))}
       </View>
