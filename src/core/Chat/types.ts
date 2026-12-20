@@ -1,12 +1,18 @@
 import type { Dispatch, SetStateAction } from 'react';
 import type { APITypes } from '@api';
 
+type ChatFile = {
+  uri: string;
+  name: string;
+  mimeType: string;
+  size: number | null;
+  file: File | null;
+};
+
 type UseChatActionsParams = {
   otherUser: APITypes.User.UserCard | null;
   conversationId?: string;
-  setAttachment: Dispatch<
-    SetStateAction<APITypes.Messages.MessageAttachment | null>
-  >;
+  setAttachment: Dispatch<SetStateAction<ChatFile | null>>;
   setMessages: Dispatch<SetStateAction<APITypes.Messages.Message[]>>;
   setConversation: Dispatch<
     SetStateAction<APITypes.Messages.Conversation | null>
@@ -38,6 +44,7 @@ type MessageLike = {
 };
 
 export type {
+  ChatFile,
   MessageLike,
   UseChatActionsParams,
   UseChatSocketParams,

@@ -48,8 +48,13 @@ const chat = {
     ),
     clear: 'Wyczyść',
   },
-  attachmentsNotAvailable: 'Przesyłanie załączników nie jest jeszcze dostępne.',
-  callsNotAvailable: 'Połączenia nie są jeszcze dostępne w tej wersji.',
+  attachmentRejectedTitle: 'Nie można dodać tego pliku',
+  attachmentTooLarge: 'Pliki mogą mieć do 10 MB.',
+  attachmentWrongType:
+    'Można wysyłać tylko obrazy JPEG, PNG, GIF, WebP oraz pliki PDF.',
+  attachmentSendFailed:
+    'Plik nie został wysłany. Mógł zostać odrzucony przez kontrolę bezpieczeństwa. Spróbuj innego pliku.',
+  dropToAttach: 'Upuść plik, aby go dodać',
   actionFailedTitle: 'Akcja nieudana',
   actionFailedMessage: 'Nie udało się wykonać tej akcji. Spróbuj ponownie.',
   muteNotAvailable: 'Wyciszanie powiadomień nie jest jeszcze dostępne.',

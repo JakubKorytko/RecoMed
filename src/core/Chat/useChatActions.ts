@@ -3,7 +3,8 @@ import { useAppRouter } from '@navigation';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI } from '@api';
-import type { UseChatActionsParams } from './types';
+import { pickChatFile, validateChatFile } from './pickChatFile';
+import type { ChatFile, UseChatActionsParams } from './types';
 
 function useChatActions({
   otherUser,
@@ -17,24 +18,28 @@ function useChatActions({
   const { showModal } = useModal();
   const { content, contentGroup } = useContent();
 
-  const handleAttachment = () => {
-    showModal({
-      title: content('common.comingSoonTitle'),
-      message: content('chat.attachmentsNotAvailable'),
-      icon: 'attach',
-      iconColor: colors.warning,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-    setAttachment(null);
+  const attachFile = (file: ChatFile) => {
+    const problem = validateChatFile(file);
+    if (problem) {
+      showModal({
+        title: content('chat.attachmentRejectedTitle'),
+        message: content(
+          problem === 'size'
+            ? 'chat.attachmentTooLarge'
+            : 'chat.attachmentWrongType',
+        ),
+        icon: 'attach',
+        iconColor: colors.warning,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
+    }
+    setAttachment(file);
   };
 
-  const handleCall = () => {
-    showModal({
-      title: content('common.comingSoonTitle'),
-      message: content('chat.callsNotAvailable'),
-      icon: 'call',
-      iconColor: colors.warning,
-      buttons: [{ text: content('common.ok'), primary: true }],
+  const handleAttachment = () => {
+    void pickChatFile().then((file) => {
+      if (file) attachFile(file);
     });
   };
 
@@ -134,7 +139,7 @@ function useChatActions({
     });
   };
 
-  return { handleAttachment, handleCall, handleMoreOptions };
+  return { attachFile, handleAttachment, handleMoreOptions };
 }
 
 export default useChatActions;

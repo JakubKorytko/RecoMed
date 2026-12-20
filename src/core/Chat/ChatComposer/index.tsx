@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useAppRouter } from '@navigation';
-import { shouldShowChatAttachmentAction } from '@src/utils/featureFlags';
+import { useModal } from '@src/context/ModalContext';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -17,6 +17,7 @@ import Interactive from '@components/Interactive';
 import withAlpha from '@src/theme/withAlpha';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
 import styles from './styles';
+import buildAttachmentBody from './buildAttachmentBody';
 import type { ChatComposerProps, SendMessageObject } from './types';
 import type { APITypes } from '@api';
 
@@ -32,7 +33,7 @@ function ChatComposer({
   const { content } = useContent();
   const composerBottomPadding = useComposerBottomPadding();
   const isSendDisabled = (!message.trim() && !attachment) || sending;
-  const showAttachmentButton = shouldShowChatAttachmentAction();
+  const { showModal } = useModal();
   const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
   const { currentUser } = useDataBank();
@@ -40,15 +41,23 @@ function ChatComposer({
 
   const buildTempMessage = () => {
     if ((!message.trim() && !attachment) || sending || !currentUser) return;
-    const messageContent = attachment
-      ? `${message.trim()}${message.trim() ? '\n' : ''}[Attachment: ${attachment.name}]`
-      : message.trim();
-
     const tempId = -Date.now();
     const tempMessage: APITypes.Messages.Message = {
       id: tempId,
       senderId: currentUser.id,
-      content: messageContent,
+      content: message.trim(),
+      attachments: attachment
+        ? [
+            {
+              id: tempId,
+              type: attachment.mimeType.startsWith('image/')
+                ? 'image'
+                : 'document',
+              url: attachment.uri,
+              name: attachment.name,
+            },
+          ]
+        : undefined,
       status: 'sent',
       createdAt: new Date().toISOString(),
       isOwn: true,
@@ -83,14 +92,25 @@ function ChatComposer({
       return currentMessages.filter((m) => m.id !== tempMessage.id);
     }
 
-    const { value: sentMessage } = await callAPI('messages$sendMessage', {
-      params: {
-        conversationId: targetConversation.id.toString(),
-      },
-      body: {
-        content: tempMessage.content,
-      },
-    });
+    const params = { conversationId: targetConversation.id.toString() };
+    const { value: sentMessage } = attachment
+      ? await callAPI('messages$sendMessageWithFile', {
+          params,
+          body: await buildAttachmentBody(tempMessage.content, attachment),
+        })
+      : await callAPI('messages$sendMessage', {
+          params,
+          body: { content: tempMessage.content },
+        });
+    if (!sentMessage && attachment) {
+      showModal({
+        title: content('chat.actionFailedTitle'),
+        message: content('chat.attachmentSendFailed'),
+        icon: 'alert-circle-outline',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+    }
     const confirmedMessage = sentMessage
       ? { ...sentMessage, isOwn: true }
       : null;
@@ -136,19 +156,17 @@ function ChatComposer({
         },
       ]}
     >
-      {showAttachmentButton ? (
-        <Interactive
-          style={styles.attachButton}
-          hoverStyle={{ backgroundColor: colors.background.card }}
-          onPress={onAttach}
-        >
-          <Ionicons
-            name="attach"
-            size={24}
-            color={attachment ? colors.primary[500] : colors.neutral[400]}
-          />
-        </Interactive>
-      ) : null}
+      <Interactive
+        style={styles.attachButton}
+        hoverStyle={{ backgroundColor: colors.background.card }}
+        onPress={onAttach}
+      >
+        <Ionicons
+          name="attach"
+          size={24}
+          color={attachment ? colors.primary[500] : colors.neutral[400]}
+        />
+      </Interactive>
       <Animated.View
         style={[
           styles.inputWrap,

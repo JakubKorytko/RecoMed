@@ -4,12 +4,8 @@ import { Text, View } from 'react-native';
 import Interactive from '@components/Interactive';
 import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
-import {
-  shouldShowChatExpandedActions,
-  shouldShowOnlineIndicators,
-} from '@src/utils/featureFlags';
+import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
-import { useModal } from '@src/context/ModalContext';
 import { capitalize } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useHeaderTopPadding } from '@src/utils/useComposerBottomPadding';
@@ -21,7 +17,6 @@ function ChatHeader({
   otherUser,
   onBack,
   showBack = true,
-  onCall,
   onReportProfile,
   onMoreOptions,
 }: ChatHeaderProps) {
@@ -29,20 +24,8 @@ function ChatHeader({
   const headerTopPadding = useHeaderTopPadding();
   const { colors } = useTheme();
   const { content } = useContent();
-  const showExpandedChatActions = shouldShowChatExpandedActions();
   const showOnlineStatus = shouldShowOnlineIndicators();
-  const { showModal } = useModal();
   const hover = { backgroundColor: colors.background.card };
-
-  const openMenu = () => {
-    showModal({
-      title: content('cases.moreActions'),
-      buttons: [
-        { text: content('discussions.report'), onPress: onReportProfile },
-        { text: content('common.cancel'), style: 'cancel' },
-      ],
-    });
-  };
 
   return (
     <View
@@ -107,53 +90,24 @@ function ChatHeader({
         </View>
       </Interactive>
       <View style={styles.headerActions}>
-        {showExpandedChatActions ? (
-          <Interactive
-            hoverStyle={hover}
-            style={styles.headerAction}
-            onPress={onCall}
-          >
-            <Ionicons
-              name="call-outline"
-              size={22}
-              color={colors.text.primary}
-            />
-          </Interactive>
-        ) : null}
-        {showExpandedChatActions ? (
-          <Interactive
-            hoverStyle={hover}
-            style={styles.headerAction}
-            onPress={onReportProfile}
-          >
-            <Ionicons name="flag-outline" size={22} color={colors.error} />
-          </Interactive>
-        ) : (
-          <Interactive
-            hoverStyle={hover}
-            style={styles.headerAction}
-            onPress={openMenu}
-          >
-            <Ionicons
-              name="ellipsis-horizontal"
-              size={22}
-              color={colors.text.secondary}
-            />
-          </Interactive>
-        )}
-        {showExpandedChatActions ? (
-          <Interactive
-            hoverStyle={hover}
-            style={styles.headerAction}
-            onPress={onMoreOptions}
-          >
-            <Ionicons
-              name="ellipsis-vertical"
-              size={22}
-              color={colors.text.primary}
-            />
-          </Interactive>
-        ) : null}
+        <Interactive
+          hoverStyle={hover}
+          style={styles.headerAction}
+          onPress={onReportProfile}
+        >
+          <Ionicons name="flag-outline" size={22} color={colors.error} />
+        </Interactive>
+        <Interactive
+          hoverStyle={hover}
+          style={styles.headerAction}
+          onPress={onMoreOptions}
+        >
+          <Ionicons
+            name="ellipsis-vertical"
+            size={22}
+            color={colors.text.primary}
+          />
+        </Interactive>
       </View>
     </View>
   );

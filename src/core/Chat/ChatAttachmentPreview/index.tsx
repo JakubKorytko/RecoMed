@@ -30,7 +30,9 @@ function ChatAttachmentPreview({
         ]}
       >
         <Ionicons
-          name={getAttachmentIcon(attachment.type)}
+          name={getAttachmentIcon(
+            attachment.mimeType.startsWith('image/') ? 'image' : 'document',
+          )}
           size={16}
           color={colors.primary[500]}
         />

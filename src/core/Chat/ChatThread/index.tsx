@@ -7,6 +7,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import ChatAttachmentPreview from '#app/Chat/ChatAttachmentPreview';
 import ChatBlockingView from '#app/Chat/ChatBlockingView';
+import ChatDropZone from '#app/Chat/ChatDropZone';
 import ChatComposer from '#app/Chat/ChatComposer';
 import ChatHeader from '#app/Chat/ChatHeader';
 import ChatMessages from '#app/Chat/ChatMessages';
@@ -18,6 +19,7 @@ import styles from '#app/Chat/ChatScreen/styles';
 import type { ChatThreadProps } from '#app/Chat/ChatThread/types';
 import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { SendMessageMethod } from '#app/Chat/ChatComposer/types';
+import type { ChatFile } from '#app/Chat/types';
 import type { APITypes } from '@api';
 
 function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
@@ -38,11 +40,10 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
 
   const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const [attachment, setAttachment] =
-    useState<APITypes.Messages.MessageAttachment | null>(null);
+  const [attachment, setAttachment] = useState<ChatFile | null>(null);
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
 
-  const { handleAttachment, handleCall, handleMoreOptions } = useChatActions({
+  const { attachFile, handleAttachment, handleMoreOptions } = useChatActions({
     otherUser,
     conversationId: conversation?.id.toString(),
     setAttachment,
@@ -130,67 +131,70 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   }
 
   return (
-    <View
-      style={[
-        styles.container,
-        {
-          backgroundColor: embedded ? 'transparent' : colors.background.primary,
-        },
-      ]}
-    >
-      <ChatHeader
-        otherUser={otherUser}
-        onBack={onBack}
-        showBack={!embedded}
-        onCall={handleCall}
-        onReportProfile={() =>
-          setReportTarget({
-            targetType: 'profile',
-            targetId: otherUser.id,
-            targetAuthorId: otherUser.id,
-          })
-        }
-        onMoreOptions={handleMoreOptions}
-      />
-      <ChatMessages
-        status={conversationStatus}
-        messages={messages}
-        otherUser={otherUser}
-        onReportMessage={(messageId, senderId) =>
-          setReportTarget({
-            targetType: 'message',
-            targetId: messageId,
-            targetAuthorId: senderId,
-          })
-        }
-      />
-      <StickyKeyboardFooter
-        aboveTabBar={!embedded}
-        style={{
-          backgroundColor: colors.background.secondary,
-        }}
+    <ChatDropZone onFile={attachFile}>
+      <View
+        style={[
+          styles.container,
+          {
+            backgroundColor: embedded
+              ? 'transparent'
+              : colors.background.primary,
+          },
+        ]}
       >
-        {attachment ? (
-          <ChatAttachmentPreview
-            attachment={attachment}
-            onRemove={() => setAttachment(null)}
-          />
-        ) : null}
-        <ChatComposer
-          attachment={attachment}
-          message={newMessage}
-          sending={sending}
-          onAttach={handleAttachment}
-          onChangeMessage={setNewMessage}
-          onSend={handleSend}
+        <ChatHeader
+          otherUser={otherUser}
+          onBack={onBack}
+          showBack={!embedded}
+          onReportProfile={() =>
+            setReportTarget({
+              targetType: 'profile',
+              targetId: otherUser.id,
+              targetAuthorId: otherUser.id,
+            })
+          }
+          onMoreOptions={handleMoreOptions}
         />
-      </StickyKeyboardFooter>
-      <ReportModal
-        visible={reportTarget !== null}
-        onClose={() => setReportTarget(null)}
-        reportTarget={reportTarget}
-      />
-    </View>
+        <ChatMessages
+          status={conversationStatus}
+          messages={messages}
+          otherUser={otherUser}
+          onReportMessage={(messageId, senderId) =>
+            setReportTarget({
+              targetType: 'message',
+              targetId: messageId,
+              targetAuthorId: senderId,
+            })
+          }
+        />
+        <StickyKeyboardFooter
+          aboveTabBar={!embedded}
+          style={{
+            backgroundColor: colors.background.secondary,
+          }}
+        >
+          {attachment ? (
+            <ChatAttachmentPreview
+              attachment={attachment}
+              onRemove={() => setAttachment(null)}
+            />
+          ) : null}
+          <ChatComposer
+            attachment={attachment}
+            message={newMessage}
+            sending={sending}
+            onAttach={handleAttachment}
+            onChangeMessage={setNewMessage}
+            onSend={handleSend}
+          />
+        </StickyKeyboardFooter>
+        <ReportModal
+          visible={reportTarget !== null}
+          onClose={() => setReportTarget(null)}
+          reportTarget={reportTarget}
+        />
+      </View>
+    </ChatDropZone>
   );
 }
 

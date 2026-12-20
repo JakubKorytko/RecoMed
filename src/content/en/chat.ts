@@ -46,8 +46,13 @@ const chat = {
     ),
     clear: 'Clear',
   },
-  attachmentsNotAvailable: 'Attachment uploads are not yet available.',
-  callsNotAvailable: 'Calling is not yet available in this build.',
+  attachmentRejectedTitle: 'Cannot attach this file',
+  attachmentTooLarge: 'Files can be up to 10 MB.',
+  attachmentWrongType:
+    'Only JPEG, PNG, GIF, WebP images and PDF files can be sent.',
+  attachmentSendFailed:
+    'The file was not sent. It may have been rejected by the security check. Try another file.',
+  dropToAttach: 'Drop a file to attach it',
   actionFailedTitle: 'Action Failed',
   actionFailedMessage: 'We could not complete this action. Please try again.',
   muteNotAvailable: 'Mute notifications are not yet available.',

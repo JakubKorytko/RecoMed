@@ -46,6 +46,8 @@ const messagesApi = Auth({
 
   $sendMessage: routes.sendMessage.post<SendMessageRequest, Message>(),
 
+  $sendMessageWithFile: routes.sendMessage.post<FormData, Message>(),
+
   $markAsRead: routes.markAsRead.post<undefined, StatusResponse, boolean>(
     transforms.markAsRead,
   ),

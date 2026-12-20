@@ -1,3 +1,4 @@
+import type { ChatFile } from '#app/Chat/types';
 import type { APITypes } from '@api';
 
 type SendMessageObject = {
@@ -14,7 +15,7 @@ type SendMessageMethod = (
 ) => Promise<APITypes.Messages.Message[]>;
 
 type ChatComposerProps = {
-  attachment: APITypes.Messages.MessageAttachment | null;
+  attachment: ChatFile | null;
   message: string;
   sending: boolean;
   onAttach: () => void;

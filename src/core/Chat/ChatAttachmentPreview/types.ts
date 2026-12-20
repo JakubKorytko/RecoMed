@@ -1,7 +1,7 @@
-import type { APITypes } from '@api';
+import type { ChatFile } from '#app/Chat/types';
 
 type ChatAttachmentPreviewProps = {
-  attachment: APITypes.Messages.MessageAttachment;
+  attachment: ChatFile;
   onRemove: () => void;
 };
 

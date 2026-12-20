@@ -10,6 +10,7 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { formatDateAndTime } from '@src/utils/formatters';
 import withAlpha from '@src/theme/withAlpha';
 import Interactive from '@components/Interactive';
+import ChatMessageAttachments from '#app/Chat/ChatMessageAttachments';
 import styles from './styles';
 import type { ChatMessageItemProps, MessageStatusIconName } from './types';
 import type { AnimatedViewStyle } from '@src/theme/animations';
@@ -107,9 +108,14 @@ function ChatMessageItem({
               ],
         ]}
       >
-        <Text style={[styles.messageText, { color: colors.text.primary }]}>
-          {item.content}
-        </Text>
+        {item.attachments?.length ? (
+          <ChatMessageAttachments attachments={item.attachments} />
+        ) : null}
+        {item.content ? (
+          <Text style={[styles.messageText, { color: colors.text.primary }]}>
+            {item.content}
+          </Text>
+        ) : null}
         <View style={styles.messageFooter}>
           <Text style={[styles.messageTime, { color: colors.text.tertiary }]}>
             {formatDateAndTime(item.createdAt, 'time', locale)}

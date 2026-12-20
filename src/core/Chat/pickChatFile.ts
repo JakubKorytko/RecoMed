@@ -1,0 +1,65 @@
+import * as ImagePicker from 'expo-image-picker';
+import { Platform } from 'react-native';
+import type { ChatFile } from '#app/Chat/types';
+
+const MAX_BYTES = 10 * 1024 * 1024;
+const ALLOWED_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/gif',
+  'image/webp',
+  'application/pdf',
+];
+
+const chatFileFromBrowserFile = (file: File): ChatFile => ({
+  uri: URL.createObjectURL(file),
+  name: file.name,
+  mimeType: file.type,
+  size: file.size,
+  file,
+});
+
+/** Client-side pre-check; the server re-validates the file content. */
+const validateChatFile = (file: ChatFile): 'type' | 'size' | null => {
+  if (!ALLOWED_TYPES.includes(file.mimeType)) return 'type';
+  if (file.size !== null && file.size > MAX_BYTES) return 'size';
+  return null;
+};
+
+const pickOnWeb = () =>
+  new Promise<ChatFile | null>((resolve) => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = ALLOWED_TYPES.join(',');
+    input.onchange = () => {
+      const file = input.files?.[0];
+      resolve(file ? chatFileFromBrowserFile(file) : null);
+    };
+    input.oncancel = () => resolve(null);
+    input.click();
+  });
+
+const pickOnDevice = async (): Promise<ChatFile | null> => {
+  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  if (!permission.granted) return null;
+
+  const result = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ['images'],
+    quality: 0.9,
+  });
+  if (result.canceled || result.assets.length === 0) return null;
+
+  const asset = result.assets[0];
+  return {
+    uri: asset.uri,
+    name: asset.fileName ?? `image-${Date.now()}.jpg`,
+    mimeType: asset.mimeType ?? 'image/jpeg',
+    size: asset.fileSize ?? null,
+    file: null,
+  };
+};
+
+const pickChatFile = () =>
+  Platform.OS === 'web' ? pickOnWeb() : pickOnDevice();
+
+export { chatFileFromBrowserFile, pickChatFile, validateChatFile };
