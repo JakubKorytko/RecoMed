@@ -13,7 +13,9 @@ const mockRefresh = jest.fn(() => Promise.resolve());
 jest.mock('expo-router', () => ({ usePathname: () => mockPathname }));
 jest.mock('@navigation', () => ({ useAppRouter: () => mockRouter }));
 jest.mock('@src/context/ThemeContext', () => ({
-  useTheme: () => ({ colors: { background: { primary: '#000' } } }),
+  useTheme: () => ({
+    colors: { background: { primary: '#000' }, primary: { 500: '#0a0' } },
+  }),
 }));
 jest.mock('@src/context/DataBankContext', () => ({
   useDataBank: () => ({

@@ -63,7 +63,7 @@ Both Compact and Wide menus:
 - `VerificationBanner` - real status from `user$getVerification`, links to `/settings/verification`
 
 `useProfileEditActions`:
-- `user$updateProfile` on save
+- `user$updateProfile` on save; the name field must contain a first and a last name (split on whitespace), a single word is rejected with `profile.edit.modals.enterFullName`
 - `handleChangePhoto`: pick library, validate size, multipart avatar upload, refresh user
 
 Complete-profile screen reuses same sections with completion gate UI.

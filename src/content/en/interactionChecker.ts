@@ -61,10 +61,6 @@ const interactionChecker = {
     title: 'Limit Reached',
     message: 'You can check up to 5 drugs at a time.',
   },
-  selectMoreDrugs: {
-    title: 'Select More Drugs',
-    message: 'Please select at least 2 medications to check for interactions.',
-  },
   error: {
     title: 'Error',
     message: 'Failed to check drug interactions. Please try again.',

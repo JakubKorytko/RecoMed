@@ -61,10 +61,6 @@ const interactionChecker = {
     title: 'Osiągnięto limit',
     message: 'Możesz sprawdzić maksymalnie 5 leków jednocześnie.',
   },
-  selectMoreDrugs: {
-    title: 'Wybierz więcej leków',
-    message: 'Proszę wybrać co najmniej 2 leki do sprawdzenia interakcji.',
-  },
   error: {
     title: 'Błąd',
     message: 'Nie udało się sprawdzić interakcji leków. Spróbuj ponownie.',

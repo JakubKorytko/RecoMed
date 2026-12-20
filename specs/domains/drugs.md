@@ -44,9 +44,8 @@ Response handling:
 - `interactionCheckNotice` string for AI disclaimer / partial results
 - `contentGroup` `interactionChecker.recommendations` for severity labels
 
-Validation modals:
-- Fewer than 2 drugs selected
-- 5 drug limit reached
+Validation modal:
+- 5 drug limit reached (the check button appears only from 2 selected drugs)
 
 Results: `InteractionResults` component shows pairs, severity, recommendations
 

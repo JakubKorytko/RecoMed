@@ -125,17 +125,6 @@ function InteractionCheckerPanel({
   };
 
   const handleCheckInteractions = async () => {
-    if (selectedDrugs.length < 2) {
-      showModal({
-        title: content('interactionChecker.selectMoreDrugs.title'),
-        message: content('interactionChecker.selectMoreDrugs.message'),
-        icon: 'medical',
-        iconColor: colors.primary[500],
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-
     setChecking(true);
     setInteractionCheckNotice(null);
     const selectedDrugPayload =

@@ -8,6 +8,7 @@ import {
   isPasswordResetEnabled,
   isRegistrationEnabled,
 } from '@src/utils/featureFlags';
+import LoadingSpinner from '@components/LoadingSpinner';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { getProfileCompletionRedirect } from './profileCompletionGuard';
@@ -154,7 +155,9 @@ function AuthGate() {
           styles.blocker,
           { backgroundColor: colors.background.primary },
         ]}
-      />
+      >
+        <LoadingSpinner fullScreen />
+      </View>
     );
   }
 

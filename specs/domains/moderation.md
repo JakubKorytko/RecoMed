@@ -34,7 +34,7 @@ Entry: Profile menu "Moderation panel" when `canAccessModerationPanel`.
 `UserManagementPanel` (right column when `canAccessRightColumn`):
 - Search: `user$searchPhysicians` with `userSearchQuery` (weak API)
 - `banUser` from screen: `user$banUser` durations `1w`, `2w`, `1m`, `3m`, `permanent`
-- Role changes when `canManageRoles` (`admin`)
+- Role changes when `canManageRoles` (`admin`): success or failure banner under the panel title, and the Role Change History list reloads after a successful change
 - `busyBanTargetId` prevents double-submit
 
 ## Verification requests
