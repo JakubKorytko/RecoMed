@@ -123,7 +123,7 @@ function OpenReportsContent({
                     />
                   </View>
                   {canBan && report.targetAuthorId ? (
-                    <View style={styles.roleButtonsRow}>
+                    <View style={styles.banBlock}>
                       <Text
                         style={[
                           styles.cardMeta,
@@ -132,40 +132,42 @@ function OpenReportsContent({
                       >
                         {content('moderation.banAuthorAfterRemove')}
                       </Text>
-                      {(['', ...values.banDuration] as const).map(
-                        (duration) => (
-                          <Button
-                            key={`ban-duration-${report.id}-${duration || 'none'}`}
-                            title={duration ? duration : 'none'}
-                            size="sm"
-                            variant="outline"
-                            style={
-                              (banDurationByReport[report.id] ?? '') ===
-                              duration
-                                ? {
-                                    borderColor: colors.primary[500],
-                                    backgroundColor: withAlpha(
-                                      colors.primary[500],
-                                      'soft',
-                                    ),
-                                  }
-                                : { borderColor: colors.border.default }
-                            }
-                            textStyle={
-                              (banDurationByReport[report.id] ?? '') ===
-                              duration
-                                ? { color: colors.primary[500] }
-                                : { color: colors.text.secondary }
-                            }
-                            onPress={() =>
-                              setBanDurationByReport((prev) => ({
-                                ...prev,
-                                [report.id]: duration,
-                              }))
-                            }
-                          />
-                        ),
-                      )}
+                      <View style={styles.roleButtonsRow}>
+                        {(['', ...values.banDuration] as const).map(
+                          (duration) => (
+                            <Button
+                              key={`ban-duration-${report.id}-${duration || 'none'}`}
+                              title={duration ? duration : 'none'}
+                              size="sm"
+                              variant="outline"
+                              style={
+                                (banDurationByReport[report.id] ?? '') ===
+                                duration
+                                  ? {
+                                      borderColor: colors.primary[500],
+                                      backgroundColor: withAlpha(
+                                        colors.primary[500],
+                                        'soft',
+                                      ),
+                                    }
+                                  : { borderColor: colors.border.default }
+                              }
+                              textStyle={
+                                (banDurationByReport[report.id] ?? '') ===
+                                duration
+                                  ? { color: colors.primary[500] }
+                                  : { color: colors.text.secondary }
+                              }
+                              onPress={() =>
+                                setBanDurationByReport((prev) => ({
+                                  ...prev,
+                                  [report.id]: duration,
+                                }))
+                              }
+                            />
+                          ),
+                        )}
+                      </View>
                     </View>
                   ) : null}
                 </Card>

@@ -59,6 +59,9 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
     color: Colors.text.secondary,
   },
+  banBlock: {
+    gap: Sizes.spacing.xs,
+  },
   roleButtonsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
