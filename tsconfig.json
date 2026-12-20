@@ -27,6 +27,9 @@
       "#app/*": [
         "./src/core/*"
       ],
+      "@assets/*": [
+        "./assets/*"
+      ],
     },
     "typeRoots": ["./node_modules/@types", "./types/root"],
     "types": ["node", "jest"]
