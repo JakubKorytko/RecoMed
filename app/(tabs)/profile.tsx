@@ -6,7 +6,6 @@ import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
 import { useModal } from '@src/context/ModalContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { shouldShowVerificationSection } from '@src/utils/featureFlags';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useAPI, callAPI, APIStatus } from '@api';
 import { useContent } from '@src/context/ContentContext';
@@ -15,7 +14,6 @@ import ProfileCompact from '#app/Profile/Compact';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
 import {
   createHandlePhotoUploadModal,
-  createHandleVerificationModal,
   createSignOutModal,
 } from '#app/Profile/Modals/helpers';
 import type { Language } from '@src/content/types';
@@ -37,7 +35,6 @@ function ProfileScreen() {
   const { showModal } = useModal();
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
-  const showExtendedProfile = shouldShowVerificationSection();
   const {
     value: stats,
     status: statsStatus,
@@ -100,21 +97,6 @@ function ProfileScreen() {
       ? profileUserStatus
       : currentUserStatus;
 
-  const handleVerification = () => {
-    if (!safeUser?.verificationStatus) {
-      return;
-    }
-
-    showModal(
-      createHandleVerificationModal({
-        showModal,
-        colors,
-        content,
-        verificationStatus: safeUser.verificationStatus,
-      }),
-    );
-  };
-
   const profileData: ProfileScreenData = {
     account: {
       user: safeUser,
@@ -128,7 +110,6 @@ function ProfileScreen() {
       onRetryStats: () => {
         void revalidateStats();
       },
-      showExtendedProfile,
     },
     settings: {
       selectedLanguage,
@@ -139,7 +120,6 @@ function ProfileScreen() {
     actions: {
       onEditAvatar: handleEditAvatar,
       onEditBio: handleEditBio,
-      onVerification: handleVerification,
       onSignOut: handleSignOut,
     },
     footer: content('profile.footer'),

@@ -1,5 +1,6 @@
 import React from 'react';
 import OpenReports from '#app/Moderation/OpenReports';
+import VerificationRequests from '#app/Moderation/VerificationRequests';
 import UserManagementPanel from '#app/Moderation/UserManagementPanel';
 import ModerationHistories from '#app/Moderation/ModerationHistories';
 import type { ModerationViewProps } from './types';
@@ -20,6 +21,7 @@ function ModerationCompact({
         banUser={banUser}
         busyBanTargetId={busyBan.targetId}
       />
+      <VerificationRequests />
       {permissions.canAccessRightColumn ? (
         <UserManagementPanel
           canBan={permissions.canBan}

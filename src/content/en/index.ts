@@ -17,6 +17,7 @@ import physician from './physician';
 import community from './community';
 import login from './login';
 import moderation from './moderation';
+import verification from './verification';
 import recommendations from './recommendations';
 import development from './development';
 import demo from './demo';
@@ -43,6 +44,7 @@ const en = {
   community,
   login,
   moderation,
+  verification,
   recommendations,
   development,
   demo,

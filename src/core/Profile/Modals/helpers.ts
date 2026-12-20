@@ -1,7 +1,4 @@
-import type {
-  CreateHandleVerificationModalArgs,
-  CreateSignOutModalArgs,
-} from '#app/Profile/Modals/types';
+import type { CreateSignOutModalArgs } from '#app/Profile/Modals/types';
 import type { ModalConfig } from '@src/context/types';
 import type { ThemeColors } from '@src/theme/colors';
 import type { ContentFunction } from '@src/content/types';
@@ -17,17 +14,6 @@ const createSignedOutModal = (
   buttons: [{ text: content('common.ok'), primary: true }],
 });
 
-const createDocumentsSubmittedModal = (
-  colors: ThemeColors,
-  content: ContentFunction,
-) => ({
-  title: content('profile.modals.documentsSubmitted'),
-  message: content('profile.modals.documentsSubmittedMessage'),
-  icon: 'checkmark-circle' as const,
-  iconColor: colors.success,
-  buttons: [{ text: content('common.ok'), primary: true }],
-});
-
 const createPhotoUpdatedModal = (
   colors: ThemeColors,
   content: ContentFunction,
@@ -37,24 +23,6 @@ const createPhotoUpdatedModal = (
   icon: 'checkmark-circle' as const,
   iconColor: colors.success,
   buttons: [{ text: content('common.ok'), primary: true }],
-});
-
-const createUpdateVerificationModal = (
-  showModal: (config: ModalConfig) => void,
-  colors: ThemeColors,
-  content: ContentFunction,
-) => ({
-  title: content('profile.modals.updateVerification'),
-  message: content('profile.modals.updateVerificationMessage'),
-  icon: 'document-text' as const,
-  buttons: [
-    {
-      text: content('profile.modals.uploadDocuments'),
-      primary: true,
-      onPress: () => showModal(createDocumentsSubmittedModal(colors, content)),
-    },
-    { text: content('common.cancel'), style: 'cancel' as const },
-  ],
 });
 
 const createHandlePhotoUploadModal = (
@@ -83,29 +51,6 @@ const createHandlePhotoUploadModal = (
   ],
 });
 
-const createHandleVerificationModal = ({
-  showModal,
-  colors,
-  content,
-  verificationStatus,
-}: CreateHandleVerificationModalArgs) => ({
-  title: content('profile.modals.verificationStatus'),
-  message: content(
-    'profile.modals.verificationStatusMessage',
-    verificationStatus,
-  ),
-  icon: 'shield-checkmark' as const,
-  iconColor: colors.success,
-  buttons: [
-    {
-      text: content('profile.modals.updateDocuments'),
-      onPress: () =>
-        showModal(createUpdateVerificationModal(showModal, colors, content)),
-    },
-    { text: content('common.ok'), primary: true },
-  ],
-});
-
 const createSignOutModal = ({
   showModal,
   colors,
@@ -131,10 +76,7 @@ const createSignOutModal = ({
 
 export {
   createSignedOutModal,
-  createDocumentsSubmittedModal,
   createPhotoUpdatedModal,
-  createUpdateVerificationModal,
   createHandlePhotoUploadModal,
-  createHandleVerificationModal,
   createSignOutModal,
 };

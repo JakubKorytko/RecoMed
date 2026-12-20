@@ -92,7 +92,6 @@ function ProfileWide({
                       currentUserRole={account.user.role}
                       onDarkModeToggle={settings.onDarkModeToggle}
                       onLanguageSelect={settings.onLanguageSelect}
-                      onVerification={actions.onVerification}
                       onSignOut={actions.onSignOut}
                       isWideLayout
                       showFooter={false}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import OpenReports from '#app/Moderation/OpenReports';
+import VerificationRequests from '#app/Moderation/VerificationRequests';
 import UserManagementPanel from '#app/Moderation/UserManagementPanel';
 import ModerationHistories from '#app/Moderation/ModerationHistories';
 import { useTheme } from '@src/context/ThemeContext';
@@ -38,6 +39,7 @@ function ModerationWide({
             busyBanTargetId={busyBan.targetId}
             isWideLayout={isWideLayout}
           />
+          <VerificationRequests isWideLayout={isWideLayout} />
         </View>
         {permissions.canAccessRightColumn ? (
           <View

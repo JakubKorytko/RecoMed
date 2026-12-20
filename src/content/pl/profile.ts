@@ -1,9 +1,6 @@
-import { merge, squash } from '@src/content/helpers';
-import { formatDateAndTime } from '@src/utils/formatters';
+import { squash } from '@src/content/helpers';
 import values from '@src/values';
 import { plural } from '@src/content/pl/helpers';
-import meta from './meta';
-import type { APITypes } from '@api';
 
 const { _ } = squash;
 
@@ -66,37 +63,15 @@ const profile = {
       `Język został ustawiony na ${lang}.`,
     signedOut: 'Wylogowano',
     signedOutMessage: 'Zostałeś pomyślnie wylogowany.',
-    documentsSubmitted: 'Dokumenty przesłane',
-    documentsSubmittedMessage: merge(
-      'Twoje dokumenty zostały przesłane do weryfikacji. Zostaniesz powiadomiony po zakończeniu procesu weryfikacji.',
-    ),
     photoUpdated: 'Zdjęcie zaktualizowane',
     photoUpdatedMessage:
       'Twoje zdjęcie profilowe zostało pomyślnie zaktualizowane.',
-    updateVerification: 'Aktualizuj weryfikację',
-    updateVerificationMessage:
-      'Prześlij nowe dokumenty weryfikacyjne, aby zaktualizować swoje dane.',
-    uploadDocuments: 'Prześlij dokumenty',
     changeProfilePhoto: 'Zmień zdjęcie profilowe',
     changeProfilePhotoMessage:
       'Wybierz, jak chcesz zaktualizować swoje zdjęcie',
     takePhoto: 'Zrób zdjęcie',
     chooseFromLibrary: 'Wybierz z biblioteki',
     removePhoto: 'Usuń zdjęcie',
-    verificationStatus: 'Status weryfikacji',
-    verificationStatusMessage: ({
-      date,
-      credentials,
-      institution,
-    }: APITypes.User.VerificationStatus) =>
-      squash(
-        'Twoje dane lekarza zostały zweryfikowane.',
-        _,
-        `Zweryfikowano: ${formatDateAndTime(date, 'date', meta.locale)}`,
-        `Kwalifikacje: ${credentials}`,
-        `Instytucja: ${institution}`,
-      ),
-    updateDocuments: 'Aktualizuj dokumenty',
     signOut: 'Wyloguj się',
     signOutMessage: 'Czy na pewno chcesz się wylogować?',
   },

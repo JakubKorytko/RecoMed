@@ -1,8 +1,5 @@
-import { merge, squash } from '@src/content/helpers';
-import { formatDateAndTime } from '@src/utils/formatters';
+import { squash } from '@src/content/helpers';
 import values from '@src/values';
-import meta from './meta';
-import type { APITypes } from '@api';
 
 const { _ } = squash;
 
@@ -62,35 +59,13 @@ const profile = {
       `Language has been set to ${lang}.`,
     signedOut: 'Signed Out',
     signedOutMessage: 'You have been signed out successfully.',
-    documentsSubmitted: 'Documents Submitted',
-    documentsSubmittedMessage: merge(
-      'Your documents have been submitted for review. You will be notified once verified.',
-    ),
     photoUpdated: 'Photo Updated',
     photoUpdatedMessage: 'Your profile photo has been updated successfully.',
-    updateVerification: 'Update Verification',
-    updateVerificationMessage:
-      'Upload new verification documents to update your credentials.',
-    uploadDocuments: 'Upload Documents',
     changeProfilePhoto: 'Change Profile Photo',
     changeProfilePhotoMessage: 'Choose how you want to update your photo',
     takePhoto: 'Take Photo',
     chooseFromLibrary: 'Choose from Library',
     removePhoto: 'Remove Photo',
-    verificationStatus: 'Verification Status',
-    verificationStatusMessage: ({
-      date,
-      credentials,
-      institution,
-    }: APITypes.User.VerificationStatus) =>
-      squash(
-        'Your physician credentials have been verified.',
-        _,
-        `Verified on: ${formatDateAndTime(date, 'date', meta.locale)}`,
-        `Credentials: ${credentials}`,
-        `Institution: ${institution}`,
-      ),
-    updateDocuments: 'Update Documents',
     signOut: 'Sign Out',
     signOutMessage: 'Are you sure you want to sign out?',
   },

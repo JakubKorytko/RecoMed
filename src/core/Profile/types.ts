@@ -10,7 +10,6 @@ export type ProfileScreenData = {
     statsStatus: APIStatusValue;
     onRetryStats: () => void;
     onRetry: () => void;
-    showExtendedProfile: boolean;
   };
   settings: {
     selectedLanguage: Language;
@@ -21,7 +20,6 @@ export type ProfileScreenData = {
   actions: {
     onEditAvatar: () => void;
     onEditBio: () => void;
-    onVerification: () => void;
     onSignOut: () => void;
   };
   footer: ReactNode;

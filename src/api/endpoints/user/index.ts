@@ -20,6 +20,9 @@ import type {
   UserCard,
   ActiveSession,
   PrivacySettings,
+  VerificationStatus,
+  VerificationRequest,
+  VerificationSubmission,
   UserBanEvent,
   UserRoleChangeEvent,
 } from './models';
@@ -40,6 +43,9 @@ const authRoutes = {
   getCurrentUser: '/users/current/',
   getActiveSessions: '/users/active_sessions/',
   privacy: '/users/privacy/',
+  verification: '/users/verification/',
+  verificationRequests: '/users/verification_requests/',
+  reviewVerification: '/users/:userId/review_verification/',
   updateProfile: '/users/update_profile/',
   completeProfile: '/users/complete_profile/',
   profileStatus: '/users/profile_status/',
@@ -109,6 +115,18 @@ const authApi = Auth({
   }>(),
 
   $getActiveSessions: routes.getActiveSessions.get<ActiveSession[]>(),
+
+  $getVerification: routes.verification.get<VerificationStatus>(),
+  $submitVerification: routes.verification.post<
+    VerificationSubmission,
+    VerificationStatus
+  >(),
+  $getVerificationRequests:
+    routes.verificationRequests.get<VerificationRequest[]>(),
+  $reviewVerification: routes.reviewVerification.post<
+    { decision: 'approve' | 'reject'; reason?: string },
+    VerificationStatus
+  >(),
 
   $getPrivacy: routes.privacy.get<PrivacySettings>(),
   $updatePrivacy: routes.privacy.patch<

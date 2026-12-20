@@ -6,7 +6,6 @@ type ProfileMenuProps = {
   currentUserRole?: APITypes.User.UserRole;
   onDarkModeToggle: () => void;
   onLanguageSelect: () => void;
-  onVerification: () => void;
   onSignOut: () => void;
   isWideLayout?: boolean;
   showFooter?: boolean;

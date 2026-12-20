@@ -8,7 +8,8 @@ import MenuItem from '#app/Profile/MenuItem';
 import DevSettings from '#app/Development/DevSettings';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { isDemo, shouldShowVerificationSection } from '@src/utils/featureFlags';
+import { isDemo } from '@src/utils/featureFlags';
+import { useAPI } from '@api';
 import { canAccessModerationPanel } from '@src/utils/moderationAccess';
 import values from '@src/values';
 import styles from './styles';
@@ -19,7 +20,6 @@ function ProfileMenuCompact({
   currentUserRole,
   onDarkModeToggle,
   onLanguageSelect,
-  onVerification,
   onSignOut,
   showFooter = true,
 }: ProfileMenuProps) {
@@ -28,7 +28,9 @@ function ProfileMenuCompact({
   const { content, contentGroup } = useContent();
   const menuLabels = contentGroup('profile.menuItems');
   const sectionLabels = contentGroup('profile.sections');
-  const showVerificationSection = shouldShowVerificationSection();
+  const { value: verification } = useAPI('user$getVerification', {
+    placeholder: { status: 'none' },
+  });
   const isReviewer = canAccessModerationPanel(currentUserRole);
 
   return (
@@ -44,14 +46,12 @@ function ProfileMenuCompact({
             label={menuLabels.editProfile}
             onPress={() => router.push('/settings/edit-profile')}
           />
-          {showVerificationSection ? (
-            <MenuItem
-              icon="shield-checkmark-outline"
-              label={menuLabels.verification}
-              value={content('profile.verified')}
-              onPress={onVerification}
-            />
-          ) : null}
+          <MenuItem
+            icon="shield-checkmark-outline"
+            label={menuLabels.verification}
+            value={content(`verification.status.${verification.status}`)}
+            onPress={() => router.push('/settings/verification')}
+          />
           <MenuItem
             icon="lock-closed-outline"
             label={menuLabels.privacyAndSecurity}
