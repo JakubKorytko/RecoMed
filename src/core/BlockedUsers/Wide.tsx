@@ -1,17 +1,15 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import { useTheme } from '@src/context/ThemeContext';
-import { useContent } from '@src/context/ContentContext';
-import withAlpha from '@src/theme/withAlpha';
 import BlockedRow from './BlockedRow';
+import CountHeader from './CountHeader';
 import EmptyState from './EmptyState';
 import styles from './styles';
 import type { BlockedUsersViewProps } from './types';
 
 function BlockedUsersWide({ blockedUsers, onUnblock }: BlockedUsersViewProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
 
   return (
     <ScrollView
@@ -21,21 +19,7 @@ function BlockedUsersWide({ blockedUsers, onUnblock }: BlockedUsersViewProps) {
       showsVerticalScrollIndicator
     >
       <View style={styles.wideColumn}>
-        <View style={styles.wideHeader}>
-          <Text style={[styles.wideTitle, { color: colors.text.primary }]}>
-            {content('profile.menuItems.blockedUsers')}
-          </Text>
-          <View
-            style={[
-              styles.countBadge,
-              { backgroundColor: withAlpha(colors.primary[500], 'subtle') },
-            ]}
-          >
-            <Text style={[styles.countText, { color: colors.primary[500] }]}>
-              {blockedUsers.length}
-            </Text>
-          </View>
-        </View>
+        <CountHeader count={blockedUsers.length} />
 
         {blockedUsers.length === 0 ? (
           <EmptyState />
