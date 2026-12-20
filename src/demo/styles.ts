@@ -87,10 +87,6 @@ const styles = StyleSheet.create({
     padding: Sizes.spacing.xl,
     gap: Sizes.spacing.lg,
   },
-  textLeft: {
-    ...Typography.body.md,
-    textAlign: 'left',
-  },
 });
 
 export default styles;

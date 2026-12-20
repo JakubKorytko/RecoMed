@@ -80,20 +80,11 @@ function DemoResetPassword() {
         />
         {question ? (
           <>
-            {question.question ? (
-              <Text style={[styles.textLeft, { color: colors.text.primary }]}>
-                {question.question}
-              </Text>
-            ) : null}
-            {question.hint ? (
-              <Text style={[styles.textLeft, { color: colors.text.tertiary }]}>
-                {content('demo.hint', question.hint)}
-              </Text>
-            ) : null}
             <FormField
-              label={content(
-                question.question ? 'demo.answer' : 'demo.recoveryCode',
-              )}
+              label={question.question ?? content('demo.recoveryCode')}
+              hint={
+                question.hint ? content('demo.hint', question.hint) : undefined
+              }
               value={secret}
               onChangeText={setSecret}
               autoCapitalize="none"
