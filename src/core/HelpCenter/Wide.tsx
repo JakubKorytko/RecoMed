@@ -50,16 +50,15 @@ function HelpCenterWide({
             setOpenFAQ={faq.setOpenIndex}
             searchQuery={search.query}
           />
+          <InfoBanner
+            variant="error"
+            title={emergency.title}
+            message={emergency.message}
+            actionLabel={emergency.callLabel}
+            onAction={actions.callEmergency}
+          />
         </View>
       </View>
-      <InfoBanner
-        containerStyle={styles.wideEmergency}
-        variant="error"
-        title={emergency.title}
-        message={emergency.message}
-        actionLabel={emergency.callLabel}
-        onAction={actions.callEmergency}
-      />
     </View>
   );
 }

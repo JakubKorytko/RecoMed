@@ -35,7 +35,6 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     gap: Sizes.spacing.xl,
   },
-  wideEmergency: { marginTop: Sizes.spacing.xl },
   faqCard: { padding: 0, overflow: 'hidden' },
   noResults: {
     ...Typography.body.md,

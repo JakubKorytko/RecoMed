@@ -37,6 +37,17 @@ const styles = StyleSheet.create({
   listContent: {
     flexGrow: 1,
   },
+  pageColumn: {
+    flex: 1,
+    minHeight: 0,
+    width: '100%',
+    maxWidth: 760,
+    alignSelf: 'center',
+    marginVertical: Sizes.spacing.lg,
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    overflow: 'hidden',
+  },
   separator: {
     height: 1,
     backgroundColor: Colors.border.default,

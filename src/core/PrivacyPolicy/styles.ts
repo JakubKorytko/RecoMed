@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   wideLayout: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     alignItems: 'stretch',
     gap: Sizes.spacing.xl,
     flex: 1,
@@ -42,10 +42,15 @@ const styles = StyleSheet.create({
   wideMainScrollContent: {
     paddingBottom: Sizes.spacing.lg,
   },
+  wideTop: {
+    gap: Sizes.spacing.lg,
+    marginBottom: Sizes.spacing.lg,
+  },
   wideMain: {
-    flex: 1,
+    width: '100%',
     minWidth: 0,
-    maxWidth: 900,
+    maxWidth: 880,
+    alignSelf: 'center',
   },
   lastUpdated: {
     flexDirection: 'row',
@@ -56,6 +61,10 @@ const styles = StyleSheet.create({
   lastUpdatedText: {
     ...Typography.body.sm,
     color: Colors.text.tertiary,
+  },
+  sidebarDivider: {
+    height: 1,
+    marginVertical: Sizes.spacing.lg,
   },
   introCard: {
     marginBottom: Sizes.spacing.lg,

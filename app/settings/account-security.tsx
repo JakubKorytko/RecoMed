@@ -1,7 +1,5 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import fonts from '@src/theme/fonts';
+import { StyleSheet, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
@@ -10,7 +8,6 @@ import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import Card from '@components/Card';
 import Sizes from '@src/theme/sizes';
 import ChangePasswordCard from '#app/AccountSecurity/ChangePasswordCard';
 import DeleteAccountCard from '#app/AccountSecurity/DeleteAccountCard';
@@ -35,77 +32,20 @@ function AccountSecurityScreen() {
     >
       <Header title={content('common.accountSecurity')} showBack />
       {isWide ? (
-        <View style={styles.widePage}>
-          <View style={styles.wideBody}>
-            <View style={styles.wideLayout}>
-              <View style={styles.wideSidebar}>
-                <Card
-                  style={[
-                    styles.summaryCard,
-                    { backgroundColor: colors.background.secondary },
-                  ]}
-                >
-                  <View style={styles.summaryHeader}>
-                    <Ionicons
-                      name="shield-checkmark-outline"
-                      size={24}
-                      color={colors.primary[500]}
-                    />
-                    <Text
-                      style={[
-                        styles.summaryTitle,
-                        { color: colors.text.primary },
-                      ]}
-                    >
-                      {content('common.accountSecurity')}
-                    </Text>
-                  </View>
-                  <Text
-                    style={[
-                      styles.summaryText,
-                      { color: colors.text.secondary },
-                    ]}
-                  >
-                    {content('privacyAndSecurity.changePasswordDescription')}
-                  </Text>
-                  <View style={styles.summaryList}>
-                    <Text
-                      style={[
-                        styles.summaryItem,
-                        { color: colors.text.tertiary },
-                      ]}
-                    >
-                      {content('privacyAndSecurity.changePassword')}
-                    </Text>
-                    <Text
-                      style={[
-                        styles.summaryItem,
-                        { color: colors.text.tertiary },
-                      ]}
-                    >
-                      {content('privacyAndSecurity.deleteAccount')}
-                    </Text>
-                  </View>
-                </Card>
-              </View>
-
-              <ScrollView
-                style={styles.wideMainScroll}
-                contentContainerStyle={styles.wideMainScrollContent}
-                keyboardShouldPersistTaps="handled"
-              >
-                <View style={styles.wideMain}>
-                  <ChangePasswordCard
-                    clearAuthAndGoLogin={clearAuthAndGoLogin}
-                  />
-                  <DeleteAccountCard
-                    clearAuthAndGoLogin={clearAuthAndGoLogin}
-                  />
-                </View>
-              </ScrollView>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={[styles.scrollContent, styles.wideContent]}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View style={styles.wideRow}>
+            <View style={styles.wideCell}>
+              <ChangePasswordCard clearAuthAndGoLogin={clearAuthAndGoLogin} />
+            </View>
+            <View style={styles.wideCell}>
+              <DeleteAccountCard clearAuthAndGoLogin={clearAuthAndGoLogin} />
             </View>
           </View>
-        </View>
+        </ScrollView>
       ) : (
         <ScrollView
           style={styles.scrollView}
@@ -131,60 +71,19 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.lg,
     paddingBottom: Sizes.spacing.xl,
   },
-  widePage: {
-    flex: 1,
-  },
-  wideBody: {
-    flex: 1,
-    paddingHorizontal: Sizes.spacing.lg,
-    paddingTop: Sizes.spacing.lg,
-  },
-  wideLayout: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: Sizes.spacing.xl,
-    minHeight: 0,
-    alignItems: 'stretch',
-  },
-  wideSidebar: {
-    flexBasis: 340,
-    flexShrink: 0,
-    flexGrow: 0,
-    alignSelf: 'flex-start',
-  },
-  summaryCard: {
-    gap: Sizes.spacing.md,
-  },
-  summaryHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Sizes.spacing.sm,
-  },
-  summaryTitle: {
-    fontSize: 18,
-    fontFamily: fonts.bold,
-  },
-  summaryText: {
-    lineHeight: 20,
-  },
-  summaryList: {
-    gap: Sizes.spacing.xs,
-  },
-  summaryItem: {
-    fontSize: 13,
-  },
-  wideMainScroll: {
-    flex: 1,
-    minHeight: 0,
-    alignSelf: 'stretch',
-  },
-  wideMainScrollContent: {
-    paddingBottom: Sizes.spacing.xl,
-  },
-  wideMain: {
-    maxWidth: 760,
+  wideContent: {
     width: '100%',
+    maxWidth: 1040,
+    alignSelf: 'center',
+  },
+  wideRow: {
+    flexDirection: 'row',
     gap: Sizes.spacing.lg,
+    alignItems: 'flex-start',
+  },
+  wideCell: {
+    flex: 1,
+    minWidth: 0,
   },
 });
 

@@ -8,6 +8,9 @@ const styles = StyleSheet.create({
   scrollContent: {
     padding: Sizes.spacing.lg,
     paddingBottom: Sizes.spacing.xxxl,
+    width: '100%',
+    maxWidth: 760,
+    alignSelf: 'center',
   },
   section: { marginBottom: Sizes.spacing.lg },
   sectionTitle: {

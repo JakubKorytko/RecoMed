@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import FlatList from '@components/FlatList';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import EmptyState from './EmptyState';
 import styles from './styles';
 import type { BlockedUsersViewProps } from './types';
 
@@ -19,11 +20,7 @@ function BlockedUsersCompact({
       data={blockedUsers}
       keyExtractor={(item) => String(item.id)}
       contentContainerStyle={styles.compactListContent}
-      ListEmptyComponent={
-        <Text style={styles.emptyText}>
-          {content('profile.menuItems.blockedUsers')}
-        </Text>
-      }
+      ListEmptyComponent={<EmptyState />}
       renderItem={({ item }) => (
         <View style={[styles.compactRow, { borderColor: colors.neutral[300] }]}>
           <Text style={[styles.compactName, { color: colors.text.primary }]}>

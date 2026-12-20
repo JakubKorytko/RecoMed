@@ -1,10 +1,12 @@
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import ScrollView from '@components/ScrollView';
-import Card from '@components/Card';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import withAlpha from '@src/theme/withAlpha';
+import EmptyState from './EmptyState';
 import styles from './styles';
 import type { BlockedUsersViewProps } from './types';
 
@@ -13,90 +15,91 @@ function BlockedUsersWide({ blockedUsers, onUnblock }: BlockedUsersViewProps) {
   const { content } = useContent();
 
   return (
-    <View style={styles.widePage}>
-      <View style={styles.wideBody}>
-        <View style={styles.wideLayout}>
-          <View style={styles.wideSidebar}>
-            <Card
-              style={[
-                styles.summaryCard,
-                { backgroundColor: colors.background.secondary },
-              ]}
-            >
-              <View style={styles.summaryHeader}>
-                <Ionicons
-                  name="lock-open-outline"
-                  size={24}
-                  color={colors.primary[500]}
-                />
-                <Text
-                  style={[styles.summaryTitle, { color: colors.text.primary }]}
-                >
-                  {content('profile.menuItems.blockedUsers')}
-                </Text>
-              </View>
-              <Text
-                style={[styles.summaryMetric, { color: colors.text.tertiary }]}
-              >
-                {blockedUsers.length}
-              </Text>
-            </Card>
-          </View>
-
-          <ScrollView
-            style={styles.wideMainScroll}
-            contentContainerStyle={styles.wideMainScrollContent}
-            scrollBarPadding={16}
-            showsVerticalScrollIndicator={true}
+    <ScrollView
+      style={styles.widePage}
+      contentContainerStyle={styles.wideContent}
+      scrollBarPadding={16}
+      showsVerticalScrollIndicator
+    >
+      <View style={styles.wideColumn}>
+        <View style={styles.wideHeader}>
+          <Text style={[styles.wideTitle, { color: colors.text.primary }]}>
+            {content('profile.menuItems.blockedUsers')}
+          </Text>
+          <View
+            style={[
+              styles.countBadge,
+              { backgroundColor: withAlpha(colors.primary[500], 'subtle') },
+            ]}
           >
-            {blockedUsers.length === 0 ? (
-              <Text
-                style={[styles.emptyText, { color: colors.text.secondary }]}
-              >
-                {content('profile.menuItems.blockedUsers')}
-              </Text>
-            ) : (
-              <View style={styles.blockedGrid}>
-                {blockedUsers.map((item) => (
-                  <View
-                    key={item.id}
-                    style={[
-                      styles.blockedCard,
-                      {
-                        backgroundColor: colors.background.secondary,
-                        borderColor: colors.border.default,
-                      },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.blockedName,
-                        { color: colors.text.primary },
-                      ]}
-                    >
-                      {item.name}
-                    </Text>
-                    <TouchableOpacity
-                      onPress={() => onUnblock(item.id)}
-                      style={styles.unblockButton}
-                    >
-                      <Ionicons
-                        name="lock-open-outline"
-                        size={16}
-                        color={colors.primary[500]}
-                      />
-                      <Text style={{ color: colors.primary[500] }}>
-                        {content('physician.blockUser.unblock')}
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                ))}
-              </View>
-            )}
-          </ScrollView>
+            <Text style={[styles.countText, { color: colors.primary[500] }]}>
+              {blockedUsers.length}
+            </Text>
+          </View>
         </View>
+
+        {blockedUsers.length === 0 ? (
+          <EmptyState />
+        ) : (
+          <View
+            style={[
+              styles.list,
+              {
+                backgroundColor: colors.background.secondary,
+                borderColor: colors.border.default,
+              },
+            ]}
+          >
+            {blockedUsers.map((item, index) => (
+              <View
+                key={item.id}
+                style={[
+                  styles.row,
+                  index > 0 && { borderTopColor: colors.border.default },
+                  index > 0 && styles.rowDivider,
+                ]}
+              >
+                <View
+                  style={[
+                    styles.avatar,
+                    { backgroundColor: colors.primary[600] },
+                  ]}
+                >
+                  <Text style={styles.avatarText}>
+                    {item.name.slice(0, 1).toUpperCase()}
+                  </Text>
+                </View>
+                <Text style={[styles.name, { color: colors.text.primary }]}>
+                  {item.name}
+                </Text>
+                <Interactive
+                  onPress={() => onUnblock(item.id)}
+                  hoverStyle={{
+                    backgroundColor: withAlpha(colors.primary[500], 'soft'),
+                  }}
+                  style={[
+                    styles.unblockButton,
+                    {
+                      borderColor: colors.primary[500],
+                      backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+                    },
+                  ]}
+                >
+                  <Ionicons
+                    name="lock-open-outline"
+                    size={16}
+                    color={colors.primary[500]}
+                  />
+                  <Text style={{ color: colors.primary[500] }}>
+                    {content('physician.blockUser.unblock')}
+                  </Text>
+                </Interactive>
+              </View>
+            ))}
+          </View>
+        )}
       </View>
-    </View>
+    </ScrollView>
   );
 }
 

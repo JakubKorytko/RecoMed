@@ -143,59 +143,67 @@ function NotificationsContent({
         />
       )}
 
-      <UnreadBanner
-        unreadCount={unreadCount}
-        onMarkAllRead={() => {
-          void handleMarkAllRead();
-        }}
-      />
-
-      <ApiStatusView
-        status={notificationsStatus}
-        placeholderItemStyle={{ minHeight: 96, borderRadius: 0 }}
-        placeholderCount={5}
-        viewStyle={styles.listWrapper}
+      <View
+        style={
+          !embedded && isWide
+            ? [styles.pageColumn, { borderColor: colors.border.default }]
+            : styles.listWrapper
+        }
       >
-        <FlatList
-          style={styles.listWrapper}
-          showsVerticalScrollIndicator={isWide}
-          data={notifications}
-          keyExtractor={(item) => item.id.toString()}
-          renderItem={({ item }) => (
-            <NotificationItem
-              notification={item}
-              onPress={(notification) => {
-                void handleNotificationPress(notification);
-              }}
-            />
-          )}
-          contentContainerStyle={styles.listContent}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={() => {
-                void onRefresh();
-              }}
-              tintColor={colors.primary[500]}
-            />
-          }
-          ListEmptyComponent={
-            <EmptyState
-              icon="notifications-off-outline"
-              title={content('notifications.emptyTitle')}
-              description={content('notifications.emptyDescription')}
-            />
-          }
-          ItemSeparatorComponent={() => (
-            <View
-              style={[
-                styles.separator,
-                { backgroundColor: colors.border.default },
-              ]}
-            />
-          )}
+        <UnreadBanner
+          unreadCount={unreadCount}
+          onMarkAllRead={() => {
+            void handleMarkAllRead();
+          }}
         />
-      </ApiStatusView>
+
+        <ApiStatusView
+          status={notificationsStatus}
+          placeholderItemStyle={{ minHeight: 96, borderRadius: 0 }}
+          placeholderCount={5}
+          viewStyle={styles.listWrapper}
+        >
+          <FlatList
+            style={styles.listWrapper}
+            showsVerticalScrollIndicator={isWide}
+            data={notifications}
+            keyExtractor={(item) => item.id.toString()}
+            renderItem={({ item }) => (
+              <NotificationItem
+                notification={item}
+                onPress={(notification) => {
+                  void handleNotificationPress(notification);
+                }}
+              />
+            )}
+            contentContainerStyle={styles.listContent}
+            refreshControl={
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={() => {
+                  void onRefresh();
+                }}
+                tintColor={colors.primary[500]}
+              />
+            }
+            ListEmptyComponent={
+              <EmptyState
+                icon="notifications-off-outline"
+                title={content('notifications.emptyTitle')}
+                description={content('notifications.emptyDescription')}
+              />
+            }
+            ItemSeparatorComponent={() => (
+              <View
+                style={[
+                  styles.separator,
+                  { backgroundColor: colors.border.default },
+                ]}
+              />
+            )}
+          />
+        </ApiStatusView>
+      </View>
     </View>
   );
 }

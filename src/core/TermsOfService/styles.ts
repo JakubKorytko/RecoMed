@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   wideLayout: {
-    flexDirection: 'row',
+    flexDirection: 'column',
     gap: Sizes.spacing.xl,
     alignItems: 'stretch',
     flex: 1,
@@ -43,10 +43,15 @@ const styles = StyleSheet.create({
   wideMainScrollContent: {
     paddingBottom: Sizes.spacing.xxxl,
   },
+  wideTop: {
+    gap: Sizes.spacing.lg,
+    marginBottom: Sizes.spacing.lg,
+  },
   wideMain: {
-    flex: 1,
+    width: '100%',
     minWidth: 0,
-    maxWidth: 920,
+    maxWidth: 880,
+    alignSelf: 'center',
   },
   lastUpdated: {
     flexDirection: 'row',
@@ -70,6 +75,14 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
     color: Colors.text.secondary,
     lineHeight: 22,
+  },
+  sidebarCard: {
+    borderWidth: 1,
+  },
+  sidebarRow: {
+    borderTopWidth: 1,
+    marginTop: Sizes.spacing.lg,
+    paddingTop: Sizes.spacing.lg,
   },
   warningCard: {
     marginBottom: Sizes.spacing.lg,
@@ -96,7 +109,7 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.lg,
   },
   termsSection: {
-    marginBottom: Sizes.spacing.xl,
+    paddingVertical: Sizes.spacing.lg,
   },
   termsTitleRow: {
     flexDirection: 'row',
@@ -134,11 +147,13 @@ const styles = StyleSheet.create({
     borderColor: withAlpha(Colors.success, 'strong'),
     borderWidth: 1,
   },
+  agreementIcon: {
+    marginBottom: Sizes.spacing.xs,
+  },
   agreementText: {
     ...Typography.body.md,
     color: Colors.text.secondary,
-    textAlign: 'center',
-    marginTop: Sizes.spacing.md,
+    marginTop: 0,
     lineHeight: 22,
   },
   contactSection: {

@@ -7,7 +7,6 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import values from '@src/values';
 import { shouldShowBoldStatements } from '@src/utils/featureFlags';
-import withAlpha from '@src/theme/withAlpha';
 import PolicySection from './PolicySection';
 import styles from './styles';
 
@@ -22,80 +21,6 @@ function PrivacyPolicyWide() {
     >
       <View style={styles.wideBody}>
         <View style={styles.wideLayout}>
-          <View style={styles.wideSidebar}>
-            <View style={styles.lastUpdated}>
-              <Ionicons
-                name="time-outline"
-                size={16}
-                color={colors.text.tertiary}
-              />
-              <Text
-                style={[
-                  styles.lastUpdatedText,
-                  { color: colors.text.tertiary },
-                ]}
-              >
-                {content('privacyAndPolicy.lastUpdated')}
-              </Text>
-            </View>
-
-            <Card
-              style={[
-                styles.introCard,
-                {
-                  backgroundColor: withAlpha(colors.primary[500], 'subtle'),
-                  borderColor: withAlpha(colors.primary[500], 'medium'),
-                },
-              ]}
-            >
-              <Text
-                style={[styles.introText, { color: colors.text.secondary }]}
-              >
-                {content('privacyAndPolicy.introduction')}
-              </Text>
-            </Card>
-
-            <Card
-              style={[
-                styles.contactCard,
-                { backgroundColor: colors.background.secondary },
-              ]}
-            >
-              <View style={styles.contactHeader}>
-                <Ionicons
-                  name="mail-outline"
-                  size={24}
-                  color={colors.primary[500]}
-                />
-                <Text
-                  style={[styles.contactTitle, { color: colors.text.primary }]}
-                >
-                  {content('privacyAndPolicy.contactTitle')}
-                </Text>
-              </View>
-              <Text
-                style={[styles.contactText, { color: colors.text.secondary }]}
-              >
-                {content('privacyAndPolicy.contactText')}
-              </Text>
-              <View style={styles.contactInfo}>
-                <Text
-                  style={[styles.contactLink, { color: colors.primary[500] }]}
-                >
-                  {values.email.support}
-                </Text>
-                <Text
-                  style={[
-                    styles.contactAddress,
-                    { color: colors.text.tertiary },
-                  ]}
-                >
-                  {content('privacyAndPolicy.contactAddress')}
-                </Text>
-              </View>
-            </Card>
-          </View>
-
           <ScrollView
             style={styles.wideMainScroll}
             scrollBarPadding={16}
@@ -107,6 +32,87 @@ function PrivacyPolicyWide() {
             contentContainerStyle={styles.wideMainScrollContent}
           >
             <View style={styles.wideMain}>
+              <View style={styles.wideTop}>
+                <View style={styles.lastUpdated}>
+                  <Ionicons
+                    name="time-outline"
+                    size={16}
+                    color={colors.text.tertiary}
+                  />
+                  <Text
+                    style={[
+                      styles.lastUpdatedText,
+                      { color: colors.text.tertiary },
+                    ]}
+                  >
+                    {content('privacyAndPolicy.lastUpdated')}
+                  </Text>
+                </View>
+
+                <Card
+                  style={[
+                    styles.introCard,
+                    {
+                      backgroundColor: colors.background.secondary,
+                      borderColor: colors.border.default,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={[styles.introText, { color: colors.text.secondary }]}
+                  >
+                    {content('privacyAndPolicy.introduction')}
+                  </Text>
+                  <View
+                    style={[
+                      styles.sidebarDivider,
+                      { backgroundColor: colors.border.default },
+                    ]}
+                  />
+                  <View style={styles.contactHeader}>
+                    <Ionicons
+                      name="mail-outline"
+                      size={24}
+                      color={colors.primary[500]}
+                    />
+                    <Text
+                      style={[
+                        styles.contactTitle,
+                        { color: colors.text.primary },
+                      ]}
+                    >
+                      {content('privacyAndPolicy.contactTitle')}
+                    </Text>
+                  </View>
+                  <Text
+                    style={[
+                      styles.contactText,
+                      { color: colors.text.secondary },
+                    ]}
+                  >
+                    {content('privacyAndPolicy.contactText')}
+                  </Text>
+                  <View style={styles.contactInfo}>
+                    <Text
+                      style={[
+                        styles.contactLink,
+                        { color: colors.primary[500] },
+                      ]}
+                    >
+                      {values.email.support}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.contactAddress,
+                        { color: colors.text.tertiary },
+                      ]}
+                    >
+                      {content('privacyAndPolicy.contactAddress')}
+                    </Text>
+                  </View>
+                </Card>
+              </View>
+
               <PolicySection
                 icon="finger-print-outline"
                 title={sectionTitles.informationWeCollect}

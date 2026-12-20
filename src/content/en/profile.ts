@@ -21,6 +21,11 @@ const profile = {
     preferences: 'Preferences',
     support: 'Support',
   },
+  blockedUsersEmpty: {
+    title: 'No blocked users',
+    message:
+      'People you block will show up here. You can unblock them at any time.',
+  },
   menuItems: {
     editProfile: 'Edit Profile',
     verification: 'Verification',

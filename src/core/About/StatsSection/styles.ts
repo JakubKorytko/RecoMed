@@ -16,7 +16,10 @@ const styles = StyleSheet.create({
   },
   item: {
     flex: 1,
+    flexBasis: 0,
+    minWidth: 0,
     alignItems: 'center',
+    paddingHorizontal: Sizes.spacing.sm,
   },
   value: {
     ...Typography.headline.md,
@@ -31,10 +34,12 @@ const styles = StyleSheet.create({
     ...Typography.body.sm,
     color: Colors.text.tertiary,
     marginTop: 4,
+    textAlign: 'center',
   },
   divider: {
     width: 1,
     height: '80%',
+    alignSelf: 'center',
     backgroundColor: Colors.border.default,
   },
 });

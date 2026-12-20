@@ -25,6 +25,11 @@ const profile = {
     preferences: 'Preferencje',
     support: 'Wsparcie',
   },
+  blockedUsersEmpty: {
+    title: 'Brak zablokowanych użytkowników',
+    message:
+      'Osoby, które zablokujesz, pojawią się tutaj. Możesz je odblokować w każdej chwili.',
+  },
   menuItems: {
     editProfile: 'Edytuj profil',
     verification: 'Weryfikacja',
