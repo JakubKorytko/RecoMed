@@ -17,6 +17,7 @@ type PasswordResetConfirmRequest = {
 
 type DeleteAccountRequest = {
   password: string;
+  secret?: string;
 };
 
 export type {
