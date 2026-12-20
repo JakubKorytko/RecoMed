@@ -81,7 +81,6 @@ const interactionChecker = {
     painRelief: 'Leki przeciwbólowe',
     diabetes: 'Cukrzyca',
     mentalHealth: 'Zdrowie psychiczne',
-    respiratory: 'Choroby układu oddechowego',
     gastrointestinal: 'Żołądkowo-jelitowe',
   },
   searchResults: {

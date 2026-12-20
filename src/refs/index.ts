@@ -101,7 +101,6 @@ const refs = {
       'painRelief',
       'diabetes',
       'mentalHealth',
-      'respiratory',
       'gastrointestinal',
     ),
     severity: ref('mild', 'moderate', 'severe'),

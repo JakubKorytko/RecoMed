@@ -50,8 +50,8 @@ const CATEGORY_KEYS = [
     colorKey: 'neurology',
   },
   {
-    key: refs.drug.category.respiratory,
-    icon: 'cloud-outline',
+    key: refs.drug.category.gastrointestinal,
+    icon: 'nutrition-outline',
     colorKey: 'internal',
   },
 ] as const;

@@ -46,7 +46,7 @@ const drugLookup = {
     painRelief: 'Pain Relief',
     diabetes: 'Diabetes',
     mentalHealth: 'Mental Health',
-    respiratory: 'Respiratory',
+    gastrointestinal: 'Gastrointestinal',
   },
   share: {
     successTitle: 'Drug Info Shared',

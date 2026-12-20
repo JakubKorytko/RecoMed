@@ -46,7 +46,7 @@ const drugLookup = {
     painRelief: 'Leki przeciwbólowe',
     diabetes: 'Cukrzyca',
     mentalHealth: 'Zdrowie psychiczne',
-    respiratory: 'Choroby układu oddechowego',
+    gastrointestinal: 'Żołądkowo-jelitowe',
   },
   share: {
     successTitle: 'Informacja o leku udostępniona',
