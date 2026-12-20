@@ -9,7 +9,7 @@ const faq = {
       answer: merge(
         'Tap the "+" button on the Cases tab or use the "New Case" quick action on the Home screen.',
         'Fill in the patient details (de-identified), symptoms, and any relevant medical images.',
-        'Your case will be visible to other verified physicians.',
+        'Your case will be visible to other signed-in physicians.',
       ),
     },
     howIsMyDataProtected: {

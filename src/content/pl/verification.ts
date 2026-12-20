@@ -42,6 +42,8 @@ const verification = {
     credentials: (value: string) => `Uprawnienia: ${value}`,
     note: (value: string) => `Notatka: ${value}`,
     reason: 'Powód (wymagany przy odrzuceniu)',
+    reviewFailed:
+      'Decyzja nie została zapisana. Zgłoszenie mogło się zmienić, więc odświeżyliśmy listę.',
     approve: 'Zatwierdź',
     reject: 'Odrzuć',
   },

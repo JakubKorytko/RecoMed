@@ -40,8 +40,8 @@ const chat = {
   attachmentTooLarge: 'Pliki mogą mieć do 10 MB.',
   attachmentWrongType:
     'Można wysyłać tylko obrazy JPEG, PNG, GIF, WebP oraz pliki PDF.',
-  attachmentSendFailed:
-    'Plik nie został wysłany. Mógł zostać odrzucony przez kontrolę bezpieczeństwa. Spróbuj innego pliku.',
+  sendFailed:
+    'Wiadomość nie została wysłana. Druga osoba mogła wyłączyć wiadomości albo jedna z Was zablokowała drugą. Plik mógł też zostać odrzucony przez kontrolę bezpieczeństwa.',
   dropToAttach: 'Upuść plik, aby go dodać',
   actionFailedTitle: 'Akcja nieudana',
   actionFailedMessage: 'Nie udało się wykonać tej akcji. Spróbuj ponownie.',

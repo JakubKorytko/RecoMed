@@ -22,7 +22,7 @@ const normalizeMessage = (
     content: message.content,
     status: message.status,
     createdAt,
-    attachments: message.attachments,
+    ...(message.attachments ? { attachments: message.attachments } : {}),
     isOwn: Boolean(isOwn),
   };
 };

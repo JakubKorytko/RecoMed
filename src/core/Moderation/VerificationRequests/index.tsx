@@ -5,10 +5,12 @@ import Button from '@components/Button';
 import Card from '@components/Card';
 import FormField from '@components/FormField';
 import { APIStatus, callAPI, useAPI } from '@api';
+import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
+import type { APITypes } from '@api';
 
 function VerificationRequests({
   isWideLayout = false,
@@ -17,6 +19,7 @@ function VerificationRequests({
 }) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { showModal } = useModal();
   const {
     value: requests,
     status,
@@ -25,17 +28,28 @@ function VerificationRequests({
   const [reasons, setReasons] = useState<Record<number, string>>({});
   const [busyId, setBusyId] = useState<number | null>(null);
 
-  const review = async (userId: number, decision: 'approve' | 'reject') => {
+  const review = async (
+    request: APITypes.User.VerificationRequest,
+    decision: 'approve' | 'reject',
+  ) => {
     if (busyId !== null) return;
+    const { userId, submittedAt } = request;
     setBusyId(userId);
     const result = await callAPI('user$reviewVerification', {
       params: { userId: userId.toString() },
-      body: { decision, reason: (reasons[userId] ?? '').trim() },
+      body: { decision, reason: (reasons[userId] ?? '').trim(), submittedAt },
     });
     setBusyId(null);
-    if (result.status === APIStatus.success) {
-      await refresh();
+    if (result.status !== APIStatus.success) {
+      showModal({
+        title: content('chat.actionFailedTitle'),
+        message: content('verification.moderation.reviewFailed'),
+        icon: 'alert-circle-outline',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
     }
+    await refresh();
   };
 
   return (
@@ -108,7 +122,7 @@ function VerificationRequests({
                   <Button
                     title={content('verification.moderation.approve')}
                     onPress={() => {
-                      void review(request.userId, 'approve');
+                      void review(request, 'approve');
                     }}
                     disabled={isBusy}
                     loading={isBusy}
@@ -122,7 +136,7 @@ function VerificationRequests({
                     }}
                     textStyle={{ color: colors.error }}
                     onPress={() => {
-                      void review(request.userId, 'reject');
+                      void review(request, 'reject');
                     }}
                     disabled={!reason.trim() || isBusy}
                   />

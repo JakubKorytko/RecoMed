@@ -28,6 +28,7 @@ function ChatComposer({
   onAttach,
   onChangeMessage,
   onSend,
+  onRestore,
 }: ChatComposerProps) {
   const { colors } = useTheme();
   const { content } = useContent();
@@ -102,10 +103,11 @@ function ChatComposer({
           params,
           body: { content: tempMessage.content },
         });
-    if (!sentMessage && attachment) {
+    if (!sentMessage) {
+      onRestore(tempMessage.content, attachment);
       showModal({
         title: content('chat.actionFailedTitle'),
-        message: content('chat.attachmentSendFailed'),
+        message: content('chat.sendFailed'),
         icon: 'alert-circle-outline',
         iconColor: colors.error,
         buttons: [{ text: content('common.ok'), primary: true }],

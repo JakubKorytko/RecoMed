@@ -42,6 +42,8 @@ const verification = {
     credentials: (value: string) => `Credentials: ${value}`,
     note: (value: string) => `Note: ${value}`,
     reason: 'Reason (required to reject)',
+    reviewFailed:
+      'The decision was not saved. The request may have changed, so the list was reloaded.',
     approve: 'Approve',
     reject: 'Reject',
   },

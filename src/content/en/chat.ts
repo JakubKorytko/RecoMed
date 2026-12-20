@@ -39,8 +39,8 @@ const chat = {
   attachmentTooLarge: 'Files can be up to 10 MB.',
   attachmentWrongType:
     'Only JPEG, PNG, GIF, WebP images and PDF files can be sent.',
-  attachmentSendFailed:
-    'The file was not sent. It may have been rejected by the security check. Try another file.',
+  sendFailed:
+    'The message was not sent. The other person may have messages turned off, or one of you blocked the other. A file may also have been rejected by the security check.',
   dropToAttach: 'Drop a file to attach it',
   actionFailedTitle: 'Action Failed',
   actionFailedMessage: 'We could not complete this action. Please try again.',

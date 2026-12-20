@@ -127,7 +127,7 @@ const authApi = Auth({
   $getVerificationRequests:
     routes.verificationRequests.get<VerificationRequest[]>(),
   $reviewVerification: routes.reviewVerification.post<
-    { decision: 'approve' | 'reject'; reason?: string },
+    { decision: 'approve' | 'reject'; reason?: string; submittedAt: string },
     VerificationStatus
   >(),
 

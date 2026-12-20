@@ -185,6 +185,10 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
             sending={sending}
             onAttach={handleAttachment}
             onChangeMessage={setNewMessage}
+            onRestore={(text, file) => {
+              setNewMessage(text);
+              setAttachment(file);
+            }}
             onSend={handleSend}
           />
         </StickyKeyboardFooter>

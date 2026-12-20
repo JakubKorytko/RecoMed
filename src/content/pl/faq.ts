@@ -9,7 +9,7 @@ const faq = {
       answer: merge(
         'Kliknij przycisk "+" w zakładce "Przypadki" lub użyj szybkiego działania "Nowy przypadek" na ekranie głównym.',
         'Wypełnij informacje o pacjencie (dane zanonimizowane), objawy oraz ewentualne istotne obrazy medyczne.',
-        'Twój przypadek będzie widoczny dla innych zweryfikowanych lekarzy.',
+        'Twój przypadek będzie widoczny dla innych zalogowanych lekarzy.',
       ),
     },
     howIsMyDataProtected: {

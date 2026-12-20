@@ -20,6 +20,7 @@ type ChatComposerProps = {
   sending: boolean;
   onAttach: () => void;
   onChangeMessage: (value: string) => void;
+  onRestore: (message: string, attachment: ChatFile | null) => void;
   onSend: (
     tempMessage: APITypes.Messages.Message,
     sendMessage: SendMessageMethod,
