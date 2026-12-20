@@ -21,6 +21,9 @@ const styles = StyleSheet.create({
   },
   contentWide: {
     maxWidth: 760,
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    padding: Sizes.spacing.xl,
   },
   saveActionRowWide: {
     marginTop: Sizes.spacing.xl,

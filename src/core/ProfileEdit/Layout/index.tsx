@@ -43,7 +43,16 @@ function ProfileEditLayout({
         keyboardShouldPersistTaps="handled"
         scrollBarPadding={16}
       >
-        <View style={[styles.content, isWide ? styles.contentWide : null]}>
+        <View
+          style={[
+            styles.content,
+            isWide ? styles.contentWide : null,
+            isWide && {
+              backgroundColor: colors.background.secondary,
+              borderColor: colors.border.default,
+            },
+          ]}
+        >
           {children}
           {isWide && showWideSaveAction ? (
             <View style={styles.saveActionRowWide}>
