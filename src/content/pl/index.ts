@@ -18,6 +18,7 @@ import community from './community';
 import login from './login';
 import moderation from './moderation';
 import verification from './verification';
+import savedPosts from './savedPosts';
 import recommendations from './recommendations';
 import development from './development';
 import demo from './demo';
@@ -45,6 +46,7 @@ const pl = {
   login,
   moderation,
   verification,
+  savedPosts,
   recommendations,
   development,
   demo,

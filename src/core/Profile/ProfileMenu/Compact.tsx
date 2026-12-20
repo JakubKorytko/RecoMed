@@ -53,6 +53,11 @@ function ProfileMenuCompact({
             onPress={() => router.push('/settings/verification')}
           />
           <MenuItem
+            icon="bookmark-outline"
+            label={menuLabels.savedPosts}
+            onPress={() => router.push('/settings/saved-posts')}
+          />
+          <MenuItem
             icon="lock-closed-outline"
             label={menuLabels.privacyAndSecurity}
             onPress={() => router.push('/settings/privacy-security')}

@@ -8,6 +8,7 @@ export type { default as UserModerationListItem } from './UserModerationListItem
 export type { default as UserCard } from './UserCard.model';
 export type { default as ActiveSession } from './ActiveSession.model';
 export type { default as PrivacySettings } from './PrivacySettings.model';
+export type { default as SavedPost } from './SavedPost.model';
 export type { default as UserStats } from './UserStats.model';
 export type {
   default as VerificationStatus,

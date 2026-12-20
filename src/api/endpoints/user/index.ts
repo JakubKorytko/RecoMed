@@ -20,6 +20,7 @@ import type {
   UserCard,
   ActiveSession,
   PrivacySettings,
+  SavedPost,
   VerificationStatus,
   VerificationRequest,
   VerificationSubmission,
@@ -43,6 +44,8 @@ const authRoutes = {
   getCurrentUser: '/users/current/',
   getActiveSessions: '/users/active_sessions/',
   privacy: '/users/privacy/',
+  savedPosts: '/users/saved/',
+  savedPost: '/users/saved/:targetType/:targetId/',
   verification: '/users/verification/',
   verificationRequests: '/users/verification_requests/',
   reviewVerification: '/users/:userId/review_verification/',
@@ -127,6 +130,10 @@ const authApi = Auth({
     { decision: 'approve' | 'reject'; reason?: string },
     VerificationStatus
   >(),
+
+  $getSavedPosts: routes.savedPosts.get<SavedPost[]>(),
+  $savePost: routes.savedPost.post<undefined, { saved: boolean }>(),
+  $unsavePost: routes.savedPost.delete<undefined, { saved: boolean }>(),
 
   $getPrivacy: routes.privacy.get<PrivacySettings>(),
   $updatePrivacy: routes.privacy.patch<

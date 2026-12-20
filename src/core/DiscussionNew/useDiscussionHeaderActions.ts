@@ -5,7 +5,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { APIStatus, callAPI, APISessionCache } from '@api';
-import { shouldShowSavePostAction } from '@src/utils/featureFlags';
+import useSavedPost from '#app/SavedPosts/useSavedPost';
 import type { UseDiscussionHeaderActions } from '#app/DiscussionNew/types';
 import type { HeaderAction } from '@components/Header/types';
 import type { ModalButton } from '@components/CustomModal/types';
@@ -20,16 +20,10 @@ function useDiscussionHeaderActions({
   const { colors } = useTheme();
   const { content } = useContent();
   const { showModal } = useModal();
-
-  const handleBookmark = () => {
-    showModal({
-      title: content('common.comingSoonTitle'),
-      message: content('common.comingSoonMessage'),
-      icon: 'bookmark-outline',
-      iconColor: colors.primary[500],
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
+  const { isSaved, toggleSaved } = useSavedPost({
+    targetType: 'discussion',
+    targetId: id,
+  });
 
   const handleShare = async () => {
     if (!discussion) return;
@@ -58,9 +52,12 @@ function useDiscussionHeaderActions({
 
   const headerActions: HeaderAction[] = [];
 
-  if (shouldShowSavePostAction()) {
-    headerActions.push({ icon: 'bookmark-outline', onPress: handleBookmark });
-  }
+  headerActions.push({
+    icon: isSaved ? 'bookmark' : 'bookmark-outline',
+    onPress: () => {
+      void toggleSaved();
+    },
+  });
 
   headerActions.push({
     icon: 'share-outline',

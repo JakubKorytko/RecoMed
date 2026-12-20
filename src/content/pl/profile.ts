@@ -30,6 +30,7 @@ const profile = {
   menuItems: {
     editProfile: 'Edytuj profil',
     verification: 'Weryfikacja',
+    savedPosts: 'Zapisane posty',
     privacyAndSecurity: 'Prywatność i bezpieczeństwo',
     blockedUsers: 'Zablokowani użytkownicy',
     changePassword: 'Zmień hasło',

@@ -5,7 +5,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { APIStatus, callAPI, APISessionCache } from '@api';
-import { shouldShowSavePostAction } from '@src/utils/featureFlags';
+import useSavedPost from '#app/SavedPosts/useSavedPost';
 import type { UseCaseHeaderActions } from '#app/CaseNew/types';
 import type { HeaderAction } from '@components/Header/types';
 
@@ -19,16 +19,10 @@ function useCaseHeaderActions({
   const { content } = useContent();
   const { showModal } = useModal();
   const { currentUser } = useDataBank();
-
-  const handleSave = () => {
-    showModal({
-      title: content('common.comingSoonTitle'),
-      message: content('common.comingSoonMessage'),
-      icon: 'bookmark-outline',
-      iconColor: colors.warning,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
+  const { isSaved, toggleSaved } = useSavedPost({
+    targetType: 'case',
+    targetId: id,
+  });
 
   const handleShare = async () => {
     if (!caseData) return;
@@ -53,9 +47,12 @@ function useCaseHeaderActions({
   };
 
   const actions: HeaderAction[] = [];
-  if (shouldShowSavePostAction()) {
-    actions.push({ icon: 'bookmark-outline', onPress: handleSave });
-  }
+  actions.push({
+    icon: isSaved ? 'bookmark' : 'bookmark-outline',
+    onPress: () => {
+      void toggleSaved();
+    },
+  });
   actions.push({
     icon: 'share-outline',
     onPress: () => {

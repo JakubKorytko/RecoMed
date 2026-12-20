@@ -26,6 +26,7 @@ const profile = {
   menuItems: {
     editProfile: 'Edit Profile',
     verification: 'Verification',
+    savedPosts: 'Saved posts',
     privacyAndSecurity: 'Privacy & Security',
     blockedUsers: 'Blocked Users',
     changePassword: 'Change Password',
