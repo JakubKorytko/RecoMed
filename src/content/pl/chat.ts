@@ -17,18 +17,6 @@ const chat = {
     document: 'Dokument',
     caseReference: 'Odnośnik do przypadku',
   },
-  call: {
-    title: 'Rozpocznij rozmowę',
-    message: (name: string) =>
-      `Czy chcesz zadzwonić do ${name || 'tego lekarza'}?`,
-    voiceCall: 'Rozmowa głosowa',
-    videoCall: 'Rozmowa wideo',
-    calling: 'Dzwonienie...',
-    connecting: (name: string) => `Łączenie z ${name}...`,
-    startingVideoCall: (name: string) =>
-      `Rozpoczynanie rozmowy wideo z ${name}...`,
-    endCall: 'Zakończ rozmowę',
-  },
   options: {
     title: 'Opcje czatu',
     message: 'Co chcesz zrobić?',

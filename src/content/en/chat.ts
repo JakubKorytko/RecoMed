@@ -16,17 +16,6 @@ const chat = {
     document: 'Document',
     caseReference: 'Case Reference',
   },
-  call: {
-    title: 'Start Call',
-    message: (name: string) =>
-      `Would you like to call ${name || 'this physician'}?`,
-    voiceCall: 'Voice Call',
-    videoCall: 'Video Call',
-    calling: 'Calling...',
-    connecting: (name: string) => `Connecting to ${name}...`,
-    startingVideoCall: (name: string) => `Starting video call with ${name}...`,
-    endCall: 'End Call',
-  },
   options: {
     title: 'Chat Options',
     message: 'What would you like to do?',
