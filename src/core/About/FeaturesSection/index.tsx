@@ -4,7 +4,6 @@ import { Text, View } from 'react-native';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { FeatureItem } from '#app/About/FeaturesSection/types';
@@ -41,14 +40,6 @@ function FeaturesSection({ grid = false }: { grid?: boolean }) {
       ...features.aiPoweredInsights,
     },
   ];
-
-  if (shouldShowBoldStatements('hipaa')) {
-    featureItems.push({
-      icon: 'shield-checkmark' as const,
-      color: colors.success,
-      ...features.hipaaCompliant,
-    });
-  }
 
   return (
     <View style={styles.section}>

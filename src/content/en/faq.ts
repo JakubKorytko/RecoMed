@@ -1,12 +1,5 @@
 import { merge } from '@src/content/helpers';
 import values from '@src/values';
-import {
-  shouldShowBoldStatements,
-  shouldShowPrivacySecurityPage,
-  shouldShowVerificationSection,
-} from '@src/utils/featureFlags';
-
-const { guard, ifElse } = merge;
 
 const faq = {
   title: 'Frequently Asked Questions',
@@ -22,28 +15,16 @@ const faq = {
     howIsMyDataProtected: {
       question: 'How is my data protected?',
       answer: merge(
-        guard(
-          merge(
-            `${values.appName} uses end-to-end encryption for all communications,`,
-            'AES-256 encryption for stored data and maintains HIPAA-compliant infrastructure.',
-          ),
-          shouldShowBoldStatements('hipaa'),
-        ),
-        'We never sell your data and regularly conduct security audits.',
+        'Passwords are stored hashed, access is checked on every request and sign-in attempts are rate limited.',
+        'Messages are not end-to-end encrypted, so do not share identifiable patient information.',
+        `${values.appName} does not sell your data.`,
       ),
     },
     howToGetVerifiedAsAPhysician: {
       question: 'How to get verified as a physician?',
-      answer: ifElse(
-        merge(
-          'During signup, provide your medical license number, NPI, and institution details.',
-          "Our team verifies credentials within 24-48 hours. You'll receive an email once verified.",
-        ),
-        merge(
-          'Currently, the verification process is not fully implemented.',
-          'While there may be some cases where particular people are verified due to direct contact, it is planned to make it widely available.',
-        ),
-        shouldShowVerificationSection(),
+      answer: merge(
+        'Open Profile > Verification and send your institution, credentials and license number.',
+        'A moderator reviews the request and approves or rejects it, and you can see the result on the same page.',
       ),
     },
     canIUseRecoMedForOfficialMedicalAdvice: {
@@ -70,19 +51,14 @@ const faq = {
     howToDeleteMyAccount: {
       question: 'How do I delete my account?',
       answer: merge(
-        ifElse(
-          'Go to Profile > Privacy & Security > Delete Account.',
-          'Go to Profile > Delete Account and fill out the form.',
-          shouldShowPrivacySecurityPage(),
-        ),
-        'Note that this action is permanent and will remove all your cases, discussions, and messages.',
+        'Go to Profile > Privacy & Security > Delete Account.',
+        'This is permanent: your personal details are removed, and what you posted stays under the name "Deleted user".',
       ),
     },
     canIUseRecoMedOffline: {
       question: `Can I use ${values.appName} offline?`,
       answer: merge(
         `${values.appName} requires an internet connection to function.`,
-        'However, previously viewed content may be cached and available for a limited time offline.',
       ),
     },
   },

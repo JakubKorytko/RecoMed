@@ -1,6 +1,5 @@
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
-import { shouldShowBoldStatements } from '@src/utils/featureFlags';
 import type { LegalSectionData } from '@components/LegalDocument/types';
 
 function usePolicySections(): LegalSectionData[] {
@@ -30,15 +29,13 @@ function usePolicySections(): LegalSectionData[] {
       title: titles.informationSharing,
       content: content('privacyAndPolicy.informationSharing'),
     },
-    shouldShowBoldStatements('dataSecurity')
-      ? {
-          id: 'dataSecurity',
-          icon: 'shield-checkmark-outline',
-          color: colors.success,
-          title: titles.dataSecurity,
-          content: content('privacyAndPolicy.dataSecurity'),
-        }
-      : null,
+    {
+      id: 'dataSecurity',
+      icon: 'shield-checkmark-outline',
+      color: colors.success,
+      title: titles.dataSecurity,
+      content: content('privacyAndPolicy.dataSecurity'),
+    },
     {
       id: 'yourRights',
       icon: 'person-outline',

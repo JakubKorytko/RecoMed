@@ -1,6 +1,6 @@
 import { merge, squash } from '@src/content/helpers';
 import values from '@src/values';
-import { shouldShowBoldStatements } from '@src/utils/featureFlags';
+import { isDemo } from '@src/utils/featureFlags';
 
 const { _, guard } = squash;
 
@@ -17,7 +17,6 @@ const termsOfService = {
         _,
         '• Być licencjonowanym pracownikiem ochrony zdrowia.',
         '• Podawać prawdziwe i dokładne informacje o swoich kwalifikacjach.',
-        '• Ukończyć proces weryfikacji konta.',
         '• Mieć co najmniej 18 lat.',
         '• Posiadać uprawnienia do wykonywania zawodu lekarza w swojej jurysdykcji.',
         _,
@@ -51,14 +50,11 @@ const termsOfService = {
       ),
     },
     patientPrivacyAndHIPAA: {
-      title: merge(
-        'Prywatność pacjenta',
-        guard('& HIPAA', shouldShowBoldStatements('hipaa')),
-      ),
+      title: 'Prywatność pacjenta',
       body: squash(
         'Prywatność pacjenta i zgodność:',
         _,
-        '• Przestrzegaj obowiązujących przepisów o ochronie prywatności pacjenta (np. HIPAA tam, gdzie mają zastosowanie).',
+        '• Przestrzegaj obowiązujących przepisów o ochronie prywatności pacjenta.',
         '• Nie udostępniaj danych pacjenta bez odpowiednich uprawnień.',
         '• Anonimizuj wszystkie dane pacjenta zawarte w przypadkach.',
         '• Wykorzystuj przypadki wyłącznie do celów edukacyjnych, jeżeli to ma zastosowanie.',
@@ -119,10 +115,9 @@ const termsOfService = {
         'Zmiany w Regulaminie:',
         _,
         '• Możemy aktualizować Regulamin w dowolnym momencie.',
-        '• O poważnych zmianach powiadomimy użytkowników.',
+        '• Nowa wersja jest publikowana na tej stronie.',
         '• Kontynuowanie korzystania z usługi po zmianach oznacza akceptację zaktualizowanego Regulaminu.',
         '• Jeśli nie zgadzasz się ze zmianami, możesz zaprzestać korzystania z usługi.',
-        '• Poprzednie wersje Regulaminu są dostępne na żądanie.',
       ),
     },
   },
@@ -130,6 +125,10 @@ const termsOfService = {
   introduction: merge(
     `Korzystając z ${values.appName}, wyrażasz zgodę na niniejszy Regulamin usługi.`,
     'Przeczytaj go uważnie przed rozpoczęciem korzystania z naszej platformy.',
+    guard(
+      'To publiczne demo z przykładowymi danymi: ten regulamin jest przykładowym tekstem i nie stanowi umowy.',
+      isDemo(),
+    ),
   ),
   warningTitle: 'Ważne informacje',
   warningText: merge(

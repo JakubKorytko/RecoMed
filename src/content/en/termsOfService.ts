@@ -1,6 +1,6 @@
 import { squash, merge } from '@src/content/helpers';
 import values from '@src/values';
-import { shouldShowBoldStatements } from '@src/utils/featureFlags';
+import { isDemo } from '@src/utils/featureFlags';
 
 const { _, guard } = squash;
 
@@ -17,7 +17,6 @@ const termsOfService = {
         _,
         '• Be a licensed healthcare professional',
         '• Provide accurate credential information',
-        '• Complete our verification process',
         '• Be at least 18 years of age',
         '• Have legal authority to practice medicine',
         _,
@@ -51,12 +50,9 @@ const termsOfService = {
       ),
     },
     patientPrivacyAndHIPAA: {
-      title: merge(
-        'Patient Privacy',
-        guard('& HIPAA', shouldShowBoldStatements('hipaa')),
-      ),
+      title: 'Patient Privacy',
       body: squash(
-        'You must comply with HIPAA and all applicable privacy laws:',
+        'You must comply with all applicable privacy laws:',
         _,
         '• Never share Protected Health Information (PHI)',
         '• De-identify all patient information in cases',
@@ -117,10 +113,9 @@ const termsOfService = {
       body: squash(
         'We may update these Terms at any time:',
         _,
-        '• We will notify you of material changes',
+        '• The new version is published on this page',
         '• Continued use constitutes acceptance',
         '• You may terminate if you disagree with changes',
-        '• Previous versions available upon request',
       ),
     },
   },
@@ -128,6 +123,10 @@ const termsOfService = {
   introduction: merge(
     `By accessing or using ${values.appName}, you agree to be bound by these Terms of Service.`,
     'Please read them carefully before using our platform.',
+    guard(
+      'This is a public demo with sample data: these terms are a sample text and do not form an agreement.',
+      isDemo(),
+    ),
   ),
   warningTitle: 'Important Notice',
   warningText: merge(

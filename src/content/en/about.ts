@@ -36,10 +36,6 @@ const about = {
       title: 'AI-Powered Insights',
       description: 'Get intelligent recommendations using advanced AI',
     },
-    hipaaCompliant: {
-      title: 'HIPAA Compliant',
-      description: 'Enterprise-grade security for patient data protection',
-    },
   },
   stats: {
     physicians: 'Physicians',

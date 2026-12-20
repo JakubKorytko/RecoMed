@@ -40,11 +40,6 @@ const about = {
       description:
         'Korzystaj z inteligentnych rekomendacji generowanych przez zaawansowaną sztuczną inteligencję',
     },
-    hipaaCompliant: {
-      title: 'Zgodność z HIPAA',
-      description:
-        'Bezpieczeństwo klasy enterprise w zakresie ochrony danych pacjentów',
-    },
   },
   stats: {
     physicians: 'Lekarzy',
