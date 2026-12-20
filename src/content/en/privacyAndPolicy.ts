@@ -14,7 +14,7 @@ const privacyAndPolicy = {
     'This Privacy Policy explains what data the app stores, how it is used and who can see it.',
     guard(
       merge(
-        'This is a public demo: every visit gets a private sandbox filled with sample data, which is deleted after 24 hours without use.',
+        'This is a public demo: every visit gets a private sandbox filled with sample data, which is deleted after 2 hours without use, or 6 hours after it was created at the latest.',
         'Do not enter real personal or patient data. This text is a sample and not a legal agreement.',
       ),
       isDemo(),
@@ -93,7 +93,7 @@ const privacyAndPolicy = {
     _,
     'While your account exists, we keep your data.',
     guard(
-      'In this demo, every sandbox and all of its data is deleted after 24 hours without use.',
+      'In this demo, every sandbox and all of its data is deleted after 2 hours without use, or 6 hours after it was created at the latest.',
       isDemo(),
     ),
   ),

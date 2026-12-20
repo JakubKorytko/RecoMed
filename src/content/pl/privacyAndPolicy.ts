@@ -14,7 +14,7 @@ const privacyAndPolicy = {
     'Ta Polityka prywatności wyjaśnia, jakie dane przechowuje aplikacja, do czego służą i kto może je zobaczyć.',
     guard(
       merge(
-        'To publiczne demo: każda wizyta dostaje prywatną piaskownicę z przykładowymi danymi, usuwaną po 24 godzinach bez użycia.',
+        'To publiczne demo: każda wizyta dostaje prywatną piaskownicę z przykładowymi danymi, usuwaną po 2 godzinach bez użycia, a najpóźniej po 6 godzinach od utworzenia.',
         'Nie wpisuj prawdziwych danych osobowych ani danych pacjentów. Ten tekst jest przykładem, a nie umową prawną.',
       ),
       isDemo(),
@@ -93,7 +93,7 @@ const privacyAndPolicy = {
     _,
     'Dopóki konto istnieje, przechowujemy Twoje dane.',
     guard(
-      'W tym demo każda piaskownica i wszystkie jej dane są usuwane po 24 godzinach bez użycia.',
+      'W tym demo każda piaskownica i wszystkie jej dane są usuwane po 2 godzinach bez użycia, a najpóźniej po 6 godzinach od utworzenia.',
       isDemo(),
     ),
   ),
