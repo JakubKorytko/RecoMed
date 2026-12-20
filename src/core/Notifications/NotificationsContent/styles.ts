@@ -38,7 +38,8 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   pageColumn: {
-    flex: 1,
+    flexGrow: 0,
+    flexShrink: 1,
     minHeight: 0,
     width: '100%',
     maxWidth: 760,

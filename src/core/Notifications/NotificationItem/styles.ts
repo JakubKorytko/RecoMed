@@ -9,6 +9,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     padding: Sizes.spacing.lg,
+    borderLeftWidth: 3,
+    borderLeftColor: 'transparent',
     backgroundColor: Colors.background.primary,
   },
   iconContainer: {

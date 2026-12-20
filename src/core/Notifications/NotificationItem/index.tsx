@@ -31,12 +31,18 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
 
   return (
     <Interactive
-      hoverStyle={{ backgroundColor: colors.background.card }}
+      hoverStyle={{
+        backgroundColor: notification.isRead
+          ? colors.background.secondary
+          : withAlpha(colors.primary[500], 'soft'),
+      }}
+      pressedScale={1}
       style={[
         styles.item,
         { backgroundColor: colors.background.primary },
         !notification.isRead && {
-          backgroundColor: colors.background.secondary,
+          backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          borderLeftColor: colors.primary[500],
         },
       ]}
       onPress={() => onPress(notification)}
