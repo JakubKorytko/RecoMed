@@ -33,7 +33,7 @@ Do not log tokens, tickets, or clinical content in production.
 
 | Issue | Check |
 |-------|--------|
-| Wrong API host | `.env` `EXPO_PUBLIC_API_BASE_URL`, [docs/connecting-to-backend.md](../../docs/connecting-to-backend.md) |
+| Wrong API host | `.env` `EXPO_PUBLIC_API_BASE_URL`, [docs/connecting-to-backend.md](../docs/connecting-to-backend.md) |
 | Stale list after mutation | Session cache; try logout or dev cache debug |
 | Socket silent | Backend realtime + Redis; [09-realtime.md](09-realtime.md) |
 | Web target | Browser network tab for REST |

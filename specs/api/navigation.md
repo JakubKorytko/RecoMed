@@ -50,7 +50,7 @@ Configured in `app/_layout.tsx` (`headerShown: false`, mostly `slide_from_right`
 
 ## Auth routing
 
-Handled by **AuthGate** - see [06-authentication.md](06-authentication.md) (public routes, profile completion, token retry). `AuthenticatedShell` only shows nav when user load succeeded and path is not auth.
+Handled by **AuthGate** - see [06-authentication.md](../06-authentication.md) (public routes, profile completion, token retry). `AuthenticatedShell` only shows nav when user load succeeded and path is not auth.
 
 ## useAppRouter
 
