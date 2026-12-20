@@ -9,6 +9,7 @@ import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { APIStatus, callAPI, useAPI } from '@api';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
@@ -25,6 +26,7 @@ function RecommendationsScreen() {
   const { id } = useLocalSearchParams<URLParamsWithID>();
   const router = useAppRouter();
   const { colors } = useTheme();
+  const { isWide } = useResponsiveLayout();
   const { content, language } = useContent();
   const { showModal } = useModal();
   const { currentUser } = useDataBank();
@@ -152,41 +154,48 @@ function RecommendationsScreen() {
               </View>
             ) : null}
 
-            <RecommendationsList
-              caseData={caseData}
-              startOverride={startOverride}
-              canManage={canManage}
-              recommendations={recommendations}
-              overrideTargetId={draftCard.overrideTargetId}
-              refreshAll={refreshAll}
-              clearDraftEditor={clearDraftEditor}
-              id={id}
-            />
-
-            {canManage ? (
-              <RecommendationsManager
-                recommendations={recommendations}
-                draftCard={draftCard}
-                setDraftCard={setDraftCard}
-                id={id}
-                refreshAll={refreshAll}
-                clearDraftEditor={clearDraftEditor}
-                notifyFailure={notifyFailure}
-                reviewEvents={reviewEvents}
-                setDraftCardY={setDraftCardY}
-              />
-            ) : (
-              <View
-                style={[
-                  styles.card,
-                  { backgroundColor: colors.background.secondary },
-                ]}
-              >
-                <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                  {content('recommendations.readonlyMode')}
-                </Text>
+            <View style={isWide ? styles.wideRow : null}>
+              <View style={isWide ? styles.wideMainCol : null}>
+                <RecommendationsList
+                  caseData={caseData}
+                  startOverride={startOverride}
+                  canManage={canManage}
+                  recommendations={recommendations}
+                  overrideTargetId={draftCard.overrideTargetId}
+                  refreshAll={refreshAll}
+                  clearDraftEditor={clearDraftEditor}
+                  id={id}
+                />
               </View>
-            )}
+              <View style={isWide ? styles.wideSideCol : null}>
+                {canManage ? (
+                  <RecommendationsManager
+                    recommendations={recommendations}
+                    draftCard={draftCard}
+                    setDraftCard={setDraftCard}
+                    id={id}
+                    refreshAll={refreshAll}
+                    clearDraftEditor={clearDraftEditor}
+                    notifyFailure={notifyFailure}
+                    reviewEvents={reviewEvents}
+                    setDraftCardY={setDraftCardY}
+                  />
+                ) : (
+                  <View
+                    style={[
+                      styles.card,
+                      { backgroundColor: colors.background.secondary },
+                    ]}
+                  >
+                    <Text
+                      style={[styles.meta, { color: colors.text.secondary }]}
+                    >
+                      {content('recommendations.readonlyMode')}
+                    </Text>
+                  </View>
+                )}
+              </View>
+            </View>
           </ApiStatusView>
         </View>
       </ScrollView>
@@ -202,9 +211,16 @@ const styles = StyleSheet.create({
   },
   contentInner: {
     width: '100%',
-    maxWidth: 860,
+    maxWidth: 1240,
     alignSelf: 'center',
   },
+  wideRow: {
+    flexDirection: 'row',
+    gap: Sizes.spacing.lg,
+    alignItems: 'flex-start',
+  },
+  wideMainCol: { flex: 1.35, minWidth: 0 },
+  wideSideCol: { flex: 1, minWidth: 0 },
   generatingCard: {
     borderRadius: Sizes.borderRadius.lg,
     padding: Sizes.spacing.md,
