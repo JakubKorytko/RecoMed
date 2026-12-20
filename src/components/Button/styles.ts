@@ -1,9 +1,14 @@
 import { StyleSheet } from 'react-native';
 import fonts from '@src/theme/fonts';
+import withAlpha from '@src/theme/withAlpha';
 import Sizes from '@src/theme/sizes';
 import type { TextStyle, ViewStyle } from 'react-native';
 import type { SizeVariants } from '@src/theme/types';
-import type { ButtonVariantStyleArgs } from '@components/Button/types';
+import type {
+  ButtonProps,
+  ButtonVariantStyleArgs,
+} from '@components/Button/types';
+import type { ThemeColors } from '@src/theme/colors';
 
 const buttonSizes = {
   sm: {
@@ -43,6 +48,25 @@ const styles = StyleSheet.create({
     marginRight: Sizes.spacing.sm,
   },
 });
+
+type HoverBackgroundArgs = {
+  variant: ButtonProps['variant'];
+  colors: ThemeColors;
+  borderColor: ViewStyle['borderColor'];
+};
+
+const getHoverBackground = ({
+  variant,
+  colors,
+  borderColor,
+}: HoverBackgroundArgs) => {
+  const outlineTint =
+    borderColor ?? (variant === 'outline' ? colors.primary[500] : null);
+  if (typeof outlineTint === 'string') return withAlpha(outlineTint, 'soft');
+  if (variant === 'ghost') return withAlpha(colors.primary[500], 'subtle');
+  if (variant === 'secondary') return colors.secondary[400];
+  return colors.primary[400];
+};
 
 const getVariantStyles = ({
   disabled,
@@ -89,4 +113,4 @@ const getVariantStyles = ({
 };
 
 export default styles;
-export { buttonSizes, getVariantStyles };
+export { buttonSizes, getHoverBackground, getVariantStyles };

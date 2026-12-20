@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Platform, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import Interactive from '@components/Interactive';
-import withAlpha from '@src/theme/withAlpha';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { demoErrorMessage, enterDemo } from './session';
+import getRoleLook from './roleLook';
 import styles from './styles';
 import type { DemoRole } from './session';
 
@@ -64,44 +64,24 @@ function DemoButtons() {
 
   return (
     <View style={styles.group}>
-      {roles.map((role) => (
-        <Interactive
-          key={role}
-          style={[
-            styles.button,
-            {
-              borderColor:
-                role === 'doctor' ? colors.primary[500] : colors.border.default,
-              backgroundColor:
-                role === 'doctor'
-                  ? withAlpha(colors.primary[500], 'subtle')
-                  : 'transparent',
-            },
-          ]}
-          hoverStyle={{
-            backgroundColor:
-              role === 'doctor'
-                ? withAlpha(colors.primary[500], 'soft')
-                : colors.background.card,
-          }}
-          disabled={busy}
-          onPress={() => {
-            void enterAs(role);
-          }}
-        >
-          <Text
-            style={[
-              styles.buttonText,
-              {
-                color:
-                  role === 'doctor' ? colors.primary[500] : colors.text.primary,
-              },
-            ]}
+      {roles.map((role) => {
+        const look = getRoleLook({ role, colors });
+        return (
+          <Interactive
+            key={role}
+            style={[styles.button, look.container]}
+            hoverStyle={look.hover}
+            disabled={busy}
+            onPress={() => {
+              void enterAs(role);
+            }}
           >
-            {content(labels[role])}
-          </Text>
-        </Interactive>
-      ))}
+            <Text style={[styles.buttonText, { color: look.textColor }]}>
+              {content(labels[role])}
+            </Text>
+          </Interactive>
+        );
+      })}
       {error ? (
         <Text style={[styles.text, { color: colors.error }]}>{error}</Text>
       ) : null}

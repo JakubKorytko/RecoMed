@@ -18,7 +18,7 @@ type ProfileEditContextValue = {
     professionalInfo: string;
     hospitalInstitution: string;
     enterHospital: string;
-    specializationRequired: string;
+    specialization: string;
     selectSpecialization: string;
     yearsOfExperience: string;
     years: string;

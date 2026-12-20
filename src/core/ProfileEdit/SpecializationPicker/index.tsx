@@ -15,7 +15,7 @@ function SpecializationPicker() {
   return (
     <View style={styles.inputGroup}>
       <Text style={[styles.label, { color: colors.text.primary }]}>
-        {labels.specializationRequired.replace(/\s*\*$/, '')}
+        {labels.specialization}
         <Text style={{ color: colors.error }}> *</Text>
       </Text>
       <TouchableOpacity

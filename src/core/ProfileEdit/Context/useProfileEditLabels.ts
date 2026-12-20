@@ -14,7 +14,7 @@ function useProfileEditLabels() {
     professionalInfo: content('profile.edit.professionalInformation'),
     hospitalInstitution: content('profile.edit.hospitalInstitution'),
     enterHospital: content('profile.edit.enterHospital'),
-    specializationRequired: content('profile.edit.specializationRequired'),
+    specialization: content('profile.edit.specialization'),
     selectSpecialization: content('profile.edit.selectSpecialization'),
     yearsOfExperience: content('profile.edit.yearsOfExperience'),
     years: content('profile.edit.years'),

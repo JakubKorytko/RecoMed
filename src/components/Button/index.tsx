@@ -2,9 +2,11 @@ import React from 'react';
 import { ActivityIndicator, Text } from 'react-native';
 import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
-import withAlpha from '@src/theme/withAlpha';
-import styles, { getVariantStyles, buttonSizes } from './styles';
-import type { ViewStyle } from 'react-native';
+import styles, {
+  buttonSizes,
+  getHoverBackground,
+  getVariantStyles,
+} from './styles';
 import type { ButtonProps } from './types';
 
 const Button = ({
@@ -29,19 +31,6 @@ const Button = ({
     disabled,
   });
 
-  const outlineTint =
-    style?.borderColor ?? (variant === 'outline' ? colors.primary[500] : null);
-  let hoverStyle: ViewStyle = { backgroundColor: colors.primary[400] };
-  if (variant === 'secondary') {
-    hoverStyle = { backgroundColor: colors.secondary[400] };
-  }
-  if (variant === 'ghost') {
-    hoverStyle = { backgroundColor: withAlpha(colors.primary[500], 'subtle') };
-  }
-  if (typeof outlineTint === 'string') {
-    hoverStyle = { backgroundColor: withAlpha(outlineTint, 'soft') };
-  }
-
   return (
     <Interactive
       style={[
@@ -54,7 +43,13 @@ const Button = ({
         fullWidth && styles.fullWidth,
         style,
       ]}
-      hoverStyle={hoverStyle}
+      hoverStyle={{
+        backgroundColor: getHoverBackground({
+          variant,
+          colors,
+          borderColor: style?.borderColor,
+        }),
+      }}
       onPress={onPress}
       disabled={disabled || loading}
     >

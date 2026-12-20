@@ -4,7 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
-import { getVariantColor, getDefaultIcon } from './helpers';
+import { getDefaultIcon, getSurfaceColors, getVariantColor } from './helpers';
 import type { InfoBannerProps } from './types';
 
 const InfoBanner = ({
@@ -27,14 +27,7 @@ const InfoBanner = ({
     <View
       style={[
         styles.container,
-        {
-          backgroundColor: muted
-            ? colors.background.secondary
-            : withAlpha(variantColor, 'subtle'),
-          borderColor: muted
-            ? colors.border.default
-            : withAlpha(variantColor, 'medium'),
-        },
+        getSurfaceColors({ muted, variantColor, colors }),
         plain && styles.plain,
         containerStyle,
       ]}

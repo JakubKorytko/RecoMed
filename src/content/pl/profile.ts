@@ -124,7 +124,6 @@ const profile = {
     noHospital: 'Brak szpitala',
     enterHospital: 'Wprowadź swój szpital lub instytucję',
     specialization: 'Specjalizacja',
-    specializationRequired: 'Specjalizacja *',
     selectSpecialization: 'Wybierz specjalizację',
     yearsOfExperience: 'Lata doświadczenia',
     years: 'Lata',

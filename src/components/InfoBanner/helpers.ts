@@ -1,3 +1,4 @@
+import withAlpha from '@src/theme/withAlpha';
 import type { Ionicon } from '@src/types/misc';
 import type { InfoBannerVariant } from '@components/InfoBanner/types';
 import type { ThemeColors } from '@src/theme/colors';
@@ -30,4 +31,27 @@ const getDefaultIcon = (variant: InfoBannerVariant): Ionicon => {
   }
 };
 
-export { getVariantColor, getDefaultIcon };
+type SurfaceColorsArgs = {
+  muted: boolean;
+  variantColor: string;
+  colors: ThemeColors;
+};
+
+const getSurfaceColors = ({
+  muted,
+  variantColor,
+  colors,
+}: SurfaceColorsArgs) => {
+  if (muted) {
+    return {
+      backgroundColor: colors.background.secondary,
+      borderColor: colors.border.default,
+    };
+  }
+  return {
+    backgroundColor: withAlpha(variantColor, 'subtle'),
+    borderColor: withAlpha(variantColor, 'medium'),
+  };
+};
+
+export { getDefaultIcon, getSurfaceColors, getVariantColor };
