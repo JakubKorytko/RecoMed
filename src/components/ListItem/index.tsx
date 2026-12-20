@@ -71,7 +71,9 @@ const ListItem = ({
     return (
       <Interactive
         style={containerStyles}
-        hoverStyle={{ backgroundColor: colors.background.secondary }}
+        hoverStyle={{
+          backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+        }}
         onPress={onPress}
       >
         {content}

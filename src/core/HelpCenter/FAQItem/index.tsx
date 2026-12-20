@@ -1,17 +1,19 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useLayoutEffect } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import Animated, {
   interpolate,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+import Interactive from '@components/Interactive';
 import {
   MEASURED_EXPAND_EASING,
   MEASURED_EXPAND_MS,
 } from '@src/constants/measuredExpandAnimation';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
 import type { LayoutChangeEvent } from 'react-native';
 import type { FAQItemProps } from './types';
@@ -46,10 +48,11 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
   }));
 
   return (
-    <TouchableOpacity
+    <Interactive
       style={[styles.item, { borderBottomColor: colors.border.default }]}
+      hoverStyle={{ backgroundColor: withAlpha(colors.primary[500], 'subtle') }}
+      pressedScale={1}
       onPress={onToggle}
-      activeOpacity={0.7}
     >
       <View style={styles.header}>
         <Text style={[styles.question, { color: colors.text.primary }]}>
@@ -80,7 +83,7 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
           </Text>
         </Animated.View>
       </View>
-    </TouchableOpacity>
+    </Interactive>
   );
 }
 

@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import Interactive from '@components/Interactive';
 import { shouldShowMarketingResources } from '@src/utils/featureFlags';
+import withAlpha from '@src/theme/withAlpha';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useAppRouter } from '@navigation';
@@ -52,8 +54,12 @@ function Resources() {
   return (
     <View style={styles.grid}>
       {resourceItems.map((item, index) => (
-        <TouchableOpacity
+        <Interactive
           key={index}
+          hoverStyle={{
+            borderColor: colors.primary[500],
+            backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+          }}
           style={[
             styles.card,
             {
@@ -70,7 +76,7 @@ function Resources() {
           <Text style={[styles.subtitle, { color: colors.text.tertiary }]}>
             {item.subtitle}
           </Text>
-        </TouchableOpacity>
+        </Interactive>
       ))}
     </View>
   );
