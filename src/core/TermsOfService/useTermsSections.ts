@@ -1,25 +1,15 @@
 import { useContent } from '@src/context/ContentContext';
 import type { LegalSectionData } from '@components/LegalDocument/types';
 
-const KEYS = [
-  ['eligibility', 'toUseRecoMed'],
-  ['accountResponsibilities', 'accountResponsibilities'],
-  ['professionalConduct', 'professionalConduct'],
-  ['patientPrivacyAndHIPAA', 'patientPrivacyAndHIPAA'],
-  ['contentGuidelines', 'contentGuidelines'],
-  ['intellectualProperty', 'intellectualProperty'],
-  ['limitationOfLiability', 'limitationOfLiability'],
-  ['termination', 'termination'],
-  ['changesToTerms', 'changesToTerms'],
-] as const;
-
+// Section order is the order of the entries in the terms content.
 function useTermsSections(): LegalSectionData[] {
-  const { content } = useContent();
+  const { contentGroup } = useContent();
+  const sections = contentGroup('termsOfService.sections');
 
-  return KEYS.map(([title, body]) => ({
-    id: title,
-    title: content(`termsOfService.sectionTitles.${title}`),
-    content: content(`termsOfService.${body}`),
+  return Object.entries(sections).map(([id, { title, body }]) => ({
+    id,
+    title,
+    content: body,
   }));
 }
 
