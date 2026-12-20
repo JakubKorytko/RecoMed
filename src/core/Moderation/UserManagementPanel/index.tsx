@@ -16,6 +16,7 @@ function UserManagementPanel({
   setBusyBanTargetId,
   refreshUsers,
   refreshBanEvents,
+  refreshRoleChanges,
   banUser,
   isWideLayout = false,
 }: UserManagementPanelProps) {
@@ -40,6 +41,7 @@ function UserManagementPanel({
         message: content('moderation.updatedUserRole', userId, role),
       });
       await refreshUsers();
+      await refreshRoleChanges();
     } else {
       setRoleFeedback({
         kind: 'error',

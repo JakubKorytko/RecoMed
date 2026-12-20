@@ -30,5 +30,10 @@ export type ModerationViewProps = {
     status: APIStatusValue;
     refresh: () => Promise<void>;
   };
+  roleChanges: {
+    items: APITypes.User.UserRoleChangeEvent[];
+    status: APIStatusValue;
+    refresh: () => Promise<void>;
+  };
   isWideLayout: boolean;
 };

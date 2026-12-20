@@ -64,15 +64,6 @@ const profile = {
       `Język został ustawiony na ${lang}.`,
     signedOut: 'Wylogowano',
     signedOutMessage: 'Zostałeś pomyślnie wylogowany.',
-    photoUpdated: 'Zdjęcie zaktualizowane',
-    photoUpdatedMessage:
-      'Twoje zdjęcie profilowe zostało pomyślnie zaktualizowane.',
-    changeProfilePhoto: 'Zmień zdjęcie profilowe',
-    changeProfilePhotoMessage:
-      'Wybierz, jak chcesz zaktualizować swoje zdjęcie',
-    takePhoto: 'Zrób zdjęcie',
-    chooseFromLibrary: 'Wybierz z biblioteki',
-    removePhoto: 'Usuń zdjęcie',
     signOut: 'Wyloguj się',
     signOutMessage: 'Czy na pewno chcesz się wylogować?',
   },
@@ -116,6 +107,7 @@ const profile = {
     saveChanges: 'Zapisz zmiany',
     modals: {
       enterName: 'Wprowadź swoje imię.',
+      enterFullName: 'Wprowadź swoje imię i nazwisko.',
       enterEmail: 'Wprowadź swój e-mail.',
       enterHospital: 'Wprowadź swój szpital/instytucję.',
       profileUpdateFailed: 'Aktualizacja nieudana',

@@ -6,6 +6,7 @@ import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
+import { formatDateAndTime } from '@src/utils/formatters';
 import styles from './styles';
 import type { RemovalHistoryProps } from '#app/Moderation/RemovalHistory/types';
 
@@ -14,7 +15,7 @@ function RemovalHistory({
   historyStatus,
 }: RemovalHistoryProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, locale } = useContent();
 
   const canRenderHistory =
     historyStatus === APIStatus.success || historyStatus === APIStatus.loading;
@@ -76,7 +77,12 @@ function RemovalHistory({
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  {content('moderation.reviewedAt', report.reviewedAt || 'n/a')}
+                  {content(
+                    'moderation.reviewedAt',
+                    report.reviewedAt
+                      ? formatDateAndTime(report.reviewedAt, 'date', locale)
+                      : 'n/a',
+                  )}
                 </Text>
               </Card>
             ))

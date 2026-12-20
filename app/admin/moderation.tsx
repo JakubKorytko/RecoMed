@@ -47,6 +47,11 @@ function ModerationScreen() {
     status: banEventsStatus,
     refresh: refreshBanEvents,
   } = useAPI('user$getBanHistory', { placeholder: [] });
+  const {
+    value: roleChanges,
+    status: roleChangesStatus,
+    refresh: refreshRoleChanges,
+  } = useAPI('user$getRoleChangeHistory', { placeholder: [] });
 
   const isReviewer = canAccessModerationPanel(currentUser?.role);
   const isAdmin = canManageRoles(currentUser?.role);
@@ -101,6 +106,11 @@ function ModerationScreen() {
       items: banEvents,
       status: banEventsStatus,
       refresh: refreshBanEvents,
+    },
+    roleChanges: {
+      items: roleChanges,
+      status: roleChangesStatus,
+      refresh: refreshRoleChanges,
     },
     isWideLayout: isWide,
   };

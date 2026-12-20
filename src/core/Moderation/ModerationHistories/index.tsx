@@ -1,10 +1,10 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
-import { useAPI } from '@api';
 import Card from '@components/Card';
 import ApiStatusView from '@components/ApiStatusView';
 import { useContent } from '@src/context/ContentContext';
+import { formatDateAndTime } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import RemovalHistory from '#app/Moderation/RemovalHistory';
 import styles from './styles';
@@ -15,18 +15,16 @@ function ModerationHistories({
   canManageRoles,
   banEvents,
   banEventsStatus,
+  roleChanges,
+  roleChangesStatus,
   historyReports,
   historyStatus,
   isWideLayout = false,
 }: ModerationHistoriesProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
-  const { value: roleChanges, status: roleChangesStatus } = useAPI(
-    'user$getRoleChangeHistory',
-    {
-      placeholder: [],
-    },
-  );
+  const { content, locale } = useContent();
+  const when = (value?: string | Date | null) =>
+    value ? formatDateAndTime(value, 'date', locale) : 'n/a';
 
   return (
     <View style={isWideLayout ? styles.gridWide : styles.stackCompact}>
@@ -98,7 +96,7 @@ function ModerationHistories({
                     >
                       {content(
                         'moderation.bannedUntil',
-                        event.bannedUntil || 'n/a',
+                        when(event.bannedUntil),
                       )}
                     </Text>
                     <Text
@@ -115,7 +113,7 @@ function ModerationHistories({
                         { color: colors.text.secondary },
                       ]}
                     >
-                      {content('moderation.bannedAt', event.createdAt)}
+                      {content('moderation.bannedAt', when(event.createdAt))}
                     </Text>
                   </Card>
                 ))
@@ -183,7 +181,7 @@ function ModerationHistories({
                         { color: colors.text.secondary },
                       ]}
                     >
-                      {content('moderation.at', event.changedAt)}
+                      {content('moderation.at', when(event.changedAt))}
                     </Text>
                   </Card>
                 ))

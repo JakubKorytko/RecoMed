@@ -11,17 +11,18 @@ function ModerationCompact({
   busyBan,
   users,
   banEvents,
+  roleChanges,
   banUser,
 }: ModerationViewProps) {
   return (
     <>
+      <VerificationRequests />
       <OpenReports
         refreshHistory={history.refresh}
         canBan={permissions.canBan}
         banUser={banUser}
         busyBanTargetId={busyBan.targetId}
       />
-      <VerificationRequests />
       {permissions.canAccessRightColumn ? (
         <UserManagementPanel
           canBan={permissions.canBan}
@@ -29,6 +30,7 @@ function ModerationCompact({
           busyBanTargetId={busyBan.targetId}
           banUser={banUser}
           refreshBanEvents={banEvents.refresh}
+          refreshRoleChanges={roleChanges.refresh}
           refreshUsers={users.refresh}
           setBusyBanTargetId={busyBan.setTargetId}
           setUserSearchQuery={users.setQuery}
@@ -42,6 +44,8 @@ function ModerationCompact({
         canManageRoles={permissions.canManageRoles}
         banEvents={banEvents.items}
         banEventsStatus={banEvents.status}
+        roleChanges={roleChanges.items}
+        roleChangesStatus={roleChanges.status}
         historyReports={history.reports}
         historyStatus={history.status}
       />

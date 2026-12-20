@@ -25,18 +25,20 @@ function useProfileEditActions({
   const handleSave = async () => {
     const errors: ProfileFieldErrors = {};
     if (!name.trim()) errors.name = modals.enterName;
+    else if (name.trim().split(/\s+/).length < 2)
+      errors.name = modals.enterFullName;
     if (!email.trim()) errors.email = modals.enterEmail;
     if (!hospital.trim()) errors.hospital = modals.enterHospital;
     setErrors(errors);
     if (Object.keys(errors).length > 0) return;
 
-    const [firstName, ...restName] = name.trim().split(' ');
-    const lastName = restName.join(' ').trim();
+    const [firstName, ...restName] = name.trim().split(/\s+/);
+    const lastName = restName.join(' ');
     const result = await callAPI('user$updateProfile', {
       params: undefined,
       body: {
         firstName,
-        lastName: lastName || firstName,
+        lastName,
         email: email.trim(),
         hospital: hospital.trim(),
         specialization,

@@ -19,6 +19,7 @@ type UserManagementPanelProps = {
   setBusyBanTargetId: (id: number | null) => void;
   refreshUsers: () => Promise<void>;
   refreshBanEvents: () => Promise<void>;
+  refreshRoleChanges: () => Promise<void>;
   banUser: BanUser;
   isWideLayout?: boolean;
 };

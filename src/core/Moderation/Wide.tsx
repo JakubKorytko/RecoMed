@@ -14,6 +14,7 @@ function ModerationWide({
   busyBan,
   users,
   banEvents,
+  roleChanges,
   banUser,
   isWideLayout,
 }: ModerationViewProps) {
@@ -32,6 +33,7 @@ function ModerationWide({
             },
           ]}
         >
+          <VerificationRequests isWideLayout={isWideLayout} />
           <OpenReports
             refreshHistory={history.refresh}
             canBan={permissions.canBan}
@@ -39,7 +41,6 @@ function ModerationWide({
             busyBanTargetId={busyBan.targetId}
             isWideLayout={isWideLayout}
           />
-          <VerificationRequests isWideLayout={isWideLayout} />
         </View>
         {permissions.canAccessRightColumn ? (
           <View
@@ -59,6 +60,7 @@ function ModerationWide({
               banUser={banUser}
               isWideLayout={isWideLayout}
               refreshBanEvents={banEvents.refresh}
+              refreshRoleChanges={roleChanges.refresh}
               refreshUsers={users.refresh}
               setBusyBanTargetId={busyBan.setTargetId}
               setUserSearchQuery={users.setQuery}
@@ -85,6 +87,8 @@ function ModerationWide({
           canManageRoles={permissions.canManageRoles}
           banEvents={banEvents.items}
           banEventsStatus={banEvents.status}
+          roleChanges={roleChanges.items}
+          roleChangesStatus={roleChanges.status}
           historyReports={history.reports}
           historyStatus={history.status}
           isWideLayout={isWideLayout}

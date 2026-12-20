@@ -12,10 +12,7 @@ import { useContent } from '@src/context/ContentContext';
 import ProfileWide from '#app/Profile/Wide';
 import ProfileCompact from '#app/Profile/Compact';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
-import {
-  createHandlePhotoUploadModal,
-  createSignOutModal,
-} from '#app/Profile/Modals/helpers';
+import { createSignOutModal } from '#app/Profile/Modals/helpers';
 import type { Language } from '@src/content/types';
 import type { ProfileScreenData } from '#app/Profile/types';
 
@@ -58,10 +55,6 @@ function ProfileScreen() {
     setLanguageModalVisible(false);
   };
 
-  const handlePhotoUpload = () => {
-    showModal(createHandlePhotoUploadModal(showModal, colors, content));
-  };
-
   const handleSignOut = () => {
     showModal(
       createSignOutModal({
@@ -87,7 +80,7 @@ function ProfileScreen() {
   };
 
   const handleEditAvatar = () => {
-    handlePhotoUpload();
+    router.push('/settings/edit-profile');
   };
 
   const safeUser = profileUser ?? null;
