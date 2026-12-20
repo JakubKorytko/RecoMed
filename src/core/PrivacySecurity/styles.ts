@@ -12,6 +12,13 @@ const styles = StyleSheet.create({
     maxWidth: 760,
     alignSelf: 'center',
   },
+  scrollContentWide: { maxWidth: 1100 },
+  wideRow: {
+    flexDirection: 'row',
+    gap: Sizes.spacing.lg,
+    alignItems: 'flex-start',
+  },
+  wideCol: { flex: 1, minWidth: 0 },
   section: { marginBottom: Sizes.spacing.lg },
   sectionTitle: {
     ...Typography.eyebrow,
