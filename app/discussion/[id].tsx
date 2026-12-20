@@ -4,7 +4,8 @@ import { View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import ReportModal from '@components/ReportModal';
-import { APIStatus, useAPI } from '@api';
+import { useAPI } from '@api';
+import isMissingResource from '@src/utils/isMissingResource';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -120,7 +121,7 @@ function DiscussionDetailScreenBody() {
     scrollOffsetYRef.current = offsetY;
   };
 
-  if (discussionStatus === APIStatus.success && !discussion) {
+  if (isMissingResource(discussionStatus, discussion)) {
     return <DiscussionNotFound />;
   }
 

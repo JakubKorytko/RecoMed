@@ -2,6 +2,12 @@ import type { ReactNode } from 'react';
 import type { ContentPrimitiveValue } from '@src/content/types';
 import type { APITypes } from '@api';
 
+type ProfileFieldErrors = {
+  name?: string;
+  email?: string;
+  hospital?: string;
+};
+
 type ProfileEditProviderProps = {
   children: ReactNode;
 };
@@ -48,6 +54,7 @@ type ProfileEditContextValue = {
     credentials: string;
   };
   ui: {
+    errors: ProfileFieldErrors;
     saving: boolean;
     showSpecPicker: boolean;
     photoUploading: boolean;
@@ -78,6 +85,7 @@ type ProfileEditActionsArgs = {
   specialization: APITypes.User.Specialization;
   yearsOfExperience: string;
   bio: string;
+  setErrors: (errors: ProfileFieldErrors) => void;
   setPhotoUploading: (value: boolean) => void;
   setPhotoUploadProgress: (value: number) => void;
 };
@@ -85,5 +93,6 @@ type ProfileEditActionsArgs = {
 export type {
   ProfileEditProviderProps,
   ProfileEditContextValue,
+  ProfileFieldErrors,
   ProfileEditActionsArgs,
 };

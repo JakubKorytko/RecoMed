@@ -8,7 +8,7 @@ import useSectionCardStyle from '#app/ProfileEdit/useSectionCardStyle';
 import styles from './styles';
 
 function ProfessionalInfoSection() {
-  const { labels, form, actions } = useProfileEdit();
+  const { labels, form, actions, ui } = useProfileEdit();
 
   const cardStyle = useSectionCardStyle();
 
@@ -21,6 +21,7 @@ function ProfessionalInfoSection() {
         placeholder={labels.enterHospital}
         value={form.hospital}
         onChangeText={actions.setHospital}
+        error={ui.errors.hospital}
       />
       <SpecializationPicker />
       <FormField

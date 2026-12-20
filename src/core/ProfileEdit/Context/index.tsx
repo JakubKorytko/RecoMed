@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
-import { useAPI } from '@api';
+import { APIStatus, useAPI } from '@api';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -9,6 +9,7 @@ import useProfileEditActions from './useProfileEditActions';
 import type {
   ProfileEditContextValue,
   ProfileEditProviderProps,
+  ProfileFieldErrors,
 } from '#app/ProfileEdit/Context/types';
 import type { APITypes } from '@api';
 
@@ -16,7 +17,7 @@ const ProfileEditContext = createContext<ProfileEditContextValue | null>(null);
 
 function ProfileEditProvider({ children }: ProfileEditProviderProps) {
   const router = useAppRouter();
-  const { currentUser, refreshCurrentUser } = useDataBank();
+  const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();
   const { content, contentGroup } = useContent();
   const { value: profileUser } = useAPI('user$getUserById', {
     userId: currentUser?.id.toString(),
@@ -58,10 +59,19 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
         : content('profile.edit.noCredentials'),
     );
   });
+  const [errors, setErrors] = useState<ProfileFieldErrors>({});
   const [saving] = useState(false);
   const [showSpecPicker, setShowSpecPicker] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
   const [photoUploadProgress, setPhotoUploadProgress] = useState(0);
+
+  // Typing in a field drops its own error so the message does not linger.
+  const clearing =
+    (field: keyof ProfileFieldErrors, setter: (value: string) => void) =>
+    (value: string) => {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+      setter(value);
+    };
 
   const modals = contentGroup('profile.edit.modals');
   const specializations = contentGroup('profile.edit.specializations');
@@ -77,11 +87,16 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
       specialization,
       yearsOfExperience,
       bio,
+      setErrors,
       setPhotoUploading,
       setPhotoUploadProgress,
     });
   if (!currentUser) {
-    router.replace('/');
+    // A cold load starts without the user, so only a finished load means signed out.
+    const isLoading =
+      currentUserStatus === APIStatus.loading ||
+      currentUserStatus === APIStatus.idle;
+    if (!isLoading) router.replace('/');
     return null;
   }
 
@@ -100,15 +115,16 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
       credentials,
     },
     ui: {
+      errors,
       saving,
       showSpecPicker,
       photoUploading,
       photoUploadProgress,
     },
     actions: {
-      setName,
-      setEmail,
-      setHospital,
+      setName: clearing('name', setName),
+      setEmail: clearing('email', setEmail),
+      setHospital: clearing('hospital', setHospital),
       setSpecialization,
       setYearsOfExperience,
       setBio,

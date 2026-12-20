@@ -20,6 +20,7 @@ import useCaseDetailCommentComposer from '#app/CaseDetail/useCaseDetailCommentCo
 import styles from '#app/CaseDetail/styles';
 import { MeasuredRepliesExpandProvider } from '@src/context/MeasuredRepliesExpandRegistry';
 import useOnChange from '@src/hooks/useOnChange';
+import isMissingResource from '@src/utils/isMissingResource';
 import type { ReportTarget } from '#app/Moderation/shared.types';
 import type {
   CaseDetailScreenData,
@@ -159,7 +160,7 @@ function CaseDetailScreen() {
     scrollOffsetYRef.current = offsetY;
   };
 
-  if (caseStatus === APIStatus.success && !displayCaseData) {
+  if (isMissingResource(caseStatus, displayCaseData)) {
     return <CaseNotFound />;
   }
 

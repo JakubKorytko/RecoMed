@@ -3,7 +3,6 @@ import { Linking, Platform, StyleSheet, View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import { useDataBank } from '@src/context/DataBankContext';
-import { useModal } from '@src/context/ModalContext';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -18,7 +17,6 @@ function HelpCenterScreen() {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const { currentUser } = useDataBank();
-  const { showModal } = useModal();
   const { isWide } = useResponsiveLayout();
   const [searchQuery, setSearchQuery] = useState('');
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
@@ -27,7 +25,6 @@ function HelpCenterScreen() {
     contentGroup('faq.questions'),
   ) as HelpCenterFAQ[];
   const mailDrafts = contentGroup('helpCenter.mailDrafts');
-  const communityGuidelines = contentGroup('helpCenter.communityGuidelines');
   const emergency = contentGroup('helpCenter.emergency');
 
   const filteredFAQ = faqData.filter(
@@ -91,20 +88,6 @@ function HelpCenterScreen() {
     void Linking.openURL(`tel:${values.emergency.phone}`);
   };
 
-  const communityGuidelinesHandler = () => {
-    showModal({
-      title: communityGuidelines.title,
-      message: communityGuidelines.message,
-      icon: 'shield-checkmark-outline',
-      iconColor: colors.primary[500],
-      scrollViewStyles: {
-        maxHeight: 400,
-        padding: 10,
-      },
-      buttons: [{ text: communityGuidelines.gotIt, primary: true }],
-    });
-  };
-
   const helpCenterProps: HelpCenterViewProps = {
     search: { query: searchQuery, onChange: setSearchQuery },
     faq: { items: filteredFAQ, openIndex: openFAQ, setOpenIndex: setOpenFAQ },
@@ -112,7 +95,6 @@ function HelpCenterScreen() {
       contactSupport,
       reportBug,
       featureRequest,
-      communityGuidelines: communityGuidelinesHandler,
       callEmergency,
     },
     emergency: {

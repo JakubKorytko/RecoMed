@@ -50,6 +50,7 @@ const moderation = {
   moderationActionFromAPanel: 'Akcja moderacji z panelu',
   moderationTitle: 'Moderacja',
   moderationAction: 'Akcja moderacji',
+  reviewerAccessTitle: 'Moderacja jest dla recenzentów',
   youDoNotHaveReviewerAccess: 'Nie masz uprawnień do odczytu zgłoszeń',
   noHistoryYet: 'Historia jest pusta.',
   removalHistoryTitle: 'Historia usunięć',

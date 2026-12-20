@@ -4,6 +4,7 @@ import InfoBanner from '@components/InfoBanner';
 import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
 import FAQSection from '#app/HelpCenter/FAQSection';
+import GuidelinesSection from '#app/HelpCenter/GuidelinesSection';
 import QuickActions from '#app/HelpCenter/QuickActions';
 import Resources from '#app/HelpCenter/Resources';
 import { useContent } from '@src/context/ContentContext';
@@ -35,7 +36,6 @@ function HelpCenterWide({
               onContactSupport={actions.contactSupport}
               onReportBug={actions.reportBug}
               onFeatureRequest={actions.featureRequest}
-              onCommunityGuidelines={actions.communityGuidelines}
             />
           </View>
           <View style={styles.section}>
@@ -50,6 +50,7 @@ function HelpCenterWide({
             setOpenFAQ={faq.setOpenIndex}
             searchQuery={search.query}
           />
+          <GuidelinesSection />
           <InfoBanner
             variant="error"
             title={emergency.title}

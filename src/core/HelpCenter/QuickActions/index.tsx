@@ -11,7 +11,6 @@ function QuickActions({
   onContactSupport,
   onReportBug,
   onFeatureRequest,
-  onCommunityGuidelines,
 }: QuickActionsProps) {
   const { colors } = useTheme();
   const { contentGroup } = useContent();
@@ -42,14 +41,6 @@ function QuickActions({
         title={actions.featureRequest}
         subtitle={actions.featureRequestSubtitle}
         onPress={onFeatureRequest}
-      />
-      <ListItem
-        icon="book-outline"
-        iconColor={colors.info}
-        iconBackground={withAlpha(colors.info, 'medium')}
-        title={actions.communityGuidelines}
-        subtitle={actions.communityGuidelinesSubtitle}
-        onPress={onCommunityGuidelines}
         showBorder={false}
       />
     </Card>

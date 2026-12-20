@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
+import EmptyState from '@components/EmptyState';
 import { APIStatus, callAPI, useAPI } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -115,11 +116,11 @@ function ModerationScreen() {
       />
       {!isReviewer ? (
         <View style={styles.unauthorizedContainer}>
-          <Text
-            style={[styles.unauthorizedText, { color: colors.text.secondary }]}
-          >
-            {content('moderation.youDoNotHaveReviewerAccess')}
-          </Text>
+          <EmptyState
+            icon="lock-closed-outline"
+            title={content('moderation.reviewerAccessTitle')}
+            description={content('moderation.youDoNotHaveReviewerAccess')}
+          />
         </View>
       ) : (
         <ScrollView
@@ -151,7 +152,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
   },
-  unauthorizedText: { textAlign: 'center' },
 });
 
 export default ModerationScreen;

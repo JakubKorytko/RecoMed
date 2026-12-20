@@ -17,7 +17,6 @@ type HelpCenterViewProps = {
     contactSupport: () => void;
     reportBug: () => void;
     featureRequest: () => void;
-    communityGuidelines: () => void;
     callEmergency: () => void;
   };
   emergency: { title: string; message: string; callLabel: string };

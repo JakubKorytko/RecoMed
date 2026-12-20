@@ -5,6 +5,7 @@ import InfoBanner from '@components/InfoBanner';
 import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
 import FAQSection from '#app/HelpCenter/FAQSection';
+import GuidelinesSection from '#app/HelpCenter/GuidelinesSection';
 import QuickActions from '#app/HelpCenter/QuickActions';
 import Resources from '#app/HelpCenter/Resources';
 import { useContent } from '@src/context/ContentContext';
@@ -37,7 +38,6 @@ function HelpCenterCompact({
           onContactSupport={actions.contactSupport}
           onReportBug={actions.reportBug}
           onFeatureRequest={actions.featureRequest}
-          onCommunityGuidelines={actions.communityGuidelines}
         />
       </View>
       <FAQSection
@@ -46,6 +46,7 @@ function HelpCenterCompact({
         setOpenFAQ={faq.setOpenIndex}
         searchQuery={search.query}
       />
+      <GuidelinesSection />
       <View style={styles.section}>
         <SectionTitle title={content('helpCenter.resources.title')} />
         <Resources />

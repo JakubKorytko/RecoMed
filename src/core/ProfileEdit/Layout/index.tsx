@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import Button from '@components/Button';
 import Header from '@components/Header';
@@ -11,6 +11,7 @@ import KeyboardAvoidingView from '@components/KeyboardAvoidingView';
 import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot';
 import getSaveButtonStyle from '#app/ProfileEdit/saveButtonStyle';
 import styles from './styles';
+import type { ScrollViewRef } from '@components/ScrollView/types';
 import type { ProfileEditLayoutProps } from '#app/ProfileEdit/Layout/types';
 
 function ProfileEditLayout({
@@ -21,6 +22,14 @@ function ProfileEditLayout({
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   const { labels, ui, actions } = useProfileEdit();
+  // eslint-disable-next-line no-restricted-syntax -- imperative scrollTo has no declarative form
+  const scrollRef = useRef<ScrollViewRef>(null);
+  const hasErrors = Object.values(ui.errors).some(Boolean);
+
+  // Field errors sit above the save button, so bring them into view.
+  useEffect(() => {
+    if (hasErrors) scrollRef.current?.scrollTo({ y: 0, animated: true });
+  }, [hasErrors]);
 
   return (
     <FormKeyboardRoot
@@ -33,6 +42,7 @@ function ProfileEditLayout({
       />
 
       <KeyboardAvoidingView
+        ref={scrollRef}
         style={styles.scrollView}
         contentContainerStyle={[
           styles.scrollContent,

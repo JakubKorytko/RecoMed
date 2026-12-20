@@ -49,6 +49,7 @@ const moderation = {
   moderationActionFromAPanel: 'Moderation action from a panel',
   moderationTitle: 'Moderation',
   moderationAction: 'Moderation action',
+  reviewerAccessTitle: 'Moderation is for reviewers',
   youDoNotHaveReviewerAccess: 'You do not have reviewer access.',
   noHistoryYet: 'No history yet.',
   removalHistoryTitle: 'Removal History',

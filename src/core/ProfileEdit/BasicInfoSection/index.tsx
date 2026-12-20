@@ -7,7 +7,7 @@ import useSectionCardStyle from '#app/ProfileEdit/useSectionCardStyle';
 import styles from './styles';
 
 function BasicInfoSection() {
-  const { labels, form, actions } = useProfileEdit();
+  const { labels, form, actions, ui } = useProfileEdit();
 
   const cardStyle = useSectionCardStyle();
 
@@ -20,6 +20,7 @@ function BasicInfoSection() {
         placeholder={labels.enterFullName}
         value={form.name}
         onChangeText={actions.setName}
+        error={ui.errors.name}
       />
       <FormField
         label={labels.email}
@@ -27,6 +28,7 @@ function BasicInfoSection() {
         placeholder={labels.enterEmail}
         value={form.email}
         onChangeText={actions.setEmail}
+        error={ui.errors.email}
         keyboardType="email-address"
         autoCapitalize="none"
       />

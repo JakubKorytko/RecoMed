@@ -9,17 +9,13 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { shouldShowVerificationSection } from '@src/utils/featureFlags';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useAPI, callAPI, APIStatus } from '@api';
-import { getContent } from '@src/content';
 import { useContent } from '@src/context/ContentContext';
-import values from '@src/values';
 import ProfileWide from '#app/Profile/Wide';
 import ProfileCompact from '#app/Profile/Compact';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
 import {
-  createDarkModeModal,
   createHandlePhotoUploadModal,
   createHandleVerificationModal,
-  createNotificationModal,
   createSignOutModal,
 } from '#app/Profile/Modals/helpers';
 import type { Language } from '@src/content/types';
@@ -54,12 +50,10 @@ function ProfileScreen() {
 
   const handleNotificationsToggle = (value: boolean) => {
     setNotificationsEnabled(value);
-    showModal(createNotificationModal(value, colors, content));
   };
 
   const handleDarkModeToggle = () => {
     toggleDarkMode();
-    showModal(createDarkModeModal(isDarkMode, colors, content));
   };
 
   const handleLanguageSelect = () => {
@@ -70,17 +64,6 @@ function ProfileScreen() {
     setSelectedLanguage(lang);
     changeLanguage(lang);
     setLanguageModalVisible(false);
-    showModal({
-      title: getContent(lang, 'profile.modals.languageUpdated'),
-      message: getContent(
-        lang,
-        'profile.modals.languageUpdatedMessage',
-        values.languages[lang],
-      ),
-      icon: 'language',
-      iconColor: colors.success,
-      buttons: [{ text: getContent(lang, 'common.ok'), primary: true }],
-    });
   };
 
   const handlePhotoUpload = () => {

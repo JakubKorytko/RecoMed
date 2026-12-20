@@ -6,34 +6,6 @@ import type { ModalConfig } from '@src/context/types';
 import type { ThemeColors } from '@src/theme/colors';
 import type { ContentFunction } from '@src/content/types';
 
-const createNotificationModal = (
-  value: boolean,
-  colors: ThemeColors,
-  content: ContentFunction,
-) => ({
-  title: value
-    ? content('profile.modals.notificationsEnabled')
-    : content('profile.modals.notificationsDisabled'),
-  message: value
-    ? content('profile.modals.notificationsEnabledMessage')
-    : content('profile.modals.notificationsDisabledMessage'),
-  icon: value ? ('notifications' as const) : ('notifications-off' as const),
-  iconColor: value ? colors.success : colors.neutral[400],
-  buttons: [{ text: content('common.ok'), primary: true }],
-});
-
-const createDarkModeModal = (
-  isDarkMode: boolean,
-  colors: ThemeColors,
-  content: ContentFunction,
-) => ({
-  title: content('profile.modals.themeUpdated'),
-  message: content('profile.modals.themeUpdatedMessage', isDarkMode),
-  icon: !isDarkMode ? ('moon' as const) : ('sunny' as const),
-  iconColor: colors.primary[500],
-  buttons: [{ text: content('common.ok'), primary: true }],
-});
-
 const createSignedOutModal = (
   colors: ThemeColors,
   content: ContentFunction,
@@ -158,8 +130,6 @@ const createSignOutModal = ({
 });
 
 export {
-  createNotificationModal,
-  createDarkModeModal,
   createSignedOutModal,
   createDocumentsSubmittedModal,
   createPhotoUpdatedModal,

@@ -5,6 +5,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI, useAPI } from '@api';
+import isMissingResource from '@src/utils/isMissingResource';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { shouldShowPhysicianProfileMoreMenu } from '@src/utils/featureFlags';
@@ -171,9 +172,7 @@ function PhysicianProfileScreen() {
     });
   };
 
-  const isMissing = physicianStatus === APIStatus.success && !physician;
-
-  if (isMissing || physicianStatus === APIStatus.failed) {
+  if (isMissingResource(physicianStatus, physician)) {
     return <PhysicianProfileNotFound onBack={() => router.back()} />;
   }
 

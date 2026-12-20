@@ -2,7 +2,7 @@ import { APIStatus, callAPI, ImageUploader } from '@api';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import type { ProfileEditActionsArgs } from './types';
+import type { ProfileEditActionsArgs, ProfileFieldErrors } from './types';
 
 function useProfileEditActions({
   router,
@@ -13,6 +13,7 @@ function useProfileEditActions({
   specialization,
   yearsOfExperience,
   bio,
+  setErrors,
   setPhotoUploading,
   setPhotoUploadProgress,
 }: ProfileEditActionsArgs) {
@@ -22,36 +23,12 @@ function useProfileEditActions({
   const modals = contentGroup('profile.edit.modals');
 
   const handleSave = async () => {
-    if (!name.trim()) {
-      showModal({
-        title: content('common.missingInformation'),
-        message: modals.enterName,
-        icon: 'alert-circle',
-        iconColor: colors.warning,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    if (!email.trim()) {
-      showModal({
-        title: content('common.missingInformation'),
-        message: modals.enterEmail,
-        icon: 'alert-circle',
-        iconColor: colors.warning,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
-    if (!hospital.trim()) {
-      showModal({
-        title: content('common.missingInformation'),
-        message: modals.enterHospital,
-        icon: 'alert-circle',
-        iconColor: colors.warning,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
-    }
+    const errors: ProfileFieldErrors = {};
+    if (!name.trim()) errors.name = modals.enterName;
+    if (!email.trim()) errors.email = modals.enterEmail;
+    if (!hospital.trim()) errors.hospital = modals.enterHospital;
+    setErrors(errors);
+    if (Object.keys(errors).length > 0) return;
 
     const [firstName, ...restName] = name.trim().split(' ');
     const lastName = restName.join(' ').trim();
