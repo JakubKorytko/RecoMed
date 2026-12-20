@@ -4,14 +4,17 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useProfileEdit } from '#app/ProfileEdit/Context';
+import useSectionCardStyle from '#app/ProfileEdit/useSectionCardStyle';
 import styles from './styles';
 
 function ProfilePhoto() {
   const { colors } = useTheme();
   const { labels, currentUser, form, actions, ui } = useProfileEdit();
 
+  const cardStyle = useSectionCardStyle();
+
   return (
-    <View style={styles.photoSection}>
+    <View style={[styles.photoSection, cardStyle]}>
       <View style={styles.avatarContainer}>
         <Avatar name={form.name} uri={currentUser.avatar} size="xl" />
         <TouchableOpacity
