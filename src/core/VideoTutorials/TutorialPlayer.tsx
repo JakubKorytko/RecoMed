@@ -12,12 +12,15 @@ function TutorialPlayer({ source, isPortrait }: TutorialPlayerProps) {
   const ratio = isPortrait ? NARROW_RATIO : WIDE_RATIO;
   const maxWidth = Math.min(width - 32, 880);
   const maxHeight = height * 0.6;
-  const playerWidth = Math.min(maxWidth, maxHeight * ratio);
+  const playerWidth = isPortrait
+    ? Math.min(maxWidth, maxHeight * ratio)
+    : '100%';
 
   return (
     <View
       style={{
         width: playerWidth,
+        maxWidth: 880,
         aspectRatio: ratio,
         alignSelf: 'center',
         borderRadius: 12,

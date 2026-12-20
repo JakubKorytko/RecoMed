@@ -22,6 +22,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   headerInfo: {
+    flex: 1,
+    minWidth: 0,
     marginLeft: Sizes.spacing.sm,
   },
   headerName: {
