@@ -1,3 +1,4 @@
+import getConversationRoute from '#app/Messages/getConversationRoute';
 import type { APITypes } from '@api';
 
 const countUnreadNotifications = (
@@ -10,9 +11,10 @@ const countUnreadNotifications = (
 
 const getNotificationRoute = (
   notification: APITypes.Notifications.Notification,
+  isWide = false,
 ) => {
   if (notification.type === 'newMessage') {
-    return `/messages/${notification.relatedId}` as const;
+    return getConversationRoute(notification.relatedId, isWide);
   }
 
   const relatedType = notification.relatedType;
@@ -30,7 +32,7 @@ const getNotificationRoute = (
   }
 
   if (relatedType === 'conversation') {
-    return `/messages/${notification.relatedId}` as const;
+    return getConversationRoute(notification.relatedId, isWide);
   }
 
   switch (notification.type) {

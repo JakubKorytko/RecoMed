@@ -43,6 +43,15 @@ it.each([
   expect(getNotificationRoute(makeNotification(overrides))).toBe(route);
 });
 
+it('routes conversation notifications to the messages tab on wide', () => {
+  expect(
+    getNotificationRoute(
+      makeNotification({ relatedType: 'conversation', relatedId: '11' }),
+      true,
+    ),
+  ).toEqual({ pathname: '/(tabs)/messages', params: { chatId: '11' } });
+});
+
 it('stops notifying after unsubscribe', () => {
   const listener = jest.fn();
   const unsubscribe = subscribeToNotificationChanges(listener);

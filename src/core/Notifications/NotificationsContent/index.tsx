@@ -70,7 +70,7 @@ function NotificationsContent({
     );
     emitNotificationChange({ source: 'read', notification });
 
-    const route = getNotificationRoute(notification);
+    const route = getNotificationRoute(notification, isWide);
     if (route) {
       onClose?.();
       router.push(route);

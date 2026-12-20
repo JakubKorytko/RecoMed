@@ -6,6 +6,8 @@ import { useAppRouter } from '@navigation';
 import { shouldShowChatAttachmentAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import getConversationRoute from '#app/Messages/getConversationRoute';
 import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
 import { APIStatus, callAPI, APISessionCache } from '@api';
 import { emitConversationListChange } from '#app/Chat/events';
@@ -32,6 +34,7 @@ function ChatComposer({
   const isSendDisabled = (!message.trim() && !attachment) || sending;
   const showAttachmentButton = shouldShowChatAttachmentAction();
   const router = useAppRouter();
+  const { isWide } = useResponsiveLayout();
   const { currentUser } = useDataBank();
   const [focused, setFocused] = useState(false);
 
@@ -73,7 +76,7 @@ function ChatComposer({
         targetConversation = startResult.value;
         onNewConversation(startResult.value);
         emitConversationListChange();
-        router.replace(`/messages/${startResult.value.id}`);
+        router.replace(getConversationRoute(startResult.value.id, isWide));
       }
     }
     if (!targetConversation) {

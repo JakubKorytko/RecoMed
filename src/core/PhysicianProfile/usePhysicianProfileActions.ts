@@ -3,6 +3,8 @@ import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
+import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
+import getConversationRoute from '#app/Messages/getConversationRoute';
 import { APIStatus, callAPI } from '@api';
 import type { UsePhysicianProfileActionsParams } from '#app/PhysicianProfile/types';
 import type { APIResult } from '@api';
@@ -24,6 +26,7 @@ function usePhysicianProfileActions({
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content, contentGroup } = useContent();
+  const { isWide } = useResponsiveLayout();
 
   const handleMoreOptions = () => {
     if (!physician) return;
@@ -114,7 +117,7 @@ function usePhysicianProfileActions({
       body: { userId: physician.id.toString() },
     });
     if (result.status === APIStatus.success && result.value?.id) {
-      router.push(`/messages/${result.value.id}`);
+      router.push(getConversationRoute(result.value.id, isWide));
       return;
     }
     const code = readErrorCode(result);
