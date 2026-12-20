@@ -1,6 +1,19 @@
 import { StyleSheet } from 'react-native';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import type {
+  AnimatedTextStyle,
+  AnimatedViewStyle,
+} from '@src/theme/animations';
+
+const rowTransition: AnimatedViewStyle = {
+  transitionProperty: ['borderColor', 'backgroundColor'],
+  transitionDuration: 220,
+};
+const textTransition: AnimatedTextStyle = {
+  transitionProperty: ['color'],
+  transitionDuration: 220,
+};
 
 const styles = StyleSheet.create({
   row: {
@@ -13,14 +26,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: Sizes.borderRadius.md,
   },
-  rowTransition: {
-    transitionProperty: ['borderColor', 'backgroundColor'],
-    transitionDuration: 220,
-  },
-  textTransition: {
-    transitionProperty: ['color'],
-    transitionDuration: 220,
-  },
   textBlock: {
     flex: 1,
   },
@@ -32,4 +37,5 @@ const styles = StyleSheet.create({
   },
 });
 
+export { rowTransition, textTransition };
 export default styles;

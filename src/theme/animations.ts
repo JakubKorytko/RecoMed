@@ -1,4 +1,14 @@
-import type { ViewStyle } from 'react-native';
+import type { TextStyle, ViewStyle } from 'react-native';
+import type {
+  CSSAnimationProperties,
+  CSSTransitionProperties,
+} from 'react-native-reanimated';
+
+/** ViewStyle plus the CSS animation and transition props Reanimated reads on web. */
+type CSSMotion<S extends object> = Partial<CSSAnimationProperties<S>> &
+  CSSTransitionProperties<S>;
+type AnimatedViewStyle = ViewStyle & CSSMotion<ViewStyle>;
+type AnimatedTextStyle = TextStyle & CSSMotion<TextStyle>;
 
 type ScalePulseOptions = {
   peak: number;
@@ -17,7 +27,7 @@ function scalePulse({
   iterations = 1,
   delayMs,
   easing,
-}: ScalePulseOptions): ViewStyle {
+}: ScalePulseOptions): AnimatedViewStyle {
   return {
     animationName: {
       '0%': { transform: [{ scale: 1 }] },
@@ -32,13 +42,14 @@ function scalePulse({
 }
 
 /** Animates `transform` changes, e.g. a hover offset or rotation. */
-function transformTransition(durationMs: number): ViewStyle {
+function transformTransition(durationMs: number): AnimatedViewStyle {
   return { transitionProperty: 'transform', transitionDuration: durationMs };
 }
 
-const FOCUS_TRANSITION: ViewStyle = {
+const FOCUS_TRANSITION: AnimatedViewStyle = {
   transitionProperty: ['borderColor'],
   transitionDuration: 180,
 };
 
 export { FOCUS_TRANSITION, scalePulse, transformTransition };
+export type { AnimatedTextStyle, AnimatedViewStyle };

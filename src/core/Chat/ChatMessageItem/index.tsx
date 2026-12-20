@@ -12,9 +12,9 @@ import withAlpha from '@src/theme/withAlpha';
 import Interactive from '@components/Interactive';
 import styles from './styles';
 import type { ChatMessageItemProps, MessageStatusIconName } from './types';
-import type { ViewStyle } from 'react-native';
+import type { AnimatedViewStyle } from '@src/theme/animations';
 
-function bubbleIn(fromX: number): ViewStyle {
+function bubbleIn(fromX: number): AnimatedViewStyle {
   return {
     animationName: {
       from: { opacity: 0, transform: [{ translateX: fromX }, { scale: 0.94 }] },

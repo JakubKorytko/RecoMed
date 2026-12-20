@@ -7,12 +7,13 @@ import { useTheme } from '@src/context/ThemeContext';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
+import type { AnimatedTextStyle } from '@src/theme/animations';
 import type { FormFieldProps } from './types';
 
-const COLOR_TRANSITION = {
+const COLOR_TRANSITION: AnimatedTextStyle = {
   transitionProperty: ['color'],
   transitionDuration: 180,
-} as const;
+};
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 

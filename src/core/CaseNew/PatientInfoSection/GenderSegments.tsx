@@ -7,9 +7,9 @@ import withAlpha from '@src/theme/withAlpha';
 import { useCaseNew } from '#app/CaseNew/Context';
 import styles from './styles';
 import type { KeyAsString } from 'type-fest';
-import type { ViewStyle } from 'react-native';
+import type { AnimatedViewStyle } from '@src/theme/animations';
 
-const PILL_TRANSITION: ViewStyle = {
+const PILL_TRANSITION: AnimatedViewStyle = {
   transitionProperty: ['left'],
   transitionDuration: 220,
   transitionTimingFunction: 'ease-out',

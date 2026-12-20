@@ -9,7 +9,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useCaseNew } from '#app/CaseNew/Context';
 import withAlpha from '@src/theme/withAlpha';
-import styles from './styles';
+import styles, { iconTransition } from './styles';
 import type { UploadedImage } from '#app/CaseNew/types';
 
 function ImageUploadSection() {
@@ -55,10 +55,7 @@ function ImageUploadSection() {
         {({ hovered }) => (
           <>
             <Animated.View
-              style={[
-                hovered ? styles.iconLifted : null,
-                styles.iconTransition,
-              ]}
+              style={[hovered ? styles.iconLifted : null, iconTransition]}
             >
               <Ionicons
                 name="cloud-upload-outline"

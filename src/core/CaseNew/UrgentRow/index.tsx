@@ -7,7 +7,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { scalePulse } from '@src/theme/animations';
 import withAlpha from '@src/theme/withAlpha';
 import { useCaseNew } from '#app/CaseNew/Context';
-import styles from './styles';
+import styles, { rowTransition, textTransition } from './styles';
 
 const ICON_PULSE = scalePulse({ peak: 1.4, durationMs: 360 });
 
@@ -28,16 +28,14 @@ function UrgentRow() {
             ? withAlpha(colors.error, 'subtle')
             : 'transparent',
         },
-        styles.rowTransition,
+        rowTransition,
       ]}
     >
       <Animated.View style={state.isUrgent ? ICON_PULSE : null}>
         <Ionicons name="warning-outline" size={20} color={tint} />
       </Animated.View>
       <View style={styles.textBlock}>
-        <Animated.Text
-          style={[styles.title, { color: tint }, styles.textTransition]}
-        >
+        <Animated.Text style={[styles.title, { color: tint }, textTransition]}>
           {labels.urgentTitle}
         </Animated.Text>
         <Animated.Text

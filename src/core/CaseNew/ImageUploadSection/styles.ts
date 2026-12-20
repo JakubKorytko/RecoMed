@@ -1,6 +1,12 @@
 import { StyleSheet } from 'react-native';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import type { AnimatedViewStyle } from '@src/theme/animations';
+
+const iconTransition: AnimatedViewStyle = {
+  transitionProperty: ['transform'],
+  transitionDuration: 180,
+};
 
 const styles = StyleSheet.create({
   imageUploadButton: {
@@ -9,10 +15,6 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
     paddingVertical: Sizes.spacing.xxl,
     alignItems: 'center',
-  },
-  iconTransition: {
-    transitionProperty: ['transform'],
-    transitionDuration: 180,
   },
   iconLifted: {
     transform: [{ translateY: -4 }],
@@ -43,4 +45,5 @@ const styles = StyleSheet.create({
   },
 });
 
+export { iconTransition };
 export default styles;

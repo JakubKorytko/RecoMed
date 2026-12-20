@@ -13,9 +13,9 @@ import { scalePulse } from '@src/theme/animations';
 import styles from './styles';
 import { getStatusColors } from './helpers';
 import type { CaseCardProps } from './types';
-import type { ViewStyle } from 'react-native';
+import type { AnimatedViewStyle } from '@src/theme/animations';
 
-const ACCENT_IN: ViewStyle = {
+const ACCENT_IN: AnimatedViewStyle = {
   animationName: { from: { opacity: 0 }, to: { opacity: 1 } },
   animationDuration: '500ms',
   animationDelay: '350ms',

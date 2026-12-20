@@ -7,9 +7,9 @@ import withAlpha from '@src/theme/withAlpha';
 import styles, { getImageStyle, avatarSizes } from './styles';
 import { getInitials } from './helpers';
 import type { AvatarProps } from './types';
-import type { ViewStyle } from 'react-native';
+import type { AnimatedViewStyle } from '@src/theme/animations';
 
-const PULSE_ANIMATION: ViewStyle = {
+const PULSE_ANIMATION: AnimatedViewStyle = {
   animationName: {
     from: { transform: [{ scale: 1 }], opacity: 0.55 },
     to: { transform: [{ scale: 2.4 }], opacity: 0 },

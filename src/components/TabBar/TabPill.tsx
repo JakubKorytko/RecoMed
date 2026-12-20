@@ -3,10 +3,10 @@ import Animated from 'react-native-reanimated';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import withAlpha from '@src/theme/withAlpha';
-import type { ViewStyle } from 'react-native';
+import type { AnimatedViewStyle } from '@src/theme/animations';
 import type { TabLayout } from './types';
 
-const PILL_TRANSITION: ViewStyle = {
+const PILL_TRANSITION: AnimatedViewStyle = {
   transitionProperty: ['left', 'top', 'width', 'height'],
   transitionDuration: 220,
   transitionTimingFunction: 'ease-out',
