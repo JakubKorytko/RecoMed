@@ -24,7 +24,10 @@ const getRoleLook = ({ role, colors }: RoleLookArgs): RoleLook => {
       borderColor: colors.border.default,
       backgroundColor: 'transparent',
     },
-    hover: { backgroundColor: colors.background.card },
+    hover: {
+      borderColor: colors.primary[500],
+      backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+    },
     textColor: colors.text.primary,
   };
 };
