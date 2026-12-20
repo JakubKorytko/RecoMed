@@ -80,9 +80,11 @@ function DemoResetPassword() {
         />
         {question ? (
           <>
-            <Text style={[styles.textLeft, { color: colors.text.primary }]}>
-              {question.question ?? content('demo.enterCode')}
-            </Text>
+            {question.question ? (
+              <Text style={[styles.textLeft, { color: colors.text.primary }]}>
+                {question.question}
+              </Text>
+            ) : null}
             {question.hint ? (
               <Text style={[styles.textLeft, { color: colors.text.tertiary }]}>
                 {content('demo.hint', question.hint)}
