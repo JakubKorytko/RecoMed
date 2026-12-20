@@ -111,8 +111,6 @@ const profile = {
     noBio: 'Brak biografii',
     writeBio: 'Napisz krótką biografię...',
     bioHint: 'Opowiedz innym lekarzom o sobie',
-    verifiedPhysician: 'Zweryfikowany lekarz',
-    credentialsVerified: 'Twoje kwalifikacje zostały zweryfikowane',
     update: 'Aktualizuj',
     saving: 'Zapisywanie...',
     saveChanges: 'Zapisz zmiany',
@@ -130,9 +128,6 @@ const profile = {
       photoUpdated: 'Zdjęcie zaktualizowane',
       photoUpdatedMessage:
         'Twoje zdjęcie profilowe zostało pomyślnie zaktualizowane.',
-      updateVerification: 'Aktualizuj weryfikację',
-      updateVerificationMessage:
-        'Prześlij nowe dokumenty weryfikacyjne, aby zaktualizować swoje kwalifikacje.',
       uploadMedicalLicense: 'Prześlij licencję medyczną',
       uploadBoardCertification: 'Prześlij certyfikat zarządu',
       uploadOtherDocument: 'Prześlij inny dokument',

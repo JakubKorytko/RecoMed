@@ -25,8 +25,6 @@ function useProfileEditLabels() {
     bio: content('profile.edit.bio'),
     writeBio: content('profile.edit.writeBio'),
     bioHint: content('profile.edit.bioHint'),
-    verifiedTitle: content('profile.edit.verifiedPhysician'),
-    verifiedMessage: content('profile.edit.credentialsVerified'),
     save: content('profile.edit.saveChanges'),
     saving: content('common.saving'),
     update: content('common.update'),

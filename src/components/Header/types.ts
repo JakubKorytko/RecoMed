@@ -3,6 +3,7 @@ import type { Ionicons } from '@expo/vector-icons';
 interface HeaderAction {
   icon: keyof typeof Ionicons.glyphMap;
   onPress: () => void;
+  label?: string;
   badge?: number;
 }
 

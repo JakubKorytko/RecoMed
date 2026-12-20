@@ -13,6 +13,13 @@ const verification = {
   verifiedMessage: 'A moderator approved your credentials.',
   rejectedMessage: (reason: string) =>
     `Your request was rejected: ${reason}. You can correct the details and send it again.`,
+  openDetails: 'Details',
+  banner: {
+    none: 'Send your credentials to a moderator to get verified.',
+    pending: 'A moderator is reviewing your request.',
+    verified: 'A moderator approved your credentials.',
+    rejected: 'Your request was rejected. Open the details to send it again.',
+  },
   formTitle: 'Your credentials',
   institution: 'Institution',
   institutionHint: 'Where you practice, for example a hospital or clinic.',

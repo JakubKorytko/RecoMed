@@ -105,8 +105,6 @@ const profile = {
     noBio: 'No bio',
     writeBio: 'Write a brief bio...',
     bioHint: 'Tell other physicians about yourself',
-    verifiedPhysician: 'Verified Physician',
-    credentialsVerified: 'Your credentials have been verified',
     update: 'Update',
     saving: 'Saving...',
     saveChanges: 'Save Changes',
@@ -123,9 +121,6 @@ const profile = {
       changePhotoMessage: 'Choose how you want to update your photo',
       photoUpdated: 'Photo Updated',
       photoUpdatedMessage: 'Your profile photo has been updated successfully.',
-      updateVerification: 'Update Verification',
-      updateVerificationMessage:
-        'Upload new verification documents to update your credentials.',
       uploadMedicalLicense: 'Upload Medical License',
       uploadBoardCertification: 'Upload Board Certification',
       uploadOtherDocument: 'Upload Other Document',

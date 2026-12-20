@@ -35,8 +35,6 @@ type ProfileEditContextValue = {
     bio: string;
     writeBio: string;
     bioHint: string;
-    verifiedTitle: string;
-    verifiedMessage: string;
     save: string;
     saving: string;
     update: string;
@@ -70,7 +68,6 @@ type ProfileEditContextValue = {
     setCredentials: (value: string) => void;
     toggleSpecPicker: () => void;
     handleChangePhoto: () => void;
-    handleUpdateVerification: () => void;
     handleSave: () => Promise<void>;
     handleBack: () => void;
   };

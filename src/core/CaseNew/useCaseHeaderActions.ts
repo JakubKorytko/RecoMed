@@ -49,12 +49,14 @@ function useCaseHeaderActions({
   const actions: HeaderAction[] = [];
   actions.push({
     icon: isSaved ? 'bookmark' : 'bookmark-outline',
+    label: content(isSaved ? 'savedPosts.unsave' : 'savedPosts.save'),
     onPress: () => {
       void toggleSaved();
     },
   });
   actions.push({
     icon: 'share-outline',
+    label: content('cases.shareCase'),
     onPress: () => {
       void handleShare();
     },
@@ -71,10 +73,12 @@ function useCaseHeaderActions({
   if (canManage) {
     actions.push({
       icon: 'create-outline',
+      label: content('cases.edit'),
       onPress: () => router.push(`/case/new?id=${id}`),
     });
     actions.push({
       icon: 'trash-outline',
+      label: content('cases.delete'),
       onPress: () =>
         showModal({
           title: content('cases.deleteCaseTitle'),

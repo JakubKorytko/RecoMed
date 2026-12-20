@@ -146,16 +146,7 @@ function useProfileEditActions({
     });
   };
 
-  const handleUpdateVerification = () => {
-    showModal({
-      title: modals.updateVerification,
-      message: content('common.comingSoonMessage'),
-      icon: 'document-text',
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
-
-  return { handleSave, handleChangePhoto, handleUpdateVerification };
+  return { handleSave, handleChangePhoto };
 }
 
 export default useProfileEditActions;

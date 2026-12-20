@@ -77,20 +77,19 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
   const specializations = contentGroup('profile.edit.specializations');
 
   const labels = useProfileEditLabels();
-  const { handleSave, handleChangePhoto, handleUpdateVerification } =
-    useProfileEditActions({
-      router,
-      refreshCurrentUser,
-      name,
-      email,
-      hospital,
-      specialization,
-      yearsOfExperience,
-      bio,
-      setErrors,
-      setPhotoUploading,
-      setPhotoUploadProgress,
-    });
+  const { handleSave, handleChangePhoto } = useProfileEditActions({
+    router,
+    refreshCurrentUser,
+    name,
+    email,
+    hospital,
+    specialization,
+    yearsOfExperience,
+    bio,
+    setErrors,
+    setPhotoUploading,
+    setPhotoUploadProgress,
+  });
   if (!currentUser) {
     // A cold load starts without the user, so only a finished load means signed out.
     const isLoading =
@@ -131,7 +130,6 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
       setCredentials,
       toggleSpecPicker: () => setShowSpecPicker((prev) => !prev),
       handleChangePhoto,
-      handleUpdateVerification,
       handleSave,
       handleBack: () => router.back(),
     },

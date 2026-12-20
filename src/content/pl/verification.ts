@@ -13,6 +13,13 @@ const verification = {
   verifiedMessage: 'Moderator zatwierdził Twoje uprawnienia.',
   rejectedMessage: (reason: string) =>
     `Zgłoszenie zostało odrzucone: ${reason}. Popraw dane i wyślij je ponownie.`,
+  openDetails: 'Szczegóły',
+  banner: {
+    none: 'Wyślij swoje uprawnienia do moderatora, aby zostać zweryfikowanym.',
+    pending: 'Moderator rozpatruje Twoje zgłoszenie.',
+    verified: 'Moderator zatwierdził Twoje uprawnienia.',
+    rejected: 'Zgłoszenie odrzucono. Otwórz szczegóły, aby wysłać je ponownie.',
+  },
   formTitle: 'Twoje uprawnienia',
   institution: 'Placówka',
   institutionHint: 'Miejsce pracy, na przykład szpital lub przychodnia.',

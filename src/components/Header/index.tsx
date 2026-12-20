@@ -196,6 +196,7 @@ const Header = ({
                       : colors.background.tertiary,
                 }}
                 pressedScale={0.92}
+                accessibilityLabel={action.label}
                 onPress={action.onPress}
               >
                 <Ionicons

@@ -54,6 +54,7 @@ function useDiscussionHeaderActions({
 
   headerActions.push({
     icon: isSaved ? 'bookmark' : 'bookmark-outline',
+    label: content(isSaved ? 'savedPosts.unsave' : 'savedPosts.save'),
     onPress: () => {
       void toggleSaved();
     },
@@ -61,6 +62,7 @@ function useDiscussionHeaderActions({
 
   headerActions.push({
     icon: 'share-outline',
+    label: content('cases.shareCase'),
     onPress: () => {
       void handleShare();
     },
@@ -129,7 +131,11 @@ function useDiscussionHeaderActions({
     showModal({ title: content('cases.moreActions'), buttons });
   };
 
-  headerActions.push({ icon: 'ellipsis-horizontal', onPress: openMore });
+  headerActions.push({
+    icon: 'ellipsis-horizontal',
+    label: content('cases.moreActions'),
+    onPress: openMore,
+  });
 
   return headerActions;
 }
