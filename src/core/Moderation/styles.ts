@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
   widePage: { flex: 1, minHeight: 0 },
   wideShell: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'stretch',
     gap: Sizes.spacing.xl,
   },
   column: { flex: 1, minWidth: 0, gap: Sizes.spacing.xl },

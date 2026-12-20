@@ -12,6 +12,24 @@ const styles = StyleSheet.create({
     ...Typography.body.sm,
     color: Colors.text.secondary,
   },
+  facts: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.md,
+    padding: Sizes.spacing.md,
+    gap: Sizes.spacing.xs,
+    marginBottom: Sizes.spacing.sm,
+  },
+  snapshot: {
+    ...Typography.body.md,
+    borderLeftWidth: 3,
+    borderRadius: Sizes.borderRadius.sm,
+    padding: Sizes.spacing.sm,
+    marginVertical: Sizes.spacing.xs,
+  },
+  actionRow: {
+    flexDirection: 'row',
+    gap: Sizes.spacing.sm,
+  },
   input: {
     borderWidth: 1,
     borderRadius: 10,

@@ -10,6 +10,7 @@ import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
+import ReportFacts from './ReportFacts';
 import styles from './styles';
 import type { OpenReportsContentProps } from './types';
 
@@ -76,52 +77,7 @@ function OpenReportsContent({
                   >
                     {report.targetType} #{report.targetId}
                   </Text>
-                  <Text
-                    style={[styles.cardMeta, { color: colors.text.secondary }]}
-                  >
-                    {content('moderation.reportReason', report.reason)}
-                  </Text>
-                  <Text
-                    style={[styles.cardMeta, { color: colors.text.secondary }]}
-                  >
-                    {content(
-                      'moderation.author',
-                      report.targetAuthorName || content('common.unknown'),
-                    )}
-                  </Text>
-                  {report.targetUrl ? (
-                    <Text
-                      style={[
-                        styles.cardMeta,
-                        { color: colors.text.secondary },
-                      ]}
-                    >
-                      {content('moderation.reference', report.targetUrl)}
-                    </Text>
-                  ) : null}
-                  {typeof report.targetSnapshot.content === 'string' ? (
-                    <Text
-                      style={[
-                        styles.cardMeta,
-                        { color: colors.text.secondary },
-                      ]}
-                    >
-                      {content(
-                        'moderation.snapshot',
-                        report.targetSnapshot.content,
-                      )}
-                    </Text>
-                  ) : null}
-                  {report.details ? (
-                    <Text
-                      style={[
-                        styles.cardMeta,
-                        { color: colors.text.secondary },
-                      ]}
-                    >
-                      {content('moderation.details', report.details)}
-                    </Text>
-                  ) : null}
+                  <ReportFacts report={report} />
                   <FormField
                     label={content('moderation.removalReason')}
                     value={resolutionReason}
@@ -142,28 +98,30 @@ function OpenReportsContent({
                       }))
                     }
                   />
-                  <Button
-                    title={content('moderation.removeContent')}
-                    variant="outline"
-                    style={{
-                      borderColor: colors.error,
-                      backgroundColor: withAlpha(colors.error, 'subtle'),
-                    }}
-                    textStyle={{ color: colors.error }}
-                    onPress={() => {
-                      void resolveReport(report.id, 'removed');
-                    }}
-                    disabled={!resolutionReason.trim() || isBusy}
-                    loading={isBusy}
-                  />
-                  <Button
-                    title={content('moderation.rejectReport')}
-                    variant="outline"
-                    onPress={() => {
-                      void resolveReport(report.id, 'rejected');
-                    }}
-                    disabled={!resolutionReason.trim() || isBusy}
-                  />
+                  <View style={styles.actionRow}>
+                    <Button
+                      title={content('moderation.removeContent')}
+                      variant="outline"
+                      style={{
+                        borderColor: colors.error,
+                        backgroundColor: withAlpha(colors.error, 'subtle'),
+                      }}
+                      textStyle={{ color: colors.error }}
+                      onPress={() => {
+                        void resolveReport(report.id, 'removed');
+                      }}
+                      disabled={!resolutionReason.trim() || isBusy}
+                      loading={isBusy}
+                    />
+                    <Button
+                      title={content('moderation.rejectReport')}
+                      variant="outline"
+                      onPress={() => {
+                        void resolveReport(report.id, 'rejected');
+                      }}
+                      disabled={!resolutionReason.trim() || isBusy}
+                    />
+                  </View>
                   {canBan && report.targetAuthorId ? (
                     <View style={styles.roleButtonsRow}>
                       <Text

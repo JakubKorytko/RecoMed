@@ -10,6 +10,8 @@ type OpenReportsProps = {
   isWideLayout?: boolean;
 };
 
+type ReportFactsProps = { report: APITypes.Reports.ContentReport };
+
 type OpenReportsContentProps = {
   queue: APITypes.Reports.ContentReport[];
   queueStatus: APIStatusValue;
@@ -30,4 +32,4 @@ type OpenReportsContentProps = {
   >;
 };
 
-export type { OpenReportsProps, OpenReportsContentProps };
+export type { OpenReportsProps, OpenReportsContentProps, ReportFactsProps };
