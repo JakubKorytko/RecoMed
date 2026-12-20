@@ -4,18 +4,7 @@ import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
-import type { LegalSectionData } from './types';
-
-interface TableOfContentsProps {
-  sections: LegalSectionData[];
-  activeId: string;
-  allOpen: boolean;
-  onSelect: (id: string) => void;
-  onToggleAll: () => void;
-  heading: string;
-  expandLabel: string;
-  collapseLabel: string;
-}
+import type { TableOfContentsProps } from './types';
 
 function TableOfContents({
   sections,

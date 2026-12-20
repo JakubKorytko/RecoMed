@@ -16,6 +16,17 @@ interface CollapsibleSectionProps {
   onToggle: (id: string) => void;
 }
 
+interface TableOfContentsProps {
+  sections: LegalSectionData[];
+  activeId: string;
+  allOpen: boolean;
+  onSelect: (id: string) => void;
+  onToggleAll: () => void;
+  heading: string;
+  expandLabel: string;
+  collapseLabel: string;
+}
+
 interface LegalWideProps {
   sections: LegalSectionData[];
   aside: ReactNode;
@@ -34,4 +45,5 @@ export type {
   LegalCompactProps,
   LegalSectionData,
   LegalWideProps,
+  TableOfContentsProps,
 };

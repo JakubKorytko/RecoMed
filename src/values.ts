@@ -1,5 +1,6 @@
 import refs from '@src/refs';
 import resolveApiUrl from '@src/utils/resolveApiUrl';
+import type { ImageSourcePropType } from 'react-native';
 
 const managerRoles = ['physician', 'specialist', 'resident', 'admin'] as const;
 
@@ -44,17 +45,17 @@ const values = {
     {
       name: 'Larry',
       role: 'Chief Napping Officer',
-      avatar: require('../assets/images/team/larry.png') as number,
+      avatar: require('../assets/images/team/larry.png') as ImageSourcePropType,
     },
     {
       name: 'Barry',
       role: 'Head of Purrchasing',
-      avatar: require('../assets/images/team/barry.png') as number,
+      avatar: require('../assets/images/team/barry.png') as ImageSourcePropType,
     },
     {
       name: 'Garry',
       role: 'VP of Midnight Zoomies',
-      avatar: require('../assets/images/team/garry.png') as number,
+      avatar: require('../assets/images/team/garry.png') as ImageSourcePropType,
     },
   ],
   managerRoles: new Set(managerRoles),

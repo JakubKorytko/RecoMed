@@ -26,7 +26,7 @@ export default function Root({ children }: PropsWithChildren) {
           content="width=device-width, initial-scale=1, shrink-to-fit=no"
         />
         <ScrollViewStyleReset />
-        <style dangerouslySetInnerHTML={{ __html: FOCUS_RING_CSS }} />
+        <style>{FOCUS_RING_CSS}</style>
       </head>
       <body>{children}</body>
     </html>
