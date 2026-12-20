@@ -49,8 +49,7 @@ EXPO_PUBLIC_API_BASE_URL=https://staging.example.com/api
 | Haptics | Limited or no-op |
 | Keyboard | `react-native-keyboard-controller` behavior may differ; test composers on case/discussion forms |
 | Deep linking | `recomed://` scheme primarily for native; web uses HTTP origin |
-| Push notifications | Gated behind beta flags; not equivalent to native push |
-| Chat attachments | UI may show "coming soon" depending on `EXPO_PUBLIC_BETA_EXPANDED_CHATS` |
+| Chat attachments | Images and PDFs; file picker and drag and drop on web |
 
 Features that depend on native-only APIs should be verified on Android/iOS before release even if web looks correct.
 

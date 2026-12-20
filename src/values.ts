@@ -32,13 +32,6 @@ const values = {
     phone: '911',
   },
   apiUrl: resolveApiUrl(),
-  beta: {
-    expandedChats: process.env.EXPO_PUBLIC_BETA_EXPANDED_CHATS,
-    extendedProfile: process.env.EXPO_PUBLIC_BETA_EXTENDED_PROFILE,
-    marketing: process.env.EXPO_PUBLIC_BETA_MARKETING,
-    drugCategories: process.env.EXPO_PUBLIC_BETA_DRUG_CATEGORIES,
-    boldStatements: process.env.EXPO_PUBLIC_BETA_BOLD_STATEMENTS,
-  },
   env: process.env.EXPO_PUBLIC_ENV || process.env.ENV || 'development',
   teamMembers: [
     { name: 'Jakub Korytko', role: 'Application developer', avatar: null },

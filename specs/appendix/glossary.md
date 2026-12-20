@@ -33,7 +33,7 @@ Clinical roles allowed to manage case workflow and recommendations: `physician`,
 
 ## EXPO_PUBLIC_ prefix
 
-Expo embeds only environment variables starting with `EXPO_PUBLIC_` into the client bundle at build time. Used for API base URL and beta flags. Never put secrets (API keys, private tokens) in these vars; they are visible in the compiled app.
+Expo embeds only environment variables starting with `EXPO_PUBLIC_` into the client bundle at build time. Used for API base URL and deployment flags. Never put secrets (API keys, private tokens) in these vars; they are visible in the compiled app.
 
 ## Ticket (WebSocket)
 

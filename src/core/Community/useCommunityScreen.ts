@@ -3,7 +3,6 @@ import { useAppRouter } from '@navigation';
 import { APIStatus, useAPI, useRevalidateOnFocus } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
-import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import useNewDiscussions from './useNewDiscussions';
 import type { DiscussionCategoryFilter } from '@src/types/filters';
 import type { APITypes } from '@api';
@@ -30,7 +29,6 @@ function useCommunityScreen(): CommunityScreenData {
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { contentGroup } = useContent();
-  const showActivePhysicians = shouldShowOnlineIndicators();
   const categories = contentGroup('discussions.categories');
 
   const onRefresh = async () => {
@@ -81,7 +79,6 @@ function useCommunityScreen(): CommunityScreenData {
     physicians: {
       items: physicians,
       status: physiciansStatus,
-      showActive: showActivePhysicians,
       onPress: handlePhysicianPress,
       openAll: openAllPhysicians,
     },

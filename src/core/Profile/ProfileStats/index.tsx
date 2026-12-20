@@ -1,7 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
-import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import styles from './styles';
@@ -12,7 +11,6 @@ function ProfileStats({ stats }: ProfileStatsProps) {
   const { colors } = useTheme();
   const { contentGroup } = useContent();
   const statLabels = contentGroup('profile.stats');
-  const showExtendedProfile = shouldShowReputationSurfaces();
 
   const statItems = [
     {
@@ -27,15 +25,11 @@ function ProfileStats({ stats }: ProfileStatsProps) {
       value: stats.totalLikes,
       label: statLabels.likes,
     },
-    ...(showExtendedProfile
-      ? [
-          {
-            value: stats.reputation,
-            label: statLabels.reputation,
-            hasIcon: true,
-          },
-        ]
-      : []),
+    {
+      value: stats.reputation,
+      label: statLabels.reputation,
+      hasIcon: true,
+    },
   ];
 
   return (

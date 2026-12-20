@@ -1,10 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import {
-  shouldShowProfileFollowAction,
-  shouldShowReputationSurfaces,
-} from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { capitalize } from '@src/utils/formatters';
@@ -79,8 +75,6 @@ function PhysicianCardFull({
 }) {
   const { colors } = useTheme();
   const { content } = useContent();
-  const showExtendedProfile = shouldShowReputationSurfaces();
-  const showFollowAction = shouldShowProfileFollowAction();
   const specColor =
     colors.specializations[physician.specialization] || colors.primary[500];
 
@@ -173,24 +167,22 @@ function PhysicianCardFull({
             {content('physician.discussions')}
           </Text>
         </View>
-        {showExtendedProfile ? (
-          <>
-            <View
-              style={[
-                styles.statDivider,
-                { backgroundColor: colors.border.default },
-              ]}
-            />
-            <View style={styles.stat}>
-              <Text style={[styles.statValue, { color: colors.text.primary }]}>
-                {(stats?.reputation ?? 0).toLocaleString()}
-              </Text>
-              <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-                {content('physician.reputation')}
-              </Text>
-            </View>
-          </>
-        ) : null}
+        <>
+          <View
+            style={[
+              styles.statDivider,
+              { backgroundColor: colors.border.default },
+            ]}
+          />
+          <View style={styles.stat}>
+            <Text style={[styles.statValue, { color: colors.text.primary }]}>
+              {(stats?.reputation ?? 0).toLocaleString()}
+            </Text>
+            <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
+              {content('physician.reputation')}
+            </Text>
+          </View>
+        </>
       </View>
 
       <View style={styles.actions}>
@@ -206,20 +198,18 @@ function PhysicianCardFull({
             {content('physician.message')}
           </Text>
         </TouchableOpacity>
-        {showFollowAction ? (
-          <TouchableOpacity
-            style={[
-              styles.actionButton,
-              styles.primaryAction,
-              { backgroundColor: colors.primary[500] },
-            ]}
-          >
-            <Ionicons name="person-add-outline" size={18} color="#FFFFFF" />
-            <Text style={[styles.actionText, styles.primaryActionText]}>
-              {content('physician.follow')}
-            </Text>
-          </TouchableOpacity>
-        ) : null}
+        <TouchableOpacity
+          style={[
+            styles.actionButton,
+            styles.primaryAction,
+            { backgroundColor: colors.primary[500] },
+          ]}
+        >
+          <Ionicons name="person-add-outline" size={18} color="#FFFFFF" />
+          <Text style={[styles.actionText, styles.primaryActionText]}>
+            {content('physician.follow')}
+          </Text>
+        </TouchableOpacity>
       </View>
     </Card>
   );

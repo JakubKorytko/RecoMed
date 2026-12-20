@@ -17,7 +17,6 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useSearchHandler from '#app/Drugs/useSearchHandler';
-import { shouldShowDrugCategories } from '@src/utils/featureFlags';
 import styles from './styles';
 import type { APITypes } from '@api';
 import type { DrugLookupPanelProps } from './types';
@@ -32,7 +31,6 @@ function DrugLookupPanel({
   const { isWide } = useResponsiveLayout();
   const { content, contentGroup } = useContent();
   const searchResultsContent = contentGroup('drugLookup.searchResults');
-  const showDrugCategories = shouldShowDrugCategories();
   const [searchModel, setSearchModel] = useSearchHandler();
   const [recentSearchesRefreshKey, setRecentSearchesRefreshKey] = useState(0);
 
@@ -193,16 +191,15 @@ function DrugLookupPanel({
                 refreshTrigger={recentSearchesRefreshKey}
               />
             </View>
-            {showDrugCategories ? (
-              <View style={styles.section}>
-                <SectionTitle title={content('drugLookup.browseByCategory')} />
-                <CategoriesGrid
-                  onCategorySelect={(category) => {
-                    void handleCategorySelect(category);
-                  }}
-                />
-              </View>
-            ) : null}
+            <View style={styles.section}>
+              <SectionTitle title={content('drugLookup.browseByCategory')} />
+              <CategoriesGrid
+                onCategorySelect={(category) => {
+                  void handleCategorySelect(category);
+                }}
+              />
+            </View>
+
             {!embedded ? (
               <View style={styles.interactionCardWrap}>
                 <InteractionCheckerCard
@@ -218,7 +215,7 @@ function DrugLookupPanel({
           </>
         ) : null}
 
-        {showDrugCategories && searchModel.category ? (
+        {searchModel.category ? (
           <CategoryResults
             category={searchModel.category}
             searching={searchModel.searching}

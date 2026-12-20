@@ -8,7 +8,6 @@ import { APIStatus, callAPI, useAPI } from '@api';
 import isMissingResource from '@src/utils/isMissingResource';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { shouldShowPhysicianProfileMoreMenu } from '@src/utils/featureFlags';
 import { canBanUsers } from '@src/utils/moderationAccess';
 import PhysicianProfileNotFound from '#app/PhysicianProfile/NotFound';
 import PhysicianProfileScreenContent from '#app/PhysicianProfile/ScreenContent';
@@ -236,7 +235,6 @@ function PhysicianProfileScreen() {
     <PhysicianProfileScreenContent
       isWide={isWide}
       viewProps={viewProps}
-      showProfileMoreMenu={shouldShowPhysicianProfileMoreMenu()}
       handleMoreOptions={handleMoreOptions}
       reportTarget={reportTarget}
       setReportTarget={setReportTarget}

@@ -23,8 +23,6 @@ const helpCenter = {
     title: 'Resources',
     videoTutorials: 'Video Tutorials',
     videoTutorialsSubtitle: `Learn how to use ${values.appName}`,
-    blog: 'Blog',
-    blogSubtitle: 'Tips and best practices',
     privacyPolicy: 'Privacy Policy',
     privacyPolicySubtitle: 'How we protect your data',
     termsOfService: 'Terms of Service',

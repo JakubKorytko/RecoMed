@@ -2,10 +2,6 @@ import {
   isPasswordResetEnabled,
   isRegistrationEnabled,
   parseBooleanFlag,
-  shouldShowAccountSecurityCopiedItems,
-  shouldShowDrugCategories,
-  shouldShowPrivacySecurityPage,
-  shouldShowVerificationSection,
 } from './featureFlags';
 
 it('parses boolean flags with a default', () => {
@@ -20,15 +16,7 @@ it('parses boolean flags with a default', () => {
   expect(parseBooleanFlag('invalid', false)).toBe(false);
 });
 
-it('shows either the verification section or the copied account items', () => {
-  expect(shouldShowAccountSecurityCopiedItems()).toBe(
-    !shouldShowVerificationSection(),
-  );
-  expect(shouldShowPrivacySecurityPage()).toBe(shouldShowVerificationSection());
-});
-
-it('keeps drug categories hidden and auth screens enabled by default', () => {
-  expect(shouldShowDrugCategories()).toBe(false);
+it('keeps auth screens enabled by default', () => {
   expect(isRegistrationEnabled()).toBe(true);
   expect(isPasswordResetEnabled()).toBe(true);
 });

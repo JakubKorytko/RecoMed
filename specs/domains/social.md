@@ -4,7 +4,7 @@ Physicians can **follow** peers and **block** users they do not want to interact
 
 ## Follow
 
-**Where:** [Physician profile](physicians.md) (`/physicians/[id]`), gated by `betaExtendedProfile` for some extended profile surfaces.
+**Where:** [Physician profile](physicians.md) (`/physicians/[id]`).
 
 **API:** `user$toggleFollow` - `POST /users/:userId/toggle_follow/`
 

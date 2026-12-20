@@ -13,7 +13,6 @@ import {
   useRevalidateOnFocus,
 } from '@api';
 import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
-import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import useOnChange from '@src/hooks/useOnChange';
 import applyConversationListPatch from './applyConversationListPatch';
 import getHeaderSubtitle from './getHeaderSubtitle';
@@ -206,7 +205,6 @@ function useMessagesScreen(): MessagesScreenViewModel {
     user: {
       current: currentUser,
       status: currentUserStatus,
-      showExtendedProfile: shouldShowOnlineIndicators(),
     },
     search: { query: searchQuery, onChange: setSearchQuery },
     refresh: { refreshing, onRefresh },

@@ -15,14 +15,12 @@ import ProfessionalInfoSection from '#app/ProfileEdit/ProfessionalInfoSection';
 import ProfilePhoto from '#app/ProfileEdit/ProfilePhoto';
 import VerificationBanner from '#app/ProfileEdit/VerificationBanner';
 import { ProfileEditProvider } from '#app/ProfileEdit/Context';
-import { shouldShowVerificationSection } from '@src/utils/featureFlags';
 
 function CompleteProfileScreen() {
   const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { refreshCurrentUser } = useDataBank();
-  const showExtendedProfile = shouldShowVerificationSection();
 
   const handleSignOut = () => {
     void (async () => {
@@ -63,7 +61,7 @@ function CompleteProfileScreen() {
         <BasicInfoSection />
         <ProfessionalInfoSection />
         <AboutSection />
-        {showExtendedProfile ? <VerificationBanner /> : null}
+        <VerificationBanner />
       </ProfileEditLayout>
     </ProfileEditProvider>
   );

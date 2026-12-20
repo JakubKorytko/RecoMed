@@ -27,17 +27,11 @@
 | `isRecommendationManager` | same | manager role + (admin OR owner OR assignee OR contributor on case) |
 | `isRecommendationApprover` | same | manager role + (admin OR owner OR assignee) |
 
-## Feature flags (`EXPO_PUBLIC_BETA_*`)
+## Feature flags
 
-Parsed in `src/utils/featureFlags.ts`. Examples:
+Deployment flags (`EXPO_PUBLIC_REGISTRATION_ENABLED`, `EXPO_PUBLIC_PASSWORD_RESET_ENABLED`, `EXPO_PUBLIC_DEMO`) are parsed in `src/utils/featureFlags.ts`.
 
-- `betaExtendedProfile` -> privacy/security page, verification, follow, reputation
-- `betaExpandedChats` -> attachments, expanded chat actions
-- `betaDrugCategories` -> drug categories UI, active physicians
-- `betaMarketing` -> marketing resources
-- `betaBoldStatements` -> gradual bold statement surfaces
-
-Flags hide experimental UI; they do not grant server permissions.
+Flags hide UI; they do not grant server permissions.
 
 ## Blocked users
 

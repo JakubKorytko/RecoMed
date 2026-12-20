@@ -1,10 +1,8 @@
 import React, { useRef } from 'react';
 import { RefreshControl, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import ApiStatusGroup from '@components/ApiStatusGroup';
-import Button from '@components/Button';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
 import { useTheme } from '@src/context/ThemeContext';
@@ -54,25 +52,6 @@ function CommunityWide({
           />
         </View>
 
-        {physicians.showActive ? null : (
-          <View style={styles.physiciansCtaContainerWide}>
-            <Button
-              title={content('community.searchPhysicians')}
-              variant="outline"
-              onPress={physicians.openAll}
-              icon={
-                <Ionicons
-                  name="medical-outline"
-                  size={16}
-                  color={colors.primary[400]}
-                />
-              }
-              iconPosition="left"
-              fullWidth
-            />
-          </View>
-        )}
-
         <TabBar
           tabs={tabs.items}
           activeTab={tabs.active}
@@ -82,16 +61,14 @@ function CommunityWide({
           listOnWide
         />
 
-        {physicians.showActive ? (
-          <ActivePhysiciansSection
-            onRetry={retry}
-            physicians={physicians.items}
-            physiciansStatus={physicians.status}
-            isWide
-            onPhysicianPress={physicians.onPress}
-            openAllPhysicians={physicians.openAll}
-          />
-        ) : null}
+        <ActivePhysiciansSection
+          onRetry={retry}
+          physicians={physicians.items}
+          physiciansStatus={physicians.status}
+          isWide
+          onPhysicianPress={physicians.onPress}
+          openAllPhysicians={physicians.openAll}
+        />
       </View>
 
       <View style={styles.wideScrollWrap}>

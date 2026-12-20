@@ -26,7 +26,7 @@ Pairs with the **RecoMedAPI** backend (Django REST + WebSockets, separate reposi
 ```bash
 git clone <repo-url> && cd RecoMed
 npm install
-cp .env.example .env    # API URL, beta flags - see .env.example for all options
+cp .env.example .env    # API URL - see .env.example for all options
 npx expo start
 ```
 
@@ -144,8 +144,6 @@ Expo exposes only **`EXPO_PUBLIC_*`** variables to the bundle (never secrets).
 # .env (see .env.example)
 EXPO_PUBLIC_API_BASE_URL=http://192.168.1.10:8000/api
 ```
-
-Optional beta toggles: `EXPO_PUBLIC_BETA_*` (see `src/values.ts` and `src/types/root/env.d.ts`).
 
 Resolution order: shared URL -> platform-specific (`_ANDROID` / `_IOS`) -> emulator defaults. Implementation: `src/utils/resolveApiUrl.ts`
 

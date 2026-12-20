@@ -4,7 +4,6 @@ import { Text, View } from 'react-native';
 import Interactive from '@components/Interactive';
 import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
-import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { capitalize } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
@@ -24,7 +23,6 @@ function ChatHeader({
   const headerTopPadding = useHeaderTopPadding();
   const { colors } = useTheme();
   const { content } = useContent();
-  const showOnlineStatus = shouldShowOnlineIndicators();
   const hover = { backgroundColor: colors.background.card };
 
   return (
@@ -71,22 +69,20 @@ function ChatHeader({
             {META_SEPARATOR}
             {otherUser.hospital}
           </Text>
-          {showOnlineStatus ? (
-            <Text
-              style={[
-                styles.headerStatus,
-                {
-                  color: otherUser.isOnline
-                    ? colors.success
-                    : colors.text.secondary,
-                },
-              ]}
-            >
-              {otherUser.isOnline
-                ? content('chat.online')
-                : content('chat.offline')}
-            </Text>
-          ) : null}
+          <Text
+            style={[
+              styles.headerStatus,
+              {
+                color: otherUser.isOnline
+                  ? colors.success
+                  : colors.text.secondary,
+              },
+            ]}
+          >
+            {otherUser.isOnline
+              ? content('chat.online')
+              : content('chat.offline')}
+          </Text>
         </View>
       </Interactive>
       <View style={styles.headerActions}>

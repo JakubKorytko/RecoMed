@@ -24,8 +24,6 @@ const helpCenter = {
     title: 'Materiały',
     videoTutorials: 'Tutoriale wideo',
     videoTutorialsSubtitle: `Dowiedz się, jak korzystać z ${values.appName}`,
-    blog: 'Blog',
-    blogSubtitle: 'Porady i dobre praktyki',
     privacyPolicy: 'Polityka prywatności',
     privacyPolicySubtitle: 'Jak chronimy Twoje dane',
     termsOfService: 'Regulamin usługi',

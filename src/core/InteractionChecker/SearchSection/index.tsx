@@ -10,7 +10,6 @@ import SearchBar from '@components/SearchBar';
 import SectionTitle from '@components/SectionTitle';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { shouldShowDrugCategories } from '@src/utils/featureFlags';
 import { CATEGORY_KEYS, filterDrugs } from '#app/DrugLookup/DrugList/helpers';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
@@ -30,7 +29,6 @@ function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
   } = search;
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
-  const showDrugCategories = shouldShowDrugCategories();
   const categoryLabels = contentGroup('interactionChecker.categories');
   const searchResultsContent = contentGroup('interactionChecker.searchResults');
   const visibleSearchResults = filterDrugs(
@@ -123,8 +121,7 @@ function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
         </Card>
       )}
 
-      {showDrugCategories &&
-        searchQuery.length === 0 &&
+      {searchQuery.length === 0 &&
         !selectedCategory &&
         searchResults.length === 0 && (
           <View style={styles.browseSection}>

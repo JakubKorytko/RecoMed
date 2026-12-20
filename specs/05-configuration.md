@@ -9,13 +9,8 @@ Declared in `src/types/root/env.d.ts` and read at build time.
 | `EXPO_PUBLIC_API_BASE_URL` | API base for all platforms (recommended for physical devices) |
 | `EXPO_PUBLIC_API_BASE_URL_ANDROID` | Override when shared unset (emulator/device) |
 | `EXPO_PUBLIC_API_BASE_URL_IOS` | Override when shared unset |
-| `EXPO_PUBLIC_BETA_EXPANDED_CHATS` | Chat attachments / expanded actions |
-| `EXPO_PUBLIC_BETA_EXTENDED_PROFILE` | Profile, verification, privacy page, push UI, reputation |
-| `EXPO_PUBLIC_BETA_MARKETING` | Marketing resources surfaces |
-| `EXPO_PUBLIC_BETA_DRUG_CATEGORIES` | Drug categories + active physicians chip |
-| `EXPO_PUBLIC_BETA_BOLD_STATEMENTS` | Bold statement UI rollout |
 
-Beta flags parse as boolean in `src/utils/featureFlags.ts` (`true`/`1`/`yes`/`on` vs `false`/`0`/`no`/`off`).
+Boolean env flags parse in `src/utils/featureFlags.ts` (`true`/`1`/`yes`/`on` vs `false`/`0`/`no`/`off`).
 
 Non-public:
 
@@ -46,7 +41,7 @@ cp .env.example .env
 # Edit EXPO_PUBLIC_API_BASE_URL for LAN device testing
 ```
 
-`.env.example` lists all supported client env vars (API URLs, `ENV`, beta flags). Restart Metro after changes (`npx expo start -c` if cached).
+`.env.example` lists all supported client env vars (API URLs, `ENV`). Restart Metro after changes (`npx expo start -c` if cached).
 
 **Never commit** `.env` with machine-specific IPs if policy forbids; use local copies only.
 
@@ -60,7 +55,6 @@ cp .env.example .env
 | `languages` | en / pl labels |
 | `email`, `address`, `links`, `emergency` | Static content placeholders |
 | `apiUrl` | From `resolveApiUrl()` |
-| `beta` | Raw env strings for flags |
 | `env` | `process.env.ENV \|\| 'development'` |
 | `managerRoles` | Set: physician, specialist, resident, admin |
 | `roles` | All roles including moderator, support_staff |

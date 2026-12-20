@@ -18,7 +18,6 @@ type MessagesScreenData = {
   user: {
     current: APITypes.User.UserSession | null;
     status: APIStatusValue;
-    showExtendedProfile: boolean;
   };
   search: { query: string; onChange: Dispatch<SetStateAction<string>> };
   refresh: { refreshing: boolean; onRefresh: () => Promise<void> };

@@ -47,7 +47,6 @@ Until then, release builds are manual via local `run:*` or future EAS setup.
 |----------|--------|
 | `EXPO_PUBLIC_API_BASE_URL` | Baked into JS bundle at build time |
 | `EXPO_PUBLIC_API_BASE_URL_ANDROID` / `_IOS` | Platform override if shared unset |
-| `EXPO_PUBLIC_BETA_*` | Feature flags (see `05-configuration.md`) |
 | `ENV` | `development` (default) or `production`; gates dev banner and Ctrl+D dev modal |
 
 Expo only inlines variables prefixed with **`EXPO_PUBLIC_`**. Rebuild after env changes.

@@ -72,17 +72,6 @@ const styles = StyleSheet.create({
   sectionWide: {
     marginBottom: Sizes.spacing.lg,
   },
-  physiciansCtaContainer: {
-    paddingHorizontal: Sizes.spacing.lg,
-    paddingTop: Sizes.spacing.md,
-    paddingBottom: Sizes.spacing.sm,
-  },
-  physiciansCtaContainerWide: {
-    paddingHorizontal: 0,
-    width: '100%',
-    marginTop: Sizes.spacing.sm,
-    marginBottom: Sizes.spacing.sm,
-  },
   wideScrollView: {
     flex: 1,
     minHeight: 0,

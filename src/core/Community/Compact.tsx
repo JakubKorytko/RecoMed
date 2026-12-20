@@ -4,7 +4,6 @@ import { Ionicons } from '@expo/vector-icons';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import ApiStatusGroup from '@components/ApiStatusGroup';
-import Button from '@components/Button';
 import Fab from '@components/Fab';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
@@ -70,33 +69,14 @@ function CommunityCompact({
             />
           </View>
 
-          {physicians.showActive ? (
-            <ActivePhysiciansSection
-              onRetry={retry}
-              physicians={physicians.items}
-              physiciansStatus={physicians.status}
-              isWide={false}
-              onPhysicianPress={physicians.onPress}
-              openAllPhysicians={physicians.openAll}
-            />
-          ) : (
-            <View style={styles.physiciansCtaContainer}>
-              <Button
-                title={content('community.searchPhysicians')}
-                variant="outline"
-                onPress={physicians.openAll}
-                icon={
-                  <Ionicons
-                    name="medical-outline"
-                    size={16}
-                    color={colors.primary[400]}
-                  />
-                }
-                iconPosition="left"
-                fullWidth
-              />
-            </View>
-          )}
+          <ActivePhysiciansSection
+            onRetry={retry}
+            physicians={physicians.items}
+            physiciansStatus={physicians.status}
+            isWide={false}
+            onPhysicianPress={physicians.onPress}
+            openAllPhysicians={physicians.openAll}
+          />
 
           <TabBar
             tabs={tabs.items}

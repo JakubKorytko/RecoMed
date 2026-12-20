@@ -62,30 +62,28 @@ function MessagesWide({
             />
           </View>
 
-          {user.showExtendedProfile ? (
-            <ApiStatusView
-              status={physicians.status}
-              onRetry={retry}
-              placeholderItemStyle={{
-                width: 136,
-                minHeight: 72,
-                borderRadius: 14,
+          <ApiStatusView
+            status={physicians.status}
+            onRetry={retry}
+            placeholderItemStyle={{
+              width: 136,
+              minHeight: 72,
+              borderRadius: 14,
+            }}
+            placeholderContainerStyle={{
+              paddingHorizontal: Sizes.spacing.lg,
+            }}
+            placeholderListStyle={{ flexDirection: 'row' }}
+            placeholderGap={Sizes.spacing.sm}
+            placeholderCount={4}
+          >
+            <OnlinePhysicians
+              physicians={physicians.items}
+              onPhysicianPress={(physician) => {
+                void physicians.onStartConversation(physician);
               }}
-              placeholderContainerStyle={{
-                paddingHorizontal: Sizes.spacing.lg,
-              }}
-              placeholderListStyle={{ flexDirection: 'row' }}
-              placeholderGap={Sizes.spacing.sm}
-              placeholderCount={4}
-            >
-              <OnlinePhysicians
-                physicians={physicians.items}
-                onPhysicianPress={(physician) => {
-                  void physicians.onStartConversation(physician);
-                }}
-              />
-            </ApiStatusView>
-          ) : null}
+            />
+          </ApiStatusView>
 
           <ApiStatusView
             status={user.current ? conversations.status : user.status}

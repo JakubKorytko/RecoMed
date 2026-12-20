@@ -14,11 +14,10 @@ Web: `src/Storage/index.ts` uses `localStorage` for the same keys (async API for
 
 ## No secrets in EXPO_PUBLIC_ vars
 
-Public env vars (`EXPO_PUBLIC_API_BASE_URL`, `EXPO_PUBLIC_BETA_*`, etc.) are embedded in the client bundle. Only non-secret configuration belongs there.
+Public env vars (`EXPO_PUBLIC_API_BASE_URL`, etc.) are embedded in the client bundle. Only non-secret configuration belongs there.
 
 Auth tokens and WebSocket tickets are never placed in env vars; tickets are fetched at runtime over authenticated REST.
 
-`values.ts` beta flags read `EXPO_PUBLIC_BETA_*` for feature toggles only.
 
 ## HTTPS / WSS in production
 

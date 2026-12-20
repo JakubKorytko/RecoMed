@@ -6,11 +6,9 @@ import ProfileEditLayout from '#app/ProfileEdit/Layout';
 import ProfessionalInfoSection from '#app/ProfileEdit/ProfessionalInfoSection';
 import ProfilePhoto from '#app/ProfileEdit/ProfilePhoto';
 import VerificationBanner from '#app/ProfileEdit/VerificationBanner';
-import { shouldShowVerificationSection } from '@src/utils/featureFlags';
 import { ProfileEditProvider } from '#app/ProfileEdit/Context';
 
 function EditProfileScreen() {
-  const showExtendedProfile = shouldShowVerificationSection();
   const { isWide } = useResponsiveLayout();
 
   return (
@@ -20,7 +18,7 @@ function EditProfileScreen() {
         <BasicInfoSection />
         <ProfessionalInfoSection />
         <AboutSection />
-        {showExtendedProfile ? <VerificationBanner /> : null}
+        <VerificationBanner />
       </ProfileEditLayout>
     </ProfileEditProvider>
   );

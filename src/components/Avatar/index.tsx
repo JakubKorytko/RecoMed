@@ -1,7 +1,6 @@
 import React from 'react';
 import { Image, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { shouldShowOnlineIndicators } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles, { getImageStyle, avatarSizes } from './styles';
@@ -31,7 +30,6 @@ const Avatar = ({
   const { size: dimension, fontSize } = avatarSizes[size];
   const initials = getInitials(name);
   const statusSize = dimension * 0.28;
-  const shouldShowStatus = showStatus && shouldShowOnlineIndicators();
 
   return (
     <View style={[styles.container, { width: dimension, height: dimension }]}>
@@ -63,7 +61,7 @@ const Avatar = ({
           </Text>
         </View>
       )}
-      {shouldShowStatus && isOnline && pulseWhenOnline && (
+      {showStatus && isOnline && pulseWhenOnline && (
         <Animated.View
           pointerEvents="none"
           style={[
@@ -76,7 +74,7 @@ const Avatar = ({
           ]}
         />
       )}
-      {shouldShowStatus && (
+      {showStatus && (
         <View
           style={[
             styles.statusIndicator,

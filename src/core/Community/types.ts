@@ -15,7 +15,6 @@ export type CommunityScreenData = {
   physicians: {
     items: APITypes.User.UserPhysicianListItem[];
     status: APIStatusValue;
-    showActive: boolean;
     onPress: (physician: APITypes.User.UserPhysicianListItem) => void;
     openAll: () => void;
   };

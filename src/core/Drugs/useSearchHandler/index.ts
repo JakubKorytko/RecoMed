@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { callAPI } from '@api';
-import { shouldShowDrugCategories } from '@src/utils/featureFlags';
 import type { APITypes } from '@api';
 import type {
   FilterResultsCallback,
@@ -11,8 +10,6 @@ import type React from 'react';
 function useSearchHandler(
   filterSearchResults?: FilterResultsCallback,
 ): [SearchModel, React.Dispatch<React.SetStateAction<SearchModel>>] {
-  const showDrugCategories = shouldShowDrugCategories();
-
   const [searchModel, setSearchModel] = useState<SearchModel>({
     query: '',
     results: [],
@@ -48,9 +45,7 @@ function useSearchHandler(
     const filterAtScheduleTime = filterSearchResults;
 
     const handleSearch = async () => {
-      if (showDrugCategories) {
-        setSearchModel((model) => ({ ...model, category: null }));
-      }
+      setSearchModel((model) => ({ ...model, category: null }));
 
       const requestId = ++searchRequestIdRef.current;
       setSearchModel((model) => ({ ...model, searching: true }));
@@ -93,7 +88,7 @@ function useSearchHandler(
         searchDebounceRef.current = null;
       }
     };
-  }, [filterSearchResults, searchModel.query, showDrugCategories]);
+  }, [filterSearchResults, searchModel.query]);
 
   return [searchModel, setSearchModel];
 }

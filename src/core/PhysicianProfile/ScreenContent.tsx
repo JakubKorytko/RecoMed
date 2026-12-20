@@ -11,7 +11,6 @@ import type { PhysicianProfileScreenContentProps } from './types';
 function PhysicianProfileScreenContent({
   isWide,
   viewProps,
-  showProfileMoreMenu,
   handleMoreOptions,
   reportTarget,
   setReportTarget,
@@ -33,11 +32,10 @@ function PhysicianProfileScreenContent({
         title={content('physician.title')}
         showBack
         onBack={onBack}
-        rightAction={
-          showProfileMoreMenu
-            ? { icon: 'ellipsis-horizontal', onPress: handleMoreOptions }
-            : undefined
-        }
+        rightAction={{
+          icon: 'ellipsis-horizontal',
+          onPress: handleMoreOptions,
+        }}
       />
       <View style={{ flex: 1, minHeight: 0 }}>{profileBody}</View>
       <ReportModal

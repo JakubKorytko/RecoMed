@@ -3,7 +3,6 @@ import { Text, View } from 'react-native';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { shouldShowActivePhysicians } from '@src/utils/featureFlags';
 import styles from './styles';
 import type { WelcomeBannerProps } from './types';
 
@@ -20,11 +19,9 @@ function WelcomeBanner({ currentUser, communityStats }: WelcomeBannerProps) {
         <Text style={[styles.name, { color: colors.text.primary }]}>
           {currentUser.name.split(' ')[1]}
         </Text>
-        {shouldShowActivePhysicians() && (
-          <Text style={[styles.subtext, { color: colors.primary[400] }]}>
-            {content('home.physiciansActiveToday', communityStats.activeToday)}
-          </Text>
-        )}
+        <Text style={[styles.subtext, { color: colors.primary[400] }]}>
+          {content('home.physiciansActiveToday', communityStats.activeToday)}
+        </Text>
       </View>
       <Avatar
         name={currentUser.name}

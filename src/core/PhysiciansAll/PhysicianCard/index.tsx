@@ -5,7 +5,6 @@ import Animated from 'react-native-reanimated';
 import Interactive from '@components/Interactive';
 import { transformTransition } from '@src/theme/animations';
 import Avatar from '@components/Avatar';
-import { shouldShowReputationSurfaces } from '@src/utils/featureFlags';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
@@ -15,7 +14,6 @@ const ARROW_SHIFT = transformTransition(150);
 
 function PhysicianCard({ physician, onPress, style }: PhysicianCardProps) {
   const { colors } = useTheme();
-  const showExtendedProfile = shouldShowReputationSurfaces();
 
   return (
     <Interactive
@@ -57,21 +55,18 @@ function PhysicianCard({ physician, onPress, style }: PhysicianCardProps) {
             </Text>
           </View>
           <View style={styles.stats}>
-            {showExtendedProfile ? (
-              <View
-                style={[
-                  styles.reputationBadge,
-                  { backgroundColor: withAlpha(colors.warning, 'soft') },
-                ]}
-              >
-                <Ionicons name="star" size={12} color={colors.warning} />
-                <Text
-                  style={[styles.reputationText, { color: colors.warning }]}
-                >
-                  {physician.reputation}
-                </Text>
-              </View>
-            ) : null}
+            <View
+              style={[
+                styles.reputationBadge,
+                { backgroundColor: withAlpha(colors.warning, 'soft') },
+              ]}
+            >
+              <Ionicons name="star" size={12} color={colors.warning} />
+              <Text style={[styles.reputationText, { color: colors.warning }]}>
+                {physician.reputation}
+              </Text>
+            </View>
+
             <Animated.View
               style={[
                 ARROW_SHIFT,

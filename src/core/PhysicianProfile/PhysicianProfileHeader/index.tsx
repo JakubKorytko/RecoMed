@@ -3,7 +3,6 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Interactive from '@components/Interactive';
 import Avatar from '@components/Avatar';
-import { shouldShowProfileFollowAction } from '@src/utils/featureFlags';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -29,7 +28,6 @@ function PhysicianProfileHeader({
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
-  const showExtendedProfile = shouldShowProfileFollowAction();
   const actionButtonLayoutStyle = isWide
     ? styles.actionButtonWide
     : styles.actionButtonCompact;
@@ -214,28 +212,26 @@ function PhysicianProfileHeader({
               </Text>
             </Interactive>
           ) : null}
-          {showExtendedProfile ? (
-            <Interactive
-              style={[
-                styles.followButton,
-                actionButtonLayoutStyle,
-                { backgroundColor: colors.primary[500] },
-                isFollowing && { backgroundColor: colors.success },
-              ]}
-              onPress={onFollow}
-            >
-              <Ionicons
-                name={isFollowing ? 'checkmark' : 'person-add-outline'}
-                size={20}
-                color="#FFFFFF"
-              />
-              <Text style={styles.followButtonText}>
-                {isFollowing
-                  ? content('physician.following')
-                  : content('physician.follow')}
-              </Text>
-            </Interactive>
-          ) : null}
+          <Interactive
+            style={[
+              styles.followButton,
+              actionButtonLayoutStyle,
+              { backgroundColor: colors.primary[500] },
+              isFollowing && { backgroundColor: colors.success },
+            ]}
+            onPress={onFollow}
+          >
+            <Ionicons
+              name={isFollowing ? 'checkmark' : 'person-add-outline'}
+              size={20}
+              color="#FFFFFF"
+            />
+            <Text style={styles.followButtonText}>
+              {isFollowing
+                ? content('physician.following')
+                : content('physician.follow')}
+            </Text>
+          </Interactive>
         </View>
       )}
     </View>
