@@ -1,11 +1,10 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import ScrollView from '@components/ScrollView';
-import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
+import BlockedRow from './BlockedRow';
 import EmptyState from './EmptyState';
 import styles from './styles';
 import type { BlockedUsersViewProps } from './types';
@@ -51,50 +50,19 @@ function BlockedUsersWide({ blockedUsers, onUnblock }: BlockedUsersViewProps) {
             ]}
           >
             {blockedUsers.map((item, index) => (
-              <View
+              <BlockedRow
                 key={item.id}
-                style={[
-                  styles.row,
-                  index > 0 && { borderTopColor: colors.border.default },
-                  index > 0 && styles.rowDivider,
-                ]}
-              >
-                <View
-                  style={[
-                    styles.avatar,
-                    { backgroundColor: colors.primary[600] },
-                  ]}
-                >
-                  <Text style={styles.avatarText}>
-                    {item.name.slice(0, 1).toUpperCase()}
-                  </Text>
-                </View>
-                <Text style={[styles.name, { color: colors.text.primary }]}>
-                  {item.name}
-                </Text>
-                <Interactive
-                  onPress={() => onUnblock(item.id)}
-                  hoverStyle={{
-                    backgroundColor: withAlpha(colors.primary[500], 'soft'),
-                  }}
-                  style={[
-                    styles.unblockButton,
-                    {
-                      borderColor: colors.primary[500],
-                      backgroundColor: withAlpha(colors.primary[500], 'subtle'),
-                    },
-                  ]}
-                >
-                  <Ionicons
-                    name="lock-open-outline"
-                    size={16}
-                    color={colors.primary[500]}
-                  />
-                  <Text style={{ color: colors.primary[500] }}>
-                    {content('physician.blockUser.unblock')}
-                  </Text>
-                </Interactive>
-              </View>
+                name={item.name}
+                onUnblock={() => onUnblock(item.id)}
+                style={
+                  index > 0
+                    ? [
+                        styles.rowDivider,
+                        { borderTopColor: colors.border.default },
+                      ]
+                    : undefined
+                }
+              />
             ))}
           </View>
         )}

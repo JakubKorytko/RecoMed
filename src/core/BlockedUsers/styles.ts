@@ -75,14 +75,7 @@ const styles = StyleSheet.create({
   emptyTitle: { ...Typography.title.md },
   emptyMessage: { ...Typography.body.md, textAlign: 'center', maxWidth: 360 },
   compactListContent: { padding: 16, gap: 12 },
-  compactRow: {
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
+  compactRow: { borderWidth: 1, borderRadius: Sizes.borderRadius.lg },
   compactName: { color: '#000', flex: 1 },
   compactUnblockButton: { flexDirection: 'row', alignItems: 'center', gap: 6 },
 });

@@ -1,3 +1,4 @@
+import type { StyleProp, ViewStyle } from 'react-native';
 import type { APITypes, APIStatusValue } from '@api';
 
 type BlockedUsersViewProps = {
@@ -6,4 +7,10 @@ type BlockedUsersViewProps = {
   onUnblock: (userId: number) => void;
 };
 
-export type { BlockedUsersViewProps };
+interface BlockedRowProps {
+  name: string;
+  onUnblock: () => void;
+  style?: StyleProp<ViewStyle>;
+}
+
+export type { BlockedRowProps, BlockedUsersViewProps };
