@@ -74,6 +74,20 @@ Wide `MessagesWide`:
 - Left: conversations + `OnlinePhysicians` + search
 - Right: `ChatThread` when `chatId` set
 
+## Attachments
+
+Users can send images (JPEG, PNG, GIF, WebP) and PDFs in a message, with or without text.
+
+- Picker: `pickChatFile.ts` - a hidden `<input type="file">` on web, `expo-image-picker` on devices
+- Drag and drop (web only): `ChatDropZone/index.web.tsx` wraps the thread; native uses a pass-through `ChatDropZone/index.tsx`
+- Client validation before sending: at most 10 MB and the allowed types; otherwise `chat.attachmentRejectedTitle` with `chat.attachmentTooLarge` or `chat.attachmentWrongType`
+- Preview before sending: `ChatAttachmentPreview`; one file per message from the UI
+- Sending: `messages$sendMessageWithFile` posts multipart `FormData` with the `files` field (`ChatComposer/buildAttachmentBody.ts`); text-only messages keep using `messages$sendMessage`
+- Rendering: `ChatMessageAttachments` shows an image thumbnail or a file row for each `ChatFile` in `message.attachments` (`Chat/types.ts`); `normalizeMessage` keeps existing attachments when a socket event arrives without them
+- On failure the composer restores the text and the file (`onRestore`) and shows `chat.sendFailed`
+
+The server checks file content (magic bytes), stores files under random names, allows at most 3 files per message and refuses messages the sender may not send (blocked, messages turned off, banned or deleted recipient).
+
 ## Realtime integration
 
 - Chat events emit conversation list patches

@@ -8,6 +8,7 @@ Core: `src/core/Moderation/`
 - `OpenReports` - Reviewer queue
 - `UserManagementPanel` - Search users, ban, roles
 - `ModerationHistories` - Reviewer history + `RemovalHistory`
+- `VerificationRequests` - queue of physician verification requests (see [verification.md](verification.md))
 - `Wide.tsx`, `Compact.tsx` layouts
 - `shared.types` - `BanDuration`, `ReportTarget`
 
@@ -35,6 +36,14 @@ Entry: Profile menu "Moderation panel" when `canAccessModerationPanel`.
 - `banUser` from screen: `user$banUser` durations `1w`, `2w`, `1m`, `3m`, `permanent`
 - Role changes when `canManageRoles` (`admin`)
 - `busyBanTargetId` prevents double-submit
+
+## Verification requests
+
+`VerificationRequests` (`src/core/Moderation/VerificationRequests/`):
+- Queue from `user$getVerificationRequests`: user, institution, credentials, license number, note, submitted date
+- Approve or reject per request with `user$reviewVerification`; a reject needs a reason
+- The request sends the `submittedAt` it displayed; a 409 (the request changed) shows `verification.moderation.reviewFailed` and reloads the queue
+- The server accepts these requests from moderators and admins only; support staff who can open the panel are refused
 
 ## Removal history
 

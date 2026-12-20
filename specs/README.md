@@ -38,7 +38,7 @@ RecoMed is an Expo/React Native client for clinician collaboration (cases, discu
 | [api/api-client.md](api/api-client.md) | API client patterns |
 | [api/navigation.md](api/navigation.md) | Expo Router and `useAppRouter` |
 | [api/websockets.md](api/websockets.md) | Ticket auth and socket URLs |
-| [domains/](domains/) | Per-feature behavior (cases, chat, drugs, social, ...) |
+| [domains/](domains/) | Per-feature behavior (cases, chat, drugs, verification, saved posts, privacy, demo mode, ...) |
 | [operations/](operations/) | Local dev, lint, testing, backend wiring |
 | [appendix/glossary.md](appendix/glossary.md) | Shared terminology |
 | [appendix/changelog.md](appendix/changelog.md) | Spec change history |

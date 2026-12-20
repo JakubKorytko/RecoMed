@@ -41,7 +41,7 @@ Behavior:
   - Tracks `isConnected` for optimistic send fallback (see `ChatThread` `handleSend`).
   - On `connected`: merges `recentMessages` (or `recent_messages`) into local state via `upsertMessages`.
   - On `message`: upserts one message and `emitConversationListChange` with `lastMessage` patch.
-  - `typing` and `ack` events are accepted but not surfaced in UI yet.
+  - `typing` and `ack` events are accepted but not surfaced in UI yet (the client sends messages over REST, so there is nothing to acknowledge).
   - Cleanup on unmount or when `conversationId` / `enabled` changes: closes socket and clears ref.
 
 Payload normalization accepts both camelCase and snake_case for `connected.recentMessages` before merge.

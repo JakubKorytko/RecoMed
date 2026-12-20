@@ -37,6 +37,7 @@ flowchart TB
 |-------|----------------|
 | **Screens** (`app/`) | Thin routes; pass params into core |
 | **Core** (`src/core/`, `#app/*`) | Feature UI, hooks, workflows |
+| **Assets** (`assets/`, `@assets/*`) | Bundled images and videos, imported with `require('@assets/...')` |
 | **Shared UI** | AuthGate, nav, inputs, modals |
 | **API** (`src/api/`) | HTTP, models, cache, socket helpers |
 | **Backend** | RecoMedAPI REST + WebSockets |

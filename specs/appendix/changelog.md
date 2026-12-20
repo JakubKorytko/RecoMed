@@ -28,7 +28,12 @@ Each release entry should include:
 
 ## Unreleased
 
-Work in progress on `master` (not yet tagged):
+Work in progress (not yet tagged):
+
+- **Added** - physician verification with a moderator queue ([domains/verification.md](../domains/verification.md)); saved posts ([domains/saved-posts.md](../domains/saved-posts.md)); privacy settings and active sessions ([domains/privacy-and-sessions.md](../domains/privacy-and-sessions.md)); images and PDFs in chat messages ([domains/messages.md](../domains/messages.md)); drug categories from openFDA and DailyMed ([domains/drugs.md](../domains/drugs.md)); Video Tutorials screen ([domains/video-tutorials.md](../domains/video-tutorials.md)); demo mode documentation ([domains/demo-mode.md](../domains/demo-mode.md)); `@assets/*` path alias.
+- **Changed** - beta feature flags (`EXPO_PUBLIC_BETA_*`) removed, the features they gated are always on; privacy policy, terms, FAQ and About rewritten to match what the app does; demo sandboxes expire after 2 hours without use or 6 hours after creation.
+- **Removed** - voice and video call buttons, the Blog card, the static "verified" badge on edit profile.
+- **API contract** - verification review sends `submittedAt`; chat attachments use multipart `files`; `ack` frames on the chat socket can carry `status: rejected` with a `code`.
 
 - Responsive layout improvements (wide sidebar nav, compact bottom bar).
 - API directory restructure (`user$method` typing, session cache, deduped `callAPI`).

@@ -38,7 +38,7 @@ Canonical shapes are defined in `src/api/socket/types.ts` (wire format uses snak
 | connected | recent_messages (or recentMessages) | Merge into local message list |
 | message | message | Upsert message; emit conversation list change |
 | typing | user_id, state | Ignored (reserved) |
-| ack | client_id, server_id, status | Ignored (reserved; outbound ack not implemented client-side) |
+| ack | client_id, server_id, status, code | Ignored by the client (it sends over REST). For raw socket senders `status` is `accepted`, `rate_limited` or `rejected`; `code` explains a rejection (`messages_disabled`, `sender_banned`, `recipient_unavailable`, `invalid_content`, ...) |
 
 `useChatSocket` also accepts camelCase `recentMessages` from the server for compatibility.
 
@@ -60,10 +60,11 @@ Chat and notification handlers catch parse errors, log them, and skip UI updates
 
 ## Outgoing message shapes
 
-The client does **not** send chat content over the WebSocket today. Outbound chat uses REST:
+The client does **not** send chat content over the WebSocket today. The server does accept `send_message` on the chat socket and applies the same rules as REST (participant, blocks, messages turned off, banned or deleted users, content limit of 5000 characters). Outbound chat from the client uses REST:
 
 - `messages$startConversation` -- create thread
 - `messages$sendMessage` -- post body to `/conversations/:id/messages/`
+- `messages$sendMessageWithFile` -- same route with multipart `files` (see [domains/messages.md](../domains/messages.md))
 
 `ChatComposer` may show optimistic temp messages locally before the REST response returns.
 

@@ -43,14 +43,14 @@ Navigation:
 - `openAllPhysicians` -> `/physicians/all`
 - `openNewDiscussion` -> `/discussion/new`
 
-Feature flag: `shouldShowOnlineIndicators()` -> show `ActivePhysicians`
+`ActivePhysicians` is always shown; online dots respect each user's `showOnlineStatus` (see [privacy-and-sessions.md](privacy-and-sessions.md))
 
 Revalidate on focus: `/community`, `/(tabs)/community`
 
 ## Compact layout
 
 - `SearchBar`
-- `ActivePhysiciansSection` (when flag on) - horizontal physicians with online status
+- `ActivePhysiciansSection` - horizontal physicians with online status
 - `TabBar` for discussion categories
 - `CommunityDiscussions` list
 - Button to view all physicians

@@ -33,6 +33,16 @@ Deployment flags (`EXPO_PUBLIC_REGISTRATION_ENABLED`, `EXPO_PUBLIC_PASSWORD_RESE
 
 Flags hide UI; they do not grant server permissions.
 
+There are no beta feature flags: online indicators, verification, saved posts, drug categories, privacy settings and chat attachments are always on.
+
+## Verification and privacy
+
+- Submitting a verification request: any signed-in user whose state is `none` or `rejected`
+- Reviewing requests: moderators and admins; nobody reviews their own request
+- Other users see a person's verification **status** only, never the submitted details
+- `showOnlineStatus` and `allowMessages` are the user's own settings; the server enforces them (see [domains/privacy-and-sessions.md](domains/privacy-and-sessions.md))
+- A moderator cannot ban an admin, another moderator or themselves; ban reason and category are visible to the banned user and staff only
+
 ## Blocked users
 
 - Route: `settings/blocked-users`

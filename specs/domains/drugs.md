@@ -16,7 +16,7 @@ Core:
 
 `DrugLookupPanel` (embedded or full screen):
 - `useSearchHandler` - debounced 300ms `drugs$searchDrugs`
-- Optional `CategoriesGrid` + `drugs$getDrugsByCategory` when `shouldShowDrugCategories()`
+- `CategoriesGrid` + `drugs$getDrugsByCategory` (see "Browse by category")
 - `RecentSearches` via `user$saveRecentSearch` / `user$removeRecentSearch`
 - Drug detail: `drugs$getDrugById`, external links (`openURL`)
 - `InteractionCheckerCard` shortcut -> interaction checker route or callback
@@ -30,7 +30,7 @@ Empty/loading states with `ApiStatusView`, `EmptyState`, `LoadingSpinner`
 `InteractionCheckerPanel`:
 - Shared `useSearchHandler` with filter excluding already selected drugs
 - `SelectedDrugs` list (max 5 drugs)
-- Category browse same as lookup when flag enabled
+- Category browse same as lookup
 - Check button calls `drugs$checkInteractions`
 
 API integration (`src/api/endpoints/drugs/index.ts`):
@@ -49,6 +49,16 @@ Validation modals:
 - 5 drug limit reached
 
 Results: `InteractionResults` component shows pairs, severity, recommendations
+
+## Browse by category
+
+Six categories (keys): `cardiovascular`, `antibiotics`, `painRelief`, `diabetes`, `mentalHealth`, `gastrointestinal`.
+
+- API: `GET /drugs/by_category/?category=:category` (`drugs$getDrugsByCategory`), returns `DrugInfo[]`
+- The backend builds each list from openFDA pharmacologic classes and DailyMed labels (up to 12 drugs per category), not from a table maintained in this repo
+- Results are cached on the server for 24 hours; the first request for a category can be slow
+- If an upstream request fails for one class or label the list is returned without it instead of failing the whole category
+- Selecting a drug opens the same detail view as search results
 
 ## Selected drugs list
 

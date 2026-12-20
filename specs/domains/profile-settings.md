@@ -5,11 +5,13 @@ Routes:
 - `app/settings/edit-profile.tsx`
 - `app/settings/account-security.tsx`
 - `app/settings/blocked-users.tsx`
-- `app/settings/privacy-security.tsx`
+- `app/settings/privacy-security.tsx` - see [privacy-and-sessions.md](privacy-and-sessions.md)
+- `app/settings/verification.tsx` - see [verification.md](verification.md)
+- `app/settings/saved-posts.tsx` - see [saved-posts.md](saved-posts.md)
 - `app/settings/privacy-policy.tsx`
 - `app/settings/terms-of-service.tsx`
 - `app/settings/notifications.tsx` - Full notifications list (also drawer on wide)
-- `app/support/help-center.tsx`, `app/support/about.tsx`
+- `app/support/help-center.tsx`, `app/support/about.tsx`, `app/support/video-tutorials.tsx` (see [video-tutorials.md](video-tutorials.md))
 
 Core: `src/core/Profile/`, `ProfileEdit/`, `AccountSecurity/`, `BlockedUsers/`, `PrivacySecurity/`, etc.
 
@@ -31,7 +33,7 @@ Actions:
 - Change password / delete account -> `/settings/account-security`
 - Sign out -> `user$logout`, `refreshCurrentUser`, `/auth/login`
 
-Verification: `createHandleVerificationModal` when extended profile flag on
+Verification: the menu entry opens `/settings/verification` (see [verification.md](verification.md))
 
 Footer text from content `profile.footer`
 
@@ -40,6 +42,8 @@ Footer text from content `profile.footer`
 Both Compact and Wide menus:
 - Edit profile -> `/settings/edit-profile`
 - Account security -> `/settings/account-security` (via `onChangePassword`)
+- Verification -> `/settings/verification`
+- Saved posts -> `/settings/saved-posts`
 - Privacy and security -> `/settings/privacy-security`
 - Blocked users -> `/settings/blocked-users` (see [social.md](social.md))
 - Notifications toggle (local); bell in Header -> `/settings/notifications` on wide
@@ -56,7 +60,7 @@ Both Compact and Wide menus:
 - `BasicInfoSection` - name, email
 - `ProfessionalInfoSection` - hospital, specialization, years
 - `AboutSection` - bio
-- `VerificationBanner` (feature flag)
+- `VerificationBanner` - real status from `user$getVerification`, links to `/settings/verification`
 
 `useProfileEditActions`:
 - `user$updateProfile` on save
@@ -80,9 +84,4 @@ Complete-profile screen reuses same sections with completion gate UI.
 
 `privacy-policy.tsx`, `terms-of-service.tsx` - render `PrivacyPolicy` / `TermsOfService` content components (Compact/Wide readable text).
 
-`privacy-security.tsx` - `PrivacySecurity/Content` interactive settings copy.
-
-## Feature flags
-
-- `shouldShowVerificationSection` - extended profile + verification UI
-- `shouldShowPhysicianProfileMoreMenu` - profile menu density
+`privacy-security.tsx` - `PrivacySecurity/Content`: privacy toggles and active sessions, backed by the API (see [privacy-and-sessions.md](privacy-and-sessions.md)).

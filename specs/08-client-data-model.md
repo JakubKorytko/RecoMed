@@ -81,7 +81,7 @@ List endpoints often unwrap `results` in transforms (e.g. drugs, cases, discussi
 
 ### Messages
 
-`Conversation`, `Message`, `MessageAttachment`.
+`Conversation`, `Message`, `MessageAttachment`. User models also include `PrivacySettings`, `ActiveSession`, `SavedPost`, `VerificationStatus`, `VerificationRequest`, `VerificationSubmission`.
 
 ### Drugs
 
