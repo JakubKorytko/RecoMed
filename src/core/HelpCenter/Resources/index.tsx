@@ -2,7 +2,6 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
 import Interactive from '@components/Interactive';
-import { shouldShowMarketingResources } from '@src/utils/featureFlags';
 import withAlpha from '@src/theme/withAlpha';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -14,27 +13,15 @@ function Resources() {
   const { contentGroup } = useContent();
   const router = useAppRouter();
   const resources = contentGroup('helpCenter.resources');
-  const showMarketing = shouldShowMarketingResources();
 
   const resourceItems = [
-    ...(showMarketing
-      ? [
-          {
-            icon: 'videocam-outline' as const,
-            iconColor: colors.primary[500],
-            title: resources.videoTutorials,
-            subtitle: resources.videoTutorialsSubtitle,
-            onPress: () => router.push('/support/about'),
-          },
-          {
-            icon: 'newspaper-outline' as const,
-            iconColor: colors.secondary[500],
-            title: resources.blog,
-            subtitle: resources.blogSubtitle,
-            onPress: () => router.push('/support/help-center'),
-          },
-        ]
-      : []),
+    {
+      icon: 'videocam-outline' as const,
+      iconColor: colors.primary[500],
+      title: resources.videoTutorials,
+      subtitle: resources.videoTutorialsSubtitle,
+      onPress: () => router.push('/support/video-tutorials'),
+    },
     {
       icon: 'shield-outline' as const,
       iconColor: colors.success,

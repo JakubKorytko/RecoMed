@@ -39,6 +39,7 @@
     "expo-status-bar": "~57.0.1",
     "expo-symbols": "~57.0.2",
     "expo-system-ui": "~57.0.2",
+    "expo-video": "~57.0.5",
     "expo-web-browser": "~57.0.2",
     "image-size": "file:./shims/image-size",
     "react": "19.2.3",
@@ -110,7 +111,9 @@
   },
   "jest": {
     "preset": "jest-expo",
-    "setupFiles": ["<rootDir>/jest.setup.js"],
+    "setupFiles": [
+      "<rootDir>/jest.setup.js"
+    ],
     "moduleNameMapper": {
       "^@src/(.*)$": "<rootDir>/src/$1",
       "^@app/(.*)$": "<rootDir>/app/$1",
