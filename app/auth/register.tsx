@@ -197,7 +197,7 @@ function RegisterScreen() {
       bottomOffset={16}
     >
       <View style={{ width: '100%', maxWidth: 440 }}>
-        <RecoveryCodeGate code={recoveryCode} username={username.trim()}>
+        <RecoveryCodeGate framed code={recoveryCode} username={username.trim()}>
           <RegisterForm
             username={username}
             email={email}

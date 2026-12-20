@@ -75,6 +75,22 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     letterSpacing: 1,
   },
+  codeBox: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    paddingVertical: Sizes.spacing.lg,
+    paddingHorizontal: Sizes.spacing.md,
+  },
+  gateCard: {
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    padding: Sizes.spacing.xl,
+    gap: Sizes.spacing.lg,
+  },
+  textLeft: {
+    ...Typography.body.md,
+    textAlign: 'left',
+  },
 });
 
 export default styles;
