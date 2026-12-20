@@ -43,6 +43,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     minHeight: 0,
     gap: Sizes.spacing.xl,
+    width: '100%',
+    maxWidth: 1240,
+    alignSelf: 'center',
   },
   tocColumn: {
     flexBasis: 320,
