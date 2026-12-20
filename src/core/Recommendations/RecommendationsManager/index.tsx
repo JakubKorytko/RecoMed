@@ -1,5 +1,6 @@
-import { Text, TextInput, View } from 'react-native';
+import { Text, View } from 'react-native';
 import React from 'react';
+import FormField from '@components/FormField';
 import ScrollView from '@components/ScrollView';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -91,7 +92,13 @@ function RecommendationsManager({
   return (
     <>
       <View
-        style={[styles.card, { backgroundColor: colors.background.secondary }]}
+        style={[
+          styles.card,
+          {
+            backgroundColor: colors.background.secondary,
+            borderColor: colors.border.default,
+          },
+        ]}
         onLayout={(event) => setDraftCardY(event.nativeEvent.layout.y)}
       >
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
@@ -99,33 +106,19 @@ function RecommendationsManager({
             ? content('recommendations.overrideSelectedRecommendation')
             : content('recommendations.createDoctorDraft')}
         </Text>
-        <TextInput
-          style={[
-            styles.input,
-            {
-              borderColor: colors.border.default,
-              color: colors.text.primary,
-            },
-          ]}
-          placeholder={content('recommendations.draftRecommendationText')}
-          placeholderTextColor={colors.text.secondary}
+        <FormField
+          label={content('recommendations.draftRecommendationText')}
           value={draftCard.text}
           onChangeText={setNewDraftText}
           multiline
+          numberOfLines={3}
         />
-        <TextInput
-          style={[
-            styles.input,
-            {
-              borderColor: colors.border.default,
-              color: colors.text.primary,
-            },
-          ]}
-          placeholder={content('recommendations.rationale')}
-          placeholderTextColor={colors.text.secondary}
+        <FormField
+          label={content('recommendations.rationale')}
           value={draftCard.rationale}
           onChangeText={setNewDraftRationale}
           multiline
+          numberOfLines={3}
         />
         <View style={styles.buttonRow}>
           <Button
@@ -156,7 +149,13 @@ function RecommendationsManager({
       </View>
 
       <View
-        style={[styles.card, { backgroundColor: colors.background.secondary }]}
+        style={[
+          styles.card,
+          {
+            backgroundColor: colors.background.secondary,
+            borderColor: colors.border.default,
+          },
+        ]}
       >
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('recommendations.reviewEvents')}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Platform, Text, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import FieldError from '@components/FieldError';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
 import withAlpha from '@src/theme/withAlpha';
@@ -33,10 +34,11 @@ const FormField = ({
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
 
-  const getBorderColor = () => {
+  const getBorderColor = (hovered: boolean) => {
     if (error) return colors.error;
-    return focused
-      ? withAlpha(colors.primary[500], 'intense')
+    if (focused) return withAlpha(colors.primary[500], 'intense');
+    return hovered
+      ? withAlpha(colors.primary[500], 'medium')
       : colors.border.default;
   };
 
@@ -53,35 +55,42 @@ const FormField = ({
         {label}
         {required && <Text style={styles.required}> *</Text>}
       </Text>
-      <AnimatedTextInput
-        style={[
-          styles.input,
-          {
-            backgroundColor: colors.background.secondary,
-            borderColor: getBorderColor(),
-            color: colors.text.primary,
-          },
-          multiline && styles.textArea,
-          multiline && numberOfLines > 1 && { minHeight: numberOfLines * 24 },
-          FOCUS_TRANSITION,
-        ]}
-        placeholderTextColor={colors.neutral[500]}
-        value={value}
-        maxLength={maxLength}
-        multiline={multiline}
-        numberOfLines={numberOfLines}
-        textAlignVertical={multiline ? 'top' : 'center'}
-        {...(Platform.OS === 'android' ? { includeFontPadding: false } : {})}
-        {...inputProps}
-        onFocus={(event) => {
-          setFocused(true);
-          onFocus?.(event);
-        }}
-        onBlur={(event) => {
-          setFocused(false);
-          onBlur?.(event);
-        }}
-      />
+      <Interactive pressedScale={1}>
+        {({ hovered }) => (
+          <AnimatedTextInput
+            style={[
+              styles.input,
+              {
+                backgroundColor: colors.background.secondary,
+                borderColor: getBorderColor(hovered),
+                color: colors.text.primary,
+              },
+              multiline && styles.textArea,
+              multiline &&
+                numberOfLines > 1 && { minHeight: numberOfLines * 24 },
+              FOCUS_TRANSITION,
+            ]}
+            placeholderTextColor={colors.neutral[500]}
+            value={value}
+            maxLength={maxLength}
+            multiline={multiline}
+            numberOfLines={numberOfLines}
+            textAlignVertical={multiline ? 'top' : 'center'}
+            {...(Platform.OS === 'android'
+              ? { includeFontPadding: false }
+              : {})}
+            {...inputProps}
+            onFocus={(event) => {
+              setFocused(true);
+              onFocus?.(event);
+            }}
+            onBlur={(event) => {
+              setFocused(false);
+              onBlur?.(event);
+            }}
+          />
+        )}
+      </Interactive>
       {(hint || showCharCount || error) && (
         <View style={styles.footer}>
           {error ? <FieldError message={error} /> : null}

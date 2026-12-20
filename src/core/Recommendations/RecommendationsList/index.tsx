@@ -98,7 +98,15 @@ function RecommendationsList({
 
   return (
     <>
-      <View style={styles.section}>
+      <View
+        style={[
+          styles.section,
+          {
+            backgroundColor: colors.background.secondary,
+            borderColor: colors.border.default,
+          },
+        ]}
+      >
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('cases.finalRecommendations')}
         </Text>
@@ -111,7 +119,15 @@ function RecommendationsList({
         )}
       </View>
 
-      <View style={styles.section}>
+      <View
+        style={[
+          styles.section,
+          {
+            backgroundColor: colors.background.secondary,
+            borderColor: colors.border.default,
+          },
+        ]}
+      >
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('cases.aiDraftRecommendations')}
         </Text>
@@ -130,7 +146,15 @@ function RecommendationsList({
         )}
       </View>
 
-      <View style={styles.section}>
+      <View
+        style={[
+          styles.section,
+          {
+            backgroundColor: colors.background.secondary,
+            borderColor: colors.border.default,
+          },
+        ]}
+      >
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {content('cases.doctorDraftRecommendations')}
         </Text>

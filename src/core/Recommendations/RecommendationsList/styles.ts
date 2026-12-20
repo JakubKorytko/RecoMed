@@ -11,7 +11,10 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.spacing.sm,
   },
   section: {
-    marginBottom: Sizes.spacing.lg,
+    borderWidth: 1,
+    borderRadius: Sizes.borderRadius.lg,
+    padding: Sizes.spacing.md,
+    marginBottom: Sizes.spacing.md,
   },
   meta: {
     ...Typography.body.md,

@@ -1,7 +1,10 @@
 import React from 'react';
-import { ActivityIndicator, Text, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, Text } from 'react-native';
+import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
+import withAlpha from '@src/theme/withAlpha';
 import styles, { getVariantStyles, buttonSizes } from './styles';
+import type { ViewStyle } from 'react-native';
 import type { ButtonProps } from './types';
 
 const Button = ({
@@ -26,8 +29,21 @@ const Button = ({
     disabled,
   });
 
+  const outlineTint =
+    style?.borderColor ?? (variant === 'outline' ? colors.primary[500] : null);
+  let hoverStyle: ViewStyle = { backgroundColor: colors.primary[400] };
+  if (variant === 'secondary') {
+    hoverStyle = { backgroundColor: colors.secondary[400] };
+  }
+  if (variant === 'ghost') {
+    hoverStyle = { backgroundColor: withAlpha(colors.primary[500], 'subtle') };
+  }
+  if (typeof outlineTint === 'string') {
+    hoverStyle = { backgroundColor: withAlpha(outlineTint, 'soft') };
+  }
+
   return (
-    <TouchableOpacity
+    <Interactive
       style={[
         styles.button,
         {
@@ -38,9 +54,9 @@ const Button = ({
         fullWidth && styles.fullWidth,
         style,
       ]}
+      hoverStyle={hoverStyle}
       onPress={onPress}
       disabled={disabled || loading}
-      activeOpacity={0.7}
     >
       {loading ? (
         <ActivityIndicator color={variantStyles.text.color} size="small" />
@@ -66,7 +82,7 @@ const Button = ({
           {icon && iconPosition === 'right' && icon}
         </>
       )}
-    </TouchableOpacity>
+    </Interactive>
   );
 };
 

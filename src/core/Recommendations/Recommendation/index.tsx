@@ -41,7 +41,7 @@ function Recommendation(props: RecommendationProps) {
       style={[
         styles.card,
         {
-          backgroundColor: colors.background.secondary,
+          backgroundColor: colors.background.primary,
           borderColor: colors.border.default,
         },
       ]}

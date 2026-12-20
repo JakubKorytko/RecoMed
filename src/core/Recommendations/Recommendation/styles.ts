@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: Sizes.borderRadius.lg,
     padding: Sizes.spacing.md,
-    marginBottom: Sizes.spacing.md,
+    marginBottom: Sizes.spacing.sm,
   },
   body: {
     ...Typography.body.lg,
