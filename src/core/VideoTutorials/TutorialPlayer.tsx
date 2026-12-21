@@ -32,6 +32,7 @@ function TutorialPlayer({ source, isPortrait }: TutorialPlayerProps) {
         player={player}
         style={{ width: '100%', height: '100%' }}
         nativeControls
+        playsInline
         contentFit="contain"
       />
     </View>
