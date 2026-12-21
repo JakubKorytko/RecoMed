@@ -31,11 +31,15 @@ const pickOnWeb = () =>
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = ALLOWED_TYPES.join(',');
-    input.onchange = () => {
-      const file = input.files?.[0];
+    // Safari drops the change event when the input is not attached to the document.
+    input.style.display = 'none';
+    const finish = (file: File | undefined) => {
+      input.remove();
       resolve(file ? chatFileFromBrowserFile(file) : null);
     };
-    input.oncancel = () => resolve(null);
+    input.onchange = () => finish(input.files?.[0]);
+    input.oncancel = () => finish(undefined);
+    document.body.appendChild(input);
     input.click();
   });
 
@@ -46,13 +50,18 @@ const pickOnDevice = async (): Promise<ChatFile | null> => {
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
     quality: 0.9,
+    preferredAssetRepresentationMode:
+      ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible,
   });
   if (result.canceled || result.assets.length === 0) return null;
 
   const asset = result.assets[0];
   return {
     uri: asset.uri,
-    name: asset.fileName ?? `image-${Date.now()}.jpg`,
+    name: (asset.fileName ?? `image-${Date.now()}.jpg`).replace(
+      /\.heic$/i,
+      '.jpg',
+    ),
     mimeType: asset.mimeType ?? 'image/jpeg',
     size: asset.fileSize ?? null,
     file: null,

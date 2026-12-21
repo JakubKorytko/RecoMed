@@ -157,6 +157,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
         />
         <ChatMessages
           status={conversationStatus}
+          aboveTabBar={!embedded}
           messages={messages}
           otherUser={otherUser}
           onReportMessage={(messageId, senderId) =>

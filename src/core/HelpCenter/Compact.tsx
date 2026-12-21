@@ -40,6 +40,10 @@ function HelpCenterCompact({
           onFeatureRequest={actions.featureRequest}
         />
       </View>
+      <View style={styles.section}>
+        <SectionTitle title={content('helpCenter.resources.title')} />
+        <Resources />
+      </View>
       <FAQSection
         filteredFAQ={faq.items}
         openFAQ={faq.openIndex}
@@ -47,10 +51,6 @@ function HelpCenterCompact({
         searchQuery={search.query}
       />
       <GuidelinesSection />
-      <View style={styles.section}>
-        <SectionTitle title={content('helpCenter.resources.title')} />
-        <Resources />
-      </View>
       <InfoBanner
         variant="error"
         title={emergency.title}

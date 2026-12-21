@@ -5,6 +5,7 @@ type ChatMessagesProps = {
   messages: APITypes.Messages.Message[];
   otherUser: APITypes.User.UserCard;
   onReportMessage: (messageId: number, senderId: number) => void;
+  aboveTabBar: boolean;
 };
 
 type ChatListModel = {

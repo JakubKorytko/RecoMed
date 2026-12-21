@@ -15,6 +15,8 @@ import {
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useOnChange from '@src/hooks/useOnChange';
 import { APIStatus } from '@api';
+import Sizes from '@src/theme/sizes';
+import useKeyboardListInset from './useKeyboardListInset';
 import styles from './styles';
 import type { ListRenderItemInfo } from 'react-native';
 import type { ChatListModel, ChatMessagesProps } from './types';
@@ -37,7 +39,9 @@ function ChatMessages({
   messages,
   otherUser,
   onReportMessage,
+  aboveTabBar,
 }: ChatMessagesProps) {
+  const keyboardInset = useKeyboardListInset(aboveTabBar);
   const [listModel, setListModel] = useState<ChatListModel>(() =>
     buildListModel(messages),
   );
@@ -120,7 +124,10 @@ function ChatMessages({
           keyExtractor={(item) => item.id.toString()}
           renderItem={renderItem}
           removeClippedSubviews={false}
-          contentContainerStyle={styles.messagesList}
+          contentContainerStyle={[
+            styles.messagesList,
+            { paddingTop: Sizes.spacing.md + keyboardInset },
+          ]}
           keyboardShouldPersistTaps="handled"
         />
       )}

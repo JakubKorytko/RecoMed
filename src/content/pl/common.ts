@@ -2,9 +2,9 @@ import { plural } from '@src/content/pl/helpers';
 import type { APITypes } from '@api';
 
 const common = {
-  home: 'Strona główna',
+  home: 'Główna',
   community: 'Społeczność',
-  cases: 'Przypadki medyczne',
+  cases: 'Przypadki',
   messages: 'Wiadomości',
   profile: 'Profil',
   latest: 'Najnowsze',

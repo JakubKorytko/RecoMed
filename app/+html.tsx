@@ -3,12 +3,15 @@ import React from 'react';
 import Colors from '@src/theme/colors';
 import type { PropsWithChildren } from 'react';
 
-// Dark page background avoids a white flash before the app mounts; focus rings use the brand color.
+// Dark page background avoids a white flash before the app mounts; iOS Safari zooms into inputs under 16px; focus rings use the brand color.
 const FOCUS_RING_CSS = `
 html, body { background-color: ${Colors.background.primary}; }
 [tabindex]:focus-visible, a:focus-visible, button:focus-visible {
   outline: 2px solid ${Colors.primary[500]};
   outline-offset: 3px;
+}
+@supports (-webkit-touch-callout: none) {
+  input, textarea, select { font-size: 16px !important; }
 }
 :where(input, textarea):focus-visible {
   outline: 2px solid ${Colors.primary[500]}73;
