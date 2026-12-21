@@ -18,6 +18,18 @@ const moderation = {
   noBanActionsRecorded: 'Nie znaleziono żadnych akcji związanych z banami.',
   bannedBy: (name: string) => `Zbanowany przez: ${name}`,
   bannedUntil: (date: string) => `Do: ${date}`,
+  durationName: (code: string) =>
+    ({
+      none: 'Brak',
+      '1w': '1 tydzień',
+      '2w': '2 tygodnie',
+      '1m': '1 miesiąc',
+      '3m': '3 miesiące',
+      permanent: 'Na stałe',
+      temporary: 'Czasowo',
+    })[code] ?? code,
+  banActionName: (action: string) =>
+    ({ banned: 'Zbanowano', unbanned: 'Odbanowano' })[action] ?? action,
   banDuration: (code: string) => `Czas trwania: ${code}`,
   banReason: (reason: string) => `Powód: ${reason}`,
   bannedAt: (date: string) => `Zbanowano dnia: ${date}`,

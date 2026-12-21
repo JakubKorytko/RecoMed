@@ -35,8 +35,8 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
     conversationStatus,
   } = useChatThreadResources(conversationId, currentUser?.id);
 
-  // eslint-disable-next-line no-restricted-syntax -- Last-read conversation id must persist across renders without triggering re-renders
-  const lastReadConversationIdRef = useRef<number | null>(null);
+  // eslint-disable-next-line no-restricted-syntax -- Last-read marker must persist across renders without triggering re-renders
+  const lastReadMarkerRef = useRef<string | null>(null);
 
   const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
@@ -57,19 +57,22 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
     enabled: Boolean(conversation?.id),
   });
 
+  const lastIncomingId = messages.findLast((m) => !m.isOwn)?.id;
+
   useEffect(() => {
-    lastReadConversationIdRef.current = null;
+    lastReadMarkerRef.current = null;
   }, [conversationId]);
 
   useEffect(() => {
     if (!conversation?.id || conversationId.startsWith('new-')) {
       return;
     }
-    if (lastReadConversationIdRef.current === conversation.id) {
+    const marker = `${conversation.id}:${lastIncomingId ?? ''}`;
+    if (lastReadMarkerRef.current === marker) {
       return;
     }
 
-    lastReadConversationIdRef.current = conversation.id;
+    lastReadMarkerRef.current = marker;
     void (async () => {
       try {
         await callAPI('messages$markAsRead', {
@@ -84,11 +87,11 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
           unreadCount: 0,
         });
       } catch (error) {
-        lastReadConversationIdRef.current = null;
+        lastReadMarkerRef.current = null;
         console.error('Error marking conversation as read:', error);
       }
     })();
-  }, [conversation?.id, conversationId, setConversation]);
+  }, [conversation?.id, conversationId, lastIncomingId, setConversation]);
 
   const handleSend = (
     tempMessage: APITypes.Messages.Message,

@@ -63,7 +63,7 @@ function ModerationHistories({
                     <Text
                       style={[styles.cardTitle, { color: colors.text.primary }]}
                     >
-                      {event.action}:{' '}
+                      {content('moderation.banActionName', event.action)}:{' '}
                       {event.targetUser?.name || event.targetUsername}
                     </Text>
                     <Text
@@ -85,7 +85,12 @@ function ModerationHistories({
                     >
                       {content(
                         'moderation.banDuration',
-                        event.durationCode || 'n/a',
+                        event.durationCode
+                          ? content(
+                              'moderation.durationName',
+                              event.durationCode,
+                            )
+                          : 'n/a',
                       )}
                     </Text>
                     <Text

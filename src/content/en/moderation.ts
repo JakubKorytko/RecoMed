@@ -17,6 +17,18 @@ const moderation = {
   noBanActionsRecorded: 'No ban actions recorded.',
   bannedBy: (name: string) => `By: ${name}`,
   bannedUntil: (date: string) => `Until: ${date}`,
+  durationName: (code: string) =>
+    ({
+      none: 'None',
+      '1w': '1 week',
+      '2w': '2 weeks',
+      '1m': '1 month',
+      '3m': '3 months',
+      permanent: 'Permanent',
+      temporary: 'Temporary',
+    })[code] ?? code,
+  banActionName: (action: string) =>
+    ({ banned: 'Banned', unbanned: 'Unbanned' })[action] ?? action,
   banDuration: (code: string) => `Duration: ${code}`,
   banReason: (reason: string) => `Reason: ${reason}`,
   bannedAt: (date: string) => `At: ${date}`,

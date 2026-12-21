@@ -138,7 +138,10 @@ function OpenReportsContent({
                           (duration) => (
                             <Button
                               key={`ban-duration-${report.id}-${duration || 'none'}`}
-                              title={duration ? duration : 'none'}
+                              title={content(
+                                'moderation.durationName',
+                                duration || 'none',
+                              )}
                               size="sm"
                               variant="outline"
                               style={

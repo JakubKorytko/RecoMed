@@ -163,7 +163,10 @@ function UserManagementContent({
                       {values.banDuration.map((duration: BanDuration) => (
                         <Button
                           key={`direct-ban-${user.id}-${duration}`}
-                          title={content('moderation.banFor', duration)}
+                          title={content(
+                            'moderation.banFor',
+                            content('moderation.durationName', duration),
+                          )}
                           size="sm"
                           variant="outline"
                           onPress={() => {
