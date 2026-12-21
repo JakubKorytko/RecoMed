@@ -46,6 +46,12 @@ const chat = {
   actionFailedTitle: 'Akcja nieudana',
   actionFailedMessage: 'Nie udało się wykonać tej akcji. Spróbuj ponownie.',
   muteNotAvailable: 'Wyciszanie powiadomień nie jest jeszcze dostępne.',
+  a11y: {
+    attach: 'Dołącz plik',
+    send: 'Wyślij wiadomość',
+    report: 'Zgłoś użytkownika',
+    moreOptions: 'Więcej opcji',
+  },
   clearChatNotAvailable: 'Czyszczenie czatu nie jest jeszcze dostępne.',
   messages: {
     title: 'Wiadomości',

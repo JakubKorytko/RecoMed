@@ -29,7 +29,7 @@ function OpenReportsContent({
   setBanDurationByReport,
 }: OpenReportsContentProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, contentGroup } = useContent();
 
   const canRenderQueue =
     queueStatus === APIStatus.success || queueStatus === APIStatus.loading;
@@ -75,7 +75,8 @@ function OpenReportsContent({
                   <Text
                     style={[styles.cardTitle, { color: colors.text.primary }]}
                   >
-                    {report.targetType} #{report.targetId}
+                    {contentGroup('moderation.targetTypes')[report.targetType]}{' '}
+                    #{report.targetId}
                   </Text>
                   <ReportFacts report={report} />
                   <FormField

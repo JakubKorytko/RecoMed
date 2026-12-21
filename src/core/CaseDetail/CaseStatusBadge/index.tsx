@@ -19,12 +19,13 @@ const statusVariants: Record<string, BadgeProps['variant']> = {
 };
 
 function CaseStatusBadge({ status, isUrgent }: CaseStatusBadgeProps) {
-  const { content } = useContent();
+  const { content, contentGroup } = useContent();
+  const labels: Record<string, string> = contentGroup('cases.status');
 
   return (
     <View style={styles.row}>
       <Badge
-        label={status.replace(/_/g, ' ')}
+        label={labels[status] ?? status.replace(/_/g, ' ')}
         variant={statusVariants[status] ?? 'info'}
       />
       {isUrgent && (

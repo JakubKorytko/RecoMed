@@ -14,6 +14,7 @@ import { emitConversationListChange } from '#app/Chat/events';
 import { upsertMessage } from '#app/Chat/helpers';
 import { useDataBank } from '@src/context/DataBankContext';
 import Interactive from '@components/Interactive';
+import submitOnEnter from '@src/utils/submitOnEnter';
 import withAlpha from '@src/theme/withAlpha';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
 import styles from './styles';
@@ -162,6 +163,7 @@ function ChatComposer({
         style={styles.attachButton}
         hoverStyle={{ backgroundColor: colors.background.card }}
         onPress={onAttach}
+        accessibilityLabel={content('chat.a11y.attach')}
       >
         <Ionicons
           name="attach"
@@ -193,6 +195,11 @@ function ChatComposer({
           placeholderTextColor={colors.text.tertiary}
           value={message}
           onChangeText={onChangeMessage}
+          onKeyPress={(event) => {
+            submitOnEnter(event, () => {
+              if (!isSendDisabled) onPress();
+            });
+          }}
           multiline
           maxLength={1000}
         />
@@ -206,6 +213,7 @@ function ChatComposer({
         pressedScale={0.88}
         onPress={onPress}
         disabled={isSendDisabled}
+        accessibilityLabel={content('chat.a11y.send')}
       >
         <Ionicons
           name="send"

@@ -62,7 +62,7 @@ function useDiscussionHeaderActions({
 
   headerActions.push({
     icon: 'share-outline',
-    label: content('cases.shareCase'),
+    label: content('discussions.shareDiscussion'),
     onPress: () => {
       void handleShare();
     },

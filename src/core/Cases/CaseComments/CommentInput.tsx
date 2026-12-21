@@ -17,6 +17,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import Avatar from '@components/Avatar';
 import withAlpha from '@src/theme/withAlpha';
 import Interactive from '@components/Interactive';
+import submitOnEnter from '@src/utils/submitOnEnter';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
 import type React from 'react';
 import type { CommentInputProps } from '#app/Cases/CaseComments/types';
@@ -149,6 +150,11 @@ function CommentInput({
             placeholderTextColor={colors.text.tertiary}
             value={newComment}
             onChangeText={setNewComment}
+            onKeyPress={(event) => {
+              submitOnEnter(event, () => {
+                void handleComment();
+              });
+            }}
             multiline
           />
         </Animated.View>

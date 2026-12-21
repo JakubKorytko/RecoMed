@@ -15,7 +15,7 @@ function RemovalHistory({
   historyStatus,
 }: RemovalHistoryProps) {
   const { colors } = useTheme();
-  const { content, locale } = useContent();
+  const { content, contentGroup, locale } = useContent();
 
   const canRenderHistory =
     historyStatus === APIStatus.success || historyStatus === APIStatus.loading;
@@ -48,7 +48,8 @@ function RemovalHistory({
                 <Text
                   style={[styles.cardTitle, { color: colors.text.primary }]}
                 >
-                  {report.targetType} #{report.targetId}
+                  {contentGroup('moderation.targetTypes')[report.targetType]} #
+                  {report.targetId}
                 </Text>
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}

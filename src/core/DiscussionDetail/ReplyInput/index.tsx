@@ -4,6 +4,7 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Avatar from '@components/Avatar';
 import Interactive from '@components/Interactive';
+import submitOnEnter from '@src/utils/submitOnEnter';
 import { useDataBank } from '@src/context/DataBankContext';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
 import { useTheme } from '@src/context/ThemeContext';
@@ -101,6 +102,11 @@ function ReplyInput({
             placeholderTextColor={colors.text.tertiary}
             value={value}
             onChangeText={onChangeText}
+            onKeyPress={(event) => {
+              submitOnEnter(event, () => {
+                if (value.trim()) onSend();
+              });
+            }}
             multiline
           />
         </Animated.View>

@@ -42,6 +42,12 @@ const chat = {
   sendFailed:
     'The message was not sent. The other person may have messages turned off, or one of you blocked the other. A file may also have been rejected by the security check.',
   dropToAttach: 'Drop a file to attach it',
+  a11y: {
+    attach: 'Attach a file',
+    send: 'Send message',
+    report: 'Report user',
+    moreOptions: 'More options',
+  },
   actionFailedTitle: 'Action Failed',
   actionFailedMessage: 'We could not complete this action. Please try again.',
   muteNotAvailable: 'Mute notifications are not yet available.',

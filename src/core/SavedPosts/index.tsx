@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useCallback } from 'react';
+import { useFocusEffect } from 'expo-router';
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useAppRouter } from '@navigation';
@@ -18,9 +19,18 @@ function SavedPostsScreen() {
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
-  const { value: posts, status } = useAPI('user$getSavedPosts', {
-    placeholder: [],
-  });
+  const {
+    value: posts,
+    status,
+    refresh,
+  } = useAPI('user$getSavedPosts', { placeholder: [] });
+
+  useFocusEffect(
+    // eslint-disable-next-line no-restricted-syntax -- useFocusEffect requires a stable callback reference
+    useCallback(() => {
+      void refresh();
+    }, [refresh]),
+  );
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background.primary }}>

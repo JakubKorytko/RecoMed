@@ -3,8 +3,9 @@ import React from 'react';
 import Colors from '@src/theme/colors';
 import type { PropsWithChildren } from 'react';
 
-// Brand-colored focus rings; low-specificity input rule lets component styles opt out.
+// Dark page background avoids a white flash before the app mounts; focus rings use the brand color.
 const FOCUS_RING_CSS = `
+html, body { background-color: ${Colors.background.primary}; }
 [tabindex]:focus-visible, a:focus-visible, button:focus-visible {
   outline: 2px solid ${Colors.primary[500]};
   outline-offset: 3px;

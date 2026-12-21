@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
   },
   feedbackText: {
     ...Typography.body.sm,
-    marginTop: Sizes.spacing.sm,
+    margin: Sizes.spacing.sm,
   },
   sectionTitle: {
     ...Typography.title.md,

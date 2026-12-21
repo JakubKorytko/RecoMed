@@ -1,7 +1,7 @@
 const demo = {
   noticeTitle: 'To jest demo',
   noticeBody:
-    'Wszystkie osoby, przypadki i informacje o lekach są zmyślone lub wygenerowane i nie są poradą medyczną. Nie wpisuj prawdziwych danych pacjentów ani swoich. Pracujesz na prywatnej kopii, która znika po dobie bez użycia.',
+    'Wszystkie osoby, przypadki i informacje o lekach są zmyślone lub wygenerowane i nie są poradą medyczną. Nie wpisuj prawdziwych danych pacjentów ani swoich. Pracujesz na prywatnej kopii, która znika po 2 godzinach bez użycia lub najpóźniej 6 godzin po utworzeniu.',
   noticeAccept: 'Rozumiem',
   enterAsDoctor: 'Wejdź jako lekarz',
   enterAsAdmin: 'Wejdź jako admin',

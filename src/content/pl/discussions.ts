@@ -1,6 +1,7 @@
 import { merge } from '@src/content/helpers';
 
 const discussions = {
+  shareDiscussion: 'Udostępnij dyskusję',
   categories: {
     all: 'Wszystkie',
     drugInteraction: 'Interakcja leków',

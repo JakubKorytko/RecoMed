@@ -90,6 +90,7 @@ function ChatHeader({
           hoverStyle={hover}
           style={styles.headerAction}
           onPress={onReportProfile}
+          accessibilityLabel={content('chat.a11y.report')}
         >
           <Ionicons name="flag-outline" size={22} color={colors.error} />
         </Interactive>
@@ -97,6 +98,7 @@ function ChatHeader({
           hoverStyle={hover}
           style={styles.headerAction}
           onPress={onMoreOptions}
+          accessibilityLabel={content('chat.a11y.moreOptions')}
         >
           <Ionicons
             name="ellipsis-vertical"

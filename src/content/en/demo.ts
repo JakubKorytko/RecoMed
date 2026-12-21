@@ -1,7 +1,7 @@
 const demo = {
   noticeTitle: 'This is a demo',
   noticeBody:
-    'All people, cases and drug advice here are made up or generated, and none of it is medical advice. Do not enter real patient or personal data. You work in a private copy that is deleted after a day without use.',
+    'All people, cases and drug advice here are made up or generated, and none of it is medical advice. Do not enter real patient or personal data. You work in a private copy that is deleted after 2 hours without use, or 6 hours after it was created at the latest.',
   noticeAccept: 'I understand',
   enterAsDoctor: 'Enter as a doctor',
   enterAsAdmin: 'Enter as an admin',

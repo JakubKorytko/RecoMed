@@ -1,6 +1,7 @@
 import { merge } from '@src/content/helpers';
 
 const discussions = {
+  shareDiscussion: 'Share discussion',
   categories: {
     all: 'All',
     drugInteraction: 'Drug Interaction',
