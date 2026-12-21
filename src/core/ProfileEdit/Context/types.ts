@@ -74,7 +74,11 @@ type ProfileEditContextValue = {
 };
 
 type ProfileEditActionsArgs = {
-  router: { back: () => void };
+  router: {
+    back: () => void;
+    canGoBack: () => boolean;
+    replace: (href: '/') => void;
+  };
   refreshCurrentUser: () => Promise<void>;
   name: string;
   email: string;

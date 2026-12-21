@@ -67,8 +67,11 @@ function useProfileEditActions({
         {
           text: content('common.ok'),
           onPress: () => {
-            void refreshCurrentUser();
-            router.back();
+            void (async () => {
+              await refreshCurrentUser();
+              if (router.canGoBack()) router.back();
+              else router.replace('/');
+            })();
           },
           primary: true,
         },

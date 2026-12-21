@@ -48,7 +48,6 @@ function useNewCaseContent(isEditMode = false) {
     diagnosisPlaceholder: content('cases.new.diagnosisPlaceholder'),
     treatmentLabel: content('cases.proposedTreatment'),
     treatmentPlaceholder: content('cases.new.treatmentPlaceholder'),
-    imagesTitle: content('cases.medicalImages', 0),
     uploadLabel: content('cases.new.tapToUploadImages'),
     uploadHint: content('cases.new.imageUploadHint'),
     tagsTitle: content('common.tags'),

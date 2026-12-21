@@ -129,6 +129,7 @@ function ChatMessages({
             { paddingTop: Sizes.spacing.md + keyboardInset },
           ]}
           keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
         />
       )}
     </ApiStatusView>

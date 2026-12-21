@@ -9,6 +9,7 @@ const chat = {
   startConversation: 'Rozpocznij rozmowę, wysyłając wiadomość',
   addMessage: 'Dodaj wiadomość...',
   noMessagesYet: 'Brak wiadomości',
+  attachmentPreview: 'Załącznik',
   typeMessage: 'Napisz wiadomość...',
   sendAttachment: {
     title: 'Wyślij załącznik',

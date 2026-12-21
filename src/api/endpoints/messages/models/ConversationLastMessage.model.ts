@@ -5,6 +5,7 @@ interface ConversationLastMessage {
   content: string;
   createdAt: string;
   isOwn?: boolean;
+  hasAttachments?: boolean;
 }
 
 export default ConversationLastMessage;

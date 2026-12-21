@@ -104,7 +104,10 @@ const ConversationItem = ({
                 {content('common.you')}:{' '}
               </Text>
             )}
-            {conversation.lastMessage?.content || content('chat.noMessagesYet')}
+            {conversation.lastMessage?.content ||
+              (conversation.lastMessage?.hasAttachments
+                ? content('chat.attachmentPreview')
+                : content('chat.noMessagesYet'))}
           </Text>
           {hasUnread && (
             <Animated.View

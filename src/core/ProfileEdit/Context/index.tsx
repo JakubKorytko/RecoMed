@@ -38,10 +38,8 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
       currentUser?.specialization ?? 'internal',
     );
   const [yearsOfExperience, setYearsOfExperience] = useState('0');
-  const [bio, setBio] = useState(content('profile.edit.noBio'));
-  const [credentials, setCredentials] = useState(
-    content('profile.edit.noCredentials'),
-  );
+  const [bio, setBio] = useState('');
+  const [credentials, setCredentials] = useState('');
 
   useOnChange([profileUser], () => {
     if (!profileUser) {
@@ -53,11 +51,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     setSpecialization(profileUser.specialization);
     setYearsOfExperience(String(profileUser.yearsOfExperience));
     setBio(profileUser.bio);
-    setCredentials(
-      profileUser.credentials.length
-        ? profileUser.credentials.join(', ')
-        : content('profile.edit.noCredentials'),
-    );
+    setCredentials(profileUser.credentials.join(', '));
   });
   const [errors, setErrors] = useState<ProfileFieldErrors>({});
   const [saving] = useState(false);

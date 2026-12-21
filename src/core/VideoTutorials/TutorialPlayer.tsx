@@ -7,6 +7,8 @@ const WIDE_RATIO = 16 / 9;
 const NARROW_RATIO = 9 / 16;
 
 function TutorialPlayer({ source, isPortrait }: TutorialPlayerProps) {
+  'use no memo';
+
   const { width, height } = useWindowDimensions();
   const player = useVideoPlayer(source);
   const ratio = isPortrait ? NARROW_RATIO : WIDE_RATIO;

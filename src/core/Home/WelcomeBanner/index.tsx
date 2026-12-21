@@ -10,6 +10,9 @@ function WelcomeBanner({ currentUser, communityStats }: WelcomeBannerProps) {
   const { colors } = useTheme();
   const { content } = useContent();
 
+  const nameParts = currentUser.name.trim().split(/\s+/);
+  const displayName = nameParts[1] ?? nameParts[0];
+
   return (
     <View style={styles.banner}>
       <View style={styles.left}>
@@ -17,7 +20,7 @@ function WelcomeBanner({ currentUser, communityStats }: WelcomeBannerProps) {
           {content('home.welcomeBack')}
         </Text>
         <Text style={[styles.name, { color: colors.text.primary }]}>
-          {currentUser.name.split(' ')[1]}
+          {displayName}
         </Text>
         <Text style={[styles.subtext, { color: colors.primary[400] }]}>
           {content('home.physiciansActiveToday', communityStats.activeToday)}

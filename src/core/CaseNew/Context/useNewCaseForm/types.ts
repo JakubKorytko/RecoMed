@@ -32,7 +32,6 @@ type NewCaseLabels = {
   diagnosisPlaceholder: string;
   treatmentLabel: string;
   treatmentPlaceholder: string;
-  imagesTitle: string;
   uploadLabel: string;
   uploadHint: string;
   tagsTitle: string;

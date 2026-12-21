@@ -106,13 +106,16 @@ function useChatSocket({
 
   useEffect(() => {
     let isActive = true;
+    let attempt = 0;
+    // eslint-disable-next-line no-restricted-syntax -- timer handle type differs between RN and node typings
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
     const socketConversationId = conversationId?.trim();
 
     if (!enabled || !socketConversationId) {
       return undefined;
     }
 
-    const connect = async () => {
+    const connect = async (): Promise<void> => {
       try {
         if (!isActive) {
           return;
@@ -126,6 +129,7 @@ function useChatSocket({
 
         socket.onopen = () => {
           if (!isActive) return;
+          attempt = 0;
           setIsConnected(true);
         };
 
@@ -177,6 +181,12 @@ function useChatSocket({
         socket.onclose = () => {
           if (!isActive) return;
           setIsConnected(false);
+          // Reopening replays recent messages, so nothing sent while offline is lost.
+          const delay = Math.min(1000 * 2 ** attempt, 15000);
+          attempt += 1;
+          retryTimer = setTimeout(() => {
+            void connect();
+          }, delay);
         };
       } catch (error) {
         if (isActive) {
@@ -189,6 +199,7 @@ function useChatSocket({
 
     return () => {
       isActive = false;
+      clearTimeout(retryTimer);
       setIsConnected(false);
       socketRef.current?.close();
       socketRef.current = null;
