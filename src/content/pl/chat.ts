@@ -44,6 +44,12 @@ const chat = {
   sendFailed:
     'Wiadomość nie została wysłana. Sprawdź połączenie i spróbuj ponownie. Jeśli to się powtarza, druga osoba mogła wyłączyć wiadomości, jedna z Was zablokowała drugą albo plik został odrzucony przez kontrolę bezpieczeństwa.',
   dropToAttach: 'Upuść plik, aby go dodać',
+  attachChoice: {
+    title: 'Dołącz plik',
+    message: 'Wybierz, skąd wziąć plik.',
+    photos: 'Biblioteka zdjęć',
+    files: 'Pliki (PDF lub obraz)',
+  },
   actionFailedTitle: 'Akcja nieudana',
   actionFailedMessage: 'Nie udało się wykonać tej akcji. Spróbuj ponownie.',
   muteNotAvailable: 'Wyciszanie powiadomień nie jest jeszcze dostępne.',

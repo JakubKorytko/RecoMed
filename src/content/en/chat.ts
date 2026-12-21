@@ -43,6 +43,12 @@ const chat = {
   sendFailed:
     'The message was not sent. Check your connection and try again. If it keeps failing, the other person may have messages turned off, one of you may have blocked the other, or a file was rejected by the security check.',
   dropToAttach: 'Drop a file to attach it',
+  attachChoice: {
+    title: 'Attach a file',
+    message: 'Choose where to pick the file from.',
+    photos: 'Photo library',
+    files: 'Files (PDF or image)',
+  },
   a11y: {
     attach: 'Attach a file',
     send: 'Send message',

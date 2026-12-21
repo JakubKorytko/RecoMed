@@ -37,7 +37,10 @@ function AuthPreferencesBar() {
               size={18}
               color={colors.text.secondary}
             />
-            <Text style={[styles.controlLabel, { color: colors.text.primary }]}>
+            <Text
+              style={[styles.controlLabel, { color: colors.text.primary }]}
+              numberOfLines={1}
+            >
               {content('profile.menuItems.darkMode')}
             </Text>
           </View>

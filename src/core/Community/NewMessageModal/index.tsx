@@ -12,6 +12,7 @@ import ScrollView from '@components/ScrollView';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import { useDataBank } from '@src/context/DataBankContext';
 import styles from './styles';
 import type { NewMessageModalProps } from './types';
 
@@ -23,9 +24,11 @@ function NewMessageModal({
 }: NewMessageModalProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { currentUser } = useDataBank();
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredPhysicians = physicians.filter((p) => {
+    if (p.id === currentUser?.id) return false;
     if (!searchQuery) return true;
     const query = searchQuery.toLowerCase();
     return (

@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { useContent } from '@src/context/ContentContext';
 import { useAppRouter } from '@navigation';
 import { useModal } from '@src/context/ModalContext';
@@ -37,9 +38,31 @@ function useChatActions({
     setAttachment(file);
   };
 
-  const handleAttachment = () => {
-    void pickChatFile().then((file) => {
+  const pickAndAttach = (source: 'photos' | 'files') => {
+    void pickChatFile(source).then((file) => {
       if (file) attachFile(file);
+    });
+  };
+
+  const handleAttachment = () => {
+    if (Platform.OS === 'web') {
+      pickAndAttach('photos');
+      return;
+    }
+    const choice = contentGroup('chat.attachChoice');
+    showModal({
+      title: choice.title,
+      message: choice.message,
+      icon: 'attach',
+      buttons: [
+        {
+          text: choice.photos,
+          primary: true,
+          onPress: () => pickAndAttach('photos'),
+        },
+        { text: choice.files, onPress: () => pickAndAttach('files') },
+        { text: content('common.cancel') },
+      ],
     });
   };
 

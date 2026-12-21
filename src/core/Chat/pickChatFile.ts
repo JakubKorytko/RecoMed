@@ -1,3 +1,4 @@
+import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
 import type { ChatFile } from '#app/Chat/types';
@@ -43,7 +44,24 @@ const pickOnWeb = () =>
     input.click();
   });
 
-const pickOnDevice = async (): Promise<ChatFile | null> => {
+const pickDocumentOnDevice = async (): Promise<ChatFile | null> => {
+  const result = await DocumentPicker.getDocumentAsync({
+    type: ['application/pdf', 'image/*'],
+    copyToCacheDirectory: true,
+  });
+  if (result.canceled || result.assets.length === 0) return null;
+
+  const asset = result.assets[0];
+  return {
+    uri: asset.uri,
+    name: asset.name,
+    mimeType: asset.mimeType ?? 'application/pdf',
+    size: asset.size ?? null,
+    file: null,
+  };
+};
+
+const pickPhotoOnDevice = async (): Promise<ChatFile | null> => {
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permission.granted) return null;
 
@@ -68,7 +86,11 @@ const pickOnDevice = async (): Promise<ChatFile | null> => {
   };
 };
 
-const pickChatFile = () =>
-  Platform.OS === 'web' ? pickOnWeb() : pickOnDevice();
+type ChatFileSource = 'photos' | 'files';
+
+const pickChatFile = (source: ChatFileSource = 'photos') => {
+  if (Platform.OS === 'web') return pickOnWeb();
+  return source === 'files' ? pickDocumentOnDevice() : pickPhotoOnDevice();
+};
 
 export { chatFileFromBrowserFile, pickChatFile, validateChatFile };

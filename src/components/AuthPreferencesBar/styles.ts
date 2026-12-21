@@ -23,11 +23,14 @@ const styles = StyleSheet.create({
   labelRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    flexShrink: 1,
+    flex: 1,
+    minWidth: 0,
+    marginRight: Sizes.spacing.sm,
   },
   controlLabel: {
     ...Typography.body.md,
     marginLeft: Sizes.spacing.sm,
+    flexShrink: 1,
   },
   controlValue: {
     ...Typography.body.sm,
