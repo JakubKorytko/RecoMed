@@ -4,6 +4,7 @@ import ScrollView from '@components/ScrollView';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import styles from './styles';
 import type { OnlinePhysiciansProps } from './types';
@@ -15,8 +16,11 @@ function OnlinePhysicians({
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
+  const { currentUser } = useDataBank();
 
-  const onlinePhysicians = physicians.filter((p) => p.isOnline);
+  const onlinePhysicians = physicians.filter(
+    (p) => p.isOnline && p.id !== currentUser?.id,
+  );
 
   if (onlinePhysicians.length === 0) {
     return null;

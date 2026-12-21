@@ -41,7 +41,7 @@ const chat = {
   attachmentWrongType:
     'Only JPEG, PNG, GIF, WebP images and PDF files can be sent.',
   sendFailed:
-    'The message was not sent. The other person may have messages turned off, or one of you blocked the other. A file may also have been rejected by the security check.',
+    'The message was not sent. Check your connection and try again. If it keeps failing, the other person may have messages turned off, one of you may have blocked the other, or a file was rejected by the security check.',
   dropToAttach: 'Drop a file to attach it',
   a11y: {
     attach: 'Attach a file',

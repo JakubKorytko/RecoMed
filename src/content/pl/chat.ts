@@ -42,7 +42,7 @@ const chat = {
   attachmentWrongType:
     'Można wysyłać tylko obrazy JPEG, PNG, GIF, WebP oraz pliki PDF.',
   sendFailed:
-    'Wiadomość nie została wysłana. Druga osoba mogła wyłączyć wiadomości albo jedna z Was zablokowała drugą. Plik mógł też zostać odrzucony przez kontrolę bezpieczeństwa.',
+    'Wiadomość nie została wysłana. Sprawdź połączenie i spróbuj ponownie. Jeśli to się powtarza, druga osoba mogła wyłączyć wiadomości, jedna z Was zablokowała drugą albo plik został odrzucony przez kontrolę bezpieczeństwa.',
   dropToAttach: 'Upuść plik, aby go dodać',
   actionFailedTitle: 'Akcja nieudana',
   actionFailedMessage: 'Nie udało się wykonać tej akcji. Spróbuj ponownie.',
