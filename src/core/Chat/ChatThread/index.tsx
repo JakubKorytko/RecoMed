@@ -76,6 +76,8 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
     lastReadMarkerRef.current = marker;
     void (async () => {
       try {
+        // Each incoming message needs its own request, not a reused earlier response.
+        forgetDedupedCalls('messages$markAsRead');
         await callAPI('messages$markAsRead', {
           params: {
             conversationId: conversation.id.toString(),
