@@ -39,6 +39,7 @@ function AuthGate() {
         await Storage.removeItem(Storage.keys.authToken);
         setHasStoredToken(false);
         await refreshCurrentUser();
+        if (router.canDismiss()) router.dismissAll();
         router.replace('/auth/login');
       })();
     });

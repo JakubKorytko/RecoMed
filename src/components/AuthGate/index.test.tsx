@@ -3,7 +3,11 @@ import React from 'react';
 import { APIStatus, Unauthorized } from '@api';
 import AuthGate from '.';
 
-const mockRouter = { replace: jest.fn() };
+const mockRouter = {
+  replace: jest.fn(),
+  canDismiss: () => false,
+  dismissAll: jest.fn(),
+};
 const mockStore = new Map<string, string>();
 let mockPathname = '/';
 let mockUser: object | null = null;

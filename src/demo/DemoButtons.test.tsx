@@ -3,10 +3,9 @@ import React from 'react';
 import DemoButtons from './DemoButtons';
 import { enterDemo } from './session';
 
-const mockRouter = { replace: jest.fn() };
+const mockRefresh = jest.fn(() => Promise.resolve());
 
 jest.mock('expo-router', () => ({ useLocalSearchParams: () => ({}) }));
-jest.mock('@navigation', () => ({ useAppRouter: () => mockRouter }));
 jest.mock('@src/context/ContentContext', () => ({
   useContent: () => ({ content: (key: string) => key }),
 }));
@@ -22,22 +21,20 @@ jest.mock('@src/context/ThemeContext', () => ({
   }),
 }));
 jest.mock('@src/context/DataBankContext', () => ({
-  useDataBank: () => ({ refreshCurrentUser: () => Promise.resolve() }),
+  useDataBank: () => ({ refreshCurrentUser: mockRefresh }),
 }));
 jest.mock('./session', () => ({
   enterDemo: jest.fn(),
   demoErrorMessage: () => null,
 }));
 
-it('signs in as the chosen role and opens the app', async () => {
+it('signs in as the chosen role and loads the user', async () => {
   jest.mocked(enterDemo).mockResolvedValue(undefined);
   const screen = await render(<DemoButtons />);
 
   await fireEvent.press(screen.getByText('demo.enterAsAdmin'));
 
-  await waitFor(() =>
-    expect(mockRouter.replace).toHaveBeenCalledWith('/(tabs)'),
-  );
+  await waitFor(() => expect(mockRefresh).toHaveBeenCalled());
   expect(enterDemo).toHaveBeenCalledWith('admin');
 });
 

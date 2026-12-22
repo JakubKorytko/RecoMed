@@ -1,7 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { useAppRouter } from '@navigation';
 import { APIStatus, callAPI, AuthSession } from '@api';
 import AuthPreferencesBar from '@components/AuthPreferencesBar';
 import { useContent } from '@src/context/ContentContext';
@@ -15,7 +14,6 @@ import type { LoginParams } from '#app/Auth/types';
 
 function LoginScreen() {
   const { username: usernameFromParams } = useLocalSearchParams<LoginParams>();
-  const router = useAppRouter();
   const { refreshCurrentUser } = useDataBank();
   const { colors } = useTheme();
   const { content } = useContent();
@@ -86,8 +84,8 @@ function LoginScreen() {
       Boolean(result.value.token);
     if (loginSucceeded && result.value) {
       await AuthSession.persistAuthToken(result.value.token);
+      // AuthGate alone leaves this screen: a second replace crashes Android's fragment host.
       await refreshCurrentUser();
-      router.replace('/(tabs)');
       setSubmitting(false);
       return;
     }

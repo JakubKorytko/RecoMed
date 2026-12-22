@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Platform, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import Interactive from '@components/Interactive';
-import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -23,7 +22,6 @@ let autoSignedIn = false;
 /** `?as=admin` signs a new window straight in as the second user. */
 function DemoButtons() {
   const { as } = useLocalSearchParams<{ as?: string }>();
-  const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
   const { refreshCurrentUser } = useDataBank();
@@ -40,8 +38,8 @@ function DemoButtons() {
         window.location.replace('/');
         return;
       }
+      // AuthGate alone leaves this screen: a second replace crashes Android's fragment host.
       await refreshCurrentUser();
-      router.replace('/(tabs)');
     } catch (failure) {
       setError(demoErrorMessage(failure, content) ?? content('demo.failed'));
     }

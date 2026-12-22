@@ -68,6 +68,7 @@ function ProfileScreen() {
               body: undefined,
             });
             await refreshCurrentUser();
+            if (router.canDismiss()) router.dismissAll();
             router.replace('/auth/login');
           })();
         },
