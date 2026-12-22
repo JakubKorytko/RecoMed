@@ -56,7 +56,7 @@ function RemovalHistory({
                 >
                   {content(
                     'moderation.resolutionAction',
-                    report.resolutionAction || 'n/a',
+                    report.resolutionAction || content('common.notAvailable'),
                   )}
                 </Text>
                 <Text
@@ -64,7 +64,7 @@ function RemovalHistory({
                 >
                   {content(
                     'moderation.resolutionReason',
-                    report.resolutionReason || 'n/a',
+                    report.resolutionReason || content('common.notAvailable'),
                   )}
                 </Text>
                 <Text
@@ -72,7 +72,7 @@ function RemovalHistory({
                 >
                   {content(
                     'moderation.resolutionCategory',
-                    report.resolutionCategory || 'n/a',
+                    report.resolutionCategory || content('common.notAvailable'),
                   )}
                 </Text>
                 <Text
@@ -82,7 +82,7 @@ function RemovalHistory({
                     'moderation.reviewedAt',
                     report.reviewedAt
                       ? formatDateAndTime(report.reviewedAt, 'date', locale)
-                      : 'n/a',
+                      : content('common.notAvailable'),
                   )}
                 </Text>
               </Card>

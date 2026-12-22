@@ -98,6 +98,12 @@ const withAuthHeaders = (
   return { ...options, headers };
 };
 
+// Request bodies can carry passwords, so they stay out of the logs.
+const withoutBody = (params: unknown) =>
+  params && typeof params === 'object' && 'body' in params
+    ? { ...params, body: '[redacted]' }
+    : params;
+
 const executeCallAPI = async <const T extends keyof APIMethods>(
   api: T,
   params: Parameters<APIMethods[T]>[0],
@@ -130,9 +136,7 @@ const executeCallAPI = async <const T extends keyof APIMethods>(
     if (!isDeployedEnvironment()) {
       console.log(
         `Calling API ${api} with params`,
-        params,
-        'and options',
-        fetchOptions,
+        withoutBody(params),
         'along with middlewares',
         middlewares,
         'on url',
@@ -146,7 +150,7 @@ const executeCallAPI = async <const T extends keyof APIMethods>(
     if (!isDeployedEnvironment()) {
       console.error(
         `Error loading data for call ${api} with params`,
-        params,
+        withoutBody(params),
         error,
       );
     }

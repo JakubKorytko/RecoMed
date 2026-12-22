@@ -8,10 +8,12 @@ const styles = StyleSheet.create({
     maxWidth: 440,
     marginBottom: Sizes.spacing.md,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: Sizes.spacing.sm,
   },
   controlCard: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 180,
     borderWidth: 1,
     borderRadius: Sizes.borderRadius.lg,
     paddingHorizontal: Sizes.spacing.md,

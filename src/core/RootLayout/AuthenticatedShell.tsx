@@ -14,9 +14,9 @@ function AuthenticatedShell({
   const { isWide } = useResponsiveLayout();
   const { colors } = useTheme();
 
-  if (!showPersistentNav) {
-    return <>{children}</>;
-  }
+  // The tree shape is the same with and without the nav, so the navigator inside never remounts.
+  const showSideNav = showPersistentNav && isWide;
+  const showBottomNav = showPersistentNav && !isWide;
 
   return (
     <View
@@ -27,32 +27,17 @@ function AuthenticatedShell({
           : styles.authenticatedShellNarrow,
       ]}
     >
-      {isWide ? (
-        <>
-          <PersistentNavBar />
-          <View
-            style={[
-              styles.authenticatedContent,
-              { backgroundColor: colors.background.primary },
-            ]}
-          >
-            {children}
-          </View>
-        </>
-      ) : (
-        <>
-          <View
-            style={[
-              styles.authenticatedContent,
-              { backgroundColor: colors.background.primary },
-            ]}
-          >
-            {children}
-          </View>
-          <PersistentNavBar />
-        </>
-      )}
-      <NotificationsDrawer />
+      {showSideNav ? <PersistentNavBar /> : null}
+      <View
+        style={[
+          styles.authenticatedContent,
+          { backgroundColor: colors.background.primary },
+        ]}
+      >
+        {children}
+      </View>
+      {showBottomNav ? <PersistentNavBar /> : null}
+      {showPersistentNav ? <NotificationsDrawer /> : null}
     </View>
   );
 }

@@ -24,7 +24,9 @@ function ModerationHistories({
   const { colors } = useTheme();
   const { content, locale } = useContent();
   const when = (value?: string | Date | null) =>
-    value ? formatDateAndTime(value, 'date', locale) : 'n/a';
+    value
+      ? formatDateAndTime(value, 'date', locale)
+      : content('common.notAvailable');
 
   return (
     <View style={isWideLayout ? styles.gridWide : styles.stackCompact}>
@@ -90,7 +92,7 @@ function ModerationHistories({
                               'moderation.durationName',
                               event.durationCode,
                             )
-                          : 'n/a',
+                          : content('common.notAvailable'),
                       )}
                     </Text>
                     <Text
@@ -110,7 +112,10 @@ function ModerationHistories({
                         { color: colors.text.secondary },
                       ]}
                     >
-                      {content('moderation.banReason', event.reason || 'n/a')}
+                      {content(
+                        'moderation.banReason',
+                        event.reason || content('common.notAvailable'),
+                      )}
                     </Text>
                     <Text
                       style={[
@@ -157,7 +162,7 @@ function ModerationHistories({
                       style={[styles.cardTitle, { color: colors.text.primary }]}
                     >
                       {event.targetUser?.name || event.targetUsername} (
-                      {event.targetUser?.id ?? 'n/a'})
+                      {event.targetUser?.id ?? content('common.notAvailable')})
                     </Text>
                     <Text
                       style={[

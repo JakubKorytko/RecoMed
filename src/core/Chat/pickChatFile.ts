@@ -1,4 +1,5 @@
 import * as DocumentPicker from 'expo-document-picker';
+import { File as LocalFile } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
 import type { ChatFile } from '#app/Chat/types';
@@ -43,6 +44,23 @@ const pickOnWeb = () =>
     document.body.appendChild(input);
     input.click();
   });
+
+// The document picker's Android cache copy is unreadable in Expo Go; this picker grants read access.
+const pickDocumentOnAndroid = async (): Promise<ChatFile | null> => {
+  const picked = await LocalFile.pickFileAsync({
+    mimeTypes: ['application/pdf', 'image/*'],
+  });
+  if (picked.canceled) return null;
+
+  const { uri, name, type, size } = picked.result;
+  return {
+    uri,
+    name,
+    mimeType: type || 'application/pdf',
+    size,
+    file: null,
+  };
+};
 
 const pickDocumentOnDevice = async (): Promise<ChatFile | null> => {
   const result = await DocumentPicker.getDocumentAsync({
@@ -90,7 +108,10 @@ type ChatFileSource = 'photos' | 'files';
 
 const pickChatFile = (source: ChatFileSource = 'photos') => {
   if (Platform.OS === 'web') return pickOnWeb();
-  return source === 'files' ? pickDocumentOnDevice() : pickPhotoOnDevice();
+  if (source !== 'files') return pickPhotoOnDevice();
+  return Platform.OS === 'android'
+    ? pickDocumentOnAndroid()
+    : pickDocumentOnDevice();
 };
 
 export { chatFileFromBrowserFile, pickChatFile, validateChatFile };

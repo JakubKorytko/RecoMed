@@ -11,6 +11,7 @@ const common = {
   diagnosis: 'Diagnosis',
   ok: 'OK',
   cancel: 'Cancel',
+  notAvailable: 'n/a',
   confirm: 'Confirm',
   error: 'Error',
   submit: 'Submit',
