@@ -1,6 +1,6 @@
 import type { APITypes } from '@api';
 
-type NotificationChangeSource = 'socket' | 'read' | 'read-all';
+type NotificationChangeSource = 'socket' | 'chat' | 'read' | 'read-all';
 
 type NotificationChangeEvent = {
   notification?: APITypes.Notifications.Notification;

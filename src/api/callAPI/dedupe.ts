@@ -41,6 +41,13 @@ const scheduleCacheEviction = (key: string, promise: Promise<unknown>) => {
   }, CALL_API_DEDUP_WINDOW_MS);
 };
 
+/** For callers that know the server data changed within the reuse window. */
+const forgetDedupedCalls = (api: string) => {
+  [...dedupeCache.keys()]
+    .filter((key) => key.startsWith(`${api}:`))
+    .forEach((key) => dedupeCache.delete(key));
+};
+
 const dedupeCallAPI = <T>(
   key: string,
   execute: () => Promise<T>,
@@ -65,5 +72,6 @@ export {
   buildCallAPIKey,
   CALL_API_DEDUP_WINDOW_MS,
   dedupeCallAPI,
+  forgetDedupedCalls,
   stableSerialize,
 };

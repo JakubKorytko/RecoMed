@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
   },
   controlCard: {
     flexGrow: 1,
-    flexBasis: 180,
+    flexBasis: 200,
     borderWidth: 1,
     borderRadius: Sizes.borderRadius.lg,
     paddingHorizontal: Sizes.spacing.md,

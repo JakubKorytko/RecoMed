@@ -2,12 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import StickyKeyboardFooter from '@components/StickyKeyboardFooter';
 import ReportModal from '@components/ReportModal';
-import { callAPI } from '@api';
+import { callAPI, forgetDedupedCalls } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import ChatAttachmentPreview from '#app/Chat/ChatAttachmentPreview';
 import ChatBlockingView from '#app/Chat/ChatBlockingView';
 import ChatDropZone from '#app/Chat/ChatDropZone';
+import { emitNotificationChange } from '#app/Notifications/events';
 import ChatComposer from '#app/Chat/ChatComposer';
 import ChatHeader from '#app/Chat/ChatHeader';
 import ChatMessages from '#app/Chat/ChatMessages';
@@ -81,6 +82,9 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
           },
           body: undefined,
         });
+        // The server also reads this chat's notifications, and a just-fetched count would be reused.
+        forgetDedupedCalls('notifications$getUnreadCount');
+        emitNotificationChange({ source: 'chat' });
         setConversation((prev) => (prev ? { ...prev, unreadCount: 0 } : prev));
         emitConversationListChange({
           conversationId: conversation.id.toString(),

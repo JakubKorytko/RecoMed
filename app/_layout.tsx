@@ -1,9 +1,10 @@
 import { useFonts } from 'expo-font';
 import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
 import { StyleSheet } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
-import { StrictMode } from 'react';
+import { StrictMode, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { APIStatus } from '@api';
@@ -34,6 +35,11 @@ function RootLayoutContent() {
   const { currentUser, currentUserStatus } = useDataBank();
   const invokeModal = useDevSettingsModal();
   useShortcut(['ctrl', 'd'], invokeModal);
+
+  // Android shows the window color behind the system bars.
+  useEffect(() => {
+    void SystemUI.setBackgroundColorAsync(colors.background.primary);
+  }, [colors.background.primary]);
   const isAuthenticated =
     currentUserStatus === APIStatus.success && currentUser !== null;
   const isAuthScreen =

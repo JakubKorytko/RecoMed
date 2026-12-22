@@ -85,7 +85,8 @@ function PersistentNavBar() {
       case 'profile':
         return (
           normalizedPathname === '/profile' ||
-          normalizedPathname.startsWith('/settings/') ||
+          (normalizedPathname.startsWith('/settings/') &&
+            normalizedPathname !== '/settings/notifications') ||
           normalizedPathname === '/admin/moderation' ||
           normalizedPathname === '/auth/complete-profile' ||
           normalizedPathname.startsWith('/support/')

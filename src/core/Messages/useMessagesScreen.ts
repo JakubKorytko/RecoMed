@@ -16,6 +16,7 @@ import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import useOnChange from '@src/hooks/useOnChange';
 import applyConversationListPatch from './applyConversationListPatch';
 import getHeaderSubtitle from './getHeaderSubtitle';
+import useNarrowChatRedirect from './useNarrowChatRedirect';
 import type { LooseSearchParams } from '@src/utils/mergeParams';
 import type {
   MessagesScreenData,
@@ -156,6 +157,8 @@ function useMessagesScreen(): MessagesScreenViewModel {
       setNewMessageModalVisible(true);
     }
   });
+
+  useNarrowChatRedirect(isWide ? null : selectedConversationId);
 
   useEffect(() => {
     let timeoutId: NodeJS.Timeout | null = null;
