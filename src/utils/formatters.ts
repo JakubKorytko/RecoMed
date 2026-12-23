@@ -5,5 +5,16 @@ const capitalize = (str: string): string => {
   return str.charAt(0).toUpperCase() + str.slice(1);
 };
 
+/** Accounts without a specialty carry 'none', which is not meant to be read. */
+const specialtyLabel = (specialization: string): string =>
+  specialization === 'none' ? '' : capitalize(specialization);
+
+const specialtyLine = (
+  specialization: string,
+  detail: string,
+  separator = ' \u2022 ',
+): string =>
+  [specialtyLabel(specialization), detail].filter(Boolean).join(separator);
+
 export { default as formatDateAndTime } from '@src/utils/formatDateAndTime';
-export { capitalize };
+export { capitalize, specialtyLabel, specialtyLine };

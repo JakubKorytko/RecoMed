@@ -6,7 +6,7 @@ import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { capitalize, formatDateAndTime } from '@src/utils/formatters';
+import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
 import META_SEPARATOR from '@src/constants/separators';
 import { APIStatus, callAPI } from '@api';
 import RevisionHistoryModal from '@components/RevisionHistoryModal';
@@ -134,9 +134,11 @@ function ReplyItem({
               style={[styles.time, { color: colors.text.tertiary }]}
               numberOfLines={1}
             >
-              {capitalize(reply.author.specialization)}
-              {META_SEPARATOR}
-              {formatDateAndTime(reply.createdAt, 'relativeDate', locale)}
+              {specialtyLine(
+                reply.author.specialization,
+                formatDateAndTime(reply.createdAt, 'relativeDate', locale),
+                META_SEPARATOR,
+              )}
             </Text>
           </View>
         </TouchableOpacity>

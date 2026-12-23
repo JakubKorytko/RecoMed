@@ -8,6 +8,7 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
+import { specialtyLine } from '@src/utils/formatters';
 import ScrollView from '@components/ScrollView';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
@@ -111,6 +112,7 @@ function NewMessageModal({
               <ScrollView
                 scrollBarFillParent={false}
                 showsVerticalScrollIndicator
+                keyboardShouldPersistTaps="handled"
                 style={styles.list}
                 scrollBarPadding={8}
               >
@@ -162,9 +164,10 @@ function NewMessageModal({
                             { color: colors.text.secondary },
                           ]}
                         >
-                          {physician.specialization.charAt(0).toUpperCase() +
-                            physician.specialization.slice(1)}{' '}
-                          • {physician.hospital}
+                          {specialtyLine(
+                            physician.specialization,
+                            physician.hospital,
+                          )}
                         </Text>
                       </View>
                       <Ionicons

@@ -8,7 +8,7 @@ import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { transformTransition } from '@src/theme/animations';
-import { formatDateAndTime } from '@src/utils/formatters';
+import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
 import styles from './styles';
 import type { DiscussionAuthorCardProps } from './types';
 
@@ -42,9 +42,7 @@ function DiscussionAuthorCard({
               {author.name}
             </Text>
             <Text style={[styles.role, { color: colors.text.secondary }]}>
-              {author.specialization.charAt(0).toUpperCase() +
-                author.specialization.slice(1)}{' '}
-              • {author.hospital}
+              {specialtyLine(author.specialization, author.hospital)}
             </Text>
             <Text style={[styles.date, { color: colors.text.tertiary }]}>
               {content('discussions.started')}{' '}

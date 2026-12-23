@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Animated, { BounceIn } from 'react-native-reanimated';
 import { useTheme } from '@src/context/ThemeContext';
-import { capitalize, formatDateAndTime } from '@src/utils/formatters';
+import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useContent } from '@src/context/ContentContext';
@@ -125,8 +125,10 @@ const ConversationItem = ({
           )}
         </View>
         <Text style={[styles.role, { color: colors.text.tertiary }]}>
-          {capitalize(otherParticipant.specialization)} •{' '}
-          {otherParticipant.hospital.split(' ')[0]}
+          {specialtyLine(
+            otherParticipant.specialization,
+            otherParticipant.hospital.split(' ')[0],
+          )}
         </Text>
       </View>
     </Interactive>

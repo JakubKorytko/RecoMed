@@ -3,7 +3,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Animated, { BounceIn } from 'react-native-reanimated';
 import { useTheme } from '@src/context/ThemeContext';
-import { capitalize, formatDateAndTime } from '@src/utils/formatters';
+import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
@@ -88,8 +88,11 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
             {discussion.author.name}
           </Text>
           <Text style={[styles.authorRole, { color: colors.text.secondary }]}>
-            {capitalize(discussion.author.specialization)} at{' '}
-            {discussion.author.hospital.split(' ')[0]}
+            {specialtyLine(
+              discussion.author.specialization,
+              discussion.author.hospital.split(' ')[0],
+              ' at ',
+            )}
           </Text>
         </View>
       </View>

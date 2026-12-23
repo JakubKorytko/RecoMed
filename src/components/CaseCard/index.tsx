@@ -3,7 +3,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useTheme } from '@src/context/ThemeContext';
-import { capitalize, formatDateAndTime } from '@src/utils/formatters';
+import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import Badge from '@components/Badge';
 import Card from '@components/Card';
@@ -66,8 +66,10 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
             <Text
               style={[styles.specialization, { color: colors.text.secondary }]}
             >
-              {capitalize(caseData.author.specialization)} •{' '}
-              {formatDateAndTime(caseData.createdAt, 'relativeDate', locale)}
+              {specialtyLine(
+                caseData.author.specialization,
+                formatDateAndTime(caseData.createdAt, 'relativeDate', locale),
+              )}
             </Text>
           </View>
         </View>

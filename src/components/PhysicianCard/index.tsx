@@ -3,7 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { capitalize } from '@src/utils/formatters';
+import { specialtyLabel } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import withAlpha from '@src/theme/withAlpha';
@@ -57,7 +57,7 @@ function PhysicianCardCompact({
           style={[styles.compactRole, { color: specColor }]}
           numberOfLines={1}
         >
-          {capitalize(physician.specialization)}
+          {specialtyLabel(physician.specialization)}
         </Text>
       </View>
     </Interactive>
@@ -125,7 +125,7 @@ function PhysicianCardFull({
           style={[styles.specializationDot, { backgroundColor: specColor }]}
         />
         <Text style={[styles.specializationText, { color: specColor }]}>
-          {capitalize(physician.specialization)}
+          {specialtyLabel(physician.specialization)}
         </Text>
         <Text style={[styles.experienceText, { color: colors.text.tertiary }]}>
           {content('physician.yearsOfExperience', physician.yearsOfExperience)}

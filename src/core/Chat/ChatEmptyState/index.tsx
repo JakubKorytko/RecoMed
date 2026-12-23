@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
+import { specialtyLine } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -17,9 +18,7 @@ function ChatEmptyState({ otherUser }: ChatEmptyStateProps) {
         {otherUser.name}
       </Text>
       <Text style={[styles.emptySubtitle, { color: colors.text.secondary }]}>
-        {otherUser.specialization.charAt(0).toUpperCase() +
-          otherUser.specialization.slice(1)}{' '}
-        at {otherUser.hospital}
+        {specialtyLine(otherUser.specialization, otherUser.hospital, ' at ')}
       </Text>
       <Text style={[styles.emptyHint, { color: colors.text.tertiary }]}>
         {content('chat.startConversation')}

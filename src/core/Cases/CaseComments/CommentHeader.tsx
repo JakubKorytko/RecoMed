@@ -4,7 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Animated, { BounceIn } from 'react-native-reanimated';
 import Avatar from '@components/Avatar';
 import { useAppRouter } from '@navigation';
-import { capitalize, formatDateAndTime } from '@src/utils/formatters';
+import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
@@ -63,9 +63,11 @@ function CommentHeader({ comment, caseAuthorId }: CommentHeaderProps) {
             style={[styles.commentTime, { color: colors.text.tertiary }]}
             numberOfLines={1}
           >
-            {capitalize(comment.author.specialization)}
-            {META_SEPARATOR}
-            {formatDateAndTime(comment.createdAt, 'relativeDate', locale)}
+            {specialtyLine(
+              comment.author.specialization,
+              formatDateAndTime(comment.createdAt, 'relativeDate', locale),
+              META_SEPARATOR,
+            )}
           </Text>
         </View>
       </TouchableOpacity>

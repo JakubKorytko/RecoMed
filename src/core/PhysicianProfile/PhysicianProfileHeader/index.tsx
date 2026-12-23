@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
+import { specialtyLabel } from '@src/utils/formatters';
 import Interactive from '@components/Interactive';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
@@ -75,8 +76,7 @@ function PhysicianProfileHeader({
           style={[styles.specializationDot, { backgroundColor: specColor }]}
         />
         <Text style={[styles.specializationText, { color: specColor }]}>
-          {physician.specialization.charAt(0).toUpperCase() +
-            physician.specialization.slice(1)}
+          {specialtyLabel(physician.specialization)}
         </Text>
       </View>
 

@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { specialtyLabel } from '@src/utils/formatters';
 import Interactive from '@components/Interactive';
 import { transformTransition } from '@src/theme/animations';
 import Avatar from '@components/Avatar';
@@ -47,8 +48,7 @@ function PhysicianCard({ physician, onPress, style }: PhysicianCardProps) {
             <Text
               style={[styles.specialization, { color: colors.primary[500] }]}
             >
-              {physician.specialization.charAt(0).toUpperCase() +
-                physician.specialization.slice(1)}
+              {specialtyLabel(physician.specialization)}
             </Text>
             <Text style={[styles.hospital, { color: colors.text.tertiary }]}>
               {physician.hospital}

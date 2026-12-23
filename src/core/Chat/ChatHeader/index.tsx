@@ -5,7 +5,7 @@ import Interactive from '@components/Interactive';
 import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
-import { capitalize } from '@src/utils/formatters';
+import { specialtyLine } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import { useHeaderTopPadding } from '@src/utils/useComposerBottomPadding';
 import META_SEPARATOR from '@src/constants/separators';
@@ -65,9 +65,11 @@ function ChatHeader({
             style={[styles.headerStatus, { color: colors.text.secondary }]}
             numberOfLines={1}
           >
-            {capitalize(otherUser.specialization)}
-            {META_SEPARATOR}
-            {otherUser.hospital}
+            {specialtyLine(
+              otherUser.specialization,
+              otherUser.hospital,
+              META_SEPARATOR,
+            )}
           </Text>
           <Text
             style={[

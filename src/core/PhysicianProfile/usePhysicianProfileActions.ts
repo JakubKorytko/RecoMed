@@ -1,4 +1,5 @@
 import { Share } from 'react-native';
+import { specialtyLabel } from '@src/utils/formatters';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
@@ -49,7 +50,7 @@ function usePhysicianProfileActions({
                 title: physician.name,
                 message: shareProfile.shareMessage(
                   physician.name,
-                  physician.specialization,
+                  specialtyLabel(physician.specialization),
                   physician.hospital,
                 ),
               });

@@ -6,7 +6,7 @@ import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { formatDateAndTime } from '@src/utils/formatters';
+import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
 import Interactive from '@components/Interactive';
 import { transformTransition } from '@src/theme/animations';
 import styles from './styles';
@@ -39,9 +39,7 @@ function CaseAuthorCard({ author, createdAt }: CaseAuthorCardProps) {
               {author.name}
             </Text>
             <Text style={[styles.role, { color: colors.text.secondary }]}>
-              {author.specialization.charAt(0).toUpperCase() +
-                author.specialization.slice(1)}{' '}
-              • {author.hospital}
+              {specialtyLine(author.specialization, author.hospital)}
             </Text>
             <Text style={[styles.date, { color: colors.text.tertiary }]}>
               {content('cases.posted')}{' '}

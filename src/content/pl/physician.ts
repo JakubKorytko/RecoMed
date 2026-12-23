@@ -43,7 +43,7 @@ const physician = {
       squash(
         `Sprawdź profil ${name} na ${values.appName}!`,
         _,
-        `${specialization} w ${hospital}`,
+        specialization ? `${specialization} w ${hospital}` : hospital,
         _,
         `Otwórz w aplikacji ${values.appName}, aby się połączyć.`,
       ),
