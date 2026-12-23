@@ -45,7 +45,7 @@ const profile = {
   },
   verified: 'Verified',
   version: `v${values.version}`,
-  footer: `${values.appName} (c) ${values.copyrightYear} - Clinician Collaboration Platform`,
+  footer: `${values.appName} \u00a9 ${values.copyrightYear} - Clinician Collaboration Platform`,
   modals: {
     notificationsEnabled: 'Notifications Enabled',
     notificationsEnabledMessage:

@@ -26,7 +26,6 @@ const moderation = {
       '1m': '1 miesiąc',
       '3m': '3 miesiące',
       permanent: 'Na stałe',
-      temporary: 'Czasowo',
     })[code] ?? code,
   banActionName: (action: string) =>
     ({ banned: 'Zbanowano', unbanned: 'Odbanowano' })[action] ?? action,

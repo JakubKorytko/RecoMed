@@ -1,6 +1,13 @@
 const login = {
   usernameRequired: 'Nazwa użytkownika jest wymagana',
-  passwordRules: 'Co najmniej 8 znaków, nie same cyfry i nie popularne hasło.',
+  passwordRules: {
+    length: 'Co najmniej 8 znaków',
+    upper: 'Duża litera',
+    lower: 'Mała litera',
+    digit: 'Cyfra',
+    special: 'Znak specjalny',
+  },
+  passwordRequirements: 'Hasło nie spełnia wszystkich wymagań.',
   confirmPassword: 'Powtórz hasło',
   passwordsDoNotMatch: 'Hasła nie są takie same.',
   passwordRequired: 'Hasło jest wymagane',

@@ -6,6 +6,8 @@ import type { PropsWithChildren } from 'react';
 // Dark page background avoids a white flash before the app mounts; iOS Safari zooms into inputs under 16px; focus rings use the brand color.
 const FOCUS_RING_CSS = `
 html, body { background-color: ${Colors.background.primary}; }
+/* The reset hides body overflow, which also turns off the browser's pull to reload. */
+body { overflow: visible; }
 [tabindex]:focus-visible, a:focus-visible, button:focus-visible {
   outline: 2px solid ${Colors.primary[500]};
   outline-offset: 3px;

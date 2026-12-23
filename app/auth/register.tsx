@@ -123,7 +123,7 @@ function RegisterScreen() {
       },
     ]);
     if (password && !isStrongEnough(password)) {
-      nextErrors.password = content('login.passwordRules');
+      nextErrors.password = content('login.passwordRequirements');
     }
     if (password !== passwordConfirm) {
       nextErrors.passwordConfirm = content('login.passwordsDoNotMatch');

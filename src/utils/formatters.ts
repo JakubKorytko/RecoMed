@@ -1,3 +1,5 @@
+import META_SEPARATOR from '@src/constants/separators';
+
 /**
  * Capitalizes the first letter of a string
  */
@@ -12,7 +14,7 @@ const specialtyLabel = (specialization: string): string =>
 const specialtyLine = (
   specialization: string,
   detail: string,
-  separator = ' - ',
+  separator = META_SEPARATOR,
 ): string =>
   [specialtyLabel(specialization), detail].filter(Boolean).join(separator);
 

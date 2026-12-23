@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
     ...Typography.body.sm,
     marginLeft: Sizes.spacing.xs,
   },
-  // Long symptom lists give way, so age and gender stay on one line.
+  // Cut off a long symptom list, so age and gender stay on one line.
   symptomsText: { flexShrink: 1, marginLeft: 0 },
   separator: {
     width: 4,

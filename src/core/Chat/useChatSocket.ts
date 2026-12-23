@@ -107,8 +107,7 @@ function useChatSocket({
   useEffect(() => {
     let isActive = true;
     let attempt = 0;
-    // eslint-disable-next-line no-restricted-syntax -- timer handle type differs between RN and node typings
-    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    let retryTimer: NodeJS.Timeout | undefined;
     const socketConversationId = conversationId?.trim();
 
     if (!enabled || !socketConversationId) {
@@ -181,7 +180,7 @@ function useChatSocket({
         socket.onclose = () => {
           if (!isActive) return;
           setIsConnected(false);
-          // Reopening replays recent messages, so nothing sent while offline is lost.
+          // On reconnect the server sends the latest messages again, so none are missed.
           const delay = Math.min(1000 * 2 ** attempt, 15000);
           attempt += 1;
           retryTimer = setTimeout(() => {

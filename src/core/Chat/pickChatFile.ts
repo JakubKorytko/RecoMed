@@ -15,6 +15,8 @@ const ALLOWED_TYPES = [
   'application/pdf',
 ];
 
+type ChatFileSource = 'photos' | 'files';
+
 const chatFileFromBrowserFile = (file: File): ChatFile => ({
   uri: URL.createObjectURL(file),
   name: file.name,
@@ -52,11 +54,17 @@ const pickOnWeb = () =>
 const pickDocumentOnAndroid = async (): Promise<ChatFile[]> => {
   const picked = await LocalFile.pickFileAsync({
     mimeTypes: ['application/pdf', 'image/*'],
+    multipleFiles: true,
   });
   if (picked.canceled) return [];
 
-  const { uri, name, type, size } = picked.result;
-  return [{ uri, name, mimeType: type || 'application/pdf', size, file: null }];
+  return picked.result.map(({ uri, name, type, size }) => ({
+    uri,
+    name,
+    mimeType: type || 'application/pdf',
+    size,
+    file: null,
+  }));
 };
 
 const pickDocumentOnDevice = async (): Promise<ChatFile[]> => {
@@ -102,8 +110,6 @@ const pickPhotoOnDevice = async (): Promise<ChatFile[]> => {
   }));
 };
 
-type ChatFileSource = 'photos' | 'files';
-
 const pickChatFiles = (source: ChatFileSource = 'photos') => {
   if (Platform.OS === 'web') return pickOnWeb();
   if (source !== 'files') return pickPhotoOnDevice();
@@ -113,3 +119,4 @@ const pickChatFiles = (source: ChatFileSource = 'photos') => {
 };
 
 export { chatFileFromBrowserFile, MAX_FILES, pickChatFiles, validateChatFile };
+export type { ChatFileSource };

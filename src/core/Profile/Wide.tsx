@@ -85,7 +85,7 @@ function ProfileWide({
             </ScrollView>
           </View>
           <View style={styles.rightColumn}>
-            <Reveal index={3} play={play}>
+            <Reveal index={3} play={play} style={styles.rightScrollView}>
               <ScrollView
                 style={styles.rightScrollView}
                 contentContainerStyle={styles.rightScrollContent}

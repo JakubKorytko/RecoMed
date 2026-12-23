@@ -80,9 +80,7 @@ function RemovalHistory({
                 >
                   {content(
                     'moderation.reviewedAt',
-                    report.reviewedAt
-                      ? formatDateAndTime(report.reviewedAt, 'date', locale)
-                      : content('common.notAvailable'),
+                    formatDateAndTime(report.reviewedAt, 'date', locale),
                   )}
                 </Text>
               </Card>

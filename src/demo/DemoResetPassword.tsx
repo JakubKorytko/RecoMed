@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
+import PasswordRules from '@components/PasswordRules';
 import FormField from '@components/FormField';
+import { isStrongEnough } from '#app/Auth/validation';
 import Interactive from '@components/Interactive';
 import withAlpha from '@src/theme/withAlpha';
 import { useAppRouter } from '@navigation';
@@ -95,6 +97,7 @@ function DemoResetPassword() {
               onChangeText={setPassword}
               secureTextEntry
             />
+            <PasswordRules password={password} />
           </>
         ) : null}
         {error ? (
@@ -111,7 +114,11 @@ function DemoResetPassword() {
           hoverStyle={{
             backgroundColor: withAlpha(colors.primary[500], 'soft'),
           }}
-          disabled={busy || !username.trim()}
+          disabled={
+            busy ||
+            !username.trim() ||
+            (!!question && !isStrongEnough(password))
+          }
           onPress={() => {
             void submit();
           }}

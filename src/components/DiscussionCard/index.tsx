@@ -91,7 +91,6 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
             {specialtyLine(
               discussion.author.specialization,
               discussion.author.hospital.split(' ')[0],
-              ' at ',
             )}
           </Text>
         </View>

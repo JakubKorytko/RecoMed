@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import React from 'react';
 import { Text, View } from 'react-native';
+import PasswordRules from '@components/PasswordRules';
 import FormField from '@components/FormField';
 import Interactive from '@components/Interactive';
 import withAlpha from '@src/theme/withAlpha';
@@ -81,9 +82,9 @@ function RegisterForm({
         autoComplete="new-password"
         textContentType="newPassword"
         returnKeyType="next"
-        hint={content('login.passwordRules')}
         error={fieldErrors.password}
       />
+      <PasswordRules password={password} />
       <FormField
         label={content('login.confirmPassword')}
         value={passwordConfirm}

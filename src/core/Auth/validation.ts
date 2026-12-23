@@ -15,8 +15,19 @@ function buildRequiredFieldErrors<T extends string>(
 }
 
 /** The part of the server password rules that can be checked before sending. */
-function isStrongEnough(password: string) {
-  return password.length >= 8 && !/^\d+$/.test(password);
+function checkPassword(password: string) {
+  return {
+    length: password.length >= 8,
+    upper: password !== password.toLowerCase(),
+    lower: password !== password.toUpperCase(),
+    digit: /\d/.test(password),
+    special: Array.from(password).some(
+      (char) => char.toLowerCase() === char.toUpperCase() && !/\d/.test(char),
+    ),
+  };
 }
 
-export { isStrongEnough, buildRequiredFieldErrors };
+const isStrongEnough = (password: string) =>
+  Object.values(checkPassword(password)).every(Boolean);
+
+export { checkPassword, isStrongEnough, buildRequiredFieldErrors };

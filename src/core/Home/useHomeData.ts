@@ -71,7 +71,7 @@ function useHomeData(): HomeData {
     if (panel === 'drugLookup') router.push('/tools/drug-lookup');
   });
 
-  // A tool open beside the feed has its own screen on narrow layouts.
+  // When the window gets narrow, move the tool from the side panel to its own screen.
   useEffect(() => {
     if (leftPanel) openLeftPanel(leftPanel);
   }, [leftPanel]);

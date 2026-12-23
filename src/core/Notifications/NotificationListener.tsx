@@ -6,7 +6,7 @@ import { emitConversationListChange } from '#app/Chat/events';
 import { isChatOpen } from '#app/Chat/openChats';
 import { emitNotificationChange } from './events';
 
-// Counting a message before its open chat reads it would flash the badge.
+// An open chat reads new messages at once, so do not update the badge for it.
 function emitUnlessShown(type: string, relatedId: unknown) {
   const isMessage = type === 'newMessage';
   if (!isMessage || !isChatOpen(String(relatedId))) {

@@ -1,10 +1,17 @@
 import { StyleSheet } from 'react-native';
+import Typography from '@src/theme/typography';
 import fonts from '@src/theme/fonts';
 import Sizes from '@src/theme/sizes';
-import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   getApp: { paddingHorizontal: 16, marginVertical: 12 },
+  getAppRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    padding: 14,
+  },
+  getAppLabel: { ...Typography.body.md, flex: 1 },
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.6)',

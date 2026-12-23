@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import { useKeyboardState } from 'react-native-keyboard-controller';
 import useKeyboardStickyOffset from '@src/utils/useKeyboardStickyOffset';
 
-// The composer is lifted over the list with a translate, so the list needs matching bottom room.
+// The keyboard pushes the text box up over the messages, so add space below them to keep the last one visible.
 function useKeyboardListInset(aboveTabBar: boolean) {
   const keyboardHeight = useKeyboardState((state) => state.height);
   const offset = useKeyboardStickyOffset({ aboveTabBar });

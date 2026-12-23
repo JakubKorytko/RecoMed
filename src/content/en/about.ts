@@ -57,8 +57,8 @@ const about = {
     openSourceLicenses: 'Open Source Licenses',
   },
   footer: {
-    madeWith: 'Made with care for healthcare professionals',
-    copyright: `(c) ${values.copyrightYear} ${values.appName} All rights reserved.`,
+    madeWith: 'Made with ❤️ for healthcare professionals',
+    copyright: `\u00a9 ${values.copyrightYear} ${values.appName} All rights reserved.`,
   },
 } as const;
 

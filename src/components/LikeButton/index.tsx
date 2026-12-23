@@ -6,7 +6,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { scalePulse } from '@src/theme/animations';
 import type { LikeButtonProps } from './types';
 
-// Alternating two animations replays the pop without remounting, which duplicates the icon on web.
+// Re-applying the same animation does nothing, so each click switches between two lookalikes.
 const HEART_POPS = [1.45, 1.46].map((peak) =>
   scalePulse({ peak, peakAt: 40, durationMs: 350 }),
 );

@@ -108,6 +108,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   const openChatId = isChatSocketConnected
     ? conversation?.id.toString()
     : undefined;
+
   useEffect(() => {
     if (!openChatId) return undefined;
     return registerOpenChat(openChatId);

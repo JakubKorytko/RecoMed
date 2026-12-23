@@ -1,7 +1,13 @@
 const login = {
   usernameRequired: 'Username is required',
-  passwordRules:
-    'At least 8 characters, not only digits and not a common password.',
+  passwordRules: {
+    length: 'At least 8 characters',
+    upper: 'An uppercase letter',
+    lower: 'A lowercase letter',
+    digit: 'A digit',
+    special: 'A special character',
+  },
+  passwordRequirements: 'The password does not meet all the rules.',
   confirmPassword: 'Confirm password',
   passwordsDoNotMatch: 'Passwords do not match.',
   passwordRequired: 'Password is required',

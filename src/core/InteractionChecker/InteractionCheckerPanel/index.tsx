@@ -100,7 +100,7 @@ function InteractionCheckerPanel({
       return;
     }
     setSelectedDrugs((prev) => [...prev, drug]);
-    // An open category keeps its list, minus the drug just added.
+    // The open list drops each added drug. A removed one is listed again only after reopening the category.
     setSearchModel((model) => ({
       ...model,
       query: '',

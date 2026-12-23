@@ -58,6 +58,10 @@ const values = {
   /** The API refuses shorter moderation reasons. */
   minReasonLength: 3,
   banDuration: ['1w', '2w', '1m', '3m', 'permanent'],
+  /** Mirrors the server rule for license numbers. */
+  licensePattern: /^[A-Za-z0-9][A-Za-z0-9 ./-]{2,}$/,
+  /** Our demo server renames the download with ?download=. Leave other links as they are. */
+  demoUploadPath: /\/media\/[0-9a-f]{32}\//,
   reviewStates: [
     'in_review',
     'awaiting_clarification',

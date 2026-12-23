@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
+import PasswordRules from '@components/PasswordRules';
 import FormField from '@components/FormField';
 import Interactive from '@components/Interactive';
 import withAlpha from '@src/theme/withAlpha';
@@ -57,6 +58,7 @@ function ChangePasswordForm({
         autoComplete="new-password"
         textContentType="newPassword"
       />
+      <PasswordRules password={newPassword} />
       <FormField
         label={content('common.confirmPassword')}
         value={newPasswordConfirm}

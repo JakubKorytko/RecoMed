@@ -6,6 +6,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI } from '@api';
 import { MAX_FILES, pickChatFiles, validateChatFile } from './pickChatFile';
 import type { ChatFile, UseChatActionsParams } from './types';
+import type { ChatFileSource } from './pickChatFile';
 
 function useChatActions({
   otherUser,
@@ -48,7 +49,7 @@ function useChatActions({
     setAttachments((prev) => [...prev, ...accepted].slice(0, MAX_FILES));
   };
 
-  const pickAndAttach = (source: 'photos' | 'files') => {
+  const pickAndAttach = (source: ChatFileSource) => {
     void pickChatFiles(source).then((files) => {
       if (files.length > 0) attachFiles(files);
     });

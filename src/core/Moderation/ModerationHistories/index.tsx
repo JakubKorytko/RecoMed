@@ -23,10 +23,6 @@ function ModerationHistories({
 }: ModerationHistoriesProps) {
   const { colors } = useTheme();
   const { content, locale } = useContent();
-  const when = (value?: string | Date | null) =>
-    value
-      ? formatDateAndTime(value, 'date', locale)
-      : content('common.notAvailable');
 
   return (
     <View style={isWideLayout ? styles.gridWide : styles.stackCompact}>
@@ -103,7 +99,7 @@ function ModerationHistories({
                     >
                       {content(
                         'moderation.bannedUntil',
-                        when(event.bannedUntil),
+                        formatDateAndTime(event.bannedUntil, 'date', locale),
                       )}
                     </Text>
                     <Text
@@ -123,7 +119,10 @@ function ModerationHistories({
                         { color: colors.text.secondary },
                       ]}
                     >
-                      {content('moderation.bannedAt', when(event.createdAt))}
+                      {content(
+                        'moderation.bannedAt',
+                        formatDateAndTime(event.createdAt, 'date', locale),
+                      )}
                     </Text>
                   </Card>
                 ))
@@ -191,7 +190,10 @@ function ModerationHistories({
                         { color: colors.text.secondary },
                       ]}
                     >
-                      {content('moderation.at', when(event.changedAt))}
+                      {content(
+                        'moderation.at',
+                        formatDateAndTime(event.changedAt, 'date', locale),
+                      )}
                     </Text>
                   </Card>
                 ))

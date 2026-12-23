@@ -14,12 +14,27 @@ const isScrolledDown = (node: Element | null, zone: Element): boolean => {
   return node.scrollTop > 0 || isScrolledDown(node.parentElement, zone);
 };
 
-/** The browser's own pull to reload reads this from the page, not from an inner box. */
-const useNoBrowserReload = () => {
+/** Cancels a downward drag from the top, so the browser does not reload on top of this refresh. */
+const useNoBrowserReload = (zone: HTMLDivElement | null) => {
   useEffect(() => {
-    document.documentElement.style.overscrollBehaviorY = 'contain';
-    document.body.style.overscrollBehaviorY = 'contain';
-  }, []);
+    if (!zone) return undefined;
+    let startY = 0;
+    let atTop = false;
+    const start = (event: globalThis.TouchEvent) => {
+      startY = event.touches[0].clientY;
+      atTop = !isScrolledDown(event.target as Element, zone);
+    };
+    const move = (event: globalThis.TouchEvent) => {
+      const down = event.touches[0].clientY > startY;
+      if (atTop && down && event.cancelable) event.preventDefault();
+    };
+    zone.addEventListener('touchstart', start, { passive: true });
+    zone.addEventListener('touchmove', move, { passive: false });
+    return () => {
+      zone.removeEventListener('touchstart', start);
+      zone.removeEventListener('touchmove', move);
+    };
+  }, [zone]);
 };
 
 /** react-native-web ignores `refreshControl`, so a downward touch drag is read here. */
@@ -27,7 +42,8 @@ function PullToRefresh({ refreshControl, children }: PullToRefreshProps) {
   const { colors } = useTheme();
   const [start, setStart] = useState<number | null>(null);
   const [pull, setPull] = useState(0);
-  useNoBrowserReload();
+  const [zoneNode, setZoneNode] = useState<HTMLDivElement | null>(null);
+  useNoBrowserReload(zoneNode);
 
   if (!refreshControl) return <>{children}</>;
   const { refreshing, onRefresh } = refreshControl.props;
@@ -54,6 +70,7 @@ function PullToRefresh({ refreshControl, children }: PullToRefreshProps) {
   return createElement(
     'div',
     {
+      ref: setZoneNode,
       style: zone,
       onTouchStart: handleStart,
       onTouchMove: handleMove,

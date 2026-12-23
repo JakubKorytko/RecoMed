@@ -4,11 +4,9 @@ import FormField from '@components/FormField';
 import Button from '@components/Button';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import values from '@src/values';
 import styles from './styles';
 import type { VerificationFormProps } from './types';
-
-// Mirrors the server rule for license numbers.
-const LICENSE_PATTERN = /^[A-Za-z0-9][A-Za-z0-9 ./-]{2,}$/;
 
 function VerificationForm({
   initial,
@@ -34,7 +32,7 @@ function VerificationForm({
   };
 
   const submit = () => {
-    const values = {
+    const fields = {
       institution: form.institution.trim(),
       credentials: form.credentials.trim(),
       licenseNumber: form.licenseNumber.trim(),
@@ -42,18 +40,18 @@ function VerificationForm({
     };
     const required = content('verification.required');
     let licenseError: string | undefined;
-    if (!values.licenseNumber) licenseError = required;
-    else if (!LICENSE_PATTERN.test(values.licenseNumber)) {
+    if (!fields.licenseNumber) licenseError = required;
+    else if (!values.licensePattern.test(fields.licenseNumber)) {
       licenseError = content('verification.licenseInvalid');
     }
     const nextErrors = {
-      institution: values.institution ? undefined : required,
-      credentials: values.credentials ? undefined : required,
+      institution: fields.institution ? undefined : required,
+      credentials: fields.credentials ? undefined : required,
       licenseNumber: licenseError,
     };
     setErrors(nextErrors);
     if (Object.values(nextErrors).some(Boolean)) return;
-    onSubmit(values);
+    onSubmit(fields);
   };
 
   return (

@@ -84,7 +84,7 @@ function LoginScreen() {
       Boolean(result.value.token);
     if (loginSucceeded && result.value) {
       await AuthSession.persistAuthToken(result.value.token);
-      // AuthGate alone leaves this screen: a second replace crashes Android's fragment host.
+      // Loading the user makes AuthGate redirect. A second router.replace here would hang Android.
       await refreshCurrentUser();
       setSubmitting(false);
       return;

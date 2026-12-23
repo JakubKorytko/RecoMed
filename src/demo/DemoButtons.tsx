@@ -38,7 +38,7 @@ function DemoButtons() {
         window.location.replace('/');
         return;
       }
-      // AuthGate alone leaves this screen: a second replace crashes Android's fragment host.
+      // Loading the user makes AuthGate redirect. A second router.replace here would hang Android.
       await refreshCurrentUser();
     } catch (failure) {
       setError(demoErrorMessage(failure, content) ?? content('demo.failed'));

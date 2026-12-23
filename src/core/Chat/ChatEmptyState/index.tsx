@@ -18,7 +18,7 @@ function ChatEmptyState({ otherUser }: ChatEmptyStateProps) {
         {otherUser.name}
       </Text>
       <Text style={[styles.emptySubtitle, { color: colors.text.secondary }]}>
-        {specialtyLine(otherUser.specialization, otherUser.hospital, ' at ')}
+        {specialtyLine(otherUser.specialization, otherUser.hospital)}
       </Text>
       <Text style={[styles.emptyHint, { color: colors.text.tertiary }]}>
         {content('chat.startConversation')}

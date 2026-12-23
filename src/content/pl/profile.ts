@@ -49,7 +49,7 @@ const profile = {
   },
   verified: 'Zweryfikowany',
   version: `v${values.version}`,
-  footer: `${values.appName} (c) ${values.copyrightYear} - Platforma współpracy klinicznej`,
+  footer: `${values.appName} \u00a9 ${values.copyrightYear} - Platforma współpracy klinicznej`,
   modals: {
     notificationsEnabled: 'Powiadomienia włączone',
     notificationsEnabledMessage:

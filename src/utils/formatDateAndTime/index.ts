@@ -1,3 +1,5 @@
+import enCommon from '@src/content/en/common';
+import plCommon from '@src/content/pl/common';
 import { formats, options } from './options';
 import type { Locale } from '@src/content/meta.types';
 import type {
@@ -8,10 +10,14 @@ import type {
 } from './types';
 
 const formatDateAndTime = (
-  dateString: string | Date,
+  dateString: string | Date | null | undefined,
   formatType: DateAndTimeFormat,
   locale: Locale,
 ) => {
+  if (!dateString) {
+    return (locale.startsWith('pl') ? plCommon : enCommon).notAvailable;
+  }
+
   const format = formats[formatType];
   const relativeTime = getRelativeTime(dateString);
 
