@@ -19,6 +19,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Sizes.spacing.sm,
   },
+  historyTitle: { ...Typography.title.sm },
 });
 
 export default styles;

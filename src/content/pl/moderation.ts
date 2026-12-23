@@ -31,6 +31,7 @@ const moderation = {
   banActionName: (action: string) =>
     ({ banned: 'Zbanowano', unbanned: 'Odbanowano' })[action] ?? action,
   banDuration: (code: string) => `Czas trwania: ${code}`,
+  banReasonLabel: 'Powód bana (co najmniej 3 znaki)',
   banReason: (reason: string) => `Powód: ${reason}`,
   bannedAt: (date: string) => `Zbanowano dnia: ${date}`,
   openReportsTitle: 'Otwarte zgłoszenia',
@@ -67,7 +68,6 @@ const moderation = {
     isBannedPermanently || bannedUntil
       ? `Zbanowano (${isBannedPermanently ? 'na stałe' : bannedUntil})`
       : 'Nie zbanowano',
-  moderationActionFromAPanel: 'Akcja moderacji z panelu',
   moderationTitle: 'Moderacja',
   moderationAction: 'Akcja moderacji',
   reviewerAccessTitle: 'Tylko dla moderatorów',

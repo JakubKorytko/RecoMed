@@ -36,6 +36,10 @@ const verification = {
   details: 'Submitted details',
   moderation: {
     title: 'Verification requests',
+    history: 'Recent decisions',
+    approved: 'approved',
+    rejected: 'rejected',
+    decidedBy: (name: string, date: string) => `By ${name}, ${date}`,
     empty: 'No verification requests waiting.',
     license: (value: string) => `License number: ${value}`,
     institution: (value: string) => `Institution: ${value}`,

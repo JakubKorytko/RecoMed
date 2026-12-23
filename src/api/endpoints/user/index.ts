@@ -22,6 +22,7 @@ import type {
   PrivacySettings,
   SavedPost,
   VerificationStatus,
+  VerificationEvent,
   VerificationRequest,
   VerificationSubmission,
   UserBanEvent,
@@ -49,6 +50,7 @@ const authRoutes = {
   verification: '/users/verification/',
   verificationRequests: '/users/verification_requests/',
   reviewVerification: '/users/:userId/review_verification/',
+  verificationHistory: '/users/verification_history/',
   updateProfile: '/users/update_profile/',
   completeProfile: '/users/complete_profile/',
   profileStatus: '/users/profile_status/',
@@ -124,6 +126,8 @@ const authApi = Auth({
     VerificationSubmission,
     VerificationStatus
   >(),
+  $getVerificationHistory:
+    routes.verificationHistory.get<VerificationEvent[]>(),
   $getVerificationRequests:
     routes.verificationRequests.get<VerificationRequest[]>(),
   $reviewVerification: routes.reviewVerification.post<

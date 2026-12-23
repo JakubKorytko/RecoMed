@@ -30,6 +30,7 @@ const moderation = {
   banActionName: (action: string) =>
     ({ banned: 'Banned', unbanned: 'Unbanned' })[action] ?? action,
   banDuration: (code: string) => `Duration: ${code}`,
+  banReasonLabel: 'Ban reason (at least 3 characters)',
   banReason: (reason: string) => `Reason: ${reason}`,
   bannedAt: (date: string) => `At: ${date}`,
   openReportsTitle: 'Open Reports',
@@ -66,7 +67,6 @@ const moderation = {
     isBannedPermanently || bannedUntil
       ? `Banned (${isBannedPermanently ? 'permanent' : bannedUntil})`
       : 'Not banned',
-  moderationActionFromAPanel: 'Moderation action from a panel',
   moderationTitle: 'Moderation',
   moderationAction: 'Moderation action',
   reviewerAccessTitle: 'Moderators only',

@@ -15,6 +15,7 @@ export type {
   VerificationState,
 } from './VerificationStatus.model';
 export type { default as VerificationRequest } from './VerificationRequest.model';
+export type { default as VerificationEvent } from './VerificationEvent.model';
 export type { default as VerificationSubmission } from './VerificationSubmission.model';
 export type { default as UserRoleChangeEvent } from './UserRoleChangeEvent.model';
 export type { default as UserBanEvent } from './UserBanEvent.model';

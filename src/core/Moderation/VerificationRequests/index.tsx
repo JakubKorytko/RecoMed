@@ -10,6 +10,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
+import VerificationHistory from './History';
 import type { APITypes } from '@api';
 
 function VerificationRequests({
@@ -25,6 +26,10 @@ function VerificationRequests({
     status,
     refresh,
   } = useAPI('user$getVerificationRequests', { placeholder: [] });
+  const { value: history, refresh: refreshHistory } = useAPI(
+    'user$getVerificationHistory',
+    { placeholder: [] },
+  );
   const [reasons, setReasons] = useState<Record<number, string>>({});
   const [busyId, setBusyId] = useState<number | null>(null);
 
@@ -49,7 +54,7 @@ function VerificationRequests({
         buttons: [{ text: content('common.ok'), primary: true }],
       });
     }
-    await refresh();
+    await Promise.all([refresh(), refreshHistory()]);
   };
 
   return (
@@ -146,6 +151,7 @@ function VerificationRequests({
           })
         )}
       </ApiStatusView>
+      <VerificationHistory events={history} />
     </>
   );
 }

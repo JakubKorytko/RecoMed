@@ -36,6 +36,10 @@ const verification = {
   details: 'Wysłane dane',
   moderation: {
     title: 'Zgłoszenia weryfikacyjne',
+    history: 'Ostatnie decyzje',
+    approved: 'zatwierdzone',
+    rejected: 'odrzucone',
+    decidedBy: (name: string, date: string) => `${name}, ${date}`,
     empty: 'Brak zgłoszeń oczekujących na weryfikację.',
     license: (value: string) => `Numer uprawnień: ${value}`,
     institution: (value: string) => `Placówka: ${value}`,

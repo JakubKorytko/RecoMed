@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
 import Button from '@components/Button';
 import Card from '@components/Card';
+import FormField from '@components/FormField';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import values from '@src/values';
@@ -29,6 +30,7 @@ function UserManagementContent({
 }: UserManagementContentProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const [banReasons, setBanReasons] = useState<Record<number, string>>({});
   const showSearchResults = userSearchQuery.trim().length > 0;
   const resultsStatus = showSearchResults ? usersStatus : APIStatus.success;
 
@@ -159,6 +161,14 @@ function UserManagementContent({
                         user.bannedUntil,
                       )}
                     </Text>
+                    <FormField
+                      label={content('moderation.banReasonLabel')}
+                      value={banReasons[user.id] ?? ''}
+                      onChangeText={(text) =>
+                        setBanReasons((prev) => ({ ...prev, [user.id]: text }))
+                      }
+                      maxLength={500}
+                    />
                     <View style={styles.buttonSubsection}>
                       {values.banDuration.map((duration: BanDuration) => (
                         <Button
@@ -171,13 +181,15 @@ function UserManagementContent({
                           variant="outline"
                           onPress={() => {
                             void banUser(user.id, duration, {
-                              reason: content(
-                                'moderation.moderationActionFromAPanel',
-                              ),
+                              reason: (banReasons[user.id] ?? '').trim(),
                               category: 'moderation',
                             });
                           }}
-                          disabled={busyBanTargetId === user.id}
+                          disabled={
+                            busyBanTargetId === user.id ||
+                            (banReasons[user.id] ?? '').trim().length <
+                              values.minReasonLength
+                          }
                           loading={busyBanTargetId === user.id}
                           style={styles.smallButton}
                         />
