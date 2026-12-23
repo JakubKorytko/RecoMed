@@ -33,7 +33,8 @@ const styles = StyleSheet.create({
     width: 420,
     flexShrink: 0,
     minWidth: 0,
-    alignSelf: 'flex-start',
+    minHeight: 0,
+    alignSelf: 'stretch',
   },
   rightColumn: {
     flex: 1,

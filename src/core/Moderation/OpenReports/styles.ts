@@ -5,7 +5,7 @@ import Colors from '@src/theme/colors';
 
 const styles = StyleSheet.create({
   card: {
-    gap: Sizes.spacing.sm,
+    gap: Sizes.spacing.md,
     marginBottom: Sizes.spacing.md,
   },
   cardMeta: {

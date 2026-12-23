@@ -106,7 +106,14 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
         <View
           style={[styles.separator, { backgroundColor: colors.neutral[500] }]}
         />
-        <Text style={[styles.patientText, { color: colors.text.secondary }]}>
+        <Text
+          style={[
+            styles.patientText,
+            styles.symptomsText,
+            { color: colors.text.secondary },
+          ]}
+          numberOfLines={1}
+        >
           {caseData.symptoms.slice(0, 3).join(', ')}
           {caseData.symptoms.length > 3 && ` +${caseData.symptoms.length - 3}`}
         </Text>

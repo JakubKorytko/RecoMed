@@ -20,6 +20,7 @@ const styles = StyleSheet.create({
   rootInset: {
     position: 'relative',
     minHeight: 0,
+    flexShrink: 1,
   },
   scrollView: {
     flex: 1,

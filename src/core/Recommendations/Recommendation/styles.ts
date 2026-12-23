@@ -110,6 +110,7 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.sm,
     marginTop: Sizes.spacing.md,
   },
+  blocked: { marginTop: Sizes.spacing.sm },
 });
 
 export default styles;

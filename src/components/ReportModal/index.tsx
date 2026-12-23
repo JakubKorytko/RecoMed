@@ -7,13 +7,14 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
+import ScrollView from '@components/ScrollView';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useContent } from '@src/context/ContentContext';
 import useSubmitReport from '@components/ReportModal/useSubmitReport';
-import values from '@src/values';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
+import ModerationOptions from './ModerationOptions';
 import type { BanDuration } from '#app/Moderation/shared.types';
 import type { ReportModalProps } from '@components/ReportModal/types';
 
@@ -80,119 +81,80 @@ function ReportModal({
                 },
               ]}
             >
-              <Text style={[styles.title, { color: colors.text.primary }]}>
-                {content('common.reportContent')}
-              </Text>
-              <Text style={[styles.subtitle, { color: colors.text.secondary }]}>
-                {content('common.selectReason')}
-              </Text>
-              <View style={styles.reasonList}>
-                {reasons.map((reason) => (
-                  <TouchableOpacity
-                    key={reason}
-                    style={[
-                      styles.reasonButton,
-                      {
-                        borderColor:
-                          selectedReason === reason
-                            ? colors.primary[500]
-                            : colors.border.default,
-                        backgroundColor:
-                          selectedReason === reason
-                            ? withAlpha(colors.primary[500], 'soft')
-                            : colors.background.tertiary,
-                      },
-                    ]}
-                    onPress={() => setSelectedReason(reason)}
+              <View style={styles.body}>
+                <ScrollView
+                  style={styles.bodyScroll}
+                  scrollBarPadding={12}
+                  showsVerticalScrollIndicator
+                  scrollBarFillParent={false}
+                  keyboardShouldPersistTaps="handled"
+                >
+                  <Text style={[styles.title, { color: colors.text.primary }]}>
+                    {content('common.reportContent')}
+                  </Text>
+                  <Text
+                    style={[styles.subtitle, { color: colors.text.secondary }]}
                   >
-                    <Text
-                      style={[
-                        styles.reasonText,
-                        { color: colors.text.primary },
-                      ]}
-                    >
-                      {reason}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
+                    {content('common.selectReason')}
+                  </Text>
+                  <View style={styles.reasonList}>
+                    {reasons.map((reason) => (
+                      <TouchableOpacity
+                        key={reason}
+                        style={[
+                          styles.reasonButton,
+                          {
+                            borderColor:
+                              selectedReason === reason
+                                ? colors.primary[500]
+                                : colors.border.default,
+                            backgroundColor:
+                              selectedReason === reason
+                                ? withAlpha(colors.primary[500], 'soft')
+                                : colors.background.tertiary,
+                          },
+                        ]}
+                        onPress={() => setSelectedReason(reason)}
+                      >
+                        <Text
+                          style={[
+                            styles.reasonText,
+                            { color: colors.text.primary },
+                          ]}
+                        >
+                          {reason}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
 
-              <TextInput
-                style={[
-                  styles.input,
-                  {
-                    color: colors.text.primary,
-                    borderColor: colors.border.default,
-                    backgroundColor: colors.background.tertiary,
-                  },
-                ]}
-                value={details}
-                onChangeText={setDetails}
-                multiline
-                placeholder={content('common.additionalDetailsOptional')}
-                placeholderTextColor={colors.text.tertiary}
-              />
-              {enableModerationActions ? (
-                <View style={styles.reasonList}>
-                  <TouchableOpacity
+                  <TextInput
                     style={[
-                      styles.reasonButton,
+                      styles.input,
                       {
-                        borderColor: removeAndResolve
-                          ? colors.error
-                          : colors.border.default,
-                        backgroundColor: removeAndResolve
-                          ? withAlpha(colors.error, 'soft')
-                          : colors.background.tertiary,
+                        color: colors.text.primary,
+                        borderColor: colors.border.default,
+                        backgroundColor: colors.background.tertiary,
                       },
                     ]}
-                    onPress={() => setRemoveAndResolve((prev) => !prev)}
-                  >
-                    <Text
-                      style={[
-                        styles.reasonText,
-                        { color: colors.text.primary },
-                      ]}
-                    >
-                      {content('moderation.removeContentAfterReport')}
-                    </Text>
-                  </TouchableOpacity>
-                  {removeAndResolve ? (
-                    <View style={styles.reasonList}>
-                      {(['', ...values.banDuration] as const).map(
-                        (duration) => (
-                          <TouchableOpacity
-                            key={`ban-duration-${duration || 'none'}`}
-                            style={[
-                              styles.reasonButton,
-                              {
-                                borderColor:
-                                  banDuration === duration
-                                    ? colors.primary[500]
-                                    : colors.border.default,
-                                backgroundColor:
-                                  banDuration === duration
-                                    ? withAlpha(colors.primary[500], 'soft')
-                                    : colors.background.tertiary,
-                              },
-                            ]}
-                            onPress={() => setBanDuration(duration)}
-                          >
-                            <Text
-                              style={[
-                                styles.reasonText,
-                                { color: colors.text.primary },
-                              ]}
-                            >
-                              {content('moderation.banOrNot', duration)}
-                            </Text>
-                          </TouchableOpacity>
-                        ),
-                      )}
-                    </View>
+                    value={details}
+                    onChangeText={setDetails}
+                    multiline
+                    placeholder={content('common.additionalDetailsOptional')}
+                    placeholderTextColor={colors.text.tertiary}
+                  />
+                  {enableModerationActions ? (
+                    <ModerationOptions
+                      removeAndResolve={removeAndResolve}
+                      banDuration={banDuration}
+                      onToggleRemove={() =>
+                        setRemoveAndResolve((prev) => !prev)
+                      }
+                      onBanDuration={setBanDuration}
+                    />
                   ) : null}
-                </View>
-              ) : null}
+                </ScrollView>
+              </View>
 
               <View style={styles.actions}>
                 <TouchableOpacity

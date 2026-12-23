@@ -16,13 +16,15 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.lg,
     borderWidth: 1,
     padding: Sizes.spacing.lg,
+    maxHeight: '90%',
   },
   containerWide: {
     width: '100%',
     maxWidth: 640,
-    maxHeight: '90%',
     alignSelf: 'center',
   },
+  body: { flexShrink: 1, minHeight: 0 },
+  bodyScroll: { flexGrow: 0, flexShrink: 1 },
   title: {
     ...Typography.title.md,
     marginBottom: Sizes.spacing.xs,

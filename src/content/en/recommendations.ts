@@ -10,7 +10,7 @@ const recommendations = {
   doctorOverridesAppearHere:
     'Doctor overrides and manual drafts will appear here.',
   approvalIsBlocked:
-    'Approval is blocked by warning state. Use override or escalation.',
+    'A warning blocks approval. Override the recommendation or set the case status to Escalated.',
   finalRecommendation: 'Final recommendation',
   overrideMustIncludeAtLeastOneChange:
     'Override must include at least one meaningful change.',

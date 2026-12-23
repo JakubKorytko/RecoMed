@@ -135,6 +135,7 @@ function ModerationScreen() {
       ) : (
         <ScrollView
           style={styles.scrollView}
+          showsVerticalScrollIndicator
           contentContainerStyle={[
             styles.scrollContent,
             isWide ? styles.scrollContentWide : null,

@@ -10,7 +10,7 @@ const recommendations = {
   doctorOverridesAppearHere:
     'Nadpisane wersje lekarza i ręcznie stworzone wersje pojawią się tutaj.',
   approvalIsBlocked:
-    'Ocena jest zablokowana ze względu na błędy. Użyj zatwierdzenia lub eskalacji.',
+    'Ostrzeżenie blokuje zatwierdzenie. Nadpisz rekomendację albo ustaw status przypadku na Eskalowany.',
   finalRecommendation: 'Końcowe zalecenie',
   overrideMustIncludeAtLeastOneChange:
     'Nadpisanie musi zawierać przynajmniej jedną istotną zmianę.',

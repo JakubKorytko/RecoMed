@@ -70,6 +70,8 @@ function OpenReportsContent({
               const resolutionReason = reasonByReport[report.id] ?? '';
               const resolutionCategory = categoryByReport[report.id] ?? '';
               const isBusy = busyReportId === report.id;
+              const isReasonTooShort =
+                resolutionReason.trim().length < values.minReasonLength;
               return (
                 <Card key={report.id} style={styles.card}>
                   <Text
@@ -103,18 +105,24 @@ function OpenReportsContent({
                     <Button
                       title={content('moderation.removeContent')}
                       variant="outline"
-                      style={{
-                        borderColor: colors.error,
-                        backgroundColor: withAlpha(colors.error, 'subtle'),
-                      }}
-                      textStyle={{ color: colors.error }}
+                      style={
+                        isReasonTooShort
+                          ? undefined
+                          : {
+                              borderColor: colors.error,
+                              backgroundColor: withAlpha(
+                                colors.error,
+                                'subtle',
+                              ),
+                            }
+                      }
+                      textStyle={
+                        isReasonTooShort ? undefined : { color: colors.error }
+                      }
                       onPress={() => {
                         void resolveReport(report.id, 'removed');
                       }}
-                      disabled={
-                        resolutionReason.trim().length <
-                          values.minReasonLength || isBusy
-                      }
+                      disabled={isReasonTooShort || isBusy}
                       loading={isBusy}
                     />
                     <Button
@@ -123,10 +131,7 @@ function OpenReportsContent({
                       onPress={() => {
                         void resolveReport(report.id, 'rejected');
                       }}
-                      disabled={
-                        resolutionReason.trim().length <
-                          values.minReasonLength || isBusy
-                      }
+                      disabled={isReasonTooShort || isBusy}
                     />
                   </View>
                   {canBan && report.targetAuthorId ? (

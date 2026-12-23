@@ -122,7 +122,7 @@ function Recommendation(props: RecommendationProps) {
         </View>
       ) : null}
       {canApprove && approvalBlockedByWarning && !isAdmin ? (
-        <Text style={[styles.meta, { color: colors.error }]}>
+        <Text style={[styles.meta, styles.blocked, { color: colors.error }]}>
           {content('recommendations.approvalIsBlocked')}
         </Text>
       ) : null}

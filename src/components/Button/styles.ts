@@ -77,9 +77,11 @@ const getVariantStyles = ({
     case 'primary':
       return {
         container: {
-          backgroundColor: disabled ? colors.primary[800] : colors.primary[500],
+          backgroundColor: disabled
+            ? colors.background.tertiary
+            : colors.primary[500],
         },
-        text: { color: '#FFFFFF' },
+        text: { color: disabled ? colors.text.tertiary : '#FFFFFF' },
       };
     case 'secondary':
       return {
