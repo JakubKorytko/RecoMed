@@ -5,7 +5,8 @@ import { useAppRouter } from '@navigation';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Header from '@components/Header';
-import ImageViewerModal from '#app/CaseDetail/ImageViewerModal';
+import ImageViewerModal from '@components/ImageViewerModal';
+import toViewedImage from '#app/CaseDetail/toViewedImage';
 import ReportModal from '@components/ReportModal';
 import CaseNotFound from '#app/Cases/CaseNotFound';
 import CaseDetailCompact from '#app/CaseDetail/Compact';
@@ -33,7 +34,7 @@ function CaseDetailScreen() {
   const { id } = useLocalSearchParams<URLParamsWithID>();
   const router = useAppRouter();
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, contentGroup } = useContent();
   const { isWide } = useResponsiveLayout();
   const { showModal } = useModal();
 
@@ -230,8 +231,10 @@ function CaseDetailScreen() {
         )}
 
         <ImageViewerModal
-          visible={selectedImage !== null}
-          image={selectedImage}
+          image={toViewedImage(
+            selectedImage,
+            contentGroup('cases.imageTypeLabels'),
+          )}
           onClose={() => setSelectedImage(null)}
         />
         <ReportModal

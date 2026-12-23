@@ -59,6 +59,7 @@ const common = {
   removePhoto: 'Usuń zdjęcie',
   uploading: 'Przesyłanie...',
   queued: 'W kolejce do przesłania',
+  download: 'Pobierz',
   dropImages: 'Upuść obrazy, aby je dodać',
   imagesOnly: 'Można tu przesłać tylko pliki graficzne.',
   uploadFailedTitle: 'Nie udało się przesłać',

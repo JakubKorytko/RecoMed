@@ -23,6 +23,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     zIndex: 10,
   },
+  download: {
+    position: 'absolute',
+    top: 50,
+    right: 76,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 10,
+  },
   image: {
     width: SCREEN_WIDTH,
     height: SCREEN_HEIGHT * 0.6,

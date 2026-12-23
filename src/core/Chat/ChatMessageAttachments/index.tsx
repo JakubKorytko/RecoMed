@@ -1,15 +1,19 @@
 import { Ionicons } from '@expo/vector-icons';
-import React from 'react';
-import { Image, Linking, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Image, Text, View } from 'react-native';
+import ImageViewerModal from '@components/ImageViewerModal';
 import Interactive from '@components/Interactive';
+import downloadFile from '@src/utils/downloadFile';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import { getAttachmentIcon } from '#app/Chat/helpers';
 import styles from './styles';
 import type { ChatMessageAttachmentsProps } from './types';
+import type { ViewedImage } from '@components/ImageViewerModal/types';
 
 function ChatMessageAttachments({ attachments }: ChatMessageAttachmentsProps) {
   const { colors } = useTheme();
+  const [viewed, setViewed] = useState<ViewedImage | null>(null);
 
   return (
     <View style={styles.list}>
@@ -17,7 +21,10 @@ function ChatMessageAttachments({ attachments }: ChatMessageAttachmentsProps) {
         <Interactive
           key={attachment.id}
           accessibilityLabel={attachment.name}
-          onPress={() => void Linking.openURL(attachment.url)}
+          onPress={() => {
+            if (attachment.type === 'image') setViewed(attachment);
+            else void downloadFile(attachment.url, attachment.name);
+          }}
         >
           {attachment.type === 'image' ? (
             <Image
@@ -47,6 +54,7 @@ function ChatMessageAttachments({ attachments }: ChatMessageAttachmentsProps) {
           )}
         </Interactive>
       ))}
+      <ImageViewerModal image={viewed} onClose={() => setViewed(null)} />
     </View>
   );
 }
