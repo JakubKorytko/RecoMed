@@ -6,6 +6,7 @@ import { callAPI } from '@api';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useSearchHandler from '#app/Drugs/useSearchHandler';
 import InteractionCheckerWide from './Wide';
+import useDrugDraft from './useDrugDraft';
 import InteractionCheckerCompact from './Compact';
 import buildSelectedDrugsForInteractionCheck from './buildSelectedDrugsForInteractionCheck';
 import type { APITypes } from '@api';
@@ -24,9 +25,7 @@ function InteractionCheckerPanel({
   const { content, contentGroup, language } = useContent();
   const { isWide } = useResponsiveLayout();
 
-  const [selectedDrugs, setSelectedDrugs] = useState<APITypes.Drugs.DrugInfo[]>(
-    [],
-  );
+  const [selectedDrugs, setSelectedDrugs] = useDrugDraft(isWide);
   const [checking, setChecking] = useState(false);
   const [interactions, setInteractions] = useState<
     APITypes.Drugs.InteractionResult[]
@@ -101,10 +100,13 @@ function InteractionCheckerPanel({
       return;
     }
     setSelectedDrugs((prev) => [...prev, drug]);
+    // An open category keeps its list, minus the drug just added.
     setSearchModel((model) => ({
       ...model,
       query: '',
-      results: [],
+      results: model.category
+        ? model.results.filter((result) => result.id !== drug.id)
+        : [],
     }));
     setHasChecked(false);
     setInteractions([]);

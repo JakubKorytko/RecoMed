@@ -111,7 +111,10 @@ function OpenReportsContent({
                       onPress={() => {
                         void resolveReport(report.id, 'removed');
                       }}
-                      disabled={!resolutionReason.trim() || isBusy}
+                      disabled={
+                        resolutionReason.trim().length <
+                          values.minReasonLength || isBusy
+                      }
                       loading={isBusy}
                     />
                     <Button
@@ -120,7 +123,10 @@ function OpenReportsContent({
                       onPress={() => {
                         void resolveReport(report.id, 'rejected');
                       }}
-                      disabled={!resolutionReason.trim() || isBusy}
+                      disabled={
+                        resolutionReason.trim().length <
+                          values.minReasonLength || isBusy
+                      }
                     />
                   </View>
                   {canBan && report.targetAuthorId ? (

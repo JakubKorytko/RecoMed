@@ -1,7 +1,6 @@
 import React, { createContext, useContext } from 'react';
-import { useGlobalSearchParams, usePathname } from 'expo-router';
+import { useGlobalSearchParams } from 'expo-router';
 import { useAppRouter } from '@navigation';
-import type { KeepFetchedDataOption } from '@api';
 import type {
   NotificationsDrawerContextValue,
   NotificationsDrawerProviderProps,
@@ -14,33 +13,11 @@ function NotificationsDrawerProvider({
   children,
 }: NotificationsDrawerProviderProps) {
   const router = useAppRouter();
-  const pathname = usePathname();
-  const params = useGlobalSearchParams();
-  const panel = params.panel;
-  const isOpen = panel === 'notifications';
+  const isOpen = useGlobalSearchParams().panel === 'notifications';
 
-  const replaceParams = (
-    nextParams: Record<string, string | string[]>,
-    keepFetchedData: KeepFetchedDataOption = true,
-  ) => {
-    router.replace(
-      // usePathname() is a plain string, typed routes only know the literal paths
-      { pathname, params: nextParams },
-      { keepFetchedData },
-    );
-  };
-
-  const open = () => {
-    replaceParams({
-      ...params,
-      panel: 'notifications',
-    });
-  };
-
-  const close = () => {
-    const { panel: _panel, ...rest } = params;
-    replaceParams(rest);
-  };
+  // Changing params in place keeps the screen under the drawer mounted.
+  const open = () => router.setParams({ panel: 'notifications' });
+  const close = () => router.setParams({ panel: undefined });
 
   const value: NotificationsDrawerContextValue = {
     isOpen,

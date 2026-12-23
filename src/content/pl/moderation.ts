@@ -48,7 +48,7 @@ const moderation = {
   reference: (url: string) => `Odnośnik: ${url}`,
   snapshot: (content: string) => `Zrzut: ${content}`,
   details: (details: string) => `Szczegóły: ${details}`,
-  removalReason: 'Powód usunięcia (wymagany)',
+  removalReason: 'Powód usunięcia (co najmniej 3 znaki)',
   category: 'Kategoria (opcjonalnie)',
   removeContent: 'Usuń zawartość',
   removeContentAfterReport: 'Usuń treść po zgłoszeniu',

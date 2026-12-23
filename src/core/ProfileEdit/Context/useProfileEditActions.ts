@@ -1,4 +1,4 @@
-import { APIStatus, callAPI, ImageUploader } from '@api';
+import { APISessionCache, APIStatus, callAPI, ImageUploader } from '@api';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -58,6 +58,8 @@ function useProfileEditActions({
       return;
     }
 
+    // Profile screens would otherwise mount with the values from before the save.
+    APISessionCache.invalidateSessionCache('user$getUserById');
     showModal({
       title: modals.profileUpdated,
       message: modals.profileUpdatedMessage,
@@ -124,7 +126,6 @@ function useProfileEditActions({
                       primary: true,
                       onPress: () => {
                         void refreshCurrentUser();
-                        router.back();
                       },
                     },
                   ],

@@ -13,7 +13,6 @@ import BasicInfoSection from '#app/ProfileEdit/BasicInfoSection';
 import ProfileEditLayout from '#app/ProfileEdit/Layout';
 import ProfessionalInfoSection from '#app/ProfileEdit/ProfessionalInfoSection';
 import ProfilePhoto from '#app/ProfileEdit/ProfilePhoto';
-import VerificationBanner from '#app/ProfileEdit/VerificationBanner';
 import { ProfileEditProvider } from '#app/ProfileEdit/Context';
 
 function CompleteProfileScreen() {
@@ -61,7 +60,6 @@ function CompleteProfileScreen() {
         <BasicInfoSection />
         <ProfessionalInfoSection />
         <AboutSection />
-        <VerificationBanner />
       </ProfileEditLayout>
     </ProfileEditProvider>
   );

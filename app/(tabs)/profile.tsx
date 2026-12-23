@@ -7,7 +7,7 @@ import Colors from '@src/theme/colors';
 import { useModal } from '@src/context/ModalContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useDataBank } from '@src/context/DataBankContext';
-import { useAPI, callAPI, APIStatus } from '@api';
+import { useAPI, useRevalidateOnFocus, callAPI, APIStatus } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import ProfileWide from '#app/Profile/Wide';
 import ProfileCompact from '#app/Profile/Compact';
@@ -16,19 +16,23 @@ import { createSignOutModal } from '#app/Profile/Modals/helpers';
 import type { Language } from '@src/content/types';
 import type { ProfileScreenData } from '#app/Profile/types';
 
+const PROFILE_ROUTES = ['/profile', '/(tabs)/profile'] as const;
+
 function ProfileScreen() {
   const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
   const { isDarkMode, toggleDarkMode, colors } = useTheme();
   const { changeLanguage, content, language } = useContent();
   const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();
-  const { value: profileUser, status: profileUserStatus } = useAPI(
-    'user$getUserById',
-    {
-      userId: currentUser?.id.toString(),
-      weak: true,
-    },
-  );
+  const {
+    value: profileUser,
+    status: profileUserStatus,
+    revalidate: revalidateProfileUser,
+  } = useAPI('user$getUserById', {
+    userId: currentUser?.id.toString(),
+    weak: true,
+  });
+  useRevalidateOnFocus(PROFILE_ROUTES, revalidateProfileUser);
   const { showModal } = useModal();
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);

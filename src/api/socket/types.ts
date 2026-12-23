@@ -33,6 +33,10 @@ type NotificationSocketPayload = {
   unread_count: number;
 };
 
+type ConversationSocketPayload = {
+  type: 'conversation';
+};
+
 type MalformedSocketPayload = {
   type: 'malformed';
 };
@@ -43,6 +47,7 @@ type SocketPayload =
   | ConnectedSocketPayload
   | AckSocketPayload
   | NotificationSocketPayload
+  | ConversationSocketPayload
   | MalformedSocketPayload;
 
 type SocketPayloadTransformed = DjangoOriginalValue<SocketPayload>;

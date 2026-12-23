@@ -6,7 +6,10 @@ import { useTheme } from '@src/context/ThemeContext';
 import { scalePulse } from '@src/theme/animations';
 import type { LikeButtonProps } from './types';
 
-const HEART_POP = scalePulse({ peak: 1.45, peakAt: 40, durationMs: 350 });
+// Alternating two animations replays the pop without remounting, which duplicates the icon on web.
+const HEART_POPS = [1.45, 1.46].map((peak) =>
+  scalePulse({ peak, peakAt: 40, durationMs: 350 }),
+);
 
 /** Heart and count that pops on every press and slides the new count in. */
 function LikeButton({
@@ -32,7 +35,7 @@ function LikeButton({
         onPress();
       }}
     >
-      <Animated.View key={pressCount} style={pressCount > 0 ? HEART_POP : null}>
+      <Animated.View style={pressCount > 0 ? HEART_POPS[pressCount % 2] : null}>
         <Ionicons
           name={liked ? 'heart' : 'heart-outline'}
           size={iconSize}

@@ -56,7 +56,8 @@ const FormField = ({
         {label}
         {required && <Text style={styles.required}> *</Text>}
       </Text>
-      <Interactive pressedScale={1}>
+      {/* The wrapper only tracks hover, so Tab goes straight to the input. */}
+      <Interactive pressedScale={1} tabIndex={-1}>
         {({ hovered }) => (
           <AnimatedTextInput
             style={[

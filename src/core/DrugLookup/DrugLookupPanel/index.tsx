@@ -66,11 +66,10 @@ function DrugLookupPanel({
   };
 
   const handleDrugSelect = async (drug: APITypes.Drugs.DrugInfo) => {
-    setSearchModel((model) => ({
-      ...model,
-      query: '',
-      results: [],
-    }));
+    // An open category keeps its list for the next pick.
+    setSearchModel((model) =>
+      model.category ? model : { ...model, query: '', results: [] },
+    );
     await persistRecentSearch(drug.name);
 
     const externalId = drug.setId || drug.externalId?.trim();

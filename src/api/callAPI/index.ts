@@ -8,7 +8,7 @@ import AuthSession from '@api/helpers/authSession';
 import Storage from '@src/Storage';
 import isDeployedEnvironment from '@src/utils/deployment';
 import Unauthorized from '@api/authUnauthorized';
-import { buildCallAPIKey, dedupeCallAPI } from './dedupe';
+import { buildCallAPIKey, dedupeCallAPI, forgetDedupedCalls } from './dedupe';
 import type { Split } from 'type-fest';
 import type { API, APIMethods, Middleware } from '@api/types/internal.types';
 import type { APIResult, APIValue } from '@api/types/apiTypes';
@@ -201,6 +201,16 @@ const CALL_API_NO_DEDUPE = new Set<keyof APIMethods>([
   'user$createWebSocketTicket',
 ]);
 
+/** Toggles share an in-flight request only, so the next press after it is sent. */
+const TOGGLE_CALLS = new Set<keyof APIMethods>([
+  'cases$likeCase',
+  'cases$likeComment',
+  'discussions$likeDiscussion',
+  'discussions$likeReply',
+  'messages$muteNotifications',
+  'user$toggleFollow',
+]);
+
 const callAPI = async <const T extends keyof APIMethods>(
   api: T,
   params: Parameters<APIMethods[T]>[0],
@@ -215,6 +225,9 @@ const callAPI = async <const T extends keyof APIMethods>(
   const result = await dedupeCallAPI(dedupeKey, () =>
     executeCallAPI(api, params),
   );
+  if (TOGGLE_CALLS.has(api)) {
+    forgetDedupedCalls(api);
+  }
 
   if (result.status === APIStatus.success) {
     APISessionCache.setSessionCacheEntry(

@@ -57,6 +57,11 @@ function useHomeData(): HomeData {
 
   useOnChange([isWide], () => {
     if (!isWide) {
+      // A tool open beside the feed has its own screen on narrow layouts.
+      if (widePanel === 'interactionChecker') {
+        router.push('/tools/interaction-checker');
+      }
+      if (widePanel === 'drugLookup') router.push('/tools/drug-lookup');
       setWidePanel('feed');
     }
   });

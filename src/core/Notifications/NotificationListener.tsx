@@ -64,6 +64,12 @@ function NotificationListener() {
               return;
             }
 
+            // Muted chats change the list without raising a notification.
+            if (payload.type === 'conversation') {
+              emitConversationListChange();
+              return;
+            }
+
             if (payload.type === 'connected') {
               emitNotificationChange({ source: 'socket' });
               return;

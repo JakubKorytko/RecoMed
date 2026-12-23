@@ -13,6 +13,7 @@ type InteractiveProps = {
   hoverScale?: number;
   disabled?: boolean;
   accessibilityLabel?: string;
+  tabIndex?: 0 | -1;
 };
 
 export type { InteractiveProps, InteractiveState };

@@ -2,6 +2,7 @@ import { APIStatus, callAPI } from '@api';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
+import values from '@src/values';
 import type { SubmitReport } from '@components/ReportModal/types';
 import type { ReportTarget } from '#app/Moderation/shared.types';
 
@@ -20,6 +21,8 @@ function useSubmitReport(reportTarget: ReportTarget) {
         details,
       },
     });
+    const moderationReason =
+      details.length < values.minReasonLength ? reason : details;
     if (
       createResult.status === APIStatus.success &&
       createResult.value &&
@@ -29,7 +32,7 @@ function useSubmitReport(reportTarget: ReportTarget) {
         params: { reportId: createResult.value.id.toString() },
         body: {
           action: 'removed',
-          reason: details || reason,
+          reason: moderationReason,
           category: 'moderation',
         },
       });
@@ -38,7 +41,7 @@ function useSubmitReport(reportTarget: ReportTarget) {
           params: { userId: reportTarget.targetAuthorId.toString() },
           body: {
             duration: options.banDuration,
-            reason: details || reason,
+            reason: moderationReason,
             category: 'moderation',
           },
         });

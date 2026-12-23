@@ -54,6 +54,8 @@ const values = {
   managerRoles: new Set(managerRoles),
   roles: [...managerRoles, 'moderator', 'support_staff'],
   themes: ['light', 'dark', 'system'],
+  /** The API refuses shorter moderation reasons. */
+  minReasonLength: 3,
   banDuration: ['1w', '2w', '1m', '3m', 'permanent'],
   reviewStates: [
     'in_review',

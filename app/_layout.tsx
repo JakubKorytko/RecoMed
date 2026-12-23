@@ -7,6 +7,7 @@ import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { StrictMode, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
+import Head from 'expo-router/head';
 import { APIStatus } from '@api';
 import ThemeProvider, { useTheme } from '@src/context/ThemeContext';
 import ModalProvider from '@src/context/ModalContext';
@@ -157,6 +158,9 @@ function RootLayoutContent() {
       edges={['top', 'left', 'right']}
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
+      <Head>
+        <title>{values.appName}</title>
+      </Head>
       <AuthGate />
       {isDemo() ? <DemoNotice /> : null}
       {values.env === 'development' ? <DevSettingsBanner /> : null}

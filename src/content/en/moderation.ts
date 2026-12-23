@@ -47,7 +47,7 @@ const moderation = {
   reference: (url: string) => `Reference: ${url}`,
   snapshot: (content: string) => `Snapshot: ${content}`,
   details: (details: string) => `Details: ${details}`,
-  removalReason: 'Removal reason (required)',
+  removalReason: 'Removal reason (at least 3 characters)',
   category: 'Category (optional)',
   removeContent: 'Remove Content',
   removeContentAfterReport: 'Remove content after report',

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { APIStatus, callAPI, useAPI } from '@api';
+import values from '@src/values';
 import OpenReportsContent from './Content';
 import type { APITypes } from '@api';
 import type { BanDuration } from '#app/Moderation/shared.types';
@@ -36,7 +37,7 @@ function OpenReports({
   ) => {
     const reason = (reasonByReport[reportId] ?? '').trim();
     const category = (categoryByReport[reportId] ?? '').trim();
-    if (!reason || busyReportId !== null) return;
+    if (reason.length < values.minReasonLength || busyReportId !== null) return;
     setBusyReportId(reportId);
     const result = await callAPI('reports$resolveReport', {
       params: { reportId: reportId.toString() },
@@ -52,7 +53,13 @@ function OpenReports({
       const targetAuthorId = queue.find(
         (item) => item.id === reportId,
       )?.targetAuthorId;
-      if (canBan && banDuration && targetAuthorId && busyBanTargetId === null) {
+      if (
+        action === 'removed' &&
+        canBan &&
+        banDuration &&
+        targetAuthorId &&
+        busyBanTargetId === null
+      ) {
         await banUser(targetAuthorId, banDuration, {
           reason,
           category: category || 'moderation',
