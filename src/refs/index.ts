@@ -83,6 +83,8 @@ const refs = {
       'recommendationApproved',
       'reportCreated',
       'ai.export_ready',
+      'followedCase',
+      'followedDiscussion',
     ),
   },
   feed: {

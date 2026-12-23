@@ -25,6 +25,8 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
     recommendationApproved: { icon: 'checkmark-circle', color: colors.success },
     reportCreated: { icon: 'alert-circle', color: colors.error },
     'ai.export_ready': { icon: 'sparkles', color: colors.info },
+    followedCase: { icon: 'folder', color: colors.primary[500] },
+    followedDiscussion: { icon: 'people', color: colors.secondary[500] },
   };
 
   const config = notificationConfig[notification.type];
