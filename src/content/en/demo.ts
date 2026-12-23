@@ -17,6 +17,7 @@ const demo = {
   codeMismatch: 'That is not the code.',
   codeConfirm: 'Confirm',
   codeShowAgain: 'Show the code again',
+  getApp: 'Want the app? Build it from the repo',
   codeSaved: 'I saved it',
   enterCode: 'Enter your recovery code',
   recoveryCode: 'Recovery code',

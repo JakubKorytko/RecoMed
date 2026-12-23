@@ -10,7 +10,7 @@ Pairs with the **RecoMedAPI** backend (Django REST + WebSockets, separate reposi
 
 | | |
 |---|---|
-| **Framework** | Expo ~54, React 19, React Native 0.81, TypeScript |
+| **Framework** | Expo 57, React 19, React Native, TypeScript |
 | **Navigation** | Expo Router (file-based routes in `app/`) |
 | **API** | REST via `src/api` (`useAPI` / `callAPI`) + WebSockets for chat & notifications |
 | **Auth** | DRF token stored securely; `AuthGate` + profile completion flow |
@@ -52,6 +52,37 @@ Full backend wiring: **[docs/connecting-to-backend.md](docs/connecting-to-backen
 | `npm run ts-check` | TypeScript (`tsc --noEmit`) |
 
 Clear Metro cache if bundling acts up: `npx expo start -c`
+
+---
+
+## Build your own app
+
+The public demo runs in the browser. To run RecoMed on your phone, build it from this repository against the demo API.
+
+```bash
+git clone https://github.com/JakubKorytko/RecoMed.git && cd RecoMed
+npm install
+cp .env.example .env
+```
+
+Set these two values in `.env`:
+
+```bash
+EXPO_PUBLIC_API_BASE_URL=https://<demo-domain>/api
+EXPO_PUBLIC_DEMO=true
+```
+
+**Quickest, with Expo Go:** install Expo Go (SDK 57) on the phone, run `npx expo start` and scan the QR code. The phone and the computer must be on the same network.
+
+**Standalone app:** needs the native toolchain of the platform.
+
+```bash
+# Android: Android Studio with an SDK and a connected device or emulator
+npx expo run:android --variant release
+
+# iOS: macOS with Xcode; a physical iPhone also needs a signing team
+npx expo run:ios --configuration Release
+```
 
 ---
 

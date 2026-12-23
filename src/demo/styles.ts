@@ -4,6 +4,7 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
+  getApp: { paddingHorizontal: 16, marginVertical: 12 },
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.6)',

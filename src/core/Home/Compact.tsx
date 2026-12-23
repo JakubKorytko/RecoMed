@@ -1,5 +1,6 @@
 import React from 'react';
 import { RefreshControl } from 'react-native';
+import GetAppBanner from '@src/demo/GetAppBanner';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import ApiStatusGroup from '@components/ApiStatusGroup';
@@ -95,6 +96,8 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
             }}
           />
         )}
+
+        <GetAppBanner />
 
         <ApiStatusView
           onRetry={retry}

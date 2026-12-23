@@ -1,4 +1,5 @@
 import { RefreshControl, View } from 'react-native';
+import GetAppBanner from '@src/demo/GetAppBanner';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import ApiStatusGroup from '@components/ApiStatusGroup';
@@ -190,6 +191,8 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
                 />
               </View>
             ) : null}
+
+            <GetAppBanner />
           </View>
 
           <View style={styles.secondaryColumn}>{wideRightContent}</View>

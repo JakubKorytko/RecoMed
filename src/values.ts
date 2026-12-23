@@ -32,6 +32,7 @@ const values = {
     phone: '911',
   },
   apiUrl: resolveApiUrl(),
+  repositoryUrl: 'https://github.com/JakubKorytko/RecoMed',
   env: process.env.EXPO_PUBLIC_ENV || process.env.ENV || 'development',
   teamMembers: [
     { name: 'Jakub Korytko', role: 'Application developer', avatar: null },
