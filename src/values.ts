@@ -8,6 +8,7 @@ const values = {
   appName: 'RecoMed',
   version: '0.1.0',
   copyrightYear: 2026,
+  copyrightSign: '\u00a9',
   languages: {
     [refs.language.en]: 'English',
     [refs.language.pl]: 'Polski',

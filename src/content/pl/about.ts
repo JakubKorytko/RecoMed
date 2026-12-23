@@ -62,7 +62,7 @@ const about = {
   },
   footer: {
     madeWith: 'Stworzone z ❤️ dla pracowników ochrony zdrowia',
-    copyright: `\u00a9 ${values.copyrightYear} ${values.appName} Wszelkie prawa zastrzeżone.`, // Standardowa formuła prawna
+    copyright: `${values.copyrightSign} ${values.copyrightYear} ${values.appName} Wszelkie prawa zastrzeżone.`, // Standardowa formuła prawna
   },
 } as const;
 

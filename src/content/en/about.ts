@@ -58,7 +58,7 @@ const about = {
   },
   footer: {
     madeWith: 'Made with ❤️ for healthcare professionals',
-    copyright: `\u00a9 ${values.copyrightYear} ${values.appName} All rights reserved.`,
+    copyright: `${values.copyrightSign} ${values.copyrightYear} ${values.appName} All rights reserved.`,
   },
 } as const;
 
