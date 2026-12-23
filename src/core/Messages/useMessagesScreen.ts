@@ -110,7 +110,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
   const openConversation = (conversationId: string) => {
     if (isWide) {
       replaceMessagesParams(
-        { chatId: conversationId },
+        { chatId: conversationId, compose: undefined },
         { keepFetchedData: MESSAGES_TAB_KEEP_FETCHED_DATA },
       );
       return;

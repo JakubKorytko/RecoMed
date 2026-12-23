@@ -16,6 +16,11 @@ const mapStatusForError = <const T extends keyof APIMethods>(
     return result.status;
   }
 
+  // Signed out, a view has nothing to report while the app moves to the login screen.
+  if (result.error === 'Authentication required') {
+    return APIStatus.idle;
+  }
+
   const code = getErrorCode(result.error);
 
   if (code === 'account_banned' && api === 'user$getUserById') {

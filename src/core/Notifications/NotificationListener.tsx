@@ -3,7 +3,19 @@ import { APIStatus, SocketUtils, AuthSession } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import { buildAuthenticatedWebSocketUrl } from '#app/WebSocket/auth';
 import { emitConversationListChange } from '#app/Chat/events';
+import { isChatOpen } from '#app/Chat/openChats';
 import { emitNotificationChange } from './events';
+
+// Counting a message before its open chat reads it would flash the badge.
+function emitUnlessShown(type: string, relatedId: unknown) {
+  const isMessage = type === 'newMessage';
+  if (!isMessage || !isChatOpen(String(relatedId))) {
+    emitNotificationChange({ source: 'socket' });
+  }
+  if (isMessage) {
+    emitConversationListChange();
+  }
+}
 
 function NotificationListener() {
   const { currentUser, currentUserStatus } = useDataBank();
@@ -47,10 +59,8 @@ function NotificationListener() {
 
             if (payload.type === 'notification') {
               console.log('New notification', payload.notification);
-              emitNotificationChange({ source: 'socket' });
-              if (payload.notification.type === 'newMessage') {
-                emitConversationListChange();
-              }
+              const { type, relatedId } = payload.notification;
+              emitUnlessShown(type, relatedId);
               return;
             }
 

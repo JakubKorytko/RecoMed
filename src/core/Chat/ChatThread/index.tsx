@@ -15,6 +15,7 @@ import ChatMessages from '#app/Chat/ChatMessages';
 import { emitConversationListChange } from '#app/Chat/events';
 import useChatActions from '#app/Chat/useChatActions';
 import useChatSocket from '#app/Chat/useChatSocket';
+import { registerOpenChat } from '#app/Chat/openChats';
 import useChatThreadResources from '#app/Chat/ChatThread/useChatThreadResources';
 import styles from '#app/Chat/ChatScreen/styles';
 import type { ChatThreadProps } from '#app/Chat/ChatThread/types';
@@ -94,10 +95,20 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
         });
       } catch (error) {
         lastReadMarkerRef.current = null;
+        // The socket listener skipped this chat's refresh, so the count is fetched here.
+        emitNotificationChange({ source: 'chat' });
         console.error('Error marking conversation as read:', error);
       }
     })();
   }, [conversation?.id, conversationId, lastIncomingId, setConversation]);
+
+  const openChatId = isChatSocketConnected
+    ? conversation?.id.toString()
+    : undefined;
+  useEffect(() => {
+    if (!openChatId) return undefined;
+    return registerOpenChat(openChatId);
+  }, [openChatId]);
 
   const handleSend = (
     tempMessage: APITypes.Messages.Message,

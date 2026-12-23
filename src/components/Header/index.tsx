@@ -47,7 +47,7 @@ const Header = ({
   const {
     value: unreadCount,
     status: unreadCountStatus,
-    refresh: refreshUnreadCount,
+    revalidate: revalidateUnreadCount,
   } = useAPI('notifications$getUnreadCount', {
     placeholder: 0,
     weak: true,
@@ -68,9 +68,9 @@ const Header = ({
     }
 
     return subscribeToNotificationChanges(() => {
-      void refreshUnreadCount();
+      void revalidateUnreadCount();
     });
-  }, [refreshUnreadCount, showNotifications]);
+  }, [revalidateUnreadCount, showNotifications]);
   const allRightActions = (rightAction ? [rightAction] : rightActions)
     .filter((action) => action.icon !== 'notifications-outline')
     .slice();
