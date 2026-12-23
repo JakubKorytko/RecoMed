@@ -6,7 +6,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 
 // Written as an escape to keep the source ASCII.
-const BULLET = '\u2022';
+const BULLET = '-';
 
 function GuidanceCard() {
   const { colors } = useTheme();

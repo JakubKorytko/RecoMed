@@ -14,7 +14,7 @@ function DrugDetail({ drug, onClose }: DrugDetailProps) {
   const drugDetail = contentGroup('drugLookup.drugDetail');
   const genericLine = [drug.genericName, drug.dosageForm]
     .filter(Boolean)
-    .join(' • ');
+    .join(' - ');
 
   return (
     <Card style={styles.card}>

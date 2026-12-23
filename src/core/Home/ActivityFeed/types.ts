@@ -6,7 +6,8 @@ type ActivityFeedProps = {
   onDiscussionPress: (
     discussion: APITypes.Discussions.DiscussionListItem,
   ) => void;
-  onSeeAll: () => void;
+  onSeeAllCases: () => void;
+  onSeeAllDiscussions: () => void;
   /** When false, empty-state CTA does not route to a new case. */
   canCreateCase?: boolean;
 };

@@ -12,7 +12,7 @@ const specialtyLabel = (specialization: string): string =>
 const specialtyLine = (
   specialization: string,
   detail: string,
-  separator = ' \u2022 ',
+  separator = ' - ',
 ): string =>
   [specialtyLabel(specialization), detail].filter(Boolean).join(separator);
 

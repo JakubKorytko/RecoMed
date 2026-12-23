@@ -60,7 +60,7 @@ const drugLookup = {
         `Dosage Form: ${drug.dosageForm}`,
         _,
         'Indications:',
-        ...drug.indications.map((i) => `• ${i}`),
+        ...drug.indications.map((i) => `- ${i}`),
         _,
         `Learn more on ${values.appName} app.`,
       ),
@@ -76,9 +76,9 @@ const drugLookup = {
       const interactionsList =
         drug.interactions.length > 0
           ? drug.interactions
-              .map((i) => `• ${i.drugName} (${i.severity}): ${i.description}`)
+              .map((i) => `- ${i.drugName} (${i.severity}): ${i.description}`)
               .join('\n')
-          : '• See drug interactions section';
+          : '- See drug interactions section';
 
       return squash(
         `GENERIC NAME: ${drug.genericName}`,
@@ -88,18 +88,18 @@ const drugLookup = {
         `MANUFACTURER: ${drug.manufacturer}`,
         _,
         'INDICATIONS AND USAGE:',
-        ...drug.indications.map((i) => `• ${i}`),
+        ...drug.indications.map((i) => `- ${i}`),
         _,
         'CONTRAINDICATIONS:',
-        ...drug.contraindications.map((c) => `• ${c}`),
+        ...drug.contraindications.map((c) => `- ${c}`),
         _,
         'WARNINGS AND PRECAUTIONS:',
-        '• Monitor patient closely during initial therapy',
-        '• Adjust dosage based on patient response',
-        '• Discontinue if adverse reactions occur',
+        '- Monitor patient closely during initial therapy',
+        '- Adjust dosage based on patient response',
+        '- Discontinue if adverse reactions occur',
         _,
         'ADVERSE REACTIONS:',
-        ...drug.sideEffects.map((s) => `• ${s}`),
+        ...drug.sideEffects.map((s) => `- ${s}`),
         _,
         'DRUG INTERACTIONS:',
         interactionsList,

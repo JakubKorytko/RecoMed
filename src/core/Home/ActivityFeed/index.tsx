@@ -19,7 +19,8 @@ function ActivityFeed({
   feed,
   onCasePress,
   onDiscussionPress,
-  onSeeAll,
+  onSeeAllCases,
+  onSeeAllDiscussions,
   canCreateCase = true,
 }: ActivityFeedProps) {
   const { colors } = useTheme();
@@ -31,20 +32,30 @@ function ActivityFeed({
     feedEntered = true;
   }, []);
 
-  return (
-    <View style={styles.section}>
-      <View style={styles.header}>
-        <Text style={[styles.title, { color: colors.text.primary }]}>
-          {content('home.activityFeed')}
-        </Text>
-        <TouchableOpacity onPress={onSeeAll}>
-          <Text style={[styles.seeAll, { color: colors.primary[500] }]}>
-            {content('home.seeAll')}
-          </Text>
-        </TouchableOpacity>
-      </View>
+  const enteringFor = (index: number) =>
+    playEntering && index < ENTERING_CARDS
+      ? FadeInDown.delay(index * ENTERING_STEP_MS).duration(320)
+      : undefined;
 
-      {feed.length === 0 ? (
+  const cases = feed.filter((item) => item.type === 'case');
+  const discussions = feed.filter((item) => item.type === 'discussion');
+
+  const header = (title: string, onPress: () => void) => (
+    <View style={styles.header}>
+      <Text style={[styles.title, { color: colors.text.primary }]}>
+        {title}
+      </Text>
+      <TouchableOpacity onPress={onPress}>
+        <Text style={[styles.seeAll, { color: colors.primary[500] }]}>
+          {content('home.seeAll')}
+        </Text>
+      </TouchableOpacity>
+    </View>
+  );
+
+  if (feed.length === 0) {
+    return (
+      <View style={styles.section}>
         <EmptyState
           icon="newspaper-outline"
           title={content('home.noActivityFound')}
@@ -54,34 +65,34 @@ function ActivityFeed({
           }
           onAction={canCreateCase ? () => router.push('/case/new') : undefined}
         />
-      ) : (
-        feed.map((item, index) => {
-          const entering =
-            playEntering && index < ENTERING_CARDS
-              ? FadeInDown.delay(index * ENTERING_STEP_MS).duration(320)
-              : undefined;
-          if (item.type === 'case') {
-            return (
-              <Animated.View key={`case-${item.id}`} entering={entering}>
-                <CaseCard
-                  caseData={item.data}
-                  onPress={() => onCasePress(item.data)}
-                />
-              </Animated.View>
-            );
-          } else if (item.type === 'discussion') {
-            return (
-              <Animated.View key={`discussion-${item.id}`} entering={entering}>
-                <DiscussionCard
-                  discussion={item.data}
-                  onPress={() => onDiscussionPress(item.data)}
-                />
-              </Animated.View>
-            );
-          }
-          return null;
-        })
-      )}
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.section}>
+      {cases.length > 0 && header(content('home.cases'), onSeeAllCases)}
+      {cases.map((item, index) => (
+        <Animated.View key={`case-${item.id}`} entering={enteringFor(index)}>
+          <CaseCard
+            caseData={item.data}
+            onPress={() => onCasePress(item.data)}
+          />
+        </Animated.View>
+      ))}
+      {discussions.length > 0 &&
+        header(content('home.discussions'), onSeeAllDiscussions)}
+      {discussions.map((item, index) => (
+        <Animated.View
+          key={`discussion-${item.id}`}
+          entering={enteringFor(cases.length + index)}
+        >
+          <DiscussionCard
+            discussion={item.data}
+            onPress={() => onDiscussionPress(item.data)}
+          />
+        </Animated.View>
+      ))}
     </View>
   );
 }

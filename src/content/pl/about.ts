@@ -61,8 +61,8 @@ const about = {
     openSourceLicenses: 'Licencje open source',
   },
   footer: {
-    madeWith: 'Stworzone z ❤️ dla pracowników ochrony zdrowia',
-    copyright: `© ${values.copyrightYear} ${values.appName} Wszelkie prawa zastrzeżone.`, // Standardowa formuła prawna
+    madeWith: 'Stworzone z myślą o pracownikach ochrony zdrowia',
+    copyright: `(c) ${values.copyrightYear} ${values.appName} Wszelkie prawa zastrzeżone.`, // Standardowa formuła prawna
   },
 } as const;
 

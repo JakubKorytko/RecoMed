@@ -11,6 +11,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginTop: Sizes.spacing.sm,
     marginBottom: Sizes.spacing.md,
   },
   title: {

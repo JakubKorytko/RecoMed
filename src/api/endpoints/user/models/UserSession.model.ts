@@ -1,6 +1,6 @@
 import type { Specialization, UserRole } from './types';
 
-/** GET /users/current/ — session bootstrap (DataBank, AuthGate). */
+/** GET /users/current/ - session bootstrap (DataBank, AuthGate). */
 interface UserSession {
   id: number;
   username?: string;

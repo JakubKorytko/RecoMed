@@ -43,7 +43,7 @@ function ComplianceSection() {
         >
           <View style={styles.textBlock}>
             <Text style={[styles.label, { color: colors.text.primary }]}>
-              {labels.isDeidentifiedLabel}
+              {labels.isDeidentifiedLabel} *
             </Text>
             <Text
               style={[styles.description, { color: colors.text.secondary }]}

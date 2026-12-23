@@ -67,7 +67,7 @@ function RevisionHistoryModal({
                   style={[styles.card, { borderColor: colors.border.default }]}
                 >
                   <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                    {entry.editor?.name ?? content('common.unknown')} •{' '}
+                    {entry.editor?.name ?? content('common.unknown')} -{' '}
                     {formatDateAndTime(entry.createdAt, 'date', locale)}
                   </Text>
                   <Text style={[styles.label, { color: colors.text.primary }]}>
@@ -76,7 +76,7 @@ function RevisionHistoryModal({
                   <Text
                     style={[styles.value, { color: colors.text.secondary }]}
                   >
-                    {entry.beforeValue || '—'}
+                    {entry.beforeValue || '-'}
                   </Text>
                   <Text style={[styles.label, { color: colors.text.primary }]}>
                     {entry.afterLabel}
@@ -84,7 +84,7 @@ function RevisionHistoryModal({
                   <Text
                     style={[styles.value, { color: colors.text.secondary }]}
                   >
-                    {entry.afterValue || '—'}
+                    {entry.afterValue || '-'}
                   </Text>
                 </View>
               ))

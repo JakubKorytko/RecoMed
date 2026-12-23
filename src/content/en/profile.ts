@@ -41,10 +41,11 @@ const profile = {
     privacyPolicy: 'Privacy Policy',
     aboutRecoMed: `About ${values.appName}`,
     signOut: 'Sign Out',
+    confirmSignOut: 'Click here to confirm sign out',
   },
-  verified: 'Verified ✓',
+  verified: 'Verified',
   version: `v${values.version}`,
-  footer: `${values.appName} © ${values.copyrightYear} • Clinician Collaboration Platform`,
+  footer: `${values.appName} (c) ${values.copyrightYear} - Clinician Collaboration Platform`,
   modals: {
     notificationsEnabled: 'Notifications Enabled',
     notificationsEnabledMessage:
@@ -58,10 +59,7 @@ const profile = {
     languageUpdated: 'Language Updated',
     languageUpdatedMessage: (lang: string) =>
       `Language has been set to ${lang}.`,
-    signedOut: 'Signed Out',
-    signedOutMessage: 'You have been signed out successfully.',
     signOut: 'Sign Out',
-    signOutMessage: 'Are you sure you want to sign out?',
   },
   languageSelection: {
     selectLanguage: 'Select Language',

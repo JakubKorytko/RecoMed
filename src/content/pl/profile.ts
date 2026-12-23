@@ -45,10 +45,11 @@ const profile = {
     privacyPolicy: 'Polityka prywatności',
     aboutRecoMed: `O ${values.appName}`,
     signOut: 'Wyloguj',
+    confirmSignOut: 'Kliknij ponownie, aby się wylogować',
   },
-  verified: 'Zweryfikowany ✓',
+  verified: 'Zweryfikowany',
   version: `v${values.version}`,
-  footer: `${values.appName} © ${values.copyrightYear} • Platforma współpracy klinicznej`,
+  footer: `${values.appName} (c) ${values.copyrightYear} - Platforma współpracy klinicznej`,
   modals: {
     notificationsEnabled: 'Powiadomienia włączone',
     notificationsEnabledMessage:
@@ -62,10 +63,7 @@ const profile = {
     languageUpdated: 'Język zaktualizowany',
     languageUpdatedMessage: (lang: string) =>
       `Język został ustawiony na ${lang}.`,
-    signedOut: 'Wylogowano',
-    signedOutMessage: 'Zostałeś pomyślnie wylogowany.',
     signOut: 'Wyloguj się',
-    signOutMessage: 'Czy na pewno chcesz się wylogować?',
   },
   languageSelection: {
     selectLanguage: 'Wybierz język',

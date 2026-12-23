@@ -22,11 +22,11 @@ const parseBooleanFlag = (value: unknown, defaultValue = false) => {
   return defaultValue;
 };
 
-/** Staging/production: hide self-service registration (unset → enabled in local dev). */
+/** Staging/production: hide self-service registration (unset -> enabled in local dev). */
 const isRegistrationEnabled = () =>
   parseBooleanFlag(process.env.EXPO_PUBLIC_REGISTRATION_ENABLED, true);
 
-/** Staging/production: hide forgot-password on login (unset → enabled in local dev). */
+/** Staging/production: hide forgot-password on login (unset -> enabled in local dev). */
 const isPasswordResetEnabled = () =>
   parseBooleanFlag(process.env.EXPO_PUBLIC_PASSWORD_RESET_ENABLED, true);
 

@@ -21,6 +21,7 @@ function ProfileMenuCompact({
   onDarkModeToggle,
   onLanguageSelect,
   onSignOut,
+  signOutArmed,
   showFooter = true,
 }: ProfileMenuProps) {
   const router = useAppRouter();
@@ -145,7 +146,9 @@ function ProfileMenuCompact({
         <Card style={styles.card}>
           <MenuItem
             icon="log-out-outline"
-            label={menuLabels.signOut}
+            label={
+              signOutArmed ? menuLabels.confirmSignOut : menuLabels.signOut
+            }
             onPress={onSignOut}
             showArrow={false}
             color={colors.error}

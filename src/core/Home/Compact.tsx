@@ -109,7 +109,8 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
             )}
             onCasePress={feed.onCasePress}
             onDiscussionPress={feed.onDiscussionPress}
-            onSeeAll={actions.openCommunity}
+            onSeeAllCases={actions.openCases}
+            onSeeAllDiscussions={actions.openCommunity}
             canCreateCase={user.canCreateCase}
           />
         </ApiStatusView>

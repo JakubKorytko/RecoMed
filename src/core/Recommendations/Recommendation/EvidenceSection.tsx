@@ -78,10 +78,10 @@ function RecommendationEvidenceSection({
         ? sourceTypes[sourceType as keyof typeof sourceTypes]
         : sourceType || 'Source';
     const sourceQuality = source.evidenceQuality
-      ? ` • ${String(source.evidenceQuality)}`
+      ? ` - ${String(source.evidenceQuality)}`
       : '';
     const timestamp = source.sourceTimestamp
-      ? ` • ${String(source.sourceTimestamp)}`
+      ? ` - ${String(source.sourceTimestamp)}`
       : '';
 
     return (
@@ -197,7 +197,7 @@ function RecommendationEvidenceSection({
                     { color: colors.text.secondary },
                   ]}
                 >
-                  {`${content('cases.modelMetaTitle')}: ${modelMetaLines.join(' • ')}`}
+                  {`${content('cases.modelMetaTitle')}: ${modelMetaLines.join(' - ')}`}
                 </Text>
               ) : null}
               {provenanceLines.length > 0 ? (
@@ -207,7 +207,7 @@ function RecommendationEvidenceSection({
                     { color: colors.text.secondary },
                   ]}
                 >
-                  {provenanceLines.join(' • ')}
+                  {provenanceLines.join(' - ')}
                 </Text>
               ) : null}
             </View>

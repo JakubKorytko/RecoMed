@@ -25,6 +25,7 @@ type HomeData = {
   actions: {
     openDrugLookup: () => void;
     openCommunity: () => void;
+    openCases: () => void;
     goToNewCase: () => void;
     goToNewDiscussion: () => void;
   };

@@ -30,7 +30,7 @@ const layoutStyles = StyleSheet.create({
   contentWide: {
     maxWidth: 760,
   },
-  /** Flex child in a row/scroll pane — allows shrink + full-width wrap. */
+  /** Flex child in a row/scroll pane - allows shrink + full-width wrap. */
   constrainedBlock: {
     alignSelf: 'stretch',
     minWidth: 0,

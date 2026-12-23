@@ -7,6 +7,7 @@ type ProfileMenuProps = {
   onDarkModeToggle: () => void;
   onLanguageSelect: () => void;
   onSignOut: () => void;
+  signOutArmed?: boolean;
   isWideLayout?: boolean;
   showFooter?: boolean;
 };

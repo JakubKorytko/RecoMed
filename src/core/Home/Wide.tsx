@@ -95,7 +95,8 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
             )}
             onCasePress={feed.onCasePress}
             onDiscussionPress={feed.onDiscussionPress}
-            onSeeAll={actions.openCommunity}
+            onSeeAllCases={actions.openCases}
+            onSeeAllDiscussions={actions.openCommunity}
             canCreateCase={user.canCreateCase}
           />
         </ApiStatusView>

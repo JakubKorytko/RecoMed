@@ -152,7 +152,7 @@ function DrugLookupPanel({
           />
         </View>
 
-        {searchModel.searching && (
+        {searchModel.searching && !searchModel.category && (
           <View style={styles.loadingContainer}>
             <LoadingSpinner message={content('drugLookup.searching')} />
           </View>

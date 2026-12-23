@@ -109,6 +109,10 @@ function useHomeData(): HomeData {
     router.push('/tools/drug-lookup');
   };
 
+  const openCases = () => {
+    router.push('/(tabs)/cases');
+  };
+
   const openCommunity = () => {
     router.push('/(tabs)/community');
   };
@@ -150,7 +154,13 @@ function useHomeData(): HomeData {
       canCreateCase: userCanCreateCase,
     },
     wide: { panel: widePanel, setTool: setWideTool },
-    actions: { openDrugLookup, openCommunity, goToNewCase, goToNewDiscussion },
+    actions: {
+      openDrugLookup,
+      openCases,
+      openCommunity,
+      goToNewCase,
+      goToNewDiscussion,
+    },
   };
 }
 

@@ -151,7 +151,7 @@ function PhysicianCardFull({
       <View style={[styles.stats, { borderColor: colors.border.default }]}>
         <View style={styles.stat}>
           <Text style={[styles.statValue, { color: colors.text.primary }]}>
-            {stats?.casesContributed ?? '—'}
+            {stats?.casesContributed ?? '-'}
           </Text>
           <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
             {content('physician.cases')}
@@ -165,7 +165,7 @@ function PhysicianCardFull({
         />
         <View style={styles.stat}>
           <Text style={[styles.statValue, { color: colors.text.primary }]}>
-            {stats?.discussionsStarted ?? '—'}
+            {stats?.discussionsStarted ?? '-'}
           </Text>
           <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
             {content('physician.discussions')}

@@ -60,7 +60,7 @@ const drugLookup = {
         `Postać leku: ${drug.dosageForm}`,
         _,
         'Wskazania:',
-        ...drug.indications.map((i) => `• ${i}`),
+        ...drug.indications.map((i) => `- ${i}`),
         _,
         `Dowiedz się więcej w aplikacji ${values.appName}.`,
       ),
@@ -76,9 +76,9 @@ const drugLookup = {
       const interactionsList =
         drug.interactions.length > 0
           ? drug.interactions
-              .map((i) => `• ${i.drugName} (${i.severity}): ${i.description}`)
+              .map((i) => `- ${i.drugName} (${i.severity}): ${i.description}`)
               .join('\n')
-          : '• Zobacz sekcję interakcji leków';
+          : '- Zobacz sekcję interakcji leków';
       return squash(
         `NAZWA OGÓLNA: ${drug.genericName}`,
         _,
@@ -87,18 +87,18 @@ const drugLookup = {
         `PRODUCENT: ${drug.manufacturer}`,
         _,
         'WSKAZANIA I ZASTOSOWANIE:',
-        ...drug.indications.map((i) => `• ${i}`),
+        ...drug.indications.map((i) => `- ${i}`),
         _,
         'PRZECIWWSKAZANIA:',
-        ...drug.contraindications.map((c) => `• ${c}`),
+        ...drug.contraindications.map((c) => `- ${c}`),
         _,
         'OSTRZEŻENIA I ŚRODKI OSTROŻNOŚCI:',
-        '• Monitoruj pacjenta uważnie podczas początkowego leczenia',
-        '• Dostosuj dawkę w zależności od reakcji pacjenta',
-        '• Przerwij, jeśli wystąpią działania niepożądane',
+        '- Monitoruj pacjenta uważnie podczas początkowego leczenia',
+        '- Dostosuj dawkę w zależności od reakcji pacjenta',
+        '- Przerwij, jeśli wystąpią działania niepożądane',
         _,
         'DZIAŁANIA NIEPOŻĄDANE:',
-        ...drug.sideEffects.map((s) => `• ${s}`),
+        ...drug.sideEffects.map((s) => `- ${s}`),
         _,
         'INTERAKCJE LEKÓW:',
         interactionsList,

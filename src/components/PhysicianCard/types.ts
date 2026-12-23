@@ -11,7 +11,7 @@ type PhysicianCardProps =
   | {
       variant?: 'default';
       physician: APITypes.User.UserProfile;
-      /** From GET /stats/user/:id/ — not embedded in profile payload. */
+      /** From GET /stats/user/:id/ - not embedded in profile payload. */
       stats?: APITypes.User.UserStats;
       onPress: () => void;
     };
