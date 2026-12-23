@@ -1,4 +1,4 @@
-import React, { createElement, useState } from 'react';
+import React, { createElement, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import styles, { zone } from './styles';
@@ -14,11 +14,20 @@ const isScrolledDown = (node: Element | null, zone: Element): boolean => {
   return node.scrollTop > 0 || isScrolledDown(node.parentElement, zone);
 };
 
+/** The browser's own pull to reload reads this from the page, not from an inner box. */
+const useNoBrowserReload = () => {
+  useEffect(() => {
+    document.documentElement.style.overscrollBehaviorY = 'contain';
+    document.body.style.overscrollBehaviorY = 'contain';
+  }, []);
+};
+
 /** react-native-web ignores `refreshControl`, so a downward touch drag is read here. */
 function PullToRefresh({ refreshControl, children }: PullToRefreshProps) {
   const { colors } = useTheme();
   const [start, setStart] = useState<number | null>(null);
   const [pull, setPull] = useState(0);
+  useNoBrowserReload();
 
   if (!refreshControl) return <>{children}</>;
   const { refreshing, onRefresh } = refreshControl.props;

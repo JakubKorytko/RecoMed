@@ -1,5 +1,5 @@
-import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useIsFocused, useLocalSearchParams } from 'expo-router';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { useAppRouter } from '@navigation';
 import { useAPI, useRevalidateOnFocus } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
@@ -55,16 +55,26 @@ function useHomeData(): HomeData {
 
   useRevalidateOnFocus(HOME_TAB_ROUTES, revalidateFeedData, revalidateStats);
 
+  const [leftPanel, setLeftPanel] = useState<HomeWidePanel | null>(null);
+  const isFocused = useIsFocused();
+
   useOnChange([isWide], () => {
-    if (!isWide) {
-      // A tool open beside the feed has its own screen on narrow layouts.
-      if (widePanel === 'interactionChecker') {
-        router.push('/tools/interaction-checker');
-      }
-      if (widePanel === 'drugLookup') router.push('/tools/drug-lookup');
-      setWidePanel('feed');
-    }
+    setLeftPanel(isWide ? null : widePanel);
+    if (!isWide) setWidePanel('feed');
   });
+
+  const openLeftPanel = useEffectEvent((panel: HomeWidePanel) => {
+    if (!isFocused) return;
+    if (panel === 'interactionChecker') {
+      router.push('/tools/interaction-checker');
+    }
+    if (panel === 'drugLookup') router.push('/tools/drug-lookup');
+  });
+
+  // A tool open beside the feed has its own screen on narrow layouts.
+  useEffect(() => {
+    if (leftPanel) openLeftPanel(leftPanel);
+  }, [leftPanel]);
 
   const toolValue = typeof tool === 'string' ? tool : tool?.[0];
   useOnChange([isWide, toolValue], () => {

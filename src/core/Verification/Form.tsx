@@ -24,7 +24,7 @@ function VerificationForm({
     institution: (editing && initial.institution) || '',
     credentials: (editing && initial.credentials) || '',
     licenseNumber: (editing && initial.licenseNumber) || '',
-    note: '',
+    note: (editing && initial.note) || '',
   });
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
 

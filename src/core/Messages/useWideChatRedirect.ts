@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useIsFocused } from 'expo-router';
 import { useAppRouter } from '@navigation';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import getConversationRoute from './getConversationRoute';
@@ -7,11 +8,12 @@ import getConversationRoute from './getConversationRoute';
 function useWideChatRedirect(chatId: string) {
   const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
+  const isFocused = useIsFocused();
 
   useEffect(() => {
-    if (!isWide) return;
+    if (!isWide || !isFocused) return;
     router.replace(getConversationRoute(chatId, true));
-  }, [chatId, isWide, router]);
+  }, [chatId, isFocused, isWide, router]);
 }
 
 export default useWideChatRedirect;

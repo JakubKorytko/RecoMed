@@ -2,7 +2,7 @@ import { useFonts } from 'expo-font';
 import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { StrictMode, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -158,9 +158,11 @@ function RootLayoutContent() {
       edges={['top', 'left', 'right']}
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
-      <Head>
-        <title>{values.appName}</title>
-      </Head>
+      {Platform.OS === 'web' ? (
+        <Head>
+          <title>{values.appName}</title>
+        </Head>
+      ) : null}
       <AuthGate />
       {isDemo() ? <DemoNotice /> : null}
       {values.env === 'development' ? <DevSettingsBanner /> : null}
