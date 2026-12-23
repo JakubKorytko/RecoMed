@@ -109,13 +109,8 @@ const profile = {
       profileUpdateFailed: 'Aktualizacja nieudana',
       profileUpdateFailedMessage:
         'Nie udało się zaktualizować profilu. Spróbuj ponownie.',
-      profileUpdated: 'Profil zaktualizowany',
-      profileUpdatedMessage: 'Twój profil został pomyślnie zaktualizowany.',
       changePhoto: 'Zmień zdjęcie',
       changePhotoMessage: 'Wybierz, jak chcesz zaktualizować swoje zdjęcie',
-      photoUpdated: 'Zdjęcie zaktualizowane',
-      photoUpdatedMessage:
-        'Twoje zdjęcie profilowe zostało pomyślnie zaktualizowane.',
       uploadMedicalLicense: 'Prześlij licencję medyczną',
       uploadBoardCertification: 'Prześlij certyfikat zarządu',
       uploadOtherDocument: 'Prześlij inny dokument',

@@ -15,12 +15,14 @@ function RegisterForm({
   username,
   email,
   password,
+  passwordConfirm,
   submitting,
   fieldErrors,
   formError,
   onUsernameChange,
   onEmailChange,
   onPasswordChange,
+  onPasswordConfirmChange,
   onSubmit,
 }: RegisterFormProps) {
   const { colors } = useTheme();
@@ -78,11 +80,22 @@ function RegisterForm({
         secureTextEntry
         autoComplete="new-password"
         textContentType="newPassword"
+        returnKeyType="next"
+        hint={content('login.passwordRules')}
+        error={fieldErrors.password}
+      />
+      <FormField
+        label={content('login.confirmPassword')}
+        value={passwordConfirm}
+        onChangeText={onPasswordConfirmChange}
+        secureTextEntry
+        autoComplete="new-password"
+        textContentType="newPassword"
         returnKeyType="go"
         onSubmitEditing={() => {
           void onSubmit();
         }}
-        error={fieldErrors.password}
+        error={fieldErrors.passwordConfirm}
       />
       {formError ? (
         <Text style={[styles.formError, { color: colors.error }]}>

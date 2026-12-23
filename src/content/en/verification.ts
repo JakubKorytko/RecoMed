@@ -1,4 +1,8 @@
 const verification = {
+  edit: 'Edit request',
+  cancelRequest: 'Cancel request',
+  licenseInvalid:
+    'Use at least 3 letters or digits; spaces, dots, slashes and dashes are allowed.',
   pageTitle: 'Verification',
   status: {
     none: 'Not verified',
@@ -31,8 +35,6 @@ const verification = {
   submit: 'Send for review',
   resubmit: 'Send again',
   submitFailed: 'Could not send the request. Please try again.',
-  submittedTitle: 'Request sent',
-  submittedMessage: 'A moderator will review your credentials.',
   details: 'Submitted details',
   moderation: {
     title: 'Verification requests',

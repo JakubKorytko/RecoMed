@@ -60,25 +60,9 @@ function useProfileEditActions({
 
     // Profile screens would otherwise mount with the values from before the save.
     APISessionCache.invalidateSessionCache('user$getUserById');
-    showModal({
-      title: modals.profileUpdated,
-      message: modals.profileUpdatedMessage,
-      icon: 'checkmark-circle',
-      iconColor: colors.success,
-      buttons: [
-        {
-          text: content('common.ok'),
-          onPress: () => {
-            void (async () => {
-              await refreshCurrentUser();
-              if (router.canGoBack()) router.back();
-              else router.replace('/');
-            })();
-          },
-          primary: true,
-        },
-      ],
-    });
+    await refreshCurrentUser();
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
   };
 
   const handleChangePhoto = () => {
@@ -115,21 +99,7 @@ function useProfileEditActions({
                   });
                   return;
                 }
-                showModal({
-                  title: modals.photoUpdated,
-                  message: modals.photoUpdatedMessage,
-                  icon: 'checkmark-circle',
-                  iconColor: colors.success,
-                  buttons: [
-                    {
-                      text: content('common.ok'),
-                      primary: true,
-                      onPress: () => {
-                        void refreshCurrentUser();
-                      },
-                    },
-                  ],
-                });
+                await refreshCurrentUser();
               } catch (error) {
                 setPhotoUploading(false);
                 setPhotoUploadProgress(0);

@@ -1,5 +1,8 @@
 const login = {
   usernameRequired: 'Nazwa użytkownika jest wymagana',
+  passwordRules: 'Co najmniej 8 znaków, nie same cyfry i nie popularne hasło.',
+  confirmPassword: 'Powtórz hasło',
+  passwordsDoNotMatch: 'Hasła nie są takie same.',
   passwordRequired: 'Hasło jest wymagane',
   couldNotSignIn: 'Nie można się zalogować. Sprawdź dane i spróbuj ponownie.',
   yourAccountIsPermanentlyBanned: (reason: string) => {

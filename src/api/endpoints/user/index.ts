@@ -122,6 +122,10 @@ const authApi = Auth({
   $getActiveSessions: routes.getActiveSessions.get<ActiveSession[]>(),
 
   $getVerification: routes.verification.get<VerificationStatus>(),
+  $cancelVerification: routes.verification.delete<
+    undefined,
+    VerificationStatus
+  >(),
   $submitVerification: routes.verification.post<
     VerificationSubmission,
     VerificationStatus

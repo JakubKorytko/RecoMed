@@ -5,7 +5,7 @@ import { APIStatus, callAPI } from '@api';
 import Storage from '@src/Storage';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
-import { buildRequiredFieldErrors } from '#app/Auth/validation';
+import { buildRequiredFieldErrors, isStrongEnough } from '#app/Auth/validation';
 import RegisterForm from '#app/Auth/RegisterForm';
 import { isDemo } from '@src/utils/featureFlags';
 import RecoveryCodeGate from '@src/demo/RecoveryCodeGate';
@@ -20,6 +20,7 @@ function RegisterScreen() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [passwordConfirm, setPasswordConfirm] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<RegisterFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -121,6 +122,12 @@ function RegisterScreen() {
         message: content('login.passwordRequired'),
       },
     ]);
+    if (password && !isStrongEnough(password)) {
+      nextErrors.password = content('login.passwordRules');
+    }
+    if (password !== passwordConfirm) {
+      nextErrors.passwordConfirm = content('login.passwordsDoNotMatch');
+    }
     setFieldErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setFormError(null);
@@ -152,7 +159,7 @@ function RegisterScreen() {
         username: username.trim(),
         email: email.trim(),
         password,
-        passwordConfirm: password,
+        passwordConfirm,
       },
     });
     if (
@@ -202,11 +209,16 @@ function RegisterScreen() {
             username={username}
             email={email}
             password={password}
+            passwordConfirm={passwordConfirm}
             submitting={submitting}
             fieldErrors={fieldErrors}
             formError={formError}
             onUsernameChange={changeField('username', setUsername)}
             onEmailChange={changeField('email', setEmail)}
+            onPasswordConfirmChange={changeField(
+              'passwordConfirm',
+              setPasswordConfirm,
+            )}
             onPasswordChange={changeField('password', setPassword)}
             onSubmit={() => {
               void handleRegister();

@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Text, View } from 'react-native';
+import FormField from '@components/FormField';
 import Interactive from '@components/Interactive';
 import withAlpha from '@src/theme/withAlpha';
 import { useAppRouter } from '@navigation';
@@ -18,8 +19,23 @@ function RecoveryCodeGate({
   const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
+  const [confirming, setConfirming] = useState(false);
+  const [typed, setTyped] = useState('');
+  const [mismatch, setMismatch] = useState(false);
 
   if (!code) return children;
+
+  const proceed = () => {
+    if (!confirming) {
+      setConfirming(true);
+      return;
+    }
+    if (typed.trim().toLowerCase() !== code.toLowerCase()) {
+      setMismatch(true);
+      return;
+    }
+    router.replace({ pathname: '/auth/login', params: { username } });
+  };
 
   const frame = framed
     ? [
@@ -36,19 +52,38 @@ function RecoveryCodeGate({
       <Text style={[styles.title, { color: colors.text.primary }]}>
         {content('demo.codeTitle')}
       </Text>
-      <View
-        style={[
-          styles.codeBox,
-          {
-            borderColor: colors.primary[500],
-            backgroundColor: withAlpha(colors.primary[500], 'subtle'),
-          },
-        ]}
-      >
-        <Text selectable style={[styles.code, { color: colors.primary[500] }]}>
-          {code}
-        </Text>
-      </View>
+      {confirming ? (
+        <FormField
+          label={content('demo.codeRetype')}
+          value={typed}
+          onChangeText={(text) => {
+            setTyped(text);
+            setMismatch(false);
+          }}
+          error={mismatch ? content('demo.codeMismatch') : undefined}
+          autoCapitalize="none"
+          autoCorrect={false}
+          autoFocus
+          onSubmitEditing={proceed}
+        />
+      ) : (
+        <View
+          style={[
+            styles.codeBox,
+            {
+              borderColor: colors.primary[500],
+              backgroundColor: withAlpha(colors.primary[500], 'subtle'),
+            },
+          ]}
+        >
+          <Text
+            selectable
+            style={[styles.code, { color: colors.primary[500] }]}
+          >
+            {code}
+          </Text>
+        </View>
+      )}
       <Text style={[styles.text, { color: colors.text.secondary }]}>
         {content('demo.codeBody')}
       </Text>
@@ -61,17 +96,19 @@ function RecoveryCodeGate({
           },
         ]}
         hoverStyle={{ backgroundColor: withAlpha(colors.primary[500], 'soft') }}
-        onPress={() => {
-          router.replace({
-            pathname: '/auth/login',
-            params: { username },
-          });
-        }}
+        onPress={proceed}
       >
         <Text style={[styles.buttonText, { color: colors.primary[500] }]}>
-          {content('demo.codeSaved')}
+          {content(confirming ? 'demo.codeConfirm' : 'demo.codeSaved')}
         </Text>
       </Interactive>
+      {confirming ? (
+        <Interactive onPress={() => setConfirming(false)}>
+          <Text style={[styles.text, { color: colors.primary[500] }]}>
+            {content('demo.codeShowAgain')}
+          </Text>
+        </Interactive>
+      ) : null}
     </View>
   );
 }

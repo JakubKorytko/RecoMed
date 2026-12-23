@@ -1,5 +1,9 @@
 const login = {
   usernameRequired: 'Username is required',
+  passwordRules:
+    'At least 8 characters, not only digits and not a common password.',
+  confirmPassword: 'Confirm password',
+  passwordsDoNotMatch: 'Passwords do not match.',
   passwordRequired: 'Password is required',
   couldNotSignIn: 'Could not sign in. Check credentials and try again.',
   yourAccountIsPermanentlyBanned: (reason: string) => {

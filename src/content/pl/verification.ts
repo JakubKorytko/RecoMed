@@ -1,4 +1,8 @@
 const verification = {
+  edit: 'Edytuj zgłoszenie',
+  cancelRequest: 'Anuluj zgłoszenie',
+  licenseInvalid:
+    'Użyj co najmniej 3 liter lub cyfr; dozwolone są spacje, kropki, ukośniki i myślniki.',
   pageTitle: 'Weryfikacja',
   status: {
     none: 'Niezweryfikowany',
@@ -31,8 +35,6 @@ const verification = {
   submit: 'Wyślij do weryfikacji',
   resubmit: 'Wyślij ponownie',
   submitFailed: 'Nie udało się wysłać zgłoszenia. Spróbuj ponownie.',
-  submittedTitle: 'Zgłoszenie wysłane',
-  submittedMessage: 'Moderator rozpatrzy Twoje uprawnienia.',
   details: 'Wysłane dane',
   moderation: {
     title: 'Zgłoszenia weryfikacyjne',

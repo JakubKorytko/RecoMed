@@ -27,6 +27,7 @@ const styles = StyleSheet.create({
   title: { ...Typography.title.md },
   body: { ...Typography.body.md },
   fact: { ...Typography.body.md },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });
 
 export default styles;

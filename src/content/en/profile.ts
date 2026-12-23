@@ -105,12 +105,8 @@ const profile = {
       profileUpdateFailed: 'Update Failed',
       profileUpdateFailedMessage:
         'We could not update your profile. Please try again.',
-      profileUpdated: 'Profile Updated',
-      profileUpdatedMessage: 'Your profile has been updated successfully.',
       changePhoto: 'Change Photo',
       changePhotoMessage: 'Choose how you want to update your photo',
-      photoUpdated: 'Photo Updated',
-      photoUpdatedMessage: 'Your profile photo has been updated successfully.',
       uploadMedicalLicense: 'Upload Medical License',
       uploadBoardCertification: 'Upload Board Certification',
       uploadOtherDocument: 'Upload Other Document',

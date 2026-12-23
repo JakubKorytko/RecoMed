@@ -1,26 +1,24 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import FormField from '@components/FormField';
 import Button from '@components/Button';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
+import VerificationForm from './Form';
 import type { VerificationContentProps } from './types';
-
-const EMPTY_FORM = { institution: '', credentials: '', licenseNumber: '' };
 
 function VerificationContent({
   verification,
   submitting,
   formError,
   onSubmit,
+  onCancel,
 }: VerificationContentProps) {
   const { colors } = useTheme();
   const { content } = useContent();
-  const [form, setForm] = useState({ ...EMPTY_FORM, note: '' });
-  const [missing, setMissing] = useState<Record<string, boolean>>({});
+  const [editing, setEditing] = useState(false);
 
   const { status } = verification;
   const statusColor = {
@@ -30,30 +28,6 @@ function VerificationContent({
     rejected: colors.error,
   }[status];
   const canSubmit = status === 'none' || status === 'rejected';
-
-  const setField = (key: keyof typeof form) => (value: string) => {
-    setForm((prev) => ({ ...prev, [key]: value }));
-    setMissing((prev) => ({ ...prev, [key]: false }));
-  };
-
-  const submit = () => {
-    const nextMissing = {
-      institution: !form.institution.trim(),
-      credentials: !form.credentials.trim(),
-      licenseNumber: !form.licenseNumber.trim(),
-    };
-    setMissing(nextMissing);
-    if (Object.values(nextMissing).some(Boolean)) return;
-    onSubmit({
-      institution: form.institution.trim(),
-      credentials: form.credentials.trim(),
-      licenseNumber: form.licenseNumber.trim(),
-      note: form.note.trim(),
-    });
-  };
-
-  const required = (key: string) =>
-    missing[key] ? content('verification.required') : undefined;
 
   const message = {
     none: content('verification.intro'),
@@ -121,66 +95,29 @@ function VerificationContent({
             ))}
         </View>
       ) : null}
-      {canSubmit ? (
-        <View
-          style={[
-            styles.card,
-            {
-              backgroundColor: colors.background.card,
-              borderColor: colors.border.default,
-            },
-          ]}
-        >
-          <Text style={[styles.title, { color: colors.text.primary }]}>
-            {content('verification.formTitle')}
-          </Text>
-          <FormField
-            label={content('verification.institution')}
-            hint={content('verification.institutionHint')}
-            value={form.institution}
-            onChangeText={setField('institution')}
-            error={required('institution')}
-            maxLength={200}
-          />
-          <FormField
-            label={content('verification.credentials')}
-            hint={content('verification.credentialsHint')}
-            value={form.credentials}
-            onChangeText={setField('credentials')}
-            error={required('credentials')}
-            maxLength={200}
-          />
-          <FormField
-            label={content('verification.licenseNumber')}
-            value={form.licenseNumber}
-            onChangeText={setField('licenseNumber')}
-            error={required('licenseNumber')}
-            maxLength={100}
-          />
-          <FormField
-            label={content('verification.note')}
-            value={form.note}
-            onChangeText={setField('note')}
-            multiline
-            numberOfLines={3}
-            maxLength={500}
-          />
-          {formError ? (
-            <Text style={[styles.body, { color: colors.error }]}>
-              {formError}
-            </Text>
-          ) : null}
+      {status === 'pending' && !editing ? (
+        <View style={styles.actions}>
           <Button
-            title={content(
-              status === 'rejected'
-                ? 'verification.resubmit'
-                : 'verification.submit',
-            )}
-            onPress={submit}
-            loading={submitting}
+            title={content('verification.edit')}
+            variant="outline"
+            onPress={() => setEditing(true)}
+          />
+          <Button
+            title={content('verification.cancelRequest')}
+            variant="outline"
+            onPress={onCancel}
             disabled={submitting}
           />
         </View>
+      ) : null}
+      {canSubmit || editing ? (
+        <VerificationForm
+          initial={verification}
+          status={status}
+          submitting={submitting}
+          formError={formError}
+          onSubmit={onSubmit}
+        />
       ) : null}
     </>
   );

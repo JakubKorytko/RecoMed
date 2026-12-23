@@ -14,5 +14,9 @@ function buildRequiredFieldErrors<T extends string>(
   return nextErrors;
 }
 
-// eslint-disable-next-line import/prefer-default-export
-export { buildRequiredFieldErrors };
+/** The part of the server password rules that can be checked before sending. */
+function isStrongEnough(password: string) {
+  return password.length >= 8 && !/^\d+$/.test(password);
+}
+
+export { isStrongEnough, buildRequiredFieldErrors };

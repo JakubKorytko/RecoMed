@@ -8,7 +8,6 @@ import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot'
 import { APIStatus, callAPI, useAPI } from '@api';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { useModal } from '@src/context/ModalContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import VerificationContent from './Content';
 import styles from './styles';
@@ -18,7 +17,6 @@ function VerificationScreen() {
   const router = useAppRouter();
   const { colors } = useTheme();
   const { content } = useContent();
-  const { showModal } = useModal();
   const { isWide } = useResponsiveLayout();
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -41,13 +39,16 @@ function VerificationScreen() {
       return;
     }
     await revalidate();
-    showModal({
-      title: content('verification.submittedTitle'),
-      message: content('verification.submittedMessage'),
-      icon: 'shield-checkmark',
-      iconColor: colors.success,
-      buttons: [{ text: content('common.ok'), primary: true }],
+  };
+
+  const cancel = async () => {
+    setSubmitting(true);
+    await callAPI('user$cancelVerification', {
+      params: undefined,
+      body: undefined,
     });
+    await revalidate();
+    setSubmitting(false);
   };
 
   return (
@@ -73,10 +74,13 @@ function VerificationScreen() {
         >
           <View style={{ gap: 16 }}>
             <VerificationContent
-              key={verification.status}
+              key={`${verification.status}-${String(verification.date)}`}
               verification={verification}
               submitting={submitting}
               formError={formError}
+              onCancel={() => {
+                void cancel();
+              }}
               onSubmit={(submission) => {
                 void submit(submission);
               }}

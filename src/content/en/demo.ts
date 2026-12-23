@@ -13,6 +13,10 @@ const demo = {
   codeTitle: 'Your recovery code',
   codeBody:
     'Save it now, it is not shown again. It is the only way to reset your password, because the demo sends no mail.',
+  codeRetype: 'Type or paste the code to confirm you have it',
+  codeMismatch: 'That is not the code.',
+  codeConfirm: 'Confirm',
+  codeShowAgain: 'Show the code again',
   codeSaved: 'I saved it',
   enterCode: 'Enter your recovery code',
   recoveryCode: 'Recovery code',
