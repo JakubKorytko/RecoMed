@@ -121,12 +121,16 @@ function PhysicianCardFull({
           { backgroundColor: withAlpha(specColor, 'medium') },
         ]}
       >
-        <View
-          style={[styles.specializationDot, { backgroundColor: specColor }]}
-        />
-        <Text style={[styles.specializationText, { color: specColor }]}>
-          {specialtyLabel(physician.specialization)}
-        </Text>
+        {specialtyLabel(physician.specialization) ? (
+          <>
+            <View
+              style={[styles.specializationDot, { backgroundColor: specColor }]}
+            />
+            <Text style={[styles.specializationText, { color: specColor }]}>
+              {specialtyLabel(physician.specialization)}
+            </Text>
+          </>
+        ) : null}
         <Text style={[styles.experienceText, { color: colors.text.tertiary }]}>
           {content('physician.yearsOfExperience', physician.yearsOfExperience)}
         </Text>

@@ -66,19 +66,21 @@ function PhysicianProfileHeader({
         ))}
       </View>
 
-      <View
-        style={[
-          styles.specializationBadge,
-          { backgroundColor: withAlpha(specColor, 'medium') },
-        ]}
-      >
+      {specialtyLabel(physician.specialization) ? (
         <View
-          style={[styles.specializationDot, { backgroundColor: specColor }]}
-        />
-        <Text style={[styles.specializationText, { color: specColor }]}>
-          {specialtyLabel(physician.specialization)}
-        </Text>
-      </View>
+          style={[
+            styles.specializationBadge,
+            { backgroundColor: withAlpha(specColor, 'medium') },
+          ]}
+        >
+          <View
+            style={[styles.specializationDot, { backgroundColor: specColor }]}
+          />
+          <Text style={[styles.specializationText, { color: specColor }]}>
+            {specialtyLabel(physician.specialization)}
+          </Text>
+        </View>
+      ) : null}
 
       <View style={styles.hospitalRow}>
         <Ionicons
