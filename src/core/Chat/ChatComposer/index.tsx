@@ -23,7 +23,7 @@ import type { ChatComposerProps, SendMessageObject } from './types';
 import type { APITypes } from '@api';
 
 function ChatComposer({
-  attachment,
+  attachments,
   message,
   sending,
   onAttach,
@@ -34,7 +34,8 @@ function ChatComposer({
   const { colors } = useTheme();
   const { content } = useContent();
   const composerBottomPadding = useComposerBottomPadding();
-  const isSendDisabled = (!message.trim() && !attachment) || sending;
+  const hasAttachments = attachments.length > 0;
+  const isSendDisabled = (!message.trim() && !hasAttachments) || sending;
   const { showModal } = useModal();
   const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
@@ -42,23 +43,21 @@ function ChatComposer({
   const [focused, setFocused] = useState(false);
 
   const buildTempMessage = () => {
-    if ((!message.trim() && !attachment) || sending || !currentUser) return;
+    if (isSendDisabled || !currentUser) return;
     const tempId = -Date.now();
     const tempMessage: APITypes.Messages.Message = {
       id: tempId,
       senderId: currentUser.id,
       content: message.trim(),
-      attachments: attachment
-        ? [
-            {
-              id: tempId,
-              type: attachment.mimeType.startsWith('image/')
-                ? 'image'
-                : 'document',
-              url: attachment.uri,
-              name: attachment.name,
-            },
-          ]
+      attachments: hasAttachments
+        ? attachments.map((attachment, index) => ({
+            id: tempId - index,
+            type: attachment.mimeType.startsWith('image/')
+              ? 'image'
+              : 'document',
+            url: attachment.uri,
+            name: attachment.name,
+          }))
         : undefined,
       status: 'sent',
       createdAt: new Date().toISOString(),
@@ -95,17 +94,17 @@ function ChatComposer({
     }
 
     const params = { conversationId: targetConversation.id.toString() };
-    const { value: sentMessage } = attachment
+    const { value: sentMessage } = hasAttachments
       ? await callAPI('messages$sendMessageWithFile', {
           params,
-          body: await buildAttachmentBody(tempMessage.content, attachment),
+          body: await buildAttachmentBody(tempMessage.content, attachments),
         })
       : await callAPI('messages$sendMessage', {
           params,
           body: { content: tempMessage.content },
         });
     if (!sentMessage) {
-      onRestore(tempMessage.content, attachment);
+      onRestore(tempMessage.content, attachments);
       showModal({
         title: content('chat.actionFailedTitle'),
         message: content('chat.sendFailed'),
@@ -155,7 +154,9 @@ function ChatComposer({
         {
           paddingBottom: composerBottomPadding,
           backgroundColor: colors.background.secondary,
-          borderTopColor: attachment ? 'transparent' : colors.border.default,
+          borderTopColor: hasAttachments
+            ? 'transparent'
+            : colors.border.default,
         },
       ]}
     >
@@ -168,7 +169,7 @@ function ChatComposer({
         <Ionicons
           name="attach"
           size={24}
-          color={attachment ? colors.primary[500] : colors.neutral[400]}
+          color={hasAttachments ? colors.primary[500] : colors.neutral[400]}
         />
       </Interactive>
       <Animated.View
@@ -188,7 +189,7 @@ function ChatComposer({
           onBlur={() => setFocused(false)}
           style={[styles.input, { color: colors.text.primary }]}
           placeholder={
-            attachment
+            hasAttachments
               ? content('chat.addMessage')
               : content('chat.typeMessage')
           }

@@ -3,6 +3,7 @@ import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import type { ProfileEditActionsArgs, ProfileFieldErrors } from './types';
+import type { APITypes } from '@api';
 
 function useProfileEditActions({
   router,
@@ -65,64 +66,62 @@ function useProfileEditActions({
     else router.replace('/');
   };
 
-  const handleChangePhoto = () => {
+  const showUploadFailed = (error?: unknown) => {
     showModal({
-      title: modals.changePhoto,
-      message: modals.changePhotoMessage,
-      icon: 'camera',
-      buttons: [
-        {
-          text: content('common.chooseFromLibrary'),
-          primary: true,
-          onPress: () => {
-            void (async () => {
-              try {
-                const asset = await ImageUploader.pickImageFromLibrary();
-                if (!asset) return;
-                ImageUploader.validateUploadSize('avatar', asset.size);
-                setPhotoUploading(true);
-                setPhotoUploadProgress(0);
-                const result = await ImageUploader.upload(
-                  'avatar',
-                  { asset },
-                  (progress) => setPhotoUploadProgress(progress),
-                );
-                setPhotoUploading(false);
-                setPhotoUploadProgress(1);
-                if (result.status !== 'ok') {
-                  showModal({
-                    title: content('common.uploadFailedTitle'),
-                    message: content('common.uploadFailedMessage'),
-                    icon: 'alert-circle-outline',
-                    iconColor: colors.error,
-                    buttons: [{ text: content('common.ok'), primary: true }],
-                  });
-                  return;
-                }
-                await refreshCurrentUser();
-              } catch (error) {
-                setPhotoUploading(false);
-                setPhotoUploadProgress(0);
-                showModal({
-                  title: content('common.uploadFailedTitle'),
-                  message:
-                    error instanceof Error
-                      ? error.message
-                      : content('common.uploadFailedMessage'),
-                  icon: 'alert-circle-outline',
-                  iconColor: colors.error,
-                  buttons: [{ text: content('common.ok'), primary: true }],
-                });
-              }
-            })();
-          },
-        },
-        { text: content('common.cancel'), style: 'cancel' },
-      ],
+      title: content('common.uploadFailedTitle'),
+      message:
+        error instanceof Error
+          ? error.message
+          : content('common.uploadFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
     });
   };
 
-  return { handleSave, handleChangePhoto };
+  const uploadPhoto = async (asset: APITypes.Images.PickedImage) => {
+    try {
+      ImageUploader.validateUploadSize('avatar', asset.size);
+      setPhotoUploading(true);
+      setPhotoUploadProgress(0);
+      const result = await ImageUploader.upload(
+        'avatar',
+        { asset },
+        (progress) => setPhotoUploadProgress(progress),
+      );
+      setPhotoUploading(false);
+      setPhotoUploadProgress(1);
+      if (result.status !== 'ok') {
+        showUploadFailed();
+        return;
+      }
+      await refreshCurrentUser();
+    } catch (error) {
+      setPhotoUploading(false);
+      setPhotoUploadProgress(0);
+      showUploadFailed(error);
+    }
+  };
+
+  const handleChangePhoto = () => {
+    void (async () => {
+      try {
+        const asset = await ImageUploader.pickImageFromLibrary();
+        if (asset) await uploadPhoto(asset);
+      } catch (error) {
+        showUploadFailed(error);
+      }
+    })();
+  };
+
+  const dropPhoto = (assets: APITypes.Images.PickedImage[]) => {
+    if (assets.length === 0) return;
+    const [asset] = assets;
+    if (asset.mimeType.startsWith('image/')) void uploadPhoto(asset);
+    else showUploadFailed(new Error(content('common.imagesOnly')));
+  };
+
+  return { handleSave, handleChangePhoto, dropPhoto };
 }
 
 export default useProfileEditActions;

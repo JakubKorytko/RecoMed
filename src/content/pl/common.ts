@@ -59,6 +59,8 @@ const common = {
   removePhoto: 'Usuń zdjęcie',
   uploading: 'Przesyłanie...',
   queued: 'W kolejce do przesłania',
+  dropImages: 'Upuść obrazy, aby je dodać',
+  imagesOnly: 'Można tu przesłać tylko pliki graficzne.',
   uploadFailedTitle: 'Nie udało się przesłać',
   uploadFailedMessage: 'Nie można przesłać pliku. Spróbuj ponownie.',
   offlineTitle: 'Brak połączenia',

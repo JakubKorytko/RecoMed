@@ -5,9 +5,10 @@ import ReportModal from '@components/ReportModal';
 import { callAPI, forgetDedupedCalls } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
+import { useContent } from '@src/context/ContentContext';
 import ChatAttachmentPreview from '#app/Chat/ChatAttachmentPreview';
 import ChatBlockingView from '#app/Chat/ChatBlockingView';
-import ChatDropZone from '#app/Chat/ChatDropZone';
+import FileDropZone from '@components/FileDropZone';
 import { emitNotificationChange } from '#app/Notifications/events';
 import ChatComposer from '#app/Chat/ChatComposer';
 import ChatHeader from '#app/Chat/ChatHeader';
@@ -27,6 +28,7 @@ import type { APITypes } from '@api';
 function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   const { currentUser } = useDataBank();
   const { colors } = useTheme();
+  const { content } = useContent();
   const {
     conversation,
     setConversation,
@@ -42,13 +44,14 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
 
   const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const [attachment, setAttachment] = useState<ChatFile | null>(null);
+  const [attachments, setAttachments] = useState<ChatFile[]>([]);
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
 
-  const { attachFile, handleAttachment, handleMoreOptions } = useChatActions({
+  const { attachFiles, handleAttachment, handleMoreOptions } = useChatActions({
     otherUser,
     conversationId: conversation?.id.toString(),
-    setAttachment,
+    attachedCount: attachments.length,
+    setAttachments,
     setMessages,
     setConversation,
   });
@@ -118,7 +121,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
 
     setSending(true);
     setNewMessage('');
-    setAttachment(null);
+    setAttachments([]);
 
     if (useOptimisticFallback) {
       setMessages((prev) => [...prev, tempMessage]);
@@ -151,7 +154,11 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   }
 
   return (
-    <ChatDropZone onFile={attachFile}>
+    <FileDropZone
+      fill
+      label={content('chat.dropToAttach')}
+      onFiles={attachFiles}
+    >
       <View
         style={[
           styles.container,
@@ -194,21 +201,21 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
             backgroundColor: colors.background.secondary,
           }}
         >
-          {attachment ? (
-            <ChatAttachmentPreview
-              attachment={attachment}
-              onRemove={() => setAttachment(null)}
-            />
-          ) : null}
+          <ChatAttachmentPreview
+            attachments={attachments}
+            onRemove={(index) =>
+              setAttachments((prev) => prev.filter((_, i) => i !== index))
+            }
+          />
           <ChatComposer
-            attachment={attachment}
+            attachments={attachments}
             message={newMessage}
             sending={sending}
             onAttach={handleAttachment}
             onChangeMessage={setNewMessage}
-            onRestore={(text, file) => {
+            onRestore={(text, files) => {
               setNewMessage(text);
-              setAttachment(file);
+              setAttachments(files);
             }}
             onSend={handleSend}
           />
@@ -219,7 +226,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
           reportTarget={reportTarget}
         />
       </View>
-    </ChatDropZone>
+    </FileDropZone>
   );
 }
 

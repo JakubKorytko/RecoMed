@@ -7,7 +7,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.md,
     paddingTop: Sizes.spacing.sm,
     borderTopWidth: 1,
+    gap: Sizes.spacing.xs,
   },
+  thumbnail: { width: 32, height: 32, borderRadius: Sizes.borderRadius.sm },
   attachmentChip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -20,7 +22,7 @@ const styles = StyleSheet.create({
   },
   attachmentName: {
     ...Typography.label.sm,
-    flex: 1,
+    flexShrink: 1,
   },
 });
 

@@ -1,4 +1,4 @@
-import { APIStatus, ImageUploader, APISessionCache } from '@api';
+import { APIStatus, APISessionCache } from '@api';
 import { useAppRouter } from '@navigation';
 import Storage from '@src/Storage';
 import { useModal } from '@src/context/ModalContext';
@@ -7,7 +7,6 @@ import { useContent } from '@src/context/ContentContext';
 import {
   buildCommonPayload,
   buildExistingImagesPayload,
-  createPendingImageDraft,
   submitCase,
   uploadPendingImages,
 } from './helpers';
@@ -16,6 +15,7 @@ import {
   getFirstErrorField,
   parsePatientAge,
 } from './validation';
+import useImageActions from './useImageActions';
 import type { APITypes } from '@api';
 import type { UploadedImage } from '#app/CaseNew/types';
 import type { NewCasePersistedState, UseNewCaseFormActionsArgs } from './types';
@@ -28,51 +28,9 @@ function useNewCaseFormActions({
   const router = useAppRouter();
   const { colors } = useTheme();
   const { showModal } = useModal();
-  const { content, contentGroup } = useContent();
-  const modals = contentGroup('cases.new.modals');
+  const { content } = useContent();
 
-  const queuePickedImage = async (replaceImageId?: string) => {
-    try {
-      const asset = await ImageUploader.pickImageFromLibrary();
-      const draft = createPendingImageDraft(asset);
-      if (!draft) return;
-
-      if (replaceImageId) {
-        dispatch({ type: 'removeImage', id: replaceImageId });
-      }
-      dispatch({ type: 'addImage', value: draft });
-    } catch (error) {
-      showModal({
-        title: content('common.uploadFailedTitle'),
-        message:
-          error instanceof Error
-            ? error.message
-            : content('common.uploadFailedMessage'),
-        icon: 'alert-circle',
-        iconColor: colors.error,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-    }
-  };
-
-  const handleUploadImage = () => {
-    showModal({
-      title: modals.uploadMedicalImage,
-      message: content('common.chooseFromLibrary'),
-      icon: 'image-outline',
-      iconColor: colors.primary[500],
-      buttons: [
-        {
-          text: content('common.chooseFromLibrary'),
-          primary: true,
-          onPress: () => {
-            void queuePickedImage();
-          },
-        },
-        { text: content('common.cancel'), style: 'cancel' },
-      ],
-    });
-  };
+  const { pickImage, dropImages, replaceImage } = useImageActions(dispatch);
 
   const toggleSymptom = (symptom: string) => {
     dispatch({
@@ -200,8 +158,9 @@ function useNewCaseFormActions({
       dispatch({ type: 'setField', field: 'legalHold', value }),
     fillCase: (payload: NewCasePersistedState & { images: UploadedImage[] }) =>
       dispatch({ type: 'fillCase', payload }),
-    handleUploadImage,
-    replaceImage: (id: string) => void queuePickedImage(id),
+    handleUploadImage: pickImage,
+    dropImages,
+    replaceImage,
     toggleSymptom,
     addCustomSymptom,
     toggleTag,

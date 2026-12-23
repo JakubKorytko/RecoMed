@@ -4,6 +4,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
 import type { ChatFile } from '#app/Chat/types';
 
+// Mirrors the server limit per message.
+const MAX_FILES = 3;
 const MAX_BYTES = 10 * 1024 * 1024;
 const ALLOWED_TYPES = [
   'image/jpeg',
@@ -29,84 +31,80 @@ const validateChatFile = (file: ChatFile): 'type' | 'size' | null => {
 };
 
 const pickOnWeb = () =>
-  new Promise<ChatFile | null>((resolve) => {
+  new Promise<ChatFile[]>((resolve) => {
     const input = document.createElement('input');
     input.type = 'file';
+    input.multiple = true;
     input.accept = ALLOWED_TYPES.join(',');
     // Safari drops the change event when the input is not attached to the document.
     input.style.display = 'none';
-    const finish = (file: File | undefined) => {
+    const finish = (files: FileList | null) => {
       input.remove();
-      resolve(file ? chatFileFromBrowserFile(file) : null);
+      resolve(Array.from(files ?? []).map(chatFileFromBrowserFile));
     };
-    input.onchange = () => finish(input.files?.[0]);
-    input.oncancel = () => finish(undefined);
+    input.onchange = () => finish(input.files);
+    input.oncancel = () => finish(null);
     document.body.appendChild(input);
     input.click();
   });
 
 // The document picker's Android cache copy is unreadable in Expo Go; this picker grants read access.
-const pickDocumentOnAndroid = async (): Promise<ChatFile | null> => {
+const pickDocumentOnAndroid = async (): Promise<ChatFile[]> => {
   const picked = await LocalFile.pickFileAsync({
     mimeTypes: ['application/pdf', 'image/*'],
   });
-  if (picked.canceled) return null;
+  if (picked.canceled) return [];
 
   const { uri, name, type, size } = picked.result;
-  return {
-    uri,
-    name,
-    mimeType: type || 'application/pdf',
-    size,
-    file: null,
-  };
+  return [{ uri, name, mimeType: type || 'application/pdf', size, file: null }];
 };
 
-const pickDocumentOnDevice = async (): Promise<ChatFile | null> => {
+const pickDocumentOnDevice = async (): Promise<ChatFile[]> => {
   const result = await DocumentPicker.getDocumentAsync({
     type: ['application/pdf', 'image/*'],
     copyToCacheDirectory: true,
+    multiple: true,
   });
-  if (result.canceled || result.assets.length === 0) return null;
+  if (result.canceled) return [];
 
-  const asset = result.assets[0];
-  return {
+  return result.assets.map((asset) => ({
     uri: asset.uri,
     name: asset.name,
     mimeType: asset.mimeType ?? 'application/pdf',
     size: asset.size ?? null,
     file: null,
-  };
+  }));
 };
 
-const pickPhotoOnDevice = async (): Promise<ChatFile | null> => {
+const pickPhotoOnDevice = async (): Promise<ChatFile[]> => {
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) return null;
+  if (!permission.granted) return [];
 
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
     quality: 0.9,
+    allowsMultipleSelection: true,
+    selectionLimit: MAX_FILES,
     preferredAssetRepresentationMode:
       ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible,
   });
-  if (result.canceled || result.assets.length === 0) return null;
+  if (result.canceled) return [];
 
-  const asset = result.assets[0];
-  return {
+  return result.assets.map((asset, index) => ({
     uri: asset.uri,
-    name: (asset.fileName ?? `image-${Date.now()}.jpg`).replace(
+    name: (asset.fileName ?? `image-${Date.now()}-${index}.jpg`).replace(
       /\.heic$/i,
       '.jpg',
     ),
     mimeType: asset.mimeType ?? 'image/jpeg',
     size: asset.fileSize ?? null,
     file: null,
-  };
+  }));
 };
 
 type ChatFileSource = 'photos' | 'files';
 
-const pickChatFile = (source: ChatFileSource = 'photos') => {
+const pickChatFiles = (source: ChatFileSource = 'photos') => {
   if (Platform.OS === 'web') return pickOnWeb();
   if (source !== 'files') return pickPhotoOnDevice();
   return Platform.OS === 'android'
@@ -114,4 +112,4 @@ const pickChatFile = (source: ChatFileSource = 'photos') => {
     : pickDocumentOnDevice();
 };
 
-export { chatFileFromBrowserFile, pickChatFile, validateChatFile };
+export { chatFileFromBrowserFile, MAX_FILES, pickChatFiles, validateChatFile };

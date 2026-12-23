@@ -71,7 +71,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
   const specializations = contentGroup('profile.edit.specializations');
 
   const labels = useProfileEditLabels();
-  const { handleSave, handleChangePhoto } = useProfileEditActions({
+  const { handleSave, handleChangePhoto, dropPhoto } = useProfileEditActions({
     router,
     refreshCurrentUser,
     name,
@@ -124,6 +124,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
       setCredentials,
       toggleSpecPicker: () => setShowSpecPicker((prev) => !prev),
       handleChangePhoto,
+      dropPhoto,
       handleSave,
       handleBack: () => router.back(),
     },

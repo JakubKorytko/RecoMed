@@ -15,12 +15,12 @@ type SendMessageMethod = (
 ) => Promise<APITypes.Messages.Message[]>;
 
 type ChatComposerProps = {
-  attachment: ChatFile | null;
+  attachments: ChatFile[];
   message: string;
   sending: boolean;
   onAttach: () => void;
   onChangeMessage: (value: string) => void;
-  onRestore: (message: string, attachment: ChatFile | null) => void;
+  onRestore: (message: string, attachments: ChatFile[]) => void;
   onSend: (
     tempMessage: APITypes.Messages.Message,
     sendMessage: SendMessageMethod,

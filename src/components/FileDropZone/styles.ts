@@ -8,6 +8,7 @@ const styles = StyleSheet.create({
     minHeight: 0,
     position: 'relative',
   },
+  inlineZone: { position: 'relative' },
   overlay: {
     ...StyleSheet.absoluteFill,
     alignItems: 'center',

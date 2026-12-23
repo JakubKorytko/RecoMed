@@ -54,7 +54,6 @@ const newCases = {
   updateCase: 'Update Case',
   updatingCase: 'Updating Case',
   modals: {
-    uploadMedicalImage: 'Upload Medical Image',
     chooseImageSource: 'Choose an image source',
     selectImageType: 'Select Image Type',
     selectImageTypeMessage: 'What type of medical image is this?',

@@ -53,7 +53,6 @@ const newCases = {
   updateCase: 'Zapisz zmiany',
   updatingCase: 'Zapisywanie zmian',
   modals: {
-    uploadMedicalImage: 'Prześlij obraz medyczny',
     chooseImageSource: 'Wybierz źródło obrazu',
     selectImageType: 'Wybierz typ obrazu',
     selectImageTypeMessage: 'Jaki to typ obrazu medycznego?',

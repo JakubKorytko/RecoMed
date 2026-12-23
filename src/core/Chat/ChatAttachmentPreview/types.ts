@@ -1,8 +1,8 @@
 import type { ChatFile } from '#app/Chat/types';
 
 type ChatAttachmentPreviewProps = {
-  attachment: ChatFile;
-  onRemove: () => void;
+  attachments: ChatFile[];
+  onRemove: (index: number) => void;
 };
 
 export type { ChatAttachmentPreviewProps };

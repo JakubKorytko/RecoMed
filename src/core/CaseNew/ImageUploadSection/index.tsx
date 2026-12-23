@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Image, Text, TouchableOpacity, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Card from '@components/Card';
+import FileDropZone from '@components/FileDropZone';
 import Interactive from '@components/Interactive';
 import ListItem from '@components/ListItem';
 import { useContent } from '@src/context/ContentContext';
@@ -36,7 +37,10 @@ function ImageUploadSection() {
   };
 
   return (
-    <View>
+    <FileDropZone
+      label={content('common.dropImages')}
+      onFiles={actions.dropImages}
+    >
       <Interactive
         style={[
           styles.imageUploadButton,
@@ -82,6 +86,14 @@ function ImageUploadSection() {
           {state.uploadedImages.map((image, index) => (
             <ListItem
               key={image.id}
+              leading={
+                image.localUri || image.remoteUrl ? (
+                  <Image
+                    source={{ uri: image.localUri ?? image.remoteUrl }}
+                    style={styles.thumbnail}
+                  />
+                ) : undefined
+              }
               icon={imageTypeIcons[image.type]}
               iconColor={getIconColor(image)}
               iconBackground={withAlpha(getIconColor(image), 'medium')}
@@ -128,7 +140,7 @@ function ImageUploadSection() {
           ))}
         </Card>
       )}
-    </View>
+    </FileDropZone>
   );
 }
 

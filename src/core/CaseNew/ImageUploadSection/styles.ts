@@ -9,6 +9,7 @@ const iconTransition: AnimatedViewStyle = {
 };
 
 const styles = StyleSheet.create({
+  thumbnail: { width: 40, height: 40, borderRadius: 8, marginRight: 12 },
   imageUploadButton: {
     borderRadius: Sizes.borderRadius.lg,
     borderWidth: 1,

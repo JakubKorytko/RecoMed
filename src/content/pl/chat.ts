@@ -43,6 +43,7 @@ const chat = {
     'Można wysyłać tylko obrazy JPEG, PNG, GIF, WebP oraz pliki PDF.',
   sendFailed:
     'Wiadomość nie została wysłana. Sprawdź połączenie i spróbuj ponownie. Jeśli to się powtarza, druga osoba mogła wyłączyć wiadomości, jedna z Was zablokowała drugą albo plik został odrzucony przez kontrolę bezpieczeństwa.',
+  tooManyAttachments: 'Do jednej wiadomości możesz dodać maksymalnie 3 pliki.',
   dropToAttach: 'Upuść plik, aby go dodać',
   attachChoice: {
     title: 'Dołącz plik',

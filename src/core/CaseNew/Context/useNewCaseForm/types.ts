@@ -102,6 +102,7 @@ type NewCaseActions = {
   setIsDeidentified: (value: boolean) => void;
   setLegalHold: (value: boolean) => void;
   handleUploadImage: () => void;
+  dropImages: (assets: APITypes.Images.PickedImage[]) => void;
   replaceImage: (id: string) => void;
   toggleSymptom: (value: string) => void;
   addCustomSymptom: () => void;

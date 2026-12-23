@@ -68,6 +68,7 @@ type ProfileEditContextValue = {
     setCredentials: (value: string) => void;
     toggleSpecPicker: () => void;
     handleChangePhoto: () => void;
+    dropPhoto: (assets: APITypes.Images.PickedImage[]) => void;
     handleSave: () => Promise<void>;
     handleBack: () => void;
   };

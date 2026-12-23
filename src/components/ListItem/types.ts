@@ -5,6 +5,8 @@ import type { ViewStyle } from 'react-native';
 interface ListItemProps {
   title: string;
   subtitle?: string;
+  /** Replaces the icon, e.g. with a thumbnail. */
+  leading?: React.ReactNode;
   icon?: keyof typeof Ionicons.glyphMap;
   iconColor?: string;
   iconBackground?: string;

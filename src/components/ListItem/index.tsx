@@ -11,6 +11,7 @@ const ListItem = ({
   title,
   subtitle,
   icon,
+  leading,
   iconColor,
   iconBackground,
   onPress,
@@ -23,7 +24,8 @@ const ListItem = ({
 
   const content = (
     <>
-      {icon && (
+      {leading}
+      {!leading && icon && (
         <View
           style={[
             styles.iconContainer,

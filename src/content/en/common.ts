@@ -58,6 +58,8 @@ const common = {
   removePhoto: 'Remove Photo',
   uploading: 'Uploading...',
   queued: 'Queued for upload',
+  dropImages: 'Drop images to upload',
+  imagesOnly: 'Only image files can be uploaded here.',
   uploadFailedTitle: 'Upload failed',
   uploadFailedMessage: 'Could not upload the file. Please try again.',
   offlineTitle: 'No Connection',

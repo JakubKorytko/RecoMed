@@ -4,13 +4,14 @@ import { useAppRouter } from '@navigation';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { APIStatus, callAPI } from '@api';
-import { pickChatFile, validateChatFile } from './pickChatFile';
+import { MAX_FILES, pickChatFiles, validateChatFile } from './pickChatFile';
 import type { ChatFile, UseChatActionsParams } from './types';
 
 function useChatActions({
   otherUser,
   conversationId,
-  setAttachment,
+  attachedCount,
+  setAttachments,
   setMessages,
   setConversation,
 }: UseChatActionsParams) {
@@ -19,28 +20,37 @@ function useChatActions({
   const { showModal } = useModal();
   const { content, contentGroup } = useContent();
 
-  const attachFile = (file: ChatFile) => {
-    const problem = validateChatFile(file);
+  const rejectFile = (message: string) => {
+    showModal({
+      title: content('chat.attachmentRejectedTitle'),
+      message,
+      icon: 'attach',
+      iconColor: colors.warning,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
+  const attachFiles = (files: ChatFile[]) => {
+    const problems = files.map(validateChatFile);
+    const accepted = files.filter((_, index) => !problems[index]);
+    const problem = problems.find(Boolean);
     if (problem) {
-      showModal({
-        title: content('chat.attachmentRejectedTitle'),
-        message: content(
+      rejectFile(
+        content(
           problem === 'size'
             ? 'chat.attachmentTooLarge'
             : 'chat.attachmentWrongType',
         ),
-        icon: 'attach',
-        iconColor: colors.warning,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
-      return;
+      );
+    } else if (attachedCount + accepted.length > MAX_FILES) {
+      rejectFile(content('chat.tooManyAttachments'));
     }
-    setAttachment(file);
+    setAttachments((prev) => [...prev, ...accepted].slice(0, MAX_FILES));
   };
 
   const pickAndAttach = (source: 'photos' | 'files') => {
-    void pickChatFile(source).then((file) => {
-      if (file) attachFile(file);
+    void pickChatFiles(source).then((files) => {
+      if (files.length > 0) attachFiles(files);
     });
   };
 
@@ -162,7 +172,7 @@ function useChatActions({
     });
   };
 
-  return { attachFile, handleAttachment, handleMoreOptions };
+  return { attachFiles, handleAttachment, handleMoreOptions };
 }
 
 export default useChatActions;
