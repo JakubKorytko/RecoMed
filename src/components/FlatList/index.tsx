@@ -1,5 +1,6 @@
 import React from 'react';
 import { FlatList as RNFlatList } from 'react-native';
+import PullToRefresh from '@components/PullToRefresh';
 import ScrollView from '@components/ScrollView';
 import type { AppFlatListProps } from './types';
 import type { ScrollBarConfig } from '@components/ScrollView/types';
@@ -19,7 +20,7 @@ function FlatList<ItemT>({
   showsVerticalScrollIndicator = false,
   ...listProps
 }: AppFlatListProps<ItemT>) {
-  return (
+  const list = (
     <RNFlatList
       ref={ref}
       {...listProps}
@@ -33,6 +34,15 @@ function FlatList<ItemT>({
           : undefined
       }
     />
+  );
+
+  // The custom scroll component already brings its own pull to refresh.
+  if (showsVerticalScrollIndicator) return list;
+
+  return (
+    <PullToRefresh refreshControl={listProps.refreshControl}>
+      {list}
+    </PullToRefresh>
   );
 }
 

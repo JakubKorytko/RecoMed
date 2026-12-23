@@ -1,5 +1,6 @@
 import React from 'react';
 import { Platform, ScrollView as RNScrollView } from 'react-native';
+import PullToRefresh from '@components/PullToRefresh';
 import ScrollViewWithBar from './ScrollViewWithBar';
 import type { AppScrollViewProps } from './types';
 
@@ -29,40 +30,44 @@ function ScrollView({
 
   if (!useCustomVerticalBar && !useCustomHorizontalBar) {
     return (
-      <RNScrollView
-        ref={ref}
-        {...scrollProps}
-        horizontal={horizontal}
-        style={[style, webContainStyle]}
-        contentContainerStyle={[contentContainerStyle, webContainStyle]}
-        onScroll={onScroll}
-        onContentSizeChange={onContentSizeChange}
-        onLayout={onLayout}
-        scrollEventThrottle={scrollEventThrottle}
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-      >
-        {children}
-      </RNScrollView>
+      <PullToRefresh refreshControl={scrollProps.refreshControl}>
+        <RNScrollView
+          ref={ref}
+          {...scrollProps}
+          horizontal={horizontal}
+          style={[style, webContainStyle]}
+          contentContainerStyle={[contentContainerStyle, webContainStyle]}
+          onScroll={onScroll}
+          onContentSizeChange={onContentSizeChange}
+          onLayout={onLayout}
+          scrollEventThrottle={scrollEventThrottle}
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
+        >
+          {children}
+        </RNScrollView>
+      </PullToRefresh>
     );
   }
 
   return (
-    <ScrollViewWithBar
-      ref={ref}
-      axis={useCustomHorizontalBar ? 'horizontal' : 'vertical'}
-      style={style}
-      contentContainerStyle={contentContainerStyle}
-      onScroll={onScroll}
-      onContentSizeChange={onContentSizeChange}
-      onLayout={onLayout}
-      scrollEventThrottle={scrollEventThrottle}
-      scrollBarFillParent={scrollBarFillParent}
-      horizontal={horizontal}
-      {...scrollProps}
-    >
-      {children}
-    </ScrollViewWithBar>
+    <PullToRefresh refreshControl={scrollProps.refreshControl}>
+      <ScrollViewWithBar
+        ref={ref}
+        axis={useCustomHorizontalBar ? 'horizontal' : 'vertical'}
+        style={style}
+        contentContainerStyle={contentContainerStyle}
+        onScroll={onScroll}
+        onContentSizeChange={onContentSizeChange}
+        onLayout={onLayout}
+        scrollEventThrottle={scrollEventThrottle}
+        scrollBarFillParent={scrollBarFillParent}
+        horizontal={horizontal}
+        {...scrollProps}
+      >
+        {children}
+      </ScrollViewWithBar>
+    </PullToRefresh>
   );
 }
 
