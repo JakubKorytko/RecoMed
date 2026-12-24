@@ -23,11 +23,16 @@ const chat = {
     message: 'Co chcesz zrobić?',
     viewProfile: 'Zobacz profil',
     muteNotifications: 'Wycisz powiadomienia',
+    unmuteNotifications: 'Włącz powiadomienia',
     clearChat: 'Wyczyść czat',
   },
   notificationsMuted: {
     title: 'Powiadomienia wyciszone',
     message: 'Nie będziesz już otrzymywać powiadomień z tej konwersacji.',
+  },
+  notificationsUnmuted: {
+    title: 'Powiadomienia włączone',
+    message: 'Znów będziesz otrzymywać powiadomienia z tej konwersacji.',
   },
   clearChat: {
     title: 'Wyczyścić czat?',

@@ -22,11 +22,16 @@ const chat = {
     message: 'What would you like to do?',
     viewProfile: 'View Profile',
     muteNotifications: 'Mute Notifications',
+    unmuteNotifications: 'Unmute Notifications',
     clearChat: 'Clear Chat',
   },
   notificationsMuted: {
     title: 'Notifications Muted',
     message: 'You will no longer receive notifications from this conversation.',
+  },
+  notificationsUnmuted: {
+    title: 'Notifications On',
+    message: 'You will receive notifications from this conversation again.',
   },
   clearChat: {
     title: 'Clear Chat?',

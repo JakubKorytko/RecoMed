@@ -12,6 +12,7 @@ type ChatFile = {
 type UseChatActionsParams = {
   otherUser: APITypes.User.UserCard | null;
   conversationId?: string;
+  isMuted: boolean | undefined;
   attachedCount: number;
   setAttachments: Dispatch<SetStateAction<ChatFile[]>>;
   setMessages: Dispatch<SetStateAction<APITypes.Messages.Message[]>>;

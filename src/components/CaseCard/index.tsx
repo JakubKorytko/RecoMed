@@ -76,7 +76,11 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
         <View style={styles.badges}>
           {caseData.isUrgent && (
             <Animated.View style={BADGE_FLASH}>
-              <Badge label="URGENT" variant="error" size="sm" />
+              <Badge
+                label={content('cases.urgentLabel')}
+                variant="error"
+                size="sm"
+              />
             </Animated.View>
           )}
         </View>

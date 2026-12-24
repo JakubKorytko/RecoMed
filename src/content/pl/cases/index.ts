@@ -4,9 +4,20 @@ import newCases from './new';
 
 const { _ } = squash;
 
+type PluralForms = [one: string, few: string, many: string];
+
+// Polish uses the "few" form for numbers ending in 2-4, except 12-14.
+const plural = (count: number, [one, few, many]: PluralForms) => {
+  if (count === 1) return one;
+  const isFew =
+    [2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100);
+  return isFew ? few : many;
+};
+
 const cases = {
   medicalCases: 'Przypadki medyczne',
-  sharedCases: (count: number) => `${count} udostępnionych przypadków`,
+  sharedCases: (count: number) =>
+    `${count} ${plural(count, ['udostępniony przypadek', 'udostępnione przypadki', 'udostępnionych przypadków'])}`,
   searchPlaceholder: 'Szukaj przypadków, objawów, tagów...',
   mostLiked: 'Najbardziej lubiane',
   mostDiscussed: 'Najczęściej dyskutowane',
@@ -193,15 +204,8 @@ const cases = {
   reply: 'Odpowiedz',
   new: newCases,
   urgent: {
-    urgentCase: (count: number) => {
-      let word = 'Pilnych przypadków';
-      if (count === 1) {
-        word = 'Pilny przypadek';
-      } else if (count < 5) {
-        word = 'Pilne przypadki';
-      }
-      return `${count} ${word} wymaga uwagi`;
-    },
+    urgentCase: (count: number) =>
+      `${count} ${plural(count, ['pilny przypadek wymaga', 'pilne przypadki wymagają', 'pilnych przypadków wymaga'])} uwagi`,
     tapToView: 'Dotknij, aby zobaczyć przypadki oznaczone jako pilne',
   },
   urgentOnly: 'Pilne',

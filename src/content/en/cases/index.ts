@@ -188,7 +188,7 @@ const cases = {
   new: newCases,
   urgent: {
     urgentCase: (count: number) =>
-      `${count} Urgent Case${count > 1 ? 's' : ''} Require Attention`,
+      `${count} Urgent Case${count > 1 ? 's Require' : ' Requires'} Attention`,
     tapToView: 'Tap to view cases marked as urgent',
   },
   urgentOnly: 'Urgent',

@@ -54,6 +54,7 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   const { attachFiles, handleAttachment, handleMoreOptions } = useChatActions({
     otherUser,
     conversationId: conversation?.id.toString(),
+    isMuted: conversation?.isMuted,
     attachedCount: attachments.length,
     setAttachments,
     setMessages,

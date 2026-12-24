@@ -11,6 +11,7 @@ import type { ChatFileSource } from './pickChatFile';
 function useChatActions({
   otherUser,
   conversationId,
+  isMuted,
   attachedCount,
   setAttachments,
   setMessages,
@@ -89,7 +90,9 @@ function useChatActions({
           onPress: () => router.push(`/physicians/${otherUser?.id}`),
         },
         {
-          text: options.muteNotifications,
+          text: isMuted
+            ? options.unmuteNotifications
+            : options.muteNotifications,
           onPress: () => {
             void (async () => {
               if (!conversationId) return;
@@ -109,14 +112,20 @@ function useChatActions({
               }
               const mutePayload = result.value;
 
-              const muted = contentGroup('chat.notificationsMuted');
+              const notice = contentGroup(
+                mutePayload.isMuted
+                  ? 'chat.notificationsMuted'
+                  : 'chat.notificationsUnmuted',
+              );
               setConversation((prev) =>
                 prev ? { ...prev, isMuted: mutePayload.isMuted } : prev,
               );
               showModal({
-                title: muted.title,
-                message: muted.message,
-                icon: 'notifications-off',
+                title: notice.title,
+                message: notice.message,
+                icon: mutePayload.isMuted
+                  ? 'notifications-off'
+                  : 'notifications',
                 iconColor: colors.success,
                 buttons: [{ text: content('common.ok'), primary: true }],
               });

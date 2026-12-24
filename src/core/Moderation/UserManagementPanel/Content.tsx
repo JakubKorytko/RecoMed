@@ -6,6 +6,7 @@ import ApiStatusView from '@components/ApiStatusView';
 import Button from '@components/Button';
 import Card from '@components/Card';
 import FormField from '@components/FormField';
+import formatDateAndTime from '@src/utils/formatDateAndTime';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import values from '@src/values';
@@ -29,7 +30,7 @@ function UserManagementContent({
   unbanUser,
 }: UserManagementContentProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, locale } = useContent();
   const [banReasons, setBanReasons] = useState<Record<number, string>>({});
   const showSearchResults = userSearchQuery.trim().length > 0;
   const resultsStatus = showSearchResults ? usersStatus : APIStatus.success;
@@ -158,7 +159,8 @@ function UserManagementContent({
                       {content(
                         'moderation.isBanned',
                         !!user.isBannedPermanently,
-                        user.bannedUntil,
+                        user.bannedUntil &&
+                          formatDateAndTime(user.bannedUntil, 'date', locale),
                       )}
                     </Text>
                     <FormField

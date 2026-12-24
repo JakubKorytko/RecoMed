@@ -4,7 +4,7 @@ import { useAppRouter } from '@navigation';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
-import { APIStatus, callAPI, useAPI } from '@api';
+import { APISessionCache, APIStatus, callAPI, useAPI } from '@api';
 import isMissingResource from '@src/utils/isMissingResource';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -71,6 +71,8 @@ function PhysicianProfileScreen() {
           body: undefined,
         });
     if (result.status === APIStatus.success) {
+      // A cached copy of the profile would still show it after the block.
+      APISessionCache.clearSessionCache();
       await Promise.all([refreshBlockedUsers(), refreshPhysician()]);
       if (!isBlocked) {
         router.replace('/(tabs)');
