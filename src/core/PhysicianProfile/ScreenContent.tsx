@@ -1,6 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import Header from '@components/Header';
+import ApiStatusView from '@components/ApiStatusView';
 import ReportModal from '@components/ReportModal';
 import PhysicianProfileCompact from '#app/PhysicianProfile/Compact';
 import PhysicianProfileWide from '#app/PhysicianProfile/Wide';
@@ -11,6 +12,7 @@ import type { PhysicianProfileScreenContentProps } from './types';
 function PhysicianProfileScreenContent({
   isWide,
   viewProps,
+  status,
   handleMoreOptions,
   reportTarget,
   setReportTarget,
@@ -37,7 +39,9 @@ function PhysicianProfileScreenContent({
           onPress: handleMoreOptions,
         }}
       />
-      <View style={{ flex: 1, minHeight: 0 }}>{profileBody}</View>
+      <View style={{ flex: 1, minHeight: 0 }}>
+        {profileBody ?? <ApiStatusView status={status}>{null}</ApiStatusView>}
+      </View>
       <ReportModal
         visible={reportTarget !== null}
         onClose={() => setReportTarget(null)}

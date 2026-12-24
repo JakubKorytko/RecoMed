@@ -235,6 +235,7 @@ function PhysicianProfileScreen() {
     <PhysicianProfileScreenContent
       isWide={isWide}
       viewProps={viewProps}
+      status={physicianStatus}
       handleMoreOptions={handleMoreOptions}
       reportTarget={reportTarget}
       setReportTarget={setReportTarget}

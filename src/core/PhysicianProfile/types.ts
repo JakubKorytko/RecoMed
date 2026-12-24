@@ -11,6 +11,7 @@ type PhysicianProfileNotFoundProps = {
 type PhysicianProfileScreenContentProps = {
   isWide: boolean;
   viewProps: PhysicianProfileViewProps | null;
+  status: APIStatusValue;
   handleMoreOptions: () => void;
   reportTarget: ReportTarget;
   setReportTarget: Dispatch<SetStateAction<ReportTarget>>;
