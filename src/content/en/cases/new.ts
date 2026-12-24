@@ -35,7 +35,7 @@ const newCases = {
     'Medical image upload is not available yet. You can still submit the case without images.',
   draftSavedOfflineTitle: 'Draft Saved Locally',
   draftSavedOfflineMessage:
-    'Network request failed. Your draft is saved locally and will remain available.',
+    'The case could not be sent. Your draft is saved locally and will remain available.',
   editNotSavedTitle: 'Changes Not Saved',
   editNotSavedMessage:
     'Your changes were not saved. Stay on this screen and try again.',
