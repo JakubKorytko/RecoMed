@@ -36,6 +36,9 @@ const newCases = {
   draftSavedOfflineTitle: 'Draft Saved Locally',
   draftSavedOfflineMessage:
     'Network request failed. Your draft is saved locally and will remain available.',
+  editNotSavedTitle: 'Changes Not Saved',
+  editNotSavedMessage:
+    'Your changes were not saved. Stay on this screen and try again.',
   urgentPriorityMessage: 'Urgent cases get priority visibility',
   caseTitlePlaceholder: 'Brief, descriptive title for the case',
   addCustomSymptom: 'Add custom symptom',

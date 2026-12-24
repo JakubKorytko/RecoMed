@@ -71,10 +71,19 @@ function useNewCaseFormActions({
     });
   };
 
-  const showOfflineModal = () => {
+  // A draft is stored for a new case only, so an edit cannot promise one.
+  const showSaveFailedModal = (isEditMode: boolean) => {
     showModal({
-      title: content('cases.new.draftSavedOfflineTitle'),
-      message: content('cases.new.draftSavedOfflineMessage'),
+      title: content(
+        isEditMode
+          ? 'cases.new.editNotSavedTitle'
+          : 'cases.new.draftSavedOfflineTitle',
+      ),
+      message: content(
+        isEditMode
+          ? 'cases.new.editNotSavedMessage'
+          : 'cases.new.draftSavedOfflineMessage',
+      ),
       icon: 'cloud-offline-outline',
       iconColor: colors.warning,
       buttons: [{ text: content('common.ok'), primary: true }],
@@ -108,7 +117,7 @@ function useNewCaseFormActions({
 
     if (result.status !== APIStatus.success || !result.value) {
       dispatch({ type: 'setField', field: 'submitting', value: false });
-      showOfflineModal();
+      showSaveFailedModal(isEditMode);
       return;
     }
 

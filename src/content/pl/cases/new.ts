@@ -36,6 +36,9 @@ const newCases = {
   draftSavedOfflineTitle: 'Wersja robocza zapisana lokalnie',
   draftSavedOfflineMessage:
     'Wysłanie nie powiodło się. Wersja robocza została zapisana lokalnie i pozostanie dostępna.',
+  editNotSavedTitle: 'Zmiany niezapisane',
+  editNotSavedMessage:
+    'Zmiany nie zostały zapisane. Zostań na tym ekranie i spróbuj ponownie.',
   urgentPriorityMessage: 'Pilne przypadki mają priorytetową widoczność',
   caseTitlePlaceholder: 'Krótki, opisowy tytuł przypadku',
   addCustomSymptom: 'Dodaj niestandardowy objaw',
