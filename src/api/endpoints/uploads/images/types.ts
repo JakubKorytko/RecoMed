@@ -42,7 +42,7 @@ type UploadProgressHandler = (progress: number) => void;
 type XHRResponseError = {
   error: string | undefined;
   detail: string | undefined;
-  file?: string[];
+  file?: string | string[];
 };
 
 export type {

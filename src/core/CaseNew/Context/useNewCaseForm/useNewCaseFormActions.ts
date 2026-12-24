@@ -124,7 +124,12 @@ function useNewCaseFormActions({
     });
 
     await Storage.removeItem(Storage.keys.caseDraft);
-    dispatch({ type: 'setField', field: 'submitting', value: false });
+    // A new case clears the form, or the sent values would be saved as a draft again.
+    dispatch(
+      isEditMode
+        ? { type: 'setField', field: 'submitting', value: false }
+        : { type: 'reset' },
+    );
 
     router.replace(`/case/${caseId}`);
 

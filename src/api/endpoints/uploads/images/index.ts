@@ -92,7 +92,7 @@ const uploadMultipart = async <T>(
         const message =
           error ??
           detail ??
-          file?.[0] ??
+          [file].flat()[0] ??
           `Upload failed with status ${xhr.status}`;
         reject(new Error(message));
         return;
