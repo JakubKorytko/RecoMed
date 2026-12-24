@@ -16,13 +16,13 @@ import ChatMessages from '#app/Chat/ChatMessages';
 import { emitConversationListChange } from '#app/Chat/events';
 import useChatActions from '#app/Chat/useChatActions';
 import useChatSocket from '#app/Chat/useChatSocket';
+import useChatDraft from '#app/Chat/chatDrafts';
 import { registerOpenChat } from '#app/Chat/openChats';
 import useChatThreadResources from '#app/Chat/ChatThread/useChatThreadResources';
 import styles from '#app/Chat/ChatScreen/styles';
 import type { ChatThreadProps } from '#app/Chat/ChatThread/types';
 import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { SendMessageMethod } from '#app/Chat/ChatComposer/types';
-import type { ChatFile } from '#app/Chat/types';
 import type { APITypes } from '@api';
 
 function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
@@ -42,10 +42,14 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   // eslint-disable-next-line no-restricted-syntax -- Last-read marker must persist across renders without triggering re-renders
   const lastReadMarkerRef = useRef<string | null>(null);
 
-  const [newMessage, setNewMessage] = useState('');
   const [sending, setSending] = useState(false);
-  const [attachments, setAttachments] = useState<ChatFile[]>([]);
   const [reportTarget, setReportTarget] = useState<ReportTarget>(null);
+  const {
+    message: newMessage,
+    setMessage: setNewMessage,
+    attachments,
+    setAttachments,
+  } = useChatDraft(`${currentUser?.id}:${conversationId}`);
 
   const { attachFiles, handleAttachment, handleMoreOptions } = useChatActions({
     otherUser,

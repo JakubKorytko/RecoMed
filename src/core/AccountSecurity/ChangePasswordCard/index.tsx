@@ -4,6 +4,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import { APIStatus, callAPI } from '@api';
 import { toMessage } from '#app/AccountSecurity/helpers';
+import { isStrongEnough } from '#app/Auth/validation';
 import ChangePasswordForm from './ChangePasswordForm';
 import type { ChangePasswordErrors } from '#app/AccountSecurity/ChangePasswordCard/types';
 import type { ChangeOrDeleteProps } from '#app/AccountSecurity/types';
@@ -79,6 +80,9 @@ function ChangePasswordCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
       nextErrors.newPassword = content(
         'privacyAndSecurity.changePasswordNewPasswordRequired',
       );
+    }
+    if (newPassword.trim() && !isStrongEnough(newPassword)) {
+      nextErrors.newPassword = content('login.passwordRequirements');
     }
     if (!newPasswordConfirm.trim()) {
       nextErrors.newPasswordConfirm = content(

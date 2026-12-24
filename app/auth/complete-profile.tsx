@@ -14,6 +14,7 @@ import ProfileEditLayout from '#app/ProfileEdit/Layout';
 import ProfessionalInfoSection from '#app/ProfileEdit/ProfessionalInfoSection';
 import ProfilePhoto from '#app/ProfileEdit/ProfilePhoto';
 import { ProfileEditProvider } from '#app/ProfileEdit/Context';
+import useConfirmPress from '#app/Profile/ProfileMenu/useConfirmPress';
 
 function CompleteProfileScreen() {
   const router = useAppRouter();
@@ -21,14 +22,14 @@ function CompleteProfileScreen() {
   const { content } = useContent();
   const { refreshCurrentUser } = useDataBank();
 
-  const handleSignOut = () => {
+  const signOut = useConfirmPress(() => {
     void (async () => {
       await callAPI('user$logout', { params: undefined, body: undefined });
       await Storage.removeItem(Storage.keys.authToken);
       await refreshCurrentUser();
       router.replace('/auth/login');
     })();
-  };
+  });
 
   return (
     <ProfileEditProvider>
@@ -49,8 +50,12 @@ function CompleteProfileScreen() {
             {content('profile.completionGate.description')}
           </Text>
           <Button
-            title={content('profile.completionGate.signOut')}
-            onPress={handleSignOut}
+            title={content(
+              signOut.armed
+                ? 'profile.menuItems.confirmSignOut'
+                : 'profile.completionGate.signOut',
+            )}
+            onPress={signOut.press}
             variant="outline"
             size="sm"
             style={styles.signOutButton}

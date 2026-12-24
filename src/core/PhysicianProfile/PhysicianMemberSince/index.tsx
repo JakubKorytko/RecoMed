@@ -9,7 +9,7 @@ import type { PhysicianMemberSinceProps } from './types';
 
 function PhysicianMemberSince({ joinedAt }: PhysicianMemberSinceProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, locale } = useContent();
   const { isWide } = useResponsiveLayout();
 
   return (
@@ -17,7 +17,7 @@ function PhysicianMemberSince({ joinedAt }: PhysicianMemberSinceProps) {
       <Ionicons name="calendar-outline" size={16} color={colors.neutral[400]} />
       <Text style={[styles.memberSinceText, { color: colors.text.tertiary }]}>
         {content('physician.memberSince')}{' '}
-        {new Date(joinedAt).toLocaleDateString('en-US', {
+        {new Date(joinedAt).toLocaleDateString(locale, {
           month: 'long',
           year: 'numeric',
         })}
