@@ -72,7 +72,9 @@ function InteractionResults({
               </Text>
             </View>
             <Badge
-              label={interaction.severity.toUpperCase()}
+              label={content(
+                `interactionChecker.severity.${interaction.severity}`,
+              ).toUpperCase()}
               variant={(() => {
                 if (interaction.severity === 'severe') return 'error';
                 if (interaction.severity === 'moderate') return 'warning';
@@ -131,7 +133,9 @@ function InteractionResults({
                   </Text>
                 </View>
                 <Badge
-                  label={warning.severity.toUpperCase()}
+                  label={content(
+                    `interactionChecker.severity.${warning.severity}`,
+                  ).toUpperCase()}
                   variant={(() => {
                     if (warning.severity === 'severe') return 'error';
                     if (warning.severity === 'moderate') return 'warning';

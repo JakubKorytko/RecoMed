@@ -73,9 +73,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Sizes.spacing.sm,
     flex: 1,
+    flexWrap: 'wrap',
   },
   interactionDrugName: {
     ...Typography.label.md,
+    flexShrink: 1,
   },
   interactionDescription: {
     ...Typography.body.md,

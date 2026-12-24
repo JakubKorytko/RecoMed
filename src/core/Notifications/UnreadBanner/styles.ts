@@ -9,6 +9,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    gap: Sizes.spacing.md,
     backgroundColor: withAlpha(Colors.primary[500], 'soft'),
     paddingHorizontal: Sizes.spacing.lg,
     paddingVertical: Sizes.spacing.md,
@@ -18,9 +19,14 @@ const styles = StyleSheet.create({
   text: {
     ...Typography.label.md,
     color: Colors.primary[400],
+    flexShrink: 1,
+  },
+  markAll: {
+    flexShrink: 1,
   },
   markAllText: {
     ...Typography.label.md,
+    textAlign: 'right',
     color: Colors.primary[500],
   },
 });

@@ -27,7 +27,7 @@ function UnreadBanner({ unreadCount, onMarkAllRead }: UnreadBannerProps) {
       <Text style={[styles.text, { color: colors.primary[500] }]}>
         {content('notifications.unreadNotification', unreadCount)}
       </Text>
-      <TouchableOpacity onPress={onMarkAllRead}>
+      <TouchableOpacity style={styles.markAll} onPress={onMarkAllRead}>
         <Text style={[styles.markAllText, { color: colors.primary[500] }]}>
           {content('notifications.markAllAsRead')}
         </Text>
