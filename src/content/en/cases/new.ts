@@ -24,7 +24,7 @@ const newCases = {
   removeImage: 'Remove Image',
   enterTitle: 'Please enter a case title.',
   enterDescription: 'Please enter a case description.',
-  enterAge: 'Please enter patient age.',
+  enterAge: 'Please enter patient age (0 to 130).',
   addSymptomRequired: 'Please add at least one symptom.',
   caseSubmitted: 'Case Submitted',
   caseSubmittedMessage:

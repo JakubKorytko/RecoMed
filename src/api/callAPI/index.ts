@@ -148,9 +148,9 @@ const executeCallAPI = async <const T extends keyof APIMethods>(
     return { value, status: APIStatus.success, error: null };
   } catch (error) {
     if (!isDeployedEnvironment()) {
-      // A refused request is an expected answer, and console.error covers the app in development.
+      // console.error opens a full screen overlay, so it is left to development builds and server faults.
       const isRefused = error instanceof APIRequestError && error.status < 500;
-      const log = isRefused ? console.log : console.error;
+      const log = isRefused || !__DEV__ ? console.log : console.error;
       log(
         `Error loading data for call ${api} with params`,
         withoutBody(params),

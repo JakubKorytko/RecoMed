@@ -24,7 +24,7 @@ const newCases = {
   removeImage: 'Usuń obraz',
   enterTitle: 'Proszę wprowadzić tytuł przypadku.',
   enterDescription: 'Proszę wprowadzić opis przypadku.',
-  enterAge: 'Proszę wprowadzić wiek pacjenta.',
+  enterAge: 'Proszę wprowadzić wiek pacjenta (od 0 do 130).',
   addSymptomRequired: 'Proszę dodać co najmniej jeden objaw.',
   caseSubmitted: 'Przypadek przesłany',
   caseSubmittedMessage:

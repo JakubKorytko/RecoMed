@@ -24,10 +24,13 @@ const FIELD_ORDER: FieldKey[] = [
   'isDeidentified',
 ];
 
+const MAX_PATIENT_AGE = 130;
+
 const parsePatientAge = (value: string) => {
   const normalized = value.trim();
   if (!/^\d+$/.test(normalized)) return null;
-  return Number.parseInt(normalized, 10);
+  const age = Number.parseInt(normalized, 10);
+  return age > MAX_PATIENT_AGE ? null : age;
 };
 
 const getFieldErrors = ({
