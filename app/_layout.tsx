@@ -84,17 +84,18 @@ function RootLayoutContent() {
         name="messages/[id]"
         options={{ presentation: 'card', animation: 'slide_from_right' }}
       />
+      {/* iOS cannot show an alert over a screen presented as a sheet. */}
       <Stack.Screen
         name="case/new"
         options={{
-          presentation: 'modal',
+          presentation: 'card',
           animation: 'slide_from_bottom',
         }}
       />
       <Stack.Screen
         name="discussion/new"
         options={{
-          presentation: 'modal',
+          presentation: 'card',
           animation: 'slide_from_bottom',
         }}
       />

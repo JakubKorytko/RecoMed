@@ -123,7 +123,8 @@ function useNewCaseFormActions({
       dispatch,
     });
 
-    await Storage.removeItem(Storage.keys.caseDraft);
+    // Editing a case leaves the draft of an unsent new one alone.
+    if (!isEditMode) await Storage.removeItem(Storage.keys.caseDraft);
     // A new case clears the form, or the sent values would be saved as a draft again.
     dispatch(
       isEditMode
