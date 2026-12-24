@@ -5,6 +5,7 @@ import values from '@src/values';
 import { JSONParse } from '@src/utils/parsers';
 import DjangoTransform from '@api/helpers/transformer';
 import { routes, maxBytes } from './values';
+import { FileTooLargeError, UnreadableImageError } from './errors';
 import type {
   PickedImage,
   RouteReturnValue,
@@ -23,6 +24,7 @@ const pickImageFromLibrary = async (): Promise<PickedImage | null> => {
     return null;
   }
 
+  // The picker rejects a damaged file with an internal message.
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
     allowsEditing: false,
@@ -30,6 +32,8 @@ const pickImageFromLibrary = async (): Promise<PickedImage | null> => {
     quality: 0.9,
     preferredAssetRepresentationMode:
       ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible,
+  }).catch(() => {
+    throw new UnreadableImageError();
   });
 
   if (result.canceled || result.assets.length === 0) {
@@ -52,7 +56,7 @@ const pickImageFromLibrary = async (): Promise<PickedImage | null> => {
 const validateUploadSize = (type: ImageUploadType, size: number | null) => {
   if (size === null) return;
   if (size > maxBytes[type]) {
-    throw new Error(`File exceeds the limit of ${maxBytes[type]} bytes.`);
+    throw new FileTooLargeError(maxBytes[type]);
   }
 };
 
@@ -157,6 +161,8 @@ const ImageUploader = {
   upload: uploadImageToAPI,
   pickImageFromLibrary,
   validateUploadSize,
+  FileTooLargeError,
+  UnreadableImageError,
 };
 
 export default ImageUploader;

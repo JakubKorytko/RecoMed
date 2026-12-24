@@ -1,5 +1,6 @@
 import { ImageUploader } from '@api';
 import { useContent } from '@src/context/ContentContext';
+import useUploadErrorMessage from '@src/hooks/useUploadErrorMessage';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { createPendingImageDraft } from './helpers';
@@ -10,14 +11,12 @@ function useImageActions(dispatch: UseNewCaseFormActionsArgs['dispatch']) {
   const { colors } = useTheme();
   const { showModal } = useModal();
   const { content } = useContent();
+  const uploadErrorMessage = useUploadErrorMessage();
 
   const showFailure = (error: unknown) => {
     showModal({
       title: content('common.uploadFailedTitle'),
-      message:
-        error instanceof Error
-          ? error.message
-          : content('common.uploadFailedMessage'),
+      message: uploadErrorMessage(error),
       icon: 'alert-circle',
       iconColor: colors.error,
       buttons: [{ text: content('common.ok'), primary: true }],

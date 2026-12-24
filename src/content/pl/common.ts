@@ -64,6 +64,8 @@ const common = {
   imagesOnly: 'Można tu przesłać tylko pliki graficzne.',
   uploadFailedTitle: 'Nie udało się przesłać',
   uploadFailedMessage: 'Nie można przesłać pliku. Spróbuj ponownie.',
+  fileTooLarge: (megabytes: number) => `Pliki mogą mieć do ${megabytes} MB.`,
+  unreadableImage: 'Nie można odczytać tego zdjęcia. Wybierz inny plik.',
   offlineTitle: 'Brak połączenia',
   offlineMessage:
     'Jesteś teraz offline. Sprawdź połączenie i spróbuj ponownie.',

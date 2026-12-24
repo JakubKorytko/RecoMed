@@ -2,6 +2,7 @@ import { APISessionCache, APIStatus, callAPI, ImageUploader } from '@api';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import useUploadErrorMessage from '@src/hooks/useUploadErrorMessage';
 import type { ProfileEditActionsArgs, ProfileFieldErrors } from './types';
 import type { APITypes } from '@api';
 
@@ -20,6 +21,7 @@ function useProfileEditActions({
 }: ProfileEditActionsArgs) {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
+  const uploadErrorMessage = useUploadErrorMessage();
   const { showModal } = useModal();
   const modals = contentGroup('profile.edit.modals');
 
@@ -69,10 +71,7 @@ function useProfileEditActions({
   const showUploadFailed = (error?: unknown) => {
     showModal({
       title: content('common.uploadFailedTitle'),
-      message:
-        error instanceof Error
-          ? error.message
-          : content('common.uploadFailedMessage'),
+      message: uploadErrorMessage(error),
       icon: 'alert-circle-outline',
       iconColor: colors.error,
       buttons: [{ text: content('common.ok'), primary: true }],

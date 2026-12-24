@@ -63,6 +63,8 @@ const common = {
   imagesOnly: 'Only image files can be uploaded here.',
   uploadFailedTitle: 'Upload failed',
   uploadFailedMessage: 'Could not upload the file. Please try again.',
+  fileTooLarge: (megabytes: number) => `Files can be up to ${megabytes} MB.`,
+  unreadableImage: 'This image could not be read. Choose a different file.',
   offlineTitle: 'No Connection',
   offlineMessage:
     'You are offline right now. Please check your connection and try again.',
