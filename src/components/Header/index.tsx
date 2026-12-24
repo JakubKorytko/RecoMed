@@ -11,6 +11,7 @@ import { usePathname } from 'expo-router';
 import { useAppRouter } from '@navigation';
 import { APIStatus, useAPI } from '@api';
 import { useDataBank } from '@src/context/DataBankContext';
+import parentRoute from '@src/utils/parentRoute';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useNotificationsDrawer } from '@src/context/NotificationsDrawerContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -101,7 +102,7 @@ const Header = ({
     const canGoBack = router.canGoBack();
 
     if (!canGoBack) {
-      router.replace('/(tabs)');
+      router.replace(parentRoute(pathname));
       return;
     }
 
@@ -111,7 +112,7 @@ const Header = ({
       typeof window !== 'undefined' &&
       window.history.length <= 1
     ) {
-      router.replace('/(tabs)');
+      router.replace(parentRoute(pathname));
       return;
     }
     if (onBack) {

@@ -6,6 +6,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
+import localizeServerText from '#app/Notifications/serverText';
 import styles from './styles';
 import type { NotificationConfigMap, NotificationItemProps } from './types';
 
@@ -65,13 +66,13 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
             !notification.isRead && styles.unreadTitle,
           ]}
         >
-          {notification.title}
+          {localizeServerText(notification.title, locale)}
         </Text>
         <Text
           style={[styles.body, { color: colors.text.secondary }]}
           numberOfLines={2}
         >
-          {notification.body}
+          {localizeServerText(notification.body, locale)}
         </Text>
         <Text style={[styles.time, { color: colors.text.tertiary }]}>
           {formatDateAndTime(notification.createdAt, 'relativeDate', locale)}
