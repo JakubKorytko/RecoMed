@@ -5,6 +5,7 @@ import { APIStatus, callAPI, APISessionCache, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
 import useOnChange from '@src/hooks/useOnChange';
+import openSavedDetail from '@src/utils/openSavedDetail';
 import useDiscussionCategories from './useDiscussionCategories';
 import useDiscussionTags from './useDiscussionTags';
 import {
@@ -106,7 +107,7 @@ function useNewDiscussionForm(): NewDiscussionForm {
 
     const destId = String(editId ?? result.value.id);
     APISessionCache.invalidateDiscussionData(destId);
-    router.replace(`/discussion/${destId}`);
+    openSavedDetail(`/discussion/${destId}`, Boolean(editId));
   };
 
   return {

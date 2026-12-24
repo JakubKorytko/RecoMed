@@ -4,6 +4,7 @@ import Storage from '@src/Storage';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import openSavedDetail from '@src/utils/openSavedDetail';
 import {
   buildCommonPayload,
   buildExistingImagesPayload,
@@ -132,7 +133,7 @@ function useNewCaseFormActions({
         : { type: 'reset' },
     );
 
-    router.replace(`/case/${caseId}`);
+    openSavedDetail(`/case/${caseId}`, isEditMode);
 
     if (uploadFailed) {
       // iOS drops a modal that is presented while the screens are changing.
