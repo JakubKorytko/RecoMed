@@ -20,6 +20,7 @@ import useChatDraft from '#app/Chat/chatDrafts';
 import { registerOpenChat } from '#app/Chat/openChats';
 import useChatThreadResources from '#app/Chat/ChatThread/useChatThreadResources';
 import styles from '#app/Chat/ChatScreen/styles';
+import useFitToKeyboard from '#app/Chat/useFitToKeyboard';
 import type { ChatThreadProps } from '#app/Chat/ChatThread/types';
 import type { ReportTarget } from '#app/Moderation/shared.types';
 import type { SendMessageMethod } from '#app/Chat/ChatComposer/types';
@@ -154,6 +155,8 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
       })
       .then(finishSending, finishSending);
   };
+
+  useFitToKeyboard();
 
   if (!otherUser) {
     return <ChatBlockingView loading={blockingLoading} handleBack={onBack} />;
