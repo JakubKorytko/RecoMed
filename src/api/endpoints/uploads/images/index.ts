@@ -26,7 +26,10 @@ const pickImageFromLibrary = async (): Promise<PickedImage | null> => {
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
     allowsEditing: false,
-    quality: 1,
+    // The server takes no HEIC: Android re-encodes below full quality, iOS by the mode below.
+    quality: 0.9,
+    preferredAssetRepresentationMode:
+      ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible,
   });
 
   if (result.canceled || result.assets.length === 0) {
@@ -36,7 +39,10 @@ const pickImageFromLibrary = async (): Promise<PickedImage | null> => {
   const asset = result.assets[0];
   return {
     uri: asset.uri,
-    name: asset.fileName ?? `upload-${Date.now()}.jpg`,
+    name: (asset.fileName ?? `upload-${Date.now()}.jpg`).replace(
+      /\.heic$/i,
+      '.jpg',
+    ),
     mimeType: asset.mimeType ?? 'image/jpeg',
     size: asset.fileSize ?? null,
     file: asset.file ?? null,
@@ -82,9 +88,12 @@ const uploadMultipart = async <T>(
       }
 
       if (xhr.status < 200 || xhr.status >= 300) {
-        const { error, detail } = parsed as XHRResponseError;
+        const { error, detail, file } = parsed as XHRResponseError;
         const message =
-          error ?? detail ?? `Upload failed with status ${xhr.status}`;
+          error ??
+          detail ??
+          file?.[0] ??
+          `Upload failed with status ${xhr.status}`;
         reject(new Error(message));
         return;
       }

@@ -20,6 +20,8 @@ import type { APITypes } from '@api';
 import type { UploadedImage } from '#app/CaseNew/types';
 import type { NewCasePersistedState, UseNewCaseFormActionsArgs } from './types';
 
+const SCREEN_CHANGE_MS = 700;
+
 function useNewCaseFormActions({
   initialCase,
   state,
@@ -124,11 +126,12 @@ function useNewCaseFormActions({
     await Storage.removeItem(Storage.keys.caseDraft);
     dispatch({ type: 'setField', field: 'submitting', value: false });
 
-    if (uploadFailed) {
-      showUploadFailedModal();
-    }
-
     router.replace(`/case/${caseId}`);
+
+    if (uploadFailed) {
+      // iOS drops a modal that is presented while the screens are changing.
+      setTimeout(showUploadFailedModal, SCREEN_CHANGE_MS);
+    }
   };
 
   const actions = {
