@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Platform } from 'react-native';
 
 const TEXT_FIELDS = 'input, textarea';
-const BUTTONS = 'button, [role="button"], [tabindex="0"]';
+const BUTTONS = 'button, [role="button"]';
 
 // A mobile browser scrolls the whole page under its keyboard, so the page is sized to what stays visible.
 function useFitToKeyboard() {

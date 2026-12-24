@@ -42,6 +42,7 @@ function Interactive({
   hoverScale = 1,
   disabled = false,
   accessibilityLabel,
+  accessibilityRole,
   tabIndex,
 }: InteractiveProps) {
   const [hovered, setHovered] = useState(false);
@@ -50,6 +51,7 @@ function Interactive({
   return (
     <AnimatedPressable
       accessibilityLabel={accessibilityLabel}
+      accessibilityRole={accessibilityRole}
       tabIndex={tabIndex}
       disabled={disabled}
       onPress={onPress}

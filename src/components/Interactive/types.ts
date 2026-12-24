@@ -13,6 +13,7 @@ type InteractiveProps = {
   hoverScale?: number;
   disabled?: boolean;
   accessibilityLabel?: string;
+  accessibilityRole?: 'button';
   tabIndex?: 0 | -1;
 };
 

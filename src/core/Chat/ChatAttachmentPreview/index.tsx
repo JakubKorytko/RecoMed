@@ -49,6 +49,7 @@ function ChatAttachmentPreview({
             {attachment.name}
           </Text>
           <TouchableOpacity
+            accessibilityRole="button"
             onPress={() => onRemove(index)}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >

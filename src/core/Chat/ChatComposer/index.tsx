@@ -161,6 +161,7 @@ function ChatComposer({
       ]}
     >
       <Interactive
+        accessibilityRole="button"
         style={styles.attachButton}
         hoverStyle={{ backgroundColor: colors.background.card }}
         onPress={onAttach}
@@ -206,6 +207,7 @@ function ChatComposer({
         />
       </Animated.View>
       <Interactive
+        accessibilityRole="button"
         style={[
           styles.sendButton,
           { backgroundColor: colors.primary[500] },

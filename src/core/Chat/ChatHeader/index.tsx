@@ -38,6 +38,7 @@ function ChatHeader({
     >
       {showBack ? (
         <Interactive
+          accessibilityRole="button"
           hoverStyle={hover}
           style={styles.backButton}
           onPress={onBack}
@@ -46,6 +47,7 @@ function ChatHeader({
         </Interactive>
       ) : null}
       <Interactive
+        accessibilityRole="button"
         hoverStyle={hover}
         style={styles.headerProfile}
         onPress={() => router.push(`/physicians/${otherUser.id}`)}
@@ -89,6 +91,7 @@ function ChatHeader({
       </Interactive>
       <View style={styles.headerActions}>
         <Interactive
+          accessibilityRole="button"
           hoverStyle={hover}
           style={styles.headerAction}
           onPress={onReportProfile}
@@ -97,6 +100,7 @@ function ChatHeader({
           <Ionicons name="flag-outline" size={22} color={colors.error} />
         </Interactive>
         <Interactive
+          accessibilityRole="button"
           hoverStyle={hover}
           style={styles.headerAction}
           onPress={onMoreOptions}
