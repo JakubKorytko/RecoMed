@@ -86,6 +86,7 @@ const physician = {
     cannotMessage:
       'Messaging is unavailable because one user has blocked the other.',
     block: 'Block',
+    confirmBlock: 'Click again to block',
   },
   all: {
     title: 'All Physicians',

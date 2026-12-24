@@ -8,6 +8,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import withAlpha from '@src/theme/withAlpha';
+import useConfirmPress from '#app/Profile/ProfileMenu/useConfirmPress';
 import styles from './styles';
 import type { PhysicianProfileHeaderProps } from './types';
 
@@ -32,6 +33,10 @@ function PhysicianProfileHeader({
   const actionButtonLayoutStyle = isWide
     ? styles.actionButtonWide
     : styles.actionButtonCompact;
+  const block = useConfirmPress(() => onBlockToggle?.());
+  const blockKey = block.armed
+    ? 'physician.blockUser.confirmBlock'
+    : 'physician.blockUser.block';
 
   return (
     <View
@@ -138,7 +143,7 @@ function PhysicianProfileHeader({
                 borderColor: colors.error,
                 backgroundColor: withAlpha(colors.error, 'subtle'),
               }}
-              onPress={onBlockToggle}
+              onPress={isBlocked ? onBlockToggle : block.press}
             >
               {({ hovered }) => (
                 <>
@@ -153,9 +158,9 @@ function PhysicianProfileHeader({
                       { color: hovered ? colors.error : colors.text.secondary },
                     ]}
                   >
-                    {isBlocked
-                      ? content('physician.blockUser.unblock')
-                      : content('physician.blockUser.block')}
+                    {content(
+                      isBlocked ? 'physician.blockUser.unblock' : blockKey,
+                    )}
                   </Text>
                 </>
               )}
