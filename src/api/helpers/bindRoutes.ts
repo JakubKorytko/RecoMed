@@ -3,6 +3,7 @@ import Storage from '@src/Storage';
 import { isDemo } from '@src/utils/featureFlags';
 import DjangoTransform from '@api/helpers/transformer';
 import isDeployedEnvironment from '@src/utils/deployment';
+import fetchWithTimeout from './fetchWithTimeout';
 import type { Entries } from 'type-fest';
 import type { RouteParams } from '@api/types/internal.types';
 import type {
@@ -123,7 +124,7 @@ async function apiRequest<T extends object>(
   const sandbox = isDemo()
     ? await Storage.getItem(Storage.keys.demoSandbox)
     : null;
-  const response = await fetch(url, {
+  const response = await fetchWithTimeout(url, {
     ...options,
     credentials: 'include',
     headers: (() => {
