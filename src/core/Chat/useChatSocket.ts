@@ -174,7 +174,7 @@ function useChatSocket({
 
         socket.onerror = (error) => {
           if (!isActive) return;
-          console.error('Chat websocket error', error);
+          console.log('Chat websocket error', error);
         };
 
         socket.onclose = () => {
@@ -189,7 +189,7 @@ function useChatSocket({
         };
       } catch (error) {
         if (isActive) {
-          console.error('Chat websocket failed to connect', error);
+          console.log('Chat websocket failed to connect', error);
         }
       }
     };
