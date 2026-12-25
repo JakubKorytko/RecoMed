@@ -20,7 +20,7 @@ const values = {
   links: {
     github: 'https://github.com/JakubKorytko',
     linkedin: 'https://www.linkedin.com/in/jakub-korytko/',
-    website: 'https://google.com',
+    website: 'https://korytko.dev/',
   },
   apiUrl: resolveApiUrl(),
   repositoryUrl: 'https://github.com/JakubKorytko/RecoMed',
