@@ -48,6 +48,12 @@ const formatDateString = ({
 }: FormatDateStringParams) => {
   const date = new Date(dateString);
   if (time) return date.toLocaleTimeString(locale, options[option]);
+  // Polish needs the genitive month, which Intl only gives next to a day number.
+  if (option === 'monthYear' && locale.startsWith('pl')) {
+    return date
+      .toLocaleDateString(locale, options.monthDayYear)
+      .replace(/^\d+\s+/, '');
+  }
   return date.toLocaleDateString(locale, options[option]);
 };
 

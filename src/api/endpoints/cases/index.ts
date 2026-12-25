@@ -1,6 +1,7 @@
 // ============ Cases API ============
 import { Auth } from '@api/APIWrappers';
 import bindRoutes from '@api/helpers/bindRoutes';
+import { SLOW_REQUEST } from '@api/helpers/fetchWithTimeout';
 import type {
   AuditEvent,
   CaseComment,
@@ -92,12 +93,12 @@ const authApi = Auth({
   $getAllCases: routes.getAllCases.get<
     PaginatedResponse<MedicalCaseListItem>,
     MedicalCaseListItem[]
-  >(transforms.getAllCases),
+  >({ transform: transforms.getAllCases }),
 
   $getCasesByAuthor: routes.getCasesByAuthor.get<
     PaginatedResponse<MedicalCaseListItem>,
     MedicalCaseListItem[]
-  >(transforms.getCasesByAuthor),
+  >({ transform: transforms.getCasesByAuthor }),
 
   $getCaseById: routes.getCaseById.get<MedicalCaseDetail>(),
 
@@ -124,7 +125,7 @@ const authApi = Auth({
     },
     CaseComment,
     CaseComment | null
-  >(transforms.addComment),
+  >({ transform: transforms.addComment }),
 
   $updateComment: routes.updateComment.patch<
     { commentId: number; content: string },
@@ -141,15 +142,15 @@ const authApi = Auth({
     deletions: CaseCommentDeletionRecord[];
   }>(),
 
-  $likeCase: routes.likeCase.post<undefined, LikesObject, LikesObject | null>(
-    transforms.likeCase,
-  ),
+  $likeCase: routes.likeCase.post<undefined, LikesObject, LikesObject | null>({
+    transform: transforms.likeCase,
+  }),
 
   $likeComment: routes.likeComment.post<
     { commentId: number },
     LikesObject,
     LikesObject | null
-  >((data) => data),
+  >({ transform: (data) => data }),
 
   $acceptComment: routes.acceptComment.post<
     { commentId: number },
@@ -217,7 +218,7 @@ const authApi = Auth({
   $generateRecommendation: routes.generateRecommendation.post<
     GenerateRecommendationRequest,
     RecommendationDraft
-  >(),
+  >(SLOW_REQUEST),
 
   $getRecommendationEvents:
     routes.getRecommendationEvents.get<RecommendationReviewEvent[]>(),
@@ -229,7 +230,7 @@ const authApi = Auth({
     workflowEvents: CaseWorkflowEvent[];
     recommendations: RecommendationDraft[];
     auditEvents: AuditEvent[];
-  }>(),
+  }>(SLOW_REQUEST),
 }) satisfies API;
 
 const casesApi = authApi satisfies API;

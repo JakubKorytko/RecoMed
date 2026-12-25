@@ -70,12 +70,12 @@ const authApi = Auth({
   $getAllDiscussions: routes.getAllDiscussions.get<
     PaginatedResponse<DiscussionListItem>,
     DiscussionListItem[]
-  >(transforms.getAllDiscussions),
+  >({ transform: transforms.getAllDiscussions }),
 
   $getDiscussionsByAuthor: routes.getDiscussionsByAuthor.get<
     PaginatedResponse<DiscussionListItem>,
     DiscussionListItem[]
-  >(transforms.getDiscussionsByAuthor),
+  >({ transform: transforms.getDiscussionsByAuthor }),
 
   $getDiscussionById: routes.getDiscussionById.get<DiscussionDetail>(),
 
@@ -128,19 +128,19 @@ const authApi = Auth({
     },
     DiscussionReply,
     DiscussionReply | null
-  >(transforms.addReply),
+  >({ transform: transforms.addReply }),
 
   $likeDiscussion: routes.likeDiscussion.post<
     undefined,
     LikesObject,
     LikesObject | null
-  >(transforms.likeDiscussion),
+  >({ transform: transforms.likeDiscussion }),
 
   $likeReply: routes.likeReply.post<
     { replyId: number },
     LikesObject,
     LikesObject | null
-  >((data) => data),
+  >({ transform: (data) => data }),
 
   $getDiscussionContentHistory: routes.getDiscussionContentHistory.get<{
     revisions: DiscussionContentRevision[];

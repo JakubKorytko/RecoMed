@@ -18,6 +18,10 @@ const options = {
     day: 'numeric',
     year: 'numeric',
   },
+  monthYear: {
+    month: 'long',
+    year: 'numeric',
+  },
   longMonthDay: {
     month: 'long',
     day: 'numeric',
@@ -85,6 +89,9 @@ const formats = {
   time: {
     option: 'time',
     time: true,
+  },
+  monthYear: {
+    option: 'monthYear',
   },
 } as const satisfies DateAndTimeFormats;
 

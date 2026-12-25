@@ -8,10 +8,11 @@ import withIdempotencyKey from './idempotency';
 import type { Entries } from 'type-fest';
 import type { RouteParams } from '@api/types/internal.types';
 import type {
+  BindOptions,
   BoundApiMap,
   PostType,
   RequestMethod,
-  TransformType,
+  RequestOptions,
 } from '@api/types/bindRoutes.types';
 
 const defaultHeaders: HeadersInit = {
@@ -41,7 +42,7 @@ class APIRequestError extends Error {
 }
 
 function APIEndpoint<T extends `/${string}`>(route: T) {
-  const buildHeaders = (options: RequestInit, isFormData: boolean) => {
+  const buildHeaders = (options: RequestOptions, isFormData: boolean) => {
     const headers = new Headers(isFormData ? undefined : defaultHeaders);
     if (options.headers) {
       new Headers(options.headers).forEach((value, key) => {
@@ -62,16 +63,18 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
 
   const makeRequest =
     (method: RequestMethod) =>
-    <B extends object | FormData | undefined, R extends object, RT = R>(
-      transform?: TransformType<R, RT>,
-    ) => {
+    <B extends object | FormData | undefined, R extends object, RT = R>({
+      transform,
+      ...defaults
+    }: BindOptions<R, RT> = {}) => {
       return async (
         { params, body }: PostType<T, B>,
-        options: RequestInit = {},
+        options: RequestOptions = {},
       ): Promise<(typeof transform extends undefined ? R : RT) | null> => {
         const url = urlWithParams(route, params);
         try {
           const data = await apiRequest<R>(url, {
+            ...defaults,
             ...options,
             method,
             headers: buildHeaders(options, body instanceof FormData),
@@ -88,14 +91,18 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
     };
 
   return {
-    get: <R extends object, RT = R>(transform?: TransformType<R, RT>) => {
+    get: <R extends object, RT = R>({
+      transform,
+      ...defaults
+    }: BindOptions<R, RT> = {}) => {
       return async (
         params: RouteParams<T>,
-        options: RequestInit = {},
+        options: RequestOptions = {},
       ): Promise<(typeof transform extends undefined ? R : RT) | null> => {
         const url = urlWithParams(route, params);
         try {
           const data = await apiRequest<R>(url, {
+            ...defaults,
             ...options,
             method: 'GET',
             headers: buildHeaders(options, false),
@@ -117,7 +124,7 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
 
 const apiRequest = <T extends object>(
   endpoint: string,
-  options: RequestInit = {},
+  options: RequestOptions = {},
 ) =>
   withIdempotencyKey(endpoint, options, (prepared) =>
     sendRequest<T>(endpoint, prepared),
@@ -125,7 +132,7 @@ const apiRequest = <T extends object>(
 
 async function sendRequest<T extends object>(
   endpoint: string,
-  options: RequestInit = {},
+  options: RequestOptions = {},
 ) {
   const url = `${values.apiUrl}${endpoint}`;
 

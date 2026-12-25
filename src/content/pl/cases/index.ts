@@ -1,23 +1,14 @@
 import { squash } from '@src/content/helpers';
 import values from '@src/values';
+import { plural } from '@src/content/pl/helpers';
 import newCases from './new';
 
 const { _ } = squash;
 
-type PluralForms = [one: string, few: string, many: string];
-
-// Polish uses the "few" form for numbers ending in 2-4, except 12-14.
-const plural = (count: number, [one, few, many]: PluralForms) => {
-  if (count === 1) return one;
-  const isFew =
-    [2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100);
-  return isFew ? few : many;
-};
-
 const cases = {
   medicalCases: 'Przypadki medyczne',
   sharedCases: (count: number) =>
-    `${count} ${plural(count, ['udostępniony przypadek', 'udostępnione przypadki', 'udostępnionych przypadków'])}`,
+    `${count} ${plural(count, { one: 'udostępniony przypadek', few: 'udostępnione przypadki', many: 'udostępnionych przypadków' })}`,
   searchPlaceholder: 'Szukaj przypadków, objawów, tagów...',
   mostLiked: 'Najbardziej lubiane',
   mostDiscussed: 'Najczęściej dyskutowane',
@@ -205,7 +196,7 @@ const cases = {
   new: newCases,
   urgent: {
     urgentCase: (count: number) =>
-      `${count} ${plural(count, ['pilny przypadek wymaga', 'pilne przypadki wymagają', 'pilnych przypadków wymaga'])} uwagi`,
+      `${count} ${plural(count, { one: 'pilny przypadek wymaga', few: 'pilne przypadki wymagają', many: 'pilnych przypadków wymaga' })} uwagi`,
     tapToView: 'Dotknij, aby zobaczyć przypadki oznaczone jako pilne',
   },
   urgentOnly: 'Pilne',

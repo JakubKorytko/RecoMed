@@ -1,4 +1,4 @@
-import fetchWithTimeout from './fetchWithTimeout';
+import fetchWithTimeout, { SLOW_REQUEST } from './fetchWithTimeout';
 
 describe('fetchWithTimeout', () => {
   beforeEach(() => {
@@ -23,7 +23,9 @@ describe('fetchWithTimeout', () => {
 
   it('waits longer for a model answer', async () => {
     const settled = jest.fn();
-    fetchWithTimeout('/api/drugs/check_interactions/', {}).catch(settled);
+    fetchWithTimeout('/api/drugs/check_interactions/', SLOW_REQUEST).catch(
+      settled,
+    );
     await jest.advanceTimersByTimeAsync(30_000);
     expect(settled).not.toHaveBeenCalled();
     await jest.advanceTimersByTimeAsync(150_000);

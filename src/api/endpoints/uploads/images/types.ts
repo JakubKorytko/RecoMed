@@ -42,6 +42,7 @@ type UploadProgressHandler = (progress: number) => void;
 type XHRResponseError = {
   error: string | undefined;
   detail: string | undefined;
+  // Django REST lists a form field's errors under the field's own name.
   file?: string | string[];
 };
 

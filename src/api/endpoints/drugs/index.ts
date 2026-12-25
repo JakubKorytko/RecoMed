@@ -1,6 +1,7 @@
 // ============ Drugs API ============
 import { Auth } from '@api/APIWrappers';
 import bindRoutes from '@api/helpers/bindRoutes';
+import { SLOW_REQUEST } from '@api/helpers/fetchWithTimeout';
 import type {
   DrugCategory,
   DrugInfo,
@@ -61,12 +62,12 @@ const transforms = {
 
 const drugsApi = Auth({
   $getAllDrugs: routes.getAllDrugs.get<PaginatedResponse<DrugInfo>, DrugInfo[]>(
-    transforms.getAllDrugs,
+    { transform: transforms.getAllDrugs },
   ),
 
-  $searchDrugs: routes.searchDrugs.get<DrugSearchResponse, DrugSearchResult[]>(
-    transforms.getSearchDrugs,
-  ),
+  $searchDrugs: routes.searchDrugs.get<DrugSearchResponse, DrugSearchResult[]>({
+    transform: transforms.getSearchDrugs,
+  }),
 
   $getDrugById: routes.getDrugById.get<DrugInfo>(),
 
@@ -75,7 +76,7 @@ const drugsApi = Auth({
   $checkInteractions: routes.checkInteractions.post<
     CheckInteractionsRequest,
     CheckInteractionsResponse
-  >(),
+  >(SLOW_REQUEST),
 
   $getDailyMedDrugByName: routes.getDailyMedDrugByName.get<
     ExternalDrugReference & {

@@ -189,6 +189,7 @@ function useChatSocket({
         };
       } catch (error) {
         if (isActive) {
+          // console.error would raise the red development overlay.
           console.log('Chat websocket failed to connect', error);
         }
       }

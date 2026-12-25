@@ -33,18 +33,18 @@ const notificationsApi = Auth({
   $getNotifications: routes.getNotifications.get<
     PaginatedResponse<Notification>,
     Notification[]
-  >(transforms.getNotifications),
+  >({ transform: transforms.getNotifications }),
 
-  $getUnreadCount: routes.getUnreadCount.get<{ count: number }, number>(
-    transforms.getUnreadCount,
-  ),
+  $getUnreadCount: routes.getUnreadCount.get<{ count: number }, number>({
+    transform: transforms.getUnreadCount,
+  }),
 
-  $markAsRead: routes.markAsRead.post<undefined, StatusResponse, boolean>(
-    transforms.markAsRead,
-  ),
+  $markAsRead: routes.markAsRead.post<undefined, StatusResponse, boolean>({
+    transform: transforms.markAsRead,
+  }),
 
   $markAllAsRead: routes.markAllAsRead.post<undefined, StatusResponse, boolean>(
-    transforms.markAllAsRead,
+    { transform: transforms.markAllAsRead },
   ),
 }) satisfies API;
 

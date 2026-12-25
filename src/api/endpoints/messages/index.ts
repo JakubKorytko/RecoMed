@@ -38,7 +38,7 @@ const messagesApi = Auth({
   $getConversations: routes.getConversations.get<
     PaginatedResponse<Conversation>,
     Conversation[]
-  >(transforms.getConversations),
+  >({ transform: transforms.getConversations }),
 
   $getConversationById: routes.getConversationById.get<Conversation>(),
 
@@ -48,9 +48,9 @@ const messagesApi = Auth({
 
   $sendMessageWithFile: routes.sendMessage.post<FormData, Message>(),
 
-  $markAsRead: routes.markAsRead.post<undefined, StatusResponse, boolean>(
-    transforms.markAsRead,
-  ),
+  $markAsRead: routes.markAsRead.post<undefined, StatusResponse, boolean>({
+    transform: transforms.markAsRead,
+  }),
 
   $muteNotifications: routes.muteNotifications.post<
     undefined,

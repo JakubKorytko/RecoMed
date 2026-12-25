@@ -94,7 +94,8 @@ function NotificationListener() {
         };
       } catch (error) {
         if (isActive) {
-          console.error('Notification websocket failed to connect', error);
+          // console.error would raise the red development overlay.
+          console.log('Notification websocket failed to connect', error);
         }
       }
     };

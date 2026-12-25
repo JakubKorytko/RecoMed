@@ -101,18 +101,18 @@ const authApi = Auth({
 
   $searchPhysicians: routes.searchPhysicians.get<UserModerationListItem[]>(),
 
-  $getCurrentUser: routes.getCurrentUser.get<UserSession>(
-    transforms.getCurrentUser,
-  ),
+  $getCurrentUser: routes.getCurrentUser.get<UserSession>({
+    transform: transforms.getCurrentUser,
+  }),
 
   $updateProfile: routes.updateProfile.patch<Partial<UserProfile>, UserProfile>(
-    transforms.updateProfile,
+    { transform: transforms.updateProfile },
   ),
 
   $completeProfile: routes.completeProfile.post<
     Partial<UserProfile>,
     UserProfile
-  >(transforms.completeProfile),
+  >({ transform: transforms.completeProfile }),
 
   $profileStatus: routes.profileStatus.get<{
     isProfileComplete: boolean;
@@ -211,12 +211,12 @@ const publicApi = {
       email: string;
     },
     { user: UserProfile; token: string }
-  >(transforms.register),
+  >({ transform: transforms.register }),
 
   $login: routes.login.post<
     { username: string; password: string },
     { user: UserProfile; token: string }
-  >(transforms.login),
+  >({ transform: transforms.login }),
 
   $resetPasswordRequest: routes.resetPasswordRequest.post<
     PasswordResetRequest,

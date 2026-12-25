@@ -1,7 +1,14 @@
 import Storage from '@src/Storage';
 
-const CREATE_ENDPOINTS =
-  /\/(cases|discussions)\/$|\/(add_comment|add_reply|send_message|recommendations)\/$/;
+// POST requests that add a new record every time they reach the server.
+const CREATE_ENDPOINTS = [
+  /\/cases\/$/,
+  /\/discussions\/$/,
+  /\/add_comment\/$/,
+  /\/add_reply\/$/,
+  /\/send_message\/$/,
+  /\/recommendations\/$/,
+];
 // The native secure store is meant for small values.
 const MAX_PENDING = 10;
 
@@ -25,36 +32,70 @@ const savePending = (pending: Pending) => {
   return Storage.setItem(Storage.keys.pendingCreates, JSON.stringify(pending));
 };
 
+// A File serializes to {}, so it is told apart by name, size and date.
+const describeEntry = ([name, value]: [string, unknown]) =>
+  value instanceof File
+    ? [name, value.name, value.size, value.lastModified]
+    : [name, value];
+
+// Text that is equal for two requests with the same content.
 const describeBody = (body: RequestInit['body']) => {
-  if (!(body instanceof FormData)) {
-    return typeof body === 'string' ? body : '';
-  }
+  if (!(body instanceof FormData)) return typeof body === 'string' ? body : '';
+  // React Native exposes getParts, while the web FormData is iterable.
   const form = body as FormData & { getParts?: () => unknown };
   if (form.getParts) return JSON.stringify(form.getParts());
-  return JSON.stringify(
-    Array.from(form as unknown as Iterable<[string, unknown]>, (entry) =>
-      entry[1] instanceof File
-        ? [entry[0], entry[1].name, entry[1].size, entry[1].lastModified]
-        : entry,
-    ),
-  );
+  const entries = Array.from(form as unknown as Iterable<[string, unknown]>);
+  return JSON.stringify(entries.map(describeEntry));
 };
 
+// djb2 fingerprint, so that request bodies are not kept in storage.
 const hash = (text: string) => {
-  let value = 5381;
+  let digest = 5381;
   for (let index = 0; index < text.length; index += 1) {
-    value = (value * 33 + text.charCodeAt(index)) % 4294967296;
+    digest = (digest * 33 + text.charCodeAt(index)) % 4294967296;
   }
-  return `${value.toString(36)}-${text.length}`;
+  return `${digest.toString(36)}-${text.length}`;
 };
 
-const newKey = () =>
-  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`;
+const randomPart = () => Math.random().toString(36).slice(2);
+const generateKey = () =>
+  [Date.now().toString(36), randomPart(), randomPart()].join('-');
 
 // A refusal means nothing was created; any other failure leaves that unknown.
 const isRefusal = (error: unknown) => {
   const { status } = error as { status?: number };
   return status !== undefined && status < 500 && status !== 409;
+};
+
+const sendWithKey = <T>(options: RequestInit, key: string, send: Send<T>) => {
+  const headers = new Headers(options.headers);
+  headers.set('Idempotency-Key', key);
+  return send({ ...options, headers });
+};
+
+// Keeps the key in storage until the outcome of the request is known.
+const sendRemembered = async <T>(
+  fingerprint: string,
+  options: RequestInit,
+  send: Send<T>,
+) => {
+  const pending = await loadPending();
+  const key = pending[fingerprint] ?? generateKey();
+  pending[fingerprint] = key;
+  await savePending(pending);
+  const forget = () => {
+    delete pending[fingerprint];
+    return savePending(pending);
+  };
+
+  try {
+    const result = await sendWithKey(options, key, send);
+    await forget();
+    return result;
+  } catch (error) {
+    if (isRefusal(error)) await forget();
+    throw error;
+  }
 };
 
 /** Repeats the key of a create whose outcome is unknown, so the server does not create it twice. */
@@ -63,38 +104,21 @@ async function withIdempotencyKey<T>(
   options: RequestInit,
   send: Send<T>,
 ): Promise<T> {
-  if (options.method !== 'POST' || !CREATE_ENDPOINTS.test(endpoint)) {
-    return send(options);
-  }
+  const isCreate =
+    options.method === 'POST' &&
+    CREATE_ENDPOINTS.some((pattern) => pattern.test(endpoint));
+  if (!isCreate) return send(options);
+
   const fingerprint = hash(endpoint + describeBody(options.body));
   // An identical request still running is a second message, not a retry.
-  const isTwin = inFlight.has(fingerprint);
-  inFlight.add(fingerprint);
-  const pending = await loadPending();
-  const key = (!isTwin && pending[fingerprint]) || newKey();
-  if (!isTwin) {
-    pending[fingerprint] = key;
-    await savePending(pending);
+  if (inFlight.has(fingerprint)) {
+    return sendWithKey(options, generateKey(), send);
   }
-
-  const headers = new Headers(options.headers);
-  headers.set('Idempotency-Key', key);
-  let isSettled = false;
+  inFlight.add(fingerprint);
   try {
-    const result = await send({ ...options, headers });
-    isSettled = true;
-    return result;
-  } catch (error) {
-    isSettled = isRefusal(error);
-    throw error;
+    return await sendRemembered(fingerprint, options, send);
   } finally {
-    if (!isTwin) {
-      inFlight.delete(fingerprint);
-      if (isSettled) {
-        delete pending[fingerprint];
-        await savePending(pending);
-      }
-    }
+    inFlight.delete(fingerprint);
   }
 }
 
