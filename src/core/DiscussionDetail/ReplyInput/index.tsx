@@ -119,6 +119,7 @@ function ReplyInput({
           pressedScale={0.88}
           onPress={onSend}
           disabled={!value.trim()}
+          accessibilityLabel={content('discussions.sendReply')}
         >
           <Ionicons
             name="send"

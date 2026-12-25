@@ -13,6 +13,8 @@ const home = {
   drugLookup: 'Drug Lookup',
   activityFeed: 'Activity Feed',
   seeAll: 'See All',
+  getStarted: 'Get started',
+  getStartedSubtitle: 'Short video tutorials',
   noActivityFound: 'No Activity Found',
   noActivityDescription:
     'There are no recent cases or discussions in your feed.',

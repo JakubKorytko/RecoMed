@@ -13,6 +13,8 @@ const home = {
   startDiscussion: 'Rozpocznij dyskusję',
   drugLookup: 'Wyszukiwarka leków',
   activityFeed: 'Kanał aktywności',
+  getStarted: 'Zacznij tutaj',
+  getStartedSubtitle: 'Krótkie tutoriale wideo',
   seeAll: 'Zobacz wszystkie',
   noActivityFound: 'Brak aktywności',
   noActivityDescription:

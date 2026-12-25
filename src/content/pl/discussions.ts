@@ -20,6 +20,7 @@ const discussions = {
   participating: (count: number) => `Uczestnicy (${count})`,
   replies: (count: number) => `Odpowiedzi (${count})`,
   addReply: 'Dodaj odpowiedź...',
+  sendReply: 'Wyślij odpowiedź',
   replyingTo: ({ name }: { name: string }) => `Odpowiedź dla ${name}`,
   replyTo: ({ name }: { name: string }) => `Odpowiedz dla ${name}...`,
   reply: 'Odpowiedź',

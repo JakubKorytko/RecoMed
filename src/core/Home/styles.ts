@@ -42,10 +42,13 @@ const styles = StyleSheet.create({
   },
   primaryColumn: {
     width: 400,
+    flexGrow: 0,
     flexShrink: 0,
     minWidth: 0,
+  },
+  primaryColumnContent: {
     gap: Sizes.spacing.lg,
-    alignSelf: 'flex-start',
+    paddingBottom: Sizes.spacing.xl,
   },
   interactionPromoWrap: {
     marginTop: Sizes.spacing.sm,

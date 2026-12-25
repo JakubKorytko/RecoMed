@@ -7,6 +7,7 @@ const common = {
   cases: 'Przypadki',
   messages: 'Wiadomości',
   profile: 'Profil',
+  like: 'Polub',
   latest: 'Najnowsze',
   you: 'Ty',
   diagnosis: 'Diagnoza',

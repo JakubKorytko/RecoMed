@@ -10,6 +10,7 @@ import ActivityFeed from '#app/Home/ActivityFeed';
 import WelcomeBanner from '#app/Home/WelcomeBanner';
 import QuickStats from '#app/Home/QuickStats';
 import QuickActions from '#app/Home/QuickActions';
+import GetStartedCard from '#app/Home/GetStartedCard';
 import styles from './styles';
 import type { HomeData } from './types';
 
@@ -96,6 +97,8 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
             }}
           />
         )}
+
+        <GetStartedCard />
 
         <GetAppBanner />
 

@@ -9,6 +9,7 @@ import ActivityFeed from '#app/Home/ActivityFeed';
 import WelcomeBanner from '#app/Home/WelcomeBanner';
 import QuickStats from '#app/Home/QuickStats';
 import QuickActions from '#app/Home/QuickActions';
+import GetStartedCard from '#app/Home/GetStartedCard';
 import DrugLookupPanel from '#app/DrugLookup/DrugLookupPanel';
 import InteractionCheckerCard from '#app/DrugLookup/InteractionCheckerCard';
 import InteractionCheckerPanel from '#app/InteractionChecker/InteractionCheckerPanel';
@@ -113,7 +114,10 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
         messageStyle={styles.groupMessage}
       >
         <View style={[styles.layout, styles.layoutWide]}>
-          <View style={styles.primaryColumn}>
+          <ScrollView
+            style={styles.primaryColumn}
+            contentContainerStyle={styles.primaryColumnContent}
+          >
             {user.session ? (
               <ApiStatusView
                 onRetry={retry}
@@ -192,8 +196,10 @@ function HomeWide({ refresh, feed, stats, user, wide, actions }: HomeData) {
               </View>
             ) : null}
 
+            <GetStartedCard />
+
             <GetAppBanner />
-          </View>
+          </ScrollView>
 
           <View style={styles.secondaryColumn}>{wideRightContent}</View>
         </View>

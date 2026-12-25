@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import Interactive from '@components/Interactive';
+import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { scalePulse } from '@src/theme/animations';
 import type { LikeButtonProps } from './types';
@@ -23,6 +24,7 @@ function LikeButton({
   textStyle,
 }: LikeButtonProps) {
   const { colors } = useTheme();
+  const { content } = useContent();
   const [pressCount, setPressCount] = useState(0);
   const tint = liked ? colors.error : undefined;
 
@@ -30,6 +32,7 @@ function LikeButton({
     <Interactive
       style={style}
       pressedScale={0.92}
+      accessibilityLabel={`${content('common.like')}, ${count}`}
       onPress={() => {
         setPressCount((n) => n + 1);
         onPress();

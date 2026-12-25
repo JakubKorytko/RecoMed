@@ -7,6 +7,7 @@ const common = {
   messages: 'Messages',
   profile: 'Profile',
   latest: 'Latest',
+  like: 'Like',
   you: 'You',
   diagnosis: 'Diagnosis',
   ok: 'OK',
