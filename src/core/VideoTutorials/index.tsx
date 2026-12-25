@@ -16,7 +16,7 @@ import styles from './styles';
 function VideoTutorialsScreen() {
   const router = useAppRouter();
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, language } = useContent();
   const { isWide } = useResponsiveLayout();
   const [selectedId, setSelectedId] = useState(TUTORIALS[0].id);
   const selected = TUTORIALS.find((item) => item.id === selectedId);
@@ -37,8 +37,8 @@ function VideoTutorialsScreen() {
       >
         <View style={styles.stage}>
           <TutorialPlayer
-            key={`${selected.id}-${isWide ? 'wide' : 'narrow'}`}
-            source={isWide ? selected.wide : selected.narrow}
+            key={`${selected.id}-${isWide ? 'wide' : 'narrow'}-${language}`}
+            source={(isWide ? selected.wide : selected.narrow)[language]}
             isPortrait={!isWide}
           />
           <Text style={[styles.stageTitle, { color: colors.text.primary }]}>

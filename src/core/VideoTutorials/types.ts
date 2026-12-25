@@ -1,3 +1,6 @@
+import type { VideoSource } from 'expo-video';
+import type { Language } from '@src/content/types';
+
 type TutorialId =
   | 'gettingStarted'
   | 'postingCase'
@@ -7,12 +10,12 @@ type TutorialId =
 
 type Tutorial = {
   id: TutorialId;
-  wide: number;
-  narrow: number;
+  wide: Record<Language, VideoSource>;
+  narrow: Record<Language, VideoSource>;
 };
 
 type TutorialPlayerProps = {
-  source: number;
+  source: VideoSource;
   isPortrait: boolean;
 };
 
