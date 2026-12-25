@@ -32,7 +32,7 @@ function AboutScreen() {
 
   const handleSocialLink = (platform: string) => {
     const urls: SocialLinkUrls = {
-      twitter: values.links.twitter,
+      github: values.links.github,
       linkedin: values.links.linkedin,
       website: values.links.website,
     };

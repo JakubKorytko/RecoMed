@@ -14,8 +14,8 @@ const values = {
     [refs.language.pl]: 'Polski',
   },
   email: {
-    legal: 'legal@email.com',
-    support: 'support@email.com',
+    legal: 'recomed@korytko.me',
+    support: 'recomed@korytko.me',
   },
   address: {
     city: 'San Francisco',
@@ -25,8 +25,8 @@ const values = {
     street: '123 Medical Center Drive',
   },
   links: {
-    twitter: 'https://twitter.com/',
-    linkedin: 'https://linkedin.com/',
+    github: 'https://github.com/JakubKorytko',
+    linkedin: 'https://www.linkedin.com/in/jakub-korytko/',
     website: 'https://google.com',
   },
   emergency: {

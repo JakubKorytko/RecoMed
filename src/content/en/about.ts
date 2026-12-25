@@ -47,7 +47,7 @@ const about = {
   },
   social: {
     title: 'Connect With Us',
-    twitter: 'Twitter',
+    github: 'GitHub',
     linkedin: 'LinkedIn',
     website: 'Website',
   },

@@ -51,7 +51,7 @@ const about = {
   },
   social: {
     title: 'Połącz się z nami',
-    twitter: 'Twitter',
+    github: 'GitHub',
     linkedin: 'LinkedIn',
     website: 'Strona internetowa',
   },

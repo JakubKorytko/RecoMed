@@ -13,10 +13,10 @@ function SocialLinks({ onSocialLink }: SocialLinksProps) {
 
   const socialItems = [
     {
-      platform: 'twitter',
-      icon: 'logo-twitter' as const,
-      color: '#1DA1F2',
-      label: social.twitter,
+      platform: 'github',
+      icon: 'logo-github' as const,
+      color: colors.text.primary,
+      label: social.github,
     },
     {
       platform: 'linkedin',
