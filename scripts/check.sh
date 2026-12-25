@@ -20,6 +20,11 @@ CHECKS=(
     "react-compiler|npm run react-compiler-quiet"
 )
 
+# The recordings are a separate package, checked only where it is installed.
+if [ -d tutorials/node_modules/playwright ]; then
+    CHECKS+=("tutorials|npm run tutorials:verify --silent")
+fi
+
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
 

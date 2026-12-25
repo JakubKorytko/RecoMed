@@ -1,0 +1,144 @@
+#tut-cursor {
+  position: fixed;
+  left: -30px;
+  top: -30px;
+  width: 22px;
+  height: 22px;
+  z-index: 2147483647;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.tut-ripple {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  background: rgba(13, 148, 136, 0.45);
+  z-index: 2147483646;
+  pointer-events: none;
+  animation: tut-ripple 0.8s ease-out forwards;
+}
+
+@keyframes tut-ripple {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+#tut-caption {
+  position: fixed;
+  left: 50%;
+  bottom: var(--tut-bottom);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: max-content;
+  max-width: 92%;
+  box-sizing: border-box;
+  background: #0d9488;
+  color: #fff;
+  font:
+    700 26px/1.35 'Segoe UI',
+    sans-serif;
+  padding: 16px 26px 16px 18px;
+  border: 2px solid #5eead4;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  z-index: 2147483647;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+#tut-caption i {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: #fff;
+  color: #0f766e;
+  font-style: normal;
+}
+
+#tut-caption:empty {
+  display: none;
+}
+
+#tut-caption.tut-top {
+  top: 20px;
+  bottom: auto;
+}
+
+#tut-caption.tut-in {
+  animation: tut-in 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+@keyframes tut-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 28px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+#tut-spot {
+  position: fixed;
+  border-radius: 14px;
+  z-index: 2147483645;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    0 0 0 200vmax rgba(2, 6, 23, 0.5),
+    0 0 24px 6px rgba(45, 212, 191, 0.55);
+  transition: opacity 0.3s;
+}
+
+#tut-card {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px;
+  text-align: center;
+  background: linear-gradient(135deg, #0f766e, #0f172a);
+  color: #fff;
+  font-family: 'Segoe UI', sans-serif;
+  z-index: 2147483644;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+#tut-card b {
+  font-size: 34px;
+}
+
+#tut-card span {
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.tut-phone #tut-caption {
+  font-size: 19px;
+  padding: 12px 16px;
+}
+
+.tut-phone #tut-caption.tut-top {
+  top: 70px;
+}

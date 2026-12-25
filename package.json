@@ -14,7 +14,10 @@
     "react-compiler-all": "tsx ./scripts/react-compiler.ts app src",
     "react-compiler-quiet": "tsx ./scripts/react-compiler.ts --quiet app src",
     "ts-check": "tsc --noEmit",
-    "test": "jest"
+    "test": "jest",
+    "tutorials:check": "tsx --tsconfig tutorials/tsconfig.json --require ./tutorials/register.ts tutorials/run.ts check",
+    "tutorials:record": "tsx --tsconfig tutorials/tsconfig.json --require ./tutorials/register.ts tutorials/run.ts record",
+    "tutorials:verify": "tsc --noEmit -p tutorials && eslint tutorials"
   },
   "dependencies": {
     "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
