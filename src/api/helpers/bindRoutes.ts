@@ -4,6 +4,7 @@ import { isDemo } from '@src/utils/featureFlags';
 import DjangoTransform from '@api/helpers/transformer';
 import isDeployedEnvironment from '@src/utils/deployment';
 import fetchWithTimeout from './fetchWithTimeout';
+import withIdempotencyKey from './idempotency';
 import type { Entries } from 'type-fest';
 import type { RouteParams } from '@api/types/internal.types';
 import type {
@@ -114,7 +115,15 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
   };
 }
 
-async function apiRequest<T extends object>(
+const apiRequest = <T extends object>(
+  endpoint: string,
+  options: RequestInit = {},
+) =>
+  withIdempotencyKey(endpoint, options, (prepared) =>
+    sendRequest<T>(endpoint, prepared),
+  );
+
+async function sendRequest<T extends object>(
   endpoint: string,
   options: RequestInit = {},
 ) {

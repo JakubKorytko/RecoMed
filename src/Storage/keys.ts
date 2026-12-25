@@ -7,6 +7,7 @@ const StorageKeys = {
   caseDraft: 'case_draft',
   demoSandbox: 'demo_sandbox',
   demoAccepted: 'demo_accepted',
+  pendingCreates: 'pending_creates',
 } as const;
 
 type StorageValues = {
@@ -16,6 +17,7 @@ type StorageValues = {
   [StorageKeys.caseDraft]: string;
   [StorageKeys.demoSandbox]: string;
   [StorageKeys.demoAccepted]: string;
+  [StorageKeys.pendingCreates]: string;
 };
 
 export type { StorageValues };
