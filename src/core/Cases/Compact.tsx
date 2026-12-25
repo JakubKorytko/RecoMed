@@ -13,6 +13,7 @@ import CasesList from '#app/Cases/CasesList';
 import QuickFilters from '#app/Cases/QuickFilters';
 import UrgentCases from '#app/Cases/UrgentCases';
 import Fab from '@components/Fab';
+import { useContent } from '@src/context/ContentContext';
 import useHideOnScroll from '@src/hooks/useHideOnScroll';
 import styles from './styles';
 import type { CasesScreenData } from './types';
@@ -28,6 +29,7 @@ function CasesCompact({
   onCreateCase,
 }: CasesScreenData) {
   const { colors } = useTheme();
+  const { content } = useContent();
   const fab = useHideOnScroll();
 
   return (
@@ -96,7 +98,11 @@ function CasesCompact({
       </ScrollView>
 
       {list.canCreateCase ? (
-        <Fab onPress={onCreateCase} animatedStyle={fab.style}>
+        <Fab
+          label={content('home.newCase')}
+          onPress={onCreateCase}
+          animatedStyle={fab.style}
+        >
           <Ionicons name="add" size={28} color="#FFFFFF" />
         </Fab>
       ) : null}

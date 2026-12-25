@@ -8,7 +8,7 @@ import styles from './styles';
 import type { FabProps } from './types';
 
 /** Round floating action button that squeezes on press and can slide away via an animated style. */
-function Fab({ onPress, children, animatedStyle }: FabProps) {
+function Fab({ onPress, children, animatedStyle, label }: FabProps) {
   const { colors } = useTheme();
 
   return (
@@ -22,7 +22,12 @@ function Fab({ onPress, children, animatedStyle }: FabProps) {
         animatedStyle,
       ]}
     >
-      <Interactive style={styles.inner} pressedScale={0.92} onPress={onPress}>
+      <Interactive
+        style={styles.inner}
+        pressedScale={0.92}
+        onPress={onPress}
+        accessibilityLabel={label}
+      >
         {children}
       </Interactive>
     </Animated.View>

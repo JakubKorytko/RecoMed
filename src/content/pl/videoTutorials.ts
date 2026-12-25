@@ -11,7 +11,7 @@ const videoTutorials = {
     },
     discussions: {
       title: 'Udział w dyskusjach',
-      description: 'Odpowiadaj, reaguj i obserwuj ważne dla Ciebie tematy.',
+      description: 'Odpowiadaj, reaguj i zapisuj ważne dla Ciebie posty.',
     },
     drugTools: {
       title: 'Leki i sprawdzanie interakcji',

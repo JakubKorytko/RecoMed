@@ -11,7 +11,7 @@ const videoTutorials = {
     },
     discussions: {
       title: 'Joining discussions',
-      description: 'Reply, react and follow topics you care about.',
+      description: 'Reply, react and save posts you care about.',
     },
     drugTools: {
       title: 'Drug lookup and interaction checker',

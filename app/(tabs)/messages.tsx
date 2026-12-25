@@ -3,6 +3,7 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Header from '@components/Header';
 import NewMessageModal from '#app/Community/NewMessageModal';
+import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import MessagesWide from '#app/Messages/Wide';
 import MessagesCompact from '#app/Messages/Compact';
@@ -11,6 +12,7 @@ import styles from '#app/Messages/styles';
 
 function MessagesScreen() {
   const { colors } = useTheme();
+  const { content } = useContent();
   const {
     isWide,
     headerTitle,
@@ -42,6 +44,7 @@ function MessagesScreen() {
             },
           ]}
           onPress={onFabPress}
+          accessibilityLabel={content('chat.messages.newMessage')}
         >
           <Ionicons name="chatbubble-ellipses" size={24} color="#FFFFFF" />
         </TouchableOpacity>

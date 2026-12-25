@@ -110,7 +110,11 @@ function CommunityCompact({
 
       <NewDiscussionsPill count={newDiscussions.count} onPress={showNew} />
 
-      <Fab onPress={openNewDiscussion} animatedStyle={fab.style}>
+      <Fab
+        label={content('home.startDiscussion')}
+        onPress={openNewDiscussion}
+        animatedStyle={fab.style}
+      >
         <Ionicons name="add" size={28} color={colors.text.primary} />
       </Fab>
     </View>

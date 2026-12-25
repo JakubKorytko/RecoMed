@@ -35,7 +35,7 @@ const privacyAndSecurity = {
   changePasswordFailed: 'Nie udało się zmienić hasła. Spróbuj ponownie.',
   allowMessages: 'Zezwól na wiadomości',
   deleteAccountMessage: 'Trwale usuń swoje konto i wszystkie dane',
-  pageTitle: 'Prywatność & Bezpieczeństwo',
+  pageTitle: 'Prywatność',
   showOnlineStatus: 'Pokaż status online',
   changePasswordDescription: 'Aktualizuj swoje hasło',
   activeSessionsValue: (count: number) =>
