@@ -100,6 +100,7 @@ const common = {
   reportSubmitted: 'Zgłoszenie wysłane',
   reportSubmittedMessage:
     'Dziękujemy za pomoc w utrzymaniu bezpieczeństwa społeczności. Sprawdzimy to zgłoszenie.',
+  actionFailedTitle: 'Nie udało się',
   reportFailedTitle: 'Nie udało się wysłać zgłoszenia',
   reportFailedMessage: 'Nie można wysłać zgłoszenia. Spróbuj ponownie.',
   reportReasons: {

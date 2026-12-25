@@ -98,6 +98,7 @@ const common = {
   reportSubmitted: 'Report submitted',
   reportSubmittedMessage:
     'Thanks for helping keep the community safe. We will review this report.',
+  actionFailedTitle: 'Action failed',
   reportFailedTitle: 'Report failed',
   reportFailedMessage: 'Could not submit report. Please try again.',
   reportReasons: {

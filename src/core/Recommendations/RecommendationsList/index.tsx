@@ -25,7 +25,7 @@ function RecommendationsList({
 
   const notifyFailure = (message: string) => {
     showModal({
-      title: content('common.reportFailedTitle'),
+      title: content('common.actionFailedTitle'),
       message,
       icon: 'alert-circle-outline',
       iconColor: colors.error,
