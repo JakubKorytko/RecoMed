@@ -10,7 +10,8 @@ const makeNotification = (
 ): APITypes.Notifications.Notification => ({
   id: 1,
   type: 'caseComment',
-  title: 'New comment',
+  actorName: 'Ann Lee',
+  params: {},
   body: 'Hello',
   isRead: false,
   createdAt: '2026-05-03T16:00:00.000Z',

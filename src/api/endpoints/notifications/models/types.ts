@@ -8,5 +8,12 @@ type NotificationRelatedType =
   | 'report'
   | 'ai_job'
   | '';
+type ReportTarget =
+  | 'case'
+  | 'discussion'
+  | 'case_comment'
+  | 'discussion_reply'
+  | 'profile'
+  | 'message';
 
-export type { NotificationRelatedType, NotificationType };
+export type { NotificationRelatedType, NotificationType, ReportTarget };

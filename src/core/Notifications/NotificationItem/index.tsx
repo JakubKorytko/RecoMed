@@ -6,13 +6,16 @@ import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime } from '@src/utils/formatters';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
-import localizeServerText from '#app/Notifications/serverText';
+import {
+  notificationBody,
+  notificationTitle,
+} from '#app/Notifications/notificationText';
 import styles from './styles';
 import type { NotificationConfigMap, NotificationItemProps } from './types';
 
 function NotificationItem({ notification, onPress }: NotificationItemProps) {
   const { colors } = useTheme();
-  const { locale } = useContent();
+  const { content, locale } = useContent();
 
   const notificationConfig: NotificationConfigMap = {
     caseComment: { icon: 'chatbubble', color: colors.primary[500] },
@@ -24,6 +27,10 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
     mention: { icon: 'at', color: colors.info },
     newMessage: { icon: 'mail', color: colors.warning },
     recommendationApproved: { icon: 'checkmark-circle', color: colors.success },
+    recommendationOverridden: {
+      icon: 'swap-horizontal',
+      color: colors.warning,
+    },
     reportCreated: { icon: 'alert-circle', color: colors.error },
     'ai.export_ready': { icon: 'sparkles', color: colors.info },
     followedCase: { icon: 'folder', color: colors.primary[500] },
@@ -66,13 +73,13 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
             !notification.isRead && styles.unreadTitle,
           ]}
         >
-          {localizeServerText(notification.title, locale)}
+          {notificationTitle(notification, content)}
         </Text>
         <Text
           style={[styles.body, { color: colors.text.secondary }]}
           numberOfLines={2}
         >
-          {localizeServerText(notification.body, locale)}
+          {notificationBody(notification, content)}
         </Text>
         <Text style={[styles.time, { color: colors.text.tertiary }]}>
           {formatDateAndTime(notification.createdAt, 'relativeDate', locale)}

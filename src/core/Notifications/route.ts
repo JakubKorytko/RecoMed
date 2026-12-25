@@ -39,6 +39,7 @@ const getNotificationRoute = (
     case 'caseComment':
     case 'caseCommentReply':
     case 'recommendationApproved':
+    case 'recommendationOverridden':
       return `/case/${notification.relatedId}` as const;
     case 'discussionReply':
     case 'mention':

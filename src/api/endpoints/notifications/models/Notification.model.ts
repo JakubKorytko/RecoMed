@@ -1,9 +1,15 @@
-import type { NotificationRelatedType, NotificationType } from './types';
+import type {
+  NotificationRelatedType,
+  NotificationType,
+  ReportTarget,
+} from './types';
 
 interface Notification {
   id: number;
   type: NotificationType;
-  title: string;
+  actorName: string;
+  params: { target?: ReportTarget; job?: number };
+  /** Text a user wrote; empty when the whole notification is worded here. */
   body: string;
   isRead: boolean;
   createdAt: string;
