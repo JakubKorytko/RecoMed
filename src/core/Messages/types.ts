@@ -42,7 +42,9 @@ type MessagesScreenViewModel = {
 
 type ConversationListPatch = {
   conversationId: string;
-  lastMessage?: APITypes.Messages.ConversationLastMessage;
+  lastMessage?: APITypes.Messages.ConversationLastMessage & {
+    attachments?: unknown[];
+  };
   unreadCount?: number;
 };
 

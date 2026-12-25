@@ -4,6 +4,14 @@ import type {
 } from './types';
 import type { APITypes } from '@api';
 
+// A sent or pushed message lists its files, while the list preview only reads a flag.
+const toPreview = (message: ConversationListPatch['lastMessage']) =>
+  message && {
+    ...message,
+    hasAttachments:
+      message.hasAttachments || Boolean(message.attachments?.length),
+  };
+
 const applyConversationListPatch = (
   conversations: APITypes.Messages.Conversation[],
   patch: ConversationListPatch,
@@ -20,7 +28,7 @@ const applyConversationListPatch = (
   }
 
   const current = conversations[index];
-  const lastMessage = patch.lastMessage ?? current.lastMessage;
+  const lastMessage = toPreview(patch.lastMessage) ?? current.lastMessage;
   const isActive =
     context.activeConversationId !== null &&
     context.activeConversationId === patch.conversationId;
