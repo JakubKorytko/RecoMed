@@ -104,11 +104,6 @@ const privacyAndPolicy = {
   contactTitle: 'Pytania?',
   contactText:
     'Jeśli masz pytania dotyczące tej Polityki prywatności, skontaktuj się z nami:',
-  contactAddress: merge(
-    `${values.appName}`,
-    values.address.street,
-    `${values.address.city}, ${values.address.state} ${values.address.zip}`,
-  ),
 } as const;
 
 export default privacyAndPolicy;

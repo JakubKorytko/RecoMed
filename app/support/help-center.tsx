@@ -85,7 +85,7 @@ function HelpCenterScreen() {
   };
 
   const callEmergency = () => {
-    void Linking.openURL(`tel:${values.emergency.phone}`);
+    void Linking.openURL(`tel:${emergency.phone}`);
   };
 
   const helpCenterProps: HelpCenterViewProps = {

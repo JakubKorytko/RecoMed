@@ -66,9 +66,6 @@ function ContactCard() {
         <Text style={[styles.contactLink, { color: colors.primary[500] }]}>
           {values.email.support}
         </Text>
-        <Text style={[styles.contactAddress, { color: colors.text.tertiary }]}>
-          {content('privacyAndPolicy.contactAddress')}
-        </Text>
       </View>
     </Card>
   );

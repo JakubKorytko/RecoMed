@@ -35,6 +35,7 @@ const helpCenter = {
       'If you or a patient needs immediate medical attention,',
       'please call emergency services or go to the nearest hospital.',
     ),
+    phone: '911',
     call911: 'Call 911',
   },
   contactSupport: {

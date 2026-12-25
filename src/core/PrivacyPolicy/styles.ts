@@ -128,11 +128,6 @@ const styles = StyleSheet.create({
     ...Typography.body.md,
     color: Colors.primary[500],
   },
-  contactAddress: {
-    ...Typography.body.sm,
-    color: Colors.text.tertiary,
-    lineHeight: 20,
-  },
 });
 
 export default styles;

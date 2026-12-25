@@ -35,6 +35,7 @@ const helpCenter = {
       `${values.appName} nie jest przeznaczony do obsługi nagłych przypadków medycznych.`,
       'Jeśli Ty lub pacjent potrzebujecie natychmiastowej pomocy, skontaktujcie się ze służbami ratunkowymi lub udajcie się do najbliższego szpitala.',
     ),
+    phone: '112',
     call911: 'Zadzwoń pod numer alarmowy 112',
   },
   contactSupport: {

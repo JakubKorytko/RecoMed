@@ -17,20 +17,10 @@ const values = {
     legal: 'recomed@korytko.me',
     support: 'recomed@korytko.me',
   },
-  address: {
-    city: 'San Francisco',
-    state: 'CA',
-    zip: '94102',
-    country: 'United States',
-    street: '123 Medical Center Drive',
-  },
   links: {
     github: 'https://github.com/JakubKorytko',
     linkedin: 'https://www.linkedin.com/in/jakub-korytko/',
     website: 'https://google.com',
-  },
-  emergency: {
-    phone: '911',
   },
   apiUrl: resolveApiUrl(),
   repositoryUrl: 'https://github.com/JakubKorytko/RecoMed',
