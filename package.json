@@ -109,6 +109,7 @@
     "ip": "^2.0.1",
     "node-forge": "^1.4.4",
     "image-size": "$image-size",
+    "parse5": "8.1.1",
     "zod-validation-error": "$zod-validation-error",
     "decode-uri-component": "$decode-uri-component",
     "glob": "^14.0.9",
