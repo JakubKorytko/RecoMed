@@ -109,6 +109,9 @@ const uploadMultipart = async <T>(
     xhr.onerror = () => {
       reject(new Error('Upload failed due to a network error.'));
     };
+    // A large file on a slow link needs more time than an ordinary request.
+    xhr.timeout = 180_000;
+    xhr.ontimeout = xhr.onerror;
 
     xhr.send(formData);
   });
