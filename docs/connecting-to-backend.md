@@ -2,14 +2,14 @@
 
 The client talks to **RecoMedAPI** over HTTPS/HTTP (REST) and WSS/WS (chat, notifications). Start the API before testing auth, cases, or chat.
 
-Backend setup: refer to **RecoMedAPI** docs.
+The **RecoMedAPI** repository is private. Without access to it, use the public demo API: see [Build your own app](../README.md#build-your-own-app).
 
 Default API base when no env is set (`src/utils/resolveApiUrl.ts`):
 
-| Platform | Default base URL |
-|----------|------------------|
+| Platform           | Default base URL            |
+| ------------------ | --------------------------- |
 | Web, iOS simulator | `http://127.0.0.1:8000/api` |
-| Android emulator | `http://10.0.2.2:8000/api` |
+| Android emulator   | `http://10.0.2.2:8000/api`  |
 
 ## Configure `.env`
 
@@ -44,12 +44,12 @@ Restart Expo after changing `.env` (Metro reads env at bundle time).
 
 ## Common issues
 
-| Symptom | Fix |
-|---------|-----|
-| Network request failed | Wrong `EXPO_PUBLIC_API_BASE_URL`; use LAN IP on device |
-| 401 on all requests | Log in again; token cleared or expired |
-| WebSocket won't connect | API up, `ENABLE_REALTIME=true` on backend, Redis running |
-| CORS errors (web only) | Backend `CORS_ALLOWED_ORIGINS` must include your web dev origin (e.g. `http://localhost:8081`) |
+| Symptom                 | Fix                                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------- |
+| Network request failed  | Wrong `EXPO_PUBLIC_API_BASE_URL`; use LAN IP on device                                         |
+| 401 on all requests     | Log in again; token cleared or expired                                                         |
+| WebSocket won't connect | API up, `ENABLE_REALTIME=true` on backend, Redis running                                       |
+| CORS errors (web only)  | Backend `CORS_ALLOWED_ORIGINS` must include your web dev origin (e.g. `http://localhost:8081`) |
 
 ## Populate test data
 
