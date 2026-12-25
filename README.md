@@ -68,7 +68,7 @@ cp .env.example .env
 Set these two values in `.env`:
 
 ```bash
-EXPO_PUBLIC_API_BASE_URL=https://<demo-domain>/api
+EXPO_PUBLIC_API_BASE_URL=https://api.recomed.korytko.dev/api
 EXPO_PUBLIC_DEMO=true
 ```
 
@@ -182,6 +182,6 @@ Resolution order: shared URL -> platform-specific (`_ANDROID` / `_IOS`) -> emula
 
 ## License
 
-Copyright (c) 2026 Jakub Korytko. All rights reserved.
+Copyright (c) 2026 Jakub Korytko.
 
-Proprietary software - commercial use and redistribution are prohibited without prior written permission. See **[LICENSE](LICENSE)** for full terms.
+Source-available under the **[PolyForm Noncommercial License 1.0.0](LICENSE)**: noncommercial use, changes and redistribution are allowed. Commercial use needs separate written permission: recomed@korytko.me.
