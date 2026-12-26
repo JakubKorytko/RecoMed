@@ -33,7 +33,7 @@ function EditedMark({ kind, id, canShowHistory }: EditedMarkProps) {
             side === 'before' ? 'common.historyBefore' : 'common.historyAfter',
             labels[field] ?? field,
           ),
-        [content('common.historyYes'), content('common.historyNo')],
+        [content('common.yes'), content('common.no')],
       ),
     );
   };

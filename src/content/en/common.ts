@@ -129,8 +129,8 @@ const common = {
   editHistory: 'Edit history',
   historyBefore: (field: string) => `${field} (before)`,
   historyAfter: (field: string) => `${field} (after)`,
-  historyYes: 'Yes',
-  historyNo: 'No',
+  yes: 'Yes',
+  no: 'No',
   historyFields: {
     title: 'Title',
     description: 'Description',
