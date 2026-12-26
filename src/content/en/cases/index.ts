@@ -44,7 +44,6 @@ const cases = {
     general: 'General',
   },
   status: {
-    draft: 'Draft',
     in_review: 'In review',
     awaiting_clarification: 'Awaiting clarification',
     escalated: 'Escalated',

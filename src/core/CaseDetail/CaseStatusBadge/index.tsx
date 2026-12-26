@@ -7,7 +7,6 @@ import type { CaseStatusBadgeProps } from './types';
 import type { BadgeProps } from '@components/Badge/types';
 
 const statusVariants: Record<string, BadgeProps['variant']> = {
-  draft: 'neutral',
   open: 'info',
   in_review: 'warning',
   awaiting_clarification: 'warning',

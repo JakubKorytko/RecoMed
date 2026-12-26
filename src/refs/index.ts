@@ -25,7 +25,6 @@ const refs = {
       'pathology',
     ),
     status: ref(
-      'draft',
       'in_review',
       'awaiting_clarification',
       'escalated',

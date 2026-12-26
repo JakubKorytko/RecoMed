@@ -47,7 +47,6 @@ const cases = {
     general: 'Ogólne',
   },
   status: {
-    draft: 'Szkic',
     in_review: 'W ocenie',
     awaiting_clarification: 'Oczekuje doprecyzowania',
     escalated: 'Eskalowany',
