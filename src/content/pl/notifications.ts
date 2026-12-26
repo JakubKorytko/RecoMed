@@ -18,6 +18,8 @@ const notifications = {
     newMessage: 'Nowa wiadomość',
     recommendationApproved: 'Rekomendacja zatwierdzona',
     recommendationOverridden: 'Rekomendacja zmieniona',
+    caseReopened: 'Zmieniono zatwierdzony przypadek',
+    reviewRequested: 'Prośba o recenzję',
     reportCreated: 'Nowe zgłoszenie',
     aiExportReady: 'Eksport AI jest gotowy',
   },

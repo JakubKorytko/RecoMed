@@ -10,6 +10,8 @@ const notifications = {
     newMessage: 'New message',
     recommendationApproved: 'Recommendation approved',
     recommendationOverridden: 'Recommendation overridden',
+    caseReopened: 'Approved case was edited',
+    reviewRequested: 'Review requested',
     reportCreated: 'New report',
     aiExportReady: 'AI export ready',
   },

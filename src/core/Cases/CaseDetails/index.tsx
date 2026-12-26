@@ -19,6 +19,7 @@ import { APIStatus, callAPI, APISessionCache, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import CaseComments from '#app/Cases/CaseComments';
 import Reveal from '@components/Reveal';
+import EditedMark from '@components/EditedMark';
 import useCascadeOnce from '@src/hooks/useCascadeOnce';
 import styles from './styles';
 import type {
@@ -148,6 +149,7 @@ function CaseDetails({
         <Text style={[styles.title, { color: colors.text.primary }]}>
           {caseData.title}
         </Text>
+        {caseData.isEdited ? <EditedMark kind="case" id={caseData.id} /> : null}
       </Reveal>
 
       <Reveal index={2} play={play}>

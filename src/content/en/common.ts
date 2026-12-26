@@ -124,6 +124,29 @@ const common = {
   medicalImages: (count: number) =>
     `${count} medical image${count > 1 ? 's' : ''}`,
   delete: 'Delete',
+  editedShowHistory: 'Edited - show history',
+  editHistory: 'Edit history',
+  historyBefore: (field: string) => `${field} (before)`,
+  historyAfter: (field: string) => `${field} (after)`,
+  historyYes: 'Yes',
+  historyNo: 'No',
+  historyFields: {
+    title: 'Title',
+    description: 'Description',
+    patientAge: 'Patient age',
+    patientGender: 'Patient gender',
+    diagnosis: 'Diagnosis',
+    proposedTreatment: 'Proposed treatment',
+    symptoms: 'Symptoms',
+    currentMedications: 'Current medications',
+    tags: 'Tags',
+    status: 'Status',
+    consentToShare: 'Consent to share',
+    isDeidentified: 'De-identified',
+    isUrgent: 'Urgent',
+    content: 'Content',
+    category: 'Category',
+  },
 } as const;
 
 export default common;

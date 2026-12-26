@@ -81,6 +81,8 @@ const refs = {
       'newMessage',
       'recommendationApproved',
       'recommendationOverridden',
+      'caseReopened',
+      'reviewRequested',
       'reportCreated',
       'ai.export_ready',
       'followedCase',

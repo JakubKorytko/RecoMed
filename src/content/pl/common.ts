@@ -145,6 +145,29 @@ const common = {
     return `${count} ${word}`;
   },
   delete: 'Usuń',
+  editedShowHistory: 'Edytowano - pokaż historię',
+  editHistory: 'Historia zmian',
+  historyBefore: (field: string) => `${field} (przed)`,
+  historyAfter: (field: string) => `${field} (po)`,
+  historyYes: 'Tak',
+  historyNo: 'Nie',
+  historyFields: {
+    title: 'Tytuł',
+    description: 'Opis',
+    patientAge: 'Wiek pacjenta',
+    patientGender: 'Płeć pacjenta',
+    diagnosis: 'Diagnoza',
+    proposedTreatment: 'Proponowane leczenie',
+    symptoms: 'Objawy',
+    currentMedications: 'Przyjmowane leki',
+    tags: 'Tagi',
+    status: 'Status',
+    consentToShare: 'Zgoda na udostępnienie',
+    isDeidentified: 'Zanonimizowany',
+    isUrgent: 'Pilne',
+    content: 'Treść',
+    category: 'Kategoria',
+  },
 } as const;
 
 export default common;

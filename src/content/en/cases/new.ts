@@ -36,6 +36,10 @@ const newCases = {
   draftSavedOfflineTitle: 'Draft Saved Locally',
   draftSavedOfflineMessage:
     'The case could not be sent. Your draft is saved locally and will remain available.',
+  reopenTitle: 'Reopen the case?',
+  reopenMessage:
+    'This case is approved. Saving changes cancels the approval, moves the case to Reopened and notifies the reviewer.',
+  reopenConfirm: 'Save and reopen',
   editNotSavedTitle: 'Changes Not Saved',
   editNotSavedMessage:
     'Your changes were not saved. Stay on this screen and try again.',

@@ -31,6 +31,8 @@ function NotificationItem({ notification, onPress }: NotificationItemProps) {
       icon: 'swap-horizontal',
       color: colors.warning,
     },
+    caseReopened: { icon: 'refresh-circle', color: colors.warning },
+    reviewRequested: { icon: 'clipboard', color: colors.primary[500] },
     reportCreated: { icon: 'alert-circle', color: colors.error },
     'ai.export_ready': { icon: 'sparkles', color: colors.info },
     followedCase: { icon: 'folder', color: colors.primary[500] },

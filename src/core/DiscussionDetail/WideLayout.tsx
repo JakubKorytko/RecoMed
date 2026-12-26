@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text } from 'react-native';
+import EditedMark from '@components/EditedMark';
 import Card from '@components/Card';
 import WrappingBodyText from '@components/WrappingBodyText';
 import DetailWideLayout from '@components/DetailWideLayout';
@@ -48,6 +49,9 @@ function DiscussionDetailWideLayout({
           <Text style={[styles.title, { color: colors.text.primary }]}>
             {discussion.title}
           </Text>
+          {discussion.isEdited ? (
+            <EditedMark kind="discussion" id={discussion.id} />
+          ) : null}
           <DiscussionAuthorCard
             author={discussion.author}
             createdAt={discussion.createdAt}

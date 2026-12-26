@@ -100,6 +100,31 @@ function useNewCaseFormActions({
       return;
     }
 
+    if (initialCase?.status === 'approved') {
+      showModal({
+        title: content('cases.new.reopenTitle'),
+        message: content('cases.new.reopenMessage'),
+        icon: 'alert-circle-outline',
+        iconColor: colors.warning,
+        buttons: [
+          {
+            text: content('cases.new.reopenConfirm'),
+            primary: true,
+            onPress: () => {
+              void save();
+            },
+          },
+          { text: content('common.cancel'), style: 'cancel' },
+        ],
+      });
+      return;
+    }
+
+    await save();
+  };
+
+  const save = async () => {
+    const isEditMode = Boolean(initialCase?.id);
     dispatch({ type: 'setField', field: 'submitting', value: true });
 
     const patientAge = parsePatientAge(state.patientAge)!;

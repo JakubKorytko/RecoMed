@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text } from 'react-native';
+import EditedMark from '@components/EditedMark';
 import Card from '@components/Card';
 import DiscussionHeader from '#app/DiscussionDetail/DiscussionHeader';
 import DiscussionAuthorCard from '#app/DiscussionDetail/DiscussionAuthorCard';
@@ -30,6 +31,9 @@ function DiscussionDetailCompactLayout({
       <Text style={[styles.title, { color: colors.text.primary }]}>
         {discussion.title}
       </Text>
+      {discussion.isEdited ? (
+        <EditedMark kind="discussion" id={discussion.id} />
+      ) : null}
       <DiscussionAuthorCard
         author={discussion.author}
         createdAt={discussion.createdAt}

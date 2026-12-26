@@ -36,6 +36,10 @@ const newCases = {
   draftSavedOfflineTitle: 'Wersja robocza zapisana lokalnie',
   draftSavedOfflineMessage:
     'Wysłanie nie powiodło się. Wersja robocza została zapisana lokalnie i pozostanie dostępna.',
+  reopenTitle: 'Otworzyć przypadek ponownie?',
+  reopenMessage:
+    'Ten przypadek jest zatwierdzony. Zapisanie zmian cofnie zatwierdzenie, ustawi status Otwarty ponownie i powiadomi recenzenta.',
+  reopenConfirm: 'Zapisz i otwórz',
   editNotSavedTitle: 'Zmiany niezapisane',
   editNotSavedMessage:
     'Zmiany nie zostały zapisane. Zostań na tym ekranie i spróbuj ponownie.',
