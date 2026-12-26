@@ -103,10 +103,11 @@ function CasesScreen() {
     });
   };
 
+  // New cases go straight to review, so a draft tab would have nothing to list.
   const tabs = Object.entries({
     ...contentGroup('cases.status'),
     ...contentGroup('cases.additionalFilters'),
-  });
+  }).filter(([key]) => key !== 'draft');
 
   let casesListStatus = casesStatus;
   if (activeTab === 'myCases') {
@@ -131,6 +132,8 @@ function CasesScreen() {
       count = cases.length;
     } else if (key === 'myCases') {
       count = myCases.length;
+    } else if (key === 'doctorQueue') {
+      count = doctorQueueCases.length;
     } else {
       count = cases.filter((c) => c.status === key).length;
     }
