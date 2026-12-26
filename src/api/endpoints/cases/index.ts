@@ -32,8 +32,6 @@ const authRoutes = {
   getCaseById: '/cases/:caseId/',
   getUrgentCases: '/cases/urgent/',
   getDoctorQueue: '/cases/doctor_queue/',
-  getCasesBySpecialization:
-    '/cases/by_specialization/?specialization=:specialization',
   getMyCases: '/cases/my_cases/',
   createCase: '/cases/',
   updateCase: '/cases/:caseId/',
@@ -105,9 +103,6 @@ const authApi = Auth({
   $getUrgentCases: routes.getUrgentCases.get<MedicalCaseListItem[]>(),
 
   $getDoctorQueue: routes.getDoctorQueue.get<MedicalCaseListItem[]>(),
-
-  $getCasesBySpecialization:
-    routes.getCasesBySpecialization.get<MedicalCaseListItem[]>(),
 
   $getMyCases: routes.getMyCases.get<MedicalCaseListItem[]>(),
 

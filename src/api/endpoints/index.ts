@@ -3,7 +3,6 @@ import cases from './cases';
 import discussions from './discussions';
 import messages from './messages';
 import notifications from './notifications';
-import uploads from './uploads';
 import feed from './feed';
 import drugs from './drugs';
 import stats from './stats';
@@ -16,7 +15,6 @@ const availableAPIs = {
   discussions,
   messages,
   notifications,
-  uploads,
   feed,
   drugs,
   stats,

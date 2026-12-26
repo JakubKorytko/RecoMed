@@ -18,8 +18,6 @@ const authRoutes = {
   getAllDiscussions: '/discussions/',
   getDiscussionsByAuthor: '/discussions/?author_id=:authorId',
   getDiscussionById: '/discussions/:discussionId/',
-  getDiscussionsByCategory: '/discussions/by_category/?category=:category',
-  getMyDiscussions: '/discussions/my_discussions/',
   createDiscussion: '/discussions/',
   updateDiscussion: '/discussions/:discussionId/',
   deleteDiscussion: '/discussions/:discussionId/',
@@ -78,11 +76,6 @@ const authApi = Auth({
   >({ transform: transforms.getDiscussionsByAuthor }),
 
   $getDiscussionById: routes.getDiscussionById.get<DiscussionDetail>(),
-
-  $getDiscussionsByCategory:
-    routes.getDiscussionsByCategory.get<DiscussionListItem[]>(),
-
-  $getMyDiscussions: routes.getMyDiscussions.get<DiscussionListItem[]>(),
 
   $createDiscussion: routes.createDiscussion.post<
     Partial<DiscussionDetail>,

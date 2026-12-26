@@ -6,13 +6,10 @@ import type { API } from '@api/types/internal.types';
 
 const routes = bindRoutes({
   getFeed: '/feed/',
-  refreshFeed: '/feed/',
 });
 
 const feedApi = Auth({
   $getFeed: routes.getFeed.get<FeedItem[]>(),
-
-  $refreshFeed: routes.refreshFeed.get<FeedItem[]>(),
 }) satisfies API;
 
 export default feedApi;

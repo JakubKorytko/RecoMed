@@ -52,8 +52,6 @@ const authRoutes = {
   reviewVerification: '/users/:userId/review_verification/',
   verificationHistory: '/users/verification_history/',
   updateProfile: '/users/update_profile/',
-  completeProfile: '/users/complete_profile/',
-  profileStatus: '/users/profile_status/',
   changePassword: '/users/account/password/',
   deleteAccount: '/users/account/',
   createWebSocketTicket: '/users/ws-ticket/',
@@ -91,7 +89,6 @@ const transforms = {
   },
   getCurrentUser: (data: UserSession | null) => data,
   updateProfile: (data: UserProfile | null) => data,
-  completeProfile: (data: UserProfile | null) => data,
 };
 
 const authApi = Auth({
@@ -108,16 +105,6 @@ const authApi = Auth({
   $updateProfile: routes.updateProfile.patch<Partial<UserProfile>, UserProfile>(
     { transform: transforms.updateProfile },
   ),
-
-  $completeProfile: routes.completeProfile.post<
-    Partial<UserProfile>,
-    UserProfile
-  >({ transform: transforms.completeProfile }),
-
-  $profileStatus: routes.profileStatus.get<{
-    isProfileComplete: boolean;
-    missingFields: string[];
-  }>(),
 
   $getActiveSessions: routes.getActiveSessions.get<ActiveSession[]>(),
 
