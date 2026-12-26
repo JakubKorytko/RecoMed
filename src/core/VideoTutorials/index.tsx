@@ -29,7 +29,7 @@ function VideoTutorialsScreen() {
         showBack
         onBack={() => router.back()}
       />
-      {/* Android crashes in libhwui when the stretch overscroll distorts the video surface */}
+      {/* Pulling past the end of a screen with a video can crash Android */}
       <ScrollView
         overScrollMode="never"
         contentContainerStyle={[

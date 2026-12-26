@@ -14,7 +14,7 @@ type EndReachedProps = {
 
 /** Also loads more when the content is too short to scroll. */
 function useEndReached(handler: () => void): EndReachedProps {
-  // eslint-disable-next-line no-restricted-syntax -- Measured heights that no render depends on
+  // eslint-disable-next-line no-restricted-syntax -- The two heights arrive in separate events, so the first one has to be remembered
   const size = useRef({ view: 0, content: 0 });
 
   const fill = () => {

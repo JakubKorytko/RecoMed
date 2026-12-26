@@ -109,7 +109,7 @@ function useCommunityScreen(): CommunityScreenData {
     router.push('/discussion/new');
   };
 
-  // A searched list is a subset, so it cannot set what counts as already seen.
+  // The first highest id becomes the "seen" mark, and a search result may not contain the newest one
   const loaded = discussionsStatus === APIStatus.success && !query;
   const newDiscussions = useNewDiscussions(
     discussions,

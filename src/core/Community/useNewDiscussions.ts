@@ -17,7 +17,7 @@ function useNewDiscussions(
     if (loaded && seenId === null) setSeenId(newestId);
   });
 
-  // Older pages loaded while scrolling have lower ids, so they are not counted.
+  // "New" means an id above the first one seen, so older pages loaded by scrolling never add to the count
   const count =
     seenId === null
       ? 0
