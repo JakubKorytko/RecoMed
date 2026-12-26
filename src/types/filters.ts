@@ -2,7 +2,7 @@ import type { Refs } from '@src/refs';
 import type { APITypes } from '@api';
 
 type DiscussionCategoryFilter =
-  | 'mine'
+  | Refs['discussion']['mine']
   | APITypes.Discussions.DiscussionCategory
   | Refs['discussion']['all'];
 

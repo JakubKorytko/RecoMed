@@ -16,18 +16,18 @@ type Copy = typeof en;
 
 const pl: Copy = {
   title: 'Recenzja przypadku',
-  queue: 'Przypadki czekające na Twoją recenzję są w Do recenzji',
-  open: 'Otwórz przypadek i przeczytaj historię',
-  review: 'Potem otwórz przegląd rekomendacji',
-  generate: 'Poproś o szkic AI. To tylko propozycja',
-  read: 'Przeczytaj, sprawdź pewność i źródła',
-  approve: 'Zatwierdź albo nadpisz własnym planem',
+  queue: 'Przypadki do Twojej recenzji są w zakładce "Do recenzji"',
+  open: 'Otwórz przypadek i przeczytaj jego opis',
+  review: 'Przejdź do oceny rekomendacji',
+  generate: 'Wygeneruj szkic AI. To tylko propozycja',
+  read: 'Sprawdź treść, poziom pewności i źródła',
+  approve: 'Zatwierdź szkic albo zastąp go własną rekomendacją',
 };
 
 async function openFromQueue(app: Tutorial, copy: Copy) {
   await app.captions.say(copy.queue);
   await app.click(app.find.uiText('common.cases'));
-  await app.click(app.find.uiText('cases.additionalFilters.doctorQueue'));
+  await app.click(app.find.uiText('cases.additionalFilters.toReview'));
 
   await app.captions.say(copy.open);
   await app.click(app.find.text('Post-MI medication reconciliation'));

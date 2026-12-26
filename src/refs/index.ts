@@ -13,6 +13,7 @@ const refs = {
       'general',
     ),
     all: ref('all'),
+    mine: ref('mine'),
   },
   case: {
     imageTypeLabel: ref(
@@ -115,7 +116,7 @@ const refs = {
     discussion: ref('latest', 'popular', 'mostReplies'),
   },
   filter: {
-    conversation: ref('all', 'unread', 'archived'),
+    conversation: ref('all', 'unread'),
   },
   sizes: ref('xs', 'sm', 'md', 'lg', 'xl', 'xxl', 'xxxl', 'full'),
   userCredential: ref(

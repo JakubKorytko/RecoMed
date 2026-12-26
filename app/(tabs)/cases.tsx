@@ -26,10 +26,8 @@ function getParamValue(param: string | string[] | undefined) {
   return Array.isArray(param) ? param[0] : param;
 }
 
-const TAB_SCOPES: Record<string, string> = {
-  myCases: 'mine',
-  doctorQueue: 'toReview',
-};
+// These tabs filter by the viewer's role on a case, not by its status
+const SCOPE_TABS = ['mine', 'toReview'];
 
 const CASES_TAB_ROUTES = ['/cases', '/(tabs)/cases'] as const;
 
@@ -57,7 +55,7 @@ function CasesScreen() {
   const [activeFilter, setActiveFilter] = useState<SortFilter>('latest');
 
   const query = useDebounced(searchQuery.trim());
-  const scope = TAB_SCOPES[activeTab] ?? '';
+  const scope = SCOPE_TABS.includes(activeTab) ? activeTab : '';
   const status = activeTab === 'all' || scope ? '' : activeTab;
   const {
     items: cases,
@@ -143,8 +141,8 @@ function CasesScreen() {
   const tabBarTabs = tabs.map(([key, label]) => {
     let count = summary?.byStatus[key as APITypes.Cases.CaseStatus] ?? 0;
     if (key === 'all') count = summary?.total ?? 0;
-    if (key === 'myCases') count = summary?.mine ?? 0;
-    if (key === 'doctorQueue') count = summary?.toReview ?? 0;
+    if (key === 'mine') count = summary?.mine ?? 0;
+    if (key === 'toReview') count = summary?.toReview ?? 0;
     return { key, label, count: casesLoaded ? count : '-' };
   });
 

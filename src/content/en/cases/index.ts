@@ -54,8 +54,8 @@ const cases = {
   },
   additionalFilters: {
     all: 'All Cases',
-    myCases: 'My Cases',
-    doctorQueue: 'To review',
+    mine: 'My Cases',
+    toReview: 'To review',
   },
   imageTypeLabels: {
     xray: 'X-Ray',
@@ -207,14 +207,13 @@ const cases = {
     open: 'Audit log',
     system: 'System',
     empty: 'No entries yet',
+    // Keys are the event_type values the API returns, so a label is looked up by them directly
     events: {
       'case.approve': 'Case approved',
       'case.assign': 'Participants changed',
       'case.delete': 'Case deleted',
       'case.edit': 'Case edited',
       'case.export': 'Case exported',
-      'case.moderation': 'Moderation action',
-      'case.override': 'Recommendation overridden',
       'case.reopen': 'Case reopened',
       'case.state_change': 'Status changed',
       'case.view': 'Case viewed',

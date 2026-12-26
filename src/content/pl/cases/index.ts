@@ -57,8 +57,8 @@ const cases = {
   },
   additionalFilters: {
     all: 'Wszystkie przypadki',
-    myCases: 'Moje przypadki',
-    doctorQueue: 'Do recenzji',
+    mine: 'Moje przypadki',
+    toReview: 'Do recenzji',
   },
   imageTypeLabels: {
     xray: 'RTG',
@@ -207,7 +207,7 @@ const cases = {
     contributors: 'Współpracownicy',
     nobody: 'Jeszcze nikt',
     choose: 'Wybierz',
-    search: 'Szukaj po nazwisku, specjalizacji lub szpitalu',
+    search: 'Szukaj po imieniu, nazwisku, specjalizacji lub szpitalu',
     save: 'Zapisz',
     pickSecondOpinion: 'Kto ma wydać drugą opinię?',
   },
@@ -215,14 +215,13 @@ const cases = {
     open: 'Dziennik audytu',
     system: 'System',
     empty: 'Brak wpisów',
+    // Keys are the event_type values the API returns, so a label is looked up by them directly
     events: {
       'case.approve': 'Przypadek zatwierdzony',
       'case.assign': 'Zmiana uczestników',
       'case.delete': 'Przypadek usunięty',
       'case.edit': 'Przypadek edytowany',
       'case.export': 'Przypadek wyeksportowany',
-      'case.moderation': 'Działanie moderacji',
-      'case.override': 'Rekomendacja nadpisana',
       'case.reopen': 'Przypadek otwarty ponownie',
       'case.state_change': 'Zmiana statusu',
       'case.view': 'Przypadek wyświetlony',

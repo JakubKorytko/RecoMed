@@ -11,7 +11,7 @@ type GetEmptyStateArgs = {
   onShowAll?: () => void;
 };
 
-const NON_STATUS_TABS = ['all', 'myCases', 'doctorQueue'];
+const NON_STATUS_TABS = ['all', 'mine', 'toReview'];
 
 function getEmptyState({
   content,
