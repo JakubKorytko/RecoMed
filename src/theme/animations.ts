@@ -27,7 +27,7 @@ function scalePulse({
   iterations = 1,
   delayMs,
   easing,
-}: ScalePulseOptions): AnimatedViewStyle {
+}: ScalePulseOptions): AnimatedViewStyle & AnimatedTextStyle {
   return {
     animationName: {
       '0%': { transform: [{ scale: 1 }] },
@@ -46,7 +46,7 @@ function transformTransition(durationMs: number): AnimatedViewStyle {
   return { transitionProperty: 'transform', transitionDuration: durationMs };
 }
 
-const FOCUS_TRANSITION: AnimatedViewStyle = {
+const FOCUS_TRANSITION: CSSMotion<Pick<ViewStyle, 'borderColor'>> = {
   transitionProperty: ['borderColor'],
   transitionDuration: 180,
 };

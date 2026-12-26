@@ -12,7 +12,7 @@ import type { FormFieldProps } from './types';
 
 const COLOR_TRANSITION: AnimatedTextStyle = {
   transitionProperty: ['color'],
-  transitionDuration: 180,
+  transitionDuration: '180ms',
 };
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);

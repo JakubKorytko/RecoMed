@@ -12,7 +12,7 @@ const rowTransition: AnimatedViewStyle = {
 };
 const textTransition: AnimatedTextStyle = {
   transitionProperty: ['color'],
-  transitionDuration: 220,
+  transitionDuration: '220ms',
 };
 
 const styles = StyleSheet.create({
