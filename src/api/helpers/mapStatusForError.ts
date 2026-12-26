@@ -1,4 +1,5 @@
 import APIStatus from '@api/APIStatus';
+import type { APIStatusValue } from '@api/APIStatus';
 import type { APIMethods } from '@api/types/internal.types';
 import type { APIResult } from '@api/types/apiTypes';
 
@@ -11,7 +12,7 @@ const getErrorCode = (error: unknown) => {
 const mapStatusForError = <const T extends keyof APIMethods>(
   api: T,
   result: APIResult<T>,
-) => {
+): APIStatusValue => {
   if (result.status !== APIStatus.failed) {
     return result.status;
   }

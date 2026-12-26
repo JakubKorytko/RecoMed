@@ -1,4 +1,4 @@
-import { countUnreadNotifications, getNotificationRoute } from './route';
+import getNotificationRoute from './route';
 import {
   emitNotificationChange,
   subscribeToNotificationChanges,
@@ -18,17 +18,6 @@ const makeNotification = (
   relatedType: 'conversation',
   relatedId: '42',
   ...overrides,
-});
-
-it('counts unread notifications', () => {
-  expect(countUnreadNotifications([])).toBe(0);
-  expect(
-    countUnreadNotifications([
-      makeNotification({ id: 1, isRead: false }),
-      makeNotification({ id: 2, isRead: true }),
-      makeNotification({ id: 3, isRead: false }),
-    ]),
-  ).toBe(2);
 });
 
 it.each([

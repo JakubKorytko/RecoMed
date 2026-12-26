@@ -1,14 +1,6 @@
 import getConversationRoute from '#app/Messages/getConversationRoute';
 import type { APITypes } from '@api';
 
-const countUnreadNotifications = (
-  notifications: APITypes.Notifications.Notification[],
-) =>
-  notifications.reduce(
-    (count, notification) => count + (notification.isRead ? 0 : 1),
-    0,
-  );
-
 const getNotificationRoute = (
   notification: APITypes.Notifications.Notification,
   isWide = false,
@@ -51,4 +43,4 @@ const getNotificationRoute = (
   }
 };
 
-export { countUnreadNotifications, getNotificationRoute };
+export default getNotificationRoute;

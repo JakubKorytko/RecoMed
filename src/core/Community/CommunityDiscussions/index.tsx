@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
+import React from 'react';
 import { useAppRouter } from '@navigation';
 import DiscussionCard from '@components/DiscussionCard';
 import EmptyState from '@components/EmptyState';
@@ -11,7 +11,6 @@ import refs from '@src/refs';
 import AnimatedListItem from '@components/AnimatedListItem';
 import useCascadeOnce from '@src/hooks/useCascadeOnce';
 import styles from './styles';
-import { getFilteredDiscussions } from './helpers';
 import getEmptyState from './getEmptyState';
 import type { APITypes } from '@api';
 import type { DiscussionSortFilter } from '@src/types/filters';
@@ -21,11 +20,12 @@ function CommunityDiscussions({
   discussions,
   activeTab,
   searchQuery,
+  sortBy,
+  onSortChange,
   onClearSearch,
 }: CommunityDiscussionsProps) {
   const { colors } = useTheme();
   const router = useAppRouter();
-  const [sortBy, setSortBy] = useState<DiscussionSortFilter>('latest');
   const { content, contentGroup } = useContent();
   const { showModal } = useModal();
   const cascade = useCascadeOnce('community-discussions');
@@ -38,12 +38,10 @@ function CommunityDiscussions({
     router.push(`/discussion/${discussion.id}`);
   };
 
-  const filteredDiscussions = getFilteredDiscussions({
-    discussions,
-    activeTab,
-    searchQuery,
-    sortBy,
-  });
+  let heading: string;
+  if (activeTab === 'all') heading = content('discussions.allDiscussions');
+  else if (activeTab === 'mine') heading = content('discussions.myDiscussions');
+  else heading = categories[activeTab];
 
   const openSortMenu = () => {
     const options: DiscussionSortFilter[] = [
@@ -57,7 +55,7 @@ function CommunityDiscussions({
         ...options.map((option) => ({
           text: sortByLabels[option],
           primary: option === sortBy,
-          onPress: () => setSortBy(option),
+          onPress: () => onSortChange(option),
         })),
         { text: content('common.cancel'), style: 'cancel' as const },
       ],
@@ -67,6 +65,7 @@ function CommunityDiscussions({
   const emptyState = getEmptyState({
     content,
     searchQuery,
+    ownOnly: activeTab === 'mine',
     onStartDiscussion: () => router.push('/discussion/new'),
     onClearSearch,
   });
@@ -75,9 +74,7 @@ function CommunityDiscussions({
     <View style={styles.discussionsSection}>
       <View style={styles.sectionHeader}>
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
-          {activeTab === 'all'
-            ? content('discussions.allDiscussions')
-            : categories[activeTab]}
+          {heading}
         </Text>
         <TouchableOpacity style={styles.sortButton} onPress={openSortMenu}>
           <Ionicons
@@ -92,10 +89,10 @@ function CommunityDiscussions({
         </TouchableOpacity>
       </View>
 
-      {filteredDiscussions.length === 0 ? (
+      {discussions.length === 0 ? (
         <EmptyState {...emptyState} />
       ) : (
-        filteredDiscussions.map(
+        discussions.map(
           (
             discussion: APITypes.Discussions.DiscussionListItem,
             index: number,

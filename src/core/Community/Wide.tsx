@@ -5,6 +5,8 @@ import ApiStatusView from '@components/ApiStatusView';
 import ApiStatusGroup from '@components/ApiStatusGroup';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
+import TagChips from '@components/TagChips';
+import onEndReached from '@src/utils/onEndReached';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import CommunityDiscussions from '#app/Community/CommunityDiscussions';
@@ -23,6 +25,7 @@ function CommunityWide({
   search,
   refresh,
   newDiscussions,
+  popularTags,
 }: CommunityScreenData) {
   const { colors } = useTheme();
   const retry = () => {
@@ -61,6 +64,11 @@ function CommunityWide({
           listOnWide
         />
 
+        <TagChips
+          tags={popularTags}
+          onPress={(tag) => search.onChange(`#${tag}`)}
+        />
+
         <ActivePhysiciansSection
           onRetry={retry}
           physicians={physicians.items}
@@ -76,6 +84,7 @@ function CommunityWide({
         <ScrollView
           ref={scrollRef}
           style={styles.wideScrollView}
+          onScroll={onEndReached(discussions.onEndReached)}
           contentContainerStyle={styles.wideScrollContent}
           showsVerticalScrollIndicator={true}
           scrollBarTrackInset={{ bottom: 56 }}
@@ -108,6 +117,8 @@ function CommunityWide({
               discussions={discussions.items}
               activeTab={tabs.active}
               searchQuery={search.query}
+              sortBy={discussions.sortBy}
+              onSortChange={discussions.onSortChange}
               onClearSearch={() => search.onChange('')}
             />
           </ApiStatusView>

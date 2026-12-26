@@ -10,15 +10,12 @@ import NotificationItem from '#app/Notifications/NotificationItem';
 import UnreadBanner from '#app/Notifications/UnreadBanner';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { callAPI, useAPI } from '@api';
+import { callAPI, useAPI, usePagedList } from '@api';
 import {
   emitNotificationChange,
   subscribeToNotificationChanges,
 } from '#app/Notifications/events';
-import {
-  countUnreadNotifications,
-  getNotificationRoute,
-} from '#app/Notifications/route';
+import getNotificationRoute from '#app/Notifications/route';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useOnChange from '@src/hooks/useOnChange';
 import styles from './styles';
@@ -35,26 +32,39 @@ function NotificationsContent({
     [],
   );
   const {
-    value: APINotifications,
+    items: loadedNotifications,
     status: notificationsStatus,
+    loadMore,
     refresh: refetchNotifications,
     revalidate: revalidateNotifications,
-  } = useAPI('notifications$getNotifications', { placeholder: [] });
+  } = usePagedList<NotificationListItem>(
+    'notifications$getNotificationsPage',
+    'all',
+    (page) => callAPI('notifications$getNotificationsPage', { page }),
+  );
+  const { value: unreadCount, revalidate: revalidateUnreadCount } = useAPI(
+    'notifications$getUnreadCount',
+    { placeholder: 0 },
+  );
   const [refreshing, setRefreshing] = useState(false);
   const { isWide } = useResponsiveLayout();
 
-  useOnChange([APINotifications], () => setNotifications(APINotifications));
+  useOnChange([loadedNotifications], () =>
+    setNotifications(loadedNotifications),
+  );
 
   useEffect(() => {
     // A visible reload would leave fading skeletons on the screen a notification opens.
     return subscribeToNotificationChanges(() => {
       void revalidateNotifications();
+      void revalidateUnreadCount();
     });
-  }, [revalidateNotifications]);
+  }, [revalidateNotifications, revalidateUnreadCount]);
 
   const onRefresh = async () => {
     setRefreshing(true);
     await refetchNotifications();
+    await revalidateUnreadCount();
     setRefreshing(false);
   };
 
@@ -87,8 +97,6 @@ function NotificationsContent({
     setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
     emitNotificationChange({ source: 'read-all' });
   };
-
-  const unreadCount = countUnreadNotifications(notifications);
 
   return (
     <View style={styles.container}>
@@ -169,6 +177,10 @@ function NotificationsContent({
             style={styles.listWrapper}
             showsVerticalScrollIndicator={isWide}
             data={notifications}
+            onEndReached={() => {
+              void loadMore();
+            }}
+            onEndReachedThreshold={0.5}
             keyExtractor={(item) => item.id.toString()}
             renderItem={({ item }) => (
               <NotificationItem

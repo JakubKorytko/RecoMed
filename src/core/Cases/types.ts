@@ -21,7 +21,9 @@ export type CasesScreenData = {
     cases: APITypes.Cases.MedicalCaseListItem[];
     onCasePress: (caseData: APITypes.Cases.MedicalCaseListItem) => void;
     canCreateCase: boolean;
-    currentUserId?: number;
+    popularTags: string[];
+    onTagPress: (tag: string) => void;
+    onEndReached: () => void;
     onRetry: () => void;
     activeTabLabel?: string;
     onClearSearch: () => void;

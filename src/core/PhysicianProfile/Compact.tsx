@@ -1,4 +1,5 @@
 import React from 'react';
+import onEndReached from '@src/utils/onEndReached';
 import ScrollView from '@components/ScrollView';
 
 import ApiStatusView from '@components/ApiStatusView';
@@ -24,6 +25,7 @@ function PhysicianProfileCompact({
   return (
     <ScrollView
       style={styles.scrollView}
+      onScroll={onEndReached(content.onEndReached)}
       contentContainerStyle={styles.scrollContent}
     >
       <ApiStatusView
@@ -73,8 +75,8 @@ function PhysicianProfileCompact({
           <PhysicianMemberSince joinedAt={profile.physician.joinedAt} />
           <PhysicianTabs
             activeTab={content.activeTab}
-            casesCount={content.cases.length}
-            discussionsCount={content.discussions.length}
+            casesCount={content.casesTotal}
+            discussionsCount={content.discussionsTotal}
             onChange={content.setActiveTab}
           />
           <PhysicianContent

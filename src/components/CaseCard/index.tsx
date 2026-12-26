@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { useAppRouter } from '@navigation';
+import openTagSearch from '@src/utils/openTagSearch';
 import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
@@ -31,6 +33,7 @@ const BADGE_FLASH = scalePulse({
 
 const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
   const { colors } = useTheme();
+  const router = useAppRouter();
   const { contentGroup, locale, content } = useContent();
 
   const statusColors = getStatusColors(colors);
@@ -138,11 +141,15 @@ const CaseCard = ({ caseData, onPress }: CaseCardProps) => {
 
       <View style={styles.tags}>
         {caseData.tags.slice(0, 4).map((tag, index) => (
-          <View key={index} style={styles.tag}>
+          <Pressable
+            onPress={() => openTagSearch(router, 'cases', tag)}
+            key={index}
+            style={styles.tag}
+          >
             <Text style={[styles.tagText, { color: colors.primary[400] }]}>
               #{tag}
             </Text>
-          </View>
+          </Pressable>
         ))}
       </View>
 

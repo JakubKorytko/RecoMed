@@ -13,9 +13,8 @@ const invalidateFeed = () => {
 /** All case list endpoints shown on the Cases tab. */
 const invalidateCaseLists = () => {
   invalidateApis(
-    'cases$getAllCases',
-    'cases$getMyCases',
-    'cases$getDoctorQueue',
+    'cases$getCasesPage',
+    'cases$getCaseSummary',
     'cases$getUrgentCases',
   );
   invalidateFeed();
@@ -33,7 +32,8 @@ const invalidateCaseData = (caseId?: string) => {
 };
 
 const invalidateDiscussionLists = () => {
-  invalidateSessionCache('discussions$getAllDiscussions');
+  invalidateSessionCache('discussions$getDiscussionsPage');
+  invalidateSessionCache('discussions$getDiscussionSummary');
   invalidateFeed();
 };
 
@@ -51,7 +51,7 @@ const invalidateDiscussionData = (discussionId?: string) => {
 };
 
 const invalidateConversations = () => {
-  invalidateSessionCache('messages$getConversations');
+  invalidateSessionCache('messages$getConversationsPage');
 };
 
 const invalidateCommunityStats = () => {

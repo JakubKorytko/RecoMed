@@ -1,6 +1,9 @@
 import type { Dispatch, SetStateAction } from 'react';
 import type { APIStatusValue, APITypes } from '@api';
-import type { DiscussionCategoryFilter } from '@src/types/filters';
+import type {
+  DiscussionCategoryFilter,
+  DiscussionSortFilter,
+} from '@src/types/filters';
 
 export type CommunityScreenData = {
   tabs: {
@@ -11,7 +14,11 @@ export type CommunityScreenData = {
   discussions: {
     items: APITypes.Discussions.DiscussionListItem[];
     status: APIStatusValue;
+    sortBy: DiscussionSortFilter;
+    onSortChange: (sortBy: DiscussionSortFilter) => void;
+    onEndReached: () => void;
   };
+  popularTags: string[];
   physicians: {
     items: APITypes.User.UserPhysicianListItem[];
     status: APIStatusValue;

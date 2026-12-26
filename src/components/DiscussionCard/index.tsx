@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Animated, { BounceIn } from 'react-native-reanimated';
+import { useAppRouter } from '@navigation';
+import openTagSearch from '@src/utils/openTagSearch';
 import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
 import Avatar from '@components/Avatar';
@@ -18,6 +20,7 @@ import type { DiscussionCardProps } from './types';
 
 const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
   const { colors } = useTheme();
+  const router = useAppRouter();
   const { contentGroup, locale } = useContent();
 
   const categoryColors = getCategoryColors(colors);
@@ -98,7 +101,8 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
 
       <View style={[styles.tags, { marginLeft: -8 }]}>
         {discussion.tags.slice(0, 3).map((tag, index) => (
-          <View
+          <Pressable
+            onPress={() => openTagSearch(router, 'community', tag)}
             key={index}
             style={[
               styles.tag,
@@ -108,7 +112,7 @@ const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
             <Text style={[styles.tagText, { color: colors.primary[400] }]}>
               #{tag}
             </Text>
-          </View>
+          </Pressable>
         ))}
         {discussion.tags.length > 3 && (
           <Text style={[styles.moreTagsText, { color: colors.text.tertiary }]}>

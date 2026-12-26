@@ -62,6 +62,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   tags: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
     gap: Sizes.spacing.xs,

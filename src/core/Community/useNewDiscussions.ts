@@ -10,23 +10,22 @@ function useNewDiscussions(
   loaded: boolean,
   currentUserId: number | undefined,
 ): NewDiscussions {
-  const [seenIds, setSeenIds] = useState<number[] | null>(null);
+  const [seenId, setSeenId] = useState<number | null>(null);
+  const newestId = Math.max(0, ...items.map((item) => item.id));
 
   useOnChange([loaded], () => {
-    if (loaded && seenIds === null) setSeenIds(items.map((item) => item.id));
+    if (loaded && seenId === null) setSeenId(newestId);
   });
 
-  const count = seenIds
-    ? items.filter(
-        (item) =>
-          !seenIds.includes(item.id) && item.author.id !== currentUserId,
-      ).length
-    : 0;
+  // Older pages loaded while scrolling have lower ids, so they are not counted.
+  const count =
+    seenId === null
+      ? 0
+      : items.filter(
+          (item) => item.id > seenId && item.author.id !== currentUserId,
+        ).length;
 
-  return {
-    count,
-    dismiss: () => setSeenIds(items.map((item) => item.id)),
-  };
+  return { count, dismiss: () => setSeenId(newestId) };
 }
 
 export default useNewDiscussions;

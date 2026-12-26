@@ -31,6 +31,9 @@ type PhysicianProfileViewProps = {
     setActiveTab: (tab: PhysicianTab) => void;
     cases: APITypes.Cases.MedicalCaseListItem[];
     discussions: APITypes.Discussions.DiscussionListItem[];
+    casesTotal: number;
+    discussionsTotal: number;
+    onEndReached: () => void;
     onOpenCase: (caseId: number) => void;
     onOpenDiscussion: (discussionId: number) => void;
   };

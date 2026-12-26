@@ -51,3 +51,4 @@ function useAppRouter(): AppRouter {
 }
 
 export default useAppRouter;
+export type { AppRouter };

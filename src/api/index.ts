@@ -2,6 +2,7 @@ export { default as callAPI } from './callAPI';
 export { forgetDedupedCalls } from './callAPI/dedupe';
 export { default as useAPI } from './hooks/useAPI';
 export { default as useRevalidateOnFocus } from './hooks/useRevalidateOnFocus';
+export { default as usePagedList } from './hooks/usePagedList';
 export type {
   APIHookReturn,
   APIHookReturnWithPlaceholder,

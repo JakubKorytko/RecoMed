@@ -7,7 +7,6 @@ import { useContent } from '@src/context/ContentContext';
 import AnimatedListItem from '@components/AnimatedListItem';
 import useCascadeOnce from '@src/hooks/useCascadeOnce';
 import styles from './styles';
-import { getFilteredCases } from './helpers';
 import getEmptyState from './getEmptyState';
 import type { CasesListProps } from './types';
 
@@ -15,10 +14,8 @@ function CasesList({
   onSelect,
   cases,
   searchQuery,
-  activeFilter,
   activeTab,
   canCreateCase = true,
-  currentUserId,
   activeTabLabel,
   onClearSearch,
   onShowAll,
@@ -26,14 +23,6 @@ function CasesList({
   const router = useAppRouter();
   const cascade = useCascadeOnce('cases-list');
   const { content } = useContent();
-
-  const filteredCases = getFilteredCases({
-    cases,
-    activeTab,
-    searchQuery,
-    activeFilter,
-    currentUserId,
-  });
 
   const emptyState = getEmptyState({
     content,
@@ -47,10 +36,10 @@ function CasesList({
 
   return (
     <View style={styles.casesSection}>
-      {filteredCases.length === 0 ? (
+      {cases.length === 0 ? (
         <EmptyState {...emptyState} />
       ) : (
-        filteredCases.map((caseData, index) => (
+        cases.map((caseData, index) => (
           <AnimatedListItem key={caseData.id} index={index} cascade={cascade}>
             <CaseCard caseData={caseData} onPress={() => onSelect(caseData)} />
           </AnimatedListItem>

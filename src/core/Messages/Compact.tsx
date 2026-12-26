@@ -1,5 +1,6 @@
 import React from 'react';
 import { RefreshControl, View } from 'react-native';
+import onEndReached from '@src/utils/onEndReached';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import ConversationsView from '#app/Community/ConversationsView';
@@ -27,6 +28,7 @@ function MessagesCompact({
   return (
     <ScrollView
       style={styles.scrollView}
+      onScroll={onEndReached(conversations.onEndReached)}
       contentContainerStyle={styles.scrollContent}
       refreshControl={
         <RefreshControl

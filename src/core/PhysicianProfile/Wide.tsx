@@ -1,5 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
+import onEndReached from '@src/utils/onEndReached';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import PhysicianBio from '#app/PhysicianProfile/PhysicianBio';
@@ -88,8 +89,8 @@ function PhysicianProfileWide({
             <Reveal index={3} play={play}>
               <PhysicianTabs
                 activeTab={content.activeTab}
-                casesCount={content.cases.length}
-                discussionsCount={content.discussions.length}
+                casesCount={content.casesTotal}
+                discussionsCount={content.discussionsTotal}
                 onChange={content.setActiveTab}
               />
             </Reveal>
@@ -97,6 +98,7 @@ function PhysicianProfileWide({
 
           <ScrollView
             style={styles.wideRightListScroll}
+            onScroll={onEndReached(content.onEndReached)}
             showsVerticalScrollIndicator
             scrollBarPadding={16}
             contentContainerStyle={styles.wideRightListScrollContent}

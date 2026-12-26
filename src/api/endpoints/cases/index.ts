@@ -27,12 +27,12 @@ import type { AddCommentResponse, LikesObject } from '@api/types/request.types';
 import type { RecommendationCreatedBy } from './models/types';
 
 const authRoutes = {
-  getAllCases: '/cases/',
-  getCasesByAuthor: '/cases/?author_id=:authorId',
+  getCasesPage:
+    '/cases/?page=:page&search=:search&status=:status&scope=:scope&sort=:sort',
+  getCasesByAuthor: '/cases/?author_id=:authorId&page=:page',
+  getCaseSummary: '/cases/summary/',
   getCaseById: '/cases/:caseId/',
   getUrgentCases: '/cases/urgent/',
-  getDoctorQueue: '/cases/doctor_queue/',
-  getMyCases: '/cases/my_cases/',
   createCase: '/cases/',
   updateCase: '/cases/:caseId/',
   deleteCase: '/cases/:caseId/',
@@ -60,26 +60,19 @@ const authRoutes = {
   exportCase: '/cases/:caseId/export_case/',
 } as const;
 
+type CaseSummary = {
+  total: number;
+  mine: number;
+  toReview: number;
+  byStatus: Partial<Record<CaseStatus, number>>;
+  popularTags: string[];
+};
+
 const routes = bindRoutes({
   ...authRoutes,
 });
 
 const transforms = {
-  getAllCases: (data: PaginatedResponse<MedicalCaseListItem> | null) => {
-    if (!data) return [];
-
-    return data.results.sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-    );
-  },
-  getCasesByAuthor: (data: PaginatedResponse<MedicalCaseListItem> | null) => {
-    if (!data) return [];
-    return data.results.sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
-    );
-  },
   addComment: (comment: CaseComment | null) => {
     if (!comment || !comment.content) {
       return null;
@@ -90,23 +83,17 @@ const transforms = {
 };
 
 const authApi = Auth({
-  $getAllCases: routes.getAllCases.get<
-    PaginatedResponse<MedicalCaseListItem>,
-    MedicalCaseListItem[]
-  >({ transform: transforms.getAllCases }),
+  $getCasesPage:
+    routes.getCasesPage.get<PaginatedResponse<MedicalCaseListItem>>(),
 
-  $getCasesByAuthor: routes.getCasesByAuthor.get<
-    PaginatedResponse<MedicalCaseListItem>,
-    MedicalCaseListItem[]
-  >({ transform: transforms.getCasesByAuthor }),
+  $getCasesByAuthor:
+    routes.getCasesByAuthor.get<PaginatedResponse<MedicalCaseListItem>>(),
+
+  $getCaseSummary: routes.getCaseSummary.get<CaseSummary>(),
 
   $getCaseById: routes.getCaseById.get<MedicalCaseDetail>(),
 
   $getUrgentCases: routes.getUrgentCases.get<MedicalCaseListItem[]>(),
-
-  $getDoctorQueue: routes.getDoctorQueue.get<MedicalCaseListItem[]>(),
-
-  $getMyCases: routes.getMyCases.get<MedicalCaseListItem[]>(),
 
   $createCase: routes.createCase.post<CreateCaseRequest, MedicalCaseDetail>(),
 

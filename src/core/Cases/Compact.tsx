@@ -7,6 +7,8 @@ import ApiStatusView from '@components/ApiStatusView';
 import Header from '@components/Header';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
+import TagChips from '@components/TagChips';
+import onEndReached from '@src/utils/onEndReached';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import CasesList from '#app/Cases/CasesList';
@@ -39,7 +41,10 @@ function CasesCompact({
       <Header title={header.title} subtitle={header.subtitle} />
 
       <ScrollView
-        onScroll={fab.onScroll}
+        onScroll={(event) => {
+          fab.onScroll(event);
+          onEndReached(list.onEndReached)(event);
+        }}
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         refreshControl={
@@ -75,6 +80,8 @@ function CasesCompact({
           onFilterChange={filter.onChange}
         />
 
+        <TagChips tags={list.popularTags} onPress={list.onTagPress} />
+
         <ApiStatusView
           status={list.status}
           onRetry={list.onRetry}
@@ -85,11 +92,9 @@ function CasesCompact({
           <CasesList
             activeTab={tabs.active}
             searchQuery={search.query}
-            activeFilter={filter.active}
             onSelect={list.onCasePress}
             cases={list.cases}
             canCreateCase={list.canCreateCase}
-            currentUserId={list.currentUserId}
             activeTabLabel={list.activeTabLabel}
             onClearSearch={list.onClearSearch}
             onShowAll={list.onShowAll}

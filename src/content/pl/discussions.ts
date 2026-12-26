@@ -37,6 +37,10 @@ const discussions = {
   errorDeleting: 'Nie można usunąć odpowiedzi. Spróbuj ponownie.',
   deleteDiscussionConfirmMessage: 'Czy na pewno chcesz usunąć tę dyskusję?',
   deleteDiscussionFailedMessage: 'Nie można usunąć dyskusji',
+  myDiscussions: 'Moje dyskusje',
+  noOwnDiscussions: 'Nie masz tu jeszcze dyskusji',
+  noOwnDiscussionsDescription:
+    'Tutaj pojawią się rozpoczęte przez Ciebie dyskusje.',
   allDiscussions: 'Wszystkie dyskusje',
   sortTitle: 'Sortuj dyskusje',
   sortBy: {

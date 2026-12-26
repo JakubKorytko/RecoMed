@@ -43,7 +43,7 @@ function DiscussionDetailCompactLayout({
           {discussion.content}
         </Text>
       </Card>
-      <CaseTags tags={discussion.tags} />
+      <CaseTags kind="community" tags={discussion.tags} />
       <CaseEngagementBar
         likes={likesCount}
         views={discussion.views}

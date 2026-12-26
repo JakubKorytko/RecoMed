@@ -5,7 +5,7 @@ import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { useAPI, useRevalidateOnFocus } from '@api';
+import { callAPI, useAPI, usePagedList, useRevalidateOnFocus } from '@api';
 import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import useOnChange from '@src/hooks/useOnChange';
 import applyConversationListPatch from './applyConversationListPatch';
@@ -20,9 +20,8 @@ import type {
 } from './types';
 import type { APITypes, KeepFetchedDataOption } from '@api';
 
-/** Conversation list can stay cached; message bodies must refetch after sends. */
+/** The physician list can stay cached; message bodies must refetch after sends. */
 const MESSAGES_TAB_KEEP_FETCHED_DATA: KeepFetchedDataOption = [
-  'messages$getConversations',
   'user$getAllPhysicians',
 ];
 
@@ -50,11 +49,16 @@ function useMessagesScreen(): MessagesScreenViewModel {
   const shouldOpenComposer = composeParam === '1' || composeParam === 'true';
 
   const {
-    value: conversations,
+    items: conversations,
     status: conversationsStatus,
+    loadMore: loadMoreConversations,
     refresh: refetchConversations,
     revalidate: revalidateConversations,
-  } = useAPI('messages$getConversations', { placeholder: [] });
+  } = usePagedList<APITypes.Messages.Conversation>(
+    'messages$getConversationsPage',
+    'all',
+    (page) => callAPI('messages$getConversationsPage', { page }),
+  );
   const {
     value: physicians,
     status: physiciansStatus,
@@ -141,6 +145,11 @@ function useMessagesScreen(): MessagesScreenViewModel {
     }
   });
 
+  // The search box filters loaded rows, so it pulls in the remaining pages.
+  useEffect(() => {
+    if (searchQuery) void loadMoreConversations();
+  }, [searchQuery, conversations, loadMoreConversations]);
+
   useNarrowChatRedirect(isWide ? null : selectedConversationId);
 
   useEffect(() => {
@@ -182,6 +191,9 @@ function useMessagesScreen(): MessagesScreenViewModel {
       status: conversationsStatus,
       selectedId: selectedConversationId,
       onOpen: openConversation,
+      onEndReached: () => {
+        void loadMoreConversations();
+      },
     },
     physicians: {
       items: physicians,

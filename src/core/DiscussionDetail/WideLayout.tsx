@@ -63,7 +63,7 @@ function DiscussionDetailWideLayout({
               {discussion.content}
             </WrappingBodyText>
           </Card>
-          <CaseTags tags={discussion.tags} />
+          <CaseTags kind="community" tags={discussion.tags} />
           <CaseEngagementBar
             likes={likesCount}
             views={discussion.views}

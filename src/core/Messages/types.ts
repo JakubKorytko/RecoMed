@@ -6,6 +6,7 @@ type MessagesScreenData = {
     items: APITypes.Messages.Conversation[];
     status: APIStatusValue;
     selectedId: string | null;
+    onEndReached: () => void;
     onOpen: (conversationId: string) => void;
   };
   physicians: {

@@ -12,6 +12,7 @@ import { canBanUsers } from '@src/utils/moderationAccess';
 import PhysicianProfileNotFound from '#app/PhysicianProfile/NotFound';
 import PhysicianProfileScreenContent from '#app/PhysicianProfile/ScreenContent';
 import usePhysicianProfileActions from '#app/PhysicianProfile/usePhysicianProfileActions';
+import usePhysicianPosts from '#app/PhysicianProfile/usePhysicianPosts';
 import type { BanDuration, ReportTarget } from '#app/Moderation/shared.types';
 import type {
   PhysicianProfileViewProps,
@@ -43,14 +44,7 @@ function PhysicianProfileScreen() {
       userId: id,
     },
   );
-  const { value: cases } = useAPI('cases$getCasesByAuthor', {
-    authorId: id,
-    placeholder: [],
-  });
-  const { value: discussions } = useAPI('discussions$getDiscussionsByAuthor', {
-    authorId: id,
-    placeholder: [],
-  });
+  const posts = usePhysicianPosts(id, activeTab);
   const { value: blockedUsers = [], refresh: refreshBlockedUsers } = useAPI(
     'user$getBlockedUsers',
     {
@@ -203,8 +197,7 @@ function PhysicianProfileScreen() {
         content: {
           activeTab,
           setActiveTab,
-          cases,
-          discussions,
+          ...posts,
           onOpenCase: (caseId) => router.push(`/case/${caseId}`),
           onOpenDiscussion: (discussionId) =>
             router.push(`/discussion/${discussionId}`),

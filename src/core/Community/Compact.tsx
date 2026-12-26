@@ -7,6 +7,8 @@ import ApiStatusGroup from '@components/ApiStatusGroup';
 import Fab from '@components/Fab';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
+import TagChips from '@components/TagChips';
+import onEndReached from '@src/utils/onEndReached';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import CommunityDiscussions from '#app/Community/CommunityDiscussions';
@@ -27,6 +29,7 @@ function CommunityCompact({
   refresh,
   openNewDiscussion,
   newDiscussions,
+  popularTags,
 }: CommunityScreenData) {
   const { colors } = useTheme();
   const { content } = useContent();
@@ -47,7 +50,10 @@ function CommunityCompact({
     <View style={styles.compactRoot}>
       <ScrollView
         ref={scrollRef}
-        onScroll={fab.onScroll}
+        onScroll={(event) => {
+          fab.onScroll(event);
+          onEndReached(discussions.onEndReached)(event);
+        }}
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         refreshControl={
@@ -86,6 +92,11 @@ function CommunityCompact({
             }
           />
 
+          <TagChips
+            tags={popularTags}
+            onPress={(tag) => search.onChange(`#${tag}`)}
+          />
+
           <ApiStatusView
             status={discussions.status}
             onRetry={retry}
@@ -102,6 +113,8 @@ function CommunityCompact({
               discussions={discussions.items}
               activeTab={tabs.active}
               searchQuery={search.query}
+              sortBy={discussions.sortBy}
+              onSortChange={discussions.onSortChange}
               onClearSearch={() => search.onChange('')}
             />
           </ApiStatusView>

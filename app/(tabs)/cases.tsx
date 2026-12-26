@@ -2,7 +2,14 @@ import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { useAppRouter } from '@navigation';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { APIStatus, useAPI, useRevalidateOnFocus } from '@api';
+import {
+  APIStatus,
+  callAPI,
+  useAPI,
+  useRevalidateOnFocus,
+  usePagedList,
+} from '@api';
+import useDebounced from '@src/hooks/useDebounced';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import canCreateMedicalCase from '@src/utils/userCapabilities';
@@ -11,49 +18,32 @@ import CasesWide from '#app/Cases/Wide';
 import useOnChange from '@src/hooks/useOnChange';
 import useCountUp from '@src/hooks/useCountUp';
 import type { APITypes } from '@api';
+import type { SetStateAction } from 'react';
 import type { SortFilter } from '@src/types/filters';
 import type { CasesScreenData } from '#app/Cases/types';
 
-function getUrgentParamValue(urgentParam: string | string[] | undefined) {
-  return Array.isArray(urgentParam) ? urgentParam[0] : urgentParam;
+function getParamValue(param: string | string[] | undefined) {
+  return Array.isArray(param) ? param[0] : param;
 }
+
+const TAB_SCOPES: Record<string, string> = {
+  myCases: 'mine',
+  doctorQueue: 'toReview',
+};
 
 const CASES_TAB_ROUTES = ['/cases', '/(tabs)/cases'] as const;
 
 function CasesScreen() {
   const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
-  const { urgent: urgentParam } = useLocalSearchParams<{
+  const { urgent: urgentParam, search: searchTagParam } = useLocalSearchParams<{
     urgent?: string | string[];
+    search?: string | string[];
   }>();
   const { currentUser } = useDataBank();
   const { content, contentGroup } = useContent();
   const userCanCreateCase = canCreateMedicalCase(currentUser?.role);
   const [activeTab, setActiveTab] = useState('all');
-  const {
-    value: cases,
-    status: casesStatus,
-    refresh: refetchCases,
-    revalidate: revalidateCases,
-  } = useAPI('cases$getAllCases', {
-    placeholder: [],
-  });
-  const {
-    value: myCases,
-    status: myCasesStatus,
-    refresh: refetchMyCases,
-    revalidate: revalidateMyCases,
-  } = useAPI('cases$getMyCases', {
-    placeholder: [],
-  });
-  const {
-    value: doctorQueueCases,
-    status: doctorQueueStatus,
-    refresh: refetchDoctorQueue,
-    revalidate: revalidateDoctorQueue,
-  } = useAPI('cases$getDoctorQueue', {
-    placeholder: [],
-  });
   const {
     value: urgentCases,
     status: urgentCasesStatus,
@@ -66,7 +56,48 @@ function CasesScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<SortFilter>('latest');
 
-  const urgentValue = getUrgentParamValue(urgentParam);
+  const query = useDebounced(searchQuery.trim());
+  const scope = TAB_SCOPES[activeTab] ?? '';
+  const status = activeTab === 'all' || scope ? '' : activeTab;
+  const {
+    items: cases,
+    status: casesStatus,
+    loadMore,
+    refresh: refetchCases,
+    revalidate: revalidateCases,
+  } = usePagedList<APITypes.Cases.MedicalCaseListItem>(
+    'cases$getCasesPage',
+    [query, status, scope, activeFilter].join('|'),
+    (page) =>
+      callAPI('cases$getCasesPage', {
+        page,
+        search: query,
+        status,
+        scope,
+        sort: activeFilter,
+      }),
+  );
+  const {
+    value: summary,
+    status: summaryStatus,
+    revalidate: revalidateSummary,
+  } = useAPI('cases$getCaseSummary');
+
+  const searchParam = getParamValue(searchTagParam);
+  useOnChange([searchParam], () => {
+    if (searchParam) {
+      setSearchQuery(searchParam);
+      setActiveTab('all');
+    }
+  });
+
+  const changeSearch = (next: SetStateAction<string>) => {
+    setSearchQuery(next);
+    // A cleared box drops the route param, so the same tag can be opened again.
+    if (!next && searchParam) router.setParams({ search: '' });
+  };
+
+  const urgentValue = getParamValue(urgentParam);
   useOnChange([urgentValue], () => {
     if (urgentValue === '1' || urgentValue === 'true') {
       setActiveFilter('urgent');
@@ -76,8 +107,7 @@ function CasesScreen() {
   const onRefresh = async () => {
     setRefreshing(true);
     await refetchCases();
-    await refetchMyCases();
-    await refetchDoctorQueue();
+    await revalidateSummary();
     await refetchUrgentCases();
     setRefreshing(false);
   };
@@ -85,8 +115,7 @@ function CasesScreen() {
   useRevalidateOnFocus(
     CASES_TAB_ROUTES,
     revalidateCases,
-    revalidateMyCases,
-    revalidateDoctorQueue,
+    revalidateSummary,
     revalidateUrgentCases,
   );
 
@@ -108,34 +137,14 @@ function CasesScreen() {
     ...contentGroup('cases.additionalFilters'),
   });
 
-  let casesListStatus = casesStatus;
-  if (activeTab === 'myCases') {
-    casesListStatus = myCasesStatus;
-  } else if (activeTab === 'doctorQueue') {
-    casesListStatus = doctorQueueStatus;
-  }
-
-  let visibleCases = cases;
-  if (activeTab === 'myCases') {
-    visibleCases = myCases;
-  } else if (activeTab === 'doctorQueue') {
-    visibleCases = doctorQueueCases;
-  }
-
-  const casesLoaded = casesStatus === APIStatus.success;
-  const sharedCount = useCountUp(cases.length, 'cases-shared');
+  const casesLoaded = summaryStatus === APIStatus.success && summary !== null;
+  const sharedCount = useCountUp(summary?.total ?? 0, 'cases-shared');
 
   const tabBarTabs = tabs.map(([key, label]) => {
-    let count: number;
-    if (key === 'all') {
-      count = cases.length;
-    } else if (key === 'myCases') {
-      count = myCases.length;
-    } else if (key === 'doctorQueue') {
-      count = doctorQueueCases.length;
-    } else {
-      count = cases.filter((c) => c.status === key).length;
-    }
+    let count = summary?.byStatus[key as APITypes.Cases.CaseStatus] ?? 0;
+    if (key === 'all') count = summary?.total ?? 0;
+    if (key === 'myCases') count = summary?.mine ?? 0;
+    if (key === 'doctorQueue') count = summary?.toReview ?? 0;
     return { key, label, count: casesLoaded ? count : '-' };
   });
 
@@ -156,21 +165,25 @@ function CasesScreen() {
     search: {
       placeholder: content('cases.searchPlaceholder'),
       query: searchQuery,
-      onChange: setSearchQuery,
+      onChange: changeSearch,
     },
     tabs: { items: tabBarTabs, active: activeTab, onChange: setActiveTab },
     filter: { active: activeFilter, onChange: onFilterChange },
     list: {
-      status: casesListStatus,
-      cases: visibleCases,
+      status: casesStatus,
+      cases,
+      popularTags: summary?.popularTags ?? [],
+      onTagPress: (tag: string) => changeSearch(`#${tag}`),
+      onEndReached: () => {
+        void loadMore();
+      },
       onCasePress: handleCasePress,
       canCreateCase: userCanCreateCase,
-      currentUserId: currentUser?.id,
       onRetry: () => {
         void onRefresh();
       },
       activeTabLabel: tabs.find(([key]) => key === activeTab)?.[1],
-      onClearSearch: () => setSearchQuery(''),
+      onClearSearch: () => changeSearch(''),
       onShowAll: () => setActiveTab('all'),
     },
     urgent: {

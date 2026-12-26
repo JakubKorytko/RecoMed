@@ -4,18 +4,13 @@ import type {
   DiscussionSortFilter,
 } from '@src/types/filters';
 
-type GetFilteredDiscussionsArgs = {
-  discussions: APITypes.Discussions.DiscussionListItem[];
-  activeTab: string;
-  searchQuery: string;
-  sortBy: DiscussionSortFilter;
-};
-
 type CommunityDiscussionsProps = {
   discussions: APITypes.Discussions.DiscussionListItem[];
   activeTab: DiscussionCategoryFilter;
   searchQuery: string;
+  sortBy: DiscussionSortFilter;
+  onSortChange: (sortBy: DiscussionSortFilter) => void;
   onClearSearch?: () => void;
 };
 
-export type { CommunityDiscussionsProps, GetFilteredDiscussionsArgs };
+export type { CommunityDiscussionsProps };

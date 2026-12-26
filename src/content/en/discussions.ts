@@ -38,6 +38,9 @@ const discussions = {
   deleteDiscussionConfirmMessage:
     'Are you sure you want to delete this discussion?',
   deleteDiscussionFailedMessage: 'Could not delete discussion',
+  myDiscussions: 'My discussions',
+  noOwnDiscussions: 'No discussions of yours here',
+  noOwnDiscussionsDescription: 'Discussions you start will show up here.',
   allDiscussions: 'All Discussions',
   sortTitle: 'Sort discussions',
   sortBy: {

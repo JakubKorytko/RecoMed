@@ -11,7 +11,7 @@ import type { StatusResponse } from '@api/types/request.types';
 
 // All message routes require auth
 const routes = bindRoutes({
-  getConversations: '/messages/',
+  getConversationsPage: '/messages/?page=:page',
   getConversationById: '/messages/:conversationId/',
   getMessages: '/messages/:conversationId/messages/',
   sendMessage: '/messages/:conversationId/send_message/',
@@ -22,23 +22,14 @@ const routes = bindRoutes({
 });
 
 const transforms = {
-  getConversations: (data: PaginatedResponse<Conversation> | null) => {
-    if (!data) return [];
-    return data.results.sort(
-      (a: Conversation, b: Conversation) =>
-        new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
-    );
-  },
   markAsRead: (data: StatusResponse | null) =>
     !!data && 'status' in data && data.status === 'success',
 };
 
 // All message endpoints require auth
 const messagesApi = Auth({
-  $getConversations: routes.getConversations.get<
-    PaginatedResponse<Conversation>,
-    Conversation[]
-  >({ transform: transforms.getConversations }),
+  $getConversationsPage:
+    routes.getConversationsPage.get<PaginatedResponse<Conversation>>(),
 
   $getConversationById: routes.getConversationById.get<Conversation>(),
 

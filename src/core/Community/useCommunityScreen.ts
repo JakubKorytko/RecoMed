@@ -1,10 +1,23 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useAppRouter } from '@navigation';
-import { APIStatus, useAPI, useRevalidateOnFocus } from '@api';
+import {
+  APIStatus,
+  callAPI,
+  useAPI,
+  useRevalidateOnFocus,
+  usePagedList,
+} from '@api';
+import useDebounced from '@src/hooks/useDebounced';
+import useOnChange from '@src/hooks/useOnChange';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import useNewDiscussions from './useNewDiscussions';
-import type { DiscussionCategoryFilter } from '@src/types/filters';
+import type {
+  DiscussionCategoryFilter,
+  DiscussionSortFilter,
+} from '@src/types/filters';
+import type { SetStateAction } from 'react';
 import type { APITypes } from '@api';
 import type { CommunityScreenData } from './types';
 
@@ -15,12 +28,6 @@ function useCommunityScreen(): CommunityScreenData {
   const { currentUser } = useDataBank();
   const [activeTab, setActiveTab] = useState<DiscussionCategoryFilter>('all');
   const {
-    value: discussions,
-    status: discussionsStatus,
-    refresh: refetchDiscussions,
-    revalidate: revalidateDiscussions,
-  } = useAPI('discussions$getAllDiscussions', { placeholder: [] });
-  const {
     value: physicians,
     status: physiciansStatus,
     refresh: refetchPhysicians,
@@ -28,12 +35,54 @@ function useCommunityScreen(): CommunityScreenData {
   } = useAPI('user$getAllPhysicians', { placeholder: [] });
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const { contentGroup } = useContent();
+  const [sortBy, setSortBy] = useState<DiscussionSortFilter>('latest');
+  const { content, contentGroup } = useContent();
   const categories = contentGroup('discussions.categories');
+  const query = useDebounced(searchQuery.trim());
+  const scope = activeTab === 'mine' ? 'mine' : '';
+  const category = activeTab === 'all' || scope ? '' : activeTab;
+  const {
+    items: discussions,
+    status: discussionsStatus,
+    loadMore,
+    refresh: refetchDiscussions,
+    revalidate: revalidateDiscussions,
+  } = usePagedList<APITypes.Discussions.DiscussionListItem>(
+    'discussions$getDiscussionsPage',
+    [query, category, scope, sortBy].join('|'),
+    (page) =>
+      callAPI('discussions$getDiscussionsPage', {
+        page,
+        search: query,
+        category,
+        scope,
+        sort: sortBy,
+      }),
+  );
+  const { value: summary, revalidate: revalidateSummary } = useAPI(
+    'discussions$getDiscussionSummary',
+  );
+
+  const { search: searchTagParam } = useLocalSearchParams<{
+    search?: string;
+  }>();
+  useOnChange([searchTagParam], () => {
+    if (searchTagParam) {
+      setSearchQuery(searchTagParam);
+      setActiveTab('all');
+    }
+  });
+
+  const changeSearch = (next: SetStateAction<string>) => {
+    setSearchQuery(next);
+    // A cleared box drops the route param, so the same tag can be opened again.
+    if (!next && searchTagParam) router.setParams({ search: '' });
+  };
 
   const onRefresh = async () => {
     setRefreshing(true);
     await refetchDiscussions();
+    await revalidateSummary();
     await refetchPhysicians();
     setRefreshing(false);
   };
@@ -41,6 +90,7 @@ function useCommunityScreen(): CommunityScreenData {
   useRevalidateOnFocus(
     COMMUNITY_TAB_ROUTES,
     revalidateDiscussions,
+    revalidateSummary,
     revalidatePhysicians,
   );
 
@@ -65,24 +115,40 @@ function useCommunityScreen(): CommunityScreenData {
     currentUser?.id,
   );
 
-  const tabs = Object.entries(categories).map(([key, value]) => ({
-    key,
-    label: value,
-    count: loaded
-      ? discussions.filter((d) => key === 'all' || d.category === key).length
-      : '-',
-  }));
+  const countFor = (key: string) => {
+    if (!summary) return '-';
+    if (key === 'all') return summary.total;
+    if (key === 'mine') return summary.mine;
+    return (
+      summary.byCategory[key as APITypes.Discussions.DiscussionCategory] ?? 0
+    );
+  };
+  const [all, ...rest] = Object.entries(categories);
+  const tabs = [
+    all,
+    ['mine', content('discussions.myDiscussions')],
+    ...rest,
+  ].map(([key, label]) => ({ key, label, count: countFor(key) }));
 
   return {
     tabs: { items: tabs, active: activeTab, onChange: setActiveTab },
-    discussions: { items: discussions, status: discussionsStatus },
+    discussions: {
+      items: discussions,
+      status: discussionsStatus,
+      sortBy,
+      onSortChange: setSortBy,
+      onEndReached: () => {
+        void loadMore();
+      },
+    },
+    popularTags: summary?.popularTags ?? [],
     physicians: {
       items: physicians,
       status: physiciansStatus,
       onPress: handlePhysicianPress,
       openAll: openAllPhysicians,
     },
-    search: { query: searchQuery, onChange: setSearchQuery },
+    search: { query: searchQuery, onChange: changeSearch },
     refresh: { refreshing, onRefresh },
     openNewDiscussion,
     newDiscussions: {

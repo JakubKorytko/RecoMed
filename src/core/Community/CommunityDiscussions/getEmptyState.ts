@@ -4,6 +4,7 @@ import type { ContentContextType } from '@src/context/types';
 type GetEmptyStateArgs = {
   content: ContentContextType['content'];
   searchQuery: string;
+  ownOnly: boolean;
   onStartDiscussion: () => void;
   onClearSearch?: () => void;
 };
@@ -11,6 +12,7 @@ type GetEmptyStateArgs = {
 function getEmptyState({
   content,
   searchQuery,
+  ownOnly,
   onStartDiscussion,
   onClearSearch,
 }: GetEmptyStateArgs): EmptyStateProps {
@@ -28,8 +30,16 @@ function getEmptyState({
 
   return {
     icon: 'chatbubbles-outline',
-    title: content('discussions.noDiscussionsFound'),
-    description: content('discussions.noDiscussionsDescription'),
+    title: content(
+      ownOnly
+        ? 'discussions.noOwnDiscussions'
+        : 'discussions.noDiscussionsFound',
+    ),
+    description: content(
+      ownOnly
+        ? 'discussions.noOwnDiscussionsDescription'
+        : 'discussions.noDiscussionsDescription',
+    ),
     actionLabel: content('discussions.startDiscussion'),
     onAction: onStartDiscussion,
   };

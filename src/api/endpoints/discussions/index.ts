@@ -15,8 +15,10 @@ import type { ContentObject, LikesObject } from '@api/types/request.types';
 import type { API, PaginatedResponse } from '@api/types/internal.types';
 
 const authRoutes = {
-  getAllDiscussions: '/discussions/',
-  getDiscussionsByAuthor: '/discussions/?author_id=:authorId',
+  getDiscussionsPage:
+    '/discussions/?page=:page&search=:search&category=:category&scope=:scope&sort=:sort',
+  getDiscussionsByAuthor: '/discussions/?author_id=:authorId&page=:page',
+  getDiscussionSummary: '/discussions/summary/',
   getDiscussionById: '/discussions/:discussionId/',
   createDiscussion: '/discussions/',
   updateDiscussion: '/discussions/:discussionId/',
@@ -31,30 +33,18 @@ const authRoutes = {
   getDiscussionContentHistory: '/discussions/:discussionId/content_history/',
 } as const;
 
+type DiscussionSummary = {
+  total: number;
+  mine: number;
+  byCategory: Partial<Record<DiscussionCategory, number>>;
+  popularTags: string[];
+};
+
 const routes = bindRoutes({
   ...authRoutes,
 });
 
 const transforms = {
-  getAllDiscussions: (data: PaginatedResponse<DiscussionListItem> | null) => {
-    if (!data) return [];
-    return data.results.sort((a, b) => {
-      // Pinned first, then by date
-      if (a.isPinned && !b.isPinned) return -1;
-      if (!a.isPinned && b.isPinned) return 1;
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-    });
-  },
-  getDiscussionsByAuthor: (
-    data: PaginatedResponse<DiscussionListItem> | null,
-  ) => {
-    if (!data) return [];
-    return data.results.sort((a, b) => {
-      if (a.isPinned && !b.isPinned) return -1;
-      if (!a.isPinned && b.isPinned) return 1;
-      return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-    });
-  },
   addReply: (data: DiscussionReply | null) => {
     if (!data?.content) {
       return null;
@@ -65,15 +55,13 @@ const transforms = {
 };
 
 const authApi = Auth({
-  $getAllDiscussions: routes.getAllDiscussions.get<
-    PaginatedResponse<DiscussionListItem>,
-    DiscussionListItem[]
-  >({ transform: transforms.getAllDiscussions }),
+  $getDiscussionsPage:
+    routes.getDiscussionsPage.get<PaginatedResponse<DiscussionListItem>>(),
 
-  $getDiscussionsByAuthor: routes.getDiscussionsByAuthor.get<
-    PaginatedResponse<DiscussionListItem>,
-    DiscussionListItem[]
-  >({ transform: transforms.getDiscussionsByAuthor }),
+  $getDiscussionsByAuthor:
+    routes.getDiscussionsByAuthor.get<PaginatedResponse<DiscussionListItem>>(),
+
+  $getDiscussionSummary: routes.getDiscussionSummary.get<DiscussionSummary>(),
 
   $getDiscussionById: routes.getDiscussionById.get<DiscussionDetail>(),
 
