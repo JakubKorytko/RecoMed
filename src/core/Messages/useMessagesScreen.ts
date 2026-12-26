@@ -1,5 +1,5 @@
 import { useGlobalSearchParams, useLocalSearchParams } from 'expo-router';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { subscribeToConversationListChanges } from '#app/Chat/events';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
@@ -7,6 +7,7 @@ import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { callAPI, useAPI, usePagedList, useRevalidateOnFocus } from '@api';
 import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
+import useDebounced from '@src/hooks/useDebounced';
 import useOnChange from '@src/hooks/useOnChange';
 import applyConversationListPatch from './applyConversationListPatch';
 import getHeaderSubtitle from './getHeaderSubtitle';
@@ -48,6 +49,8 @@ function useMessagesScreen(): MessagesScreenViewModel {
       : (searchParams.compose?.[0] ?? null);
   const shouldOpenComposer = composeParam === '1' || composeParam === 'true';
 
+  const [searchQuery, setSearchQuery] = useState('');
+  const query = useDebounced(searchQuery.trim());
   const {
     items: conversations,
     status: conversationsStatus,
@@ -56,8 +59,8 @@ function useMessagesScreen(): MessagesScreenViewModel {
     revalidate: revalidateConversations,
   } = usePagedList<APITypes.Messages.Conversation>(
     'messages$getConversationsPage',
-    'all',
-    (page) => callAPI('messages$getConversationsPage', { page }),
+    query,
+    (page) => callAPI('messages$getConversationsPage', { page, search: query }),
   );
   const {
     value: physicians,
@@ -68,24 +71,12 @@ function useMessagesScreen(): MessagesScreenViewModel {
   const { currentUser, currentUserStatus } = useDataBank();
 
   const [refreshing, setRefreshing] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [newMessageModalVisible, setNewMessageModalVisible] = useState(false);
   const [patchedConversations, setPatchedConversations] = useState<
     APITypes.Messages.Conversation[] | null
   >(null);
 
   const displayConversations = patchedConversations ?? conversations;
-  // eslint-disable-next-line no-restricted-syntax -- Latest list for optimistic patches inside debounced socket handlers
-  const conversationsRef = useRef(conversations);
-
-  // eslint-disable-next-line no-restricted-syntax -- A new page must not cancel a pending socket refresh
-  const revalidateRef = useRef(revalidateConversations);
-
-  useLayoutEffect(() => {
-    conversationsRef.current = conversations;
-    revalidateRef.current = revalidateConversations;
-  });
-
   useOnChange([conversations], () => setPatchedConversations(null), {
     skipMount: true,
   });
@@ -149,31 +140,31 @@ function useMessagesScreen(): MessagesScreenViewModel {
     }
   });
 
-  // The search box filters loaded rows, so it pulls in the remaining pages.
-  useEffect(() => {
-    if (searchQuery) void loadMoreConversations();
-  }, [searchQuery, conversations, loadMoreConversations]);
-
   useNarrowChatRedirect(isWide ? null : selectedConversationId);
+
+  const patchList = useEffectEvent((patch: ConversationListPatch) => {
+    setPatchedConversations((prev) =>
+      applyConversationListPatch(prev ?? conversations, patch, {
+        activeConversationId: selectedConversationId,
+        currentUserId: currentUser?.id,
+      }),
+    );
+  });
+  const refreshList = useEffectEvent(() => {
+    void revalidateConversations();
+  });
 
   useEffect(() => {
     let timeoutId: NodeJS.Timeout | null = null;
 
     const onConversationListChange = (patch?: ConversationListPatch) => {
-      if (patch?.conversationId) {
-        setPatchedConversations((prev) =>
-          applyConversationListPatch(prev ?? conversationsRef.current, patch, {
-            activeConversationId: selectedConversationId,
-            currentUserId: currentUser?.id,
-          }),
-        );
-      }
+      if (patch?.conversationId) patchList(patch);
 
       if (timeoutId !== null) {
         clearTimeout(timeoutId);
       }
       timeoutId = setTimeout(() => {
-        void revalidateRef.current();
+        refreshList();
       }, 200);
     };
 
@@ -187,7 +178,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
         clearTimeout(timeoutId);
       }
     };
-  }, [currentUser?.id, selectedConversationId]);
+  }, []);
 
   const layout: MessagesScreenData = {
     conversations: {

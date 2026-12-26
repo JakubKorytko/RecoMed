@@ -83,7 +83,6 @@ const chat = {
     showWhichConversations: 'Show which conversations?',
     all: 'All',
     unread: 'Unread',
-    archived: 'Archived',
     noConversationsYet: 'No conversations yet',
     noConversationsDescription:
       'Start a conversation with a colleague to collaborate on cases',
@@ -95,9 +94,7 @@ const chat = {
     tryAdjustingSearch: 'Try adjusting your search terms',
     clearSearch: 'Clear search',
     noUnread: 'No unread conversations',
-    noArchived: 'No archived conversations',
     noUnreadDescription: 'You are all caught up',
-    noArchivedDescription: 'Archived conversations will appear here',
     showAll: 'Show all conversations',
   },
 } as const;

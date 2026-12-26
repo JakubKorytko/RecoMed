@@ -36,7 +36,6 @@ const ConversationsView = ({
   const filteredConversations = getFilteredConversations({
     currentUser,
     conversations,
-    searchQuery,
     activeFilter,
   });
 
@@ -89,11 +88,6 @@ const ConversationsView = ({
                   primary: activeFilter === 'unread',
                   onPress: () => setActiveFilter('unread'),
                 },
-                {
-                  text: content('chat.messages.archived'),
-                  primary: activeFilter === 'archived',
-                  onPress: () => setActiveFilter('archived'),
-                },
                 { text: content('common.cancel'), style: 'cancel' },
               ],
             })
@@ -102,12 +96,11 @@ const ConversationsView = ({
           <Text
             style={[styles.filterButtonText, { color: colors.primary[500] }]}
           >
-            {(() => {
-              if (activeFilter === 'all') return content('chat.messages.all');
-              if (activeFilter === 'unread')
-                return content('chat.messages.unread');
-              return content('chat.messages.archived');
-            })()}
+            {content(
+              activeFilter === 'all'
+                ? 'chat.messages.all'
+                : 'chat.messages.unread',
+            )}
           </Text>
           <Ionicons name="chevron-down" size={14} color={colors.primary[500]} />
         </TouchableOpacity>

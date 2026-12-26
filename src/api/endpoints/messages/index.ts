@@ -11,7 +11,7 @@ import type { StatusResponse } from '@api/types/request.types';
 
 // All message routes require auth
 const routes = bindRoutes({
-  getConversationsPage: '/messages/?page=:page',
+  getConversationsPage: '/messages/?page=:page&search=:search',
   getConversationById: '/messages/:conversationId/',
   getMessages: '/messages/:conversationId/messages/',
   sendMessage: '/messages/:conversationId/send_message/',

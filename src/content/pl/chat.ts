@@ -91,7 +91,6 @@ const chat = {
     showWhichConversations: 'Które rozmowy pokazać?',
     all: 'Wszystkie',
     unread: 'Nieprzeczytane',
-    archived: 'Zarchiwizowane',
     noConversationsYet: 'Brak rozmów',
     noConversationsDescription:
       'Rozpocznij rozmowę ze współpracownikiem, aby wspólnie pracować nad przypadkami',
@@ -102,9 +101,7 @@ const chat = {
     tryAdjustingSearch: 'Spróbuj dostosować swoje wyszukiwanie',
     clearSearch: 'Wyczyść wyszukiwanie',
     noUnread: 'Brak nieprzeczytanych rozmów',
-    noArchived: 'Brak zarchiwizowanych rozmów',
     noUnreadDescription: 'Wszystko przeczytane',
-    noArchivedDescription: 'Zarchiwizowane rozmowy pojawią się tutaj',
     showAll: 'Pokaż wszystkie rozmowy',
   },
 } as const;

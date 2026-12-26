@@ -31,18 +31,11 @@ function getEmptyState({
     };
   }
 
-  if (activeFilter !== 'all') {
-    const isUnread = activeFilter === 'unread';
+  if (activeFilter === 'unread') {
     return {
       icon: 'chatbubbles-outline',
-      title: content(
-        isUnread ? 'chat.messages.noUnread' : 'chat.messages.noArchived',
-      ),
-      description: content(
-        isUnread
-          ? 'chat.messages.noUnreadDescription'
-          : 'chat.messages.noArchivedDescription',
-      ),
+      title: content('chat.messages.noUnread'),
+      description: content('chat.messages.noUnreadDescription'),
       actionLabel: content('chat.messages.showAll'),
       onAction: onShowAll,
     };

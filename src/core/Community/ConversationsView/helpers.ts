@@ -2,27 +2,12 @@ import type { GetFilteredConversationsArgs } from './types';
 
 const getFilteredConversations = ({
   currentUser,
-  searchQuery,
   activeFilter,
   conversations,
 }: GetFilteredConversationsArgs) =>
   conversations.filter((conv) => {
-    const otherParticipant = conv.participants.find(
-      (p) => p.id !== currentUser.id,
-    );
-    if (!otherParticipant) return false;
-
-    // Apply filter
-    if (activeFilter === 'unread' && conv.unreadCount === 0) return false;
-    // 'archived' filter would need additional state, for now we'll just show all in that case
-
-    // Apply search
-    if (!searchQuery) return true;
-    const query = searchQuery.toLowerCase();
-    return (
-      otherParticipant.name.toLowerCase().includes(query) ||
-      conv.lastMessage?.content.toLowerCase().includes(query)
-    );
+    if (!conv.participants.some((p) => p.id !== currentUser.id)) return false;
+    return activeFilter !== 'unread' || conv.unreadCount > 0;
   });
 
 export { getFilteredConversations };
