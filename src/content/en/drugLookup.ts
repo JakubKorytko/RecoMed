@@ -11,6 +11,7 @@ const drugLookup = {
   loadingMedications: 'Loading medications...',
   searchPlaceholder: 'Search medications...',
   recentSearches: 'Recent Searches',
+  clearRecentSearches: 'Clear all',
   noRecentSearches: 'No recent searches yet.',
   recentSearchesLoadFailed: 'Could not load recent searches.',
   retryLoadRecentSearches: 'Retry',

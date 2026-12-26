@@ -35,6 +35,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: Sizes.spacing.xs,
     borderRadius: Sizes.borderRadius.md,
   },
+  clearButton: {
+    alignSelf: 'flex-end',
+    paddingVertical: Sizes.spacing.xs,
+    paddingHorizontal: Sizes.spacing.sm,
+    borderRadius: Sizes.borderRadius.md,
+  },
+  clearButtonText: {
+    ...Typography.body.md,
+    fontFamily: fonts.semibold,
+  },
   stateText: {
     ...Typography.body.md,
   },
