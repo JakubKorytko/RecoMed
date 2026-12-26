@@ -78,8 +78,8 @@ Expo only inlines variables prefixed with **`EXPO_PUBLIC_`**. Rebuild after env 
 | Asset | Path |
 |-------|------|
 | App icon | `assets/images/icon.png` |
-| Android adaptive | `android-icon-foreground.png`, `background`, `monochrome` |
-| Splash | `assets/images/splash-icon.png` (200px, `#E6F4FE` background) |
+| Android adaptive | `android-icon-foreground.png`, `monochrome` (white background color) |
+| Splash | `assets/images/splash-icon.png` and `splash-icon-dark.png` (200px, `#FFFFFF` / `#0A0E13` background) |
 | Web favicon | `assets/images/favicon.png` |
 
 Replace these before production store submission; keep safe areas per platform guidelines.

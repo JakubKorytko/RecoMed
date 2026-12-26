@@ -16,6 +16,11 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.sm,
     paddingHorizontal: Sizes.spacing.xs,
   },
+  brandWide: {
+    alignItems: 'center',
+    paddingVertical: Sizes.spacing.sm,
+    marginBottom: Sizes.spacing.sm,
+  },
   containerNarrow: {
     flexDirection: 'row',
     borderTopWidth: 1,

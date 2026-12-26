@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
 import React from 'react';
 import { Text, View } from 'react-native';
@@ -9,6 +8,7 @@ import withAlpha from '@src/theme/withAlpha';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
+import Logo from '@components/Logo';
 import styles from './styles';
 import type { RegisterFormProps } from './types';
 
@@ -39,13 +39,8 @@ function RegisterForm({
         },
       ]}
     >
-      <View
-        style={[
-          styles.logo,
-          { backgroundColor: withAlpha(colors.primary[500], 'medium') },
-        ]}
-      >
-        <Ionicons name="medical" size={26} color={colors.primary[500]} />
+      <View style={styles.logo}>
+        <Logo size={52} />
       </View>
       <Text style={[styles.brand, { color: colors.text.primary }]}>
         {values.appName}

@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
 import { useNavTabPill } from '@components/PersistentNavBar/useNavTabPill';
 import withAlpha from '@src/theme/withAlpha';
+import Logo from '@components/Logo';
 import styles from './styles';
 import type { PersistentNavBarProps } from './types';
 
@@ -34,6 +35,9 @@ function PersistentNavBarWide({
         },
       ]}
     >
+      <View style={styles.brandWide}>
+        <Logo size={40} />
+      </View>
       <View style={[styles.navItems, styles.navItemsWide]}>
         {showPill ? (
           <Animated.View

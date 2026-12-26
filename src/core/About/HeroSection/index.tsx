@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -6,6 +5,7 @@ import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import values from '@src/values';
+import Logo from '@components/Logo';
 import styles from './styles';
 
 function HeroSection() {
@@ -24,13 +24,8 @@ function HeroSection() {
         end={{ x: 1, y: 1 }}
         style={[styles.gradient, { borderColor: colors.border.default }]}
       >
-        <View
-          style={[
-            styles.logoContainer,
-            { backgroundColor: withAlpha(colors.primary[500], 'medium') },
-          ]}
-        >
-          <Ionicons name="medical" size={40} color={colors.primary[500]} />
+        <View style={styles.logoContainer}>
+          <Logo size={64} />
         </View>
         <Text style={[styles.title, { color: colors.text.primary }]}>
           {values.appName}

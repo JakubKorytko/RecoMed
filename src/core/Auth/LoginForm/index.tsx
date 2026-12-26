@@ -1,5 +1,4 @@
 import { Link } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import FormField from '@components/FormField';
@@ -15,6 +14,7 @@ import {
 } from '@src/utils/featureFlags';
 import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModal';
 import DemoButtons from '@src/demo/DemoButtons';
+import Logo from '@components/Logo';
 import styles from './styles';
 import type { LoginFormProps } from './types';
 
@@ -46,15 +46,12 @@ function LoginForm({
       ]}
     >
       <Pressable
-        style={[
-          styles.logo,
-          { backgroundColor: withAlpha(colors.primary[500], 'medium') },
-        ]}
+        style={styles.logo}
         disabled={values.env !== 'development'}
         onLongPress={values.env === 'development' ? openDevSettings : undefined}
         delayLongPress={500}
       >
-        <Ionicons name="medical" size={26} color={colors.primary[500]} />
+        <Logo size={52} />
       </Pressable>
       <Text style={[styles.brand, { color: colors.text.primary }]}>
         {values.appName}

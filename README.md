@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="docs/screenshots/logo.png" alt="RecoMed logo" width="96" height="96" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/logo-dark.svg" />
+  <img src="docs/screenshots/logo.svg" alt="RecoMed logo" width="96" height="96" />
+</picture>
 
 # RecoMed
 
