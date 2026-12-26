@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: Sizes.spacing.lg,
   },
-  languageOption: {
+  option: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -36,14 +36,14 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.md,
     marginBottom: Sizes.spacing.xs,
   },
-  languageOptionSelected: {
+  optionSelected: {
     backgroundColor: withAlpha(Colors.primary[500], 'soft'),
   },
-  languageText: {
+  optionText: {
     ...Typography.body.lg,
     color: Colors.text.secondary,
   },
-  languageTextSelected: {
+  optionTextSelected: {
     color: Colors.primary[500],
     fontFamily: fonts.semibold,
   },

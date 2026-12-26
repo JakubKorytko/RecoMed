@@ -37,7 +37,7 @@ const profile = {
     deleteAccount: 'Usuń konto',
     dataProtectionInfo: 'Informacje o ochronie danych',
     notifications: 'Powiadomienia',
-    darkMode: 'Tryb ciemny',
+    theme: 'Motyw',
     language: 'Język',
     helpCenter: 'Centrum pomocy',
     moderationPanel: 'Panel moderacji',
@@ -64,6 +64,12 @@ const profile = {
     languageUpdatedMessage: (lang: string) =>
       `Język został ustawiony na ${lang}.`,
     signOut: 'Wyloguj się',
+  },
+  themeSelection: {
+    selectTheme: 'Wybierz motyw',
+    light: 'Jasny',
+    dark: 'Ciemny',
+    system: 'Systemowy',
   },
   languageSelection: {
     selectLanguage: 'Wybierz język',

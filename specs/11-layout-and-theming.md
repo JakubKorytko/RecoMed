@@ -7,7 +7,7 @@
   - `themeMode`: `light` | `dark` | `system` (`values.themes`), persisted in `Storage`.
   - `isDarkMode`: system follows `useColorScheme()`; otherwise explicit mode.
   - `colors`: from `getColors(isDarkMode)` in `src/theme/colors.ts`.
-  - `setThemeMode`, `toggleDarkMode`.
+  - Default `system`. Profile and auth screens pick the mode in `ThemeSelectionModal`.
   - Returns `null` until stored preference loads (avoids theme flash).
 
 ## Color tokens and spacing (`src/theme`)

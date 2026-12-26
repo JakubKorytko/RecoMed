@@ -34,6 +34,7 @@ async function openContext(browser: Browser, { layout, lang, record }: Run) {
   const recordVideo = { dir: path.join(OUT, 'raw'), size: viewport };
   const context = await browser.newContext({
     viewport,
+    colorScheme: 'dark',
     ...(record ? { recordVideo } : {}),
   });
 

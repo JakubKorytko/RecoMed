@@ -4,7 +4,7 @@ import type { APITypes } from '@api';
 type ProfileMenuProps = {
   selectedLanguage: Language;
   currentUserRole?: APITypes.User.UserRole;
-  onDarkModeToggle: () => void;
+  onThemeSelect: () => void;
   onLanguageSelect: () => void;
   onSignOut: () => void;
   signOutArmed?: boolean;

@@ -99,7 +99,7 @@ function ProfileWide({
                     <ProfileMenu
                       selectedLanguage={settings.selectedLanguage}
                       currentUserRole={account.user.role}
-                      onDarkModeToggle={settings.onDarkModeToggle}
+                      onThemeSelect={settings.onThemeSelect}
                       onLanguageSelect={settings.onLanguageSelect}
                       onSignOut={actions.onSignOut}
                       isWideLayout

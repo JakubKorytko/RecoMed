@@ -11,7 +11,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const ThemeProvider = ({ children }: ThemeProviderProps) => {
   const systemColorScheme = useColorScheme();
   const [themeMode, setThemeModeState] =
-    useState<StorageValues['themeMode']>('dark');
+    useState<StorageValues['themeMode']>('system');
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Load saved theme preference
@@ -41,11 +41,6 @@ const ThemeProvider = ({ children }: ThemeProviderProps) => {
     void Storage.setItem(Storage.keys.themeMode, mode);
   };
 
-  const toggleDarkMode = () => {
-    const newMode = isDarkMode ? 'light' : 'dark';
-    setThemeMode(newMode);
-  };
-
   // Don't render until the theme is loaded to prevent flash
   if (!isLoaded) {
     return null;
@@ -53,7 +48,7 @@ const ThemeProvider = ({ children }: ThemeProviderProps) => {
 
   return (
     <ThemeContext.Provider
-      value={{ isDarkMode, themeMode, colors, setThemeMode, toggleDarkMode }}
+      value={{ isDarkMode, themeMode, colors, setThemeMode }}
     >
       {children}
     </ThemeContext.Provider>

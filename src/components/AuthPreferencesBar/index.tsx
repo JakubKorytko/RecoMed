@@ -2,17 +2,18 @@ import React, { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { Text, View } from 'react-native';
 import Interactive from '@components/Interactive';
-import Switch from '@components/Switch';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
+import ThemeSelectionModal from '#app/Profile/Modals/ThemeSelectionModal';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import values from '@src/values';
 import styles from './styles';
 
 function AuthPreferencesBar() {
-  const { isDarkMode, toggleDarkMode, colors } = useTheme();
+  const { isDarkMode, themeMode, colors } = useTheme();
   const { changeLanguage, content, language } = useContent();
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
+  const [themeModalVisible, setThemeModalVisible] = useState(false);
 
   const handleLanguageSelect = (nextLanguage: typeof language) => {
     changeLanguage(nextLanguage);
@@ -22,7 +23,8 @@ function AuthPreferencesBar() {
   return (
     <>
       <View style={styles.container}>
-        <View
+        <Interactive
+          hoverStyle={{ backgroundColor: colors.background.secondary }}
           style={[
             styles.controlCard,
             {
@@ -30,6 +32,9 @@ function AuthPreferencesBar() {
               borderColor: colors.border.default,
             },
           ]}
+          onPress={() => {
+            setThemeModalVisible(true);
+          }}
         >
           <View style={styles.labelRow}>
             <Ionicons
@@ -37,23 +42,25 @@ function AuthPreferencesBar() {
               size={18}
               color={colors.text.secondary}
             />
-            <Text
-              style={[styles.controlLabel, { color: colors.text.primary }]}
-              numberOfLines={1}
-            >
-              {content('profile.menuItems.darkMode')}
-            </Text>
+            <View>
+              <Text
+                style={[styles.controlLabel, { color: colors.text.primary }]}
+              >
+                {content('profile.menuItems.theme')}
+              </Text>
+              <Text
+                style={[styles.controlValue, { color: colors.text.secondary }]}
+              >
+                {content(`profile.themeSelection.${themeMode}`)}
+              </Text>
+            </View>
           </View>
-          <Switch
-            value={isDarkMode}
-            onValueChange={toggleDarkMode}
-            trackColor={{
-              false: colors.neutral[400],
-              true: colors.primary[500],
-            }}
-            thumbColor={isDarkMode ? colors.text.primary : colors.neutral[50]}
+          <Ionicons
+            name="chevron-forward"
+            size={18}
+            color={colors.text.tertiary}
           />
-        </View>
+        </Interactive>
 
         <Interactive
           hoverStyle={{ backgroundColor: colors.background.secondary }}
@@ -94,6 +101,11 @@ function AuthPreferencesBar() {
           />
         </Interactive>
       </View>
+
+      <ThemeSelectionModal
+        visible={themeModalVisible}
+        onClose={() => setThemeModalVisible(false)}
+      />
 
       <LanguageSelectionModal
         visible={languageModalVisible}

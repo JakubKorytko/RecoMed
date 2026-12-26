@@ -13,8 +13,7 @@ export type ProfileScreenData = {
   };
   settings: {
     selectedLanguage: Language;
-    isDarkMode: boolean;
-    onDarkModeToggle: () => void;
+    onThemeSelect: () => void;
     onLanguageSelect: () => void;
   };
   actions: {

@@ -11,6 +11,7 @@ import { useContent } from '@src/context/ContentContext';
 import ProfileWide from '#app/Profile/Wide';
 import ProfileCompact from '#app/Profile/Compact';
 import LanguageSelectionModal from '#app/Profile/Modals/LanguageSelectionModal';
+import ThemeSelectionModal from '#app/Profile/Modals/ThemeSelectionModal';
 import type { Language } from '@src/content/types';
 import type { ProfileScreenData } from '#app/Profile/types';
 
@@ -19,7 +20,7 @@ const PROFILE_ROUTES = ['/profile', '/(tabs)/profile'] as const;
 function ProfileScreen() {
   const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
-  const { isDarkMode, toggleDarkMode, colors } = useTheme();
+  const { colors } = useTheme();
   const { changeLanguage, content, language } = useContent();
   const { currentUser, currentUserStatus, refreshCurrentUser } = useDataBank();
   const {
@@ -33,6 +34,7 @@ function ProfileScreen() {
   useRevalidateOnFocus(PROFILE_ROUTES, revalidateProfileUser);
   const [selectedLanguage, setSelectedLanguage] = useState<Language>(language);
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
+  const [themeModalVisible, setThemeModalVisible] = useState(false);
   const {
     value: stats,
     status: statsStatus,
@@ -42,8 +44,8 @@ function ProfileScreen() {
     userId: currentUser?.id.toString(),
   });
 
-  const handleDarkModeToggle = () => {
-    toggleDarkMode();
+  const handleThemeSelect = () => {
+    setThemeModalVisible(true);
   };
 
   const handleLanguageSelect = () => {
@@ -96,8 +98,7 @@ function ProfileScreen() {
     },
     settings: {
       selectedLanguage,
-      isDarkMode,
-      onDarkModeToggle: handleDarkModeToggle,
+      onThemeSelect: handleThemeSelect,
       onLanguageSelect: handleLanguageSelect,
     },
     actions: {
@@ -119,6 +120,11 @@ function ProfileScreen() {
       ) : (
         <ProfileCompact {...profileData} />
       )}
+
+      <ThemeSelectionModal
+        visible={themeModalVisible}
+        onClose={() => setThemeModalVisible(false)}
+      />
 
       <LanguageSelectionModal
         onClose={() => setLanguageModalVisible(false)}

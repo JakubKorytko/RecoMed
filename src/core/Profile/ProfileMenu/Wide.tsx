@@ -1,6 +1,5 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import Switch from '@components/Switch';
 import { useAppRouter } from '@navigation';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -18,14 +17,14 @@ import type { ProfileMenuProps } from './types';
 function ProfileMenuWide({
   selectedLanguage,
   currentUserRole,
-  onDarkModeToggle,
+  onThemeSelect,
   onLanguageSelect,
   onSignOut,
   signOutArmed,
   showFooter = true,
 }: ProfileMenuProps) {
   const router = useAppRouter();
-  const { isDarkMode, colors } = useTheme();
+  const { isDarkMode, themeMode, colors } = useTheme();
   const { content, contentGroup } = useContent();
   const menuLabels = contentGroup('profile.menuItems');
   const sectionLabels = contentGroup('profile.sections');
@@ -77,23 +76,10 @@ function ProfileMenuWide({
         </Text>
         <Card style={styles.card}>
           <MenuItem
-            icon="moon-outline"
-            label={menuLabels.darkMode}
-            onPress={onDarkModeToggle}
-            showArrow={false}
-            rightElement={
-              <Switch
-                value={isDarkMode}
-                onValueChange={onDarkModeToggle}
-                trackColor={{
-                  false: colors.neutral[400],
-                  true: colors.primary[500],
-                }}
-                thumbColor={
-                  isDarkMode ? colors.text.primary : colors.neutral[50]
-                }
-              />
-            }
+            icon={isDarkMode ? 'moon-outline' : 'sunny-outline'}
+            label={menuLabels.theme}
+            value={content(`profile.themeSelection.${themeMode}`)}
+            onPress={onThemeSelect}
           />
           <MenuItem
             icon="language-outline"

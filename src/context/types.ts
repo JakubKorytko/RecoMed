@@ -32,7 +32,6 @@ interface ThemeContextType {
   themeMode: StorageValues['themeMode'];
   colors: ThemeColors;
   setThemeMode: (mode: StorageValues['themeMode']) => void;
-  toggleDarkMode: () => void;
 }
 
 interface ThemeProviderProps {
