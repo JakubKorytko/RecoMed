@@ -53,11 +53,6 @@ class Finder {
     return this.visible(this.page.locator('input[inputmode="numeric"]'));
   }
 
-  /** The first switch on the profile screen. */
-  themeSwitch() {
-    return this.visible(this.page.locator('[role="switch"]'));
-  }
-
   /** The first switch on the privacy screen. */
   onlineStatusSwitch() {
     return this.visible(this.page.locator('[role="switch"]'));

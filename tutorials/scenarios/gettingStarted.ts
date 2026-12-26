@@ -110,7 +110,8 @@ async function showSettings(app: Tutorial, copy: Copy) {
   await app.open('/profile');
 
   await app.captions.say(copy.theme);
-  await app.click(app.find.themeSwitch());
+  await app.click(app.find.uiText('profile.menuItems.theme'));
+  await app.click(app.find.uiText('profile.themeSelection.light'));
   await app.highlight(app.find.uiText('profile.menuItems.language'));
 
   await app.captions.say(copy.admin);
