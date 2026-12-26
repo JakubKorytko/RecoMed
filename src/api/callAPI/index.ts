@@ -8,6 +8,7 @@ import AuthSession from '@api/helpers/authSession';
 import Storage from '@src/Storage';
 import isDeployedEnvironment from '@src/utils/deployment';
 import Unauthorized from '@api/authUnauthorized';
+import isNetworkError from '@api/helpers/isNetworkError';
 import { buildCallAPIKey, dedupeCallAPI, forgetDedupedCalls } from './dedupe';
 import type { Split } from 'type-fest';
 import type { API, APIMethods, Middleware } from '@api/types/internal.types';
@@ -24,11 +25,6 @@ const isOffline = () => {
   if (!navigatorRef) return false;
   if (!('onLine' in navigatorRef)) return false;
   return navigatorRef.onLine === false;
-};
-
-const isNetworkError = (error: unknown) => {
-  if (!(error instanceof TypeError)) return false;
-  return /Network request failed|Failed to fetch/i.test(error.message);
 };
 
 const splitAPIMethod = <const T extends keyof APIMethods>(apiMethod: T) => {
