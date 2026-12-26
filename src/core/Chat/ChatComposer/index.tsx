@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useAppRouter } from '@navigation';
-import { useModal } from '@src/context/ModalContext';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
@@ -19,6 +18,7 @@ import withAlpha from '@src/theme/withAlpha';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
 import styles from './styles';
 import buildAttachmentBody from './buildAttachmentBody';
+import useSendErrorModal from './useSendErrorModal';
 import type { ChatComposerProps, SendMessageObject } from './types';
 import type { APITypes } from '@api';
 
@@ -36,7 +36,7 @@ function ChatComposer({
   const composerBottomPadding = useComposerBottomPadding();
   const hasAttachments = attachments.length > 0;
   const isSendDisabled = (!message.trim() && !hasAttachments) || sending;
-  const { showModal } = useModal();
+  const showSendError = useSendErrorModal();
   const router = useAppRouter();
   const { isWide } = useResponsiveLayout();
   const { currentUser } = useDataBank();
@@ -87,6 +87,9 @@ function ChatComposer({
         onNewConversation(startResult.value);
         emitConversationListChange();
         router.replace(getConversationRoute(startResult.value.id, isWide));
+      } else {
+        onRestore(tempMessage.content, attachments);
+        showSendError(startResult.status);
       }
     }
     if (!targetConversation) {
@@ -94,7 +97,7 @@ function ChatComposer({
     }
 
     const params = { conversationId: targetConversation.id.toString() };
-    const { value: sentMessage } = hasAttachments
+    const { value: sentMessage, status } = hasAttachments
       ? await callAPI('messages$sendMessageWithFile', {
           params,
           body: await buildAttachmentBody(tempMessage.content, attachments),
@@ -105,13 +108,7 @@ function ChatComposer({
         });
     if (!sentMessage) {
       onRestore(tempMessage.content, attachments);
-      showModal({
-        title: content('chat.actionFailedTitle'),
-        message: content('chat.sendFailed'),
-        icon: 'alert-circle-outline',
-        iconColor: colors.error,
-        buttons: [{ text: content('common.ok'), primary: true }],
-      });
+      showSendError(status);
     }
     const confirmedMessage = sentMessage
       ? { ...sentMessage, isOwn: true }

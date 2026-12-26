@@ -46,8 +46,12 @@ const chat = {
   attachmentTooLarge: 'Pliki mogą mieć do 10 MB.',
   attachmentWrongType:
     'Można wysyłać tylko obrazy JPEG, PNG, GIF, WebP oraz pliki PDF.',
-  sendFailed:
-    'Wiadomość nie została wysłana. Sprawdź połączenie i spróbuj ponownie. Jeśli to się powtarza, druga osoba mogła wyłączyć wiadomości, jedna z Was zablokowała drugą albo plik został odrzucony przez kontrolę bezpieczeństwa.',
+  serverUnreachable:
+    'Brak połączenia z serwerem. Sprawdź połączenie i spróbuj ponownie.',
+  sendRefused:
+    'Wiadomość nie została wysłana. Druga osoba mogła wyłączyć wiadomości, jedna z Was zablokowała drugą albo plik został odrzucony przez kontrolę bezpieczeństwa.',
+  sendUnreachable:
+    'Brak połączenia z serwerem, wiadomość nie została wysłana. Sprawdź połączenie i spróbuj ponownie.',
   tooManyAttachments: 'Do jednej wiadomości możesz dodać maksymalnie 3 pliki.',
   dropToAttach: 'Upuść plik, aby go dodać',
   attachChoice: {

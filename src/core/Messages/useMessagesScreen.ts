@@ -5,18 +5,13 @@ import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import {
-  APIStatus,
-  callAPI,
-  APISessionCache,
-  useAPI,
-  useRevalidateOnFocus,
-} from '@api';
+import { useAPI, useRevalidateOnFocus } from '@api';
 import { mergeParams, MESSAGES_TAB_PARAM_KEYS } from '@src/utils/mergeParams';
 import useOnChange from '@src/hooks/useOnChange';
 import applyConversationListPatch from './applyConversationListPatch';
 import getHeaderSubtitle from './getHeaderSubtitle';
 import useNarrowChatRedirect from './useNarrowChatRedirect';
+import useStartConversation from './useStartConversation';
 import type { LooseSearchParams } from '@src/utils/mergeParams';
 import type {
   MessagesScreenData,
@@ -118,19 +113,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
     router.push(`/messages/${conversationId}`);
   };
 
-  const startConversationWithPhysician = async (
-    physician: APITypes.User.UserPhysicianListItem,
-  ) => {
-    const startResult = await callAPI('messages$startConversation', {
-      body: {
-        userId: physician.id.toString(),
-      },
-    });
-    if (startResult.status === APIStatus.success && startResult.value) {
-      APISessionCache.invalidateConversations();
-      openConversation(startResult.value.id.toString());
-    }
-  };
+  const startConversationWithPhysician = useStartConversation(openConversation);
 
   const onRefresh = async () => {
     setRefreshing(true);

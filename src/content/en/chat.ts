@@ -45,8 +45,12 @@ const chat = {
   attachmentTooLarge: 'Files can be up to 10 MB.',
   attachmentWrongType:
     'Only JPEG, PNG, GIF, WebP images and PDF files can be sent.',
-  sendFailed:
-    'The message was not sent. Check your connection and try again. If it keeps failing, the other person may have messages turned off, one of you may have blocked the other, or a file was rejected by the security check.',
+  serverUnreachable:
+    'Could not connect to the server. Check your connection and try again.',
+  sendRefused:
+    'The message was not sent. The other person may have messages turned off, one of you may have blocked the other, or a file was rejected by the security check.',
+  sendUnreachable:
+    'Could not connect to the server, so the message was not sent. Check your connection and try again.',
   tooManyAttachments: 'You can attach up to 3 files to one message.',
   dropToAttach: 'Drop a file to attach it',
   attachChoice: {
