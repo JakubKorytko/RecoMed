@@ -7,18 +7,22 @@ jest.mock('@api/helpers/mapStatusForError', () => ({
   default: (_: string, result: { status: string }) => result.status,
 }));
 
-const page = (from: number, next: boolean) => ({
-  status: APIStatus.success,
-  value: {
-    count: 60,
-    next: next ? 'next' : null,
-    results: Array.from({ length: 20 }, (_, index) => ({ id: from + index })),
-  },
-});
+const page = (from: number, next: boolean) =>
+  ({
+    status: APIStatus.success,
+    value: {
+      count: 60,
+      next: next ? 'next' : null,
+      results: Array.from({ length: 20 }, (_, index) => ({ id: from + index })),
+    },
+  }) as unknown as Answer;
 
 const failure = { status: APIStatus.failed, value: null };
 
-const fetchPage = jest.fn<Promise<unknown>, [string]>();
+type FetchPage = Parameters<typeof usePagedList<{ id: number }>>[2];
+type Answer = Awaited<ReturnType<FetchPage>>;
+
+const fetchPage = jest.fn<Promise<Answer>, [string]>();
 
 const renderList = () =>
   renderHook(
@@ -37,7 +41,9 @@ beforeEach(() => {
 
 it('keeps the rows and leaves the loading state when a refresh fails', async () => {
   const { result } = await renderList();
-  fetchPage.mockImplementation(() => Promise.resolve(failure));
+  fetchPage.mockImplementation(() =>
+    Promise.resolve(failure as unknown as Answer),
+  );
 
   await act(async () => {
     await result.current.refresh();
@@ -53,7 +59,7 @@ it('does not append a page while a refresh replaces the list', async () => {
     await result.current.loadMore();
   });
 
-  let answer: (value: unknown) => void = () => {};
+  let answer: (value: Answer) => void = () => {};
   fetchPage.mockImplementation(
     () =>
       new Promise((resolve) => {
@@ -90,7 +96,7 @@ it('does not append a page while a refresh replaces the list', async () => {
 
 it('ignores a late page that belongs to the previous key', async () => {
   const { result, rerender } = await renderList();
-  let answer: (value: unknown) => void = () => {};
+  let answer: (value: Answer) => void = () => {};
   fetchPage.mockImplementationOnce(
     () =>
       new Promise((resolve) => {
