@@ -1,9 +1,10 @@
-import { Platform, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { APIStatus, callAPI } from '@api';
+import saveExport from './saveExport';
 import styles from './styles';
 import type { ExportCaseButtonProps } from '#app/Cases/CaseManagementPanels/types';
 
@@ -15,12 +16,19 @@ function ExportCaseButton({
   const { colors } = useTheme();
   const { content } = useContent();
 
-  const canExportCaseReport =
-    Platform.OS === 'web' && currentUserRole === 'admin';
-
-  if (!canExportCaseReport) {
+  if (currentUserRole !== 'admin') {
     return null;
   }
+
+  const showExportFailed = () => {
+    showModal({
+      title: content('cases.exportFailedTitle'),
+      message: content('cases.exportFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
 
   const handleExportCase = async () => {
     const result = await callAPI('cases$exportCase', {
@@ -28,23 +36,14 @@ function ExportCaseButton({
     });
     if (result.status === APIStatus.success && result.value) {
       try {
-        const exportPayload = JSON.stringify(result.value, null, 2);
-        const exportBlob = new Blob([exportPayload], {
-          type: 'application/json;charset=utf-8',
-        });
-        const downloadUrl = URL.createObjectURL(exportBlob);
-        const link = document.createElement('a');
-        link.href = downloadUrl;
-        link.download = `case-${caseData.id}-compliance-export.json`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(downloadUrl);
-      } catch (downloadError) {
-        console.error(
-          'Could not download compliance export JSON:',
-          downloadError,
+        await saveExport(
+          `case-${caseData.id}-compliance-export.json`,
+          JSON.stringify(result.value, null, 2),
         );
+      } catch (saveError) {
+        console.error('Could not save compliance export JSON:', saveError);
+        showExportFailed();
+        return;
       }
 
       showModal({
@@ -58,13 +57,7 @@ function ExportCaseButton({
       });
       return;
     }
-    showModal({
-      title: content('cases.exportFailedTitle'),
-      message: content('cases.exportFailedMessage'),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
+    showExportFailed();
   };
 
   return (

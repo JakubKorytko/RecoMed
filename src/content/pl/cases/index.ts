@@ -211,6 +211,25 @@ const cases = {
     save: 'Zapisz',
     pickSecondOpinion: 'Kto ma wydać drugą opinię?',
   },
+  audit: {
+    open: 'Dziennik audytu',
+    system: 'System',
+    empty: 'Brak wpisów',
+    events: {
+      'case.approve': 'Przypadek zatwierdzony',
+      'case.assign': 'Zmiana uczestników',
+      'case.delete': 'Przypadek usunięty',
+      'case.edit': 'Przypadek edytowany',
+      'case.export': 'Przypadek wyeksportowany',
+      'case.moderation': 'Działanie moderacji',
+      'case.override': 'Rekomendacja nadpisana',
+      'case.reopen': 'Przypadek otwarty ponownie',
+      'case.state_change': 'Zmiana statusu',
+      'case.view': 'Przypadek wyświetlony',
+      'recommendation.approve': 'Rekomendacja zatwierdzona',
+      'recommendation.override': 'Rekomendacja nadpisana',
+    },
+  },
 } as const;
 
 export default cases;

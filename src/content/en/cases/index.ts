@@ -203,6 +203,25 @@ const cases = {
     save: 'Save',
     pickSecondOpinion: 'Who should give a second opinion?',
   },
+  audit: {
+    open: 'Audit log',
+    system: 'System',
+    empty: 'No entries yet',
+    events: {
+      'case.approve': 'Case approved',
+      'case.assign': 'Participants changed',
+      'case.delete': 'Case deleted',
+      'case.edit': 'Case edited',
+      'case.export': 'Case exported',
+      'case.moderation': 'Moderation action',
+      'case.override': 'Recommendation overridden',
+      'case.reopen': 'Case reopened',
+      'case.state_change': 'Status changed',
+      'case.view': 'Case viewed',
+      'recommendation.approve': 'Recommendation approved',
+      'recommendation.override': 'Recommendation overridden',
+    },
+  },
 } as const;
 
 export default cases;

@@ -7,6 +7,7 @@ import Sizes from '@src/theme/sizes';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { useDataBank } from '@src/context/DataBankContext';
+import AuditLogButton from '#app/Cases/CaseManagementPanels/AuditLogButton';
 import ExportCaseButton from '#app/Cases/CaseManagementPanels/ExportCaseButton';
 import CaseManagementRecommendationsList from '#app/Cases/CaseManagementPanels/CaseManagementRecommendationsList';
 import styles from './styles';
@@ -163,6 +164,9 @@ function CaseManagementPanels({
         onClose={() => setEscalating(false)}
       />
 
+      {currentUser?.role === 'admin' ? (
+        <AuditLogButton caseId={String(caseData.id)} />
+      ) : null}
       <ExportCaseButton
         caseData={caseData}
         currentUserRole={currentUser?.role}
