@@ -75,8 +75,9 @@ function useCommunityScreen(): CommunityScreenData {
 
   const changeSearch = (next: SetStateAction<string>) => {
     setSearchQuery(next);
-    // A cleared box drops the route param, so the same tag can be opened again.
-    if (!next && searchTagParam) router.setParams({ search: '' });
+    // Editing the box drops the route param, so the same tag can be opened again.
+    if (next !== searchTagParam && searchTagParam)
+      router.setParams({ search: '' });
   };
 
   const onRefresh = async () => {
@@ -108,7 +109,8 @@ function useCommunityScreen(): CommunityScreenData {
     router.push('/discussion/new');
   };
 
-  const loaded = discussionsStatus === APIStatus.success;
+  // A searched list is a subset, so it cannot set what counts as already seen.
+  const loaded = discussionsStatus === APIStatus.success && !query;
   const newDiscussions = useNewDiscussions(
     discussions,
     loaded,

@@ -8,7 +8,7 @@ import Header from '@components/Header';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
 import TagChips from '@components/TagChips';
-import onEndReached from '@src/utils/onEndReached';
+import useEndReached from '@src/hooks/useEndReached';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import CasesList from '#app/Cases/CasesList';
@@ -30,6 +30,7 @@ function CasesCompact({
   refresh,
   onCreateCase,
 }: CasesScreenData) {
+  const endReached = useEndReached(list.onEndReached);
   const { colors } = useTheme();
   const { content } = useContent();
   const fab = useHideOnScroll();
@@ -41,9 +42,11 @@ function CasesCompact({
       <Header title={header.title} subtitle={header.subtitle} />
 
       <ScrollView
+        onLayout={endReached.onLayout}
+        onContentSizeChange={endReached.onContentSizeChange}
         onScroll={(event) => {
           fab.onScroll(event);
-          onEndReached(list.onEndReached)(event);
+          endReached.onScroll(event);
         }}
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}

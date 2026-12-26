@@ -1,7 +1,7 @@
 import React from 'react';
 import { RefreshControl, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
-import onEndReached from '@src/utils/onEndReached';
+import useEndReached from '@src/hooks/useEndReached';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import EmptyState from '@components/EmptyState';
@@ -24,6 +24,7 @@ function MessagesWide({
   onWideBack,
   onNewMessage,
 }: MessagesScreenData) {
+  const endReached = useEndReached(conversations.onEndReached);
   const { colors } = useTheme();
   const { content } = useContent();
   const retry = () => {
@@ -43,7 +44,7 @@ function MessagesWide({
       >
         <ScrollView
           style={styles.wideSidebarScroll}
-          onScroll={onEndReached(conversations.onEndReached)}
+          {...endReached}
           showsVerticalScrollIndicator={true}
           contentContainerStyle={styles.wideSidebarScrollContent}
           refreshControl={

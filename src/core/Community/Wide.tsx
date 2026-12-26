@@ -6,7 +6,7 @@ import ApiStatusGroup from '@components/ApiStatusGroup';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
 import TagChips from '@components/TagChips';
-import onEndReached from '@src/utils/onEndReached';
+import useEndReached from '@src/hooks/useEndReached';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import CommunityDiscussions from '#app/Community/CommunityDiscussions';
@@ -27,6 +27,7 @@ function CommunityWide({
   newDiscussions,
   popularTags,
 }: CommunityScreenData) {
+  const endReached = useEndReached(discussions.onEndReached);
   const { colors } = useTheme();
   const retry = () => {
     void refresh.onRefresh();
@@ -84,7 +85,7 @@ function CommunityWide({
         <ScrollView
           ref={scrollRef}
           style={styles.wideScrollView}
-          onScroll={onEndReached(discussions.onEndReached)}
+          {...endReached}
           contentContainerStyle={styles.wideScrollContent}
           showsVerticalScrollIndicator={true}
           scrollBarTrackInset={{ bottom: 56 }}

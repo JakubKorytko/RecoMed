@@ -56,7 +56,7 @@ const authRoutes = {
   deleteRecommendation: '/cases/:caseId/delete_recommendation/',
   generateRecommendation: '/cases/:caseId/generate_recommendation/',
   getRecommendationEvents: '/cases/:caseId/recommendation_events/',
-  getAuditEvents: '/cases/:caseId/audit_events/',
+  getAuditEvents: '/cases/:caseId/audit_events/?page=:page',
   exportCase: '/cases/:caseId/export_case/',
 } as const;
 
@@ -152,6 +152,7 @@ const authApi = Auth({
     {
       toState: CaseStatus;
       reason?: string;
+      seenEditedAt?: string | null;
     },
     MedicalCaseDetail
   >(),
@@ -191,7 +192,7 @@ const authApi = Auth({
   >(),
 
   $approveRecommendation: routes.approveRecommendation.post<
-    { recommendationId: number },
+    { recommendationId: number; seenEditedAt?: string | null },
     RecommendationDraft
   >(),
 
@@ -221,7 +222,7 @@ const authApi = Auth({
   $getRecommendationEvents:
     routes.getRecommendationEvents.get<RecommendationReviewEvent[]>(),
 
-  $getAuditEvents: routes.getAuditEvents.get<AuditEvent[]>(),
+  $getAuditEvents: routes.getAuditEvents.get<PaginatedResponse<AuditEvent>>(),
 
   $exportCase: routes.exportCase.get<{
     case: MedicalCaseDetail;

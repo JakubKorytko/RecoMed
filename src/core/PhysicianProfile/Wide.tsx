@@ -1,6 +1,6 @@
 import React from 'react';
 import { View } from 'react-native';
-import onEndReached from '@src/utils/onEndReached';
+import useEndReached from '@src/hooks/useEndReached';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
 import PhysicianBio from '#app/PhysicianProfile/PhysicianBio';
@@ -21,6 +21,7 @@ function PhysicianProfileWide({
   relation,
   actions,
 }: PhysicianProfileViewProps) {
+  const endReached = useEndReached(content.onEndReached);
   const { colors } = useTheme();
   const play = useCascadeOnce('physician-profile');
 
@@ -98,7 +99,7 @@ function PhysicianProfileWide({
 
           <ScrollView
             style={styles.wideRightListScroll}
-            onScroll={onEndReached(content.onEndReached)}
+            {...endReached}
             showsVerticalScrollIndicator
             scrollBarPadding={16}
             contentContainerStyle={styles.wideRightListScrollContent}

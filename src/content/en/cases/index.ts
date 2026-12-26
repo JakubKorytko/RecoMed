@@ -157,7 +157,7 @@ const cases = {
   approveRecommendation: 'Approve Recommendation',
   recommendationApprovalFailed: 'Recommendation Approval Failed',
   recommendationApprovalFailedMessage:
-    'This recommendation could not be approved. Check warning state or required context.',
+    'This recommendation could not be approved. Check the warnings, or reload the case if it was edited.',
   confidenceLabel: ({ confidence }: { confidence: number }) =>
     `Confidence: ${confidence}%`,
   approvedBy: ({ name }: { name: string }) => `Approved by ${name}`,

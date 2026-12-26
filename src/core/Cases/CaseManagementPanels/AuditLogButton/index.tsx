@@ -6,15 +6,23 @@ import ScrollView from '@components/ScrollView';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { formatDateAndTime } from '@src/utils/formatters';
-import { useAPI } from '@api';
+import useEndReached from '@src/hooks/useEndReached';
+import { callAPI, usePagedList } from '@api';
 import buttonStyles from '#app/Cases/CaseManagementPanels/ExportCaseButton/styles';
 import styles from './styles';
+import type { APITypes } from '@api';
 
 function AuditLog({ caseId }: { caseId: string }) {
   const { colors } = useTheme();
   const { content, contentGroup, locale } = useContent();
-  const { value, status, refresh } = useAPI('cases$getAuditEvents', {
-    caseId,
+  const { items, status, loadMore, refresh } =
+    usePagedList<APITypes.Cases.AuditEvent>(
+      'cases$getAuditEvents',
+      caseId,
+      (page) => callAPI('cases$getAuditEvents', { caseId, page }),
+    );
+  const endReached = useEndReached(() => {
+    void loadMore();
   });
   const eventLabels: Record<string, string> =
     contentGroup('cases.audit.events');
@@ -27,8 +35,8 @@ function AuditLog({ caseId }: { caseId: string }) {
         void refresh();
       }}
     >
-      <ScrollView style={styles.list}>
-        {(value ?? []).map((event) => {
+      <ScrollView style={styles.list} {...endReached}>
+        {items.map((event) => {
           const toState =
             typeof event.details.toState === 'string'
               ? event.details.toState
@@ -50,7 +58,7 @@ function AuditLog({ caseId }: { caseId: string }) {
             </View>
           );
         })}
-        {value?.length === 0 ? (
+        {items.length === 0 ? (
           <Text style={[styles.meta, { color: colors.text.secondary }]}>
             {content('cases.audit.empty')}
           </Text>

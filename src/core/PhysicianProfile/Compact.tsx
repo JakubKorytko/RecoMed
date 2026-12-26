@@ -1,5 +1,5 @@
 import React from 'react';
-import onEndReached from '@src/utils/onEndReached';
+import useEndReached from '@src/hooks/useEndReached';
 import ScrollView from '@components/ScrollView';
 
 import ApiStatusView from '@components/ApiStatusView';
@@ -20,12 +20,13 @@ function PhysicianProfileCompact({
   relation,
   actions,
 }: PhysicianProfileViewProps) {
+  const endReached = useEndReached(content.onEndReached);
   const play = useCascadeOnce('physician-profile');
 
   return (
     <ScrollView
       style={styles.scrollView}
-      onScroll={onEndReached(content.onEndReached)}
+      {...endReached}
       contentContainerStyle={styles.scrollContent}
     >
       <ApiStatusView

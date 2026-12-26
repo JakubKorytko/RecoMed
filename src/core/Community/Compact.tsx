@@ -8,7 +8,7 @@ import Fab from '@components/Fab';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
 import TagChips from '@components/TagChips';
-import onEndReached from '@src/utils/onEndReached';
+import useEndReached from '@src/hooks/useEndReached';
 import { useTheme } from '@src/context/ThemeContext';
 import Sizes from '@src/theme/sizes';
 import CommunityDiscussions from '#app/Community/CommunityDiscussions';
@@ -31,6 +31,7 @@ function CommunityCompact({
   newDiscussions,
   popularTags,
 }: CommunityScreenData) {
+  const endReached = useEndReached(discussions.onEndReached);
   const { colors } = useTheme();
   const { content } = useContent();
   const retry = () => {
@@ -50,9 +51,11 @@ function CommunityCompact({
     <View style={styles.compactRoot}>
       <ScrollView
         ref={scrollRef}
+        onLayout={endReached.onLayout}
+        onContentSizeChange={endReached.onContentSizeChange}
         onScroll={(event) => {
           fab.onScroll(event);
-          onEndReached(discussions.onEndReached)(event);
+          endReached.onScroll(event);
         }}
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}

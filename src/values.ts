@@ -53,12 +53,6 @@ const values = {
   licensePattern: /^[A-Za-z0-9][A-Za-z0-9 ./-]{2,}$/,
   /** Our demo server renames the download with ?download=. Leave other links as they are. */
   demoUploadPath: /\/(media\/[0-9a-f]{32}|images)\//,
-  reviewStates: [
-    'in_review',
-    'awaiting_clarification',
-    'escalated',
-    'reopened',
-  ],
 } as const;
 
 export default values;

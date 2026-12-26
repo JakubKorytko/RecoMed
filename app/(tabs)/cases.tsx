@@ -93,8 +93,8 @@ function CasesScreen() {
 
   const changeSearch = (next: SetStateAction<string>) => {
     setSearchQuery(next);
-    // A cleared box drops the route param, so the same tag can be opened again.
-    if (!next && searchParam) router.setParams({ search: '' });
+    // Editing the box drops the route param, so the same tag can be opened again.
+    if (next !== searchParam && searchParam) router.setParams({ search: '' });
   };
 
   const urgentValue = getParamValue(urgentParam);

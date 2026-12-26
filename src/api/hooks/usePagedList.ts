@@ -52,6 +52,8 @@ function usePagedList<T extends { id: number | string }>(
   const runRef = useRef(0);
   // eslint-disable-next-line no-restricted-syntax -- One page request at a time, without a render in between
   const busyRef = useRef(false);
+  // eslint-disable-next-line no-restricted-syntax -- A reload is replacing the pages, so none can be appended
+  const reloadingRef = useRef(false);
 
   useEffect(() => {
     fetchRef.current = fetchPage;
@@ -68,6 +70,7 @@ function usePagedList<T extends { id: number | string }>(
   // Reloads the pages already shown, so the reader keeps their place.
   const reload = async (pages: number) => {
     const run = ++runRef.current;
+    reloadingRef.current = true;
     let items: T[] = [];
     let hasMore = false;
     let loaded = 0;
@@ -76,9 +79,11 @@ function usePagedList<T extends { id: number | string }>(
       const { status, data } = await request(page);
       if (run !== runRef.current) return;
       if (status !== APIStatus.success || !data) {
-        setState((previous) =>
-          previous.items.length > 0 ? previous : { ...previous, status },
-        );
+        reloadingRef.current = false;
+        setState((previous) => ({
+          ...previous,
+          status: previous.items.length > 0 ? APIStatus.success : status,
+        }));
         return;
       }
       items = appendUnique(items, data.results);
@@ -87,6 +92,7 @@ function usePagedList<T extends { id: number | string }>(
       total = data.count;
       if (!hasMore) break;
     }
+    reloadingRef.current = false;
     setState({
       items,
       status: APIStatus.success,
@@ -121,7 +127,7 @@ function usePagedList<T extends { id: number | string }>(
   }, [key]);
 
   const loadMore = async () => {
-    if (busyRef.current || !state.hasMore) return;
+    if (busyRef.current || reloadingRef.current || !state.hasMore) return;
     busyRef.current = true;
     const run = runRef.current;
     const page = state.pages + 1;

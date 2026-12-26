@@ -97,7 +97,7 @@ function CaseDetails({
   const handleApproveRecommendation = async (recommendationId: number) => {
     const result = await callAPI('cases$approveRecommendation', {
       params: { caseId: String(caseData.id) },
-      body: { recommendationId },
+      body: { recommendationId, seenEditedAt: caseData.editedAt },
     });
     if (result.status === APIStatus.success) {
       APISessionCache.invalidateCaseData(String(caseData.id));
@@ -118,7 +118,7 @@ function CaseDetails({
     secondOpinionAssigneeId?: number,
   ) => {
     const result = await changeCaseStatus(
-      String(caseData.id),
+      { id: String(caseData.id), editedAt: caseData.editedAt },
       toState,
       secondOpinionAssigneeId,
     );

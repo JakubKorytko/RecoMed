@@ -2,7 +2,7 @@ import { View, Text } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
-import { APIStatus, callAPI } from '@api';
+import { APIStatus, APISessionCache, callAPI } from '@api';
 import { useModal } from '@src/context/ModalContext';
 import Recommendation from '#app/Recommendations/Recommendation';
 import styles from './styles';
@@ -59,10 +59,11 @@ function RecommendationsList({
 
     const result = await callAPI('cases$approveRecommendation', {
       params: { caseId: id },
-      body: { recommendationId },
+      body: { recommendationId, seenEditedAt: caseData?.editedAt },
     });
     if (result.status !== APIStatus.success) {
       notifyFailure(content('cases.recommendationApprovalFailedMessage'));
+      APISessionCache.invalidateCaseData(id);
       return;
     }
     await refreshAll();

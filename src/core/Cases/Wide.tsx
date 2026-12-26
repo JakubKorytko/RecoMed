@@ -7,7 +7,7 @@ import Header from '@components/Header';
 import SearchBar from '@components/SearchBar';
 import TabBar from '@components/TabBar';
 import TagChips from '@components/TagChips';
-import onEndReached from '@src/utils/onEndReached';
+import useEndReached from '@src/hooks/useEndReached';
 import { useTheme } from '@src/context/ThemeContext';
 import CasesList from '#app/Cases/CasesList';
 import QuickFilters from '#app/Cases/QuickFilters';
@@ -25,6 +25,7 @@ function CasesWide({
   urgent,
   refresh,
 }: CasesScreenData) {
+  const endReached = useEndReached(list.onEndReached);
   const { colors } = useTheme();
   const { isWide } = useResponsiveLayout();
   return (
@@ -69,7 +70,7 @@ function CasesWide({
 
         <ScrollView
           style={styles.wideScrollView}
-          onScroll={onEndReached(list.onEndReached)}
+          {...endReached}
           showsVerticalScrollIndicator={isWide}
           scrollBarTrackInset={{ bottom: 56 }}
           contentContainerStyle={styles.wideScrollContent}

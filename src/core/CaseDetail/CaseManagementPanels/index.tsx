@@ -31,6 +31,14 @@ function CaseManagementPanels({
   const { currentUser } = useDataBank();
   const transitions = contentGroup('cases.status');
   const [escalating, setEscalating] = useState(false);
+  // Others can still escalate, without choosing who gives the second opinion.
+  const canNameReviewer =
+    currentUser?.role === 'admin' ||
+    [
+      caseData.author.id,
+      caseData.currentAssignee?.id,
+      caseData.secondOpinionAssignee?.id,
+    ].includes(currentUser?.id);
 
   return (
     <>
@@ -131,7 +139,7 @@ function CaseManagementPanels({
                   { borderColor: colors.border.default },
                 ]}
                 onPress={() => {
-                  if (nextState === 'escalated') {
+                  if (nextState === 'escalated' && canNameReviewer) {
                     setEscalating(true);
                     return;
                   }
@@ -156,7 +164,11 @@ function CaseManagementPanels({
         visible={escalating}
         title={content('cases.participants.pickSecondOpinion')}
         selectedIds={[]}
-        excludedIds={[caseData.author.id, caseData.currentAssignee?.id ?? 0]}
+        excludedIds={[
+          caseData.author.id,
+          caseData.currentAssignee?.id ?? 0,
+          currentUser?.id ?? 0,
+        ]}
         onConfirm={([id]) => {
           setEscalating(false);
           void onStateTransition('escalated', id);

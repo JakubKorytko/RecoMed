@@ -78,8 +78,12 @@ function useMessagesScreen(): MessagesScreenViewModel {
   // eslint-disable-next-line no-restricted-syntax -- Latest list for optimistic patches inside debounced socket handlers
   const conversationsRef = useRef(conversations);
 
+  // eslint-disable-next-line no-restricted-syntax -- A new page must not cancel a pending socket refresh
+  const revalidateRef = useRef(revalidateConversations);
+
   useLayoutEffect(() => {
     conversationsRef.current = conversations;
+    revalidateRef.current = revalidateConversations;
   });
 
   useOnChange([conversations], () => setPatchedConversations(null), {
@@ -169,7 +173,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
         clearTimeout(timeoutId);
       }
       timeoutId = setTimeout(() => {
-        void revalidateConversations();
+        void revalidateRef.current();
       }, 200);
     };
 
@@ -183,7 +187,7 @@ function useMessagesScreen(): MessagesScreenViewModel {
         clearTimeout(timeoutId);
       }
     };
-  }, [currentUser?.id, revalidateConversations, selectedConversationId]);
+  }, [currentUser?.id, selectedConversationId]);
 
   const layout: MessagesScreenData = {
     conversations: {

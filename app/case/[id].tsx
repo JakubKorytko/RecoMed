@@ -15,7 +15,7 @@ import { APIStatus, callAPI, APISessionCache, useAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import useCaseHeaderActions from '#app/CaseNew/useCaseHeaderActions';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { useModal } from '@src/context/ModalContext';
+import useFailureModal from '@src/hooks/useFailureModal';
 import { appendCaseComment } from '#app/Cases/CaseComments/helpers';
 import useCaseDetailCommentComposer from '#app/CaseDetail/useCaseDetailCommentComposer';
 import styles from '#app/CaseDetail/styles';
@@ -36,7 +36,7 @@ function CaseDetailScreen() {
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();
-  const { showModal } = useModal();
+  const notifyFailure = useFailureModal();
 
   const { currentUser } = useDataBank();
   const {
@@ -117,40 +117,38 @@ function CaseDetailScreen() {
   const onApproveRecommendation = async (recommendationId: number) => {
     const result = await callAPI('cases$approveRecommendation', {
       params: { caseId: id },
-      body: { recommendationId },
+      body: { recommendationId, seenEditedAt: caseData?.editedAt },
     });
     if (result.status === APIStatus.success) {
       APISessionCache.invalidateCaseData(id);
       await refreshRecommendations();
       return;
     }
-    showModal({
-      title: content('cases.recommendationApprovalFailed'),
-      message: content('cases.recommendationApprovalFailedMessage'),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
+    notifyFailure(
+      content('cases.recommendationApprovalFailed'),
+      content('cases.recommendationApprovalFailedMessage'),
+    );
   };
 
   const onStateTransition = async (
     toState: APITypes.Cases.CaseStatus,
     secondOpinionAssigneeId?: number,
   ) => {
-    const result = await changeCaseStatus(id, toState, secondOpinionAssigneeId);
+    const result = await changeCaseStatus(
+      { id, editedAt: caseData?.editedAt },
+      toState,
+      secondOpinionAssigneeId,
+    );
     if (result.status === APIStatus.success) {
       APISessionCache.invalidateCaseData(id);
       await refreshCase();
       await refreshHistory();
       return;
     }
-    showModal({
-      title: content('cases.workflowUpdateFailed'),
-      message: content('cases.workflowUpdateFailedMessage'),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
+    notifyFailure(
+      content('cases.workflowUpdateFailed'),
+      content('cases.workflowUpdateFailedMessage'),
+    );
   };
 
   const openRecommendations = () => {
