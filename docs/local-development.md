@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 18+ (LTS)
+- Node.js 22.13 or newer
 - npm
 - **RecoMedAPI** running for full functionality (see [connecting-to-backend.md](connecting-to-backend.md); refer to RecoMedAPI docs for setup)
 
@@ -16,22 +16,20 @@ npx expo start
 
 In the Expo CLI terminal:
 
-| Key | Action |
-|-----|--------|
-| `w` | Open web |
-| `a` | Android emulator |
-| `i` | iOS simulator (macOS) |
-| `r` | Reload |
+| Key | Action                                              |
+| --- | --------------------------------------------------- |
+| `w` | Open web                                            |
+| `a` | Android emulator                                    |
+| `i` | iOS simulator (macOS)                               |
+| `r` | Reload                                              |
 | `c` | Clear Metro cache and restart (`npx expo start -c`) |
 
 ## Quality checks
 
 ```bash
-npm run lint
-npm run ts-check
+npm run check   # lint, TypeScript, React Compiler and, when installed, tutorials
+npm test
 ```
-
-Optional React Compiler pass: `npm run react-compiler-all`
 
 ## Project conventions
 

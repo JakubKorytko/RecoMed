@@ -2,7 +2,7 @@
 
 The client talks to **RecoMedAPI** over HTTPS/HTTP (REST) and WSS/WS (chat, notifications). Start the API before testing auth, cases, or chat.
 
-The **RecoMedAPI** repository is private. Without access to it, use the public demo API: see [Build your own app](../README.md#build-your-own-app).
+The **RecoMedAPI** repository is private. Without access to it, use the public demo API: see [Run it](../README.md#run-it).
 
 Default API base when no env is set (`src/utils/resolveApiUrl.ts`):
 

@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in the app does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you did and what went wrong, in a few sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Enter the demo as a doctor
+        2. Open ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot or recording
+      description: Drag it here. Use demo data only, never real patient information.
+  - type: dropdown
+    id: target
+    attributes:
+      label: Where
+      options:
+        - Web, wide screen
+        - Web, phone
+        - Android app
+        - iOS app
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser or device
+      placeholder: Firefox 159 on Windows 11
