@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [master, demo-sandbox]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Installs the recording package, so the checks cover tutorials/ too.
+      - run: npm install --prefix tutorials --no-audit --no-fund
+      - run: bash scripts/check.sh
+      - run: npm test
