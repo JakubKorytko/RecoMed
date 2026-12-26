@@ -38,6 +38,7 @@ function NotificationsContent({
     value: APINotifications,
     status: notificationsStatus,
     refresh: refetchNotifications,
+    revalidate: revalidateNotifications,
   } = useAPI('notifications$getNotifications', { placeholder: [] });
   const [refreshing, setRefreshing] = useState(false);
   const { isWide } = useResponsiveLayout();
@@ -45,10 +46,11 @@ function NotificationsContent({
   useOnChange([APINotifications], () => setNotifications(APINotifications));
 
   useEffect(() => {
+    // A visible reload would leave fading skeletons on the screen a notification opens.
     return subscribeToNotificationChanges(() => {
-      void refetchNotifications();
+      void revalidateNotifications();
     });
-  }, [refetchNotifications]);
+  }, [revalidateNotifications]);
 
   const onRefresh = async () => {
     setRefreshing(true);

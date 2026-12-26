@@ -1,6 +1,11 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
+  // The panel slides in from beyond the edge, which would otherwise widen the page on web.
+  root: {
+    ...StyleSheet.absoluteFill,
+    overflow: 'hidden',
+  },
   backdrop: {
     ...StyleSheet.absoluteFill,
   },
