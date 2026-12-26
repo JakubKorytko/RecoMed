@@ -1,14 +1,37 @@
-import { VideoView, useVideoPlayer } from 'expo-video';
-import React from 'react';
+import { VideoView, createVideoPlayer } from 'expo-video';
+import React, { useState, useSyncExternalStore } from 'react';
 import { View, useWindowDimensions } from 'react-native';
+import type { VideoPlayer, VideoSource } from 'expo-video';
 import type { TutorialPlayerProps } from './types';
 
 const WIDE_RATIO = 16 / 9;
 const NARROW_RATIO = 9 / 16;
 
+// useVideoPlayer releases its player on StrictMode's effect replay, so each subscription gets its own
+function createPlayerStore(source: VideoSource) {
+  let player: VideoPlayer | null = null;
+
+  return {
+    subscribe: (onChange: () => void) => {
+      player = createVideoPlayer(source);
+      onChange();
+      return () => {
+        player?.release();
+        player = null;
+      };
+    },
+    getSnapshot: () => player,
+  };
+}
+
 function TutorialPlayer({ source, isPortrait }: TutorialPlayerProps) {
   const { width, height } = useWindowDimensions();
-  const player = useVideoPlayer(source);
+  const [store] = useState(() => createPlayerStore(source));
+  const player = useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    store.getSnapshot,
+  );
   const ratio = isPortrait ? NARROW_RATIO : WIDE_RATIO;
   const maxWidth = Math.min(width - 32, 880);
   const maxHeight = height * 0.6;
@@ -28,13 +51,15 @@ function TutorialPlayer({ source, isPortrait }: TutorialPlayerProps) {
         backgroundColor: '#000000',
       }}
     >
-      <VideoView
-        player={player}
-        style={{ width: '100%', height: '100%' }}
-        nativeControls
-        playsInline
-        contentFit="contain"
-      />
+      {player ? (
+        <VideoView
+          player={player}
+          style={{ width: '100%', height: '100%' }}
+          nativeControls
+          playsInline
+          contentFit="contain"
+        />
+      ) : null}
     </View>
   );
 }
