@@ -124,6 +124,7 @@ const common = {
   medicalImages: (count: number) =>
     `${count} medical image${count > 1 ? 's' : ''}`,
   delete: 'Delete',
+  edited: 'Edited',
   editedShowHistory: 'Edited - show history',
   editHistory: 'Edit history',
   historyBefore: (field: string) => `${field} (before)`,

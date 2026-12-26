@@ -145,6 +145,7 @@ const common = {
     return `${count} ${word}`;
   },
   delete: 'Usuń',
+  edited: 'Edytowano',
   editedShowHistory: 'Edytowano - pokaż historię',
   editHistory: 'Historia zmian',
   historyBefore: (field: string) => `${field} (przed)`,

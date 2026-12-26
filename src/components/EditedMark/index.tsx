@@ -10,7 +10,7 @@ import styles from './styles';
 import type { RevisionHistoryEntry } from '@components/RevisionHistoryModal/types';
 import type { EditedMarkProps } from './types';
 
-function EditedMark({ kind, id }: EditedMarkProps) {
+function EditedMark({ kind, id, canShowHistory }: EditedMarkProps) {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const [entries, setEntries] = useState<RevisionHistoryEntry[] | null>(null);
@@ -37,6 +37,14 @@ function EditedMark({ kind, id }: EditedMarkProps) {
       ),
     );
   };
+
+  if (!canShowHistory) {
+    return (
+      <Text style={[styles.mark, styles.text, { color: colors.text.tertiary }]}>
+        {content('common.edited')}
+      </Text>
+    );
+  }
 
   return (
     <>

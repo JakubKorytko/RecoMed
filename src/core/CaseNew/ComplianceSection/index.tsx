@@ -3,13 +3,16 @@ import { Text, View } from 'react-native';
 import FieldError from '@components/FieldError';
 import Switch from '@components/Switch';
 import { useTheme } from '@src/context/ThemeContext';
+import { useDataBank } from '@src/context/DataBankContext';
 import FieldAnchor from '#app/CaseNew/FieldAnchor';
 import { useCaseNew } from '#app/CaseNew/Context';
 import styles from './styles';
 
 function ComplianceSection() {
   const { colors, isDarkMode } = useTheme();
-  const { labels, state, errors, actions } = useCaseNew();
+  const { labels, state, errors, actions, savedLegalHold } = useCaseNew();
+  const { currentUser } = useDataBank();
+  const holdLocked = savedLegalHold && currentUser?.role !== 'admin';
 
   const switchThumbColor = isDarkMode
     ? colors.text.primary
@@ -77,6 +80,7 @@ function ComplianceSection() {
         </View>
         <Switch
           value={state.legalHold}
+          disabled={holdLocked}
           onValueChange={actions.setLegalHold}
           trackColor={{ false: colors.neutral[400], true: colors.warning }}
           thumbColor={switchThumbColor}

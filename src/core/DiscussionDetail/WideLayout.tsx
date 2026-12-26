@@ -12,6 +12,8 @@ import DiscussionParticipants from '#app/DiscussionDetail/DiscussionParticipants
 import RepliesSection from '#app/DiscussionDetail/RepliesSection';
 import ReplyInput from '#app/DiscussionDetail/ReplyInput';
 import { useTheme } from '@src/context/ThemeContext';
+import { useDataBank } from '@src/context/DataBankContext';
+import { canAccessModerationPanel } from '@src/utils/moderationAccess';
 import styles from './styles';
 import type { DiscussionDetailProps } from './types';
 
@@ -31,6 +33,10 @@ function DiscussionDetailWideLayout({
   onThreadScroll,
 }: DiscussionDetailProps) {
   const { colors } = useTheme();
+  const { currentUser } = useDataBank();
+  const canShowHistory =
+    discussion.author.id === currentUser?.id ||
+    canAccessModerationPanel(currentUser?.role);
 
   return (
     <DetailWideLayout
@@ -50,7 +56,11 @@ function DiscussionDetailWideLayout({
             {discussion.title}
           </Text>
           {discussion.isEdited ? (
-            <EditedMark kind="discussion" id={discussion.id} />
+            <EditedMark
+              kind="discussion"
+              id={discussion.id}
+              canShowHistory={canShowHistory}
+            />
           ) : null}
           <DiscussionAuthorCard
             author={discussion.author}

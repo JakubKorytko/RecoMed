@@ -8,6 +8,7 @@ type HistoryRevision = {
 type EditedMarkProps = {
   kind: 'case' | 'discussion';
   id: number;
+  canShowHistory: boolean;
 };
 
 export type { HistoryRevision, EditedMarkProps };

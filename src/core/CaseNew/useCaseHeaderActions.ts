@@ -64,12 +64,10 @@ function useCaseHeaderActions({
     },
   });
 
-  // show edit/delete for owner or moderators/admins
+  // show edit/delete for the author or an admin
   const canManage = Boolean(
     caseData &&
-    (caseData.author.id === currentUser?.id ||
-      currentUser?.role === 'admin' ||
-      currentUser?.role === 'moderator'),
+    (caseData.author.id === currentUser?.id || currentUser?.role === 'admin'),
   );
 
   if (canManage) {

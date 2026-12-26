@@ -44,6 +44,7 @@ function useNewCaseForm(
     customSymptoms,
     errors,
     actions,
+    savedLegalHold: Boolean(initialCase?.legalHold),
   };
 }
 

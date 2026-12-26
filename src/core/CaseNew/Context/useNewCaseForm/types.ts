@@ -49,6 +49,7 @@ type UseNewCaseFormReturn = {
   customSymptoms: string[];
   errors: Partial<Record<FieldKey, string>>;
   actions: NewCaseActions;
+  savedLegalHold: boolean;
 };
 
 type GenderLabels = Record<APITypes.Cases.PatientGender, string>;
