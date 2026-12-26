@@ -19,8 +19,10 @@ function isRecommendationManager(params: {
   }
   if (role === ADMIN_ROLE) return true;
   if (
+    currentUserId === caseData.author.id ||
     currentUserId === caseData.owner?.id ||
-    currentUserId === caseData.currentAssignee?.id
+    currentUserId === caseData.currentAssignee?.id ||
+    currentUserId === caseData.secondOpinionAssignee?.id
   ) {
     return true;
   }
@@ -36,10 +38,12 @@ function isRecommendationApprover(params: {
   if (!hasBaseRecommendationRole(role) || !currentUserId || !caseData) {
     return false;
   }
+  // Approval is a second clinician signing off, so the author is left out.
+  if (currentUserId === caseData.author.id) return false;
   if (role === ADMIN_ROLE) return true;
   return (
-    currentUserId === caseData.owner?.id ||
-    currentUserId === caseData.currentAssignee?.id
+    currentUserId === caseData.currentAssignee?.id ||
+    currentUserId === caseData.secondOpinionAssignee?.id
   );
 }
 

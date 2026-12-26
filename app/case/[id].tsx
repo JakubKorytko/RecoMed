@@ -5,6 +5,7 @@ import { useAppRouter } from '@navigation';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useTheme } from '@src/context/ThemeContext';
 import Header from '@components/Header';
+import changeCaseStatus from '#app/CaseDetail/changeCaseStatus';
 import CaseImageViewer from '#app/CaseDetail/CaseImageViewer';
 import ReportModal from '@components/ReportModal';
 import CaseNotFound from '#app/Cases/CaseNotFound';
@@ -132,11 +133,11 @@ function CaseDetailScreen() {
     });
   };
 
-  const onStateTransition = async (toState: APITypes.Cases.CaseStatus) => {
-    const result = await callAPI('cases$changeCaseState', {
-      params: { caseId: id },
-      body: { toState },
-    });
+  const onStateTransition = async (
+    toState: APITypes.Cases.CaseStatus,
+    secondOpinionAssigneeId?: number,
+  ) => {
+    const result = await changeCaseStatus(id, toState, secondOpinionAssigneeId);
     if (result.status === APIStatus.success) {
       APISessionCache.invalidateCaseData(id);
       await refreshCase();

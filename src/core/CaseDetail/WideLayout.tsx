@@ -67,6 +67,10 @@ function CaseDetailWideLayout({
             onRetryHistory={() => {
               void refreshHistory();
             }}
+            onParticipantsChanged={async () => {
+              await revalidateCase();
+              await refreshHistory();
+            }}
           />
         </>
       }

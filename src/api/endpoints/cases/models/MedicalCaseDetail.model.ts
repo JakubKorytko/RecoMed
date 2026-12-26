@@ -13,6 +13,7 @@ interface MedicalCaseDetail extends MedicalCaseBase {
   allowedTransitions: CaseStatus[];
   owner: UserCard | null;
   currentAssignee: UserCard | null;
+  secondOpinionAssignee: UserCard | null;
   contributors: UserCard[];
   comments: CaseComment[];
   liked: boolean;

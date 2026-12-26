@@ -6,6 +6,7 @@ interface MedicalCaseListItem extends MedicalCaseBase {
   commentCount: number;
   imageCount: number;
   currentAssignee?: UserCard | null;
+  secondOpinionAssignee?: UserCard | null;
 }
 
 export default MedicalCaseListItem;

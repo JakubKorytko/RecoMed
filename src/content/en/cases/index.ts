@@ -55,7 +55,7 @@ const cases = {
   additionalFilters: {
     all: 'All Cases',
     myCases: 'My Cases',
-    doctorQueue: 'Doctor Queue',
+    doctorQueue: 'To review',
   },
   imageTypeLabels: {
     xray: 'X-Ray',
@@ -191,6 +191,18 @@ const cases = {
     tapToView: 'Tap to view cases marked as urgent',
   },
   urgentOnly: 'Urgent',
+  participants: {
+    title: 'Participants',
+    author: 'Author',
+    reviewer: 'Reviewer',
+    secondOpinion: 'Second opinion',
+    contributors: 'Contributors',
+    nobody: 'Nobody yet',
+    choose: 'Choose',
+    search: 'Search by name, specialization or hospital',
+    save: 'Save',
+    pickSecondOpinion: 'Who should give a second opinion?',
+  },
 } as const;
 
 export default cases;

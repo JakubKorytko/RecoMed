@@ -14,9 +14,10 @@ const getFilteredCases = ({
   if (activeTab === 'doctorQueue') {
     filtered = filtered.filter((c) => {
       const stateMatch = !!values.reviewStates.find((s) => s === c.status);
-      const assignedToMe = c.currentAssignee?.id === currentUserId;
-      const unassigned = !c.currentAssignee;
-      return stateMatch && (assignedToMe || unassigned);
+      const reviewedByMe =
+        c.currentAssignee?.id === currentUserId ||
+        c.secondOpinionAssignee?.id === currentUserId;
+      return stateMatch && reviewedByMe;
     });
   } else if (activeTab !== 'all' && activeTab !== 'myCases') {
     filtered = filtered.filter((c) => c.status === activeTab);

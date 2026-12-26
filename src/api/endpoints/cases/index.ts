@@ -46,6 +46,8 @@ const authRoutes = {
   getCaseHistory: '/cases/:caseId/history/',
   getCaseContentHistory: '/cases/:caseId/content_history/',
   changeCaseState: '/cases/:caseId/change_state/',
+  assignCase: '/cases/:caseId/assign/',
+  escalateCase: '/cases/:caseId/escalate/',
   getRecommendations: '/cases/:caseId/recommendations/',
   getRecommendationById: '/cases/:caseId/recommendations/:draftId/',
   createRecommendation: '/cases/:caseId/recommendations/',
@@ -163,6 +165,20 @@ const authApi = Auth({
     {
       toState: CaseStatus;
       reason?: string;
+    },
+    MedicalCaseDetail
+  >(),
+
+  $assignCase: routes.assignCase.patch<
+    {
+      assigneeId?: number;
+      contributorIds?: number[];
+    },
+    MedicalCaseDetail
+  >(),
+  $escalateCase: routes.escalateCase.patch<
+    {
+      secondOpinionAssigneeId: number;
     },
     MedicalCaseDetail
   >(),

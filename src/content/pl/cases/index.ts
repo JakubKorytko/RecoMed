@@ -58,7 +58,7 @@ const cases = {
   additionalFilters: {
     all: 'Wszystkie przypadki',
     myCases: 'Moje przypadki',
-    doctorQueue: 'Kolejka lekarza',
+    doctorQueue: 'Do recenzji',
   },
   imageTypeLabels: {
     xray: 'RTG',
@@ -199,6 +199,18 @@ const cases = {
     tapToView: 'Dotknij, aby zobaczyć przypadki oznaczone jako pilne',
   },
   urgentOnly: 'Pilne',
+  participants: {
+    title: 'Uczestnicy',
+    author: 'Autor',
+    reviewer: 'Recenzent',
+    secondOpinion: 'Druga opinia',
+    contributors: 'Współpracownicy',
+    nobody: 'Jeszcze nikt',
+    choose: 'Wybierz',
+    search: 'Szukaj po nazwisku, specjalizacji lub szpitalu',
+    save: 'Zapisz',
+    pickSecondOpinion: 'Kto ma wydać drugą opinię?',
+  },
 } as const;
 
 export default cases;

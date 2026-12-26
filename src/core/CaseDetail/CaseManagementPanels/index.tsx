@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import ApiStatusView from '@components/ApiStatusView';
+import PhysicianPickerModal from '@components/PhysicianPickerModal';
+import CaseParticipants from '#app/CaseDetail/CaseParticipants';
 import Sizes from '@src/theme/sizes';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -21,14 +23,18 @@ function CaseManagementPanels({
   onOpenRecommendations,
   onRetryRecommendations,
   onRetryHistory,
+  onParticipantsChanged,
 }: CaseManagementPanelsProps) {
   const { colors } = useTheme();
   const { content, contentGroup } = useContent();
   const { currentUser } = useDataBank();
   const transitions = contentGroup('cases.status');
+  const [escalating, setEscalating] = useState(false);
 
   return (
     <>
+      <CaseParticipants caseData={caseData} onChanged={onParticipantsChanged} />
+
       <View
         style={[styles.card, { backgroundColor: colors.background.secondary }]}
       >
@@ -124,6 +130,10 @@ function CaseManagementPanels({
                   { borderColor: colors.border.default },
                 ]}
                 onPress={() => {
+                  if (nextState === 'escalated') {
+                    setEscalating(true);
+                    return;
+                  }
                   void onStateTransition(nextState);
                 }}
               >
@@ -140,6 +150,18 @@ function CaseManagementPanels({
           </View>
         </View>
       ) : null}
+
+      <PhysicianPickerModal
+        visible={escalating}
+        title={content('cases.participants.pickSecondOpinion')}
+        selectedIds={[]}
+        excludedIds={[caseData.author.id, caseData.currentAssignee?.id ?? 0]}
+        onConfirm={([id]) => {
+          setEscalating(false);
+          void onStateTransition('escalated', id);
+        }}
+        onClose={() => setEscalating(false)}
+      />
 
       <ExportCaseButton
         caseData={caseData}

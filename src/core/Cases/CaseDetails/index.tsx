@@ -1,6 +1,7 @@
 import { Text } from 'react-native';
 import React, { useState } from 'react';
 import { useAppRouter } from '@navigation';
+import changeCaseStatus from '#app/CaseDetail/changeCaseStatus';
 import CaseStatusBadge from '#app/CaseDetail/CaseStatusBadge';
 import CaseAuthorCard from '#app/CaseDetail/CaseAuthorCard';
 import CasePatientInfo from '#app/CaseDetail/CasePatientInfo';
@@ -112,11 +113,15 @@ function CaseDetails({
     });
   };
 
-  const handleStateTransition = async (toState: APITypes.Cases.CaseStatus) => {
-    const result = await callAPI('cases$changeCaseState', {
-      params: { caseId: String(caseData.id) },
-      body: { toState },
-    });
+  const handleStateTransition = async (
+    toState: APITypes.Cases.CaseStatus,
+    secondOpinionAssigneeId?: number,
+  ) => {
+    const result = await changeCaseStatus(
+      String(caseData.id),
+      toState,
+      secondOpinionAssigneeId,
+    );
     if (result.status === APIStatus.success) {
       APISessionCache.invalidateCaseData(String(caseData.id));
       await refreshCase();
@@ -200,6 +205,10 @@ function CaseDetails({
           }}
           onRetryHistory={() => {
             void refreshHistory();
+          }}
+          onParticipantsChanged={async () => {
+            await refreshCase();
+            await refreshHistory();
           }}
         />
       ) : null}
