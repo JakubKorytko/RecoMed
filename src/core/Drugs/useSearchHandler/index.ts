@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { callAPI } from '@api';
+import useDebounced from '@src/hooks/useDebounced';
 import type { APITypes } from '@api';
 import type {
   FilterResultsCallback,
@@ -17,11 +18,10 @@ function useSearchHandler(
     category: null,
   });
 
+  const typed = searchModel.query.trim();
+  const query = useDebounced(typed);
   // eslint-disable-next-line no-restricted-syntax -- Monotonic request id for stale response guard
   const searchRequestIdRef = useRef(0);
-  // eslint-disable-next-line no-restricted-syntax -- Debounce timer handle must survive renders without state churn
-  const searchDebounceRef = useRef<NodeJS.Timeout | null>(null);
-
   if (
     !searchModel.query.trim() &&
     !searchModel.category &&
@@ -30,17 +30,13 @@ function useSearchHandler(
     setSearchModel((model) => ({ ...model, searching: false, results: [] }));
   }
 
+  // Clearing the box drops the pending answer at once, ahead of the debounced value
   useEffect(() => {
-    if (searchDebounceRef.current) {
-      clearTimeout(searchDebounceRef.current);
-      searchDebounceRef.current = null;
-    }
+    if (!typed) searchRequestIdRef.current += 1;
+  }, [typed]);
 
-    const normalized = searchModel.query.trim();
-    if (!normalized) {
-      searchRequestIdRef.current += 1;
-      return;
-    }
+  useEffect(() => {
+    if (!query) return;
 
     const filterAtScheduleTime = filterSearchResults;
 
@@ -53,7 +49,7 @@ function useSearchHandler(
       let raw: APITypes.Drugs.DrugSearchResult[] | null | undefined;
       try {
         const response = await callAPI('drugs$searchDrugs', {
-          query: normalized,
+          query,
         });
         raw = response.value;
       } catch (error) {
@@ -78,17 +74,8 @@ function useSearchHandler(
       }));
     };
 
-    searchDebounceRef.current = setTimeout(() => {
-      void handleSearch();
-    }, 300);
-
-    return () => {
-      if (searchDebounceRef.current) {
-        clearTimeout(searchDebounceRef.current);
-        searchDebounceRef.current = null;
-      }
-    };
-  }, [filterSearchResults, searchModel.query]);
+    void handleSearch();
+  }, [filterSearchResults, query]);
 
   return [searchModel, setSearchModel];
 }

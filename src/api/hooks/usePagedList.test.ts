@@ -1,28 +1,29 @@
 import { act, renderHook } from '@testing-library/react-native';
 import APIStatus from '@api/APIStatus';
 import usePagedList from './usePagedList';
+import type { APIStatusValue } from '@api/APIStatus';
 
 jest.mock('@api/helpers/mapStatusForError', () => ({
   __esModule: true,
   default: (_: string, result: { status: string }) => result.status,
 }));
 
-const page = (from: number, next: boolean) =>
-  ({
-    status: APIStatus.success,
-    value: {
-      count: 60,
-      next: next ? 'next' : null,
-      results: Array.from({ length: 20 }, (_, index) => ({ id: from + index })),
-    },
-  }) as unknown as Answer;
-
-const failure = { status: APIStatus.failed, value: null };
+const fetchPage = jest.fn<Promise<Answer>, [string]>();
 
 type FetchPage = Parameters<typeof usePagedList<{ id: number }>>[2];
 type Answer = Awaited<ReturnType<FetchPage>>;
 
-const fetchPage = jest.fn<Promise<Answer>, [string]>();
+const answer = (status: APIStatusValue, value: unknown) =>
+  ({ status, value }) as Answer;
+
+const page = (from: number, next: boolean) =>
+  answer(APIStatus.success, {
+    count: 60,
+    next: next ? 'next' : null,
+    results: Array.from({ length: 20 }, (_, index) => ({ id: from + index })),
+  });
+
+const failure = answer(APIStatus.failed, null);
 
 const renderList = () =>
   renderHook(
@@ -41,9 +42,7 @@ beforeEach(() => {
 
 it('keeps the rows and leaves the loading state when a refresh fails', async () => {
   const { result } = await renderList();
-  fetchPage.mockImplementation(() =>
-    Promise.resolve(failure as unknown as Answer),
-  );
+  fetchPage.mockImplementation(() => Promise.resolve(failure));
 
   await act(async () => {
     await result.current.refresh();

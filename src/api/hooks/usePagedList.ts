@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import APIStatus from '@api/APIStatus';
 import mapStatusForError from '@api/helpers/mapStatusForError';
 import useOnChange from '@src/hooks/useOnChange';
@@ -46,21 +46,16 @@ function usePagedList<T extends { id: number | string }>(
     total: 0,
     hasMore: false,
   });
-  // eslint-disable-next-line no-restricted-syntax -- Latest request builder without making it an effect dependency
-  const fetchRef = useRef(fetchPage);
-  // eslint-disable-next-line no-restricted-syntax -- Drops responses that belong to an older key
-  const runRef = useRef(0);
-  // eslint-disable-next-line no-restricted-syntax -- One page request at a time, without a render in between
-  const busyRef = useRef(false);
-  // eslint-disable-next-line no-restricted-syntax -- A reload is replacing the pages, so none can be appended
-  const reloadingRef = useRef(false);
-
-  useEffect(() => {
-    fetchRef.current = fetchPage;
+  // eslint-disable-next-line no-restricted-syntax -- Request bookkeeping has to change before the next render
+  const requests = useRef({
+    // A response from an older generation of the list is dropped
+    generation: 0,
+    isLoadingMore: false,
+    isReloading: false,
   });
 
   const request = async (page: number): Promise<Page<T>> => {
-    const result = await fetchRef.current(String(page));
+    const result = await fetchPage(String(page));
     return {
       status: mapStatusForError(api, result),
       data: result.value as unknown as PaginatedResponse<T> | null,
@@ -69,17 +64,17 @@ function usePagedList<T extends { id: number | string }>(
 
   // Reloads the pages already shown, so the reader keeps their place.
   const reload = async (pages: number) => {
-    const run = ++runRef.current;
-    reloadingRef.current = true;
+    const generation = ++requests.current.generation;
+    requests.current.isReloading = true;
     let items: T[] = [];
     let hasMore = false;
     let loaded = 0;
     let total = 0;
     for (let page = 1; page <= pages; page += 1) {
       const { status, data } = await request(page);
-      if (run !== runRef.current) return;
+      if (generation !== requests.current.generation) return;
       if (status !== APIStatus.success || !data) {
-        reloadingRef.current = false;
+        requests.current.isReloading = false;
         setState((previous) => ({
           ...previous,
           status: previous.items.length > 0 ? APIStatus.success : status,
@@ -92,7 +87,7 @@ function usePagedList<T extends { id: number | string }>(
       total = data.count;
       if (!hasMore) break;
     }
-    reloadingRef.current = false;
+    requests.current.isReloading = false;
     setState({
       items,
       status: APIStatus.success,
@@ -116,24 +111,24 @@ function usePagedList<T extends { id: number | string }>(
     { skipMount: true },
   );
 
-  // eslint-disable-next-line no-restricted-syntax -- Latest reload, so the effect runs only for a new key
-  const reloadRef = useRef(reload);
-  useLayoutEffect(() => {
-    reloadRef.current = reload;
-  });
+  const loadFirstPage = useEffectEvent(() => reload(1));
 
   useEffect(() => {
-    void reloadRef.current(1);
+    const load = async () => {
+      await loadFirstPage();
+    };
+    void load();
   }, [key]);
 
   const loadMore = async () => {
-    if (busyRef.current || reloadingRef.current || !state.hasMore) return;
-    busyRef.current = true;
-    const run = runRef.current;
+    const { isLoadingMore, isReloading, generation } = requests.current;
+    if (isLoadingMore || isReloading || !state.hasMore) return;
+    requests.current.isLoadingMore = true;
     const page = state.pages + 1;
     const { status, data } = await request(page);
-    busyRef.current = false;
-    if (run !== runRef.current || status !== APIStatus.success || !data) return;
+    requests.current.isLoadingMore = false;
+    const isStale = generation !== requests.current.generation;
+    if (isStale || status !== APIStatus.success || !data) return;
     setState((previous) => ({
       ...previous,
       items: appendUnique(previous.items, data.results),
