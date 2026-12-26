@@ -11,6 +11,7 @@ const en = {
   images: 'Attach images, for example an ECG',
   confirm: 'Required: confirm the patient cannot be identified',
   submit: 'Submit, and colleagues can comment and suggest next steps',
+  reviewer: 'Choose who reviews your case',
   caseTitle: 'Palpitations after a new inhaler',
   description:
     'Intermittent palpitations for a week, started after switching inhalers.',
@@ -28,6 +29,7 @@ const pl: Copy = {
   images: 'Dołącz obrazy, na przykład EKG',
   confirm: 'Wymagane: potwierdź, że pacjenta nie da się zidentyfikować',
   submit: 'Po wysłaniu inni mogą komentować i proponować dalsze kroki',
+  reviewer: 'Wybierz, kto zrecenzuje Twój przypadek',
   caseTitle: 'Kołatanie serca po nowym inhalatorze',
   description: 'Od tygodnia napadowe kołatanie serca, od zmiany inhalatora.',
   symptom: 'kołatanie serca',
@@ -78,6 +80,14 @@ async function attachAndSubmit(app: Tutorial, copy: Copy) {
   await app.captions.say(copy.submit);
   await app.click(app.find.uiText('cases.new.submitCase'));
   await app.waitFor(app.find.text(copy.caseTitle));
+  await app.pause(PAUSE.screenChange);
+}
+
+async function chooseReviewer(app: Tutorial, copy: Copy) {
+  await app.captions.say(copy.reviewer);
+  await app.click(app.find.uiText('cases.participants.choose'));
+  await app.click(app.find.text('James Park'));
+  await app.waitFor(app.find.text('James Park'));
   // The finished case is the point of the video, so it stays up a little longer.
   await app.pause(PAUSE.finishedCase);
 }
@@ -89,5 +99,6 @@ export default defineScenario({
     await fillHistory(app, copy);
     await describePatient(app, copy);
     await attachAndSubmit(app, copy);
+    await chooseReviewer(app, copy);
   },
 });

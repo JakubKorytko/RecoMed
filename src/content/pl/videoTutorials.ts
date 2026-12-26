@@ -9,6 +9,10 @@ const videoTutorials = {
       title: 'Dodawanie przypadku',
       description: 'Opisz przypadek, dodaj obrazy i zapytaj społeczność.',
     },
+    reviewingCase: {
+      title: 'Recenzja przypadku',
+      description: 'Weź przypadek z kolejki, sprawdź szkic AI i zatwierdź go.',
+    },
     discussions: {
       title: 'Udział w dyskusjach',
       description: 'Odpowiadaj, reaguj i zapisuj ważne dla Ciebie posty.',

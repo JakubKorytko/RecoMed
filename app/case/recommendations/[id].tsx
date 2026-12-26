@@ -117,6 +117,7 @@ function RecommendationsScreen() {
     ? [
         {
           icon: 'sparkles-outline' as const,
+          label: content('recommendations.generateDraft'),
           onPress: () => {
             void handleGenerateDraft();
           },

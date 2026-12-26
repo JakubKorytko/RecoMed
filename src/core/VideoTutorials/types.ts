@@ -4,6 +4,7 @@ import type { Language } from '@src/content/types';
 type TutorialId =
   | 'gettingStarted'
   | 'postingCase'
+  | 'reviewingCase'
   | 'discussions'
   | 'drugTools'
   | 'messagesAndProfile';

@@ -5,6 +5,7 @@ import drugTools from './scenarios/drugTools';
 import gettingStarted from './scenarios/gettingStarted';
 import messagesAndProfile from './scenarios/messagesAndProfile';
 import postingCase from './scenarios/postingCase';
+import reviewingCase from './scenarios/reviewingCase';
 import type { Layout, Scenario } from './lib/types';
 import type { Language } from '@src/content/types';
 
@@ -13,6 +14,7 @@ const LANG: Language = process.env.TUTORIAL_LANG === 'pl' ? 'pl' : 'en';
 const SCENARIOS: Record<string, Scenario> = {
   gettingStarted,
   postingCase,
+  reviewingCase,
   discussions,
   drugTools,
   messagesAndProfile,

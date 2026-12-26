@@ -25,6 +25,17 @@ const TUTORIALS: Tutorial[] = [
     },
   },
   {
+    id: 'reviewingCase',
+    wide: {
+      en: require('@assets/videos/tutorials/tutorial-reviewingCase-wide-en.mp4') as VideoSource,
+      pl: require('@assets/videos/tutorials/tutorial-reviewingCase-wide-pl.mp4') as VideoSource,
+    },
+    narrow: {
+      en: require('@assets/videos/tutorials/tutorial-reviewingCase-narrow-en.mp4') as VideoSource,
+      pl: require('@assets/videos/tutorials/tutorial-reviewingCase-narrow-pl.mp4') as VideoSource,
+    },
+  },
+  {
     id: 'discussions',
     wide: {
       en: require('@assets/videos/tutorials/tutorial-discussions-wide-en.mp4') as VideoSource,

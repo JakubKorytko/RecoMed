@@ -9,6 +9,11 @@ const videoTutorials = {
       title: 'Posting a case',
       description: 'Describe a case, add images and ask the community.',
     },
+    reviewingCase: {
+      title: 'Reviewing a case',
+      description:
+        'Take a case from your queue, check the AI draft and approve it.',
+    },
     discussions: {
       title: 'Joining discussions',
       description: 'Reply, react and save posts you care about.',

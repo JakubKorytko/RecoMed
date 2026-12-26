@@ -22,6 +22,7 @@ const recommendations = {
   rationale: 'Podstawa (opcjonalnie)',
   saveDraft: 'Zapisz wersję roboczą',
   generatingDraft: 'Generowanie wersji roboczej zalecenia...',
+  generateDraft: 'Wygeneruj szkic AI',
   title: 'Zalecenia',
   readonlyMode: 'Twoja rola pozwala jedynie na odczyt.',
   alreadyApproved: 'To zalecenie jest już zatwierdzone jako końcowe.',

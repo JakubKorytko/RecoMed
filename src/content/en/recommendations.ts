@@ -23,6 +23,7 @@ const recommendations = {
   saveDraft: 'Save Draft',
   generatingDraft: 'Generating recommendation draft...',
   title: 'Recommendations',
+  generateDraft: 'Generate AI draft',
   readonlyMode: 'Read-only mode for your current role.',
   alreadyApproved: 'This recommendation is already approved as final.',
 };
