@@ -57,6 +57,7 @@ function TutorialPlayer({ source, isPortrait }: TutorialPlayerProps) {
           style={{ width: '100%', height: '100%' }}
           nativeControls
           playsInline
+          fullscreenOptions={{ enable: true }}
           contentFit="contain"
         />
       ) : null}
