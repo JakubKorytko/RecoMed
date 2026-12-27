@@ -13,6 +13,8 @@ const common = {
   diagnosis: 'Diagnoza',
   ok: 'OK',
   cancel: 'Anuluj',
+  showPassword: 'Pokaż hasło',
+  hidePassword: 'Ukryj hasło',
   notAvailable: 'brak',
   confirm: 'Potwierdź',
   error: 'Błąd',

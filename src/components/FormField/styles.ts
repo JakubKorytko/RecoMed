@@ -23,6 +23,18 @@ const styles = StyleSheet.create({
     outlineStyle: 'solid',
     outlineColor: 'transparent',
   },
+  secureInput: {
+    paddingRight: Sizes.spacing.md + 40,
+  },
+  reveal: {
+    position: 'absolute',
+    right: Sizes.spacing.xs,
+    top: 0,
+    bottom: 0,
+    width: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   textArea: {
     minHeight: 120,
     textAlignVertical: 'top',

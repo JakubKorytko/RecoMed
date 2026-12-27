@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Platform, Text, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { Ionicons } from '@expo/vector-icons';
 import FieldError from '@components/FieldError';
 import Interactive from '@components/Interactive';
+import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
 import withAlpha from '@src/theme/withAlpha';
@@ -30,10 +32,13 @@ const FormField = ({
   value,
   onFocus,
   onBlur,
+  secureTextEntry = false,
   ...inputProps
 }: FormFieldProps) => {
   const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const { content } = useContent();
 
   const getBorderColor = (hovered: boolean) => {
     if (error) return colors.error;
@@ -56,43 +61,70 @@ const FormField = ({
         {label}
         {required && <Text style={styles.required}> *</Text>}
       </Text>
-      {/* The wrapper is only for hover, so Tab skips it. */}
-      <Interactive pressedScale={1} tabIndex={-1}>
-        {({ hovered }) => (
-          <AnimatedTextInput
-            style={[
-              styles.input,
-              {
-                backgroundColor: colors.background.secondary,
-                borderColor: getBorderColor(hovered),
-                color: colors.text.primary,
-              },
-              multiline && styles.textArea,
-              multiline &&
-                numberOfLines > 1 && { minHeight: numberOfLines * 24 },
-              FOCUS_TRANSITION,
-            ]}
-            placeholderTextColor={colors.neutral[500]}
-            value={value}
-            maxLength={maxLength}
-            multiline={multiline}
-            numberOfLines={numberOfLines}
-            textAlignVertical={multiline ? 'top' : 'center'}
-            {...(Platform.OS === 'android'
-              ? { includeFontPadding: false }
-              : {})}
-            {...inputProps}
-            onFocus={(event) => {
-              setFocused(true);
-              onFocus?.(event);
-            }}
-            onBlur={(event) => {
-              setFocused(false);
-              onBlur?.(event);
-            }}
-          />
-        )}
-      </Interactive>
+      <View>
+        {/* The wrapper is only for hover, so Tab skips it. */}
+        <Interactive pressedScale={1} tabIndex={-1}>
+          {({ hovered }) => (
+            <AnimatedTextInput
+              style={[
+                styles.input,
+                {
+                  backgroundColor: colors.background.secondary,
+                  borderColor: getBorderColor(hovered),
+                  color: colors.text.primary,
+                },
+                multiline && styles.textArea,
+                secureTextEntry && styles.secureInput,
+                multiline &&
+                  numberOfLines > 1 && { minHeight: numberOfLines * 24 },
+                FOCUS_TRANSITION,
+              ]}
+              placeholderTextColor={colors.neutral[500]}
+              value={value}
+              maxLength={maxLength}
+              multiline={multiline}
+              numberOfLines={numberOfLines}
+              textAlignVertical={multiline ? 'top' : 'center'}
+              {...(Platform.OS === 'android'
+                ? { includeFontPadding: false }
+                : {})}
+              {...inputProps}
+              // Shown text must not be corrected or capitalised by the keyboard.
+              {...(secureTextEntry
+                ? {
+                    secureTextEntry: !revealed,
+                    autoCapitalize: 'none' as const,
+                    autoCorrect: false,
+                  }
+                : {})}
+              onFocus={(event) => {
+                setFocused(true);
+                onFocus?.(event);
+              }}
+              onBlur={(event) => {
+                setFocused(false);
+                onBlur?.(event);
+              }}
+            />
+          )}
+        </Interactive>
+        {secureTextEntry ? (
+          <Interactive
+            style={styles.reveal}
+            onPress={() => setRevealed((shown) => !shown)}
+            accessibilityRole="button"
+            accessibilityLabel={content(
+              revealed ? 'common.hidePassword' : 'common.showPassword',
+            )}
+          >
+            <Ionicons
+              name={revealed ? 'eye-off-outline' : 'eye-outline'}
+              size={20}
+              color={colors.text.secondary}
+            />
+          </Interactive>
+        ) : null}
+      </View>
       {(hint || showCharCount || error) && (
         <View style={styles.footer}>
           {error ? <FieldError message={error} /> : null}
