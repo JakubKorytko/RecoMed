@@ -32,18 +32,23 @@ function HelpCenterCompact({
           placeholder={content('helpCenter.searchPlaceholder')}
         />
       </View>
-      <View style={styles.section}>
-        <SectionTitle title={content('helpCenter.getHelp')} />
-        <QuickActions
-          onContactSupport={actions.contactSupport}
-          onReportBug={actions.reportBug}
-          onFeatureRequest={actions.featureRequest}
-        />
-      </View>
-      <View style={styles.section}>
-        <SectionTitle title={content('helpCenter.resources.title')} />
-        <Resources />
-      </View>
+      {/* Matches would otherwise sit below the fold while typing. */}
+      {search.query ? null : (
+        <>
+          <View style={styles.section}>
+            <SectionTitle title={content('helpCenter.getHelp')} />
+            <QuickActions
+              onContactSupport={actions.contactSupport}
+              onReportBug={actions.reportBug}
+              onFeatureRequest={actions.featureRequest}
+            />
+          </View>
+          <View style={styles.section}>
+            <SectionTitle title={content('helpCenter.resources.title')} />
+            <Resources />
+          </View>
+        </>
+      )}
       <FAQSection
         filteredFAQ={faq.items}
         openFAQ={faq.openIndex}

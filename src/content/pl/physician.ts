@@ -96,7 +96,7 @@ const physician = {
     cannotMessage:
       'Wiadomości są niedostępne, ponieważ jeden z użytkowników zablokował drugiego.',
     block: 'Zablokuj',
-    confirmBlock: 'Kliknij ponownie, aby zablokować',
+    confirmBlock: 'Potwierdź blokadę',
   },
   all: {
     title: 'Wszyscy lekarze',

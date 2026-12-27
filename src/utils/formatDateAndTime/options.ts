@@ -29,7 +29,6 @@ const options = {
   time: {
     hour: 'numeric',
     minute: '2-digit',
-    hour12: true,
   },
   weekDay: {
     weekday: 'short',

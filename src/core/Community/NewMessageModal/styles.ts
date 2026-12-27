@@ -43,6 +43,8 @@ const styles = StyleSheet.create({
     flex: 1,
     ...Typography.body.md,
     paddingVertical: Sizes.spacing.md,
+    outlineWidth: 0,
+    outlineStyle: 'solid',
   },
   list: {
     flexGrow: 1,

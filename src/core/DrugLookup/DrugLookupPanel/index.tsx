@@ -70,19 +70,16 @@ function DrugLookupPanel({
     setSearchModel((model) =>
       model.category ? model : { ...model, query: '', results: [] },
     );
-    await persistRecentSearch(drug.name);
-
     const externalId = drug.setId || drug.externalId?.trim();
-    if (!externalId) {
-      return;
-    }
-    const targetUrl = `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(externalId)}`;
+    if (externalId) {
+      const targetUrl = `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${encodeURIComponent(externalId)}`;
 
-    try {
-      await Linking.openURL(targetUrl);
-    } catch (error) {
-      console.error('Error opening DailyMed label:', error);
+      // Browsers block a new tab opened after a network wait, so it goes first.
+      Linking.openURL(targetUrl).catch((error: unknown) => {
+        console.error('Error opening DailyMed label:', error);
+      });
     }
+    await persistRecentSearch(drug.name);
   };
 
   const handleCategorySelect = async (
