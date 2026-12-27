@@ -16,6 +16,9 @@ function RemovalHistory({
 }: RemovalHistoryProps) {
   const { colors } = useTheme();
   const { content, contentGroup, locale } = useContent();
+  const actionNames: Record<string, string> = contentGroup(
+    'moderation.resolutionActionNames',
+  );
 
   const canRenderHistory =
     historyStatus === APIStatus.success || historyStatus === APIStatus.loading;
@@ -56,7 +59,9 @@ function RemovalHistory({
                 >
                   {content(
                     'moderation.resolutionAction',
-                    report.resolutionAction || content('common.notAvailable'),
+                    report.resolutionAction
+                      ? actionNames[report.resolutionAction]
+                      : content('common.notAvailable'),
                   )}
                 </Text>
                 <Text

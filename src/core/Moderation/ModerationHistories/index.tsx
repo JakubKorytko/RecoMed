@@ -22,7 +22,10 @@ function ModerationHistories({
   isWideLayout = false,
 }: ModerationHistoriesProps) {
   const { colors } = useTheme();
-  const { content, locale } = useContent();
+  const { content, contentGroup, locale } = useContent();
+  const roleNames: Record<string, string> = contentGroup(
+    'moderation.roleNames',
+  );
 
   return (
     <View style={isWideLayout ? styles.gridWide : styles.stackCompact}>
@@ -169,9 +172,9 @@ function ModerationHistories({
                         { color: colors.text.secondary },
                       ]}
                     >
-                      {event.fromRole}
+                      {roleNames[event.fromRole]}
                       {' -> '}
-                      {event.toRole}
+                      {roleNames[event.toRole]}
                     </Text>
                     <Text
                       style={[

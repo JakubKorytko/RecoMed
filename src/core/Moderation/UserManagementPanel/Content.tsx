@@ -30,7 +30,10 @@ function UserManagementContent({
   unbanUser,
 }: UserManagementContentProps) {
   const { colors } = useTheme();
-  const { content, locale } = useContent();
+  const { content, contentGroup, locale } = useContent();
+  const roleNames: Record<string, string> = contentGroup(
+    'moderation.roleNames',
+  );
   const [banReasons, setBanReasons] = useState<Record<number, string>>({});
   const showSearchResults = userSearchQuery.trim().length > 0;
   const resultsStatus = showSearchResults ? usersStatus : APIStatus.success;
@@ -106,7 +109,7 @@ function UserManagementContent({
                 <Text
                   style={[styles.cardMeta, { color: colors.text.secondary }]}
                 >
-                  {content('moderation.currentRole')}: {user.role}
+                  {content('moderation.currentRole')}: {roleNames[user.role]}
                 </Text>
 
                 {canManageRoles ? (
@@ -123,7 +126,7 @@ function UserManagementContent({
                       {values.roles.map((role) => (
                         <Button
                           key={`${user.id}-${role}`}
-                          title={role}
+                          title={roleNames[role]}
                           size="sm"
                           variant={user.role === role ? 'primary' : 'outline'}
                           onPress={() => {

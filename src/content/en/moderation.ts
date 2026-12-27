@@ -80,6 +80,18 @@ const moderation = {
   banOrNot: (duration: BanDuration | '') =>
     duration ? `Ban ${duration}` : 'No ban',
   currentRole: 'Current role',
+  roleNames: {
+    physician: 'Physician',
+    specialist: 'Specialist',
+    resident: 'Resident',
+    admin: 'Admin',
+    moderator: 'Moderator',
+    support_staff: 'Support staff',
+  },
+  resolutionActionNames: {
+    removed: 'Content removed',
+    rejected: 'Report rejected',
+  },
 };
 
 export default moderation;
