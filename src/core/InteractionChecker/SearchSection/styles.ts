@@ -44,7 +44,8 @@ const styles = StyleSheet.create({
     flexBasis: '30%',
     borderWidth: 1,
     alignItems: 'center',
-    padding: Sizes.spacing.md,
+    paddingVertical: Sizes.spacing.md,
+    paddingHorizontal: Sizes.spacing.xs,
     borderRadius: Sizes.borderRadius.lg,
   },
   categoryIcon: {

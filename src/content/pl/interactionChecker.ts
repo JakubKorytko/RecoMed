@@ -51,7 +51,7 @@ const interactionChecker = {
     mild: 'Łagodne',
   },
   disclaimer: {
-    title: 'Ważne informacje',
+    title: 'Ważne zastrzeżenie',
     message: merge(
       'To narzędzie ma charakter wyłącznie informacyjny i nie zastępuje porady medycznej.',
       'Zawsze skonsultuj się z kwalifikowanym specjalistą przed wprowadzeniem zmian w leczeniu.',

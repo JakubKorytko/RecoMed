@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   containerNarrow: {
     flexDirection: 'row',
     borderTopWidth: 1,
-    paddingHorizontal: Sizes.spacing.sm,
+    paddingHorizontal: Sizes.spacing.xs,
     paddingTop: Sizes.spacing.sm,
     paddingBottom: Sizes.spacing.sm,
   },
@@ -38,6 +38,8 @@ const styles = StyleSheet.create({
   navItemsNarrow: {
     flexDirection: 'row',
     flex: 1,
+    // Five labels need the whole width of a 360 wide phone.
+    gap: 0,
     position: 'relative',
   },
   item: {

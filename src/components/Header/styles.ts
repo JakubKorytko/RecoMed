@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
     gap: Sizes.spacing.md,
   },
   actionsCrowded: {
-    gap: Sizes.spacing.sm,
+    gap: Sizes.spacing.xs,
   },
   actionButton: {
     position: 'relative',

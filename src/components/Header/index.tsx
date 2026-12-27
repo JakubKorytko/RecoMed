@@ -132,7 +132,7 @@ const Header = ({
           crowded && styles.titleCrowded,
           { color: colors.text.primary },
         ]}
-        numberOfLines={1}
+        numberOfLines={2}
       >
         {title}
       </Text>

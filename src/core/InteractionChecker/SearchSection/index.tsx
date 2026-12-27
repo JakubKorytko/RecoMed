@@ -166,7 +166,7 @@ function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
                       styles.categoryLabel,
                       { color: colors.text.secondary },
                     ]}
-                    numberOfLines={1}
+                    numberOfLines={2}
                   >
                     {category.label}
                   </Text>
