@@ -19,6 +19,12 @@ const recommendations = {
   createDoctorDraft: 'Utwórz wersję roboczą lekarza',
   draftRecommendationText: 'Tekst wersji roboczej rekomendacji',
   reviewEvents: 'Historia ocen',
+  reviewActions: {
+    draft_created: 'Utworzono wersję roboczą',
+    approved: 'Zatwierdzono rekomendację',
+    override_created: 'Nadpisano rekomendację',
+    approval_blocked: 'Zablokowano zatwierdzenie',
+  },
   rationale: 'Podstawa (opcjonalnie)',
   saveDraft: 'Zapisz wersję roboczą',
   generatingDraft: 'Generowanie wersji roboczej rekomendacji...',

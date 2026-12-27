@@ -1,6 +1,7 @@
 import { View, Text, ActivityIndicator } from 'react-native';
 import { useAPI, APIStatus } from '@api';
 import { useContent } from '@src/context/ContentContext';
+import { formatDateAndTime } from '@src/utils/formatters';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
@@ -10,7 +11,7 @@ function RecommendationEvidenceSection({
   caseId,
   draftId,
 }: RecommendationEvidenceSectionProps) {
-  const { content, contentGroup } = useContent();
+  const { content, contentGroup, locale } = useContent();
   const { colors } = useTheme();
   const { value: item, status } = useAPI('cases$getRecommendationById', {
     caseId: caseId.toString(),
@@ -77,11 +78,8 @@ function RecommendationEvidenceSection({
       sourceType in sourceTypes
         ? sourceTypes[sourceType as keyof typeof sourceTypes]
         : sourceType || 'Source';
-    const sourceQuality = source.evidenceQuality
-      ? ` - ${String(source.evidenceQuality)}`
-      : '';
     const timestamp = source.sourceTimestamp
-      ? ` - ${String(source.sourceTimestamp)}`
+      ? ` - ${formatDateAndTime(source.sourceTimestamp, 'date', locale)}`
       : '';
 
     return (
@@ -96,7 +94,7 @@ function RecommendationEvidenceSection({
         ]}
       >
         <Text style={[styles.evidenceMeta, { color: colors.text.tertiary }]}>
-          {`${typeLabel}${sourceQuality}${timestamp}`}
+          {`${typeLabel}${timestamp}`}
         </Text>
         <Text style={[styles.evidenceTitle, { color: colors.text.primary }]}>
           {source.title}

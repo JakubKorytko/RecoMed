@@ -6,6 +6,8 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { APIStatus, callAPI, APISessionCache } from '@api';
 import Button from '@components/Button';
+import { formatDateAndTime } from '@src/utils/formatters';
+
 import styles from './styles';
 import type { RecommendationsManagerProps } from './types';
 
@@ -21,7 +23,7 @@ function RecommendationsManager({
   setDraftCardY,
 }: RecommendationsManagerProps) {
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, locale } = useContent();
   const setNewDraftRationale = (rationale: string) => {
     setDraftCard({ ...draftCard, rationale });
   };
@@ -170,8 +172,7 @@ function RecommendationsManager({
               key={event.id}
               style={[styles.meta, { color: colors.text.secondary }]}
             >
-              {event.action} - {event.actor?.name ?? content('common.unknown')}{' '}
-              - {new Date(event.createdAt).toLocaleString()}
+              {`${content(`recommendations.reviewActions.${event.action}`)} - ${event.actor?.name ?? content('common.unknown')} - ${formatDateAndTime(event.createdAt, 'date', locale)}`}
             </Text>
           ))}
         </ScrollView>

@@ -6,6 +6,7 @@ import { FORM_CONTROL_HEIGHT } from '@src/theme/textInputStyles';
 const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'flex-start',
     gap: Sizes.spacing.md,
   },
@@ -14,6 +15,8 @@ const styles = StyleSheet.create({
   },
   gender: {
     flex: 1,
+    // Narrower than this the longest label is cut off.
+    minWidth: 240,
   },
   label: {
     ...Typography.label.lg,

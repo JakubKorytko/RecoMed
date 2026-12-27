@@ -82,7 +82,7 @@ const chat = {
     },
     allCaughtUp: 'Wszystkie przeczytane',
     searchConversations: 'Szukaj rozmów...',
-    onlineNow: 'Online Teraz',
+    onlineNow: 'Online teraz',
     newMessage: 'Nowa wiadomość',
     searchPhysicians: 'Szukaj lekarzy...',
     noPhysiciansFound: 'Nie znaleziono lekarzy',

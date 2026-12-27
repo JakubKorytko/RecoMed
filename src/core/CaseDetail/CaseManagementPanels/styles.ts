@@ -65,7 +65,6 @@ const styles = StyleSheet.create({
   },
   transitionButtonText: {
     ...Typography.label.md,
-    textTransform: 'capitalize',
   },
   recommendationCard: {
     marginBottom: Sizes.spacing.lg,

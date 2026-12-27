@@ -38,7 +38,7 @@ const newCases = {
     'Wysłanie nie powiodło się. Wersja robocza została zapisana lokalnie i pozostanie dostępna.',
   reopenTitle: 'Otworzyć przypadek ponownie?',
   reopenMessage:
-    'Ten przypadek jest zatwierdzony. Zapisanie zmian cofnie zatwierdzenie, ustawi status Otwarty ponownie i powiadomi recenzenta.',
+    'Ten przypadek jest zatwierdzony. Zapisanie zmian cofnie zatwierdzenie, ustawi status Ponownie otwarty i powiadomi recenzenta.',
   reopenConfirm: 'Zapisz i otwórz',
   editNotSavedTitle: 'Zmiany niezapisane',
   editNotSavedMessage:

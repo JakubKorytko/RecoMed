@@ -19,6 +19,12 @@ const recommendations = {
   createDoctorDraft: 'Create Doctor Draft',
   draftRecommendationText: 'Draft recommendation text',
   reviewEvents: 'Review Events',
+  reviewActions: {
+    draft_created: 'Draft created',
+    approved: 'Recommendation approved',
+    override_created: 'Override created',
+    approval_blocked: 'Approval blocked',
+  },
   rationale: 'Rationale (optional)',
   saveDraft: 'Save Draft',
   generatingDraft: 'Generating recommendation draft...',
