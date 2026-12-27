@@ -47,7 +47,9 @@ function RootLayoutContent() {
     pathname === '/auth/login' ||
     (isRegistrationEnabled() && pathname === '/auth/register') ||
     (isPasswordResetEnabled() && pathname === '/auth/reset-password');
-  const showPersistentNav = isAuthenticated && !isAuthScreen;
+  // Every tab leads back to the recovery code gate, and remounting it voids the code on screen.
+  const showPersistentNav =
+    isAuthenticated && !isAuthScreen && pathname !== '/auth/recovery-code';
 
   const rootStack = (
     <Stack

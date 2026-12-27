@@ -89,7 +89,6 @@ function PersistentNavBar() {
             normalizedPathname !== '/settings/notifications') ||
           normalizedPathname === '/admin/moderation' ||
           normalizedPathname === '/auth/complete-profile' ||
-          normalizedPathname === '/auth/recovery-code' ||
           normalizedPathname.startsWith('/support/')
         );
       default:
