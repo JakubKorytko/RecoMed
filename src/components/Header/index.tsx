@@ -98,6 +98,8 @@ const Header = ({
 
     return aIsNotifications ? 1 : -1;
   });
+  // A narrow screen with this many buttons leaves no room for the large title.
+  const crowded = !isWide && allRightActions.length > 3;
   const handleBackPress = () => {
     const canGoBack = router.canGoBack();
 
@@ -125,7 +127,11 @@ const Header = ({
   const titleBlock = (
     <>
       <Text
-        style={[styles.title, { color: colors.text.primary }]}
+        style={[
+          styles.title,
+          crowded && styles.titleCrowded,
+          { color: colors.text.primary },
+        ]}
         numberOfLines={1}
       >
         {title}
@@ -185,7 +191,7 @@ const Header = ({
         </View>
 
         {allRightActions.length > 0 && (
-          <View style={styles.actions}>
+          <View style={[styles.actions, crowded && styles.actionsCrowded]}>
             {allRightActions.map((action, index) => (
               <Interactive
                 key={index}

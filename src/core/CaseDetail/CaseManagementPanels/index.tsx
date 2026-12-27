@@ -106,9 +106,10 @@ function CaseManagementPanels({
                   {content(`cases.workflowActions.${event.action}`)}
                 </Text>
                 <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                  {event.fromState
-                    ? `${event.fromState} -> ${event.toState}`
-                    : event.toState}
+                  {[event.fromState, event.toState]
+                    .filter((state) => state !== '')
+                    .map((state) => transitions[state])
+                    .join(' -> ')}
                 </Text>
               </View>
             ))

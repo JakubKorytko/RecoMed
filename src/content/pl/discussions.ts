@@ -10,7 +10,7 @@ const discussions = {
     sideEffects: 'Działania niepożądane',
     general: 'Ogólne',
   },
-  title: 'Dyskusje',
+  title: 'Dyskusja',
   notFound: {
     title: 'Dyskusja nie znaleziona',
     message: 'Nie znaleziono dyskusji',

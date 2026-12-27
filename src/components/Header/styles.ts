@@ -33,6 +33,9 @@ const styles = StyleSheet.create({
   title: {
     ...Typography.headline.md,
   },
+  titleCrowded: {
+    ...Typography.headline.sm,
+  },
   subtitle: {
     ...Typography.body.sm,
     marginTop: 2,
@@ -41,6 +44,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Sizes.spacing.md,
+  },
+  actionsCrowded: {
+    gap: Sizes.spacing.sm,
   },
   actionButton: {
     position: 'relative',
