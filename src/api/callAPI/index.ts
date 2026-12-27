@@ -82,15 +82,15 @@ const getOptions = <const T extends keyof APIMethods>(
 const requiresAuthToken = (middlewares: Middleware[]) =>
   middlewares.includes('AuthMiddleware');
 
-const withAuthHeaders = (
+const withRequestHeaders = (
   options: RequestInit,
   token: string | null,
+  language: string | null,
 ): RequestInit => {
-  if (!token) {
-    return options;
-  }
   const headers = new Headers(options.headers);
-  headers.set('Authorization', `Token ${token}`);
+  // The API words its errors in this language.
+  headers.set('Accept-Language', language ?? 'en');
+  if (token) headers.set('Authorization', `Token ${token}`);
   return { ...options, headers };
 };
 
@@ -127,7 +127,8 @@ const executeCallAPI = async <const T extends keyof APIMethods>(
       };
     }
 
-    const fetchOptions = withAuthHeaders(options, token);
+    const language = await Storage.getItem(Storage.keys.language);
+    const fetchOptions = withRequestHeaders(options, token, language);
 
     if (!isDeployedEnvironment()) {
       console.log(

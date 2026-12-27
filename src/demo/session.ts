@@ -17,10 +17,12 @@ class DemoError extends Error {
 /** Demo endpoints skip `callAPI`, which expects a signed-in user. */
 const demoRequest = async <T>(path: string, body: object): Promise<T> => {
   const sandbox = await Storage.getItem(Storage.keys.demoSandbox);
+  const language = await Storage.getItem(Storage.keys.language);
   const response = await fetch(`${values.apiUrl}/demo/${path}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      'Accept-Language': language ?? 'en',
       ...(sandbox ? { 'X-Demo-Sandbox': sandbox } : {}),
     },
     body: JSON.stringify(body),
