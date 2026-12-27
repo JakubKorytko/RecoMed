@@ -75,6 +75,7 @@ const authApi = Auth({
       title?: string;
       content?: string;
       category?: DiscussionCategory;
+      tags?: string[];
       isPinned?: boolean;
       isLocked?: boolean;
     },

@@ -88,6 +88,7 @@ function useNewDiscussionForm(): NewDiscussionForm {
       title: title.trim(),
       content: contentText.trim(),
       category: category ?? undefined,
+      tags: tagPicker.selected,
     };
     const result = editId
       ? await callAPI('discussions$updateDiscussion', {
@@ -96,7 +97,7 @@ function useNewDiscussionForm(): NewDiscussionForm {
         })
       : await callAPI('discussions$createDiscussion', {
           params: undefined,
-          body: { ...body, tags: tagPicker.selected },
+          body,
         });
     setSubmitting(false);
 
