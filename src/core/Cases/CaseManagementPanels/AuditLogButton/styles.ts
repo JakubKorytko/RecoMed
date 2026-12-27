@@ -26,6 +26,7 @@ const styles = StyleSheet.create({
   list: {
     flexShrink: 1,
     minHeight: 0,
+    maxHeight: 360,
   },
   row: {
     borderBottomWidth: 1,

@@ -210,6 +210,7 @@ const cases = {
     search: 'Szukaj po imieniu, nazwisku, specjalizacji lub szpitalu',
     save: 'Zapisz',
     pickSecondOpinion: 'Kto ma wydać drugą opinię?',
+    noMatch: 'Nikt nie pasuje do wyszukiwania',
   },
   audit: {
     open: 'Dziennik audytu',

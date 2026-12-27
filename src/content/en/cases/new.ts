@@ -48,8 +48,7 @@ const newCases = {
   addCustomSymptom: 'Add custom symptom',
   descriptionPlaceholder:
     'Provide detailed case history, presentation, and relevant clinical findings...',
-  medicationsPlaceholder:
-    'List current medications with dosages (one per line)',
+  medicationsPlaceholder: 'Medication and dose, then add it',
   workingDiagnosis: 'Working Diagnosis',
   diagnosisPlaceholder: 'Your suspected diagnosis (optional)',
   treatmentPlaceholder:

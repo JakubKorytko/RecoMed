@@ -48,7 +48,7 @@ const newCases = {
   addCustomSymptom: 'Dodaj niestandardowy objaw',
   descriptionPlaceholder:
     'Podaj szczegółową historię przypadku, prezentację i istotne ustalenia kliniczne...',
-  medicationsPlaceholder: 'Wymień obecne leki z dawkami (jeden na linię)',
+  medicationsPlaceholder: 'Lek i dawka, potem dodaj',
   workingDiagnosis: 'Wstępna diagnoza',
   diagnosisPlaceholder: 'Twoja podejrzewana diagnoza (opcjonalnie)',
   treatmentPlaceholder:

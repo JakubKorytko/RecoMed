@@ -160,6 +160,7 @@ const authApi = Auth({
   $assignCase: routes.assignCase.patch<
     {
       assigneeId?: number;
+      secondOpinionAssigneeId?: number;
       contributorIds?: number[];
     },
     MedicalCaseDetail

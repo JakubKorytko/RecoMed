@@ -16,17 +16,20 @@ function CaseParticipants({ caseData, onChanged }: CaseParticipantsProps) {
   const { content } = useContent();
   const { currentUser } = useDataBank();
   const { showModal } = useModal();
-  const [picking, setPicking] = useState<'reviewer' | 'contributors' | null>(
-    null,
-  );
+  const [picking, setPicking] = useState<
+    'reviewer' | 'secondOpinion' | 'contributors' | null
+  >(null);
 
   const canChoose =
     currentUser?.role === 'admin' || currentUser?.id === caseData.author.id;
   const contributorIds = caseData.contributors.map((user) => user.id);
 
   const assign = async (ids: number[]) => {
-    const body =
-      picking === 'reviewer' ? { assigneeId: ids[0] } : { contributorIds: ids };
+    const body = {
+      reviewer: { assigneeId: ids[0] },
+      secondOpinion: { secondOpinionAssigneeId: ids[0] },
+      contributors: { contributorIds: ids },
+    }[picking ?? 'contributors'];
     setPicking(null);
     const result = await callAPI('cases$assignCase', {
       params: { caseId: String(caseData.id) },
@@ -56,7 +59,8 @@ function CaseParticipants({ caseData, onChanged }: CaseParticipantsProps) {
     {
       key: 'secondOpinion',
       names: caseData.secondOpinionAssignee?.name,
-      picker: null,
+      // The first second opinion is asked for by escalating, this changes who gives it.
+      picker: caseData.secondOpinionAssignee ? 'secondOpinion' : null,
     },
     {
       key: 'contributors',

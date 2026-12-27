@@ -8,6 +8,7 @@ import openSavedDetail from '@src/utils/openSavedDetail';
 import {
   buildCommonPayload,
   buildExistingImagesPayload,
+  changesContent,
   submitCase,
   uploadPendingImages,
 } from './helpers';
@@ -100,7 +101,14 @@ function useNewCaseFormActions({
       return;
     }
 
-    if (initialCase?.status === 'approved') {
+    if (
+      initialCase?.status === 'approved' &&
+      changesContent(
+        initialCase,
+        buildCommonPayload(state, parsePatientAge(state.patientAge)!),
+        state.uploadedImages,
+      )
+    ) {
       showModal({
         title: content('cases.new.reopenTitle'),
         message: content('cases.new.reopenMessage'),

@@ -82,6 +82,36 @@ const buildExistingImagesPayload = (images: UploadedImage[]) =>
     return acc;
   }, []);
 
+// Mirrors what the server counts as a change that reopens an approved case.
+const changesContent = (
+  saved: APITypes.Cases.MedicalCaseDetail,
+  payload: NewCaseSubmissionPayload,
+  images: UploadedImage[],
+) => {
+  const snapshot = (source: typeof payload | typeof saved) =>
+    JSON.stringify([
+      source.title.trim(),
+      source.description.trim(),
+      Number(source.patientAge),
+      source.patientGender,
+      source.diagnosis?.trim() ?? '',
+      source.proposedTreatment?.trim() ?? '',
+      source.symptoms,
+      source.currentMedications,
+      source.tags,
+      Boolean(source.consentToShare),
+      Boolean(source.isDeidentified),
+      Boolean(source.isUrgent),
+    ]);
+  const kept = images.filter((image) => !image.markedForRemoval);
+
+  return (
+    snapshot(saved) !== snapshot(payload) ||
+    kept.length !== saved.images.length ||
+    kept.some((image) => image.status !== 'existing')
+  );
+};
+
 const submitCase = async ({
   isEditMode,
   initialCase,
@@ -181,5 +211,6 @@ export {
   buildCommonPayload,
   buildExistingImagesPayload,
   submitCase,
+  changesContent,
   uploadPendingImages,
 };

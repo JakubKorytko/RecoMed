@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import ApiStatusView from '@components/ApiStatusView';
+import Avatar from '@components/Avatar';
 import Interactive from '@components/Interactive';
 import ScrollView from '@components/ScrollView';
 import SearchBar from '@components/SearchBar';
@@ -79,6 +80,11 @@ function PhysicianPicker({
           }}
         >
           <ScrollView style={styles.list}>
+            {physicians.length === 0 ? (
+              <Text style={[styles.meta, { color: colors.text.secondary }]}>
+                {content('cases.participants.noMatch')}
+              </Text>
+            ) : null}
             {physicians.map((physician) => (
               <Interactive
                 key={physician.id}
@@ -86,6 +92,11 @@ function PhysicianPicker({
                 hoverStyle={{ backgroundColor: colors.background.primary }}
                 onPress={() => toggle(physician.id)}
               >
+                <Avatar
+                  uri={physician.avatar}
+                  name={physician.name}
+                  size="sm"
+                />
                 <View style={styles.rowText}>
                   <Text style={[styles.name, { color: colors.text.primary }]}>
                     {physician.name}

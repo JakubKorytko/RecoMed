@@ -202,6 +202,7 @@ const cases = {
     search: 'Search by name, specialization or hospital',
     save: 'Save',
     pickSecondOpinion: 'Who should give a second opinion?',
+    noMatch: 'No one matches this search',
   },
   audit: {
     open: 'Audit log',
