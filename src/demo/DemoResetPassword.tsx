@@ -34,6 +34,13 @@ function DemoResetPassword() {
 
   const mismatch = !!confirmation && confirmation !== password;
 
+  const incomplete =
+    !username.trim() ||
+    (!!question &&
+      (!secret.trim() ||
+        !isStrongEnough(password) ||
+        confirmation !== password));
+
   const backToLogin = () => {
     router.replace({
       pathname: '/auth/login',
@@ -122,16 +129,12 @@ function DemoResetPassword() {
               borderColor: colors.primary[500],
               backgroundColor: withAlpha(colors.primary[500], 'subtle'),
             },
+            (busy || incomplete) && styles.disabled,
           ]}
           hoverStyle={{
             backgroundColor: withAlpha(colors.primary[500], 'soft'),
           }}
-          disabled={
-            busy ||
-            !username.trim() ||
-            (!!question &&
-              (!isStrongEnough(password) || confirmation !== password))
-          }
+          disabled={busy || incomplete}
           onPress={() => {
             void submit();
           }}

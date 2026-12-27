@@ -9,6 +9,9 @@ import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
 import type { RecoveryCodeGateProps } from './types';
 
+// The server ignores dashes, spaces and case in the code.
+const normalize = (value: string) => value.replace(/[\s-]/g, '').toLowerCase();
+
 /** Shows a new recovery code in place of its children, then leads to the login screen. */
 function RecoveryCodeGate({
   code,
@@ -30,7 +33,7 @@ function RecoveryCodeGate({
       setConfirming(true);
       return;
     }
-    if (typed.trim().toLowerCase() !== code.toLowerCase()) {
+    if (normalize(typed) !== normalize(code)) {
       setMismatch(true);
       return;
     }

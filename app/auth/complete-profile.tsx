@@ -84,6 +84,7 @@ const styles = StyleSheet.create({
   },
   noticeText: {
     fontSize: 14,
+    fontFamily: fonts.regular,
     lineHeight: 20,
   },
   signOutButton: {

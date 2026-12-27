@@ -44,6 +44,9 @@ const styles = StyleSheet.create({
     padding: 0,
     overflow: 'hidden',
   },
+  disabled: {
+    opacity: 0.5,
+  },
   button: {
     borderRadius: Sizes.borderRadius.lg,
     paddingVertical: Sizes.spacing.lg,
