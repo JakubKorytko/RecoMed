@@ -6,6 +6,7 @@ const CALL_API_DEDUP_WINDOW_MS = 500;
 type DedupeEntry = {
   promise: Promise<unknown>;
   clearTimer: NodeJS.Timeout | null;
+  isRead: boolean;
 };
 
 const dedupeCache = new Map<string, DedupeEntry>();
@@ -48,9 +49,17 @@ const forgetDedupedCalls = (api: string) => {
     .forEach((key) => dedupeCache.delete(key));
 };
 
+/** A read made before a write must not answer the read that follows it. */
+const forgetDedupedReads = () => {
+  [...dedupeCache]
+    .filter(([, entry]) => entry.isRead)
+    .forEach(([key]) => dedupeCache.delete(key));
+};
+
 const dedupeCallAPI = <T>(
   key: string,
   execute: () => Promise<T>,
+  isRead = false,
 ): Promise<T> => {
   const cached = dedupeCache.get(key);
   if (cached) {
@@ -64,7 +73,7 @@ const dedupeCallAPI = <T>(
     scheduleCacheEviction(key, promise);
   });
 
-  dedupeCache.set(key, { promise, clearTimer: null });
+  dedupeCache.set(key, { promise, clearTimer: null, isRead });
   return promise;
 };
 
@@ -73,5 +82,6 @@ export {
   CALL_API_DEDUP_WINDOW_MS,
   dedupeCallAPI,
   forgetDedupedCalls,
+  forgetDedupedReads,
   stableSerialize,
 };

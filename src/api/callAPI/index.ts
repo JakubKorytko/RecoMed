@@ -2,14 +2,19 @@ import { devSettings } from '@src/context/DevSettings';
 import values from '@src/values';
 import availableAPIs from '@api/endpoints';
 import APISessionCache from '@api/cache';
-import { APIRequestError } from '@api/helpers/bindRoutes';
+import { APIRequestError, isReadCall } from '@api/helpers/bindRoutes';
 import APIStatus from '@api/APIStatus';
 import AuthSession from '@api/helpers/authSession';
 import Storage from '@src/Storage';
 import isDeployedEnvironment from '@src/utils/deployment';
 import Unauthorized from '@api/authUnauthorized';
 import isNetworkError from '@api/helpers/isNetworkError';
-import { buildCallAPIKey, dedupeCallAPI, forgetDedupedCalls } from './dedupe';
+import {
+  buildCallAPIKey,
+  dedupeCallAPI,
+  forgetDedupedCalls,
+  forgetDedupedReads,
+} from './dedupe';
 import type { Split } from 'type-fest';
 import type { API, APIMethods, Middleware } from '@api/types/internal.types';
 import type { APIResult, APIValue } from '@api/types/apiTypes';
@@ -219,12 +224,16 @@ const callAPI = async <const T extends keyof APIMethods>(
   const { options } = getOptions(api);
   const dedupeKey = buildCallAPIKey(api, params, options);
 
-  const result = await dedupeCallAPI(dedupeKey, () =>
-    executeCallAPI(api, params),
+  const isRead = isReadCall(getMethod(api));
+  const result = await dedupeCallAPI(
+    dedupeKey,
+    () => executeCallAPI(api, params),
+    isRead,
   );
   if (TOGGLE_CALLS.has(api)) {
     forgetDedupedCalls(api);
   }
+  if (!isRead) forgetDedupedReads();
 
   if (result.status === APIStatus.success) {
     APISessionCache.setSessionCacheEntry(

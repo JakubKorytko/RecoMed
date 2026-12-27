@@ -29,6 +29,11 @@ const urlWithParams = <T extends `/${string}`>(
   );
 };
 
+const readCalls = new WeakSet<object>();
+
+/** Whether the endpoint only reads, so a write can make its earlier answer stale. */
+const isReadCall = (call: object) => readCalls.has(call);
+
 class APIRequestError extends Error {
   status: number;
   data: unknown;
@@ -95,7 +100,7 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
       transform,
       ...defaults
     }: BindOptions<R, RT> = {}) => {
-      return async (
+      const read = async (
         params: RouteParams<T>,
         options: RequestOptions = {},
       ): Promise<(typeof transform extends undefined ? R : RT) | null> => {
@@ -115,6 +120,8 @@ function APIEndpoint<T extends `/${string}`>(route: T) {
           throw error;
         }
       };
+      readCalls.add(read);
+      return read;
     },
     post: makeRequest('POST'),
     patch: makeRequest('PATCH'),
@@ -212,4 +219,4 @@ function bindRoutes<T extends Record<string, `/${string}`>>(routes: T) {
 }
 
 export default bindRoutes;
-export { APIRequestError };
+export { APIRequestError, isReadCall };
