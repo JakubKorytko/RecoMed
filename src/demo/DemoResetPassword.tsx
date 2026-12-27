@@ -27,9 +27,12 @@ function DemoResetPassword() {
   const [question, setQuestion] = useState<Question | null>(null);
   const [secret, setSecret] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmation, setConfirmation] = useState('');
   const [newCode, setNewCode] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const mismatch = !!confirmation && confirmation !== password;
 
   const backToLogin = () => {
     router.replace({
@@ -98,6 +101,15 @@ function DemoResetPassword() {
               secureTextEntry
             />
             <PasswordRules password={password} />
+            <FormField
+              label={content('login.confirmPassword')}
+              value={confirmation}
+              onChangeText={setConfirmation}
+              error={
+                mismatch ? content('login.passwordsDoNotMatch') : undefined
+              }
+              secureTextEntry
+            />
           </>
         ) : null}
         {error ? (
@@ -117,7 +129,8 @@ function DemoResetPassword() {
           disabled={
             busy ||
             !username.trim() ||
-            (!!question && !isStrongEnough(password))
+            (!!question &&
+              (!isStrongEnough(password) || confirmation !== password))
           }
           onPress={() => {
             void submit();

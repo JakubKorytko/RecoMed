@@ -74,6 +74,8 @@ const styles = StyleSheet.create({
     ...Typography.headline.md,
     textAlign: 'center',
     letterSpacing: 1,
+    // A long press would otherwise stop at the dashes.
+    userSelect: 'all',
   },
   codeBox: {
     borderWidth: 1,

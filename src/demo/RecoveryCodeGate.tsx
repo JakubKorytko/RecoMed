@@ -76,10 +76,7 @@ function RecoveryCodeGate({
             },
           ]}
         >
-          <Text
-            selectable
-            style={[styles.code, { color: colors.primary[500] }]}
-          >
+          <Text style={[styles.code, { color: colors.primary[500] }]}>
             {code}
           </Text>
         </View>
