@@ -215,9 +215,7 @@ const Header = ({
                   <View
                     style={[styles.badge, { backgroundColor: colors.error }]}
                   >
-                    <Text
-                      style={[styles.badgeText, { color: colors.text.primary }]}
-                    >
+                    <Text style={styles.badgeText}>
                       {action.badge > 9 ? '9+' : action.badge}
                     </Text>
                   </View>

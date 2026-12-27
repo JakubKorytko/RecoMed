@@ -68,6 +68,7 @@ const styles = StyleSheet.create({
     ...Typography.label.sm,
     fontFamily: fonts.bold,
     fontSize: 10,
+    color: '#FFFFFF',
   },
 });
 
