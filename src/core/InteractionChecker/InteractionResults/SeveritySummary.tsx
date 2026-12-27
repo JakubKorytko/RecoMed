@@ -12,6 +12,9 @@ function SeveritySummary({
   const { colors } = useTheme();
   const { contentGroup } = useContent();
   const severity = contentGroup('interactionChecker.severity');
+  const uncertain = interactions.filter(
+    (i) => i.severity === 'uncertain',
+  ).length;
 
   return (
     <Card style={styles.summaryCard}>
@@ -52,6 +55,28 @@ function SeveritySummary({
             {severity.mild}
           </Text>
         </View>
+        {uncertain > 0 && (
+          <>
+            <View
+              style={[
+                styles.summaryDivider,
+                { backgroundColor: colors.border.default },
+              ]}
+            />
+            <View style={styles.summaryItem}>
+              <Text
+                style={[styles.summaryCount, { color: colors.text.secondary }]}
+              >
+                {uncertain}
+              </Text>
+              <Text
+                style={[styles.summaryLabel, { color: colors.text.tertiary }]}
+              >
+                {severity.uncertain}
+              </Text>
+            </View>
+          </>
+        )}
       </View>
     </Card>
   );

@@ -15,6 +15,7 @@ import DataBankProvider, { useDataBank } from '@src/context/DataBankContext';
 import ContentProvider from '@src/context/ContentContext';
 import { NotificationsDrawerProvider } from '@src/context/NotificationsDrawerContext';
 import AuthGate from '@components/AuthGate';
+import ErrorBoundary from '@components/ErrorBoundary';
 import refs from '@src/refs';
 import { fontAssets } from '@src/theme/fonts';
 import useShortcut from '@src/utils/useShortcut';
@@ -53,6 +54,7 @@ function RootLayoutContent() {
 
   const rootStack = (
     <Stack
+      screenLayout={({ children }) => <ErrorBoundary>{children}</ErrorBoundary>}
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: colors.background.primary },

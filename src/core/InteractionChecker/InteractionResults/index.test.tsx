@@ -41,3 +41,26 @@ it('never calls a check with missing data clean', async () => {
     screen.queryByText('interactionChecker.noInteractionsFound.title'),
   ).toBeNull();
 });
+
+it('counts an interaction of uncertain severity', async () => {
+  const screen = await render(
+    <InteractionResults
+      interactions={[
+        {
+          drug1: { externalId: 'a', name: 'Carvedilol', source: 'ai' },
+          drug2: { externalId: 'b', name: 'Simvastatin', source: 'ai' },
+          severity: 'uncertain',
+          description: '',
+          recommendation: '',
+        },
+      ]}
+      nonInteractionWarnings={[]}
+      generalKnowledge={[]}
+      missingInteractionData={[]}
+    />,
+  );
+
+  expect(
+    screen.getByText('INTERACTIONCHECKER.SEVERITY.UNCERTAIN'),
+  ).toBeTruthy();
+});

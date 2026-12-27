@@ -49,6 +49,7 @@ const interactionChecker = {
     severe: 'Severe',
     moderate: 'Moderate',
     mild: 'Mild',
+    uncertain: 'Uncertain',
   },
   disclaimer: {
     title: 'Important Disclaimer',
@@ -69,6 +70,8 @@ const interactionChecker = {
     severe: 'Consider alternative medications or close monitoring required.',
     moderate: 'Dosage adjustment may be necessary. Monitor patient closely.',
     mild: 'No immediate action required. Continue standard monitoring.',
+    uncertain:
+      'The available data does not settle this. Verify before combining.',
   },
   categories: {
     cardiovascular: 'Cardiovascular',

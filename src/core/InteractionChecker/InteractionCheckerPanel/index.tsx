@@ -9,6 +9,7 @@ import InteractionCheckerWide from './Wide';
 import useDrugDraft from './useDrugDraft';
 import InteractionCheckerCompact from './Compact';
 import buildSelectedDrugsForInteractionCheck from './buildSelectedDrugsForInteractionCheck';
+import toSeverity from './toSeverity';
 import type { APITypes } from '@api';
 import type {
   InteractionCheckResponse,
@@ -161,24 +162,22 @@ function InteractionCheckerPanel({
     const interactions = resultValue?.interactions ?? [];
     const interactionResults: APITypes.Drugs.InteractionResult[] =
       interactions.map((int) => {
-        let recommendation: string;
-        if (int.severity === 'severe') {
-          recommendation = recommendations.severe;
-        } else if (int.severity === 'moderate') {
-          recommendation = recommendations.moderate;
-        } else {
-          recommendation = recommendations.mild;
-        }
+        const severity = toSeverity(int.severity);
         return {
           drug1: int.drug1,
           drug2: int.drug2,
-          severity: int.severity,
+          severity,
           description: int.description,
-          recommendation,
+          recommendation: recommendations[severity],
         };
       });
     setInteractions(interactionResults);
-    setNonInteractionWarnings(resultValue?.nonInteractionWarnings ?? []);
+    setNonInteractionWarnings(
+      (resultValue?.nonInteractionWarnings ?? []).map((warning) => ({
+        ...warning,
+        severity: toSeverity(warning.severity),
+      })),
+    );
     setGeneralKnowledge(resultValue?.generalKnowledge ?? []);
     setMissingInteractionData(resultValue?.missingInteractionData ?? []);
     setHasChecked(true);

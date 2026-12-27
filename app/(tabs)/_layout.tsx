@@ -1,5 +1,6 @@
 import React from 'react';
 import { Tabs, useIsFocused } from 'expo-router';
+import ErrorBoundary from '@components/ErrorBoundary';
 import type { ReactNode } from 'react';
 
 // A hidden tab is dropped, so a revisit loads fresh data.
@@ -14,7 +15,11 @@ function TabLayout() {
       backBehavior="fullHistory"
       tabBar={() => null}
       screenOptions={{ headerShown: false }}
-      screenLayout={({ children }) => <FocusedOnly>{children}</FocusedOnly>}
+      screenLayout={({ children }) => (
+        <FocusedOnly>
+          <ErrorBoundary>{children}</ErrorBoundary>
+        </FocusedOnly>
+      )}
     />
   );
 }

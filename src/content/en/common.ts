@@ -11,6 +11,10 @@ const common = {
   you: 'You',
   diagnosis: 'Diagnosis',
   ok: 'OK',
+  crash: {
+    title: 'Something went wrong',
+    message: 'This screen could not be shown.',
+  },
   cancel: 'Cancel',
   showPassword: 'Show password',
   hidePassword: 'Hide password',

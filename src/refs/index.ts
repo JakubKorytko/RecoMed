@@ -108,7 +108,7 @@ const refs = {
       'mentalHealth',
       'gastrointestinal',
     ),
-    severity: ref('mild', 'moderate', 'severe'),
+    severity: ref('mild', 'moderate', 'severe', 'uncertain'),
   },
   sort: {
     physician: ref('reputation', 'name', 'online'),

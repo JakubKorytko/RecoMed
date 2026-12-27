@@ -49,6 +49,7 @@ const interactionChecker = {
     severe: 'Poważne',
     moderate: 'Umiarkowane',
     mild: 'Łagodne',
+    uncertain: 'Niepewne',
   },
   disclaimer: {
     title: 'Ważne zastrzeżenie',
@@ -70,6 +71,8 @@ const interactionChecker = {
     moderate:
       'Może być konieczne dostosowanie dawki - monitoruj pacjenta uważnie.',
     mild: 'Brak natychmiastowych działań. Kontynuuj standardowe monitorowanie.',
+    uncertain:
+      'Dostępne dane tego nie rozstrzygają. Zweryfikuj przed łączeniem.',
   },
   categories: {
     cardiovascular: 'Kardiologia',

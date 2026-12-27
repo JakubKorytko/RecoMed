@@ -28,6 +28,8 @@ function InteractionResults({
         return colors.error;
       case refs.drug.severity.moderate:
         return colors.warning;
+      case refs.drug.severity.uncertain:
+        return colors.text.secondary;
       default:
         return colors.info;
     }
@@ -78,6 +80,7 @@ function InteractionResults({
               variant={(() => {
                 if (interaction.severity === 'severe') return 'error';
                 if (interaction.severity === 'moderate') return 'warning';
+                if (interaction.severity === 'uncertain') return 'neutral';
                 return 'info';
               })()}
               size="sm"
@@ -139,6 +142,7 @@ function InteractionResults({
                   variant={(() => {
                     if (warning.severity === 'severe') return 'error';
                     if (warning.severity === 'moderate') return 'warning';
+                    if (warning.severity === 'uncertain') return 'neutral';
                     return 'info';
                   })()}
                   size="sm"

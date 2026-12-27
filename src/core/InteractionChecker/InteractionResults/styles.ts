@@ -16,7 +16,7 @@ const styles = StyleSheet.create({
   },
   summaryItem: {
     alignItems: 'center',
-    flex: 1,
+    flexGrow: 1,
   },
   summaryCount: {
     ...Typography.headline.md,
