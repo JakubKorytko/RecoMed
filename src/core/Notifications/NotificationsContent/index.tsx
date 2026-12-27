@@ -99,7 +99,9 @@ function NotificationsContent({
   };
 
   return (
-    <View style={styles.container}>
+    <View
+      style={[styles.container, { backgroundColor: colors.background.primary }]}
+    >
       {embedded ? (
         <View
           style={[

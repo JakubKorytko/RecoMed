@@ -4,7 +4,7 @@ import Colors from '@src/theme/colors';
 import Sizes from '@src/theme/sizes';
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: Colors.background.primary },
+  container: { flex: 1 },
   embeddedHeader: {
     flexDirection: 'row',
     alignItems: 'center',
