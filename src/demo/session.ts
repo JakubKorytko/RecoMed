@@ -15,7 +15,11 @@ class DemoError extends Error {
 }
 
 /** Demo endpoints skip `callAPI`, which expects a signed-in user. */
-const demoRequest = async <T>(path: string, body: object): Promise<T> => {
+const demoRequest = async <T>(
+  path: string,
+  body: object,
+  token?: string | null,
+): Promise<T> => {
   const sandbox = await Storage.getItem(Storage.keys.demoSandbox);
   const language = await Storage.getItem(Storage.keys.language);
   const response = await fetch(`${values.apiUrl}/demo/${path}`, {
@@ -24,6 +28,7 @@ const demoRequest = async <T>(path: string, body: object): Promise<T> => {
       'Content-Type': 'application/json',
       'Accept-Language': language ?? 'en',
       ...(sandbox ? { 'X-Demo-Sandbox': sandbox } : {}),
+      ...(token ? { Authorization: `Token ${token}` } : {}),
     },
     body: JSON.stringify(body),
   });
@@ -78,6 +83,17 @@ const resetDemoPassword = (body: {
   password: string;
 }) => demoRequest<{ recoveryCode: string | null }>('recovery/reset/', body);
 
+const confirmRecoveryCode = (body: { username: string; secret: string }) =>
+  demoRequest<null>('recovery/confirm/', body);
+
+/** Replaces the signed-in user's unconfirmed code. */
+const requestRecoveryCode = async () =>
+  demoRequest<{ recoveryCode: string }>(
+    'recovery/code/',
+    {},
+    await Storage.getItem(Storage.keys.authToken),
+  );
+
 const errorKeys = {
   demo_full: 'demo.full',
   demo_rate_limited: 'demo.rateLimited',
@@ -109,6 +125,8 @@ export {
   registerDemo,
   getRecoveryQuestion,
   resetDemoPassword,
+  confirmRecoveryCode,
+  requestRecoveryCode,
   demoErrorMessage,
 };
 export type { DemoRole };

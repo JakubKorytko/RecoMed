@@ -14,6 +14,8 @@ interface UserSession {
   avatar: string | null;
   isOnline: boolean;
   isProfileComplete: boolean;
+  /** Set by the demo for an account whose recovery code was not typed back. */
+  needsRecoveryCode?: boolean;
 }
 
 export default UserSession;

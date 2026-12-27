@@ -7,6 +7,7 @@ import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import styles from './styles';
+import { confirmRecoveryCode, demoErrorMessage } from './session';
 import type { RecoveryCodeGateProps } from './types';
 
 // The server ignores dashes, spaces and case in the code.
@@ -17,6 +18,7 @@ function RecoveryCodeGate({
   code,
   username,
   framed = false,
+  onConfirmed,
   children,
 }: RecoveryCodeGateProps) {
   const router = useAppRouter();
@@ -24,17 +26,29 @@ function RecoveryCodeGate({
   const { content } = useContent();
   const [confirming, setConfirming] = useState(false);
   const [typed, setTyped] = useState('');
-  const [mismatch, setMismatch] = useState(false);
+  const [error, setError] = useState<string>();
 
   if (!code) return children;
 
-  const proceed = () => {
+  const proceed = async () => {
     if (!confirming) {
       setConfirming(true);
       return;
     }
     if (normalize(typed) !== normalize(code)) {
-      setMismatch(true);
+      setError(content('demo.codeMismatch'));
+      return;
+    }
+    try {
+      await confirmRecoveryCode({ username, secret: typed });
+    } catch (failure) {
+      setError(
+        demoErrorMessage(failure, content) ?? content('demo.codeNotSaved'),
+      );
+      return;
+    }
+    if (onConfirmed) {
+      await onConfirmed();
       return;
     }
     router.replace({ pathname: '/auth/login', params: { username } });
@@ -61,13 +75,13 @@ function RecoveryCodeGate({
           value={typed}
           onChangeText={(text) => {
             setTyped(text);
-            setMismatch(false);
+            setError(undefined);
           }}
-          error={mismatch ? content('demo.codeMismatch') : undefined}
+          error={error}
           autoCapitalize="none"
           autoCorrect={false}
           autoFocus
-          onSubmitEditing={proceed}
+          onSubmitEditing={() => void proceed()}
         />
       ) : (
         <View
@@ -96,7 +110,7 @@ function RecoveryCodeGate({
           },
         ]}
         hoverStyle={{ backgroundColor: withAlpha(colors.primary[500], 'soft') }}
-        onPress={proceed}
+        onPress={() => void proceed()}
       >
         <Text style={[styles.buttonText, { color: colors.primary[500] }]}>
           {content(confirming ? 'demo.codeConfirm' : 'demo.codeSaved')}

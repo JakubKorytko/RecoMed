@@ -112,6 +112,10 @@ function RootLayoutContent() {
         options={{ presentation: 'card', animation: 'slide_from_right' }}
       />
       <Stack.Screen
+        name="auth/recovery-code"
+        options={{ presentation: 'card', animation: 'slide_from_right' }}
+      />
+      <Stack.Screen
         name="settings/edit-profile"
         options={{ presentation: 'card', animation: 'slide_from_right' }}
       />

@@ -122,6 +122,7 @@ function AuthGate() {
         pathname,
         isAuthRoute: isAuthRoute || isResetRoute,
         isProfileComplete: currentUser.isProfileComplete,
+        needsRecoveryCode: currentUser.needsRecoveryCode,
       });
       if (nextRoute) {
         router.replace(nextRoute);

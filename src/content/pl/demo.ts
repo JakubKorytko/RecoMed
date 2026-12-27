@@ -20,6 +20,10 @@ const demo = {
   getApp: 'Aplikacja na telefon',
   getAppSubtitle: 'iOS i Android, z repozytorium',
   codeSaved: 'Kod zapisany',
+  codeNotSaved: 'Nie udało się potwierdzić kodu, spróbuj jeszcze raz.',
+  codeGateTitle: 'Potwierdź kod odzyskiwania, aby kontynuować',
+  codeGateBody:
+    'Poprzedni kod nie został potwierdzony, więc to jest nowy. Stary już nie działa.',
   enterCode: 'Podaj kod odzyskiwania',
   recoveryCode: 'Kod odzyskiwania',
   answer: 'Odpowiedź',

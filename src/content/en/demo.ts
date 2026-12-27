@@ -20,6 +20,10 @@ const demo = {
   getApp: 'Get the mobile app',
   getAppSubtitle: 'iOS and Android, from the repo',
   codeSaved: 'I saved it',
+  codeNotSaved: 'The code could not be confirmed, try again.',
+  codeGateTitle: 'Confirm your recovery code to continue',
+  codeGateBody:
+    'The previous code was not confirmed, so this is a new one. The old one no longer works.',
   enterCode: 'Enter your recovery code',
   recoveryCode: 'Recovery code',
   answer: 'Answer',
