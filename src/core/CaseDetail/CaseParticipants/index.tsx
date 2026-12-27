@@ -23,6 +23,12 @@ function CaseParticipants({ caseData, onChanged }: CaseParticipantsProps) {
   const canChoose =
     currentUser?.role === 'admin' || currentUser?.id === caseData.author.id;
   const contributorIds = caseData.contributors.map((user) => user.id);
+  const reviewerId = caseData.currentAssignee?.id ?? 0;
+  const secondOpinionId = caseData.secondOpinionAssignee?.id ?? 0;
+  const [selectedId, otherRoleId] =
+    picking === 'secondOpinion'
+      ? [secondOpinionId, reviewerId]
+      : [reviewerId, secondOpinionId];
 
   const assign = async (ids: number[]) => {
     const body = {
@@ -106,12 +112,13 @@ function CaseParticipants({ caseData, onChanged }: CaseParticipantsProps) {
         visible={picking !== null}
         title={content(`cases.participants.${picking ?? 'reviewer'}`)}
         multiple={picking === 'contributors'}
-        selectedIds={
+        selectedIds={picking === 'contributors' ? contributorIds : [selectedId]}
+        // One person cannot be both the reviewer and the second opinion.
+        excludedIds={
           picking === 'contributors'
-            ? contributorIds
-            : [caseData.currentAssignee?.id ?? 0]
+            ? [caseData.author.id]
+            : [caseData.author.id, otherRoleId]
         }
-        excludedIds={[caseData.author.id]}
         onConfirm={(ids) => {
           void assign(ids);
         }}

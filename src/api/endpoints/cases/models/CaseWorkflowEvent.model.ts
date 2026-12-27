@@ -15,6 +15,12 @@ interface CaseWorkflowEvent {
   fromState: CaseStatus | '';
   toState: CaseStatus | '';
   reason: string;
+  details: {
+    owner?: string;
+    reviewer?: string;
+    secondOpinion?: string;
+    contributors?: string[];
+  };
   actor: UserTypes.UserCard | null;
   createdAt: string;
 }

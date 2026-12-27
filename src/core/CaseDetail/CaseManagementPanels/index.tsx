@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import ApiStatusView from '@components/ApiStatusView';
 import PhysicianPickerModal from '@components/PhysicianPickerModal';
 import CaseParticipants from '#app/CaseDetail/CaseParticipants';
+import WorkflowEventRow from '#app/CaseDetail/WorkflowEventRow';
 import Sizes from '@src/theme/sizes';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -101,17 +102,7 @@ function CaseManagementPanels({
         >
           {historyEvents && historyEvents.length > 0 ? (
             historyEvents.map((event) => (
-              <View key={event.id} style={styles.historyRow}>
-                <Text style={[styles.action, { color: colors.text.primary }]}>
-                  {content(`cases.workflowActions.${event.action}`)}
-                </Text>
-                <Text style={[styles.meta, { color: colors.text.secondary }]}>
-                  {[event.fromState, event.toState]
-                    .filter((state) => state !== '')
-                    .map((state) => transitions[state])
-                    .join(' -> ')}
-                </Text>
-              </View>
+              <WorkflowEventRow key={event.id} event={event} />
             ))
           ) : (
             <Text style={[styles.meta, { color: colors.text.secondary }]}>

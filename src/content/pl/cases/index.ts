@@ -210,6 +210,7 @@ const cases = {
     search: 'Szukaj po imieniu, nazwisku, specjalizacji lub szpitalu',
     save: 'Zapisz',
     pickSecondOpinion: 'Kto ma wydać drugą opinię?',
+    owner: 'Właściciel',
     noMatch: 'Nikt nie pasuje do wyszukiwania',
   },
   audit: {
