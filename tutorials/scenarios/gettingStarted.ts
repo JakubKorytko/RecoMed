@@ -16,7 +16,7 @@ const en = {
   profile: 'Fill in your profile so colleagues know who is answering',
   verification: 'Verification: a moderator checks your credentials',
   theme: 'Prefer a light screen? Switch the theme or language here',
-  admin: 'Demo only: open a second window as an admin to try moderation',
+  admin: 'Demo only: open a second tab as an admin to try moderation',
   message: 'Happy to help with that case.',
   bio: 'Happy to consult on complex cases.',
 };
@@ -34,7 +34,7 @@ const pl: Copy = {
   profile: 'Uzupełnij profil, żeby inni wiedzieli, kto odpowiada',
   verification: 'Weryfikacja: moderator sprawdza Twoje uprawnienia',
   theme: 'Wolisz jasny ekran? Tu zmienisz motyw i język',
-  admin: 'Tylko w demo: otwórz drugie okno jako admin i sprawdź moderację',
+  admin: 'Tylko w demo: otwórz drugą kartę jako admin i sprawdź moderację',
   message: 'Chętnie pomogę przy tym przypadku.',
   bio: 'Chętnie skonsultuję trudne przypadki.',
 };

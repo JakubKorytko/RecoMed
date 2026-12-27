@@ -12,7 +12,7 @@ const labels = {
   admin: 'demo.openAsAdmin',
 } as const;
 
-/** A second window keeps its own login, so both users can chat in one sandbox. */
+/** A second tab keeps its own login, so both users can chat in one sandbox. */
 function DemoPanel() {
   const { colors } = useTheme();
   const { content } = useContent();

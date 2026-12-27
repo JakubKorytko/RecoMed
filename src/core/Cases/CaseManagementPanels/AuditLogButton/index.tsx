@@ -35,7 +35,12 @@ function AuditLog({ caseId }: { caseId: string }) {
         void refresh();
       }}
     >
-      <ScrollView style={styles.list} {...endReached}>
+      <ScrollView
+        style={styles.list}
+        showsVerticalScrollIndicator
+        scrollBarFillParent={false}
+        {...endReached}
+      >
         {items.map((event) => {
           const toState =
             typeof event.details.toState === 'string'

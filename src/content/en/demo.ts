@@ -7,8 +7,8 @@ const demo = {
   enterAsAdmin: 'Enter as an admin',
   orSignIn: 'or sign in with an account',
   section: 'Demo',
-  openAsDoctor: 'Open a second window as a doctor',
-  openAsAdmin: 'Open a second window as an admin',
+  openAsDoctor: 'Open a second tab as a doctor',
+  openAsAdmin: 'Open a second tab as an admin',
   failed: 'Something went wrong. Try again.',
   codeTitle: 'Your recovery code',
   codeBody:

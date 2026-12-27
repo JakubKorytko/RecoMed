@@ -79,7 +79,11 @@ function PhysicianPicker({
             void refresh();
           }}
         >
-          <ScrollView style={styles.list}>
+          <ScrollView
+            style={styles.list}
+            showsVerticalScrollIndicator
+            scrollBarFillParent={false}
+          >
             {physicians.length === 0 ? (
               <Text style={[styles.meta, { color: colors.text.secondary }]}>
                 {content('cases.participants.noMatch')}

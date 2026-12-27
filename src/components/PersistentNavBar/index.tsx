@@ -136,7 +136,7 @@ function PersistentNavBar() {
 
   const onItemPress = (target: RoutePath) => {
     if (normalizedPathname !== target) {
-      router.replace(target);
+      router.push(target);
     }
   };
 
