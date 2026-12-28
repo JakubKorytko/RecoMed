@@ -56,7 +56,7 @@ function PhysicianCardCompact({
         </Text>
         <Text
           style={[styles.compactRole, { color: specColor }]}
-          numberOfLines={1}
+          numberOfLines={2}
         >
           {specialtyLabel(physician.specialization)}
         </Text>
