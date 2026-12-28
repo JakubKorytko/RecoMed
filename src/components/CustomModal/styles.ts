@@ -13,6 +13,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: Sizes.spacing.lg,
   },
+  // A long press opens a menu under the finger, which must not select its title.
+  menu: {
+    userSelect: 'none',
+  },
   modalContainer: {
     width: modalWidth,
     maxHeight: '80%',

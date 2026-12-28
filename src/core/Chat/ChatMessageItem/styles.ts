@@ -32,6 +32,9 @@ const styles = StyleSheet.create({
     // Only a long press does anything, so a click must not be offered.
     cursor: 'auto',
   },
+  heldForMenu: {
+    userSelect: 'none',
+  },
   ownMessageBubble: {
     borderWidth: 1,
     borderBottomRightRadius: Sizes.borderRadius.sm,

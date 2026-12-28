@@ -62,7 +62,11 @@ const CustomModal = ({
     >
       <TouchableWithoutFeedback onPress={onClose}>
         <View
-          style={[styles.overlay, { backgroundColor: 'rgba(0, 0, 0, 0.6)' }]}
+          style={[
+            styles.overlay,
+            { backgroundColor: 'rgba(0, 0, 0, 0.6)' },
+            !message && styles.menu,
+          ]}
         >
           <TouchableWithoutFeedback>
             <View

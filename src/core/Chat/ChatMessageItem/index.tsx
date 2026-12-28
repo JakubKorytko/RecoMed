@@ -95,6 +95,7 @@ function ChatMessageItem({
         onLongPress={openMessageMenu}
         style={[
           styles.messageBubble,
+          !isWide && !isOwn && onReport ? styles.heldForMenu : null,
           isOwn
             ? [
                 styles.ownMessageBubble,
