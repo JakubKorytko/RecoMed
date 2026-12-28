@@ -34,6 +34,7 @@ function KeyboardAwareScrollView({
       }
       showsVerticalScrollIndicator={false}
       bottomOffset={bottomOffset}
+      keyboardShouldPersistTaps="handled"
       {...scrollProps}
     />
   );

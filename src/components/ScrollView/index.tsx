@@ -18,6 +18,8 @@ function ScrollView({
   showsHorizontalScrollIndicator = false,
   scrollBarFillParent = true,
   horizontal,
+  // The first tap on a button would otherwise only close the keyboard.
+  keyboardShouldPersistTaps = 'handled',
   ...scrollProps
 }: AppScrollViewProps) {
   const useCustomVerticalBar = !horizontal && showsVerticalScrollIndicator;
@@ -34,6 +36,7 @@ function ScrollView({
         <RNScrollView
           ref={ref}
           {...scrollProps}
+          keyboardShouldPersistTaps={keyboardShouldPersistTaps}
           horizontal={horizontal}
           style={[style, webContainStyle]}
           contentContainerStyle={[contentContainerStyle, webContainStyle]}
@@ -64,6 +67,7 @@ function ScrollView({
         scrollBarFillParent={scrollBarFillParent}
         horizontal={horizontal}
         {...scrollProps}
+        keyboardShouldPersistTaps={keyboardShouldPersistTaps}
       >
         {children}
       </ScrollViewWithBar>
