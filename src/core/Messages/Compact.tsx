@@ -3,6 +3,7 @@ import { RefreshControl, View } from 'react-native';
 import useEndReached from '@src/hooks/useEndReached';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
+import ApiStatusGroup from '@components/ApiStatusGroup';
 import ConversationsView from '#app/Community/ConversationsView';
 import OnlinePhysicians from '#app/Community/OnlinePhysicians';
 import SearchBar from '@components/SearchBar';
@@ -49,47 +50,49 @@ function MessagesCompact({
         />
       </View>
 
-      <ApiStatusView
-        status={physicians.status}
-        onRetry={retry}
-        placeholderItemStyle={{
-          width: 136,
-          minHeight: 72,
-          borderRadius: 14,
-        }}
-        placeholderContainerStyle={{
-          paddingHorizontal: 0,
-        }}
-        placeholderListStyle={{ flexDirection: 'row' }}
-        placeholderGap={Sizes.spacing.sm}
-        placeholderCount={4}
-      >
-        <OnlinePhysicians
-          physicians={physicians.items}
-          onPhysicianPress={(physician) => {
-            void physicians.onStartConversation(physician);
+      <ApiStatusGroup onRetry={retry}>
+        <ApiStatusView
+          status={physicians.status}
+          onRetry={retry}
+          placeholderItemStyle={{
+            width: 136,
+            minHeight: 72,
+            borderRadius: 14,
           }}
-        />
-      </ApiStatusView>
-
-      <ApiStatusView
-        status={user.current ? conversations.status : user.status}
-        onRetry={retry}
-        placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
-        placeholderContainerStyle={{
-          paddingHorizontal: Sizes.spacing.lg,
-        }}
-        placeholderCount={5}
-      >
-        {user.current ? (
-          <ConversationsView
-            conversations={conversations.items}
-            searchQuery={search.query}
-            onClearSearch={() => search.onChange('')}
-            currentUser={user.current}
+          placeholderContainerStyle={{
+            paddingHorizontal: 0,
+          }}
+          placeholderListStyle={{ flexDirection: 'row' }}
+          placeholderGap={Sizes.spacing.sm}
+          placeholderCount={4}
+        >
+          <OnlinePhysicians
+            physicians={physicians.items}
+            onPhysicianPress={(physician) => {
+              void physicians.onStartConversation(physician);
+            }}
           />
-        ) : null}
-      </ApiStatusView>
+        </ApiStatusView>
+
+        <ApiStatusView
+          status={user.current ? conversations.status : user.status}
+          onRetry={retry}
+          placeholderItemStyle={{ minHeight: 72, borderRadius: 14 }}
+          placeholderContainerStyle={{
+            paddingHorizontal: Sizes.spacing.lg,
+          }}
+          placeholderCount={5}
+        >
+          {user.current ? (
+            <ConversationsView
+              conversations={conversations.items}
+              searchQuery={search.query}
+              onClearSearch={() => search.onChange('')}
+              currentUser={user.current}
+            />
+          ) : null}
+        </ApiStatusView>
+      </ApiStatusGroup>
     </ScrollView>
   );
 }
