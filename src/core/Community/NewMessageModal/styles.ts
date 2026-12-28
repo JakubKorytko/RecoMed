@@ -4,6 +4,9 @@ import Colors from '@src/theme/colors';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
+  keyboardRoot: {
+    flex: 1,
+  },
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.6)',

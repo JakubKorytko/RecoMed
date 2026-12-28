@@ -1,4 +1,5 @@
 import { merge, squash } from '@src/content/helpers';
+import { plural } from '@src/content/pl/helpers';
 import formatDateAndTime from '@src/utils/formatDateAndTime';
 import values from '@src/values';
 import meta from './meta';
@@ -39,7 +40,7 @@ const privacyAndSecurity = {
   showOnlineStatus: 'Pokaż status online',
   changePasswordDescription: 'Aktualizuj swoje hasło',
   activeSessionsValue: (count: number) =>
-    `${count} ${count === 1 ? 'urządzenie' : 'urządzenia'}`,
+    `${count} ${plural(count, { one: 'urządzenie', few: 'urządzenia', many: 'urządzeń' })}`,
   deleteAccountTitle: 'Usuń konto',
   deleteAccountConfirmationMessage: squash(
     'Ta akcja nie może zostać cofnięta. Wszystkie Twoje dane zostaną trwale usunięte, w tym:',

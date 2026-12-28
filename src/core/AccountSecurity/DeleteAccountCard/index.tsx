@@ -54,7 +54,9 @@ function DeleteAccountCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
         const message = toMessage(value);
         if (!message) continue;
         if (field === 'password' || field === 'secret') {
-          nextErrors[field] = message;
+          // The demo's only refusal of the secret comes back untranslated.
+          nextErrors[field] =
+            demo && field === 'secret' ? content('demo.secretWrong') : message;
           continue;
         }
         if (!nextErrors.formError) {
@@ -64,7 +66,7 @@ function DeleteAccountCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
     }
 
     if (!nextErrors.password && !nextErrors.secret && !nextErrors.formError) {
-      nextErrors.formError = 'Could not delete the account. Please try again.';
+      nextErrors.formError = content('common.actionFailedMessage');
     }
 
     return nextErrors;
@@ -73,10 +75,10 @@ function DeleteAccountCard({ clearAuthAndGoLogin }: ChangeOrDeleteProps) {
   const handleDeleteAccount = async () => {
     const nextErrors: DeleteAccountErrors = { formError: null };
     if (!deletePassword.trim()) {
-      nextErrors.password = 'Password is required.';
+      nextErrors.password = content('login.passwordRequired');
     }
     if (demo && !secret.trim()) {
-      nextErrors.secret = 'This is required.';
+      nextErrors.secret = content('demo.secretRequired');
     }
     setDeleteErrors(nextErrors);
     if (nextErrors.password || nextErrors.secret) {

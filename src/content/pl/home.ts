@@ -1,3 +1,4 @@
+import { plural } from '@src/content/pl/helpers';
 import values from '@src/values';
 
 const home = {
@@ -5,7 +6,11 @@ const home = {
   subtitle: 'Platforma współpracy klinicznej',
   welcomeBack: 'Witaj ponownie,',
   physiciansActiveToday: (count: number) =>
-    `${count} lekarzy aktywnych dzisiaj`,
+    `${count} ${plural(count, {
+      one: 'lekarz aktywny',
+      few: 'lekarze aktywni',
+      many: 'lekarzy aktywnych',
+    })} dzisiaj`,
   cases: 'Przypadki',
   discussions: 'Dyskusje',
   physicians: 'Lekarze',

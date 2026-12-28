@@ -1,5 +1,6 @@
 import values from '@src/values';
 import { merge, squash } from '@src/content/helpers';
+import { plural } from '@src/content/pl/helpers';
 
 const { _ } = squash;
 
@@ -10,12 +11,7 @@ const physician = {
     message: 'Nie znaleziono lekarza',
   },
   yearsOfExperience: (years: number) => {
-    let word = 'lat';
-    if (years === 1) {
-      word = 'rok';
-    } else if (years < 5) {
-      word = 'lata';
-    }
+    const word = plural(years, { one: 'rok', few: 'lata', many: 'lat' });
     return `${years} ${word} doświadczenia`;
   },
   message: 'Wiadomość',
@@ -102,19 +98,21 @@ const physician = {
   all: {
     title: 'Wszyscy lekarze',
     registered: (count: number) => {
-      let word = 'zarejestrowanych';
-      if (count === 1) {
-        word = 'zarejestrowany';
-      }
+      const word = plural(count, {
+        one: 'zarejestrowany',
+        few: 'zarejestrowani',
+        many: 'zarejestrowanych',
+      });
       return `${count} ${word}`;
     },
     searchPlaceholder: 'Szukaj lekarzy...',
     physiciansOnline: (count: number) => {
-      let word = 'lekarzy online';
-      if (count === 1) {
-        word = 'lekarz online';
-      }
-      return `${count} ${word}`;
+      const word = plural(count, {
+        one: 'lekarz',
+        few: 'lekarze',
+        many: 'lekarzy',
+      });
+      return `${count} ${word} online`;
     },
     sortBy: 'Sortuj według:',
     reputation: 'Reputacja',

@@ -120,11 +120,8 @@ const common = {
     privacy: 'Naruszenie prywatności',
     other: 'Inne',
   },
-  reviews: (count: number) => {
-    if (count === 1) return 'recenzja';
-    if (count < 5) return 'recenzje';
-    return 'recenzji';
-  },
+  reviews: (count: number) =>
+    plural(count, { one: 'recenzja', few: 'recenzje', many: 'recenzji' }),
   username: 'Nazwa użytkownika',
   email: 'Email',
   password: 'Hasło',

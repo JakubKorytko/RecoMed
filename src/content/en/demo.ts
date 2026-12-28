@@ -34,6 +34,8 @@ const demo = {
   full: 'The demo is full, try again later.',
   rateLimited: 'Too many new demo sessions, try again later.',
   recoveryWrong: 'The username, recovery code or answer is wrong.',
+  secretRequired: 'This is required.',
+  secretWrong: 'That answer or recovery code is wrong.',
   sessionMissing: 'The demo session expired. Enter the demo again.',
   tooManyAttempts: 'Too many attempts, try again later.',
 };

@@ -34,6 +34,8 @@ const demo = {
   full: 'Za dużo osób korzysta teraz z demo. Spróbuj za chwilę.',
   rateLimited: 'Za dużo nowych sesji z Twojego adresu. Spróbuj później.',
   recoveryWrong: 'Nazwa użytkownika, kod odzyskiwania lub odpowiedź są błędne.',
+  secretRequired: 'To pole jest wymagane.',
+  secretWrong: 'Błędna odpowiedź lub kod odzyskiwania.',
   sessionMissing: 'Sesja demo wygasła. Zacznij od nowa na ekranie logowania.',
   tooManyAttempts: 'Za dużo prób. Spróbuj ponownie później.',
 };

@@ -4,7 +4,7 @@ const time = {
   yesterday: 'Wczoraj',
   minsAgo: (mins: number) => `${mins} min. temu`,
   hoursAgo: (hours: number) => `${hours} godz. temu`,
-  daysAgo: (days: number) => `${days} dni temu`,
+  daysAgo: (days: number) => `${days} ${days === 1 ? 'dzień' : 'dni'} temu`,
 } as const;
 
 export default time;
