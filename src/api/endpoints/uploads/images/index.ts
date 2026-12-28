@@ -19,11 +19,6 @@ import type {
 const toUploadUrl = (endpoint: string) => `${values.apiUrl}${endpoint}`;
 
 const pickImageFromLibrary = async (): Promise<PickedImage | null> => {
-  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) {
-    return null;
-  }
-
   // The picker rejects a damaged file with an internal message.
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],

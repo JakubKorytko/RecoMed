@@ -68,9 +68,6 @@ const pickDocumentOnDevice = async (): Promise<ChatFile[]> => {
 };
 
 const pickPhotoOnDevice = async (): Promise<ChatFile[]> => {
-  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) return [];
-
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
     quality: 0.9,
