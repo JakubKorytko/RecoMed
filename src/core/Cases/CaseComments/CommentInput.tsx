@@ -19,6 +19,8 @@ import withAlpha from '@src/theme/withAlpha';
 import Interactive from '@components/Interactive';
 import submitOnEnter from '@src/utils/submitOnEnter';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
+import CharCount from '@components/CharCount';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import type React from 'react';
 import type { CommentInputProps } from '#app/Cases/CaseComments/types';
 import type { URLParamsWithID } from '@src/types/misc';
@@ -149,6 +151,7 @@ function CommentInput({
             }
             placeholderTextColor={colors.text.tertiary}
             value={newComment}
+            maxLength={INPUT_LIMITS.comment}
             onChangeText={setNewComment}
             onKeyPress={(event) => {
               submitOnEnter(event, () => {
@@ -179,6 +182,7 @@ function CommentInput({
           />
         </Interactive>
       </View>
+      <CharCount length={newComment.length} max={INPUT_LIMITS.comment} />
     </View>
   );
 }

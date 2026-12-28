@@ -4,6 +4,8 @@ import Button from '@components/Button';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { APIStatus, callAPI } from '@api';
+import CharCount from '@components/CharCount';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import styles from './styles';
 import type { CommentOrReplyEditorProps } from '@components/CommentOrReplyEditor/types';
 
@@ -79,9 +81,11 @@ function CommentOrReplyEditor({
         ]}
         multiline
         value={editingContent}
+        maxLength={INPUT_LIMITS.comment}
         onChangeText={setEditingContent}
         placeholderTextColor={colors.text.tertiary}
       />
+      <CharCount length={editingContent.length} max={INPUT_LIMITS.comment} />
       {errorMessage ? (
         <Text style={[styles.errorText, { color: colors.error }]}>
           {errorMessage}

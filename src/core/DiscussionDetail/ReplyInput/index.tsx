@@ -11,6 +11,8 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import useComposerBottomPadding from '@src/utils/useComposerBottomPadding';
 import withAlpha from '@src/theme/withAlpha';
+import CharCount from '@components/CharCount';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import styles from './styles';
 import type React from 'react';
 import type { ReplyInputProps } from './types';
@@ -101,6 +103,7 @@ function ReplyInput({
             }
             placeholderTextColor={colors.text.tertiary}
             value={value}
+            maxLength={INPUT_LIMITS.discussion}
             onChangeText={onChangeText}
             onKeyPress={(event) => {
               submitOnEnter(event, () => {
@@ -128,6 +131,7 @@ function ReplyInput({
           />
         </Interactive>
       </View>
+      <CharCount length={value.length} max={INPUT_LIMITS.discussion} />
     </View>
   );
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import FormField from '@components/FormField';
 import FieldAnchor from '#app/CaseNew/FieldAnchor';
 import { useCaseNew } from '#app/CaseNew/Context';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 
 function DescriptionField() {
   const { labels, state, errors, actions } = useCaseNew();
@@ -14,6 +15,8 @@ function DescriptionField() {
         error={errors.description}
         placeholder={labels.descriptionPlaceholder}
         value={state.description}
+        maxLength={INPUT_LIMITS.caseDescription}
+        showCharCount
         onChangeText={actions.setDescription}
         multiline
         numberOfLines={6}

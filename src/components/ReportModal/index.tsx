@@ -13,6 +13,8 @@ import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useContent } from '@src/context/ContentContext';
 import useSubmitReport from '@components/ReportModal/useSubmitReport';
 import withAlpha from '@src/theme/withAlpha';
+import CharCount from '@components/CharCount';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import styles from './styles';
 import ModerationOptions from './ModerationOptions';
 import type { BanDuration } from '#app/Moderation/shared.types';
@@ -138,10 +140,15 @@ function ReportModal({
                       },
                     ]}
                     value={details}
+                    maxLength={INPUT_LIMITS.reportDetails}
                     onChangeText={setDetails}
                     multiline
                     placeholder={content('common.additionalDetailsOptional')}
                     placeholderTextColor={colors.text.tertiary}
+                  />
+                  <CharCount
+                    length={details.length}
+                    max={INPUT_LIMITS.reportDetails}
                   />
                   {enableModerationActions ? (
                     <ModerationOptions

@@ -4,6 +4,7 @@ import FormField from '@components/FormField';
 import FormSectionCard from '@components/FormSectionCard';
 import CategorySelector from '#app/DiscussionNew/CategorySelector';
 import { useContent } from '@src/context/ContentContext';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import type { PrimaryColumnProps } from './types';
 
 function PrimaryColumn({ form, cascadeKey, contentLines }: PrimaryColumnProps) {
@@ -41,6 +42,8 @@ function PrimaryColumn({ form, cascadeKey, contentLines }: PrimaryColumnProps) {
             hint={content('discussions.new.contentHint')}
             placeholder={content('discussions.new.contentPlaceholder')}
             value={form.contentText}
+            maxLength={INPUT_LIMITS.discussion}
+            showCharCount
             onChangeText={form.setContentText}
             error={form.errors.content ?? undefined}
             multiline

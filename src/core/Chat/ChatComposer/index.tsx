@@ -16,6 +16,8 @@ import Interactive from '@components/Interactive';
 import submitOnEnter from '@src/utils/submitOnEnter';
 import withAlpha from '@src/theme/withAlpha';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
+import CharCount from '@components/CharCount';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import styles from './styles';
 import buildAttachmentBody from './buildAttachmentBody';
 import useSendErrorModal from './useSendErrorModal';
@@ -200,7 +202,7 @@ function ChatComposer({
             });
           }}
           multiline
-          maxLength={1000}
+          maxLength={INPUT_LIMITS.message}
         />
       </Animated.View>
       <Interactive
@@ -221,6 +223,7 @@ function ChatComposer({
           color={isSendDisabled ? colors.neutral[500] : '#FFFFFF'}
         />
       </Interactive>
+      <CharCount length={message.length} max={INPUT_LIMITS.message} />
     </View>
   );
 }
