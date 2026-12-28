@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import ScrollView from '@components/ScrollView';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
 import { callAPI } from '@api';
 import Storage from '@src/Storage';
@@ -45,7 +45,8 @@ function RecoveryCodeScreen() {
   });
 
   return (
-    <ScrollView
+    <KeyboardAwareScrollView
+      bottomOffset={24}
       style={{ backgroundColor: colors.background.primary }}
       contentContainerStyle={styles.page}
     >
@@ -82,7 +83,7 @@ function RecoveryCodeScreen() {
           style={styles.signOut}
         />
       </View>
-    </ScrollView>
+    </KeyboardAwareScrollView>
   );
 }
 

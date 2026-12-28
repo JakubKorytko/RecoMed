@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState, useRef } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import ScrollView from '@components/ScrollView';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import ApiStatusView from '@components/ApiStatusView';
@@ -17,6 +17,7 @@ import { isRecommendationManager } from '#app/CaseDetail/recommendationAccess';
 import RecommendationsList from '#app/Recommendations/RecommendationsList';
 import RecommendationsManager from '#app/Recommendations/RecommendationsManager';
 import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot';
+import scrollToCard from '#app/Recommendations/scrollToCard';
 import type { ScrollViewRef } from '@components/ScrollView/types';
 import type { DraftCard } from '#app/Recommendations/RecommendationsManager/types';
 import type { APITypes } from '@api';
@@ -110,12 +111,7 @@ function RecommendationsScreen() {
       rationale: draft.rationale,
     });
 
-    draftCardRef.current?.measureLayout(contentRef.current!, (_x, y) => {
-      scrollRef.current?.scrollTo({
-        y: Math.max(y - Sizes.spacing.lg, 0),
-        animated: true,
-      });
-    });
+    scrollToCard(scrollRef.current, draftCardRef.current, contentRef.current);
   };
 
   const headerActions = canManage
@@ -140,7 +136,11 @@ function RecommendationsScreen() {
         onBack={() => router.replace(`/case/${id}?refresh=1`)}
         rightActions={headerActions}
       />
-      <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
+      <KeyboardAwareScrollView
+        bottomOffset={24}
+        ref={scrollRef}
+        contentContainerStyle={styles.content}
+      >
         <View ref={contentRef} style={styles.contentInner}>
           <ApiStatusView
             status={recommendationsStatus}
@@ -204,7 +204,7 @@ function RecommendationsScreen() {
             </View>
           </ApiStatusView>
         </View>
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </FormKeyboardRoot>
   );
 }

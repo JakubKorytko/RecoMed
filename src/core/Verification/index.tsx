@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
-import ScrollView from '@components/ScrollView';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import ApiStatusView from '@components/ApiStatusView';
 import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot';
 import { APIStatus, callAPI, useAPI } from '@api';
@@ -60,7 +60,8 @@ function VerificationScreen() {
         showBack
         onBack={() => router.back()}
       />
-      <ScrollView
+      <KeyboardAwareScrollView
+        bottomOffset={24}
         style={{ flex: 1 }}
         contentContainerStyle={[
           styles.content,
@@ -87,7 +88,7 @@ function VerificationScreen() {
             />
           </View>
         </ApiStatusView>
-      </ScrollView>
+      </KeyboardAwareScrollView>
     </FormKeyboardRoot>
   );
 }
