@@ -7,6 +7,11 @@ const INPUT_LIMITS = {
   message: 1000,
   reportDetails: 2000,
   caseListItem: 200,
+  hospital: 200,
+  email: 254,
+  searchQuery: 200,
+  resolutionReason: 2000,
+  resolutionCategory: 80,
 } as const;
 
 export default INPUT_LIMITS;

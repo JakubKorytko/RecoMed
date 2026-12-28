@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import { FOCUS_TRANSITION } from '@src/theme/animations';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import styles from './styles';
 import type { SearchBarProps } from './types';
 
@@ -53,6 +54,7 @@ const SearchBar = ({
         ]}
         value={value}
         onChangeText={onChangeText}
+        maxLength={INPUT_LIMITS.searchQuery}
         placeholder={placeholder}
         placeholderTextColor={colors.neutral[500]}
         onSubmitEditing={onSubmit}

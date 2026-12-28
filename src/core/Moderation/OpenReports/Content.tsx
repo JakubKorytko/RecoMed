@@ -10,6 +10,7 @@ import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import ReportFacts from './ReportFacts';
 import styles from './styles';
 import type { OpenReportsContentProps } from './types';
@@ -84,6 +85,7 @@ function OpenReportsContent({
                   <FormField
                     label={content('moderation.removalReason')}
                     value={resolutionReason}
+                    maxLength={INPUT_LIMITS.resolutionReason}
                     onChangeText={(text) =>
                       setReasonByReport((prev) => ({
                         ...prev,
@@ -94,6 +96,7 @@ function OpenReportsContent({
                   <FormField
                     label={content('moderation.category')}
                     value={resolutionCategory}
+                    maxLength={INPUT_LIMITS.resolutionCategory}
                     onChangeText={(text) =>
                       setCategoryByReport((prev) => ({
                         ...prev,
