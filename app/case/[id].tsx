@@ -141,8 +141,8 @@ function CaseDetailScreen() {
     );
     if (result.status === APIStatus.success) {
       APISessionCache.invalidateCaseData(id);
-      await refreshCase();
-      await refreshHistory();
+      await revalidateCase();
+      await revalidateHistory();
       return;
     }
     notifyFailure(

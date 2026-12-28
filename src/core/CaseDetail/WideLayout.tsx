@@ -17,7 +17,6 @@ function CaseDetailWideLayout({
   setReplyingTo,
   setSelectedImage,
   setReportTarget,
-  refreshCase,
   revalidateCase,
   refreshRecommendations,
   refreshHistory,
@@ -42,7 +41,7 @@ function CaseDetailWideLayout({
         <>
           <CaseDetails
             caseData={caseData}
-            refreshCase={refreshCase}
+            refreshCase={revalidateCase}
             refreshRecommendations={refreshRecommendations}
             recommendations={recommendations}
             recommendationsStatus={recommendationsStatus}
