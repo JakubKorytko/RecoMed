@@ -71,6 +71,7 @@ function OpenReportsContent({
               const resolutionReason = reasonByReport[report.id] ?? '';
               const resolutionCategory = categoryByReport[report.id] ?? '';
               const isBusy = busyReportId === report.id;
+              const isProfile = report.targetType === 'profile';
               const isReasonTooShort =
                 resolutionReason.trim().length < values.minReasonLength;
               return (
@@ -105,29 +106,39 @@ function OpenReportsContent({
                     }
                   />
                   <View style={styles.actionRow}>
-                    <Button
-                      title={content('moderation.removeContent')}
-                      variant="outline"
-                      style={
-                        isReasonTooShort
-                          ? undefined
-                          : {
-                              borderColor: colors.error,
-                              backgroundColor: withAlpha(
-                                colors.error,
-                                'subtle',
-                              ),
-                            }
-                      }
-                      textStyle={
-                        isReasonTooShort ? undefined : { color: colors.error }
-                      }
-                      onPress={() => {
-                        void resolveReport(report.id, 'removed');
-                      }}
-                      disabled={isReasonTooShort || isBusy}
-                      loading={isBusy}
-                    />
+                    {!isProfile || canBan ? (
+                      <Button
+                        title={content(
+                          isProfile
+                            ? 'moderation.banUser'
+                            : 'moderation.removeContent',
+                        )}
+                        variant="outline"
+                        style={
+                          isReasonTooShort
+                            ? undefined
+                            : {
+                                borderColor: colors.error,
+                                backgroundColor: withAlpha(
+                                  colors.error,
+                                  'subtle',
+                                ),
+                              }
+                        }
+                        textStyle={
+                          isReasonTooShort ? undefined : { color: colors.error }
+                        }
+                        onPress={() => {
+                          void resolveReport(report.id, 'removed');
+                        }}
+                        disabled={
+                          isReasonTooShort ||
+                          isBusy ||
+                          (isProfile && !banDurationByReport[report.id])
+                        }
+                        loading={isBusy}
+                      />
+                    ) : null}
                     <Button
                       title={content('moderation.rejectReport')}
                       variant="outline"
@@ -145,7 +156,11 @@ function OpenReportsContent({
                           { color: colors.text.secondary },
                         ]}
                       >
-                        {content('moderation.banAuthorAfterRemove')}
+                        {content(
+                          isProfile
+                            ? 'moderation.chooseBanDuration'
+                            : 'moderation.banAuthorAfterRemove',
+                        )}
                       </Text>
                       <View style={styles.roleButtonsRow}>
                         {(['', ...values.banDuration] as const).map(

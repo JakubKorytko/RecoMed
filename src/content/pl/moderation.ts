@@ -55,6 +55,7 @@ const moderation = {
   rejectReport: 'Odrzuć zgłoszenie',
   banAuthorAfterRemove: 'Zablokuj autora po usunięciu:',
   unBan: 'Odbanuj',
+  chooseBanDuration: 'Czas blokady:',
   banUser: 'Zbanuj użytkownika',
   unBanUser: 'Odbanuj użytkownika',
   noUsersFound: 'Nie znaleziono żadnych użytkowników.',
@@ -91,6 +92,7 @@ const moderation = {
     support_staff: 'Obsługa',
   },
   resolutionActionNames: {
+    banned: 'Zablokowano użytkownika',
     removed: 'Usunięto treść',
     rejected: 'Odrzucono zgłoszenie',
   },

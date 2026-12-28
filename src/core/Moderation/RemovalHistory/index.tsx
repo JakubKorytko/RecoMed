@@ -60,7 +60,12 @@ function RemovalHistory({
                   {content(
                     'moderation.resolutionAction',
                     report.resolutionAction
-                      ? actionNames[report.resolutionAction]
+                      ? actionNames[
+                          report.targetType === 'profile' &&
+                          report.resolutionAction === 'removed'
+                            ? 'banned'
+                            : report.resolutionAction
+                        ]
                       : content('common.notAvailable'),
                   )}
                 </Text>

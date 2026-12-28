@@ -54,6 +54,7 @@ const moderation = {
   rejectReport: 'Reject Report',
   banAuthorAfterRemove: 'Ban author after remove:',
   unBan: 'Unban',
+  chooseBanDuration: 'Ban duration:',
   banUser: 'Ban User',
   unBanUser: 'Unban User',
   noUsersFound: 'No users found.',
@@ -89,6 +90,7 @@ const moderation = {
     support_staff: 'Support staff',
   },
   resolutionActionNames: {
+    banned: 'User banned',
     removed: 'Content removed',
     rejected: 'Report rejected',
   },
