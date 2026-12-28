@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
-import ScrollView from '@components/ScrollView';
+import QueueList from '#app/Moderation/QueueList';
 import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
 import Button from '@components/Button';
@@ -84,13 +84,12 @@ function UserManagementContent({
         status={resultsStatus}
         placeholderItemStyle={{ minHeight: 160, borderRadius: 18 }}
       >
-        <ScrollView
+        <QueueList
+          isWide={isWideLayout}
           style={[
             styles.sectionList,
             isWideLayout ? styles.sectionListWide : null,
           ]}
-          showsVerticalScrollIndicator
-          nestedScrollEnabled
         >
           {users.length === 0 ? (
             <Card>
@@ -226,7 +225,7 @@ function UserManagementContent({
               </Card>
             ))
           )}
-        </ScrollView>
+        </QueueList>
       </ApiStatusView>
     </View>
   );

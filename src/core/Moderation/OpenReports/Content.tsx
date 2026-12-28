@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import FormField from '@components/FormField';
 import withAlpha from '@src/theme/withAlpha';
-import ScrollView from '@components/ScrollView';
+import QueueList from '#app/Moderation/QueueList';
 import { APIStatus } from '@api';
 import ApiStatusView from '@components/ApiStatusView';
 import Button from '@components/Button';
@@ -50,13 +50,12 @@ function OpenReportsContent({
         status={canRenderQueue ? queueStatus : APIStatus.failed}
         placeholderItemStyle={{ minHeight: 120, borderRadius: 18 }}
       >
-        <ScrollView
+        <QueueList
+          isWide={isWideLayout}
           style={[
             styles.sectionList,
             isWideLayout ? styles.sectionListWide : null,
           ]}
-          showsVerticalScrollIndicator
-          nestedScrollEnabled
         >
           {queue.length === 0 ? (
             <Card>
@@ -207,7 +206,7 @@ function OpenReportsContent({
               );
             })
           )}
-        </ScrollView>
+        </QueueList>
       </ApiStatusView>
     </>
   );
