@@ -47,7 +47,7 @@ function useSubmitReport(reportTarget: ReportTarget) {
             category: 'moderation',
           },
         });
-        actionFailed ||= banned.status !== APIStatus.success;
+        actionFailed = actionFailed || banned.status !== APIStatus.success;
       }
     }
     if (actionFailed) {
