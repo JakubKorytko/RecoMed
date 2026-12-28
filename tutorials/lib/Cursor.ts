@@ -77,12 +77,17 @@ class Cursor {
         const box = element.getBoundingClientRect();
         const bottomMargin =
           window.innerWidth < margins.phoneWidth ? margins.phone : margins.wide;
+        const inRow = box.left >= 0 && box.right <= window.innerWidth;
         const inView =
           box.top >= margins.top &&
           box.bottom <= window.innerHeight - bottomMargin;
-        if (inView) return false;
+        if (inView && inRow) return false;
 
-        element.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        element.scrollIntoView({
+          block: inView ? 'nearest' : 'center',
+          inline: inRow ? 'nearest' : 'center',
+          behavior: 'smooth',
+        });
         return true;
       },
       {
