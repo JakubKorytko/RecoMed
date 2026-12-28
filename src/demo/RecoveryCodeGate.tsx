@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Text, View, Platform } from 'react-native';
 import FormField from '@components/FormField';
 import Interactive from '@components/Interactive';
 import withAlpha from '@src/theme/withAlpha';
@@ -95,7 +95,8 @@ function RecoveryCodeGate({
         >
           <Text
             style={[styles.code, { color: colors.primary[500] }]}
-            numberOfLines={1}
+            // The web cannot shrink text to fit, so one line there would cut the code off.
+            numberOfLines={Platform.OS === 'web' ? undefined : 1}
             adjustsFontSizeToFit
           >
             {code}
