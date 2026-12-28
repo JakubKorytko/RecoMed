@@ -21,6 +21,7 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
 const FormField = ({
   label,
+  inputRef,
   required = false,
   error,
   hint,
@@ -80,6 +81,7 @@ const FormField = ({
                 FOCUS_TRANSITION,
               ]}
               placeholderTextColor={colors.neutral[500]}
+              ref={inputRef}
               value={value}
               maxLength={maxLength}
               multiline={multiline}

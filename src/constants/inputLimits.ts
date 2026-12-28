@@ -8,6 +8,7 @@ const INPUT_LIMITS = {
   reportDetails: 2000,
   caseListItem: 200,
   hospital: 200,
+  fullName: 150,
   email: 254,
   searchQuery: 200,
   resolutionReason: 2000,

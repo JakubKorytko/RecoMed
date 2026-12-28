@@ -6,7 +6,9 @@ import useUploadErrorMessage from '@src/hooks/useUploadErrorMessage';
 import type { ProfileEditActionsArgs, ProfileFieldErrors } from './types';
 import type { APITypes } from '@api';
 
-// The form validates the address itself, so the API refuses it only when it is taken.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// A well-formed address is refused when another account holds it.
 const isRejectedEmail = (error: unknown) =>
   Boolean(error && typeof error === 'object' && 'email' in error);
 
@@ -73,6 +75,8 @@ function useProfileEditActions({
     else if (name.trim().split(/\s+/).length < 2)
       errors.name = modals.enterFullName;
     if (!email.trim()) errors.email = modals.enterEmail;
+    else if (!EMAIL_PATTERN.test(email.trim()))
+      errors.email = modals.invalidEmail;
     if (!hospital.trim()) errors.hospital = modals.enterHospital;
     setErrors(errors);
     if (Object.keys(errors).length > 0) {
@@ -98,11 +102,14 @@ function useProfileEditActions({
 
     if (result.status !== APIStatus.success || !result.value) {
       setSaving(false);
+      if (isRejectedEmail(result.error)) {
+        setErrors({ email: modals.emailTaken });
+        onSaveRejected();
+        return;
+      }
       showModal({
         title: modals.profileUpdateFailed,
-        message: isRejectedEmail(result.error)
-          ? modals.emailTaken
-          : modals.profileUpdateFailedMessage,
+        message: modals.profileUpdateFailedMessage,
         icon: 'alert-circle-outline',
         iconColor: colors.error,
         buttons: [{ text: content('common.ok'), primary: true }],

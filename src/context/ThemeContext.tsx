@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { useColorScheme, Platform } from 'react-native';
 import { getColors } from '@src/theme/colors';
 import Storage from '@src/Storage';
 import values from '@src/values';
@@ -40,6 +40,14 @@ const ThemeProvider = ({ children }: ThemeProviderProps) => {
     setThemeModeState(mode);
     void Storage.setItem(Storage.keys.themeMode, mode);
   };
+
+  // The page behind the app shows around the mobile keyboard, so it follows the theme.
+  const pageColor = colors.background.primary;
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    document.documentElement.style.backgroundColor = pageColor;
+    document.body.style.backgroundColor = pageColor;
+  }, [pageColor]);
 
   // Don't render until the theme is loaded to prevent flash
   if (!isLoaded) {

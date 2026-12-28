@@ -91,6 +91,8 @@ const styles = StyleSheet.create({
     borderLeftColor: Colors.border.light,
     minWidth: 0,
     alignSelf: 'stretch',
+    // A full width plus the indent would push the thread past its parent.
+    width: 'auto',
   },
   commentHeader: {
     flexDirection: 'row',

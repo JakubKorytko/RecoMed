@@ -28,7 +28,7 @@ function PhysicianStats({ stats }: PhysicianStatsProps) {
           {stats.casesContributed}
         </Text>
         <Text style={[styles.statLabel, { color: colors.text.tertiary }]}>
-          {content('physician.cases')}
+          {content('physician.casesInvolved')}
         </Text>
       </View>
       <View

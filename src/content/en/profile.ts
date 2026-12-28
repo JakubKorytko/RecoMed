@@ -8,7 +8,7 @@ const profile = {
   about: 'About',
   years: (count: number) => `${count} years`,
   stats: {
-    cases: 'Cases',
+    cases: 'Cases involved',
     discussions: 'Discussions',
     likes: 'Likes',
     reputation: 'Reputation',
@@ -111,6 +111,7 @@ const profile = {
       profileUpdateFailed: 'Update Failed',
       profileUpdateFailedMessage:
         'We could not update your profile. Please try again.',
+      invalidEmail: 'Enter a valid email address.',
       emailTaken: 'This email address is already used by another account.',
       changePhoto: 'Change Photo',
       uploadMedicalLicense: 'Upload Medical License',

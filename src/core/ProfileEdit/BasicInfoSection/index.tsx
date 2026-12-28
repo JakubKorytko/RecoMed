@@ -21,6 +21,7 @@ function BasicInfoSection() {
         placeholder={labels.enterFullName}
         value={form.name}
         onChangeText={actions.setName}
+        maxLength={INPUT_LIMITS.fullName}
         error={ui.errors.name}
       />
       <FormField

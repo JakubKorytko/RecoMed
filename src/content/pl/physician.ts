@@ -23,6 +23,7 @@ const physician = {
   follow: 'Obserwuj',
   following: 'Obserwujesz',
   cases: 'Przypadki',
+  casesInvolved: 'Udział w przypadkach',
   discussions: 'Dyskusje',
   reputation: 'Reputacja',
   about: 'O lekarzu',

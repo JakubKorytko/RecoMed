@@ -12,7 +12,7 @@ const profile = {
     return `${count} ${word}`;
   },
   stats: {
-    cases: 'Przypadki',
+    cases: 'Udział w przypadkach',
     discussions: 'Dyskusje',
     likes: 'Polubienia',
     reputation: 'Reputacja',
@@ -115,6 +115,7 @@ const profile = {
       profileUpdateFailed: 'Aktualizacja nieudana',
       profileUpdateFailedMessage:
         'Nie udało się zaktualizować profilu. Spróbuj ponownie.',
+      invalidEmail: 'Podaj poprawny adres email.',
       emailTaken: 'Ten adres email jest już używany przez inne konto.',
       changePhoto: 'Zmień zdjęcie',
       uploadMedicalLicense: 'Prześlij licencję medyczną',

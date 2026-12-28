@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import React from 'react';
+import React, { useRef } from 'react';
 import { Text, View } from 'react-native';
 import PasswordRules from '@components/PasswordRules';
 import FormField from '@components/FormField';
@@ -10,6 +10,7 @@ import { useContent } from '@src/context/ContentContext';
 import values from '@src/values';
 import Logo from '@components/Logo';
 import styles from './styles';
+import type { TextInput } from 'react-native';
 import type { RegisterFormProps } from './types';
 
 function RegisterForm({
@@ -26,6 +27,12 @@ function RegisterForm({
   onPasswordConfirmChange,
   onSubmit,
 }: RegisterFormProps) {
+  // eslint-disable-next-line no-restricted-syntax -- The keyboard's next key moves focus imperatively
+  const emailRef = useRef<TextInput>(null);
+  // eslint-disable-next-line no-restricted-syntax -- The keyboard's next key moves focus imperatively
+  const passwordRef = useRef<TextInput>(null);
+  // eslint-disable-next-line no-restricted-syntax -- The keyboard's next key moves focus imperatively
+  const passwordConfirmRef = useRef<TextInput>(null);
   const { colors } = useTheme();
   const { content } = useContent();
 
@@ -56,10 +63,13 @@ function RegisterForm({
         autoComplete="username-new"
         textContentType="username"
         returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => emailRef.current?.focus()}
         error={fieldErrors.username}
       />
       <FormField
         label={content('common.email')}
+        inputRef={emailRef}
         value={email}
         onChangeText={onEmailChange}
         autoCapitalize="none"
@@ -67,21 +77,27 @@ function RegisterForm({
         autoComplete="email"
         textContentType="emailAddress"
         returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => passwordRef.current?.focus()}
         error={fieldErrors.email}
       />
       <FormField
         label={content('common.password')}
+        inputRef={passwordRef}
         value={password}
         onChangeText={onPasswordChange}
         secureTextEntry
         autoComplete="new-password"
         textContentType="newPassword"
         returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => passwordConfirmRef.current?.focus()}
         error={fieldErrors.password}
       />
       <PasswordRules password={password} />
       <FormField
         label={content('login.confirmPassword')}
+        inputRef={passwordConfirmRef}
         value={passwordConfirm}
         onChangeText={onPasswordConfirmChange}
         secureTextEntry

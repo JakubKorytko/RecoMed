@@ -30,7 +30,9 @@ function ProfessionalInfoSection() {
         label={labels.yearsOfExperience}
         placeholder={labels.years}
         value={form.yearsOfExperience}
-        onChangeText={actions.setYearsOfExperience}
+        onChangeText={(text) =>
+          actions.setYearsOfExperience(text.replace(/\D/g, ''))
+        }
         keyboardType="numeric"
         maxLength={2}
         containerStyle={{ width: 170 }}

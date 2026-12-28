@@ -26,7 +26,6 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.borderRadius.md,
     marginTop: Sizes.spacing.sm,
     borderWidth: 1,
-    maxHeight: 200,
     overflow: 'hidden',
   },
   specOption: {

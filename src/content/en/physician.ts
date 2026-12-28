@@ -15,6 +15,7 @@ const physician = {
   follow: 'Follow',
   following: 'Following',
   cases: 'Cases',
+  casesInvolved: 'Cases involved',
   discussions: 'Discussions',
   reputation: 'Reputation',
   about: 'About',

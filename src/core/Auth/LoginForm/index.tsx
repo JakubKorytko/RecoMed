@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import React from 'react';
+import React, { useRef } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import FormField from '@components/FormField';
 import Interactive from '@components/Interactive';
@@ -16,6 +16,7 @@ import useDevSettingsModal from '#app/Development/DevSettings/useDevSettingsModa
 import DemoButtons from '@src/demo/DemoButtons';
 import Logo from '@components/Logo';
 import styles from './styles';
+import type { TextInput } from 'react-native';
 import type { LoginFormProps } from './types';
 
 function LoginForm({
@@ -28,6 +29,8 @@ function LoginForm({
   onPasswordChange,
   onSubmit,
 }: LoginFormProps) {
+  // eslint-disable-next-line no-restricted-syntax -- The keyboard's next key moves focus imperatively
+  const passwordRef = useRef<TextInput>(null);
   const { colors } = useTheme();
   const { content } = useContent();
   const openDevSettings = useDevSettingsModal();
@@ -70,10 +73,13 @@ function LoginForm({
         autoComplete="username"
         textContentType="username"
         returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => passwordRef.current?.focus()}
         error={fieldErrors.username}
       />
       <FormField
         label={content('common.password')}
+        inputRef={passwordRef}
         value={password}
         onChangeText={onPasswordChange}
         secureTextEntry
