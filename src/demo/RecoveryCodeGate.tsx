@@ -93,7 +93,11 @@ function RecoveryCodeGate({
             },
           ]}
         >
-          <Text style={[styles.code, { color: colors.primary[500] }]}>
+          <Text
+            style={[styles.code, { color: colors.primary[500] }]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+          >
             {code}
           </Text>
         </View>
