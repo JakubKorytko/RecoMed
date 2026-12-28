@@ -15,6 +15,9 @@ internals._load = function loadWithStubs(this: unknown, request, ...rest) {
   return load.call(this, request, ...rest);
 };
 
+// Metro defines it, plain Node does not.
+Object.assign(globalThis, { __DEV__: false });
+
 require.extensions['.png'] = (module) => {
   module.exports = 0;
 };
