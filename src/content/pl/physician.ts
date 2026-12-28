@@ -14,6 +14,7 @@ const physician = {
     const word = plural(years, { one: 'rok', few: 'lata', many: 'lat' });
     return `${years} ${word} doświadczenia`;
   },
+  banReasonFromProfile: 'Ban nadany z profilu użytkownika',
   message: 'Wiadomość',
   report: 'Zgłoś',
   follow: 'Obserwuj',

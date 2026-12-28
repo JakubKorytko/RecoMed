@@ -54,6 +54,15 @@ function PhysicianProfileScreen() {
   );
   const isBlocked = blockedUsers.some((user) => user.id === Number(id));
 
+  const showActionFailed = () => {
+    showModal({
+      title: content('common.actionFailedTitle'),
+      message: content('common.actionFailedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
   const handleToggleBlock = async () => {
     if (!physician) return;
     const result = isBlocked
@@ -74,13 +83,7 @@ function PhysicianProfileScreen() {
       }
       return;
     }
-    showModal({
-      title: content('common.actionFailedTitle'),
-      message: content('common.actionFailedMessage'),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
+    showActionFailed();
   };
 
   const handleReport = () => {
@@ -138,14 +141,15 @@ function PhysicianProfileScreen() {
     }
 
     const runBan = async (duration: BanDuration) => {
-      await callAPI('user$banUser', {
+      const result = await callAPI('user$banUser', {
         params: { userId: physician.id.toString() },
         body: {
           duration,
-          reason: 'Moderation action from profile',
+          reason: content('physician.banReasonFromProfile'),
           category: 'moderation',
         },
       });
+      if (result.status !== APIStatus.success) showActionFailed();
       await refreshPhysician();
     };
 

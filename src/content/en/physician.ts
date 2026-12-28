@@ -10,6 +10,7 @@ const physician = {
     message: 'Physician not found',
   },
   yearsOfExperience: (years: number) => `${years} years of experience`,
+  banReasonFromProfile: 'Banned from the profile page',
   message: 'Message',
   report: 'Report',
   follow: 'Follow',
