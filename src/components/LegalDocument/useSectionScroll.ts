@@ -10,6 +10,8 @@ import type {
 
 const ACTIVE_OFFSET = 140;
 const SCROLL_MARGIN = 16;
+// Longer than a smooth scroll takes, so an interrupted one cannot hold the mark for good.
+const JUMP_TIMEOUT = 1500;
 
 type ScrollRef = RefObject<React.ComponentRef<typeof ScrollView> | null>;
 
@@ -19,6 +21,8 @@ type Positions = { block: number; sections: Partial<Record<string, number>> };
 function useSectionScroll(ids: string[], scrollRef: ScrollRef) {
   const [activeId, setActiveId] = useState(ids[0] ?? '');
   const [pos, setPos] = useState<Positions>({ block: 0, sections: {} });
+
+  const [jump, setJump] = useState<{ y: number; until: number } | null>(null);
 
   const sectionY = (id: string) => pos.block + (pos.sections[id] ?? 0);
 
@@ -39,15 +43,27 @@ function useSectionScroll(ids: string[], scrollRef: ScrollRef) {
   const scrollToSection = (id: string) => {
     setActiveId(id);
     const y = Math.max(0, sectionY(id) - SCROLL_MARGIN);
+    setJump({ y, until: Date.now() + JUMP_TIMEOUT });
     scrollRef.current?.scrollTo({ y, animated: true });
   };
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const y = e.nativeEvent.contentOffset.y + ACTIVE_OFFSET;
-    const current = ids.reduce(
-      (found, id) => (sectionY(id) <= y ? id : found),
-      ids[0] ?? '',
-    );
+    const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
+    const atBottom =
+      contentOffset.y + layoutMeasurement.height >= contentSize.height - 2;
+    // The clicked section stays marked while the scroll to it passes the others.
+    if (jump && Date.now() < jump.until) {
+      if (Math.abs(contentOffset.y - jump.y) < 2) setJump(null);
+      return;
+    }
+    const y = contentOffset.y + ACTIVE_OFFSET;
+    // The last sections are too short to ever reach the top of the view.
+    const current = atBottom
+      ? (ids.at(-1) ?? '')
+      : ids.reduce(
+          (found, id) => (sectionY(id) <= y ? id : found),
+          ids[0] ?? '',
+        );
     if (current !== activeId) setActiveId(current);
   };
 
