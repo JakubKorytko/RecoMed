@@ -1,3 +1,5 @@
+// A clean checkout has no expo-env.d.ts, which would otherwise bring in the web style types.
+/// <reference types="expo/types" />
 declare global {
   namespace NodeJS {
     interface ProcessEnv {
