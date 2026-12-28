@@ -44,10 +44,8 @@ function ChatComposer({
   const { isWide } = useResponsiveLayout();
   const { currentUser } = useDataBank();
   const [focused, setFocused] = useState(false);
-  const { inputRef, markSent, changeText } = useStaleCorrectionGuard(
-    message,
-    onChangeMessage,
-  );
+  const { inputRef, markSent, changeText } =
+    useStaleCorrectionGuard(onChangeMessage);
 
   const buildTempMessage = () => {
     if (isSendDisabled || !currentUser) return;
