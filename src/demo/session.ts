@@ -100,6 +100,7 @@ const errorKeys = {
   demo_recovery_wrong: 'demo.recoveryWrong',
   demo_sandbox_missing: 'demo.sessionMissing',
   demo_too_many_attempts: 'demo.tooManyAttempts',
+  ip_banned: 'demo.tooManyAttempts',
 } as const;
 
 type ErrorKey = (typeof errorKeys)[keyof typeof errorKeys];

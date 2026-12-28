@@ -33,7 +33,7 @@ const demo = {
   setPassword: 'Set new password',
   full: 'The demo is full, try again later.',
   rateLimited: 'Too many new demo sessions, try again later.',
-  recoveryWrong: 'The username or the recovery answer is wrong.',
+  recoveryWrong: 'The username, recovery code or answer is wrong.',
   sessionMissing: 'The demo session expired. Enter the demo again.',
   tooManyAttempts: 'Too many attempts, try again later.',
 };

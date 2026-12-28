@@ -33,8 +33,7 @@ const demo = {
   setPassword: 'Ustaw nowe hasło',
   full: 'Za dużo osób korzysta teraz z demo. Spróbuj za chwilę.',
   rateLimited: 'Za dużo nowych sesji z Twojego adresu. Spróbuj później.',
-  recoveryWrong:
-    'Zła nazwa użytkownika, kod odzyskiwania albo odpowiedź na pytanie.',
+  recoveryWrong: 'Nazwa użytkownika, kod odzyskiwania lub odpowiedź są błędne.',
   sessionMissing: 'Sesja demo wygasła. Zacznij od nowa na ekranie logowania.',
   tooManyAttempts: 'Za dużo prób. Spróbuj ponownie później.',
 };
