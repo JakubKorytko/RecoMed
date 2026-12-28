@@ -21,6 +21,7 @@ import INPUT_LIMITS from '@src/constants/inputLimits';
 import styles from './styles';
 import buildAttachmentBody from './buildAttachmentBody';
 import useSendErrorModal from './useSendErrorModal';
+import useStaleCorrectionGuard from './useStaleCorrectionGuard';
 import type { ChatComposerProps, SendMessageObject } from './types';
 import type { APITypes } from '@api';
 
@@ -43,6 +44,10 @@ function ChatComposer({
   const { isWide } = useResponsiveLayout();
   const { currentUser } = useDataBank();
   const [focused, setFocused] = useState(false);
+  const { inputRef, markSent, changeText } = useStaleCorrectionGuard(
+    message,
+    onChangeMessage,
+  );
 
   const buildTempMessage = () => {
     if (isSendDisabled || !currentUser) return;
@@ -143,6 +148,7 @@ function ChatComposer({
   const onPress = () => {
     const tempMessage = buildTempMessage();
     if (!tempMessage) return;
+    markSent();
     void onSend(tempMessage, sendMessage);
   };
 
@@ -195,7 +201,8 @@ function ChatComposer({
           }
           placeholderTextColor={colors.text.tertiary}
           value={message}
-          onChangeText={onChangeMessage}
+          ref={inputRef}
+          onChangeText={changeText}
           onKeyPress={(event) => {
             submitOnEnter(event, () => {
               if (!isSendDisabled) onPress();
