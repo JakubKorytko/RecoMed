@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { specialtyLabel } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import Interactive from '@components/Interactive';
 import { transformTransition } from '@src/theme/animations';
 import Avatar from '@components/Avatar';
@@ -14,6 +14,7 @@ import type { PhysicianCardProps } from './types';
 const ARROW_SHIFT = transformTransition(150);
 
 function PhysicianCard({ physician, onPress, style }: PhysicianCardProps) {
+  const { specialtyLabel } = useSpecialty();
   const { colors } = useTheme();
 
   return (

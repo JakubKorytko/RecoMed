@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
+import useSpecialty from '@src/utils/useSpecialty';
 import { useContent } from '@src/context/ContentContext';
 import { useAPI } from '@api';
 import { FILTER_KEYS } from '#app/PhysiciansAll/options';
@@ -23,6 +24,7 @@ function PhysiciansAllProvider({ children }: PhysiciansAllProviderProps) {
   } = useAPI('user$getAllPhysicians', {
     placeholder: [],
   });
+  const { specialtyLabel } = useSpecialty();
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<FilterKey>('all');
@@ -43,7 +45,10 @@ function PhysiciansAllProvider({ children }: PhysiciansAllProviderProps) {
       return (
         physician.name.toLowerCase().includes(normalizedQuery) ||
         physician.hospital.toLowerCase().includes(normalizedQuery) ||
-        physician.specialization.toLowerCase().includes(normalizedQuery)
+        physician.specialization.toLowerCase().includes(normalizedQuery) ||
+        specialtyLabel(physician.specialization)
+          .toLowerCase()
+          .includes(normalizedQuery)
       );
     })
     .sort((a, b) => {

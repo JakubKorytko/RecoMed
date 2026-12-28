@@ -8,7 +8,7 @@ import {
   TouchableWithoutFeedback,
   View,
 } from 'react-native';
-import { specialtyLine } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import ScrollView from '@components/ScrollView';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
@@ -23,6 +23,7 @@ function NewMessageModal({
   onClose,
   onSelectPhysician,
 }: NewMessageModalProps) {
+  const { specialtyLabel, specialtyLine } = useSpecialty();
   const { colors } = useTheme();
   const { content } = useContent();
   const { currentUser } = useDataBank();
@@ -35,6 +36,7 @@ function NewMessageModal({
     return (
       p.name.toLowerCase().includes(query) ||
       p.specialization.toLowerCase().includes(query) ||
+      specialtyLabel(p.specialization).toLowerCase().includes(query) ||
       p.hospital.toLowerCase().includes(query)
     );
   });

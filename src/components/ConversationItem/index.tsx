@@ -2,7 +2,8 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Animated, { BounceIn } from 'react-native-reanimated';
 import { useTheme } from '@src/context/ThemeContext';
-import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
+import { formatDateAndTime } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import Avatar from '@components/Avatar';
 import { useDataBank } from '@src/context/DataBankContext';
 import { useContent } from '@src/context/ContentContext';
@@ -16,6 +17,7 @@ const ConversationItem = ({
   onPress,
   isActive,
 }: ConversationItemProps) => {
+  const { specialtyLine } = useSpecialty();
   const { colors } = useTheme();
   const { currentUser } = useDataBank();
   const { locale, content } = useContent();

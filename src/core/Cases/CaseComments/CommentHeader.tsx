@@ -4,7 +4,8 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import Animated, { BounceIn } from 'react-native-reanimated';
 import Avatar from '@components/Avatar';
 import { useAppRouter } from '@navigation';
-import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
+import { formatDateAndTime } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
@@ -18,6 +19,7 @@ type CommentHeaderProps = {
 };
 
 function CommentHeader({ comment, caseAuthorId }: CommentHeaderProps) {
+  const { specialtyLine } = useSpecialty();
   const { colors } = useTheme();
   const { content, locale } = useContent();
   const router = useAppRouter();

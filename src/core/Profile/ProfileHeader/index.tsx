@@ -5,6 +5,7 @@ import Animated, { ZoomIn } from 'react-native-reanimated';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
+import useSpecialty from '@src/utils/useSpecialty';
 import withAlpha from '@src/theme/withAlpha';
 import Interactive from '@components/Interactive';
 import { scalePulse, transformTransition } from '@src/theme/animations';
@@ -27,6 +28,7 @@ function ProfileHeader({
 }: ProfileHeaderProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  const { specialtyLabel } = useSpecialty();
 
   const specColor =
     colors.specializations[currentUser.specialization] || colors.primary[500];
@@ -100,10 +102,7 @@ function ProfileHeader({
           style={[styles.specializationDot, { backgroundColor: specColor }]}
         />
         <Text style={[styles.specializationText, { color: specColor }]}>
-          {String(currentUser.specialization) === 'none'
-            ? ''
-            : currentUser.specialization.charAt(0).toUpperCase() +
-              currentUser.specialization.slice(1)}
+          {specialtyLabel(currentUser.specialization)}
         </Text>
         <Text style={[styles.experienceText, { color: colors.text.tertiary }]}>
           {content('profile.years', currentUser.yearsOfExperience)}

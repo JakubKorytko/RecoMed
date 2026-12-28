@@ -5,7 +5,7 @@ import Interactive from '@components/Interactive';
 import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
-import { specialtyLine } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import { useTheme } from '@src/context/ThemeContext';
 import { useHeaderTopPadding } from '@src/utils/useComposerBottomPadding';
 import META_SEPARATOR from '@src/constants/separators';
@@ -19,6 +19,7 @@ function ChatHeader({
   onReportProfile,
   onMoreOptions,
 }: ChatHeaderProps) {
+  const { specialtyLine } = useSpecialty();
   const router = useAppRouter();
   const headerTopPadding = useHeaderTopPadding();
   const { colors } = useTheme();

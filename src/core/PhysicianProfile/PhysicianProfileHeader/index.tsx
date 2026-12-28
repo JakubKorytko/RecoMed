@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import { Text, View } from 'react-native';
-import { specialtyLabel } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import Interactive from '@components/Interactive';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
@@ -27,6 +27,7 @@ function PhysicianProfileHeader({
   onBlockToggle,
   onFollow,
 }: PhysicianProfileHeaderProps) {
+  const { specialtyLabel } = useSpecialty();
   const { colors } = useTheme();
   const { content } = useContent();
   const { isWide } = useResponsiveLayout();

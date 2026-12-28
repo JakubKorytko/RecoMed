@@ -5,7 +5,8 @@ import Animated, { BounceIn } from 'react-native-reanimated';
 import { useAppRouter } from '@navigation';
 import openTagSearch from '@src/utils/openTagSearch';
 import { useTheme } from '@src/context/ThemeContext';
-import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
+import { formatDateAndTime } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import { useContent } from '@src/context/ContentContext';
@@ -19,6 +20,7 @@ import { getCategoryColors } from './helpers';
 import type { DiscussionCardProps } from './types';
 
 const DiscussionCard = ({ discussion, onPress }: DiscussionCardProps) => {
+  const { specialtyLine } = useSpecialty();
   const { colors } = useTheme();
   const router = useAppRouter();
   const { contentGroup, locale } = useContent();

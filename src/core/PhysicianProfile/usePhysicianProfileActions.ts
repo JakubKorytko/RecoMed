@@ -1,5 +1,5 @@
 import { Share } from 'react-native';
-import { specialtyLabel } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import { useAppRouter } from '@navigation';
 import { useContent } from '@src/context/ContentContext';
 import { useModal } from '@src/context/ModalContext';
@@ -24,6 +24,7 @@ function usePhysicianProfileActions({
   onToggleBlock,
   onReport,
 }: UsePhysicianProfileActionsParams) {
+  const { specialtyLabel } = useSpecialty();
   const router = useAppRouter();
   const { colors } = useTheme();
   const { showModal } = useModal();

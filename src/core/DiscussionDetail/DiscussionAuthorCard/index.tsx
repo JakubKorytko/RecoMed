@@ -8,7 +8,8 @@ import Interactive from '@components/Interactive';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { transformTransition } from '@src/theme/animations';
-import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
+import { formatDateAndTime } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import styles from './styles';
 import type { DiscussionAuthorCardProps } from './types';
 
@@ -18,6 +19,7 @@ function DiscussionAuthorCard({
   author,
   createdAt,
 }: DiscussionAuthorCardProps) {
+  const { specialtyLine } = useSpecialty();
   const router = useAppRouter();
   const { colors } = useTheme();
   const { content, locale } = useContent();

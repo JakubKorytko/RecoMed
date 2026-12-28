@@ -3,7 +3,7 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { specialtyLabel } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import withAlpha from '@src/theme/withAlpha';
@@ -19,6 +19,7 @@ function PhysicianCardCompact({
   physician: APITypes.User.UserListItem;
   onPress: () => void;
 }) {
+  const { specialtyLabel } = useSpecialty();
   const { colors } = useTheme();
   const specColor =
     colors.specializations[physician.specialization] || colors.primary[500];
@@ -73,6 +74,7 @@ function PhysicianCardFull({
   stats?: APITypes.User.UserStats;
   onPress: () => void;
 }) {
+  const { specialtyLabel } = useSpecialty();
   const { colors } = useTheme();
   const { content } = useContent();
   const specColor =

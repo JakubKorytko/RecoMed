@@ -1,6 +1,6 @@
 import React from 'react';
 import { Text, View } from 'react-native';
-import { specialtyLine } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
@@ -8,6 +8,7 @@ import styles from './styles';
 import type { ChatEmptyStateProps } from './types';
 
 function ChatEmptyState({ otherUser }: ChatEmptyStateProps) {
+  const { specialtyLine } = useSpecialty();
   const { colors } = useTheme();
   const { content } = useContent();
 

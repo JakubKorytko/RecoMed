@@ -6,7 +6,7 @@ import Avatar from '@components/Avatar';
 import Interactive from '@components/Interactive';
 import ScrollView from '@components/ScrollView';
 import SearchBar from '@components/SearchBar';
-import { specialtyLabel } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useAPI } from '@api';
@@ -22,6 +22,7 @@ function PhysicianPicker({
   onConfirm,
   onClose,
 }: PhysicianPickerProps) {
+  const { specialtyLabel } = useSpecialty();
   const { colors } = useTheme();
   const { content } = useContent();
   const [query, setQuery] = useState('');
@@ -32,9 +33,12 @@ function PhysicianPicker({
   const physicians = (value ?? []).filter(
     (physician) =>
       !excludedIds.includes(physician.id) &&
-      [physician.name, physician.specialization, physician.hospital].some(
-        (text) => text.toLowerCase().includes(needle),
-      ),
+      [
+        physician.name,
+        physician.specialization,
+        specialtyLabel(physician.specialization),
+        physician.hospital,
+      ].some((text) => text.toLowerCase().includes(needle)),
   );
 
   const toggle = (id: number) => {

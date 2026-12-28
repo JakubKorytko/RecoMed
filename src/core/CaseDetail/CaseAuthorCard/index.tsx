@@ -6,7 +6,8 @@ import { useAppRouter } from '@navigation';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
+import { formatDateAndTime } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import Interactive from '@components/Interactive';
 import { transformTransition } from '@src/theme/animations';
 import styles from './styles';
@@ -15,6 +16,7 @@ import type { CaseAuthorCardProps } from './types';
 const ARROW_SHIFT = transformTransition(150);
 
 function CaseAuthorCard({ author, createdAt }: CaseAuthorCardProps) {
+  const { specialtyLine } = useSpecialty();
   const router = useAppRouter();
   const { colors } = useTheme();
   const { content, locale } = useContent();

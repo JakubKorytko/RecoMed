@@ -6,7 +6,8 @@ import Avatar from '@components/Avatar';
 import Card from '@components/Card';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { formatDateAndTime, specialtyLine } from '@src/utils/formatters';
+import { formatDateAndTime } from '@src/utils/formatters';
+import useSpecialty from '@src/utils/useSpecialty';
 import META_SEPARATOR from '@src/constants/separators';
 import { APIStatus, callAPI } from '@api';
 import RevisionHistoryModal from '@components/RevisionHistoryModal';
@@ -32,6 +33,7 @@ function ReplyItem({
   onReplyChanged?: () => Promise<void>;
   discussionId: number;
 }) {
+  const { specialtyLine } = useSpecialty();
   const router = useAppRouter();
   const { colors } = useTheme();
   const { content, locale } = useContent();
