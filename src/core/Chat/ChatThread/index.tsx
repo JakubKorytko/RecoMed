@@ -159,7 +159,13 @@ function ChatThread({ conversationId, onBack, embedded }: ChatThreadProps) {
   useFitToKeyboard();
 
   if (!otherUser) {
-    return <ChatBlockingView loading={blockingLoading} handleBack={onBack} />;
+    return (
+      <ChatBlockingView
+        loading={blockingLoading}
+        handleBack={onBack}
+        embedded={embedded}
+      />
+    );
   }
 
   return (

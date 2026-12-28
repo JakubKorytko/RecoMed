@@ -4,6 +4,8 @@ import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
   attachmentPreview: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     paddingHorizontal: Sizes.spacing.md,
     paddingTop: Sizes.spacing.sm,
     borderTopWidth: 1,
@@ -13,7 +15,6 @@ const styles = StyleSheet.create({
   attachmentChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    alignSelf: 'flex-start',
     gap: Sizes.spacing.xs,
     paddingHorizontal: Sizes.spacing.sm,
     paddingVertical: Sizes.spacing.xs,

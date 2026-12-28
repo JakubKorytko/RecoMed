@@ -11,6 +11,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  backdrop: {
+    cursor: 'auto',
+  },
   close: {
     position: 'absolute',
     top: 50,

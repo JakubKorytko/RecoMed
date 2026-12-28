@@ -1,6 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Image, Modal, Text, TouchableOpacity, View } from 'react-native';
+import {
+  Image,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { useContent } from '@src/context/ContentContext';
 import downloadFile from '@src/utils/downloadFile';
 import styles from './styles';
@@ -17,6 +25,12 @@ function ImageViewerModal({ image, onClose }: ImageViewerModalProps) {
       onRequestClose={onClose}
     >
       <View style={styles.container}>
+        <Pressable
+          style={[StyleSheet.absoluteFill, styles.backdrop]}
+          onPress={onClose}
+          accessible={false}
+          tabIndex={-1}
+        />
         <TouchableOpacity
           style={styles.close}
           onPress={onClose}
@@ -34,11 +48,13 @@ function ImageViewerModal({ image, onClose }: ImageViewerModalProps) {
             >
               <Ionicons name="download-outline" size={28} color="#FFFFFF" />
             </TouchableOpacity>
-            <Image
-              source={{ uri: image.url }}
-              style={styles.image}
-              resizeMode="contain"
-            />
+            <View pointerEvents="none">
+              <Image
+                source={{ uri: image.url }}
+                style={styles.image}
+                resizeMode="contain"
+              />
+            </View>
             <View style={styles.info}>
               <Text style={styles.type}>{image.title}</Text>
               <Text style={styles.description}>{image.description}</Text>

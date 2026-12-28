@@ -15,6 +15,7 @@ function NoInteractionsBanner() {
       title={content('interactionChecker.noInteractionsFound.title')}
       message={content('interactionChecker.noInteractionsFound.message')}
       icon="checkmark-circle"
+      containerStyle={styles.noInteractions}
     />
   );
 }

@@ -29,6 +29,8 @@ const styles = StyleSheet.create({
     paddingVertical: Sizes.spacing.sm,
     borderRadius: Sizes.borderRadius.lg,
     maxWidth: '100%',
+    // Only a long press does anything, so a click must not be offered.
+    cursor: 'auto',
   },
   ownMessageBubble: {
     borderWidth: 1,

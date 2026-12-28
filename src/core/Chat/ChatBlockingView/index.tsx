@@ -10,9 +10,17 @@ import Sizes from '@src/theme/sizes';
 import styles from './styles';
 import type { ChatBlockingViewProps } from './types';
 
-function ChatBlockingView({ loading, handleBack }: ChatBlockingViewProps) {
+function ChatBlockingView({
+  loading,
+  handleBack,
+  embedded,
+}: ChatBlockingViewProps) {
   const { colors } = useTheme();
   const { content } = useContent();
+  // An embedded thread sits under the screen header, which has the bell already.
+  const header = embedded ? null : (
+    <Header title={content('chat.title')} showBack onBack={handleBack} />
+  );
 
   if (!loading) {
     return (
@@ -22,7 +30,7 @@ function ChatBlockingView({ loading, handleBack }: ChatBlockingViewProps) {
           { backgroundColor: colors.background.primary },
         ]}
       >
-        <Header title={content('chat.title')} showBack onBack={handleBack} />
+        {header}
         <View style={styles.errorContainer}>
           <Ionicons
             name="alert-circle-outline"
@@ -41,7 +49,7 @@ function ChatBlockingView({ loading, handleBack }: ChatBlockingViewProps) {
     <View
       style={[styles.container, { backgroundColor: colors.background.primary }]}
     >
-      <Header title={content('chat.title')} showBack onBack={handleBack} />
+      {header}
       <ApiStatusView
         status={APIStatus.loading}
         placeholderItemStyle={{ minHeight: 54, borderRadius: 14, width: 110 }}

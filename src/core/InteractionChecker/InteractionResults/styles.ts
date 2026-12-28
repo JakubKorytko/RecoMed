@@ -6,6 +6,9 @@ const styles = StyleSheet.create({
   section: {
     marginBottom: Sizes.spacing.lg,
   },
+  noInteractions: {
+    marginBottom: Sizes.spacing.sm,
+  },
   summaryCard: {
     marginBottom: Sizes.spacing.md,
   },

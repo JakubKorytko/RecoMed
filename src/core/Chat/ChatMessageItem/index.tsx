@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { Pressable, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
@@ -76,10 +76,11 @@ function ChatMessageItem({
     </View>
   ) : null;
 
+  // A hoverable parent would lose the hover to the menu button inside it.
   const messageNode = (
-    <Pressable
-      onHoverIn={() => setHovered(true)}
-      onHoverOut={() => setHovered(false)}
+    <View
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
       style={[
         styles.messageContainer,
         isOwn ? styles.ownMessageContainer : styles.otherMessageContainer,
@@ -156,7 +157,7 @@ function ChatMessageItem({
           />
         </Interactive>
       ) : null}
-    </Pressable>
+    </View>
   );
   const animatedMessageNode = animateIn ? (
     <Animated.View style={isOwn ? BUBBLE_IN_OWN : BUBBLE_IN_OTHER}>

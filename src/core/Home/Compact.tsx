@@ -1,5 +1,5 @@
 import React from 'react';
-import { RefreshControl } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 import GetAppBanner from '@src/demo/GetAppBanner';
 import ScrollView from '@components/ScrollView';
 import ApiStatusView from '@components/ApiStatusView';
@@ -11,6 +11,7 @@ import WelcomeBanner from '#app/Home/WelcomeBanner';
 import QuickStats from '#app/Home/QuickStats';
 import QuickActions from '#app/Home/QuickActions';
 import GetStartedCard from '#app/Home/GetStartedCard';
+import InteractionCheckerCard from '#app/DrugLookup/InteractionCheckerCard';
 import styles from './styles';
 import type { HomeData } from './types';
 
@@ -97,6 +98,12 @@ function HomeCompact({ refresh, feed, stats, user, actions }: HomeData) {
             }}
           />
         )}
+
+        {user.session ? (
+          <View style={styles.interactionPromoWrap}>
+            <InteractionCheckerCard style={styles.interactionPromoCard} />
+          </View>
+        ) : null}
 
         <GetStartedCard />
 
