@@ -24,7 +24,11 @@ const values = {
   },
   apiUrl: resolveApiUrl(),
   repositoryUrl: 'https://github.com/JakubKorytko/RecoMed',
-  env: process.env.EXPO_PUBLIC_ENV || process.env.ENV || 'development',
+  env:
+    process.env.EXPO_PUBLIC_ENV ||
+    process.env.ENV ||
+    // A release build made without the variable is not a development one.
+    (__DEV__ ? 'development' : 'production'),
   teamMembers: [
     { name: 'Jakub Korytko', role: 'Application developer', avatar: null },
     {
