@@ -1,3 +1,5 @@
+import type React from 'react';
+import type { View } from 'react-native';
 import type { APITypes } from '@api';
 
 type DraftCard = {
@@ -16,7 +18,7 @@ type RecommendationsManagerProps = {
   clearDraftEditor: () => void;
   notifyFailure: (message: string) => void;
   reviewEvents: APITypes.Cases.RecommendationReviewEvent[];
-  setDraftCardY: (y: number) => void;
+  draftCardRef: React.RefObject<View | null>;
 };
 
 export type { DraftCard, RecommendationsManagerProps };

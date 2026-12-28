@@ -1,5 +1,5 @@
 import React from 'react';
-import ScrollView from '@components/ScrollView';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import StickyKeyboardFooter from '@components/StickyKeyboardFooter';
 import ApiStatusView from '@components/ApiStatusView';
 import ReplyInput from '#app/DiscussionDetail/ReplyInput';
@@ -21,7 +21,8 @@ function DiscussionDetailCompact({
 }: DiscussionDetailScreenData) {
   return (
     <>
-      <ScrollView
+      <KeyboardAwareScrollView
+        bottomOffset={96}
         ref={setScrollView}
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
@@ -47,7 +48,7 @@ function DiscussionDetailCompact({
             ) : null}
           </ApiStatusView>
         </DiscussionReplyScrollProvider>
-      </ScrollView>
+      </KeyboardAwareScrollView>
 
       {bodyProps ? (
         <StickyKeyboardFooter>

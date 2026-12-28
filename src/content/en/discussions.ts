@@ -71,8 +71,7 @@ const discussions = {
       'Could not post discussion. Please check your connection and try again.',
     titleLabel: 'Title',
     titleHint: 'Write a clear, specific question or topic',
-    titlePlaceholder:
-      'e.g., Best practices for managing drug interactions in elderly patients',
+    titlePlaceholder: 'e.g., Drug interactions in the elderly',
     discussionContent: 'Discussion Content',
     contentHint:
       'Provide context, share your experience, or ask specific questions',

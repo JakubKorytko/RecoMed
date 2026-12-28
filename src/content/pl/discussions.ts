@@ -71,8 +71,7 @@ const discussions = {
       'Nie można opublikować dyskusji. Sprawdź połączenie i spróbuj ponownie.',
     titleLabel: 'Tytuł',
     titleHint: 'Napisz jasne, konkretne pytanie lub temat',
-    titlePlaceholder:
-      'np. Najlepsze praktyki w zarządzaniu interakcjami leków u pacjentów w podeszłym wieku',
+    titlePlaceholder: 'np. Interakcje leków u seniorów',
     discussionContent: 'Treść dyskusji',
     contentHint:
       'Podaj kontekst, podziel się doświadczeniem lub zadaj konkretne pytania',

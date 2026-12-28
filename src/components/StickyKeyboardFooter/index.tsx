@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Platform, View } from 'react-native';
 import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import useKeyboardStickyOffset from '@src/utils/useKeyboardStickyOffset';
@@ -17,6 +17,7 @@ function StickyKeyboardFooter({
   ...viewProps
 }: StickyKeyboardFooterProps) {
   const offset = useKeyboardStickyOffset({ aboveTabBar });
+  const [focused, setFocused] = useState(false);
 
   if (Platform.OS === 'web') {
     return (
@@ -29,11 +30,14 @@ function StickyKeyboardFooter({
   return (
     <KeyboardStickyView
       offset={offset}
-      enabled={enabled}
+      enabled={enabled && focused}
       style={style}
       {...viewProps}
     >
-      {children}
+      {/* Riding up for an input elsewhere on the screen would cover it. */}
+      <View onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
+        {children}
+      </View>
     </KeyboardStickyView>
   );
 }

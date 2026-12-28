@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
 import { useAppRouter } from '@navigation';
@@ -49,7 +49,10 @@ function RecommendationsScreen() {
     mode: 'create',
   });
 
-  const [draftCardY, setDraftCardY] = useState(0);
+  /* eslint-disable no-restricted-syntax -- Native views measured when an override starts */
+  const draftCardRef = useRef<View>(null);
+  const contentRef = useRef<View>(null);
+  /* eslint-enable no-restricted-syntax */
   const [isGenerating, setIsGenerating] = useState(false);
   const canManage = isRecommendationManager({
     role: currentUser?.role,
@@ -107,9 +110,11 @@ function RecommendationsScreen() {
       rationale: draft.rationale,
     });
 
-    scrollRef.current?.scrollTo({
-      y: Math.max(draftCardY - Sizes.spacing.lg, 0),
-      animated: true,
+    draftCardRef.current?.measureLayout(contentRef.current!, (_x, y) => {
+      scrollRef.current?.scrollTo({
+        y: Math.max(y - Sizes.spacing.lg, 0),
+        animated: true,
+      });
     });
   };
 
@@ -136,7 +141,7 @@ function RecommendationsScreen() {
         rightActions={headerActions}
       />
       <ScrollView ref={scrollRef} contentContainerStyle={styles.content}>
-        <View style={styles.contentInner}>
+        <View ref={contentRef} style={styles.contentInner}>
           <ApiStatusView
             status={recommendationsStatus}
             placeholderItemStyle={{ minHeight: 360, borderRadius: 18 }}
@@ -179,7 +184,7 @@ function RecommendationsScreen() {
                     clearDraftEditor={clearDraftEditor}
                     notifyFailure={notifyFailure}
                     reviewEvents={reviewEvents}
-                    setDraftCardY={setDraftCardY}
+                    draftCardRef={draftCardRef}
                   />
                 ) : (
                   <View

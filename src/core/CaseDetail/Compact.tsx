@@ -1,5 +1,5 @@
 import React from 'react';
-import ScrollView from '@components/ScrollView';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import StickyKeyboardFooter from '@components/StickyKeyboardFooter';
 import ApiStatusView from '@components/ApiStatusView';
 import CommentInput from '#app/Cases/CaseComments/CommentInput';
@@ -21,7 +21,8 @@ function CaseDetailCompact({
 }: CaseDetailScreenData) {
   return (
     <>
-      <ScrollView
+      <KeyboardAwareScrollView
+        bottomOffset={96}
         ref={setScrollView}
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
@@ -57,7 +58,7 @@ function CaseDetailCompact({
             ) : null}
           </ApiStatusView>
         </CaseCommentScrollProvider>
-      </ScrollView>
+      </KeyboardAwareScrollView>
 
       {caseViewProps ? (
         <StickyKeyboardFooter>

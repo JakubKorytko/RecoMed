@@ -20,7 +20,7 @@ function RecommendationsManager({
   clearDraftEditor,
   notifyFailure,
   reviewEvents,
-  setDraftCardY,
+  draftCardRef,
 }: RecommendationsManagerProps) {
   const { colors } = useTheme();
   const { content, locale } = useContent();
@@ -101,7 +101,7 @@ function RecommendationsManager({
             borderColor: colors.border.default,
           },
         ]}
-        onLayout={(event) => setDraftCardY(event.nativeEvent.layout.y)}
+        ref={draftCardRef}
       >
         <Text style={[styles.sectionTitle, { color: colors.text.tertiary }]}>
           {draftCard.mode === 'override'
@@ -138,6 +138,7 @@ function RecommendationsManager({
             }}
             variant="primary"
             size="md"
+            disabled={!draftCard.text.trim()}
           />
           {draftCard.mode === 'override' ? (
             <Button
