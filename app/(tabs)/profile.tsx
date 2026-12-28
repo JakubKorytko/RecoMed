@@ -6,7 +6,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import Colors from '@src/theme/colors';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import { useDataBank } from '@src/context/DataBankContext';
-import { useAPI, useRevalidateOnFocus, callAPI, APIStatus } from '@api';
+import { useAPI, useRevalidateOnFocus, callAPI } from '@api';
 import { useContent } from '@src/context/ContentContext';
 import ProfileWide from '#app/Profile/Wide';
 import ProfileCompact from '#app/Profile/Compact';
@@ -76,11 +76,8 @@ function ProfileScreen() {
   };
 
   const safeUser = profileUser ?? null;
-  const userStatus =
-    profileUserStatus === APIStatus.loading ||
-    profileUserStatus === APIStatus.idle
-      ? profileUserStatus
-      : currentUserStatus;
+  // With a cached session the profile request is the one that can fail.
+  const userStatus = currentUser ? profileUserStatus : currentUserStatus;
 
   const profileData: ProfileScreenData = {
     account: {
@@ -90,6 +87,7 @@ function ProfileScreen() {
       statsStatus,
       onRetry: () => {
         void refreshCurrentUser();
+        void revalidateProfileUser();
         void revalidateStats();
       },
       onRetryStats: () => {
