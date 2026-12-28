@@ -28,6 +28,7 @@
     "decode-uri-component": "file:./shims/decode-uri-component",
     "decode-uri-component-esm": "npm:decode-uri-component@0.5.1",
     "expo": "^57.0.11",
+    "expo-build-properties": "~57.0.24",
     "expo-constants": "^57.0.9",
     "expo-document-picker": "~57.0.3",
     "expo-file-system": "~57.0.7",

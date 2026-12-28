@@ -14,7 +14,6 @@
     "android": {
       "package": "com.jakub.recomed",
       "softwareKeyboardLayoutMode": "resize",
-      "usesCleartextTraffic": true,
       "adaptiveIcon": {
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -29,6 +28,13 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-build-properties",
+        {
+          "ios": { "enableSceneSupport": true },
+          "android": { "usesCleartextTraffic": true }
+        }
+      ],
       [
         "expo-splash-screen",
         {
