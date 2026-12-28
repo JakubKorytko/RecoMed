@@ -69,7 +69,7 @@ const cases = {
   patientInformation: 'Patient Information',
   age: 'Age',
   gender: 'Gender',
-  years: 'years',
+  years: (count: number) => (count === 1 ? 'year' : 'years'),
   presentingSymptoms: 'Presenting Symptoms',
   caseDescription: 'Case Description',
   currentMedications: 'Current Medications',

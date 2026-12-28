@@ -2,7 +2,7 @@ import { useFonts } from 'expo-font';
 import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaView, SafeAreaProvider } from 'react-native-safe-area-context';
 import { StrictMode, useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -25,6 +25,7 @@ import NotificationListener from '#app/Notifications/NotificationListener';
 import DevSettingsBanner from '@components/DevSettingsBanner';
 import values from '@src/values';
 import DemoNotice from '@src/demo/DemoNotice';
+import RecoveryCodeScreen from '@src/demo/RecoveryCodeScreen';
 import {
   isDemo,
   isPasswordResetEnabled,
@@ -48,9 +49,11 @@ function RootLayoutContent() {
     pathname === '/auth/login' ||
     (isRegistrationEnabled() && pathname === '/auth/register') ||
     (isPasswordResetEnabled() && pathname === '/auth/reset-password');
-  // Every tab leads back to the recovery code gate, and remounting it voids the code on screen.
+  // An overlay, because a redirect while the tabs mount crashes Android.
+  const needsRecoveryCode =
+    isAuthenticated && !isAuthScreen && currentUser.needsRecoveryCode === true;
   const showPersistentNav =
-    isAuthenticated && !isAuthScreen && pathname !== '/auth/recovery-code';
+    isAuthenticated && !isAuthScreen && !needsRecoveryCode;
 
   const rootStack = (
     <Stack
@@ -116,10 +119,6 @@ function RootLayoutContent() {
         options={{ presentation: 'card', animation: 'slide_from_right' }}
       />
       <Stack.Screen
-        name="auth/recovery-code"
-        options={{ presentation: 'card', animation: 'slide_from_right' }}
-      />
-      <Stack.Screen
         name="settings/edit-profile"
         options={{ presentation: 'card', animation: 'slide_from_right' }}
       />
@@ -180,6 +179,11 @@ function RootLayoutContent() {
       <AuthenticatedShell showPersistentNav={showPersistentNav}>
         {rootStack}
       </AuthenticatedShell>
+      {needsRecoveryCode ? (
+        <View style={StyleSheet.absoluteFill}>
+          <RecoveryCodeScreen />
+        </View>
+      ) : null}
     </SafeAreaView>
   );
 }

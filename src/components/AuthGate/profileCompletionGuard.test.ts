@@ -32,3 +32,14 @@ it('does not redirect on auth routes', () => {
     }),
   ).toBe(null);
 });
+
+it('holds the profile redirect while the recovery code gate is up', () => {
+  expect(
+    getProfileCompletionRedirect({
+      pathname: '/(tabs)',
+      isAuthRoute: false,
+      isProfileComplete: false,
+      needsRecoveryCode: true,
+    }),
+  ).toBe(null);
+});

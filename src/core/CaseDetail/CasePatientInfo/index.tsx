@@ -31,7 +31,7 @@ function CasePatientInfo({ age, gender }: CasePatientInfoProps) {
             {content('cases.age')}
           </Text>
           <Text style={[styles.value, { color: colors.text.primary }]}>
-            {animatedAge} {content('cases.years')}
+            {animatedAge} {content('cases.years', animatedAge)}
           </Text>
         </View>
         <View

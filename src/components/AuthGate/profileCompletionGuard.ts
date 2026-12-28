@@ -2,8 +2,6 @@ import type { GuardArgs } from './types';
 
 const PROFILE_COMPLETION_ROUTE = '/auth/complete-profile' as const;
 
-const RECOVERY_CODE_ROUTE = '/auth/recovery-code' as const;
-
 const getProfileCompletionRedirect = ({
   pathname,
   isAuthRoute,
@@ -12,15 +10,8 @@ const getProfileCompletionRedirect = ({
 }: GuardArgs) => {
   if (isProfileComplete === undefined) return null;
 
-  // The code comes before the profile, so that neither gate bounces the other.
-  if (needsRecoveryCode) {
-    return isAuthRoute || pathname === RECOVERY_CODE_ROUTE
-      ? null
-      : RECOVERY_CODE_ROUTE;
-  }
-  if (pathname === RECOVERY_CODE_ROUTE) {
-    return '/(tabs)' as const;
-  }
+  // The recovery code overlay comes first, so no profile redirect runs under it.
+  if (needsRecoveryCode) return null;
 
   if (
     !isProfileComplete &&

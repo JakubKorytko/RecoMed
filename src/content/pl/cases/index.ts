@@ -4,7 +4,6 @@ import { plural } from '@src/content/pl/helpers';
 import newCases from './new';
 
 const { _ } = squash;
-
 const cases = {
   medicalCases: 'Przypadki medyczne',
   sharedCases: (count: number) =>
@@ -72,7 +71,8 @@ const cases = {
   patientInformation: 'Informacje o pacjencie',
   age: 'Wiek',
   gender: 'Płeć',
-  years: 'lat',
+  years: (count: number) =>
+    plural(count, { one: 'rok', few: 'lata', many: 'lat' }),
   presentingSymptoms: 'Objawy występujące przy chorobie',
   caseDescription: 'Opis przypadku',
   currentMedications: 'Aktualne leki',
