@@ -109,7 +109,7 @@
     },
     "tar": "^7.4.3",
     "ip": "^2.0.1",
-    "node-forge": "^1.4.4",
+    "node-forge": "^1.5.0",
     "image-size": "$image-size",
     "parse5": "8.1.1",
     "zod-validation-error": "$zod-validation-error",
