@@ -24,12 +24,11 @@ function ProfileEditLayout({
   const { labels, ui, actions } = useProfileEdit();
   // eslint-disable-next-line no-restricted-syntax -- imperative scrollTo has no declarative form
   const scrollRef = useRef<ScrollViewRef>(null);
-  const hasErrors = Object.values(ui.errors).some(Boolean);
 
-  // Field errors sit above the save button, so bring them into view.
+  // Field errors sit above the save button, so each rejected save brings them into view.
   useEffect(() => {
-    if (hasErrors) scrollRef.current?.scrollTo({ y: 0, animated: true });
-  }, [hasErrors]);
+    if (ui.rejectedSaves) scrollRef.current?.scrollTo({ y: 0, animated: true });
+  }, [ui.rejectedSaves]);
 
   return (
     <FormKeyboardRoot

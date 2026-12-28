@@ -59,6 +59,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     useState<APITypes.Images.PickedImage | null>(null);
   const [showSpecPicker, setShowSpecPicker] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
+  const [rejectedSaves, setRejectedSaves] = useState(0);
   const [photoUploadProgress, setPhotoUploadProgress] = useState(0);
 
   // Typing in a field drops its own error so the message does not linger.
@@ -83,6 +84,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     yearsOfExperience,
     bio,
     setErrors,
+    onSaveRejected: () => setRejectedSaves((count) => count + 1),
     setSaving,
     pendingPhoto,
     setPendingPhoto,
@@ -115,6 +117,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     },
     ui: {
       errors,
+      rejectedSaves,
       saving,
       showSpecPicker,
       photoUploading,

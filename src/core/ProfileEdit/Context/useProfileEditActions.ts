@@ -16,6 +16,7 @@ function useProfileEditActions({
   yearsOfExperience,
   bio,
   setErrors,
+  onSaveRejected,
   setSaving,
   pendingPhoto,
   setPendingPhoto,
@@ -70,7 +71,10 @@ function useProfileEditActions({
     if (!email.trim()) errors.email = modals.enterEmail;
     if (!hospital.trim()) errors.hospital = modals.enterHospital;
     setErrors(errors);
-    if (Object.keys(errors).length > 0) return;
+    if (Object.keys(errors).length > 0) {
+      onSaveRejected();
+      return;
+    }
 
     setSaving(true);
     const [firstName, ...restName] = name.trim().split(/\s+/);

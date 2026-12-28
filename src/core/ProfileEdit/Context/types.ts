@@ -54,6 +54,7 @@ type ProfileEditContextValue = {
   };
   ui: {
     errors: ProfileFieldErrors;
+    rejectedSaves: number;
     saving: boolean;
     showSpecPicker: boolean;
     photoUploading: boolean;
@@ -89,6 +90,7 @@ type ProfileEditActionsArgs = {
   yearsOfExperience: string;
   bio: string;
   setErrors: (errors: ProfileFieldErrors) => void;
+  onSaveRejected: () => void;
   setSaving: (value: boolean) => void;
   pendingPhoto: APITypes.Images.PickedImage | null;
   setPendingPhoto: (asset: APITypes.Images.PickedImage) => void;
