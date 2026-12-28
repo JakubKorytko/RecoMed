@@ -73,6 +73,16 @@ function useNewCaseFormActions({
   };
 
   // A draft is stored for a new case only, so an edit cannot promise one.
+  const showRejectedModal = () => {
+    showModal({
+      title: content('cases.new.rejectedTitle'),
+      message: content('cases.new.rejectedMessage'),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
   const showSaveFailedModal = (isEditMode: boolean) => {
     showModal({
       title: content(
@@ -150,7 +160,9 @@ function useNewCaseFormActions({
 
     if (result.status !== APIStatus.success || !result.value) {
       dispatch({ type: 'setField', field: 'submitting', value: false });
-      showSaveFailedModal(isEditMode);
+      // An answer from the server means the connection works and the content is the problem.
+      if (result.status === APIStatus.failed) showRejectedModal();
+      else showSaveFailedModal(isEditMode);
       return;
     }
 

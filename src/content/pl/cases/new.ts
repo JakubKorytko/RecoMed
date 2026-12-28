@@ -40,6 +40,9 @@ const newCases = {
   reopenMessage:
     'Ten przypadek jest zatwierdzony. Zapisanie zmian cofnie zatwierdzenie, ustawi status Ponownie otwarty i powiadomi recenzenta.',
   reopenConfirm: 'Zapisz i otwórz',
+  rejectedTitle: 'Przypadek nie został przyjęty',
+  rejectedMessage:
+    'Serwer nie przyjął przypadku. Sprawdź pola i spróbuj ponownie.',
   editNotSavedTitle: 'Zmiany niezapisane',
   editNotSavedMessage:
     'Zmiany nie zostały zapisane. Zostań na tym ekranie i spróbuj ponownie.',

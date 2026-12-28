@@ -15,6 +15,7 @@ import Animated, {
   withTiming,
   ZoomIn,
 } from 'react-native-reanimated';
+import CharCount from '@components/CharCount';
 import { useTheme } from '@src/context/ThemeContext';
 import withAlpha from '@src/theme/withAlpha';
 import styles from './styles';
@@ -90,6 +91,7 @@ function ChipEntry({
           </TouchableOpacity>
         </Animated.View>
       </View>
+      {maxLength ? <CharCount length={value.length} max={maxLength} /> : null}
       {items.length > 0 && (
         <View style={styles.items}>
           {items.map((item) => (

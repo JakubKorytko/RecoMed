@@ -3,6 +3,7 @@ import { Text } from 'react-native';
 import ChipEntry from '@components/ChipEntry';
 import ChipSelector from '@components/ChipSelector';
 import FieldError from '@components/FieldError';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import { useTheme } from '@src/context/ThemeContext';
 import FieldAnchor from '#app/CaseNew/FieldAnchor';
 import { useCaseNew } from '#app/CaseNew/Context';
@@ -35,6 +36,7 @@ function SymptomsSection() {
         value={state.customSymptom}
         onChangeText={actions.setCustomSymptom}
         onAdd={actions.addCustomSymptom}
+        maxLength={INPUT_LIMITS.caseListItem}
         items={customSymptoms}
         onRemove={actions.toggleSymptom}
       />

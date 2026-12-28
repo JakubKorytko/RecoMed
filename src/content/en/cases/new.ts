@@ -40,6 +40,9 @@ const newCases = {
   reopenMessage:
     'This case is approved. Saving changes cancels the approval, moves the case to Reopened and notifies the reviewer.',
   reopenConfirm: 'Save and reopen',
+  rejectedTitle: 'Case Not Accepted',
+  rejectedMessage:
+    'The server did not accept the case. Check the fields and try again.',
   editNotSavedTitle: 'Changes Not Saved',
   editNotSavedMessage:
     'Your changes were not saved. Stay on this screen and try again.',

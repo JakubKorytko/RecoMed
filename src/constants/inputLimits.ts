@@ -6,6 +6,7 @@ const INPUT_LIMITS = {
   clinicalText: 5000,
   message: 1000,
   reportDetails: 2000,
+  caseListItem: 200,
 } as const;
 
 export default INPUT_LIMITS;

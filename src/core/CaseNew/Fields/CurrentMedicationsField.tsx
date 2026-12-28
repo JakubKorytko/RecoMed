@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import ChipEntry from '@components/ChipEntry';
 import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
+import INPUT_LIMITS from '@src/constants/inputLimits';
 import { useTheme } from '@src/context/ThemeContext';
 import { useCaseNew } from '#app/CaseNew/Context';
 
@@ -36,6 +37,7 @@ function CurrentMedicationsField() {
           save([...added, text.trim()].filter(Boolean));
         }}
         onAdd={() => setTyped('')}
+        maxLength={INPUT_LIMITS.caseListItem}
         items={added}
         onRemove={(item) =>
           save(
