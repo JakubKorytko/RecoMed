@@ -10,6 +10,7 @@ import LoginForm from '#app/Auth/LoginForm';
 import { useDataBank } from '@src/context/DataBankContext';
 import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import isThrottled from '@src/utils/isThrottled';
+import formatDateAndTime from '@src/utils/formatDateAndTime';
 import type { LoginFieldErrors } from '#app/Auth/LoginForm/types';
 import type { LoginParams } from '#app/Auth/types';
 
@@ -17,7 +18,7 @@ function LoginScreen() {
   const { username: usernameFromParams } = useLocalSearchParams<LoginParams>();
   const { refreshCurrentUser } = useDataBank();
   const { colors } = useTheme();
-  const { content } = useContent();
+  const { content, locale } = useContent();
   const [username, setUsername] = useState(usernameFromParams ?? '');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -52,7 +53,11 @@ function LoginScreen() {
     if (permanent) {
       return content('login.yourAccountIsPermanentlyBanned', reason);
     }
-    return content('login.yourAccountIsBanned', reason, until);
+    return content(
+      'login.yourAccountIsBanned',
+      reason,
+      until && formatDateAndTime(until, 'date', locale),
+    );
   };
 
   const handleLogin = async () => {

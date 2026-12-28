@@ -14,10 +14,10 @@ const login = {
   couldNotSignIn: 'Nie można się zalogować. Sprawdź dane i spróbuj ponownie.',
   tooManyAttempts: 'Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.',
   yourAccountIsPermanentlyBanned: (reason: string) => {
-    return `Twój konto zostało zablokowane na stałe.${reason ? ` Powód: ${reason}` : ''}`;
+    return `Twoje konto zostało zablokowane na stałe.${reason ? ` Powód: ${reason}` : ''}`;
   },
   yourAccountIsBanned: (reason: string, until: string) => {
-    return `Twój konto jest zablokowane.${until ? ` Do: ${until}.` : ''}${reason ? ` Powód: ${reason}` : ''}`;
+    return `Twoje konto jest zablokowane.${until ? ` Do: ${until}.` : ''}${reason ? ` Powód: ${reason}` : ''}`;
   },
   signingIn: 'Trwa logowanie...',
   signIn: 'Zaloguj się',

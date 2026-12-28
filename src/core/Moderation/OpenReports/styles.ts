@@ -44,9 +44,7 @@ const styles = StyleSheet.create({
   sectionTitleWide: {
     marginTop: 0,
   },
-  sectionList: {
-    maxHeight: 520,
-  },
+  sectionList: {},
   sectionListWide: {
     height: 600,
     maxHeight: 600,

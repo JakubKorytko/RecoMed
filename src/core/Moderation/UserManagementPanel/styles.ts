@@ -35,9 +35,7 @@ const styles = StyleSheet.create({
     color: Colors.text.primary,
     marginTop: Sizes.spacing.xs,
   },
-  sectionList: {
-    maxHeight: 360,
-  },
+  sectionList: {},
   sectionListWide: {
     height: 360,
     maxHeight: 360,

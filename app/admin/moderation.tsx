@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import ScrollView from '@components/ScrollView';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import EmptyState from '@components/EmptyState';
@@ -145,8 +145,9 @@ function ModerationScreen() {
           />
         </View>
       ) : (
-        <ScrollView
+        <KeyboardAwareScrollView
           style={styles.scrollView}
+          bottomOffset={16}
           showsVerticalScrollIndicator
           contentContainerStyle={[
             styles.scrollContent,
@@ -158,7 +159,7 @@ function ModerationScreen() {
           ) : (
             <ModerationCompact {...moderationProps} />
           )}
-        </ScrollView>
+        </KeyboardAwareScrollView>
       )}
     </View>
   );
