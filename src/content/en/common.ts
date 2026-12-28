@@ -106,6 +106,9 @@ const common = {
   reportSubmittedMessage:
     'Thanks for helping keep the community safe. We will review this report.',
   actionFailedTitle: 'Action failed',
+  actionFailedMessage: 'The action could not be completed.',
+  reportActionFailedMessage:
+    'The report was sent, but removing the content or banning the author failed.',
   reportFailedTitle: 'Report failed',
   reportFailedMessage: 'Could not submit report. Please try again.',
   reportReasons: {

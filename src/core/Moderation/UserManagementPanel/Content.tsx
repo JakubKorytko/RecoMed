@@ -10,6 +10,9 @@ import formatDateAndTime from '@src/utils/formatDateAndTime';
 import { useContent } from '@src/context/ContentContext';
 import { useTheme } from '@src/context/ThemeContext';
 import values from '@src/values';
+import { useDataBank } from '@src/context/DataBankContext';
+import { canBanTarget } from '@src/utils/moderationAccess';
+import isInFuture from '@src/utils/isInFuture';
 import styles from './styles';
 import type { UserManagementContentProps } from './types';
 import type { BanDuration } from '#app/Moderation/shared.types';
@@ -30,6 +33,7 @@ function UserManagementContent({
   unbanUser,
 }: UserManagementContentProps) {
   const { colors } = useTheme();
+  const { currentUser } = useDataBank();
   const { content, contentGroup, locale } = useContent();
   const roleNames: Record<string, string> = contentGroup(
     'moderation.roleNames',
@@ -143,7 +147,7 @@ function UserManagementContent({
                   </>
                 ) : null}
 
-                {canBan ? (
+                {canBan && canBanTarget(currentUser?.role, user.role) ? (
                   <>
                     <Text
                       style={[
@@ -162,8 +166,9 @@ function UserManagementContent({
                       {content(
                         'moderation.isBanned',
                         !!user.isBannedPermanently,
-                        user.bannedUntil &&
-                          formatDateAndTime(user.bannedUntil, 'date', locale),
+                        isInFuture(user.bannedUntil)
+                          ? formatDateAndTime(user.bannedUntil, 'date', locale)
+                          : null,
                       )}
                     </Text>
                     <FormField
@@ -208,7 +213,10 @@ function UserManagementContent({
                         }}
                         disabled={
                           busyBanTargetId === user.id ||
-                          !(user.isBannedPermanently || user.bannedUntil)
+                          !(
+                            user.isBannedPermanently ||
+                            isInFuture(user.bannedUntil)
+                          )
                         }
                         style={styles.smallButton}
                       />

@@ -12,6 +12,7 @@ const login = {
   passwordsDoNotMatch: 'Passwords do not match.',
   passwordRequired: 'Password is required',
   couldNotSignIn: 'Could not sign in. Check credentials and try again.',
+  tooManyAttempts: 'Too many attempts. Wait a while and try again.',
   yourAccountIsPermanentlyBanned: (reason: string) => {
     return `Your account is permanently banned.${reason ? ` Reason: ${reason}` : ''}`;
   },

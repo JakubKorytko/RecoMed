@@ -164,7 +164,8 @@ const cases = {
   approveRecommendation: 'Zatwierdź rekomendację',
   recommendationApprovalFailed: 'Nie udało się zatwierdzić rekomendacji',
   recommendationApprovalFailedMessage:
-    'Nie można zatwierdzić tej rekomendacji. Sprawdź ostrzeżenia albo odśwież przypadek, jeśli był edytowany.',
+    'Nie można zatwierdzić tej rekomendacji. Sprawdź ostrzeżenia i status przypadku albo odśwież przypadek, jeśli był edytowany.',
+  recommendationGenerationFailedMessage: 'Nie udało się wygenerować szkicu.',
   confidenceLabel: ({ confidence }: { confidence: number }) =>
     `Pewność: ${confidence}%`,
   approvedBy: ({ name }: { name: string }) => `Zatwierdził: ${name}`,

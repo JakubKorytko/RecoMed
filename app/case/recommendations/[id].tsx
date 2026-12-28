@@ -84,7 +84,7 @@ function RecommendationsScreen() {
     });
     setIsGenerating(false);
     if (result.status !== APIStatus.success) {
-      notifyFailure(content('cases.recommendationApprovalFailedMessage'));
+      notifyFailure(content('cases.recommendationGenerationFailedMessage'));
       return;
     }
     await refreshAll();

@@ -12,6 +12,7 @@ const login = {
   passwordsDoNotMatch: 'Hasła nie są takie same.',
   passwordRequired: 'Hasło jest wymagane',
   couldNotSignIn: 'Nie można się zalogować. Sprawdź dane i spróbuj ponownie.',
+  tooManyAttempts: 'Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.',
   yourAccountIsPermanentlyBanned: (reason: string) => {
     return `Twój konto zostało zablokowane na stałe.${reason ? ` Powód: ${reason}` : ''}`;
   },

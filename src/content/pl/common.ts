@@ -108,6 +108,9 @@ const common = {
   reportSubmittedMessage:
     'Dziękujemy za pomoc w utrzymaniu bezpieczeństwa społeczności. Sprawdzimy to zgłoszenie.',
   actionFailedTitle: 'Nie udało się',
+  actionFailedMessage: 'Nie udało się wykonać tej akcji.',
+  reportActionFailedMessage:
+    'Zgłoszenie wysłano, ale nie udało się usunąć treści lub zablokować autora.',
   reportFailedTitle: 'Nie udało się wysłać zgłoszenia',
   reportFailedMessage: 'Nie można wysłać zgłoszenia. Spróbuj ponownie.',
   reportReasons: {

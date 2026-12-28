@@ -33,7 +33,9 @@ function ModerationWide({
             },
           ]}
         >
-          <VerificationRequests isWideLayout={isWideLayout} />
+          {permissions.canBan ? (
+            <VerificationRequests isWideLayout={isWideLayout} />
+          ) : null}
           <OpenReports
             refreshHistory={history.refresh}
             canBan={permissions.canBan}

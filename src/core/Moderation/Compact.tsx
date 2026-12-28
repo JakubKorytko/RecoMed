@@ -16,7 +16,7 @@ function ModerationCompact({
 }: ModerationViewProps) {
   return (
     <>
-      <VerificationRequests />
+      {permissions.canBan ? <VerificationRequests /> : null}
       <OpenReports
         refreshHistory={history.refresh}
         canBan={permissions.canBan}

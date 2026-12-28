@@ -11,6 +11,7 @@ import { isDemo } from '@src/utils/featureFlags';
 import RecoveryCodeGate from '@src/demo/RecoveryCodeGate';
 import { demoErrorMessage, registerDemo } from '@src/demo/session';
 import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
+import isThrottled from '@src/utils/isThrottled';
 import type { RegisterFieldErrors } from '#app/Auth/RegisterForm/types';
 
 function RegisterScreen() {
@@ -43,7 +44,9 @@ function RegisterScreen() {
       return { fieldErrors: nextFieldErrors, formError: nextFormError };
     }
 
-    if (payload && typeof payload === 'object') {
+    if (isThrottled(payload)) {
+      nextFormError = content('login.tooManyAttempts');
+    } else if (payload && typeof payload === 'object') {
       const entries = Object.entries(payload as Record<string, unknown>);
 
       entries.forEach(([field, value]) => {

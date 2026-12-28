@@ -9,6 +9,7 @@ import { buildRequiredFieldErrors } from '#app/Auth/validation';
 import LoginForm from '#app/Auth/LoginForm';
 import { useDataBank } from '@src/context/DataBankContext';
 import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
+import isThrottled from '@src/utils/isThrottled';
 import type { LoginFieldErrors } from '#app/Auth/LoginForm/types';
 import type { LoginParams } from '#app/Auth/types';
 
@@ -29,6 +30,7 @@ function LoginScreen() {
       return content('login.couldNotSignIn');
     }
     const knownPayload = payload as Record<string, unknown>;
+    if (isThrottled(knownPayload)) return content('login.tooManyAttempts');
     const errorMessage = knownPayload.error;
     if (typeof errorMessage !== 'string' || !errorMessage.trim()) {
       return content('login.couldNotSignIn');

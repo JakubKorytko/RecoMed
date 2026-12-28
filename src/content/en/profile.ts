@@ -111,6 +111,7 @@ const profile = {
       profileUpdateFailed: 'Update Failed',
       profileUpdateFailedMessage:
         'We could not update your profile. Please try again.',
+      emailTaken: 'This email address is already used by another account.',
       changePhoto: 'Change Photo',
       uploadMedicalLicense: 'Upload Medical License',
       uploadBoardCertification: 'Upload Board Certification',

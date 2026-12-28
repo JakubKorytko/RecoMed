@@ -137,8 +137,8 @@ function usePhysicianProfileActions({
       return;
     }
     showModal({
-      title: content('common.comingSoonTitle'),
-      message: content('common.comingSoonMessage'),
+      title: content('common.actionFailedTitle'),
+      message: content('common.actionFailedMessage'),
       icon: 'alert-circle-outline',
       iconColor: colors.error,
       buttons: [{ text: content('common.ok'), primary: true }],

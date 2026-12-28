@@ -23,12 +23,13 @@ function useSubmitReport(reportTarget: ReportTarget) {
     });
     const moderationReason =
       details.length < values.minReasonLength ? reason : details;
+    let actionFailed = false;
     if (
       createResult.status === APIStatus.success &&
       createResult.value &&
       options?.removeAndResolve
     ) {
-      await callAPI('reports$resolveReport', {
+      const resolved = await callAPI('reports$resolveReport', {
         params: { reportId: createResult.value.id.toString() },
         body: {
           action: 'removed',
@@ -36,8 +37,9 @@ function useSubmitReport(reportTarget: ReportTarget) {
           category: 'moderation',
         },
       });
+      actionFailed = resolved.status !== APIStatus.success;
       if (options.banDuration && reportTarget.targetAuthorId) {
-        await callAPI('user$banUser', {
+        const banned = await callAPI('user$banUser', {
           params: { userId: reportTarget.targetAuthorId.toString() },
           body: {
             duration: options.banDuration,
@@ -45,7 +47,18 @@ function useSubmitReport(reportTarget: ReportTarget) {
             category: 'moderation',
           },
         });
+        actionFailed ||= banned.status !== APIStatus.success;
       }
+    }
+    if (actionFailed) {
+      showModal({
+        title: content('common.actionFailedTitle'),
+        message: content('common.reportActionFailedMessage'),
+        icon: 'alert-circle-outline',
+        iconColor: colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
     }
     if (createResult.status === APIStatus.success) {
       showModal({

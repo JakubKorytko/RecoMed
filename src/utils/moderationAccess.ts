@@ -7,4 +7,12 @@ const canManageRoles = (role?: APITypes.User.UserRole) => role === 'admin';
 const canBanUsers = (role?: APITypes.User.UserRole) =>
   role === 'admin' || role === 'moderator';
 
-export { canAccessModerationPanel, canManageRoles, canBanUsers };
+// The API lets only an admin ban staff.
+const canBanTarget = (
+  role?: APITypes.User.UserRole,
+  targetRole?: APITypes.User.UserRole,
+) =>
+  canBanUsers(role) &&
+  (role === 'admin' || (targetRole !== 'admin' && targetRole !== 'moderator'));
+
+export { canAccessModerationPanel, canManageRoles, canBanUsers, canBanTarget };

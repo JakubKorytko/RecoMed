@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useModal } from '@src/context/ModalContext';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
-import { callAPI } from '@api';
+import { APIStatus, callAPI } from '@api';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
 import useSearchHandler from '#app/Drugs/useSearchHandler';
 import InteractionCheckerWide from './Wide';
@@ -12,7 +12,6 @@ import buildSelectedDrugsForInteractionCheck from './buildSelectedDrugsForIntera
 import toSeverity from './toSeverity';
 import type { APITypes } from '@api';
 import type {
-  InteractionCheckResponse,
   InteractionCheckerPanelProps,
   InteractionCheckerPanelViewProps,
 } from './types';
@@ -133,16 +132,15 @@ function InteractionCheckerPanel({
     const selectedDrugPayload =
       buildSelectedDrugsForInteractionCheck(selectedDrugs);
 
-    let result: InteractionCheckResponse | null = null;
-    try {
-      result = (await callAPI('drugs$checkInteractions', {
-        body: {
-          language,
-          drugs: selectedDrugPayload,
-        },
-      })) as InteractionCheckResponse;
-    } catch (error) {
-      console.error('Error checking interactions:', error);
+    const result = await callAPI('drugs$checkInteractions', {
+      body: {
+        language,
+        drugs: selectedDrugPayload,
+      },
+    });
+
+    // A failed check must not read as a check that found nothing.
+    if (result.status !== APIStatus.success || !result.value) {
       showModal({
         title: content('interactionChecker.error.title'),
         message: content('interactionChecker.error.message'),
@@ -150,16 +148,13 @@ function InteractionCheckerPanel({
         iconColor: colors.error,
         buttons: [{ text: content('common.ok'), primary: true }],
       });
-    }
-
-    if (!result) {
       setChecking(false);
       return;
     }
 
     const recommendations = contentGroup('interactionChecker.recommendations');
     const resultValue = result.value;
-    const interactions = resultValue?.interactions ?? [];
+    const interactions = resultValue.interactions;
     const interactionResults: APITypes.Drugs.InteractionResult[] =
       interactions.map((int) => {
         const severity = toSeverity(int.severity);
@@ -173,19 +168,19 @@ function InteractionCheckerPanel({
       });
     setInteractions(interactionResults);
     setNonInteractionWarnings(
-      (resultValue?.nonInteractionWarnings ?? []).map((warning) => ({
+      (resultValue.nonInteractionWarnings ?? []).map((warning) => ({
         ...warning,
         severity: toSeverity(warning.severity),
       })),
     );
-    setGeneralKnowledge(resultValue?.generalKnowledge ?? []);
-    setMissingInteractionData(resultValue?.missingInteractionData ?? []);
+    setGeneralKnowledge(resultValue.generalKnowledge ?? []);
+    setMissingInteractionData(resultValue.missingInteractionData ?? []);
     setHasChecked(true);
     const noticeParts: string[] = [];
-    if (resultValue?.summary) {
+    if (resultValue.summary) {
       noticeParts.push(resultValue.summary);
     }
-    if (resultValue?.disclaimer) {
+    if (resultValue.disclaimer) {
       noticeParts.push(resultValue.disclaimer);
     }
     setInteractionCheckNotice(

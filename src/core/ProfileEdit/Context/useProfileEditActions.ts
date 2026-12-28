@@ -6,6 +6,10 @@ import useUploadErrorMessage from '@src/hooks/useUploadErrorMessage';
 import type { ProfileEditActionsArgs, ProfileFieldErrors } from './types';
 import type { APITypes } from '@api';
 
+// The form validates the address itself, so the API refuses it only when it is taken.
+const isRejectedEmail = (error: unknown) =>
+  Boolean(error && typeof error === 'object' && 'email' in error);
+
 function useProfileEditActions({
   router,
   refreshCurrentUser,
@@ -96,7 +100,9 @@ function useProfileEditActions({
       setSaving(false);
       showModal({
         title: modals.profileUpdateFailed,
-        message: modals.profileUpdateFailedMessage,
+        message: isRejectedEmail(result.error)
+          ? modals.emailTaken
+          : modals.profileUpdateFailedMessage,
         icon: 'alert-circle-outline',
         iconColor: colors.error,
         buttons: [{ text: content('common.ok'), primary: true }],

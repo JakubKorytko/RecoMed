@@ -18,6 +18,7 @@ import { useContent } from '@src/context/ContentContext';
 import ModerationWide from '#app/Moderation/Wide';
 import ModerationCompact from '#app/Moderation/Compact';
 import useSpecialty from '@src/utils/useSpecialty';
+import { useModal } from '@src/context/ModalContext';
 import type { ModerationViewProps } from '#app/Moderation/types';
 import type { BanDuration } from '#app/Moderation/shared.types';
 
@@ -25,6 +26,7 @@ function ModerationScreen() {
   const router = useAppRouter();
   const { colors } = useTheme();
   const { currentUser } = useDataBank();
+  const { showModal } = useModal();
   const { content } = useContent();
   const { specialtyQuery } = useSpecialty();
   const { isWide } = useResponsiveLayout();
@@ -78,10 +80,18 @@ function ModerationScreen() {
       },
     });
     setBusyBanTargetId(null);
-    if (result.status === APIStatus.success) {
-      await refreshUsers();
-      await refreshBanEvents();
+    if (result.status !== APIStatus.success) {
+      showModal({
+        title: content('common.actionFailedTitle'),
+        message: content('common.actionFailedMessage'),
+        icon: 'alert-circle-outline',
+        iconColor: Colors.error,
+        buttons: [{ text: content('common.ok'), primary: true }],
+      });
+      return;
     }
+    await refreshUsers();
+    await refreshBanEvents();
   };
 
   const moderationProps: ModerationViewProps = {

@@ -8,7 +8,8 @@ import { APISessionCache, APIStatus, callAPI, useAPI } from '@api';
 import isMissingResource from '@src/utils/isMissingResource';
 import { useContent } from '@src/context/ContentContext';
 import useResponsiveLayout from '@src/hooks/useResponsiveLayout';
-import { canBanUsers } from '@src/utils/moderationAccess';
+import { canBanTarget } from '@src/utils/moderationAccess';
+import isInFuture from '@src/utils/isInFuture';
 import PhysicianProfileNotFound from '#app/PhysicianProfile/NotFound';
 import PhysicianProfileScreenContent from '#app/PhysicianProfile/ScreenContent';
 import usePhysicianProfileActions from '#app/PhysicianProfile/usePhysicianProfileActions';
@@ -74,8 +75,8 @@ function PhysicianProfileScreen() {
       return;
     }
     showModal({
-      title: content('common.comingSoonTitle'),
-      message: content('common.comingSoonMessage'),
+      title: content('common.actionFailedTitle'),
+      message: content('common.actionFailedMessage'),
       icon: 'alert-circle-outline',
       iconColor: colors.error,
       buttons: [{ text: content('common.ok'), primary: true }],
@@ -100,14 +101,17 @@ function PhysicianProfileScreen() {
 
   const isOwnProfile = id === currentUser?.id.toString();
   const canBanViewedUser =
-    !isOwnProfile && canBanUsers(currentUser?.role) && Boolean(physician);
+    !isOwnProfile &&
+    Boolean(physician) &&
+    canBanTarget(currentUser?.role, physician?.role);
   const canBlockUser =
     !isOwnProfile &&
     Boolean(physician) &&
     physician?.role !== 'admin' &&
     physician?.role !== 'moderator';
   const isViewedUserBanned =
-    Boolean(physician?.isBannedPermanently) || Boolean(physician?.bannedUntil);
+    Boolean(physician?.isBannedPermanently) ||
+    isInFuture(physician?.bannedUntil);
   const isFollowing = followOverride ?? physician?.isFollowing ?? false;
   const handleFollow = () => {
     if (!physician) return;
