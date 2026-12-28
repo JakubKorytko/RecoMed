@@ -16,6 +16,9 @@ function useProfileEditActions({
   yearsOfExperience,
   bio,
   setErrors,
+  setSaving,
+  pendingPhoto,
+  setPendingPhoto,
   setPhotoUploading,
   setPhotoUploadProgress,
 }: ProfileEditActionsArgs) {
@@ -24,6 +27,40 @@ function useProfileEditActions({
   const uploadErrorMessage = useUploadErrorMessage();
   const { showModal } = useModal();
   const modals = contentGroup('profile.edit.modals');
+
+  const showUploadFailed = (error?: unknown) => {
+    showModal({
+      title: content('common.uploadFailedTitle'),
+      message: uploadErrorMessage(error),
+      icon: 'alert-circle-outline',
+      iconColor: colors.error,
+      buttons: [{ text: content('common.ok'), primary: true }],
+    });
+  };
+
+  const uploadPhoto = async (asset: APITypes.Images.PickedImage) => {
+    try {
+      setPhotoUploading(true);
+      setPhotoUploadProgress(0);
+      const result = await ImageUploader.upload(
+        'avatar',
+        { asset },
+        (progress) => setPhotoUploadProgress(progress),
+      );
+      setPhotoUploading(false);
+      setPhotoUploadProgress(1);
+      if (result.status !== 'ok') {
+        showUploadFailed();
+        return false;
+      }
+      return true;
+    } catch (error) {
+      setPhotoUploading(false);
+      setPhotoUploadProgress(0);
+      showUploadFailed(error);
+      return false;
+    }
+  };
 
   const handleSave = async () => {
     const errors: ProfileFieldErrors = {};
@@ -35,6 +72,7 @@ function useProfileEditActions({
     setErrors(errors);
     if (Object.keys(errors).length > 0) return;
 
+    setSaving(true);
     const [firstName, ...restName] = name.trim().split(/\s+/);
     const lastName = restName.join(' ');
     const result = await callAPI('user$updateProfile', {
@@ -51,6 +89,7 @@ function useProfileEditActions({
     });
 
     if (result.status !== APIStatus.success || !result.value) {
+      setSaving(false);
       showModal({
         title: modals.profileUpdateFailed,
         message: modals.profileUpdateFailedMessage,
@@ -63,41 +102,21 @@ function useProfileEditActions({
 
     // Profile screens would otherwise mount with the values from before the save.
     APISessionCache.invalidateSessionCache('user$getUserById');
+    if (pendingPhoto && !(await uploadPhoto(pendingPhoto))) {
+      setSaving(false);
+      return;
+    }
     await refreshCurrentUser();
     if (router.canGoBack()) router.back();
     else router.replace('/');
   };
 
-  const showUploadFailed = (error?: unknown) => {
-    showModal({
-      title: content('common.uploadFailedTitle'),
-      message: uploadErrorMessage(error),
-      icon: 'alert-circle-outline',
-      iconColor: colors.error,
-      buttons: [{ text: content('common.ok'), primary: true }],
-    });
-  };
-
-  const uploadPhoto = async (asset: APITypes.Images.PickedImage) => {
+  // The photo is only held here until Save, so leaving the screen discards it.
+  const holdPhoto = (asset: APITypes.Images.PickedImage) => {
     try {
       ImageUploader.validateUploadSize('avatar', asset.size);
-      setPhotoUploading(true);
-      setPhotoUploadProgress(0);
-      const result = await ImageUploader.upload(
-        'avatar',
-        { asset },
-        (progress) => setPhotoUploadProgress(progress),
-      );
-      setPhotoUploading(false);
-      setPhotoUploadProgress(1);
-      if (result.status !== 'ok') {
-        showUploadFailed();
-        return;
-      }
-      await refreshCurrentUser();
+      setPendingPhoto(asset);
     } catch (error) {
-      setPhotoUploading(false);
-      setPhotoUploadProgress(0);
       showUploadFailed(error);
     }
   };
@@ -106,7 +125,7 @@ function useProfileEditActions({
     void (async () => {
       try {
         const asset = await ImageUploader.pickImageFromLibrary();
-        if (asset) await uploadPhoto(asset);
+        if (asset) holdPhoto(asset);
       } catch (error) {
         showUploadFailed(error);
       }
@@ -116,7 +135,7 @@ function useProfileEditActions({
   const dropPhoto = (assets: APITypes.Images.PickedImage[]) => {
     if (assets.length === 0) return;
     const [asset] = assets;
-    if (asset.mimeType.startsWith('image/')) void uploadPhoto(asset);
+    if (asset.mimeType.startsWith('image/')) holdPhoto(asset);
     else showUploadFailed(new Error(content('common.imagesOnly')));
   };
 

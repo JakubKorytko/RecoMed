@@ -42,6 +42,7 @@ type ProfileEditContextValue = {
   modals: ContentPrimitiveValue<'profile.edit.modals'>;
   specializations: Record<APITypes.User.Specialization, string>;
   currentUser: APITypes.User.UserSession;
+  photoUri?: string;
   form: {
     name: string;
     email: string;
@@ -88,6 +89,9 @@ type ProfileEditActionsArgs = {
   yearsOfExperience: string;
   bio: string;
   setErrors: (errors: ProfileFieldErrors) => void;
+  setSaving: (value: boolean) => void;
+  pendingPhoto: APITypes.Images.PickedImage | null;
+  setPendingPhoto: (asset: APITypes.Images.PickedImage) => void;
   setPhotoUploading: (value: boolean) => void;
   setPhotoUploadProgress: (value: number) => void;
 };

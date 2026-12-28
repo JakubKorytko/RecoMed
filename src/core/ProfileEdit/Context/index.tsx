@@ -54,7 +54,9 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     setCredentials(profileUser.credentials.join(', '));
   });
   const [errors, setErrors] = useState<ProfileFieldErrors>({});
-  const [saving] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [pendingPhoto, setPendingPhoto] =
+    useState<APITypes.Images.PickedImage | null>(null);
   const [showSpecPicker, setShowSpecPicker] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
   const [photoUploadProgress, setPhotoUploadProgress] = useState(0);
@@ -81,6 +83,9 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     yearsOfExperience,
     bio,
     setErrors,
+    setSaving,
+    pendingPhoto,
+    setPendingPhoto,
     setPhotoUploading,
     setPhotoUploadProgress,
   });
@@ -98,6 +103,7 @@ function ProfileEditProvider({ children }: ProfileEditProviderProps) {
     modals,
     specializations,
     currentUser,
+    photoUri: pendingPhoto?.uri ?? currentUser.avatar ?? undefined,
     form: {
       name,
       email,

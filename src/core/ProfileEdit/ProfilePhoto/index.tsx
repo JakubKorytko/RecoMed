@@ -12,7 +12,7 @@ import styles from './styles';
 function ProfilePhoto() {
   const { colors } = useTheme();
   const { content } = useContent();
-  const { labels, currentUser, form, actions, ui } = useProfileEdit();
+  const { labels, photoUri, form, actions, ui } = useProfileEdit();
 
   const cardStyle = useSectionCardStyle();
 
@@ -23,7 +23,7 @@ function ProfilePhoto() {
     >
       <View style={[styles.photoSection, cardStyle]}>
         <View style={styles.avatarContainer}>
-          <Avatar name={form.name} uri={currentUser.avatar} size="xl" />
+          <Avatar name={form.name} uri={photoUri} size="xl" />
           <TouchableOpacity
             style={[
               styles.changePhotoButton,
