@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Platform, Share, Text, TouchableOpacity, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Avatar from '@components/Avatar';
 import { useContent } from '@src/context/ContentContext';
@@ -46,15 +46,47 @@ function ChatMessageItem({
   const [hovered, setHovered] = useState(false);
   const showMenuButton = isWide && !isOwn && Boolean(onReport);
 
+  const text = item.content;
+  // The browser selects own text natively, the native app cannot without a menu.
+  const hasMenu = isOwn
+    ? Platform.OS !== 'web' && Boolean(text)
+    : Boolean(onReport);
+  // Under a held finger the selection would fight the menu.
+  const heldForMenu = !isWide && !isOwn && hasMenu;
+
+  const copyAction = () => {
+    if (!text) return [];
+    if (Platform.OS === 'web') {
+      return [
+        {
+          text: content('chat.copyMessage'),
+          onPress: () => void navigator.clipboard.writeText(text),
+        },
+      ];
+    }
+    // The system sheet offers Copy, so no clipboard module is needed.
+    return [
+      {
+        text: content('chat.shareMessage'),
+        onPress: () => void Share.share({ message: text }),
+      },
+    ];
+  };
+
   const openMessageMenu = () => {
-    if (isOwn || !onReport) return;
+    if (!hasMenu) return;
     showModal({
       title: content('cases.moreActions'),
       buttons: [
-        {
-          text: content('discussions.report'),
-          onPress: () => onReport(item.id, item.senderId),
-        },
+        ...copyAction(),
+        ...(!isOwn && onReport
+          ? [
+              {
+                text: content('discussions.report'),
+                onPress: () => onReport(item.id, item.senderId),
+              },
+            ]
+          : []),
         { text: content('common.cancel'), style: 'cancel' },
       ],
     });
@@ -95,7 +127,7 @@ function ChatMessageItem({
         onLongPress={openMessageMenu}
         style={[
           styles.messageBubble,
-          !isWide && !isOwn && onReport ? styles.heldForMenu : null,
+          heldForMenu ? styles.heldForMenu : styles.selectable,
           isOwn
             ? [
                 styles.ownMessageBubble,

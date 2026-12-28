@@ -1,6 +1,8 @@
 import { merge } from '@src/content/helpers';
 
 const chat = {
+  copyMessage: 'Copy message',
+  shareMessage: 'Share message',
   title: 'Chat',
   conversationNotFound: 'Conversation not found',
   online: 'Online',

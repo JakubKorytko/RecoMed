@@ -32,6 +32,9 @@ const styles = StyleSheet.create({
     // Only a long press does anything, so a click must not be offered.
     cursor: 'auto',
   },
+  selectable: {
+    userSelect: 'text',
+  },
   heldForMenu: {
     userSelect: 'none',
   },

@@ -2,6 +2,8 @@ import { merge } from '@src/content/helpers';
 import { plural } from '@src/content/pl/helpers';
 
 const chat = {
+  copyMessage: 'Kopiuj wiadomość',
+  shareMessage: 'Udostępnij wiadomość',
   title: 'Czat',
   conversationNotFound: 'Nie znaleziono konwersacji',
   online: 'Online',
