@@ -49,3 +49,16 @@ it('keeps the order when a chat is only marked as read', () => {
 
   expect(result.map((item) => item.id)).toEqual([3, 4]);
 });
+
+it('patches a conversation that has no messages yet', () => {
+  const empty = {
+    ...conversation,
+    lastMessage: null,
+  } as unknown as APITypes.Messages.Conversation;
+  const [updated] = applyConversationListPatch(
+    [empty],
+    { conversationId: '3', unreadCount: 0 },
+    { currentUserId: 1, activeConversationId: '3' },
+  );
+  expect(updated.updatedAt).toBe(conversation.updatedAt);
+});

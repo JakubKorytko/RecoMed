@@ -28,7 +28,9 @@ const applyConversationListPatch = (
   }
 
   const current = conversations[index];
-  const lastMessage = toPreview(patch.lastMessage) ?? current.lastMessage;
+  // The API sends null for a conversation that has no messages yet.
+  const lastMessage =
+    toPreview(patch.lastMessage) ?? current.lastMessage ?? undefined;
   const isActive =
     context.activeConversationId !== null &&
     context.activeConversationId === patch.conversationId;
