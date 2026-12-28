@@ -22,7 +22,16 @@ const useSpecialty = () => {
   ): string =>
     [specialtyLabel(specialization), detail].filter(Boolean).join(separator);
 
-  return { specialtyLabel, specialtyLine };
+  // The API knows specialties by key, so a typed translated name is swapped for it.
+  const specialtyQuery = (query: string): string => {
+    const typed = query.trim().toLowerCase();
+    const match = Object.entries(names).find(
+      ([, name]) => typed.length >= 4 && name.toLowerCase().startsWith(typed),
+    );
+    return match ? match[0] : typed;
+  };
+
+  return { specialtyLabel, specialtyLine, specialtyQuery };
 };
 
 export default useSpecialty;

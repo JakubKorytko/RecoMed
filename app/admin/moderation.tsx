@@ -17,6 +17,7 @@ import {
 import { useContent } from '@src/context/ContentContext';
 import ModerationWide from '#app/Moderation/Wide';
 import ModerationCompact from '#app/Moderation/Compact';
+import useSpecialty from '@src/utils/useSpecialty';
 import type { ModerationViewProps } from '#app/Moderation/types';
 import type { BanDuration } from '#app/Moderation/shared.types';
 
@@ -25,6 +26,7 @@ function ModerationScreen() {
   const { colors } = useTheme();
   const { currentUser } = useDataBank();
   const { content } = useContent();
+  const { specialtyQuery } = useSpecialty();
   const { isWide } = useResponsiveLayout();
   const {
     value: historyReports,
@@ -40,7 +42,7 @@ function ModerationScreen() {
   } = useAPI('user$searchPhysicians', {
     weak: true,
     placeholder: [],
-    query: userSearchQuery.trim() || undefined,
+    query: specialtyQuery(userSearchQuery) || undefined,
   });
   const {
     value: banEvents,
