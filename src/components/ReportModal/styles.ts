@@ -3,6 +3,9 @@ import Sizes from '@src/theme/sizes';
 import Typography from '@src/theme/typography';
 
 const styles = StyleSheet.create({
+  keyboardRoot: {
+    flex: 1,
+  },
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.55)',

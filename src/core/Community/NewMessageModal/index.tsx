@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import useSpecialty from '@src/utils/useSpecialty';
 import ScrollView from '@components/ScrollView';
-import FormKeyboardRoot from '@components/KeyboardAvoidingView/FormKeyboardRoot';
+import ModalKeyboardRoot from '@components/KeyboardAvoidingView/ModalKeyboardRoot';
 import Avatar from '@components/Avatar';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
@@ -59,8 +59,7 @@ function NewMessageModal({
       animationType="fade"
       onRequestClose={handleClose}
     >
-      {/* The modal is its own window, so it needs its own room for the keyboard. */}
-      <FormKeyboardRoot style={styles.keyboardRoot}>
+      <ModalKeyboardRoot style={styles.keyboardRoot}>
         <TouchableWithoutFeedback onPress={handleClose}>
           <View style={styles.overlay}>
             <TouchableWithoutFeedback>
@@ -192,7 +191,7 @@ function NewMessageModal({
             </TouchableWithoutFeedback>
           </View>
         </TouchableWithoutFeedback>
-      </FormKeyboardRoot>
+      </ModalKeyboardRoot>
     </Modal>
   );
 }

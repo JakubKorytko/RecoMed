@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import ScrollView from '@components/ScrollView';
+import KeyboardAwareScrollView from '@components/KeyboardAvoidingView';
 import { useAppRouter } from '@navigation';
 import Header from '@components/Header';
 import Storage from '@src/Storage';
@@ -47,13 +48,15 @@ function AccountSecurityScreen() {
           </View>
         </ScrollView>
       ) : (
-        <ScrollView
+        <KeyboardAwareScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
+          // Room for the button under the last field.
+          bottomOffset={96}
         >
           <ChangePasswordCard clearAuthAndGoLogin={clearAuthAndGoLogin} />
           <DeleteAccountCard clearAuthAndGoLogin={clearAuthAndGoLogin} />
-        </ScrollView>
+        </KeyboardAwareScrollView>
       )}
     </FormKeyboardRoot>
   );
