@@ -12,6 +12,7 @@ import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import { CATEGORY_KEYS, filterDrugs } from '#app/DrugLookup/DrugList/helpers';
 import withAlpha from '@src/theme/withAlpha';
+import { drugSubtitle } from '@src/utils/formatters';
 import styles from './styles';
 import type { SearchSectionProps } from './types';
 import type { CategoryColorKey } from '#app/DrugLookup/types';
@@ -105,7 +106,7 @@ function SearchSection({ search, selectedDrugIds }: SearchSectionProps) {
               iconColor={colors.primary[500]}
               iconBackground={withAlpha(colors.primary[500], 'medium')}
               title={drug.name}
-              subtitle={drug.genericName}
+              subtitle={drugSubtitle(drug)}
               onPress={() => onAddDrug(drug)}
               showChevron={false}
               showBorder={index < Math.min(visibleSearchResults.length, 8) - 1}

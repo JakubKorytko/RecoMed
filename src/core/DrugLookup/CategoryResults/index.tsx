@@ -8,6 +8,7 @@ import LoadingSpinner from '@components/LoadingSpinner';
 import { useTheme } from '@src/context/ThemeContext';
 import { useContent } from '@src/context/ContentContext';
 import withAlpha from '@src/theme/withAlpha';
+import { drugSubtitle } from '@src/utils/formatters';
 import styles from './styles';
 import type { CategoryResultsProps } from './types';
 
@@ -60,11 +61,7 @@ function CategoryResults({
               iconColor={colors.primary[500]}
               iconBackground={withAlpha(colors.primary[500], 'medium')}
               title={drug.name}
-              subtitle={
-                drug.genericName.toLowerCase() === drug.name.toLowerCase()
-                  ? undefined
-                  : drug.genericName
-              }
+              subtitle={drugSubtitle(drug)}
               onPress={() => void onDrugSelect(drug)}
               showBorder={index < results.length - 1}
             />

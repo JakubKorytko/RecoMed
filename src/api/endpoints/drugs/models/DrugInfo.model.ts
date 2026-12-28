@@ -7,6 +7,7 @@ interface DrugInfo {
   genericName: string;
   manufacturer: string;
   dosageForm: string;
+  strength?: string;
   category?: DrugCategory;
   indications: string[];
   contraindications: string[];

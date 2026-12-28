@@ -18,5 +18,21 @@ const specialtyLine = (
 ): string =>
   [specialtyLabel(specialization), detail].filter(Boolean).join(separator);
 
+// Many labels share a name, so the packager and the doses tell them apart.
+const drugSubtitle = (drug: {
+  name: string;
+  genericName: string;
+  manufacturer?: string;
+  strength?: string;
+}) =>
+  [
+    drug.genericName.toLowerCase() === drug.name.toLowerCase()
+      ? ''
+      : drug.genericName,
+    drug.manufacturer,
+    drug.strength,
+  ]
+    .filter(Boolean)
+    .join(META_SEPARATOR) || undefined;
 export { default as formatDateAndTime } from '@src/utils/formatDateAndTime';
-export { capitalize, specialtyLabel, specialtyLine };
+export { capitalize, drugSubtitle, specialtyLabel, specialtyLine };

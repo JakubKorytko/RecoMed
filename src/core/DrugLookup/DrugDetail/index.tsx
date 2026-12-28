@@ -40,9 +40,9 @@ function DrugDetail({ drug, onClose }: DrugDetailProps) {
             />
           </Interactive>
         </View>
-        {drug.manufacturer ? (
+        {drug.manufacturer || drug.strength ? (
           <Text style={[styles.manufacturer, { color: colors.text.tertiary }]}>
-            {drug.manufacturer}
+            {[drug.manufacturer, drug.strength].filter(Boolean).join(', ')}
           </Text>
         ) : null}
       </View>

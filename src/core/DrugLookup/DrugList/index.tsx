@@ -1,4 +1,5 @@
 import React from 'react';
+import { drugSubtitle } from '@src/utils/formatters';
 import Card from '@components/Card';
 import ListItem from '@components/ListItem';
 import { useTheme } from '@src/context/ThemeContext';
@@ -21,11 +22,7 @@ function DrugList({ drugs, showLimit, onDrugSelect }: DrugListProps) {
           iconColor={colors.primary[500]}
           iconBackground={withAlpha(colors.primary[500], 'medium')}
           title={drug.name}
-          subtitle={
-            drug.genericName && drug.genericName !== drug.name
-              ? drug.genericName
-              : undefined
-          }
+          subtitle={drugSubtitle(drug)}
           onPress={() => void onDrugSelect(drug)}
           showBorder={index < uniqueDrugs.length - 1}
         />
