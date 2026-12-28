@@ -20,7 +20,12 @@ function useDiscussionTags(): TagPicker {
   };
 
   const addCustom = () => {
-    const tag = customTag.trim().toLowerCase().replace(/\s+/g, '-');
+    // The hash is added on display.
+    const tag = customTag
+      .trim()
+      .toLowerCase()
+      .replace(/^#+\s*/, '')
+      .replace(/\s+/g, '-');
     if (tag && !selected.includes(tag) && selected.length < MAX_TAGS) {
       setSelected((prev) => [...prev, tag]);
       setCustomTag('');
