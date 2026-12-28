@@ -51,11 +51,18 @@ const applyConversationListPatch = (
     }
   }
 
+  // Opening a chat patches the unread count and receipts, which must not move the row.
+  const isNewMessage =
+    lastMessage !== undefined &&
+    (!current.lastMessage ||
+      new Date(lastMessage.createdAt).getTime() >
+        new Date(current.lastMessage.createdAt).getTime());
+
   const updated: APITypes.Messages.Conversation = {
     ...current,
     lastMessage,
     unreadCount,
-    updatedAt: lastMessage?.createdAt ?? new Date().toISOString(),
+    updatedAt: isNewMessage ? lastMessage.createdAt : current.updatedAt,
   };
 
   const rest = conversations.filter((_, itemIndex) => itemIndex !== index);
