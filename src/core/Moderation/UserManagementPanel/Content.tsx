@@ -206,7 +206,10 @@ function UserManagementContent({
                         onPress={() => {
                           void unbanUser(user.id);
                         }}
-                        disabled={busyBanTargetId === user.id}
+                        disabled={
+                          busyBanTargetId === user.id ||
+                          !(user.isBannedPermanently || user.bannedUntil)
+                        }
                         style={styles.smallButton}
                       />
                     </View>
